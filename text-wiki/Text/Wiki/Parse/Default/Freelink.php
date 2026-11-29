@@ -205,7 +205,7 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
                 'text' => $text,
                 'anchor' => $anchor,
                 'extra' => ($extra !== '' ? '/' . $extra : ''),
-                'url' => $url,
+                'url' => str_replace(' ', '%20', $url),
                 'textFromTitle' => $emptyPipe ? true : null,
             );
             // Only a starred URL adds the target option, so the pinned

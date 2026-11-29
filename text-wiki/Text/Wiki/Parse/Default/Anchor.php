@@ -183,6 +183,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             return;
         }
 
+        $this->collapseEmptyAnchorMultiplicity();
+        $source = $this->wiki->source;
+
         if (!isset($this->wiki->vars['scored_anchors']) || !is_array($this->wiki->vars['scored_anchors'])) {
             $this->wiki->vars['scored_anchors'] = array();
         }
@@ -331,6 +334,71 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $out .= substr($source, $cursor);
         }
 
+        $this->wiki->source = $out;
+    }
+
+    function collapseEmptyAnchorMultiplicity()
+    {
+        $source = $this->wiki->source;
+        $out = '';
+        $cursor = 0;
+        $pos = 0;
+        $len = strlen($source);
+        $changed = false;
+
+        while (($start = stripos($source, '[[a]]', $pos)) !== false) {
+            $openers = 0;
+            $scan = $start;
+            while (substr_compare($source, '[[a]]', $scan, 5, true) === 0) {
+                $openers++;
+                $scan += 5;
+                $wsStart = $scan;
+                while ($scan < $len && ($source[$scan] === "\n" || $source[$scan] === "\r")) {
+                    $scan++;
+                }
+                if (substr_compare($source, '[[a]]', $scan, 5, true) !== 0) {
+                    $afterOpeners = $scan;
+                    break;
+                }
+            }
+            if ($openers < 2 || !isset($afterOpeners)) {
+                $pos = $start + 5;
+                continue;
+            }
+
+            $closeScan = $afterOpeners;
+            $closes = 0;
+            while (substr_compare($source, '[[/a]]', $closeScan, 6, true) === 0) {
+                $closes++;
+                $closeScan += 6;
+                $wsStart = $closeScan;
+                while ($closeScan < $len && ($source[$closeScan] === "\n" || $source[$closeScan] === "\r")) {
+                    $closeScan++;
+                }
+                if (substr_compare($source, '[[/a]]', $closeScan, 6, true) !== 0) {
+                    $closeScan = $wsStart;
+                    break;
+                }
+            }
+            if ($closes === 0) {
+                $pos = $start + 5;
+                continue;
+            }
+
+            $out .= substr($source, $cursor, $start - $cursor);
+            for ($i = 0; $i < $openers; $i++) {
+                $out .= $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => array('href' => '')));
+                $out .= $this->wiki->addToken($this->rule, array('type' => 'end'));
+            }
+            $cursor = $closeScan;
+            $pos = $closeScan;
+            $changed = true;
+        }
+
+        if (!$changed) {
+            return;
+        }
+        $out .= substr($source, $cursor);
         $this->wiki->source = $out;
     }
 

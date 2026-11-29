@@ -1,0 +1,72 @@
+{
+ "971": {
+  "id": "971",
+  "live": "TWO empty link elements, both empty href and empty link text; nothing visible",
+  "source": "[[a]]\n[[a]]\n[[/a]]\n[[/a]]",
+  "visible": "(nothing)",
+  "page": "muse-probe-t31-c",
+  "source_sha256": "44227ea6c7a235059729dc751eea90e2e7779ad72d8ac0044752fdcc416ad5d3",
+  "evidence_group": "task31/triage-probes",
+  "capture_file": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "capture_kind": "element-inspection; raw outerHTML not exposed by the frozen capture method"
+ },
+ "1084": {
+  "href": "",
+  "id": "1084",
+  "live": "link formed, empty href, link text 'z' (red link), no target shown; ** produced no bold element",
+  "source": "**[[a]]**z[[/a]]",
+  "visible": "z",
+  "page": "muse-probe-t31-d",
+  "source_sha256": "f0f8197b2350c31b8b6041a91f10f7b769d658fefcfa6935dbeebae4bea4f1ae",
+  "evidence_group": "task31/triage-probes",
+  "capture_file": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "capture_kind": "element-inspection; raw outerHTML not exposed by the frozen capture method"
+ },
+ "1030": {
+  "href": "",
+  "id": "1030",
+  "live": "bold; [[a]] formed an empty anchor (href '', no text) inside the bold; 'y' bold plain text; visible bold 'y'",
+  "source": "**[[a]] [[/a]]y**",
+  "visible": "y (bold)",
+  "page": "muse-probe-t31-f",
+  "source_sha256": "fe2eb6b588facc8b257cc56eb40a600602c047552f19009d16051be2ee6e184c",
+  "evidence_group": "task31/triage-probes",
+  "capture_file": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "capture_kind": "element-inspection; raw outerHTML not exposed by the frozen capture method"
+ },
+ "1043": {
+  "href": "",
+  "id": "1043",
+  "live": "three empty anchors (href '' each), no text; visible text none (empty paragraph)",
+  "source": "[[a]][[a]][[a]][[/a]][[/a]][[/a]]",
+  "visible": "(nothing)",
+  "page": "muse-probe-t31-f",
+  "source_sha256": "c04f6d3b19e010e067f4e1a24747bcab0768f340288cd24e35451c5c9f2f1677",
+  "evidence_group": "task31/triage-probes",
+  "capture_file": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "capture_kind": "element-inspection; raw outerHTML not exposed by the frozen capture method"
+ },
+ "1044": {
+  "id": "1044",
+  "live": "no link/element formed; '[a:b( ' and ']' consumed, leaving plain text 'x'; visible 'x'",
+  "source": "[a:b( x]",
+  "visible": "x",
+  "page": "muse-probe-t31-g",
+  "source_sha256": "47fe2e27e23bdacde18bc9b800a9c3255eb0c91adfe00742ad1c901e10b84592",
+  "evidence_group": "task31/triage-probes",
+  "capture_file": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "capture_kind": "element-inspection; raw outerHTML not exposed by the frozen capture method"
+ },
+ "1136": {
+  "href": "http://x%20label",
+  "id": "1136",
+  "live": "link formed, href 'http://x%20label' (space percent-encoded as %20), link text 'http://x label'; visible 'http://x label', no brackets.",
+  "source": "[[[http://x label]]]",
+  "visible": "http://x label",
+  "page": "muse-probe-t31-k",
+  "source_sha256": "8eb64e8791fac8acc2d1bbc8fd052674cbad167686f846ad1d4c78fa6ef38508",
+  "evidence_group": "task31/triage-probes-2",
+  "capture_file": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "capture_kind": "element-inspection; raw outerHTML not exposed by the frozen capture method"
+ }
+}
