@@ -1,0 +1,53 @@
+{
+ "finding-1126": {
+  "evidence_kind": "element-inspection-description",
+  "page": "muse-probe-t31-i",
+  "source": "[[footnote]][[math]]i\n[[/math]][[/footnote]]\n[[math]]\ny\n[[/math]]",
+  "source_sha256": "e5b7fa99cef3fb8ef26cd48dfcd43ad1cfadac03405d8ee4a251f0fd5f19cbcf",
+  "live": "body: only footnote link '5' (after \"''b \"), then a centred italic 'y' with '(1)' at the right. Footnote 5 is literal '[[math]]i' / '[[/math]]' — its math did NOT render as an equation. The standalone [[math]] y DID render as an equation, numbered (1), the only equation on this page.",
+  "visible": "footnote link 5; equation y (1)",
+  "capture_path": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json#task31/triage-probes-2/1126"
+ },
+ "footnote-ownline-control": {
+  "evidence_kind": "element-inspection-description",
+  "page": "muse-probe-t31-j",
+  "source": "[[footnote]]\n[[math]]x+1\n[[/math]]\n[[/footnote]]",
+  "source_sha256": "7afca9ffba45ad97639353cb1a50489b5985d539eae6e6587fa532c0f3922164",
+  "live": "body only footnote link '1'. Footnote 1 contains a rendered equation 'x + 1' with '(1)' at the right. No [[math]] tokens literal in the footnote.",
+  "visible": "footnote link 1; equation x+1 (1) in footnote",
+  "capture_path": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json#task31/triage-probes-2/1126-c1"
+ },
+ "finding-1131": {
+  "evidence_kind": "element-inspection-description",
+  "page": "muse-probe-t31-j",
+  "source": "[[footnote]][[math]]\n[[/footnote]][[footnote lab]]\n[[math]]\n[[/math]]",
+  "source_sha256": "140cfa6056ac7e97be5561f2b3c5201f41eb68678b7a57ddb8f0609cdd1e9fe7",
+  "live": "body: footnote link '3', literal text '[[footnote lab]]', and an empty equation numbered '(3)' at the far right. Footnote 3 is literal '[[math]]' only. NO <a> element around 'lab'; '[[footnote lab]]' stayed literal.",
+  "visible": "footnote link 3; [[footnote lab]]; empty equation (3)",
+  "capture_path": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json#task31/triage-probes-2/1131"
+ },
+ "live-basic-envelope": {
+  "fullname": "muse-probe-r2next-math-basic",
+  "html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} x=1 \\end{equation}</div>",
+  "html_sha256": "2bdb9b044fd4145cebbf187dcf9744dbdfe83dd84e0168181365444e54d4653a",
+  "source": "[[math E]]\nx=1\n[[/math]]",
+  "source_sha256": "ae4852c191b5d4cbeca70323fa50f25e50d902c043949bd27c72845a2da54f76",
+  "saved_source_matches": true,
+  "stable": true,
+  "valid": true,
+  "evidence_kind": "raw-html-capture",
+  "capture_path": "conformance/next/math/captures.json#basic"
+ },
+ "live-empty-envelope": {
+  "fullname": "muse-probe-r2next-math-body-empty",
+  "html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} \\end{equation}</div>",
+  "html_sha256": "46a86001fc4d3d443464285df0602cd135bbb633a9188cfbd517202fe0cd3e5e",
+  "source": "[[math]]\n[[/math]]",
+  "source_sha256": "b4d145a015d3445e0c56d0f36b6656483e02dcaff47c20a9063e12f94c948d9a",
+  "saved_source_matches": true,
+  "stable": true,
+  "valid": true,
+  "evidence_kind": "raw-html-capture",
+  "capture_path": "conformance/next/math/captures.json#body-empty"
+ }
+}
