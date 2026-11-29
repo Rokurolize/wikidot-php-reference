@@ -1,0 +1,71 @@
+{
+ "schema": "refcorr79-api-route-failure.v1",
+ "recorded_at_utc": "2026-11-29T09:06:32.456786+00:00",
+ "credential_environment": "WIKIDOT_APP_NAME and WIKIDOT_API_KEY were present; credential values were not inspected beyond presence/length, never printed, and never stored",
+ "authorized_method": "XML-RPC pages.get_one html re-reads of existing sigma10-jp-test pages only",
+ "authorized_read_budget": 8,
+ "result": "API route failed before any page HTML was returned",
+ "no_page_html_read": true,
+ "zero_pages_created": true,
+ "zero_pages_edited_or_mutated": true,
+ "zero_pages_touched": true,
+ "application_fault": {
+  "host_observations": [
+   "https://www.wikidot.com/xml-rpc-api.php",
+   "https://sigma10-jp-test.wikidot.com/xml-rpc-api.php"
+  ],
+  "method": "pages.get_one",
+  "site_argument": "sigma10-jp-test",
+  "page_argument_observed": "muse-probe-t31-b",
+  "http_status": 200,
+  "xmlrpc_faultCode": 403,
+  "xmlrpc_faultString": "Access to this site through the API is forbidden (configure in \"Manage Site > API\")"
+ },
+ "request_sequence": [
+  {
+   "order": 1,
+   "kind": "authenticated XML-RPC pages.get_one attempt",
+   "count": 6,
+   "pages": [
+    "muse-probe-t31-b",
+    "muse-probe-t31-c",
+    "muse-probe-t31-d",
+    "muse-probe-t31-e",
+    "muse-probe-t31-f",
+    "muse-probe-t31-o"
+   ],
+   "client": "Python xmlrpc.client with Basic Authorization",
+   "observed": "HTTP 308 Permanent Redirect ProtocolError for each attempt; no XML-RPC application response and no page HTML"
+  },
+  {
+   "order": 2,
+   "kind": "unauthenticated endpoint diagnostic HEAD",
+   "count": 1,
+   "observed": "HTTP 401 Basic realm challenge; no page method invoked"
+  },
+  {
+   "order": 3,
+   "kind": "unauthenticated endpoint diagnostic empty POST",
+   "count": 1,
+   "observed": "HTTP 401 Basic realm challenge; no page method invoked"
+  },
+  {
+   "order": 4,
+   "kind": "authenticated manual XML-RPC pages.get_one diagnostic",
+   "count": 1,
+   "host": "www.wikidot.com",
+   "page": "muse-probe-t31-b",
+   "observed": "HTTP 200 XML-RPC faultCode 403: Access to this site through the API is forbidden (configure in \"Manage Site > API\"); no page HTML"
+  },
+  {
+   "order": 5,
+   "kind": "authenticated manual XML-RPC pages.get_one diagnostic",
+   "count": 1,
+   "host": "sigma10-jp-test.wikidot.com",
+   "page": "muse-probe-t31-b",
+   "observed": "HTTP 200 XML-RPC faultCode 403: Access to this site through the API is forbidden (configure in \"Manage Site > API\"); no page HTML"
+  }
+ ],
+ "conclusion": "The five empty-element element-structure questions cannot be settled through the authorized API route in this round and must remain open.",
+ "zero_pages_touched_meaning": "zero pages created, edited, mutated, or successfully recaptured/read; the failed pages.get_one attempts returned no page data"
+}
