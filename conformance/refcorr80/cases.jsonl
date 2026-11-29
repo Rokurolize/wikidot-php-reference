@@ -1,0 +1,10 @@
+{"id": "t5-0581", "source": "http://ab|\\c", "source_sha256": "fae7ec861fd3e58a38377148f80d74621eddd4c7fa705f29147dc594bb6de6c2"}
+{"id": "t5-0616", "source": "[http://ab|\\c]", "source_sha256": "642cb75b5687dc14a0cb0e6c728914a05008efa994ebbd13e1a2072fcc8a3e4e"}
+{"id": "t5-0619", "source": "[http://ab|\\c label]", "source_sha256": "dced59d651d2416a869f5f4c0c122dc33b42f595d0dedc149e716ec3f3720436"}
+{"id": "t5-0699", "source": "[*http://ab|\\c]", "source_sha256": "0c4933b8c71a758b426eed0c41ed538ecfc83ae965419c27925497ace81525eb"}
+{"id": "t5-0702", "source": "[*http://ab|\\c label]", "source_sha256": "c74e18b26e574ab604a58d2bf8cbc0c6e52e34df78dee2eac56e8b1b43ec7bc0"}
+{"id": "control-bare-no-backslash", "source": "http://ab|/c", "source_sha256": "e65efc34397e1729d5d08bf83222d3d6da9d5693281f5c8343b37c7766398d58"}
+{"id": "control-bracketed-no-backslash", "source": "[http://ab|/c]", "source_sha256": "cbb3cee70fdf3128d9c62abe230e6c51e839d8ca4f08ff52d061d350573a4470"}
+{"id": "control-bracketed-nbsp-no-backslash", "source": "[http://ab|/c label]", "source_sha256": "8b41d287248f3e9cff9884ca9ea3384537089feebe1b771cac2b62da57586dc2"}
+{"id": "control-starred-no-backslash", "source": "[*http://ab|/c]", "source_sha256": "c2f7c53eb35f40c9abda269da8457074a45b3cde2b00f1ff1ff65fc88a742144"}
+{"id": "control-starred-nbsp-no-backslash", "source": "[*http://ab|/c label]", "source_sha256": "83bba13f07c45508347b3d0e08581c30786253bfb139c9c8b3d5c6902966bdba"}

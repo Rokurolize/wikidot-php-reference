@@ -1,0 +1,12 @@
+{
+ "t5-0581": "<p><a href=\"http://ab|/c\">http://ab|\\c</a></p>",
+ "t5-0616": "<p>[<a href=\"http://ab|/c\">http://ab|\\c</a>]</p>",
+ "t5-0619": "<p>[<a href=\"http://ab|/c%C2%A0label\">http://ab|\\c label</a>]</p>",
+ "t5-0699": "<p>[<a href=\"http://ab|/c\" target=\"_blank\">http://ab|\\c</a>]</p>",
+ "t5-0702": "<p>[<a href=\"http://ab|/c%C2%A0label\" target=\"_blank\">http://ab|\\c label</a>]</p>",
+ "control-bare-no-backslash": "<p><a href=\"http://ab|/c\">http://ab|/c</a></p>",
+ "control-bracketed-no-backslash": "<p>[<a href=\"http://ab|/c\">http://ab|/c</a>]</p>",
+ "control-bracketed-nbsp-no-backslash": "<p>[<a href=\"http://ab|/c%C2%A0label\">http://ab|/c label</a>]</p>",
+ "control-starred-no-backslash": "<p>[<a href=\"http://ab|/c\" target=\"_blank\">http://ab|/c</a>]</p>",
+ "control-starred-nbsp-no-backslash": "<p>[<a href=\"http://ab|/c%C2%A0label\" target=\"_blank\">http://ab|/c label</a>]</p>"
+}
