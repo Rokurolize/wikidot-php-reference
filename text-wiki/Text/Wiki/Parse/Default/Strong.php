@@ -79,8 +79,60 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
      *
      */
     
+    function parse()
+    {
+        parent::parse();
+
+        $delim = preg_quote($this->wiki->delim, '/');
+        $placeholder = $delim . '\d+' . $delim;
+        $regex = '/\*\*([ \t]+((?:' . $placeholder . ')+)[ \t]*[^\s\n](?:.*[^\s\n])?)\*\*/U';
+        $this->wiki->source = preg_replace_callback(
+            $regex,
+            array(&$this, 'processLeadingTokenBody'),
+            $this->wiki->source
+        );
+    }
+
+    function processLeadingTokenBody($matches)
+    {
+        $body = $matches[1];
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (!preg_match('/^[ \t]+(' . $delim . '(\d+)' . $delim . ')(' . $delim . '(\d+)' . $delim . ')/', $body, $m)) {
+            return $matches[0];
+        }
+        $startId = (int)$m[2];
+        $endId = (int)$m[4];
+        $startTok = isset($this->wiki->tokens[$startId]) ? $this->wiki->tokens[$startId] : null;
+        $endTok = isset($this->wiki->tokens[$endId]) ? $this->wiki->tokens[$endId] : null;
+        if ($startTok === null || $endTok === null
+            || $startTok[0] !== 'Anchor' || $endTok[0] !== 'Anchor'
+            || !isset($startTok[1]['type']) || $startTok[1]['type'] !== 'start'
+            || !isset($endTok[1]['type']) || $endTok[1]['type'] !== 'end') {
+            return $matches[0];
+        }
+
+        $rest = substr($body, strlen($m[0]));
+        $visible = preg_replace('/' . $delim . '\d+' . $delim . '/', '', $rest);
+        if (trim($visible) === '') {
+            return $matches[0];
+        }
+
+        $start = $this->wiki->addToken($this->rule, array('type' => 'start'));
+        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+        return $start . $body . $end;
+    }
+
     function process($matches) {
         $body = isset($matches[1]) ? $matches[1] : '';
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (preg_match('/^' . $delim . '(\d+)' . $delim . '$/', $body, $m)) {
+            $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+            if ($tok !== null && $tok[0] === 'Anchor'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'start'
+                && isset($tok[1]['attrs']['href']) && $tok[1]['attrs']['href'] === '') {
+                return $body;
+            }
+        }
         // R2-inline2 correction C1 (continued): an empty body consumes the
         // four markers but emits no start/end tokens, matching live and ftml.
         if ($body === '') {
