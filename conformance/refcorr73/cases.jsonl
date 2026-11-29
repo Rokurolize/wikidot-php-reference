@@ -1,0 +1,8 @@
+{"id": "1164-swallowed-term-line-paragraph-split", "source": "a\n: \nb"}
+{"id": "1166-min", "source": ": [[code]][[/code]]\n[[footnote]][[/footnote]]"}
+{"id": "1166-ctrl", "source": ": [[code]][[/code]]\n[[footnote]]\n[[/footnote]]"}
+{"id": "1167-min", "source": ": [!-- --]\n[[footnote]][[/footnote]]"}
+{"id": "1167-stage", "source": ": [[footnote]][[/footnote]]"}
+{"id": "1167-nospace", "source": ":[!-- --]\n[[footnote]][[/footnote]]"}
+{"id": "shared-plain", "source": ": t\n[[footnote]][[/footnote]]"}
+{"id": "shared-alone", "source": "[[footnote]][[/footnote]]"}
