@@ -1,0 +1,7 @@
+{"id":"1111-strike-two-lines","finding":"1111","source":"@@@@--@@\n @@@@--@@"}
+{"id":"1104-labeled-link-refused","finding":"1104","source":"[http://x/ @@@@x@@]"}
+{"id":"control-labeled-link","source":"[http://x/ x]"}
+{"id":"control-empty-raw-cancel","source":"@@@@x@@@@"}
+{"id":"control-existing-strike-raw","source":"--@@x@@@@--@@--"}
+{"id":"control-plain-strike-at-residue","source":"--x--@@"}
+{"id":"control-bare-empty-owner-not-cancel-owner","source":"--x\n@@@@\n--@@"}

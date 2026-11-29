@@ -1,0 +1,49 @@
+{
+ "1111-strike-two-lines": {
+  "finding": "1111",
+  "source": "@@@@--@@\n @@@@--@@",
+  "source_sha256": "0904628a66dc22091cc224c0195097553cf8dac05b79ca6bbbb1d12a7244e5d8",
+  "frozen_capture": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json#keys/task31/triage-probes/sources/7",
+  "page": "muse-probe-t31-a",
+  "site": "sigma10-jp-test.wikidot.com",
+  "evidence_type": "browser element/style inspection; no raw outerHTML",
+  "valid": true,
+  "stable": null,
+  "saved_source_matches": true,
+  "live_observed": {
+   "strikeformed": true,
+   "paragraphs": 1,
+   "line_break": true,
+   "visible_lines": [
+    "@@",
+    "@@"
+   ],
+   "em_dash": false,
+   "labeled_pairing": null
+  },
+  "attribution_caveat": "The 1109/1111 per-source assignment was inferred from line spacing on the grouped page, not labelled. This pin uses only the observed shape for 1111 named in the brief: strike formed, two visible struck @@ lines, one paragraph. It does not pin the inferred pairing with neighboring probe 1109 or any raw byte-level outerHTML; it does require both visible @@ lines to be struck, as observed.",
+  "routing_note": "live forms strikethrough; reference snapshot-95 instead rendered em dashes and no strike"
+ },
+ "1104-labeled-link-refused": {
+  "finding": "1104",
+  "source": "[http://x/ @@@@x@@]",
+  "source_sha256": "6ab2265b9f08912ee4eaa2aea38ff71d6c50c64e17e79d96c5a3228b8d0e4e8a",
+  "frozen_capture": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json#keys/task31/triage-probes/sources/13",
+  "page": "muse-probe-t31-b",
+  "site": "sigma10-jp-test.wikidot.com",
+  "evidence_type": "browser element inspection; href/text and visible text, no raw outerHTML",
+  "valid": true,
+  "stable": null,
+  "saved_source_matches": true,
+  "page_level_source_note": "page B had an unrelated leading-space loss in finding 1114; the capture record explicitly verifies that the 1104 line itself was saved without that defect",
+  "live_observed": {
+   "forms_labeled_link": false,
+   "href": "http://x/",
+   "anchor_text": "http://x/",
+   "visible": "[http://x/ x@@]",
+   "literal_brackets": true
+  },
+  "attribution_caveat": "The browser prose misnumbered two page-B ids; the frozen record maps this row by content. Target attributes were unobserved and are not pinned.",
+  "routing_note": "live bare-url link plus literal brackets; reference snapshot-95 instead formed the labeled link x@@ and consumed the brackets"
+ }
+}

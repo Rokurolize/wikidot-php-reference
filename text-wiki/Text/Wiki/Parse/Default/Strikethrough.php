@@ -112,9 +112,22 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
                 $offset = $matchPos + 2;
                 continue;
             }
+            // REFCORR75: trailing @ bytes owned by a canceled empty Raw stay
+            // inside its strike close (live 1111 strikes both visible @@ lines).
+            $closeStart = $matchPos + strlen($matchStr) - 2;
+            $ownedResidue = '';
+            if ($this->emptyRawBefore($src, $closeStart)) {
+                $residueStart = $matchPos + strlen($matchStr);
+                $residueEnd = $residueStart;
+                while ($residueEnd < $n && $src[$residueEnd] === '@') $residueEnd++;
+                $residueLength = $residueEnd - $residueStart;
+                if ($residueLength === 2 || $residueLength === 3) {
+                    $ownedResidue = substr($src, $residueStart, $residueLength);
+                }
+            }
             $out .= substr($src, $offset, $matchPos - $offset);
-            $out .= $this->process(array($matchStr, $body));
-            $offset = $matchPos + strlen($matchStr);
+            $out .= $this->process(array($matchStr, $body, $ownedResidue));
+            $offset = $matchPos + strlen($matchStr) + strlen($ownedResidue);
         }
         if ($offset === 0) {
             $this->wiki->source = str_replace("\x0B\x0B", '', $this->wiki->source);
@@ -129,6 +142,20 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
             'type' => 'start'));
         $end = $this->wiki->addToken($this->rule, array(
             'type' => 'end'));
-        return $start . $matches[1] . $end;
+        return $start . $matches[1] . (isset($matches[2]) ? $matches[2] : '') . $end;
+    }
+
+    function emptyRawBefore($src, $pos) {
+        if ($pos <= 0 || $src[$pos - 1] !== $this->wiki->delim) return false;
+        $i = $pos - 2;
+        while ($i >= 0 && ctype_digit($src[$i])) $i--;
+        if ($i < 0 || $src[$i] !== $this->wiki->delim || $i === $pos - 2) return false;
+        $id = (int) substr($src, $i + 1, $pos - $i - 2);
+        return isset($this->wiki->tokens[$id])
+            && $this->wiki->tokens[$id][0] === 'Raw'
+            && isset($this->wiki->tokens[$id][1]['text'])
+            && $this->wiki->tokens[$id][1]['text'] === ''
+            && empty($this->wiki->tokens[$id][1]['angle'])
+            && !empty($this->wiki->vars['rawCancelOwners'][$id]);
     }
 }

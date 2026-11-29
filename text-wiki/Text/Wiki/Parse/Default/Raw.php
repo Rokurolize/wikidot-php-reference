@@ -26,6 +26,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
 
     function parse()
     {
+        $this->wiki->vars['rawCancelOwners'] = array();
         $src = $this->wiki->source;
         $n = strlen($src);
         $out = '';
@@ -198,6 +199,9 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             if ($lead >= 2) {
                 // An empty raw immediately before the body cancels it: the
                 // body becomes plain text, with extra @ emitted literally.
+                $ownerId = $this->wiki->addToken($this->rule, array('text' => ''), true, str_repeat('@', 4));
+                $this->wiki->vars['rawCancelOwners'][$ownerId] = true;
+                $out .= $this->wiki->delim . $ownerId . $this->wiki->delim;
                 $out .= str_repeat('@', max(0, $lead - 2));
                 $out .= $body;
                 // REFCORR8 C-R5-P3-1: a bare three-run closer after a
