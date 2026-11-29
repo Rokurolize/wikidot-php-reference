@@ -67,6 +67,9 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         $pos = strrpos($href, '.');
         $ext = strtolower(substr($href, $pos + 1));
         $href0 = $href;
+        if ($type === 'inline') {
+            $href = str_replace('\\', '/', $href);
+        }
         // F-R2-68 correction (coordinator, 2026-11-20): live percent-encodes
         // non-ASCII bytes in the emitted href (relay probe
         // muse-probe-req-nbsp-url: the NBSP in an autolink href renders as

@@ -1,0 +1,5 @@
+{"id": "t5-0581", "output": "<p><a href=\"http://ab|/c\">http://ab|\\c</a></p>"}
+{"id": "t5-0616", "output": "<p>[<a href=\"http://ab|/c\">http://ab|\\c</a>]</p>"}
+{"id": "t5-0619", "output": "<p>[<a href=\"http://ab|/c%C2%A0label\">http://ab|\\c label</a>]</p>"}
+{"id": "t5-0699", "output": "<p>[<a href=\"http://ab|/c\" target=\"_blank\">http://ab|\\c</a>]</p>"}
+{"id": "t5-0702", "output": "<p>[<a href=\"http://ab|/c%C2%A0label\" target=\"_blank\">http://ab|\\c label</a>]</p>"}
