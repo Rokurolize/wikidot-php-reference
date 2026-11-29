@@ -36,69 +36,70 @@ class Text_Wiki_Render_Xhtml_Math extends Text_Wiki_Render {
      */
     
     function token($options) {
-        $content = $options['content'];
-        $type = $options['type'];
-        // REFCORR3 C-SUSPECT-SERVING-1: an empty or upper-case type is
-        // rejected on live, with the equation counter already advanced at
-        // parse time. This branch needs no LatexRenderer and is reachable
-        // in the harness; the probe bytes are
-        // muse-probe-suspect-serving-math-types-ids.
-        // REFCORR13 R13-AGY2 D08: this SUPERSEDES the R13-MATHNOTES
-        // `^[a-z]+$` acceptance rule (which fixed the round-5f `align2`
-        // witness but was wrong in the other direction). Live strips every
-        // `*` from the authored name FIRST, then checks a fixed AMS/LaTeX
-        // allowlist measured on live: equation, align, gather, eqnarray,
-        // multline and split. Cached witnesses: `align*`, `gather*` and
-        // `equation*` are accepted with the star removed in the envelope;
-        // `eqnarray`, `multline` and `split` are accepted; `foobar`,
-        // `flalign` and the round-5f `align2` are rejected; `a*b` is
-        // rejected with the stripped name `ab` in the error block. No trim
-        // and no case folding happen: `align ` and `ALIGN` stay unsupported.
-        // The counter and the verbatim stored token value are untouched.
-        $env = str_replace('*', '', (string) $type);
-        $amsEnvironments = array('equation', 'align', 'gather', 'eqnarray',
-            'multline', 'split', 'alignat', 'gathered', 'aligned',
-            'alignedat', 'cases');
-        if (! in_array($env, $amsEnvironments, true)) {
-            return '<div class="error-block">' . _('Unsupported math environment "' . $env . '"') . '</div>';
+        $content = $this->_joinMathSource($options['content']);
+        $type = (string) $options['type'];
+        $resolved = $this->_resolveEnvironment($type, $content);
+        if ($resolved[0] === false) {
+            return '<div class="error-block">' . _('Unsupported math environment "' . $this->_escapeMathText($resolved[1]) . '"') . '</div>';
         }
-        $hashcode = md5($content . '..' . $type);
-        $runData = Ozone::getRunData();
-        $site = $runData->getTemp('site');
-        $dir = $site->getLocalFilesPath() . '/math/eqs';
-        if (!file_exists($dir)) {
-            mkdirfull($dir);
-        }
-        
-        $tmpDir = WIKIDOT_ROOT . '/tmp/math';
-        if (!file_exists($tmpDir)) {
-            mkdirfull($tmpDir);
-        }
-        
-        $imgFile = $hashcode . '.png';
-        if (!file_exists($dir . '/' . $imgFile)) {
-            $renderer = new LatexRenderer();
-            $renderer->setTmpDir($tmpDir);
-            $renderer->setOutputDir($dir);
-            
-            // REFCORR13 R13-AGY2 D08: the envelope uses the star-stripped
-            // allowlist name (`align*` -> `align`), exactly the live value.
-            // The MathJax/PNG wrapper shape itself remains the known external
-            // LatexRenderer serving boundary and is deliberately NOT changed.
-            $content2 = "\\begin{" . $env . "} " . $content . " \\end{" . $env . "}";
-            $renderer->render($content2, $hashcode);
-        }
-        
-        if (!file_exists($dir . '/' . $imgFile)) {
-            return '<div class="error-block">' . _('The equation has not been processed correctly. Most prabably it has syntax error(s).') . '</div>';
-        }
-        
-        $label = $options['label'];
+
+        // REFCORR77: live no longer exposes the fossil PNG-generation
+        // boundary. A supported block is served as its escaped LaTeX
+        // envelope in the page HTML, with the source's horizontal and line
+        // whitespace joined to single spaces. Empty bodies keep the single
+        // separator space inside the envelope.
+        $env = $resolved[0];
+        $body = $resolved[1];
+        $wrapped = $body === ''
+            ? "\\begin{" . $env . "} \\end{" . $env . "}"
+            : "\\begin{" . $env . "} " . $body . " \\end{" . $env . "}";
         $idPrefix = $this->getConf("id_prefix");
-        $idString = ' id="equation-' . $idPrefix . $options['id'] . '" ';
         $equationNumberLabel = '<span class="equation-number">(' . $options['id'] . ')</span>';
-        $out = '<div class="math-equation"' . $idString . '><img src="/local--math/eqs/' . $imgFile . '" alt="' . htmlentities($content) . '" /></div>';
-        
-        return $equationNumberLabel . $out;
+        $out = '<div class="math-equation" id="equation-' . $idPrefix . $options['id'] . '">'
+            . $this->_escapeMathText($wrapped) . '</div>';
+
+        return $equationNumberLabel . "\n" . $out;
+    }
+
+    private function _joinMathSource($source) {
+        return preg_replace('/[ \t\r\n]+/', ' ', trim($source));
+    }
+
+    private function _escapeMathText($text) {
+        return strtr($text, array(
+            '&' => '&amp;',
+            '<' => '&lt;',
+            '>' => '&gt;',
+            '"' => '&quot;',
+            "\0" => ' ',
+        ));
+    }
+
+    private function _resolveEnvironment($type, $source) {
+        static $environments = array(
+            'eqnarray', 'align', 'equation', 'gather', 'multline', 'matrix',
+            'pmatrix', 'bmatrix', 'Bmatrix', 'vmatrix', 'Vmatrix',
+            'smallmatrix', 'cases', 'split', 'gathered', 'aligned',
+            'alignedat', 'alignat', 'array'
+        );
+
+        if (preg_match('/^\\\\begin\{([A-Za-z0-9*]+)\}(.*)\\\\end\{\1\}$/s', $source, $m)) {
+            $env = str_replace('*', '', $m[1]);
+            if (in_array($env, $environments, true)) {
+                return array($env, trim($m[2]));
+            }
+            return array(false, $env);
+        }
+
+        $env = str_replace('*', '', $type);
+        if ($env !== 'equation') {
+            if (in_array($env, $environments, true)) {
+                return array($env, $source);
+            }
+            return array(false, $env);
+        }
+
+        return array(strpos($source, '&') !== false || strpos($source, '\\') !== false
+            ? 'align' : 'equation', $source);
     }
 }
