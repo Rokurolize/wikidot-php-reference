@@ -1,0 +1,3 @@
+{"id": "1008-heading-collapsible-list-follower", "verdict": "reference correction: the same-line body x is owned by the collapsible content when the heading-wrapped pair is immediately followed by a list item", "evidence": "frozen live element/text inspection; ownership only, no raw live byte claim"}
+{"id": "control-plain-follower", "verdict": "specificity control: an immediate plain-text follower keeps the established REFCORR47 outside-paragraph ownership", "evidence": "existing byte-verified REFCORR47 composition evidence"}
+{"id": "control-multiline-heading", "verdict": "regression control: the established multiline heading ownership remains inside the repeated content heading", "evidence": "existing byte-verified REFCORR47 composition evidence"}

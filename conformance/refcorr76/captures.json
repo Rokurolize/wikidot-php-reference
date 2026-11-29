@@ -1,0 +1,20 @@
+{
+ "1008-heading-collapsible-list-follower": {
+  "finding": "1008",
+  "page": "muse-probe-t31-c",
+  "site": "sigma10-jp-test.wikidot.com",
+  "evidence_path": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/probe-captures-20261129.json",
+  "routing_path": "/home/roku/.local/state/wikijump/muse-bhl/lanes/probe-t5-adjudicate/routing-20261129.md",
+  "capture_key": "task31/triage-probes",
+  "source": "+ [[collapsible]]x[[/collapsible]]\n* i",
+  "source_sha256": "2ac3eed78e0778c2422fdcb6f14266d3ca6907e487ffa016541fc07156ea4e57",
+  "live_observation": "same collapsible heading/link ('+ show block'), content 'x', followed by list item 'i' (bullet shown as ■)",
+  "visible": "+ show block / x / i",
+  "evidence_type": "frozen element/text inspection; no raw outerHTML; grouped immutable probe page; saved source byte-exact in edit view",
+  "valid": true,
+  "saved_source_matches": true,
+  "snapshot95_reference_divergence": "empty h1 inside collapsible-block-content, x in a sibling paragraph after the collapsible, then the list item",
+  "snapshot95_reference_sha256": "daed9ab939405af54f7a1cc14426683216d95f3523f01913d46beeedfc83fdea",
+  "unobserved_caveat": "whether the following li contains a span wrapper is unobserved and is not pinned here"
+ }
+}
