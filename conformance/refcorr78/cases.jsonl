@@ -1,0 +1,6 @@
+{"id": "primary-trailing-continuation", "source": "[[footnote]][[/footnote]]\\"}
+{"id": "nonempty-trailing-continuation", "source": "[[footnote]]x[[/footnote]]\\"}
+{"id": "two-refs-trailing-continuation", "source": "[[footnote]][[/footnote]]\n\n[[footnote]]x[[/footnote]]\\"}
+{"id": "plain-control-empty", "source": "[[footnote]][[/footnote]]"}
+{"id": "slash-space-control", "source": "[[footnote]][[/footnote]]\\ "}
+{"id": "text-lead-trailing-continuation", "source": "a\n[[footnote]][[/footnote]]\\"}

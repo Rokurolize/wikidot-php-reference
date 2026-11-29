@@ -508,6 +508,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             'divalignright', 'divaligncenter', 'divalignjustify'));
         $seenBlock = false;
         $seenLead = false;
+        $seenFootnoteLead = false;
+        $firstBlockRule = null;
         $depth = 0;
         foreach ($parts as $part) {
             if ($part === '') {
@@ -518,6 +520,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     ? $this->wiki->tokens[(int)$km[1]] : null;
                 if ($tok === null
                     || !in_array(strtolower($tok[0]), $skip, true)) {
+                    // REFCORR78: a footnote reference is visible inline
+                    // content even though it is not one of Paragraph's
+                    // skipped block rules. Token-only reference leads are
+                    // recognized below only when the block they run into is
+                    // the fallback footnote footer; other block lead-ins keep
+                    // the established literal-text test unchanged.
+                    if (!$seenBlock && $tok !== null && strtolower($tok[0]) === 'footnote') {
+                        $seenFootnoteLead = true;
+                    }
                     continue;
                 }
                 $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
@@ -528,6 +539,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     // into a div, table, collapsible or list start.
                     // A skip-listed inline token (an image inside a
                     // prose run) opens no span and does not qualify.
+                    if (!$seenBlock) {
+                        $firstBlockRule = strtolower($tok[0]);
+                    }
                     $seenBlock = true;
                 } elseif ($type === 'end' || substr($type, -4) === '_end') {
                     if ($depth > 0) {
@@ -546,7 +560,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $seenLead = true;
             }
         }
-        return $seenBlock && $seenLead;
+        return $seenBlock && ($seenLead
+            || ($seenFootnoteLead && $firstBlockRule === 'footnoteblock'));
     }
 
     /**
