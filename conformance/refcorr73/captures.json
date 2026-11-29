@@ -1,0 +1,157 @@
+{
+ "1164-swallowed-term-line-paragraph-split": {
+  "shape_key": "definition-list/swallowed-term-line-paragraph-split",
+  "page": "muse-probe31-deflist",
+  "site": "sigma10-jp-test.wikidot.com",
+  "captured_at": "2026-11-26T05:01:20.290240Z",
+  "capture_path": "/home/roku/.local/state/wikijump/muse-bhl/wj-completeness-review/task31-probes-20261126.json",
+  "capture_sha256": "9e1a991996e43d887b9942bacbc25c3cd6d29eeea8008f4a05de1b3dbe7c9b75",
+  "index_path": "/home/roku/.local/state/wikijump/muse-bhl/live-index/index.jsonl",
+  "index_status": "settled",
+  "source": "a\n: \nb",
+  "source_sha256": "41a5f371961bc06c1f76d8c866d0282c280fc16eac709517cc41f13b28804cb8",
+  "live_structure": "text a at top level, <br>, then <p>b</p>; no dl/dt/dd; ': ' line invisible; a-to-b baseline gap 35px vs control 23px in-paragraph <br> pitch and 38px paragraph-break pitch",
+  "ftml_main_429b59412": "a<br />\n<p>b</p> (tree: text a, line-break, paragraph(b))",
+  "reference_snapshot59": "<p>a<br />\nb</p>",
+  "reference_snapshot93_redived": "a<br />\n<p>b</p>",
+  "verdict": "live == ftml == snapshot-93 reference; snapshot-59 reference reading is stale",
+  "capture_kind": "element-inspection with calibrated spacing controls; no raw-HTML capture",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "environment_boundary": false
+ },
+ "1166-min": {
+  "fullname": "muse-p-colon-1166-min",
+  "shape_key": "colon-term-empty-footnote/1166-min",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "code"
+  ],
+  "site": "sandbox-for-codex",
+  "source": ": [[code]][[/code]]\n[[footnote]][[/footnote]]",
+  "source_sha256": "1db10bbda39b8da85e284f0cd57f16093eac95804fc9d63e7f6ae06e84b4363c",
+  "html": "<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "df1ead72831a6c93f7644c8ff0d08b324760ece2a283acd1173df0d5cb2df9dd",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ },
+ "1166-ctrl": {
+  "fullname": "muse-p-colon-1166-ctrl",
+  "shape_key": "colon-term-empty-footnote/1166-ctrl",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "code"
+  ],
+  "site": "sandbox-for-codex",
+  "source": ": [[code]][[/code]]\n[[footnote]]\n[[/footnote]]",
+  "source_sha256": "873cfbfdcefd66cbb886447b9ecc576779ff1b8308933bf8bdf88dce191260a8",
+  "html": "<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "df1ead72831a6c93f7644c8ff0d08b324760ece2a283acd1173df0d5cb2df9dd",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ },
+ "1167-min": {
+  "fullname": "muse-p-colon-1167-min",
+  "shape_key": "colon-term-empty-footnote/1167-min",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "comment"
+  ],
+  "site": "sandbox-for-codex",
+  "source": ": [!-- --]\n[[footnote]][[/footnote]]",
+  "source_sha256": "2b09cb9360a8b11011f524a085bf824e23fbdc77cc677157c580ea80cc8f6056",
+  "html": "<p>:<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "a4aeec23a50f46174f4db3406c9d80f5db3cdb16bd0bff295ac216d7ed1fef47",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ },
+ "1167-stage": {
+  "fullname": "muse-p-colon-1167-stage",
+  "shape_key": "colon-term-empty-footnote/1167-stage",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "comment"
+  ],
+  "site": "sandbox-for-codex",
+  "source": ": [[footnote]][[/footnote]]",
+  "source_sha256": "8ac9076b84f851464da60f254cc54b6eede0f185ba8a956edb913a4d957d3c50",
+  "html": "<p>:<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "a4aeec23a50f46174f4db3406c9d80f5db3cdb16bd0bff295ac216d7ed1fef47",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ },
+ "1167-nospace": {
+  "fullname": "muse-p-colon-1167-nospace",
+  "shape_key": "colon-term-empty-footnote/1167-nospace",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "comment"
+  ],
+  "site": "sandbox-for-codex",
+  "source": ":[!-- --]\n[[footnote]][[/footnote]]",
+  "source_sha256": "7942c548414f3b0e03e7c22afa1df2ff0611cdc5e9780aecbb1cd3a0988173ae",
+  "html": "<p>:<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "a4aeec23a50f46174f4db3406c9d80f5db3cdb16bd0bff295ac216d7ed1fef47",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ },
+ "shared-plain": {
+  "fullname": "muse-p-colon-shared-plain",
+  "shape_key": "colon-term-empty-footnote/shared-plain",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "plain-term"
+  ],
+  "site": "sandbox-for-codex",
+  "source": ": t\n[[footnote]][[/footnote]]",
+  "source_sha256": "af1b8ab20c5c4a326e562e3c96d7081ae89cce9a9af6355c30e7a490b6fc281a",
+  "html": "<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "df1ead72831a6c93f7644c8ff0d08b324760ece2a283acd1173df0d5cb2df9dd",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ },
+ "shared-alone": {
+  "fullname": "muse-p-colon-shared-alone",
+  "shape_key": "colon-term-empty-footnote/shared-alone",
+  "constructs": [
+   "definition-list",
+   "footnote",
+   "plain-term"
+  ],
+  "site": "sandbox-for-codex",
+  "source": "[[footnote]][[/footnote]]",
+  "source_sha256": "54e758c1f33f65a154ec6ea54408134e2ea2a2cd008601bae42ad1c3a877d411",
+  "html": "<p><sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</div>\n</div>",
+  "html_sha256": "9a433756f6c93079ca2faf49d827011e130ad08752d11db407983fc244a3c003",
+  "valid": true,
+  "stable": true,
+  "saved_source_matches": true,
+  "capture_kind": "raw page-content HTML, two stable anonymous GETs, saved-source verified",
+  "adjudication": "live == snapshot-93 reference under the symmetric one-purify canonical metric"
+ }
+}
