@@ -43,7 +43,7 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
      * 
      */
     
-    public $regex = '/(\xFF\d+\xFF)?(\n)?\[\[collapsible(\s.*?)?\]\](.*?)\[\[\/collapsible\]\](\xFF\d+\xFF)? */msi';
+    public $regex = '/(\xFF\d+\xFF)?(\n)?\[\[collapsible(\s.*?)?\]\](.*?)\[\[\/collapsible\]\](\xFF\d+\xFF)? *(?:(?=(\n{3}[*#] )))?/msi';
 
     /**
      * 
@@ -63,6 +63,7 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
     function process($matches) {
         
         $content = $matches[4];
+        $listFollowerContext = isset($matches[6]) ? $matches[6] : '';
 
         // When a Size span begins immediately at the collapsible opener,
         // transfer font-size to Collapsible's fold labels and re-open any
@@ -205,6 +206,8 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
             }
         }
 
+        $headingEndInsideContent = '';
+        $moveHeadingEndInside = false;
         if ($matches[1] !== ''
             && preg_match('/^' . $q . '(\d+)' . $q . '$/', $matches[1], $lm)) {
             $leadTok = isset($this->wiki->tokens[(int)$lm[1]])
@@ -221,6 +224,18 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
                             && isset($htok[1]['type']) && $htok[1]['type'] === 'end') {
                             $this->wiki->tokens[(int)$hid][1]['collapsible_crossing'] = true;
                         }
+                    }
+                }
+                if ($listFollowerContext !== '' && trim($content) !== ''
+                    && strpos($content, "\n") === false && strpos($content, "\r") === false
+                    && isset($matches[5]) && preg_match('/^' . $q . '(\d+)' . $q . '$/', $matches[5], $hm)) {
+                    $htok = isset($this->wiki->tokens[(int)$hm[1]])
+                        ? $this->wiki->tokens[(int)$hm[1]] : null;
+                    if ($htok && $htok[0] === 'Heading'
+                        && isset($htok[1]['type']) && $htok[1]['type'] === 'end') {
+                        $this->wiki->tokens[(int)$hm[1]][1]['collapsible_crossing'] = true;
+                        $headingEndInsideContent = $matches[5];
+                        $moveHeadingEndInside = true;
                     }
                 }
             }
@@ -242,10 +257,13 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
             'count' => $this->collapsibleCount, 'label_size' => $bottomLabelSize));
         $this->collapsibleCount++;
         $trailing = (!$dropTrailingSizeEnd && isset($matches[5])) ? $matches[5] : '';
+        if ($moveHeadingEndInside) {
+            $trailing = '';
+        }
         if ($removedSuppressedEnd) {
             $content = ltrim($content, "\n");
         }
-        return $matches[1] . $matches[2] . $matches[2] . $start . "\n\n" . $content . "\n\n" . $end . $outerStart . $trailing;
+        return $matches[1] . $matches[2] . $matches[2] . $start . "\n\n" . $content . $headingEndInsideContent . "\n\n" . $end . $outerStart . $trailing;
     
     }
 
