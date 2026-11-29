@@ -1,0 +1,16 @@
+{
+ "budget": "exactly four immutable sandbox probe-page cycles granted for the REFCORR72 residue; all four used after the 2026-11-29 00:00 UTC reset",
+ "pages": {
+  "fnb-before": "muse-p-plus2-fnb-before",
+  "fnb-after": "muse-p-plus2-fnb-after",
+  "exact-nofnb": "muse-p-plus2-exact-nofnb",
+  "newline-ladder": "muse-p-plus2-newline-ladder"
+ },
+ "cells": {
+  "fnb-before": "empty [[footnoteblock]] before one U+FFFD numeric collision and a Size atom",
+  "fnb-after": "same empty block after the collision; distinguishes source position from rule-pass allocation",
+  "exact-nofnb": "byte-exact scp-cn-048 source with only the literal [[footnoteblock]] removed",
+  "newline-ladder": "Rate module plus empty Raw and an eight-blank-line run before the collision"
+ },
+ "offline_residue": "live exact control leaks 70 before LN5 and 937 after each <S6m}S collision; snapshot-93 reference leaks 68 and 917 at the same positions"
+}
