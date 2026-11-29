@@ -1,0 +1,9 @@
+{
+ "1111-strike-two-lines": "<p><span style=\"text-decoration: line-through;\">@@<br />\n@@</span></p>",
+ "1104-labeled-link-refused": "<p>[<a href=\"http://x/\">http://x/</a> x@@]</p>",
+ "control-labeled-link": "<p><a href=\"http://x/\">x</a></p>",
+ "control-empty-raw-cancel": "<p>x</p>",
+ "control-existing-strike-raw": "<p><span style=\"text-decoration: line-through;\"><span style=\"white-space: pre-wrap;\">x</span>@@</span>@@&#8212;</p>",
+ "control-plain-strike-at-residue": "<p><span style=\"text-decoration: line-through;\">x</span>@@</p>",
+ "control-bare-empty-owner-not-cancel-owner": "<p><span style=\"text-decoration: line-through;\">x<br />\n<br />\n</span>@@</p>"
+}
