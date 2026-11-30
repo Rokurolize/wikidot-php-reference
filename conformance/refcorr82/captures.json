@@ -1,0 +1,30 @@
+{
+ "1117-target": {
+  "source": "[[div]]\n[[div]][[/div]]\n[[/div]]",
+  "source_sha256": "a889e0040ce8e6c5ad3d7707fd631624b9e7a52fa93075963783b057be94cd14",
+  "html": "",
+  "html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pin_kind": "zero-byte-contribution-absence-claim",
+  "fragment_is_exact_dom_evidence": false,
+  "absence_is_exact_dom_evidence": true,
+  "evidence_caveat": "the frozen live evidence proves absence in the grouped mid-page context; the standalone empty render is the correction target mandated by the brief, not a separate live probe",
+  "page": "muse-probe31o-c",
+  "site": "sigma10-jp-test",
+  "captured_at": "2026-11-30T16:44:27.907Z",
+  "full_outerhtml_sha256": "a944b2e41149306ea53b6836a11a284b920be2ce6e4096e6dcc7f7f4948dcb27",
+  "page_source_sha256": "2ca221fc887edcb87fb58aa32a2b4d0ce4cc09cf25ab17a39125e635d21f0cfd",
+  "page_content_inner_html": "\n                        \n\n<h1 id=\"toc0\"></h1>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></h1>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></h1>\n<div class=\"collapsible-block-content\">\n<h1 id=\"toc0\">x</h1>\n</div>\n</div>\n</div>\n</div>\n</div>\n<p><span>y</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>脚注</span></div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.</span></div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>.</span></div>\n<div class=\"footnote-footer\" id=\"footnote-3\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-3')\">3</a>.</span></div>\n</div>",
+  "page_content_inner_sha256": "fcfce89d147ea7126e5603dcdaa4f24d1efdccf23846682e7bafc440a1b95762",
+  "top_level_children": [
+   "h1#toc0",
+   "div.collapsible-block",
+   "p",
+   "div.footnotes-footer"
+  ],
+  "dom_evidence": "No <div> elements outside collapsible/footnotes-footer in #page-content; no <p> containing [[div]] tokens. Top-level page-content children are: h1#toc0, div.collapsible-block, p(y), div.footnotes-footer.",
+  "valid": true,
+  "stable": null,
+  "saved_source_matches": true,
+  "page_source": "+ [[collapsible]]x\ny[[/collapsible]]\n\n[[div]]\n[[div]][[/div]]\n[[/div]]\n\n[[div class=x]]\n[[footnote]][[/footnote]]\n[[code]]\n[[/div]]\n\n[[div class=x]]\n[[footnote]][[/footnote]]\n[[span]]\n[[/div]]\n\n[[div class=x]]\n[[footnote]][[/footnote]]\n[[footnote]]\n[[/div]]"
+ }
+}

@@ -210,6 +210,44 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             }
         }
 
+        $nestedEmptyOuterEndId = null;
+        $nestedEmptyOuterStartId = null;
+        if ($args === array() && $score === '') {
+            $delim = preg_quote($this->wiki->delim, '/');
+            if (preg_match('/^' . $delim . '(\d+)' . $delim . '$/', trim($content), $pm)) {
+                $endId = intval($pm[1]);
+                $startId = $endId - 1;
+                if (isset($this->wiki->tokens[$endId], $this->wiki->tokens[$startId])
+                    && $this->wiki->tokens[$endId][0] === 'Div'
+                    && $this->wiki->tokens[$startId][0] === 'Div'
+                    && isset($this->wiki->tokens[$endId][1]['type'])
+                    && $this->wiki->tokens[$endId][1]['type'] === 'end'
+                    && isset($this->wiki->tokens[$startId][1]['type'])
+                    && $this->wiki->tokens[$startId][1]['type'] === 'start'
+                    && isset($this->wiki->tokens[$startId][1]['args'])
+                    && $this->wiki->tokens[$startId][1]['args'] === array()
+                    && empty($this->wiki->tokens[$startId][1]['scored'])
+                    && empty($this->wiki->tokens[$endId][1]['scored'])
+                    && isset($matches[6])) {
+                    $openStart = intval($matches[6]);
+                    $startPlaceholder = $this->wiki->delim . $startId . $this->wiki->delim;
+                    $beforeOpen = substr($this->wiki->source, 0, $openStart);
+                    $outerStartPos = strrpos($beforeOpen, $startPlaceholder);
+                    if ($outerStartPos !== false) {
+                        $insideBefore = substr(
+                            $this->wiki->source,
+                            $outerStartPos + strlen($startPlaceholder),
+                            $openStart - ($outerStartPos + strlen($startPlaceholder))
+                        );
+                        if (trim($insideBefore) === '') {
+                            $nestedEmptyOuterEndId = $endId;
+                            $nestedEmptyOuterStartId = $startId;
+                        }
+                    }
+                }
+            }
+        }
+
         // REFCORR2 correction C-STAGE2-2: an empty div whose head
         // carries no effective attribute is suppressed on live, but
         // the suppressed pair still counts as a block boundary for
@@ -222,7 +260,8 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // paragraph. The pair is now claimed with a 'vanished' flag
         // and the renderer suppresses the tags instead. Record:
         // conformance-refphp/contain/CORRECTION-CSTAGE2-2.md.
-        $vanished = ($args === array()) && trim($content) === '';
+        $vanished = (($args === array()) && trim($content) === '')
+            || $nestedEmptyOuterEndId !== null;
 
         $startOpts = array('args' => $args, 'type' => 'start');
         $endOpts = array('type' => 'end');
@@ -237,6 +276,11 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
 
         $start = $this->wiki->addToken($this->rule, $startOpts);
         $end = $this->wiki->addToken($this->rule, $endOpts);
+
+        if ($nestedEmptyOuterEndId !== null) {
+            $this->wiki->tokens[$nestedEmptyOuterStartId][1]['vanished'] = true;
+            $this->wiki->tokens[$nestedEmptyOuterEndId][1]['vanished'] = true;
+        }
 
         if ($score !== '') {
             $body = ltrim($content, "\r\n");
@@ -366,6 +410,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 && preg_match('/\[\[\/(?:ul|ol)\]\]\s*$/i', substr($src, 0, $openEv['start'])) === 1) {
                 $matches[5] = true;
             }
+            $matches[6] = $openEv['start'];
             $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);
             $out .= $this->process($matches);
             $lastCopied = $closeEv['end'];
