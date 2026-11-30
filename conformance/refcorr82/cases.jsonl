@@ -1,0 +1,13 @@
+{"id": "1117-target", "source": "[[div]]\n[[div]][[/div]]\n[[/div]]", "source_sha256": "a889e0040ce8e6c5ad3d7707fd631624b9e7a52fa93075963783b057be94cd14"}
+{"id": "1117-between-paragraphs", "source": "before\n\n[[div]]\n[[div]][[/div]]\n[[/div]]\n\nafter", "source_sha256": "387e358edd9c798754f3a6960992fb45d9da9844a6924a158e2dc0b9e06cae0d"}
+{"id": "control-single-one-line", "source": "[[div]][[/div]]", "source_sha256": "d4b3cb4123131fba3b0709a2d42b62117bd933351c0ef555a9eba5d5effdc675"}
+{"id": "control-text-siblings-inline", "source": "x[[div]][[/div]]y", "source_sha256": "51446aabed67b515ed30fc49286dc07d86c9633c05ccb7cf19f9ff4ec16d72f4"}
+{"id": "control-text-siblings-lines", "source": "x\n[[div]][[/div]]\ny", "source_sha256": "e64cdf83382a9d90df151bdd49f6975f1bc07d18ea04b81b91e2ec57e3c066fe"}
+{"id": "control-nonempty-nested", "source": "[[div]]\n[[div]]x[[/div]]\n[[/div]]", "source_sha256": "c94180047b10b595356ddf1f39f214cf05a54c7207c7b811ef4f3bf97fa72076"}
+{"id": "control-nonempty-nested-balanced", "source": "[[div]]\n[[div]]\nx\n[[/div]]\n[[/div]]", "source_sha256": "207bb4aa43b95ee4846a09997ad100f5a5c383423764a21bfc5ab97dae50c353"}
+{"id": "control-empty-class", "source": "[[div class=\"x\"]]\n[[/div]]", "source_sha256": "fb16d5fa1eafae3a726e63e29bb44237d75d0bb61ea6ae9f1edb14d25b8e8815"}
+{"id": "control-outer-class", "source": "[[div class=\"x\"]]\n[[div]][[/div]]\n[[/div]]", "source_sha256": "e3b3dba217854fb3774700d95e6b25ec33f418d21fec812922506f0666047eda"}
+{"id": "control-outer-text", "source": "[[div]]\nA[[div]][[/div]]\n[[/div]]", "source_sha256": "c124450b2561462981f8b9e61d670d6f7eecd86dc024f8759bc12b1c9e6b73e3"}
+{"id": "control-valid-nested-empty", "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]", "source_sha256": "4e9511a36fed739bfcd73bcab4ba8b2baa88c536736d9e69e49d6b9a36f5dee5"}
+{"id": "control-valid-empty", "source": "[[div]]\n[[/div]]", "source_sha256": "614b8b11c32e22b7ec242286d71e47b0d70198b67f5b6c54cd701c16e6a07423"}
+{"id": "variation-target-blank", "source": "[[div]]\n\n[[div]][[/div]]\n\n[[/div]]", "source_sha256": "2b427d766aa1651e7d77f9f4668219ff8765a9765790859516f34139f6f31e23"}
