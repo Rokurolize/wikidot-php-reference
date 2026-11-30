@@ -1,0 +1,8 @@
+{"id": "1092", "output": "<p><span style=\"white-space: pre-wrap;\">x</span>@@&#171;&#187;@@</p>"}
+{"id": "1098", "output": "<p>&#171;&#187;@@</p>"}
+{"id": "1101-b", "output": "<p>@@@&#171;&#187;@</p>"}
+{"id": "1101-a", "output": "<p><span style=\"white-space: pre-wrap;\">&lt;&gt;</span>@</p>"}
+{"id": "variation-unowned-run2", "output": "<p>@@&#171;&#187;@</p>"}
+{"id": "variation-unowned-run3", "output": "<p>@@@&#171;&#187;@</p>"}
+{"id": "variation-unowned-run4", "output": "<p>&#171;&#187;@</p>"}
+{"id": "variation-close4-angle", "output": "<p><span style=\"white-space: pre-wrap;\">x</span>@@&lt;z&gt;@</p>"}

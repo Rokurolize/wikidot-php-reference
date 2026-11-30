@@ -1,0 +1,20 @@
+{
+ "1092": "<p><span style=\"white-space: pre-wrap;\">x</span>@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span>@</p>",
+ "1098": "<p>@@@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span>@</p>",
+ "1101-b": "<p>@@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span></p>",
+ "1101-a": "<p><span style=\"white-space: pre-wrap;\">&lt;&gt;</span>@</p>",
+ "g2-1094": "<p>&lt;b&gt;<span style=\"white-space: pre-wrap;\">x</span>&lt;/b&gt;</p>",
+ "g2-1105": "<p>&lt;br&gt;x@@</p>",
+ "control-doubleat-outside": "<p><span style=\"white-space: pre-wrap;\">foo&#32;@&lt;x&gt;@&#32;bar</span></p>",
+ "control-at4-inside": "<p><span style=\"white-space: pre-wrap;\">@@@@</span></p>",
+ "control-refcorr37-surplus": "<p><span style=\"white-space: pre-wrap;\">x</span><span style=\"white-space: pre-wrap;\">&nbsp;</span></p>",
+ "control-raw-adjacent": "<p><span style=\"white-space: pre-wrap;\">one</span>@@two@@</p>",
+ "control-cancel-no-angle": "<p>x@@</p>",
+ "control-valid-run2-overlap": "<p><span style=\"white-space: pre-wrap;\">&lt;&lt;&gt;&gt;</span></p>",
+ "control-valid-run3-overlap": "<p><span style=\"white-space: pre-wrap;\">@&lt;&lt;&gt;&gt;</span></p>",
+ "control-incomplete-angle": "<p>&#171;&gt;</p>",
+ "variation-unowned-run2": "<p>@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span></p>",
+ "variation-unowned-run3": "<p>@@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span></p>",
+ "variation-unowned-run4": "<p>@@@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span></p>",
+ "variation-close4-angle": "<p><span style=\"white-space: pre-wrap;\">x</span>@<span style=\"white-space: pre-wrap;\">z</span></p>"
+}
