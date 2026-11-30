@@ -74,6 +74,24 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             $j = $i;
             while ($j < $n && $src[$j] === '@') $j++;
             $run = $j - $i;
+            // REFCORR81: when a completable angle raw is glued to the end of
+            // an unowned @ run, live pairs the run's final @ with the angle
+            // opener before applying double-@@ run arithmetic. Runs of four or
+            // more are cancellation residue rather than ordinary @@ openers;
+            // shorter runs are unowned here only when no syntactically valid
+            // @@ closer owns them.
+            // The preceding bytes are ordinary literal @ residue (@@@@<<>>@@
+            // renders three literal @ before the angle Raw span). This is an
+            // overlap rule only: an earlier @@ opener still owns an angle
+            // opener inside its body.
+            if ($this->completeAngleRawAt($src, $n, $j - 1)) {
+                if ($run >= 4 || !$this->ordinaryDoubleRawCloserExists($src, $n, $j)) {
+                    $out .= str_repeat('@', $run - 1);
+                    $i = $j - 1;
+                    $atRawBoundary = true;
+                    continue;
+                }
+            }
             if ($run > 2) {
                 // A run of four or more @ with no closer on its own line is
                 // itself the whole construct (ftml's meta-raw special cases).
@@ -230,6 +248,16 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // @ after the later closer, exactly as live (C-R5C-S1-2).
                 $text = ($lead === 1 ? '@' : '') . $body;
                 $out .= $this->wiki->addToken($this->rule, array('text' => $text), false, substr($src, $i, $k - $i));
+                // REFCORR81: the last byte of a multi-@ surplus close is a
+                // token boundary too. If it opens a complete angle raw, only
+                // the earlier surplus bytes are literal; the final byte is
+                // scanned as the angle opener (@@x@@@@<<>>@@).
+                if ($this->completeAngleRawAt($src, $n, $k - 1)) {
+                    $out .= str_repeat('@', $trail - 1);
+                    $i = $k - 1;
+                    $atRawBoundary = true;
+                    continue;
+                }
                 $out .= str_repeat('@', $trail);
             } else {
                 $text = ($lead === 1 ? '@' : '') . $body;
@@ -272,6 +300,39 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     private function surplusCloser($closeRun) {
         $c = $closeRun;
         return $c <= 3 ? $c : max(0, $c - 4);
+    }
+
+    // REFCORR81: whether an opener run starting before offset $bodyStart is
+    // owned as an ordinary double-@@ raw by its first later @@. This mirrors
+    // the scanner's same-line body rule and its one-trailing-newline cross-line
+    // close; it is used only to decide whether the overlapped final @ is still
+    // unowned residue when an angle opener follows the run.
+    private function ordinaryDoubleRawCloserExists($src, $n, $bodyStart) {
+        $close = strpos($src, '@@', $bodyStart);
+        if ($close === false) {
+            return false;
+        }
+        $nl = strpos($src, "\n", $bodyStart);
+        if ($nl === false || $close < $nl) {
+            return true;
+        }
+        $body = substr($src, $bodyStart, $close - $bodyStart);
+        return substr($body, -1) === "\n" && substr_count($body, "\n") === 1;
+    }
+
+    // REFCORR81: whether position $at is the opening @ of an angle raw whose
+    // >@ close occurs on the same line. The scanner uses byte positions rather
+    // than emitted text so a residue byte can be handed back once as an opener.
+    private function completeAngleRawAt($src, $n, $at) {
+        if ($at < 0 || $at + 1 >= $n || $src[$at] !== '@' || $src[$at + 1] !== '<') {
+            return false;
+        }
+        $close = strpos($src, '>@', $at + 2);
+        if ($close === false) {
+            return false;
+        }
+        $nl = strpos($src, "\n", $at + 2);
+        return $nl === false || $close < $nl;
     }
 }
 

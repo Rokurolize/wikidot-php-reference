@@ -1,0 +1,18 @@
+{"id": "1092", "source": "@@x@@@@<<>>@@", "source_sha256": "0dd9dc085c1754c38779139f89f590cd8d8a59a4ccf93c8341a6b58f965ea372", "pin_kind": "correction"}
+{"id": "1098", "source": "@@@@<<>>@@", "source_sha256": "8f7e8776cff66d029c5bea08685db1d14a88bb2cd2140db8849341c9d23f4217", "pin_kind": "correction"}
+{"id": "1101-b", "source": "@@@<<>>@", "source_sha256": "e7fa3075212c6345d38ae497e7c71f5d5bf87845190fd656c1f6183cc91f8169", "pin_kind": "correction"}
+{"id": "1101-a", "source": "@<<>>@@", "source_sha256": "54733599ba9cb8ed4d472734ded70f9c500ddbc9ed3acd032dea4807824e058a", "pin_kind": "measurement-closure"}
+{"id": "g2-1094", "source": "<b>@@x@@</b>", "source_sha256": "2e757a0a3746496c93dc5900062d97138716098c5ca6e435f2fb0e742267fb37", "pin_kind": "live-backed-nonregression-control"}
+{"id": "g2-1105", "source": "<br>@@@@x@@", "source_sha256": "f728a212a5bf27dfed8a891e2cd9394a5c370f793b91775c8a21db29e7c43b33", "pin_kind": "live-backed-nonregression-control"}
+{"id": "control-doubleat-outside", "source": "@@foo @<x>@ bar@@", "source_sha256": "91008f98ff64b51f7f387c50783c18261b937364c25f0b06eb3f59c353d96328", "pin_kind": "scope-control"}
+{"id": "control-at4-inside", "source": "@<@@@@>@", "source_sha256": "ec647b030782b38a0e84f3e5ffdfff9fb4f8b3655dfb7e75ac6ceb0181620b88", "pin_kind": "scope-control"}
+{"id": "control-refcorr37-surplus", "source": "@@x@@@<&nbsp;>@", "source_sha256": "cb430c49ab325d60a186e40e98aa620294a4fffe11214d115a1f66cbe260d124", "pin_kind": "scope-control"}
+{"id": "control-raw-adjacent", "source": "@@one@@@@two@@", "source_sha256": "abc8b71f35ce63ba734683131df9759dd39a7a3cd596e7dbc17997363f9dfe56", "pin_kind": "scope-control"}
+{"id": "control-cancel-no-angle", "source": "@@@@x@@", "source_sha256": "4dde3358f675aa9510710a25430c9eaf961dcffc3c5d5dfe597a4b2058869a24", "pin_kind": "scope-control"}
+{"id": "control-valid-run2-overlap", "source": "@@<<>>@@", "source_sha256": "0c08dc16601f7399e581eea854ea606b773bd7a753d04ca41a76fc963f865b47", "pin_kind": "scope-control"}
+{"id": "control-valid-run3-overlap", "source": "@@@<<>>@@", "source_sha256": "a4a489113744143223ea046b0e4978b7f5ab7a907e5ebbc33bd43b362ee53741", "pin_kind": "scope-control"}
+{"id": "control-incomplete-angle", "source": "@@@@<<>", "source_sha256": "7adc5c3070432bd6c124bb360c649fd47d1dbd41eeec4bde76b2ddb44ef19b54", "pin_kind": "scope-control"}
+{"id": "variation-unowned-run2", "source": "@@<<>>@", "source_sha256": "d37e7428336d93705009442f487dd8ea348af64f390a0e2990dbf8789855cc37", "pin_kind": "local-mechanism-variation"}
+{"id": "variation-unowned-run3", "source": "@@@<<>>@", "source_sha256": "e7fa3075212c6345d38ae497e7c71f5d5bf87845190fd656c1f6183cc91f8169", "pin_kind": "local-mechanism-variation"}
+{"id": "variation-unowned-run4", "source": "@@@@<<>>@", "source_sha256": "7f2159291c2b62ca6393cbc9638f3eed919001c3fbe891a28ae75b143ac5939e", "pin_kind": "local-mechanism-variation"}
+{"id": "variation-close4-angle", "source": "@@x@@@@<z>@", "source_sha256": "63b16c87a0e72ca37fde0b10df584b3e2e52a26ceee8bab117ad01c7a7a39f28", "pin_kind": "local-mechanism-variation"}
