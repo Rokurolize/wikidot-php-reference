@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the REFCORR76 heading-wrapper collapsible ownership pins."""
+"""Verify the amended REFCORR76 heading-collapsible ownership pins."""
 import hashlib
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -32,15 +31,13 @@ def run_batch(mode, cases):
     return got
 
 
-def normalize_li_span_question(render):
-    return re.sub(r'<li><span>([^<>]*)</span></li>', r'<li>\1</li>', render)
-
-
 def collapsible_content(render):
-    match = re.search(
-        r'<div class="collapsible-block-content">\n(.*?)\n</div>',
-        render, flags=re.S)
-    return '' if not match else match.group(1)
+    start = render.find('<div class="collapsible-block-content">')
+    if start < 0:
+        return None
+    start += len('<div class="collapsible-block-content">\n')
+    end = render.find('\n</div>', start)
+    return None if end < 0 else render[start:end]
 
 
 def token_rows(raw):
@@ -54,64 +51,74 @@ def main():
     renders = {cid: value.rstrip('\n') for cid, value in run_batch('render', cases).items()}
     tokens = run_batch('tokens', cases)
 
-    byte_fail = []
-    for cid, want in expected.items():
-        if normalize_li_span_question(renders.get(cid, '')) != want:
-            byte_fail.append(cid)
+    byte_fail = [cid for cid, want in expected.items() if renders.get(cid, '') != want]
 
+    cap = captures[PRIMARY]
     capture_fail = []
-    for cid, cap in captures.items():
-        if hashlib.sha256(cap['source'].encode()).hexdigest() != cap['source_sha256']:
-            capture_fail.append(cid + ':source-sha')
-        if not (cap['valid'] and cap['saved_source_matches']):
-            capture_fail.append(cid + ':validity')
-        if 'no raw outerHTML' not in cap['evidence_type']:
-            capture_fail.append(cid + ':evidence-type')
-        if 'unobserved' not in cap['unobserved_caveat'] or 'not pinned' not in cap['unobserved_caveat']:
-            capture_fail.append(cid + ':li-span-caveat')
+    if hashlib.sha256(cap['source'].encode()).hexdigest() != cap['source_sha256']:
+        capture_fail.append('source-sha')
+    if not (cap['valid'] and cap['saved_source_matches']):
+        capture_fail.append('validity')
+    if 'no raw outerHTML' not in cap['original_evidence_type']:
+        capture_fail.append('original-evidence-type')
+    if 'unobserved' not in cap['original_unobserved_caveat'] or 'not pinned' not in cap['original_unobserved_caveat']:
+        capture_fail.append('original-caveat-quote')
+    if not cap['caveat_status'].startswith('retired:'):
+        capture_fail.append('caveat-not-retired')
+    if hashlib.sha256(cap['followup_live_fragment'].encode()).hexdigest() != cap['followup_live_fragment_sha256']:
+        capture_fail.append('followup-fragment-self-sha')
+    for key, pathkey in (
+        ('followup_full_html_sha256', 'followup_html_path'),
+        ('followup_page_source_sha256', 'followup_page_source_path'),
+        ('followup_evidence_record_sha256', 'followup_evidence_record_path'),
+        ('followup_captures_sha256', 'followup_captures_path'),
+    ):
+        path = Path(cap[pathkey])
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != cap[key]:
+            capture_fail.append(key)
+    if cap['snapshot95_reference_sha256'] != cap['followup_live_fragment_sha256']:
+        capture_fail.append('snapshot95-not-live-fragment-sha')
 
     shape_fail = []
     primary = renders.get(PRIMARY, '')
-    content = collapsible_content(primary)
-    if 'x' not in content:
-        shape_fail.append('1008:x-not-inside-collapsible-content')
-    outside_before_list = primary[:primary.find('<ul>') if '<ul>' in primary else len(primary)]
-    if '<p><span>x</span></p>' in outside_before_list:
-        shape_fail.append('1008:x-sibling-paragraph-remains')
-    if not ('</div>\n<ul>' in primary or '</div>\r\n<ul>' in primary):
-        shape_fail.append('1008:list-not-after-collapsible')
-    if not re.search(r'<ul>\s*<li>(?:<span>)?i(?:</span>)?</li>\s*</ul>', primary):
-        shape_fail.append('1008:list-item-i-missing')
+    if primary != cap['followup_live_fragment']:
+        shape_fail.append('1008:not-exact-frozen-live-fragment')
+    if '<li>i</li>' not in primary or '<li><span>i</span></li>' in primary:
+        shape_fail.append('1008:list-item-not-bare')
+    if '<p><span>x</span></p>' not in primary:
+        shape_fail.append('1008:x-outside-paragraph-missing')
+    if collapsible_content(primary) != '<h1 id="toc0"></h1>':
+        shape_fail.append('1008:collapsible-content-not-empty-heading')
+    if '<h1 id="toc0">x</h1>' in primary:
+        shape_fail.append('1008:x-inside-content-heading')
 
-    plain_content = collapsible_content(renders.get('control-plain-follower', ''))
-    if 'x' in plain_content or '<p><span>x</span></p>' not in renders.get('control-plain-follower', ''):
-        shape_fail.append('control-plain-follower:established-outside-ownership-lost')
+    plain = renders.get('control-plain-follower', '')
+    if '<p><span>x</span></p>' not in plain or '<p>next</p>' not in plain:
+        shape_fail.append('control-plain-follower:outside-ownership-lost')
     multi_content = collapsible_content(renders.get('control-multiline-heading', ''))
-    if '<h1 id="toc0">line1</h1>' not in multi_content:
+    if multi_content is None or '<h1 id="toc0">line1</h1>' not in multi_content:
         shape_fail.append('control-multiline-heading:established-inside-ownership-lost')
 
     mechanism_fail = []
     primary_tokens = token_rows(tokens[PRIMARY])
-    plain_tokens = token_rows(tokens['control-plain-follower'])
     primary_heading_ends = [tok[1] for tok in primary_tokens
                             if tok[0] == 'Heading' and tok[1].get('type') == 'end']
-    if len(primary_heading_ends) != 1 or not primary_heading_ends[0].get('collapsible_crossing'):
-        mechanism_fail.append('1008:heading-end-not-marked-crossing')
-    if any(tok[0] == 'Paragraph' for tok in primary_tokens):
-        mechanism_fail.append('1008:paragraph-token-wraps-owned-body')
-    plain_heading_ends = [tok[1] for tok in plain_tokens
+    if len(primary_heading_ends) != 1 or primary_heading_ends[0].get('collapsible_crossing'):
+        mechanism_fail.append('1008:heading-end-crossing-survives')
+    if sum(1 for tok in primary_tokens if tok[0] == 'Paragraph' and tok[1].get('type') == 'start') != 1:
+        mechanism_fail.append('1008:outside-body-paragraph-token-missing')
+    multi_tokens = token_rows(tokens['control-multiline-heading'])
+    multi_heading_ends = [tok[1] for tok in multi_tokens
                           if tok[0] == 'Heading' and tok[1].get('type') == 'end']
-    if len(plain_heading_ends) != 1 or plain_heading_ends[0].get('collapsible_crossing'):
-        mechanism_fail.append('control-plain-follower:crossing-leak')
-    if sum(1 for tok in plain_tokens if tok[0] == 'Paragraph' and tok[1].get('type') == 'start') != 2:
-        mechanism_fail.append('control-plain-follower:paragraph-control-lost')
+    if len(multi_heading_ends) != 1 or not multi_heading_ends[0].get('collapsible_crossing'):
+        mechanism_fail.append('control-multiline-heading:established-crossing-lost')
 
-    print('REFCORR76 findings: 1 heading-wrapper collapsible ownership correction + 2 controls')
-    print('  normalized exact render pins:       %d/%d failures=%s' % (len(expected) - len(byte_fail), len(expected), byte_fail))
-    print('  frozen evidence/source SHA:         %d/%d failures=%s' % (len(captures) - len(capture_fail), len(captures), capture_fail))
-    print('  live-observed ownership fidelity:   %s failures=%s' % ('pass' if not shape_fail else 'fail', shape_fail))
-    print('  heading-end ownership mechanism:    %s failures=%s' % ('pass' if not mechanism_fail else 'fail', mechanism_fail))
-    print('  li span wrapper: unobserved; verifier normalizes that question and does not pin it')
+    print('REFCORR76 amended pins: finding 1008 exact raw-live settlement + 2 controls')
+    print('  exact render pins:                %d/%d failures=%s' % (len(expected) - len(byte_fail), len(expected), byte_fail))
+    print('  frozen evidence/source SHA:       %s failures=%s' % ('pass' if not capture_fail else 'fail', capture_fail))
+    print('  live-observed byte fidelity:      %s failures=%s' % ('pass' if not shape_fail else 'fail', shape_fail))
+    print('  heading-end ownership mechanism:  %s failures=%s' % ('pass' if not mechanism_fail else 'fail', mechanism_fail))
+    print('  li span caveat:                   retired; the exact bare-li bytes are pinned and no normalizer remains')
     if byte_fail or capture_fail or shape_fail or mechanism_fail:
         sys.exit(1)
 

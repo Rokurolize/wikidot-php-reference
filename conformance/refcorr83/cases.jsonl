@@ -1,0 +1,5 @@
+{"id": "1008-heading-collapsible-list-follower", "source": "+ [[collapsible]]x[[/collapsible]]\n* i", "source_sha256": "2ac3eed78e0778c2422fdcb6f14266d3ca6907e487ffa016541fc07156ea4e57"}
+{"id": "variation-ordered-list-follower", "source": "+ [[collapsible]]x[[/collapsible]]\n# i", "source_sha256": "b4b00ec2c6f1f8a144623ac98e753cf7c1088a7767d3c5831c6c8a8e7857036c"}
+{"id": "control-plain-follower", "source": "+ [[collapsible]]x[[/collapsible]]\nnext", "source_sha256": "efd34f0f50040c3053a84ad6bfe2e4137f6dadeaa05be35ac0574902a3a2ec5a"}
+{"id": "control-multiline-heading", "source": "+ [[collapsible]]line1\nline2[[/collapsible]]", "source_sha256": "f8c0acc362c7bf997dfda1f8a05961bf636add1897d67b825e7b0ecf9fa99757"}
+{"id": "control-no-heading-list-follower", "source": "[[collapsible]]x[[/collapsible]]\n* i", "source_sha256": "0689f72b65c3d79eccce465a7672a27464aa1130ffa8c7f45daabbce0576acb9"}
