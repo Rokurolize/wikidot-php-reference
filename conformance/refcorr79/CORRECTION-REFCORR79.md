@@ -134,3 +134,7 @@ REFCORR79: 4 visible-reading closures; zero parser corrections; 5 empty-element 
 Because this round changes no parser or renderer behavior, it can cause no
 correction-induced corpus movement. The full verifier sweep, frozen gates, and
 corpus audit evidence are recorded in the lane RESULT.md for completeness.
+
+## REFCORR84 supersession addendum
+
+REFCORR79 correctly recorded findings 968, 970, and 1041 as API-unsettled at that time. The later PROBE-ELEM raw served-HTML pass settled all three, and `conformance/refcorr84/` now carries their exact correction pins. Their rows in `open-remainders.json` are retained under `superseded_empty_element_questions` for provenance. The 974/1153 rows are not reclassified here because those later measurement closures are outside this lane; this is a status update for the three corrected findings only, not a claim that REFCORR79 had raw-HTML evidence.

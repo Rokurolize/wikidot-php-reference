@@ -1,0 +1,67 @@
+{"id": "968-target", "output": "<div></div>"}
+{"id": "970-target", "output": "<div><p></p>\n\n</div>"}
+{"id": "1041-target", "output": "<p>x<span></span></p>"}
+{"id": "variation-968-between-paragraphs", "output": "<p>before</p>\n\n<div></div><p>after</p>"}
+{"id": "variation-970-between-paragraphs", "output": "<p>before</p>\n\n<div><p></p>\n\n</div><p>after</p>"}
+{"id": "variation-1041-triple-nested", "output": "<p>x<span><span></span></span></p>"}
+{"id": "variation-rawpair-unattributed-div", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-size-unattributed-div", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-a2-scored-inner-emptydiv", "output": "<div></div>"}
+{"id": "variation-div-inner-emptyspan", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-emptyspan-ws", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-attributed-ws-span", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-comment-indent", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-emptystrong", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-emptyemphasis", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-emptyunderline", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-emptysup", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-emptysub", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-wssize", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-div-inner-padded-tt", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-span-inner-attributed-ws-span", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-plain-wsspan", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-emptysize", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-wssize", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-emptyraw", "output": "<p>x <span></span></p>"}
+{"id": "variation-span-inner-emptytt", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-padded-tt", "output": "<p>x <span></span></p>"}
+{"id": "variation-span-inner-emptystrong", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-emptyemphasis", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-emptyunderline", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-emptysup", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-emptysub", "output": "<p>x<span></span></p>"}
+{"id": "variation-div-inner-emptyraw4", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-span-inner-emptyraw4", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-crossline-emptyraw", "output": "<p>x <span></span></p>"}
+{"id": "variation-div-inner-angle-emptyraw", "output": "<div><p></p>\n\n</div>"}
+{"id": "variation-span-inner-angle-emptyraw", "output": "<p>x<span></span></p>"}
+{"id": "variation-span-inner-plain-emptydiv", "output": "x<span></span>"}
+{"id": "variation-span-inner-scored-emptydiv", "output": "x<span></span>"}
+{"id": "control-nonempty-div", "output": "<div><p>hello</p>\n\n</div>"}
+{"id": "control-nonempty-nested-div", "output": "<div><div><p>x</p>\n\n</div></div>"}
+{"id": "control-attributed-outer-nested-empty-div", "output": "<div class=\"x\"></div>"}
+{"id": "control-tt-empty-paragraph-root", "output": "<p></p>"}
+{"id": "control-970-attributed-div", "output": "<div class=\"x\"><p></p>\n\n</div>"}
+{"id": "control-rawpair-attributed-div", "output": "<div class=\"x\"><p></p>\n\n</div>"}
+{"id": "control-size-attributed-div", "output": "<div class=\"x\"><p></p>\n\n</div>"}
+{"id": "control-spans-nested-text", "output": "<p>x<span><span>y</span></span></p>"}
+{"id": "control-1041-attributed-span", "output": "<p>x<span class=\"x\"></span></p>"}
+{"id": "control-empty-span-solo", "output": "<p>x</p>"}
+{"id": "control-centred-empty-span", "output": "<p style=\"text-align: center;\"></p>"}
+{"id": "control-refcorr82-stranded", "output": ""}
+{"id": "control-scored-outer-nested-empty-boundary", "output": "<div></div>"}
+{"id": "control-module-body-balanced-empty", "output": "þmodule \"CSS\" +module_body%3D%22%255B%255Bdiv%255D%255D%250A%255B%255Bdiv%255D%255D%250A%255B%255B%252Fdiv%255D%255D%250A%255B%255B%252Fdiv%255D%255D%22 þ"}
+{"id": "control-visible-text-div-tt", "output": "<div><p>x</p>\n\n</div>"}
+{"id": "control-visible-text-span-nested-empty", "output": "<p>x<span>y</span></p>"}
+{"id": "control-div-inner-attributed-emptydiv", "output": "<div><div class=\"x\"></div></div>"}
+{"id": "control-div-inner-attributed-emptyspan", "output": "<div><p><span class=\"x\"></span></p>\n\n</div>"}
+{"id": "control-span-inner-attributed-emptyspan", "output": "<p>x<span><span class=\"x\"></span></span></p>"}
+{"id": "control-div-inner-emptystrike-visible", "output": "<div><hr />\n</div>"}
+{"id": "control-span-inner-emptystrike-visible", "output": "<p>x<span>&#8212;&#8212;</span></p>"}
+{"id": "control-div-inner-literal-color", "output": "<div><p>##red|##</p>\n\n</div>"}
+{"id": "control-span-inner-literal-color", "output": "<p>x<span>##red|##</span></p>"}
+{"id": "control-div-inner-padded-strong-literal", "output": "<div><p>** **</p>\n\n</div>"}
+{"id": "control-span-inner-padded-strong-literal", "output": "<p>x<span>** **</span></p>"}
+{"id": "control-size-outer-emptyspan", "output": "<p>x<span style=\"font-size:large;\"></span></p>"}
+{"id": "control-span-inner-comment-linebreaks", "output": "<p>x<span><br />\n<br />\n</span></p>"}
+{"id": "control-div-inner-empty-divalign", "output": "<div><div style=\"text-align: center;\"></div></div>"}

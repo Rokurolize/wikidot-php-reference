@@ -26,9 +26,9 @@ CONTROLS = [
     'control-empty-class',
     'control-outer-class',
     'control-outer-text',
-    'control-valid-nested-empty',
     'control-valid-empty',
 ]
+SUPERSEDED = ['control-valid-nested-empty']
 BEFORE_SHA256 = '4b8a082eb64754da99fce8f487b17c2da3c8bf5d6dccad1b1d2433fd864859b1'
 FULL_OUTERHTML_SHA256 = 'a944b2e41149306ea53b6836a11a284b920be2ce6e4096e6dcc7f7f4948dcb27'
 PAGE_CONTENT_SHA256 = 'fcfce89d147ea7126e5603dcdaa4f24d1efdccf23846682e7bafc440a1b95762'
@@ -197,6 +197,7 @@ def main():
     correction_fail = [cid for cid in CORRECTIONS if baseline_raw.get(cid) == got_raw.get(cid)]
     variation_fail = [cid for cid in VARIATIONS if baseline_raw.get(cid) == got_raw.get(cid)]
     control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
+    superseded_byte_fail = [cid for cid in SUPERSEDED if got.get(cid) != '']
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
 
@@ -211,10 +212,11 @@ def main():
     valid_nested = div_tokens(tokens['control-valid-nested-empty'])
     if [opts.get('type') for _tid, opts in valid_nested] != ['start', 'end', 'start', 'end']:
         mechanism_fail.append('valid-nested-token-type-order')
-    if opts_vanished(valid_nested[0]) or opts_vanished(valid_nested[1]):
-        mechanism_fail.append('valid-nested-outer-vanished')
-    if not opts_vanished(valid_nested[2]) or not opts_vanished(valid_nested[3]):
-        mechanism_fail.append('valid-nested-inner-not-vanished')
+    # REFCORR84 superseded this neighbouring control: the balanced
+    # nested-empty shape is itself live-empty, so the final Tighten pass
+    # now vanishes the outer pair as well as the inner pair.
+    if any(not opts.get('vanished') for _tid, opts in valid_nested):
+        mechanism_fail.append('valid-nested-not-all-vanished-after-refcorr84')
     outer_text = div_tokens(tokens['control-outer-text'])
     if any(opts.get('vanished') for _tid, opts in outer_text):
         mechanism_fail.append('text-bearing-outer-vanished')
@@ -230,7 +232,7 @@ def main():
                           cwd=ROOT, capture_output=True)
     before_tag_ok = proc.returncode == 0 and proc.stdout == before
 
-    print('REFCORR82 pins: 1 live-backed zero-byte correction + 2 mechanism variations + 10 nonregression controls')
+    print('REFCORR82 pins: 1 live-backed zero-byte correction + 2 mechanism variations + 9 nonregression controls + 1 superseded neighbour')
     print('  source hash pins:              %d/%d failures=%s' % (len(cases) - len(source_fail), len(cases), source_fail))
     print('  expected-render byte pins:     %d/%d failures=%s' % (len(expected) - len(byte_fail), len(expected), byte_fail))
     print('  frozen capture validity/SHA:   %s failures=%s' % ('pass' if not capture_fail else 'fail', capture_fail))
@@ -241,6 +243,7 @@ def main():
     print('  correction movement:           %d/%d failures=%s' % (len(CORRECTIONS) - len(correction_fail), len(CORRECTIONS), correction_fail))
     print('  mechanism variation movement:  %d/%d failures=%s' % (len(VARIATIONS) - len(variation_fail), len(VARIATIONS), variation_fail))
     print('  control byte identity:         %d/%d failures=%s' % (len(CONTROLS) - len(control_identity_fail), len(CONTROLS), control_identity_fail))
+    print('  superseded neighbour empty:    %s failures=%s' % ('pass' if not superseded_byte_fail else 'fail', superseded_byte_fail))
     print('  before-render replay pins:     %d/%d failures=%s' % (len(before_rows) - len(before_replay_fail), len(before_rows), before_replay_fail))
     print('  after-render record pins:      %d/%d failures=%s' % (len(after_rows) - len(after_record_fail), len(after_rows), after_record_fail))
     print('  token mechanism pins:          %s failures=%s' % ('pass' if not mechanism_fail else 'fail', mechanism_fail))
@@ -248,7 +251,7 @@ def main():
     print('  evidence caveat:               live absence is mid-page grouped evidence; standalone empty render is the mandated correction target, not a separate live probe')
     if (source_fail or byte_fail or capture_fail or absence_fail or live_absence_fail or canonical_fail
             or canonical_sanity_fail or correction_fail or variation_fail or control_identity_fail
-            or before_replay_fail or after_record_fail or mechanism_fail or not before_sha_ok or not before_tag_ok):
+            or before_replay_fail or after_record_fail or mechanism_fail or superseded_byte_fail or not before_sha_ok or not before_tag_ok):
         sys.exit(1)
 
 

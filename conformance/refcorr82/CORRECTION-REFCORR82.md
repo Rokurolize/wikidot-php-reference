@@ -59,3 +59,7 @@ After the focused pins passed, the full tree verifier sweep passed 57/57 verifie
 ## Older empty-element family
 
 This correction intentionally does not settle findings 968, 970, 974, 1041, or 1153. Its only bearing is negative and specific to 968: the balanced nested-empty shape `[[div]]\n[[div]]\n[[/div]]\n[[/div]]` remains byte-identical at `<div></div>` because the mechanism requires a stranded end placeholder produced by the malformed one-line inner shape. It does not propagate ordinary vanished-inner emptiness outward, so it neither pins nor corrects the older open family.
+
+## REFCORR84 supersession addendum
+
+The final paragraph above was correct when REFCORR82 landed: the malformed stranded-end mechanism did not itself propagate ordinary vanished-inner emptiness outward. PROBE-ELEM later positively settled finding 968: the balanced nested-empty shape is live-empty too. REFCORR84 therefore adds a final Tighten-stream propagation pass, and `control-valid-nested-empty` now renders zero bytes rather than `<div></div>`. That case is retained as a superseded neighbour in the REFCORR82 verifier, while the nine remaining controls still test the narrowness of the original stranded-end guard. This addendum does not weaken or alter the 1117 correction itself.

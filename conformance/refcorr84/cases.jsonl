@@ -1,0 +1,67 @@
+{"id": "968-target", "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]", "role": "correction", "source_sha256": "4e9511a36fed739bfcd73bcab4ba8b2baa88c536736d9e69e49d6b9a36f5dee5"}
+{"id": "970-target", "source": "[[div]]\n{{}}\n[[/div]]", "role": "correction", "source_sha256": "a8363cd51b390f7af1c77969cf14c20b8ffa44fa70847a8dd1e8c62cfad1f365"}
+{"id": "1041-target", "source": "x[[span]][[span]][[/span]][[/span]]", "role": "correction", "source_sha256": "ca38bc1ddefc9a82ddca83dcbb46ef237adf825ee7ba07eb33d31df97a7fe318"}
+{"id": "variation-968-between-paragraphs", "source": "before\n\n[[div]]\n[[div]]\n[[/div]]\n[[/div]]\n\nafter", "role": "variation", "source_sha256": "85bb212c4a598cc352fbd65c42f10ceeba7af86258cb5de2de6f2cc53fd488b2"}
+{"id": "variation-970-between-paragraphs", "source": "before\n\n[[div]]\n{{}}\n[[/div]]\n\nafter", "role": "variation", "source_sha256": "6e8f6e52e8bda68c19010c292ac1f0a16ecd8c78820b17eb6c513cf821961008"}
+{"id": "variation-1041-triple-nested", "source": "x[[span]][[span]][[span]][[/span]][[/span]][[/span]]", "role": "variation", "source_sha256": "b2d5c678e15221a0095dbbe8959a80833b24aca96a44e25ab7558f71efd1e007"}
+{"id": "variation-rawpair-unattributed-div", "source": "[[div]]\n@@@@ @@@@\n[[/div]]", "role": "variation", "source_sha256": "94c7cbc7129b79cc6b0c439bb945f857af0a79621220c5c1c07a23d35ad73429"}
+{"id": "variation-size-unattributed-div", "source": "[[div]]\n[[size large]][[/size]]\n[[/div]]", "role": "variation", "source_sha256": "69d589bd3813cc9ffbafe819c330358aeca597498518ef1a3e72162bca64e6ad"}
+{"id": "variation-a2-scored-inner-emptydiv", "source": "[[div]]\n[[div_]]\n[[/div]]\n[[/div]]", "role": "variation", "source_sha256": "f6d36e1e0c5e815d7631a4312f129339b4070486fc311842ac11f6211c5913cd"}
+{"id": "variation-div-inner-emptyspan", "source": "[[div]]\n[[span]][[/span]]\n[[/div]]", "role": "variation", "source_sha256": "a5f824318c356a79f91ecb523401e8639b46bb5590dc2805cac2de036c84eaca"}
+{"id": "variation-div-inner-emptyspan-ws", "source": "[[div]]\n[[span]] [[/span]]\n[[/div]]", "role": "variation", "source_sha256": "23664c89213679131fa21280b451085d867dbdffc46e9c9b784e68a19a4d1efc"}
+{"id": "variation-div-inner-attributed-ws-span", "source": "[[div]]\n[[span class=\"x\"]] [[/span]]\n[[/div]]", "role": "variation", "source_sha256": "da814aca22dd1cf14b947c1d2fac236170bbcbe134fe8511f2f3bbbc50d41514"}
+{"id": "variation-div-inner-comment-indent", "source": "[[div]]\n  [!-- x --]\n[[/div]]", "role": "variation", "source_sha256": "32a7bb4b3257fc57a5b6fcb9ae8e35f89a93b8262c2a9fce11e22f6a09c9e710"}
+{"id": "variation-div-inner-emptystrong", "source": "[[div]]\n****\n[[/div]]", "role": "variation", "source_sha256": "c1b3560198b3c6b1cb27aa694e4da9b85ea293be8a2be06f004230ada9f11a56"}
+{"id": "variation-div-inner-emptyemphasis", "source": "[[div]]\n////\n[[/div]]", "role": "variation", "source_sha256": "a236182e5e48def0dbd2d8d44855f26de6890dff9816e9e373093efed560554d"}
+{"id": "variation-div-inner-emptyunderline", "source": "[[div]]\n____\n[[/div]]", "role": "variation", "source_sha256": "3cbc92da93536ad3198b85c81f3cf73bb70d16db9df20320959f65bda9f3c154"}
+{"id": "variation-div-inner-emptysup", "source": "[[div]]\n^^^^\n[[/div]]", "role": "variation", "source_sha256": "861cec40e76bd3de0eaa9bf31dfd808738cd8d17dd012b9b3de3e5333a2b817e"}
+{"id": "variation-div-inner-emptysub", "source": "[[div]]\n,,,,\n[[/div]]", "role": "variation", "source_sha256": "572b28e15bba58a8c33a51e2748734676bd128783f2df6e64464126b5f3600f0"}
+{"id": "variation-div-inner-wssize", "source": "[[div]]\n[[size large]] [[/size]]\n[[/div]]", "role": "variation", "source_sha256": "512f724e10dfdcf6d18fb6368a729f6b457f22465a8da9bf0c021e14a99d073f"}
+{"id": "variation-div-inner-padded-tt", "source": "[[div]]\n{{ }}\n[[/div]]", "role": "variation", "source_sha256": "8d13b270afca617ecd62a47b3efe74374dbe7ac475cc1ec305ed118e09630a94"}
+{"id": "variation-span-inner-attributed-ws-span", "source": "x[[span]][[span class=\"x\"]] [[/span]][[/span]]", "role": "variation", "source_sha256": "6f60c14152021ecdfd86ee5af5856d4fe3cd9ef9a875ed8b20757d989f91b752"}
+{"id": "variation-span-inner-plain-wsspan", "source": "x[[span]][[span]] [[/span]][[/span]]", "role": "variation", "source_sha256": "b493cee0320f7a7c5cf0c3f28e9f55d48be91a271aa3032f76d21433e0598b27"}
+{"id": "variation-span-inner-emptysize", "source": "x[[span]][[size large]][[/size]][[/span]]", "role": "variation", "source_sha256": "eb93c4e1e5030040f43ca01e4f2f6a7a4f881010dc73a2cd660366b9d7b1957b"}
+{"id": "variation-span-inner-wssize", "source": "x[[span]][[size large]] [[/size]][[/span]]", "role": "variation", "source_sha256": "5c2f787d2a5181d17404da7c82ff96d81d3efa42867f9905d0760596497370d7"}
+{"id": "variation-span-inner-emptyraw", "source": "x[[span]]@@@@ @@@@[[/span]]", "role": "variation", "source_sha256": "73ddaf6f60072280c2bbe2c644e724bd3c9c14f721f75854a6a77c696c7db005"}
+{"id": "variation-span-inner-emptytt", "source": "x[[span]]{{}}[[/span]]", "role": "variation", "source_sha256": "df31f2a26cd92f3c1f43f6d257a7b4d919786fef974aca402a5c5cedb3397227"}
+{"id": "variation-span-inner-padded-tt", "source": "x[[span]]{{ }}[[/span]]", "role": "variation", "source_sha256": "2af148a5ee2a838f5d617a0b09cb72f84ef4c5dede86736fadaa8845fd7aa2a8"}
+{"id": "variation-span-inner-emptystrong", "source": "x[[span]]****[[/span]]", "role": "variation", "source_sha256": "80849d21199ab7199ca84afa2ac8c48b499ccf0d9b03011b0901ee628734f09e"}
+{"id": "variation-span-inner-emptyemphasis", "source": "x[[span]]////[[/span]]", "role": "variation", "source_sha256": "b5aa8c9bbeb9a161290a3fb1100be0d93e1665a67641c7fc4ae3034741acc629"}
+{"id": "variation-span-inner-emptyunderline", "source": "x[[span]]____[[/span]]", "role": "variation", "source_sha256": "3dcb268a4cc76b17414cc6838c224d55208e68a33eaf693121ea720dc0d164de"}
+{"id": "variation-span-inner-emptysup", "source": "x[[span]]^^^^[[/span]]", "role": "variation", "source_sha256": "8911a9db2ede4d997e15412d34b9b10db427561c6762bb57b63b9e8e7e19d22b"}
+{"id": "variation-span-inner-emptysub", "source": "x[[span]],,,,[[/span]]", "role": "variation", "source_sha256": "89ea4354a81fca88356976d7b4329330dd60c3afc19029040f6ed40f3ac9e376"}
+{"id": "variation-div-inner-emptyraw4", "source": "[[div]]\n@@@@\n[[/div]]", "role": "variation", "source_sha256": "e57e04890381ca099069ac30a1d490a82add77d3d50283a9070f1d36dadb77df"}
+{"id": "variation-span-inner-emptyraw4", "source": "x[[span]]@@@@[[/span]]", "role": "variation", "source_sha256": "5b82bd0810a6c6019af6c41dc9b70498f7da12d691b984927ef6820274156b1c"}
+{"id": "variation-span-inner-crossline-emptyraw", "source": "x[[span]]@@\n@@[[/span]]", "role": "variation", "source_sha256": "41551631c9bf81611f3fb00e48c0cfc192d84277ba962c936a4db9b6c8148546"}
+{"id": "variation-div-inner-angle-emptyraw", "source": "[[div]]\n@<>@\n[[/div]]", "role": "variation", "source_sha256": "f6427163c56ccbbb6dd9cf1a47e4de839081347a402eb0a42483d4be59088f9a"}
+{"id": "variation-span-inner-angle-emptyraw", "source": "x[[span]]@<>@[[/span]]", "role": "variation", "source_sha256": "4440fc79cb9ca780bbe9e72a1372c2d8bbaad6039a96b0d98be984a1973b46fb"}
+{"id": "variation-span-inner-plain-emptydiv", "source": "x[[span]][[div]]\n[[/div]][[/span]]", "role": "variation", "source_sha256": "d4d3759ac0431919eb035db8dddac493cae884ac1ab802969f1e3f2510ac323d"}
+{"id": "variation-span-inner-scored-emptydiv", "source": "x[[span]][[div_]]\n[[/div]][[/span]]", "role": "variation", "source_sha256": "f936c187ffbcdeea2d4c5d7aa24e266d2c05c6efaa70e1abd2562868481f2fcb"}
+{"id": "control-nonempty-div", "source": "[[div]]\nhello\n[[/div]]", "role": "control", "source_sha256": "a0838300e2097c49faa2c2bc47de84c224399267a2ab89605b07992efdfe9a73"}
+{"id": "control-nonempty-nested-div", "source": "[[div]]\n[[div]]\nx\n[[/div]]\n[[/div]]", "role": "control", "source_sha256": "207bb4aa43b95ee4846a09997ad100f5a5c383423764a21bfc5ab97dae50c353"}
+{"id": "control-attributed-outer-nested-empty-div", "source": "[[div class=\"x\"]]\n[[div]]\n[[/div]]\n[[/div]]", "role": "control", "source_sha256": "925316f94c996edd9296925e472cb095ce6b9b5dcb2514e1b003e6870d753ec4"}
+{"id": "control-tt-empty-paragraph-root", "source": "{{}}", "role": "control", "source_sha256": "b179211ee95ac3bf08c8473f83e500f1d5337f158b987513491cd1a2d3d94202"}
+{"id": "control-970-attributed-div", "source": "[[div class=\"x\"]]\n{{}}\n[[/div]]", "role": "control", "source_sha256": "4602a0a880fe2fa8a88a6db347db0629ef97d5db732874de5a4b4eea73b3bcd2"}
+{"id": "control-rawpair-attributed-div", "source": "[[div class=\"x\"]]\n@@@@ @@@@\n[[/div]]", "role": "control", "source_sha256": "bb905df29b85144f3a4d70cb16aa6a22ae83d0175efc7c3d1ef80b407768a41e"}
+{"id": "control-size-attributed-div", "source": "[[div class=\"x\"]]\n[[size large]][[/size]]\n[[/div]]", "role": "control", "source_sha256": "ee634fb365e48a30d31640de7bb3b22a8367d622e9f01d7dcb592b9c45852d66"}
+{"id": "control-spans-nested-text", "source": "x[[span]][[span]]y[[/span]][[/span]]", "role": "control", "source_sha256": "05e9f27015a5ed7c8eddca9d98db1675f1b66dd717aeb99be2e21314353b830e"}
+{"id": "control-1041-attributed-span", "source": "x[[span class=\"x\"]][[span]][[/span]][[/span]]", "role": "control", "source_sha256": "bd2f6c935b379a162cb681d2f2b1c3de8f1a9346d81fb2ff585ec3922fa863f1"}
+{"id": "control-empty-span-solo", "source": "x[[span]][[/span]]", "role": "control", "source_sha256": "f606884749212cb0c2bd2655cbd41adea8969090d260769534c4e0df7dc58e52"}
+{"id": "control-centred-empty-span", "source": "= [[span]][[/span]]", "role": "control", "source_sha256": "8290a537c09b8462481f5fcbde312104fddf043be924a543841c5fe1627711c4"}
+{"id": "control-refcorr82-stranded", "source": "[[div]]\n[[div]][[/div]]\n[[/div]]", "role": "control", "source_sha256": "a889e0040ce8e6c5ad3d7707fd631624b9e7a52fa93075963783b057be94cd14"}
+{"id": "control-scored-outer-nested-empty-boundary", "source": "[[div_]]\n[[div]]\n[[/div]]\n[[/div]]", "role": "control", "source_sha256": "06ad7089ea2c399063800f20a986734496367d7ad60c9fb5937df6e5ad0b3ecd"}
+{"id": "control-module-body-balanced-empty", "source": "[[module CSS]]\n[[div]]\n[[div]]\n[[/div]]\n[[/div]]\n[[/module]]", "role": "control", "source_sha256": "3f7427a8fdbf38e453f9003410d8dd05bb906a3124dae3ae5542b177b4e98b50"}
+{"id": "control-visible-text-div-tt", "source": "[[div]]\nx{{}}\n[[/div]]", "role": "control", "source_sha256": "49f619153203a3ef0338d636ca4c67e8c5d5e88c3f150aefaefef5a52073fd82"}
+{"id": "control-visible-text-span-nested-empty", "source": "x[[span]]y[[span]][[/span]][[/span]]", "role": "control", "source_sha256": "a2e2371134da30d225a44b74c75b84d9f6d11eecb11eb9960838d8a0f1747fd9"}
+{"id": "control-div-inner-attributed-emptydiv", "source": "[[div]]\n[[div class=\"x\"]]\n[[/div]]\n[[/div]]", "role": "control", "source_sha256": "3c20f4825aa27f24435160c50263a5062ef99af422e074b3f9233f388e27a3e6"}
+{"id": "control-div-inner-attributed-emptyspan", "source": "[[div]]\n[[span class=\"x\"]][[/span]]\n[[/div]]", "role": "control", "source_sha256": "d3c23aa1f91bec2e3be616fc8d300906b80274d8cea4925e4e2998cb5df211de"}
+{"id": "control-span-inner-attributed-emptyspan", "source": "x[[span]][[span class=\"x\"]][[/span]][[/span]]", "role": "control", "source_sha256": "5d3c3768debdab8f34fe69964ec2be61c7abb1c3e507babb76419c695bdeff02"}
+{"id": "control-div-inner-emptystrike-visible", "source": "[[div]]\n----\n[[/div]]", "role": "control", "source_sha256": "fb622f7ca2748a19abfe0edb54384dae68a1c2944ac1da2f3bc2e06f134a0df4"}
+{"id": "control-span-inner-emptystrike-visible", "source": "x[[span]]----[[/span]]", "role": "control", "source_sha256": "5e5eb6cfc563f14d289a4d46c6c53801b076533b628e2604b65cbc2d0f6443f9"}
+{"id": "control-div-inner-literal-color", "source": "[[div]]\n##red|##\n[[/div]]", "role": "control", "source_sha256": "346b0d8c42017abb510e229c48d598911ca49bea8106e34aadeaa01e0097d7ea"}
+{"id": "control-span-inner-literal-color", "source": "x[[span]]##red|##[[/span]]", "role": "control", "source_sha256": "7eb99e913d81f6aad76f0caf67c0211491d890ff19430a0f80b5ad8b1f8d2258"}
+{"id": "control-div-inner-padded-strong-literal", "source": "[[div]]\n** **\n[[/div]]", "role": "control", "source_sha256": "bc01e286190d269aa4404483d211b3097b252321db4932722da7a244cb43bcc1"}
+{"id": "control-span-inner-padded-strong-literal", "source": "x[[span]]** **[[/span]]", "role": "control", "source_sha256": "8ce1507e85aed67fe9e45bad6e0927c9e71bb4db063b3c80e24caa5d79336b13"}
+{"id": "control-size-outer-emptyspan", "source": "x[[size large]][[span]][[/span]][[/size]]", "role": "control", "source_sha256": "8d7cb52df12c540e402842942d677906d3b966ed0fdaf032f0082793139fd78a"}
+{"id": "control-span-inner-comment-linebreaks", "source": "x[[span]]\n  [!-- x --]\n[[/span]]", "role": "control", "source_sha256": "70845208c9bf667b5e04abafcb8b8a3f905685af220612f94c4fa300e313195c"}
+{"id": "control-div-inner-empty-divalign", "source": "[[div]]\n[[=]]\n[[/=]]\n[[/div]]", "role": "control", "source_sha256": "3b784bebdd28d7dfc2239466c21c20f3ffb3064a12a2e4592868c9a729d085af"}

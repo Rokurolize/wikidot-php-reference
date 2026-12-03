@@ -18,7 +18,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 CLOSURES = ('1085', '1024', '1027', '1028')
-OPEN_EMPTY = ('974', '968', '970', '1041', '1153')
+OPEN_EMPTY = ('974', '1153')
+SETTLED_EMPTY = ('968', '970', '1041')
+SETTLED_EXPECTED = {'968': '', '970': '', '1041': '<p>x</p>'}
 
 
 def load_jsonl(path):
@@ -97,9 +99,21 @@ def main():
         if open_got.get(fid, '').rstrip('\n') != want:
             open_render_fail.append(fid)
 
+    settled_rows = remainders.get('superseded_empty_element_questions', {})
+    settled_cases = [{'id': fid, 'source': settled_rows[fid]['source']} for fid in SETTLED_EMPTY
+                     if fid in settled_rows]
+    settled_got = run_batch(settled_cases)
+    settled_render_fail = [fid for fid in SETTLED_EMPTY
+                           if settled_got.get(fid, '').rstrip('\n') != SETTLED_EXPECTED[fid]]
+
     remainder_fail = []
     if sorted(open_rows) != sorted(OPEN_EMPTY):
         remainder_fail.append('empty-element-set')
+    if sorted(settled_rows) != sorted(SETTLED_EMPTY):
+        remainder_fail.append('superseded-empty-element-set')
+    for fid in SETTLED_EMPTY:
+        if settled_rows.get(fid, {}).get('settled_by') != 'refcorr84':
+            remainder_fail.append(fid + ':settled-by')
     additional = remainders.get('additional_named_open_remainders', {})
     for key in ('1008-li-span-wrapping', '1085-empty-strong-presence', '1024-space-inside-or-outside-anchor'):
         if key not in additional:
@@ -126,18 +140,22 @@ def main():
     for fid in OPEN_EMPTY:
         if byid.get(fid, {}).get('verdict') != 'open-api-unsettled':
             verdict_fail.append(fid)
+    for fid in SETTLED_EMPTY:
+        if byid.get(fid, {}).get('verdict') != 'settled-by-refcorr84':
+            verdict_fail.append(fid)
 
-    print('REFCORR79: 4 visible-reading closures; zero parser corrections; 5 empty-element questions open')
+    print('REFCORR79: 4 visible-reading closures; zero parser corrections; 2 empty-element questions open; 3 superseded')
     print('  closure exact reference pins:  %d/%d active failures=%s (1024 superseded by REFCORR-next)' % (len(current_byte_ids) - len(byte_fail), len(current_byte_ids), byte_fail))
     print('  capture/source hash pins:      %d/%d failures=%s' % (len(captures) - len(source_fail), len(captures), source_fail))
     print('  frozen capture validity pins:  %d/%d failures=%s' % (len(captures) - len(capture_fail), len(captures), capture_fail))
     print('  visible-reading oracles:       %s failures=%s' % ('pass' if not oracle_fail else 'fail', oracle_fail))
     print('  open-shape reference rederive: %d/%d failures=%s' % (len(OPEN_EMPTY) - len(open_render_fail), len(OPEN_EMPTY), open_render_fail))
+    print('  superseded-shape settlement:   %d/%d failures=%s' % (len(SETTLED_EMPTY) - len(settled_render_fail), len(SETTLED_EMPTY), settled_render_fail))
     print('  named open remainders:         %s failures=%s' % ('pass' if not remainder_fail else 'fail', remainder_fail))
     print('  API-failure record:            %s failures=%s' % ('pass' if not api_fail else 'fail', api_fail))
     print('  verdicts:                      %s failures=%s' % ('pass' if not verdict_fail else 'fail', verdict_fail))
     if (byte_fail or source_fail or capture_fail or oracle_fail or open_render_fail
-            or remainder_fail or api_fail or verdict_fail):
+            or remainder_fail or api_fail or verdict_fail or settled_render_fail):
         sys.exit(1)
 
 
