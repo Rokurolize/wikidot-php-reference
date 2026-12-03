@@ -1,0 +1,29 @@
+{
+ "1008-heading-collapsible-list-follower": {
+  "finding": "1008",
+  "page": "muse-probeelem-d",
+  "site": "sigma10-jp-test.wikidot.com",
+  "evidence_record_path": "/home/roku/.local/state/wikijump/muse-bhl/wj-completeness-review/PROBE-ELEM.md",
+  "evidence_record_sha256": "5d54513a4225c5105a283fc6a75bc889b09ed88204dd288aedf71295e65d1060",
+  "captures_path": "/home/roku/.local/state/wikijump/muse-bhl/wj-completeness-review/probe-elem-captures.json",
+  "captures_sha256": "32c5f6c23e68acb3c5efb92df530707ecdcfe14eda1ef9c42fd24dfc9cb0e44c",
+  "html_path": "/home/roku/.local/state/wikijump/muse-bhl/wj-completeness-review/probe-elem-dom/muse-probeelem-d.html",
+  "full_html_sha256": "ae634a3ecd8b54833007e78a8fd8ac986275fb1139156efd8ae79700ccef8eee",
+  "html_byte_count": 29650,
+  "page_source_path": "/home/roku/.local/state/wikijump/muse-bhl/wj-completeness-review/probe-elem-dom/muse-probeelem-d.source.txt",
+  "page_source_sha256": "60fbe90824b55c228f98fccb1bbdc3e1d13be19e5a3bdb7a1758e74976dd7a32",
+  "capture_method": "raw served HTML, anonymous HTTP GET from WSL, 2026-12-04; byte-exact file with sha256 sidecar",
+  "source": "+ [[collapsible]]x[[/collapsible]]\n* i",
+  "source_sha256": "2ac3eed78e0778c2422fdcb6f14266d3ca6907e487ffa016541fc07156ea4e57",
+  "frozen_live_fragment": "<h1 id=\"toc0\"></h1>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></h1>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></h1>\n<div class=\"collapsible-block-content\">\n<h1 id=\"toc0\"></h1>\n</div>\n</div>\n</div>\n</div>\n</div>\n<p><span>x</span></p>\n<ul>\n<li>i</li>\n</ul>",
+  "frozen_live_fragment_sha256": "daed9ab939405af54f7a1cc14426683216d95f3523f01913d46beeedfc83fdea",
+  "live_reading_quote": "the list renders <ul><li>i</li></ul> with the item content bare; the collapsible body x renders after the block as <p><span>x</span></p>. The folded and unfolded link headings match the reference's markup.",
+  "evidence_type": "frozen raw served HTML; exact fragment bytes observable; grouped probe page; saved source byte-exact in edit view",
+  "valid": true,
+  "saved_source_matches": true,
+  "prior_refcorr76_caveat": "whether the following li contains a span wrapper is unobserved and is not pinned here",
+  "caveat_disposition": "retired by this raw served HTML capture: the li content is bare and the body x is outside the collapsible; neither behavior is normalized in the amended verifier",
+  "prior_refcorr76_pin_disposition": "the REFCORR76 ownership inference is refuted and its implementation exception is reverted; the pre-REFCORR76 outside-body render is live-correct",
+  "zero_live_access_in_this_round": true
+ }
+}
