@@ -215,6 +215,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $body = $m[3][0];
 
             $attrs = $this->buildAnchorAttrs($attrStr);
+            $bodyStartIsSourceLineStart = false;
 
             // Check if body itself contains a nested [[a...]] opener (e.g.
             // [[a href="/1"]]x[[a href="/2"]]y[[/a]]z[[/a]]). On live and in
@@ -257,6 +258,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // Strip a single leading and trailing newline inside the scored anchor body.
                 if (substr($body, 0, 1) === "\n") {
                     $body = substr($body, 1);
+                    $bodyStartIsSourceLineStart = true;
                 }
                 if (substr($body, -1) === "\n") {
                     $body = substr($body, 0, -1);
@@ -264,6 +266,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             // Boundary horizontal space movement (spaces/tabs at body edges).
+            $bodyBeforeHorizontalEdgeTrim = $body;
             $leadSpace = (preg_match('/^[ \t]+/', $body) === 1);
             if ($leadSpace) {
                 $body = preg_replace('/^[ \t]+/', '', $body);
@@ -273,6 +276,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 || preg_match('/(?:^|\n)=[ \t]+$/', $body) === 1
                 || preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+$/', $body) === 1
                 || preg_match('/(?:^|\n)[ \t]*>+[ \t]+$/', $body) === 1;
+            if (!$bodyStartIsSourceLineStart && preg_match('/^\*\*[ \t]+\z/', $bodyBeforeHorizontalEdgeTrim) === 1) {
+                if (strpos(substr($source, $fullEnd), '**') === false) {
+                    $preservesBlockMarkerEdge = false;
+                }
+            }
             $trailSpace = (!$preservesBlockMarkerEdge && $body !== '' && preg_match('/[ \t]+$/', $body) === 1);
             if ($trailSpace) {
                 $body = preg_replace('/[ \t]+$/', '', $body);
