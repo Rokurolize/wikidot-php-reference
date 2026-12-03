@@ -216,6 +216,248 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             }
         }
 
+        // REFCORR84: propagation of invisible-only content is a final
+        // parse-stream property, not a property of one authoring rule. Later
+        // rules can delete a construct after an outer rule has already owned
+        // it (the empty teletype pair inside a div), and an inner empty atom
+        // can already be tokenized when an outer span or div scans. Once every
+        // rule has run, an attributeless div or span whose remaining content
+        // is only zero-output atoms and empty paragraph shells has no element
+        // on live. Suppress that container here without deleting empty
+        // paragraphs generally: a standalone empty paragraph and one inside
+        // an attributed div are established neighboring behavior.
+        $source = $this->suppressInvisibleOnlyContainers($source);
+
         $this->wiki->source = $source;
+    }
+
+    /**
+     * Split the final residual source into text and token-placeholder
+     * segments. Empty text parts produced by adjacent placeholders are not
+     * represented; visibility tests only need non-empty residual bytes.
+     */
+    protected function splitResidualSegments($source) {
+        $parts = preg_split('/\xFF(\d+)\xFF/', $source, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $segments = array();
+        $count = count($parts);
+        for ($i = 0; $i < $count; $i++) {
+            if ($i % 2 === 1) {
+                $segments[] = array('token' => (int)$parts[$i]);
+            } elseif ($parts[$i] !== '') {
+                $segments[] = array('text' => $parts[$i]);
+            }
+        }
+        return $segments;
+    }
+
+    /**
+     * Whether this placeholder is already known to render zero bytes. The
+     * list is deliberately limited to token forms whose renderer or owning
+     * correction has already settled that behavior; it is not a generic
+     * guess that every unpaired or unfamiliar token is invisible.
+     */
+    protected function isDirectInvisibleResidualToken($tid) {
+        if (!isset($this->wiki->tokens[$tid]) || !is_array($this->wiki->tokens[$tid])) {
+            return false;
+        }
+        $tok = $this->wiki->tokens[$tid];
+        $opts = isset($tok[1]) && is_array($tok[1]) ? $tok[1] : array();
+        if ($tok[0] === 'Comment') {
+            return true;
+        }
+        if ($tok[0] === 'Raw' && isset($opts['text']) && $opts['text'] === '') {
+            return true;
+        }
+        if ($tok[0] === 'Div' && !empty($opts['vanished'])) {
+            return true;
+        }
+        if (($tok[0] === 'Span' || $tok[0] === 'Size')
+            && isset($opts['type']) && $opts['type'] === 'empty') {
+            return true;
+        }
+        if ($tok[0] === 'Paragraph' && !empty($opts['divalign_shell'])) {
+            return true;
+        }
+        return false;
+    }
+
+    protected function residualToken($segments, $index) {
+        if (!isset($segments[$index]['token'])) {
+            return null;
+        }
+        $tid = $segments[$index]['token'];
+        return isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+    }
+
+    /**
+     * Find the owned end token of a start/end pair inside a segment range.
+     * Div, Span and Paragraph allocate their end token immediately after
+     * their start token, so the owned end id is start+1 even when nested
+     * constructs allocated later sit between the two placeholders. Malformed
+     * div compositions can interleave one pair's end with another pair; using
+     * the owned id rather than the next same-rule end avoids treating that
+     * crossing as a new empty pair.
+     */
+    protected function residualPairEnd($segments, $startIndex, $limitIndex) {
+        if (!isset($segments[$startIndex]['token'])) {
+            return null;
+        }
+        $startTid = $segments[$startIndex]['token'];
+        $startTok = $this->residualToken($segments, $startIndex);
+        if ($startTok === null) {
+            return null;
+        }
+        for ($i = $startIndex + 1; $i <= $limitIndex; $i++) {
+            if (!isset($segments[$i]['token']) || $segments[$i]['token'] !== $startTid + 1) {
+                continue;
+            }
+            $tok = $this->residualToken($segments, $i);
+            if ($tok !== null && $tok[0] === $startTok[0]
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
+                return $i;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    protected function invisibleDivContainer($tok) {
+        return is_array($tok) && isset($tok[1])
+            && isset($tok[1]['args']) && $tok[1]['args'] === array()
+            && empty($tok[1]['scored']);
+    }
+
+    protected function invisibleSpanContainer($tok) {
+        return is_array($tok) && isset($tok[1])
+            && isset($tok[1]['args']) && $tok[1]['args'] === array();
+    }
+
+    /**
+     * Whether a byte range inside a container contributes no rendered
+     * element or text. Paragraph shells are transparent only for this
+     * containment test: they are not removed at top level, but an otherwise
+     * empty attributeless div does not become visible merely because an
+     * erased inline construct left one behind. Attributed span/div start-end
+     * pairs are visible elements even when their own bodies are empty.
+     */
+    protected function isInvisibleResidualRange($segments, $startIndex, $endIndex, $depth = 0) {
+        if ($depth > 24) {
+            return false;
+        }
+        for ($i = $startIndex; $i <= $endIndex; $i++) {
+            if (isset($segments[$i]['text'])) {
+                return false;
+            }
+            if (!isset($segments[$i]['token'])) {
+                return false;
+            }
+            $tid = $segments[$i]['token'];
+            if ($this->isDirectInvisibleResidualToken($tid)) {
+                continue;
+            }
+            $tok = $this->residualToken($segments, $i);
+            if ($tok === null || !isset($tok[1]['type']) || $tok[1]['type'] !== 'start') {
+                return false;
+            }
+            if ($tok[0] === 'Div') {
+                if (!$this->invisibleDivContainer($tok)) {
+                    return false;
+                }
+            } elseif ($tok[0] === 'Span') {
+                if (!$this->invisibleSpanContainer($tok)) {
+                    return false;
+                }
+            } elseif ($tok[0] !== 'Paragraph') {
+                return false;
+            }
+            $pairEnd = $this->residualPairEnd($segments, $i, $endIndex);
+            if ($pairEnd === null
+                || !$this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1, $depth + 1)) {
+                return false;
+            }
+            $i = $pairEnd;
+        }
+        return true;
+    }
+
+    /**
+     * Suppress empty attributeless div/span containers after all rules have
+     * composed. Div pairs are marked with the established vanished flag so
+     * their block-boundary token ownership remains visible in the token
+     * stream; their now-invisible interior placeholders are removed only
+     * after paragraph formation is complete. Attributeless span pairs are
+     * removed outright because the Span rule's own empty form is likewise a
+     * zero-output atom and no renderer flag exists for a vanished pair.
+     */
+    protected function suppressInvisibleOnlyContainers($source) {
+        // Literal-U+FFFD recovery owns placeholder adjacency and can leak token
+        // indexes. Do not delete or reframe placeholders in that recovery
+        // surface; the same conservative boundary already keeps empty-Raw
+        // placeholders in the residual stream above.
+        if (strpos($source, "\xEF\xBF\xBD") !== false) {
+            return $source;
+        }
+        for ($pass = 0; $pass < 16; $pass++) {
+            $segments = $this->splitResidualSegments($source);
+            $count = count($segments);
+            $remove = array();
+            $vanish = array();
+            $found = false;
+            for ($i = 0; $i < $count; $i++) {
+                $tok = $this->residualToken($segments, $i);
+                if ($tok === null || !isset($tok[1]['type']) || $tok[1]['type'] !== 'start') {
+                    continue;
+                }
+                if ($tok[0] === 'Div' && empty($tok[1]['vanished'])
+                    && $this->invisibleDivContainer($tok)) {
+                    $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
+                    if ($pairEnd !== null
+                        && $this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1)) {
+                        $startTid = $segments[$i]['token'];
+                        $endTid = $segments[$pairEnd]['token'];
+                        $vanish[$startTid] = true;
+                        $vanish[$endTid] = true;
+                        for ($j = $i + 1; $j < $pairEnd; $j++) {
+                            $remove[$j] = true;
+                        }
+                        $found = true;
+                    }
+                } elseif ($tok[0] === 'Span' && $this->invisibleSpanContainer($tok)) {
+                    $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
+                    if ($pairEnd !== null
+                        && $this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1)) {
+                        for ($j = $i; $j <= $pairEnd; $j++) {
+                            $remove[$j] = true;
+                        }
+                        $found = true;
+                    }
+                }
+            }
+            if (!$found) {
+                break;
+            }
+            foreach ($vanish as $tid => $unused) {
+                if (isset($this->wiki->tokens[$tid][1]) && is_array($this->wiki->tokens[$tid][1])) {
+                    $this->wiki->tokens[$tid][1]['vanished'] = true;
+                }
+            }
+            $parts = array();
+            for ($i = 0; $i < $count; $i++) {
+                if (isset($remove[$i])) {
+                    continue;
+                }
+                if (isset($segments[$i]['text'])) {
+                    $parts[] = $segments[$i]['text'];
+                } else {
+                    $parts[] = "\xFF" . $segments[$i]['token'] . "\xFF";
+                }
+            }
+            $newSource = implode('', $parts);
+            if ($newSource === $source) {
+                break;
+            }
+            $source = $newSource;
+        }
+        return $source;
     }
 }

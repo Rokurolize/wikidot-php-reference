@@ -1,15 +1,15 @@
 {
- "1117-target": "",
  "1117-between-paragraphs": "<p>before</p>\n\n<p>after</p>",
+ "1117-target": "",
+ "control-empty-class": "<div class=\"x\"></div>",
+ "control-nonempty-nested": "<div><p>[[div]]x</p>\n\n</div><br />\n[[/div]]",
+ "control-nonempty-nested-balanced": "<div><div><p>x</p>\n\n</div></div>",
+ "control-outer-class": "<div class=\"x\"><div></div></div>",
+ "control-outer-text": "<div>A</div>",
  "control-single-one-line": "<p>[[div]][[/div]]</p>",
  "control-text-siblings-inline": "<p>x[[div]][[/div]]y</p>",
  "control-text-siblings-lines": "<p>x<br />\n[[div]][[/div]]<br />\ny</p>",
- "control-nonempty-nested": "<div><p>[[div]]x</p>\n\n</div><br />\n[[/div]]",
- "control-nonempty-nested-balanced": "<div><div><p>x</p>\n\n</div></div>",
- "control-empty-class": "<div class=\"x\"></div>",
- "control-outer-class": "<div class=\"x\"><div></div></div>",
- "control-outer-text": "<div>A</div>",
- "control-valid-nested-empty": "<div></div>",
  "control-valid-empty": "",
+ "control-valid-nested-empty": "",
  "variation-target-blank": ""
 }

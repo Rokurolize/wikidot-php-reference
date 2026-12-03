@@ -16,51 +16,6 @@
     "capture_key": "task31/triage-probes"
    }
   },
-  "968": {
-   "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]",
-   "page": "muse-probe-t31-c",
-   "reference_snapshot95_render": "<div></div>",
-   "question": "whether live emits an empty div or nothing at all",
-   "browser_row": {
-    "id": "968",
-    "live": "no visible text; no element listed; renders identically to 1117",
-    "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]",
-    "visible": "(nothing)",
-    "page": "muse-probe-t31-c",
-    "source_sha256": "4e9511a36fed739bfcd73bcab4ba8b2baa88c536736d9e69e49d6b9a36f5dee5",
-    "capture_key": "task31/triage-probes"
-   }
-  },
-  "970": {
-   "source": "[[div]]\n{{}}\n[[/div]]",
-   "page": "muse-probe-t31-c",
-   "reference_snapshot95_render": "<div><p></p>\n\n</div>",
-   "question": "whether live emits a div containing an empty paragraph or nothing at all",
-   "browser_row": {
-    "id": "970",
-    "live": "no visible text; no element listed; renders identically to 1117/968",
-    "source": "[[div]]\n{{}}\n[[/div]]",
-    "visible": "(nothing)",
-    "page": "muse-probe-t31-c",
-    "source_sha256": "a8363cd51b390f7af1c77969cf14c20b8ffa44fa70847a8dd1e8c62cfad1f365",
-    "capture_key": "task31/triage-probes"
-   }
-  },
-  "1041": {
-   "source": "x[[span]][[span]][[/span]][[/span]]",
-   "page": "muse-probe-t31-c",
-   "reference_snapshot95_render": "<p>x<span></span></p>",
-   "question": "whether live emits an empty span after x or only the text x",
-   "browser_row": {
-    "id": "1041",
-    "live": "visible text 'x' only; two nested spans formed no visible element/text and no link",
-    "source": "x[[span]][[span]][[/span]][[/span]]",
-    "visible": "x",
-    "page": "muse-probe-t31-c",
-    "source_sha256": "ca38bc1ddefc9a82ddca83dcbb46ef237adf825ee7ba07eb33d31df97a7fe318",
-    "capture_key": "task31/triage-probes"
-   }
-  },
   "1153": {
    "source": "= [[span]][[/span]]",
    "page": "muse-probe-t31-o",
@@ -99,5 +54,58 @@
    "question": "whether the single space in the 1024 shape is inside or outside the live anchor"
   }
  },
- "do_not_claim": "These items are open. REFCORR79 makes no correction and no measurement claim for them."
+ "do_not_claim": "The items in empty_element_questions_api_unsettled and additional_named_open_remainders remain open. The superseded empty-element rows are retained for provenance only and are settled by conformance/refcorr84/.",
+ "superseded_empty_element_questions": {
+  "968": {
+   "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]",
+   "page": "muse-probe-t31-c",
+   "reference_snapshot95_render": "<div></div>",
+   "question": "whether live emits an empty div or nothing at all",
+   "browser_row": {
+    "id": "968",
+    "live": "no visible text; no element listed; renders identically to 1117",
+    "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]",
+    "visible": "(nothing)",
+    "page": "muse-probe-t31-c",
+    "source_sha256": "4e9511a36fed739bfcd73bcab4ba8b2baa88c536736d9e69e49d6b9a36f5dee5",
+    "capture_key": "task31/triage-probes"
+   },
+   "settled_by": "refcorr84",
+   "settlement": "Frozen PROBE-ELEM raw served HTML settled the question; conformance/refcorr84/ carries the exact correction pins."
+  },
+  "970": {
+   "source": "[[div]]\n{{}}\n[[/div]]",
+   "page": "muse-probe-t31-c",
+   "reference_snapshot95_render": "<div><p></p>\n\n</div>",
+   "question": "whether live emits a div containing an empty paragraph or nothing at all",
+   "browser_row": {
+    "id": "970",
+    "live": "no visible text; no element listed; renders identically to 1117/968",
+    "source": "[[div]]\n{{}}\n[[/div]]",
+    "visible": "(nothing)",
+    "page": "muse-probe-t31-c",
+    "source_sha256": "a8363cd51b390f7af1c77969cf14c20b8ffa44fa70847a8dd1e8c62cfad1f365",
+    "capture_key": "task31/triage-probes"
+   },
+   "settled_by": "refcorr84",
+   "settlement": "Frozen PROBE-ELEM raw served HTML settled the question; conformance/refcorr84/ carries the exact correction pins."
+  },
+  "1041": {
+   "source": "x[[span]][[span]][[/span]][[/span]]",
+   "page": "muse-probe-t31-c",
+   "reference_snapshot95_render": "<p>x<span></span></p>",
+   "question": "whether live emits an empty span after x or only the text x",
+   "browser_row": {
+    "id": "1041",
+    "live": "visible text 'x' only; two nested spans formed no visible element/text and no link",
+    "source": "x[[span]][[span]][[/span]][[/span]]",
+    "visible": "x",
+    "page": "muse-probe-t31-c",
+    "source_sha256": "ca38bc1ddefc9a82ddca83dcbb46ef237adf825ee7ba07eb33d31df97a7fe318",
+    "capture_key": "task31/triage-probes"
+   },
+   "settled_by": "refcorr84",
+   "settlement": "Frozen PROBE-ELEM raw served HTML settled the question; conformance/refcorr84/ carries the exact correction pins."
+  }
+ }
 }
