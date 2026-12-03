@@ -1,0 +1,17 @@
+{
+ "1024-target": "<p><a href=\"\">**</a> y</p>",
+ "1085-control": "<p><a href=\"\"></a>y</p>",
+ "1027-terminated-neighbor": "<p><a href=\"\">** </a> y**</p>",
+ "1028-split-link-neighbor": "<p><a href=\"\"></a><a href=\"http://foo\">x</a>y</p>",
+ "1084-strong-anchor-start-control": "<p><a href=\"\">z</a></p>",
+ "1030-bold-empty-anchor-control": "<p><strong><a href=\"\"></a>y</strong></p>",
+ "variation-tab-edge": "<p><a href=\"\">**</a> y</p>",
+ "variation-two-space-edge": "<p><a href=\"\">**</a> y</p>",
+ "variation-scored-anchor": "<p><a href=\"\">**</a> y</p>",
+ "control-leading-space-strong-edge": "<p><a href=\"\">** </a>y</p>",
+ "control-following-line-strong": "<p><a href=\"\">** </a>y<br />\n**</p>",
+ "control-plain-trailing-space": "<p><a href=\"\">x</a> y</p>",
+ "control-list-marker-edge": "<p><a style=\"display: contents\" href=\"/target\"></a></p>\n<ul>\n<li><a style=\"display: contents\" href=\"/target\">one</a></li>\n<li><a style=\"display: contents\" href=\"/target\"></a></li>\n</ul>",
+ "control-heading-marker-edge": "<p><a style=\"display: contents\" href=\"/target\"></a></p>\n<h1 id=\"toc0\"><a style=\"display: contents\" href=\"/target\"></a></h1>",
+ "control-scored-line-start-strong-edge": "<a href=\"/target\">** </a>"
+}

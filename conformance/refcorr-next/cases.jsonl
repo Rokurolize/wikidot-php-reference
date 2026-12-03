@@ -1,0 +1,15 @@
+{"id": "1024-target", "source": "[[a]]** [[/a]]y", "source_sha256": "d8b738951ee986af36877e4dc8166a54e2ad440d5b81af227d4521d66c5ca54e"}
+{"id": "1085-control", "source": "[[a]]**[[/a]]**y", "source_sha256": "b4c1aa88e08913c769f9087f702881d5d763824d44609963abbfbc80c5222692"}
+{"id": "1027-terminated-neighbor", "source": "[[a]]** [[/a]] y**", "source_sha256": "310b2c0a7fe21e1af347771b32c2c0d7beb09d3dd86536f6030033efd9162f20"}
+{"id": "1028-split-link-neighbor", "source": "[[a]]**[http://foo x]**[[/a]]y", "source_sha256": "57c1ba735e17f8b4c9d54885bbcfea222625a59eef7ef83f60a57a027312636a"}
+{"id": "1084-strong-anchor-start-control", "source": "**[[a]]**z[[/a]]", "source_sha256": "f0f8197b2350c31b8b6041a91f10f7b769d658fefcfa6935dbeebae4bea4f1ae"}
+{"id": "1030-bold-empty-anchor-control", "source": "**[[a]] [[/a]]y**", "source_sha256": "fe2eb6b588facc8b257cc56eb40a600602c047552f19009d16051be2ee6e184c"}
+{"id": "variation-tab-edge", "source": "[[a]]**\t[[/a]]y", "source_sha256": "59f9b05265f702c9900ff1eabc664d3bd271096d9ceccf2b84d15bc3bf4dd317"}
+{"id": "variation-two-space-edge", "source": "[[a]]**  [[/a]]y", "source_sha256": "46f5dfecf3743ea94e61548f02cc70870f147692a8270072039f33ca442fd9e0"}
+{"id": "variation-scored-anchor", "source": "[[a_]]** [[/a]]y", "source_sha256": "d958923cf7e97f334f14313d50fea7582192a132d8196fd15825905eb761d3b8"}
+{"id": "control-leading-space-strong-edge", "source": "[[a]] ** [[/a]]y", "source_sha256": "73ef2db0cde9bc53af7cfc51fcd50a78bae2a98e667f85405710d846c76965a8"}
+{"id": "control-following-line-strong", "source": "[[a]]** [[/a]]y\n**", "source_sha256": "1adc5fff27dd69c4cacc029a132396d05e025470fbcd094e73508ffda46370d8"}
+{"id": "control-plain-trailing-space", "source": "[[a]]x [[/a]]y", "source_sha256": "6bb0ee64a4990e922cdaaef2c5f2eb63e81738794d7e5f801410641b7ca6872a"}
+{"id": "control-list-marker-edge", "source": "[[a href=\"/target\" style=\"display: contents\"]]\n* one\n* [[/a]]", "source_sha256": "8acfe0e7c9b0a19228c79339d9e91e805ed9aa42eb90981e41cc31139e863281"}
+{"id": "control-heading-marker-edge", "source": "[[a href=\"/target\" style=\"display: contents\"]]\n+ [[/a]]", "source_sha256": "c69165f2f64badc3e5cedc633e34936773a76356ac62aeeef32efe48512954e4"}
+{"id": "control-scored-line-start-strong-edge", "source": "[[a_ href=\"/target\"]]\n** [[/a]]", "source_sha256": "3d4dc6a1c83d3fab62d27ac157fe719e706a180bece6bd5a51ed582a0302b66e"}
