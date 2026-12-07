@@ -217,37 +217,59 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $attrs = $this->buildAnchorAttrs($attrStr);
             $bodyStartIsSourceLineStart = false;
 
-            // Check if body itself contains a nested [[a...]] opener (e.g.
-            // [[a href="/1"]]x[[a href="/2"]]y[[/a]]z[[/a]]). On live and in
-            // ftml, the inner [[a...]] closes the outer <a> before opening the
-            // inner <a>, and a subsequent matching [[/a]] closer is consumed.
-            if (!$scored && preg_match($openerPattern, $body, $innerM, PREG_OFFSET_CAPTURE)) {
-                $innerPos = $innerM[0][1];
-                $innerLen = strlen($innerM[0][0]);
-                $innerAttrStr = isset($innerM[2][0]) ? $innerM[2][0] : '';
-                $innerAttrs = $this->buildAnchorAttrs($innerAttrStr);
-
-                $outerBody = substr($body, 0, $innerPos);
-                $innerBody = substr($body, $innerPos + $innerLen);
-
-                $s1 = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs));
-                $e1 = $this->wiki->addToken($this->rule, array('type' => 'end'));
-                $s2 = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $innerAttrs));
-                $e2 = $this->wiki->addToken($this->rule, array('type' => 'end'));
-
-                $out .= $s1 . $outerBody . $e1 . $s2 . $innerBody . $e2;
-
-                // If there is a trailing [[/a]] on the same line before any next [[a...]], consume it.
+            // REFCORR85: pair nested [[a...]] openers left-to-right only when
+            // matching [[/a]] closers exist after the first [[/a]]; unclosed
+            // inner openers stay literal inside the enclosing <a>.
+            if (preg_match_all($openerPattern, $body, $innerMs, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+                $numInner = count($innerMs);
                 $restAfter = substr($source, $fullEnd);
-                if (preg_match('/^([^\n]*?)\[\[\/a\]\]/i', $restAfter, $closeM)) {
-                    if (!preg_match($openerPattern, $closeM[1])) {
-                        $out .= $closeM[1];
-                        $cursor = $fullEnd + strlen($closeM[0]);
-                        continue;
+                $consumedText = '';
+                $consumedLen = 0;
+                $closeCount = 0;
+                $scanOff = 0;
+                while ($closeCount < $numInner
+                    && preg_match('/^(.*?)\[\[\/a\]\]/is', substr($restAfter, $scanOff), $cm)) {
+                    if (preg_match($openerPattern, $cm[1])) {
+                        break;
                     }
+                    $consumedText .= $cm[1];
+                    $scanOff += strlen($cm[0]);
+                    $consumedLen = $scanOff;
+                    $closeCount++;
                 }
-                $cursor = $fullEnd;
-                continue;
+
+                if ($closeCount > 0) {
+                    $segments = array();
+                    $segAttrs = array($attrs);
+                    $segStart = 0;
+                    for ($idx = 0; $idx < $closeCount; $idx++) {
+                        $inPos = $innerMs[$idx][0][1];
+                        $inLen = strlen($innerMs[$idx][0][0]);
+                        $inAttrStr = isset($innerMs[$idx][2][0]) ? $innerMs[$idx][2][0] : '';
+                        $segments[] = substr($body, $segStart, $inPos - $segStart);
+                        $segAttrs[] = $this->buildAnchorAttrs($inAttrStr);
+                        $segStart = $inPos + $inLen;
+                    }
+                    $segments[] = substr($body, $segStart);
+
+                    foreach ($segments as $idx => $segBody) {
+                        $segTrail = '';
+                        if ($idx < $closeCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
+                            $segTrail = $tm[0];
+                            $segBody = substr($segBody, 0, -strlen($segTrail));
+                        }
+                        $sTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $segAttrs[$idx]));
+                        $eTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                        if ($idx === 0 && $scored) {
+                            $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                            $this->wiki->vars['scored_nested_anchors'][$sTok] = true;
+                        }
+                        $out .= $sTok . $segBody . $eTok . $segTrail;
+                    }
+                    $out .= $consumedText;
+                    $cursor = $fullEnd + $consumedLen;
+                    continue;
+                }
             }
 
             if ($scored) {

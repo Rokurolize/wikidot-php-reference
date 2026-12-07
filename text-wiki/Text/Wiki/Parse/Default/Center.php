@@ -97,12 +97,27 @@ class Text_Wiki_Parse_Center extends Text_Wiki_Parse {
     }
 
     function process($matches) {
+        // REFCORR85: do not swallow a trailing Div end token on the same line
+        // inside the centered paragraph; keep it after the Center end token.
+        $body = $matches[1];
+        $trailingDivEnd = '';
+        $delim = $this->wiki->delim;
+        $d = preg_quote($delim, '/');
+        if (preg_match('/([ \t]*)(' . $d . '(\d+)' . $d . ')$/', $body, $dm)) {
+            $tid = (int) $dm[3];
+            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+            if ($tok !== null && $tok[0] === 'Div'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
+                $body = substr($body, 0, -strlen($dm[0]));
+                $trailingDivEnd = "\n" . $dm[2] . "\n";
+            }
+        }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start'));
         
         $end = $this->wiki->addToken($this->rule, array(
             'type' => 'end'));
         
-        return "\n\n" . $start . trim($matches[1]) . $end . "\n\n";
+        return "\n\n" . $start . trim($body) . $end . "\n\n" . $trailingDivEnd;
     }
 }

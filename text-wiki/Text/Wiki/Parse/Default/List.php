@@ -422,10 +422,10 @@ $2$3[[/li]]
                         if ($stack[$i]['tag'] !== strtolower($stack[$i]['tag'])) {
                             continue;
                         }
-                        if ($stack[$i]['tag'] === $closeTag || $closeUpper) {
-                            $foundIdx = $i;
-                            break;
-                        }
+                        // REFCORR85: lowercase openers pair cross-type with
+                        // any lowercase or uppercase closer (ul/ol).
+                        $foundIdx = $i;
+                        break;
                     }
                     if ($foundIdx !== -1) {
                         // REFCORR16: a list whose whole span holds no
@@ -521,7 +521,9 @@ $2$3[[/li]]
                 if (preg_match_all('/\[\[\/(?:ul|ol)\]\]/i', $source, $cm7, PREG_OFFSET_CAPTURE)) {
                     $lastCloser7 = end($cm7[0]);
                     $tailAfterCloser7 = substr($source, $lastCloser7[1] + strlen($lastCloser7[0]));
-                    $unclosed7 = ((!$op['scored'] || $opUpper7) && trim($tailAfterCloser7) === '');
+                    $unclosed7 = ($opUpper7 || (!$op['scored'] && trim($tailAfterCloser7) === ''));
+                } elseif ($opUpper7) {
+                    $unclosed7 = true;
                 }
                 // REFCORR10 general rule: a nested list in a raw-case opener's
                 // body supplies following content, so the outer list closes
@@ -702,6 +704,8 @@ $2$3[[/li]]
                         if ($blankAfterSwallowedClose && $trimmedTail !== '') {
                             $tail = "\n" . $tail;
                         }
+                    } elseif ($unclosed7) {
+                        $tail = "\n";
                     }
                     $body = substr($body, 0, $liClosePos) . $tail . $liClose;
                 }
@@ -846,7 +850,9 @@ $2$3[[/li]]
 
             $survivingCount = 0;
             $siblingAfter = '';
-            foreach ($items as $item) {
+            $itemCount = count($items);
+            foreach ($items as $itemIdx => $item) {
+                $isLastItem = ($itemIdx === $itemCount - 1);
                 // REFCORR10 general rule: an EMPTY item cannot hold a nested
                 // list. Keep the empty item with one break and emit the
                 // attached nested lists as siblings after this list closes.
@@ -872,7 +878,7 @@ $2$3[[/li]]
                     }
                     continue;
                 }
-                $formatted = $this->formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed, $scored);
+                $formatted = $this->formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed && $isLastItem, $scored);
                 if ($formatted !== '') {
                     $emittedItems .= $formatted;
                     $survivingCount++;
@@ -1011,9 +1017,15 @@ $2$3[[/li]]
     protected function formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed = false, $scored = false)
     {
         $b = $item['body'];
+        // REFCORR85: preserve newline ownership for `[[li]] \n= ...` (centers)
+        // vs `[[li]]\n\n= ...` (stays literal).
+        $hadLeadSpaceBeforeNl = (preg_match('/^[ \t]+\n= /', $b) === 1);
+        $hadBlankLineBeforeCenter = (preg_match('/^\n{2,}= /', $b) === 1);
         $b = preg_replace('/^[ \t]+|[ \t]+$/', '', $b);
 
-        if (substr($b, 0, 1) === "\n") {
+        if ($hadBlankLineBeforeCenter) {
+            $b = ltrim($b, "\n");
+        } elseif (!$hadLeadSpaceBeforeNl && substr($b, 0, 1) === "\n") {
             $b = substr($b, 1);
             $b = preg_replace('/^[ \t]+/', '', $b);
         }
@@ -1072,7 +1084,7 @@ $2$3[[/li]]
                 if ($b === '' && count($item['attached_nested']) === 0) {
                     return '';
                 }
-                if (!$this->explicitBodyEndsWithBlock($b)) {
+                if (!$this->explicitBodyEndsWithBlock($b) && !$hadLeadSpaceBeforeNl) {
                     $brNoNl = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl'));
                     $b .= $brNoNl;
                 }
@@ -1347,6 +1359,19 @@ $2$3[[/li]]
                 }
                 continue;
             }
+            // REFCORR85: an explicit list ending immediately before a Blockquote
+            // end token at EOF also emits a trailing Newline (<br />) on live.
+            if (preg_match('/^\n*(' . $d . '\d+' . $d . ')\n*$/', $rest, $bqm)) {
+                $bqId = $this->extractTokenKey($bqm[1]);
+                $bqTok = isset($this->wiki->tokens[$bqId]) ? $this->wiki->tokens[$bqId] : null;
+                if ($bqTok !== null && $bqTok[0] === 'Blockquote'
+                    && isset($bqTok[1]['type']) && $bqTok[1]['type'] === 'end'
+                    && !$scored && empty($info['synth'])) {
+                    $brTok = $this->wiki->addToken('Newline', array());
+                    $source = substr($source, 0, $afterEnd) . $brTok . $rest;
+                    continue;
+                }
+            }
 
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n") {
                 $nextChar = isset($rest[1]) ? $rest[1] : '';
@@ -1375,7 +1400,9 @@ $2$3[[/li]]
             if (preg_match('/^\n{2,}/', $rest, $nm)) {
                 $nlLen = strlen($nm[0]);
                 $nextChar = isset($rest[$nlLen]) ? $rest[$nlLen] : '';
-                if ($nextChar !== '' && $nextChar !== $delim && substr($rest, $nlLen, 3) !== '[[/') {
+                if ($nextChar !== '' && $nextChar !== $delim
+                    && substr($rest, $nlLen, 3) !== '[[/'
+                    && substr($rest, $nlLen, 2) !== '= ') {
                     $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl'));
                     $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";

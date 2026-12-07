@@ -1,0 +1,72 @@
+{"id": "1967-triple-anchor-def-reparse", "output": "<p><a class=\"newpage\" href=\"/# a\"></a><br />\n<a class=\"newpage\" href=\"/# a\">L</a><br />\n<a class=\"newpage\" href=\"/# a L\"></a><br />\n<a class=\"newpage\" href=\"/# a:b\"></a><br />\n<a class=\"newpage\" href=\"/# a.b\"></a><br />\n<a class=\"newpage\" href=\"/#\"></a><br />\n[<a class=\"newpage\" href=\"/# a\"></a>]<br />\n[<a class=\"newpage\" href=\"/# a\">L</a>]</p>"}
+{"id": "1902-double-open-double-close-literal", "output": "<p>[[table]][[table]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>"}
+{"id": "1967-wikidot-opener-separator-literal", "output": "<p>[[module CSS]]<br />\nbody { color: red; }<br />\n[[/module]]<br />\nafter</p>\n\n<p>[[module ListPages]]<br />\nbody<br />\n[[/module]]<br />\ntail</p>"}
+{"id": "1967-wikidot-code-html-reemit", "output": "<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"https://example.com/\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>"}
+{"id": "1963-04-blockquote-eof-underscore", "output": "<blockquote>\n<p>line1<br />\n<br /></p>\n</blockquote>"}
+{"id": "1963-09-blockquote-ul-trailing-br", "output": "<blockquote><ul>\n<li>a</li>\n</ul></blockquote>"}
+{"id": "1966-raw-02-empty-double-at-before-angle", "output": "<p>@@@@<span style=\"white-space: pre-wrap;\">**bold**</span></p>"}
+{"id": "1966-math-02-underscore-line", "output": "<p><span class=\"math-inline\">$xy$</span></p>"}
+{"id": "1966-math-03-anchor-def", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "1966-math-04-eref", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "1966-math-05-bibcite", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "1966-math-06-user", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "1966-math-07-button", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "1966-fn-01-footnote-in-math", "output": "<p><span class=\"math-inline\">$x y$</span></p>\n\n<div class=\"footnotes-footer\"><div class=\"title\">Footnotes</div><div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div></div>"}
+{"id": "1964-embed-iframe-spaced-equals", "output": "<p><iframe src = \"https://example.com\"></iframe></p>"}
+{"id": "1964-image-link-newline", "output": "<a href=\"https://example.com/x\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "1896-collapsible-heading-head-tail", "output": "<h1 id=\"toc0\"><span>Head</span></h1>\n<div class=\"collapsible-block\">\n<h1 id=\"toc0\"></h1>\n<div class=\"collapsible-block-folded\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></h1>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></h1>\n<div class=\"collapsible-block-content\">\n<h1 id=\"toc0\"></h1>\n</div>\n</div>\n</div>\n</div>\n</div>\n<p><span>tail</span></p>\n<p>A</p>\n<br />\nAfter"}
+{"id": "1897-anchor-reserved-head", "output": "<p>[#expr 1+1]<br />\n[#ifexpr 1+1]<br />\n<a href=\"#exprfoo\">Bar</a></p>"}
+{"id": "1897-interwiki-invalid-target", "output": "<p>[google:bar)x label]<br />\n[google:bar?x label]<br />\n[[google:bar)x label]]<br />\n[[google:bar?x label]]<br />\n[[google:bar)x]]<br />\n[[google:bar?x]]</p>"}
+{"id": "1897-triple-slug-leading-slash-case", "output": "<p><a href=\"/old:page\">/Old:Page</a><br />\n<a href=\"/old:page#Anchor\">/Old:Page</a></p>"}
+{"id": "1897-strikethrough-span-end-after-opener", "output": "<p><span>a &#8212;</span>b&#8212;</p>"}
+{"id": "1899-inline-math-apostrophe", "output": "<p><span class=\"math-inline\">$a&#39;b$</span></p>"}
+{"id": "1900-empty-toc-headings", "output": "\n<h1 id=\"toc0\"><span></span></h1>\n\n<h1 id=\"toc1\"><span></span></h1>\n\n<h1 id=\"toc2\"><span></span></h1>\n\n<h1 id=\"toc3\"><span></span></h1>\n\n<h1 id=\"toc4\"><span></span></h1>"}
+{"id": "1900-empty-notoc-headings", "output": "\n<h1><span></span></h1>\n\n<h1><span></span></h1>\n\n<h1><span></span></h1>\n\n<h1><span></span></h1>\n\n<h1><span></span></h1>\n\n<h1><span></span></h1>\n\n<h1><span></span></h1>\n\n<h2><span></span></h2>\n\n<h6><span></span></h6>"}
+{"id": "1900-list-heading-anchor-cross", "output": "<div>\n<ul>\n<li>x<br />\n<a href=\"http://example.org\"></a>\n<p><a href=\"http://example.org\"></a></p>\n<h1 id=\"toc0\"><a href=\"http://example.org\"><span>h</span></a></h1>\n<p><a href=\"http://example.org\"></a><br />\n[[/a]]<br /></p>\n</li>\n</ul>\n<br />\n[[/div]]"}
+{"id": "1900-uppercase-cross-type-closer", "output": "<p>[[ul]]<br />\n[[li]]a[[/li]]<br />\n[[/ol]]</p>"}
+{"id": "1900-uppercase-ul-absorbs-following", "output": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER</li>\n</ul>"}
+{"id": "1900-uppercase-ol-never-closes", "output": "<ul>\n<li>Case <p><br /></p>"}
+{"id": "1900-uppercase-ul-never-closes", "output": "<ul>\n<li>Case <p><br /></p>"}
+{"id": "1900-uppercase-ul-lowercase-closers", "output": "<ul>\n<li>Case <p><br /></p>"}
+{"id": "1901-double-at-containing-complete-angle-raw", "output": "<p><span style=\"white-space: pre-wrap;\">foo&#32;@&lt;&#32;&gt;@&#32;bar</span></p>"}
+{"id": "1951-anchor-nested-unclosed-inner-opener", "output": "<p><a href=\"/A\">x</a><a href=\"/B\">y</a></p>"}
+{"id": "1951-anchor-scored-two-openers-two-closers", "output": "<p><a href=\"/1\">a [[a href=&quot;/2&quot;]]b</a> c[[/a]]</p>"}
+{"id": "1951-anchor-three-openers-three-closers", "output": "<p><a href=\"/1\">a </a><a href=\"/2\">b [[a href=&quot;/3&quot;]]c</a> d e[[/a]]</p>"}
+{"id": "1951-center-li-trailing-space", "output": "<ul>\n<li>= hello<br /></li>\n</ul><br />"}
+{"id": "1951-center-li-blank-line", "output": "<ul>\n<li>\n<p style=\"text-align: center;\">hello<br /></p>\n</li>\n</ul>\n<br />"}
+{"id": "1951-center-div-closer-trailing", "output": "<div>first\n<p style=\"text-align: center;\">alpha </div></p>\n<p>trailing</p>"}
+{"id": "2100-embed-iframe-quoted-edge-whitespace", "output": "<p><iframe src=\"https://e.com\" width=\" x \" height=\" \"></iframe></p>"}
+{"id": "2100-file-head-double-space-path", "output": "<p><a href=\"/local--files//a%20%20b.txt\">a  b.txt</a></p>"}
+{"id": "2100-file-head-double-space-label", "output": "<p><a href=\"/local--files//a.txt\">lab  el</a></p>"}
+{"id": "2100-file-head-local-files-double-space", "output": "<p><a href=\"/local--files/local--files/a%20%20b.pdf\">/local--files/a  b.pdf</a></p>"}
+{"id": "2100-file-interior-double-space-path", "output": "<p><a href=\"/local--files//a%20%20b.pdf\">a  b.pdf</a></p>"}
+{"id": "2100-file-interior-double-space-label", "output": "<p><a href=\"/local--files//a.pdf\">x  y</a></p>"}
+{"id": "2100-file-interior-tab-path", "output": "<p><a href=\"/local--files//a%20%20%20%20b.pdf\">a    b.pdf</a></p>"}
+{"id": "2100-iframe-backslash-normalized", "output": "<p><iframe src=\"http://exa\\mple.com\" align=\"\" frameborder=\"\" height=\"\" scrolling=\"\" width=\"\" class=\"\" style=\"\"></iframe></p>"}
+{"id": "2100-iframe-whitespace-attribute-values", "output": "<p><iframe src=\"https://e.com\" align=\"\" frameborder=\"\" height=\"x    y\" scrolling=\"\" width=\" \" class=\"\" style=\"\"></iframe></p>"}
+{"id": "2100-expr-vt-around-plus", "output": "<p>2</p>"}
+{"id": "2100-ifexpr-vt-around-plus", "output": "<p>yes</p>"}
+{"id": "2100-expr-vt-after-plus", "output": "<p>2</p>"}
+{"id": "2104-list-blank-line-center", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\n= c"}
+{"id": "2015-expr-newline-separator", "output": "<p>2</p>"}
+{"id": "2015-ifexpr-newline-separator", "output": "<p>yes</p>"}
+{"id": "2015-expr-vt-separator", "output": "<p>2</p>"}
+{"id": "2015-expr-ff-separator", "output": "<p>2</p>"}
+{"id": "2015-ifexpr-vt-separator", "output": "<p>yes</p>"}
+{"id": "2015-ifexpr-ff-separator", "output": "<p>yes</p>"}
+{"id": "2084-expr-vt-around-plus", "output": "<p>2</p>"}
+{"id": "2084-ifexpr-vt-around-plus", "output": "<p>yes</p>"}
+{"id": "2084-expr-vt-after-plus", "output": "<p>2</p>"}
+{"id": "2136-angle-raw-noncharacter-hex", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#xFDD0;&#32;&amp;#xFDEF;&#32;&amp;#xFFFE;&#32;&amp;#xFFFF;&#32;&amp;#x1FFFE;</span></p>"}
+{"id": "2136-angle-raw-noncharacter-decimal", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#64976;&#32;&amp;#65534;&#32;&amp;#65535;</span></p>"}
+{"id": "2121-date-ff-attribute-separator", "output": "<p><span class=\"odate time_1700000000 format_%25Y\">14 Nov 2023 22:13</span></p>"}
+{"id": "control-date-vt-separator", "output": "<p><span class=\"odate time_1700000000 format_%25Y\">14 Nov 2023 22:13</span></p>"}
+{"id": "control-expr-normal", "output": "<p>7</p>"}
+{"id": "control-ifexpr-normal", "output": "<p>yes</p>"}
+{"id": "control-freelink-hash-no-space", "output": "<p>[[[#a]]]</p>"}
+{"id": "control-tableadv-attributed", "output": "<p>[[table class=&quot;x&quot;]][[table]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>"}
+{"id": "control-embed-nbsp", "output": "<p><iframe src=\"https://e.com\" height=\" \"></iframe></p>"}
+{"id": "control-heading-nbsp", "output": "\n<h1 id=\"toc0\"><span> </span></h1>\n\n<h1><span> </span></h1>"}
+{"id": "control-anchor-single", "output": "<p><a href=\"/A\">x</a></p>"}
+{"id": "control-center-normal", "output": "<p style=\"text-align: center;\">hello</p>"}
+{"id": "control-strikethrough-normal", "output": "<p><span style=\"text-decoration: line-through;\">a</span> &#8212;</p>"}

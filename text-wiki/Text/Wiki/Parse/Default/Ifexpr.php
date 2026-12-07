@@ -7,7 +7,7 @@ require_once dirname(__FILE__) . '/Expr.php';
 
 class Text_Wiki_Parse_Ifexpr extends Text_Wiki_Parse {
 
-    public $regex = '/\[\[#ifexpr\s+([^\]]*?)\]\]/i';
+    public $regex = '/\[\[#ifexpr[ \t]+([^\]]*?)\]\]/i';
 
     function process($matches)
     {

@@ -1,0 +1,622 @@
+{
+ "1967-triple-anchor-def-reparse": {
+  "cluster": "freelink-hash",
+  "source_ref": "oc-live-audit-s8-20261207/fourway.json",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085913-a1a102d6",
+  "source": "[[[# a]]]\n[[[# a | L]]]\n[[[# a L]]]\n[[[# a:b]]]\n[[[# a.b]]]\n[[[# ]]]\n[[[[# a]]]]\n[[[[# a | L]]]]\n",
+  "source_sha256": "d559e9712c22a2fbd689235025979858481c5122b0f5430e9515e408adf3de6b",
+  "live_html": "<p>[<a name=\"a\"></a>]<br />\n[[<a href=\"javascript:;\">a | L</a>]]<br />\n[[<a href=\"javascript:;\">a L</a>]]<br />\n[[<a href=\"javascript:;\">a:b</a>]]<br />\n[<a name=\"a.b\"></a>]<br />\n[[[# ]]]<br />\n[[<a name=\"a\"></a>]]<br />\n[[[<a href=\"javascript:;\">a | L</a>]]]</p>",
+  "live_html_sha256": "062223fca9316307708fa6b62880e2a85024b3986c4fca5491e2e31261abdb13",
+  "live_tidy": "\n\n<p>[<a name=\"a\"></a>]<br />\n[[<a href=\"javascript:;\">a | L</a>]]<br />\n[[<a href=\"javascript:;\">a L</a>]]<br />\n[[<a href=\"javascript:;\">a:b</a>]]<br />\n[<a name=\"a.b\"></a>]<br />\n[[[# ]]]<br />\n[[<a name=\"a\"></a>]]<br />\n[[[<a href=\"javascript:;\">a | L</a>]]]</p>\n"
+ },
+ "1902-double-open-double-close-literal": {
+  "cluster": "tableadv-adjacent",
+  "source_ref": "oc-live-audit-s8-20261207/fourway.json",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085913-a1a102d6",
+  "source": "[[table]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n",
+  "source_sha256": "454597e545098f3e2558ff3783d6c02b397a97af64427d096a81d0a8d1727eca",
+  "live_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+  "live_html_sha256": "7fe91db2b4a87791cfe28e4211c55ebda68e17cd738523ece26fb6fa68baaf78",
+  "live_tidy": "\n\n<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>\n"
+ },
+ "1967-wikidot-opener-separator-literal": {
+  "cluster": "module-separator",
+  "source_ref": "oc-live-audit-s8-20261207/fourway.json",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085913-a1a102d6",
+  "source": "[[module  CSS]]\nbody { color: red; }\n[[/module]]\nafter\n\n[[module\tListPages]]\nbody\n[[/module]]\ntail\n",
+  "source_sha256": "23063033fdf7fa7568562d5373ec106d9123e92c51193b323756a334fc6e8dab",
+  "live_html": "<p>after</p>\n<div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<p>body</p>\n</div>\n    \n    \n    \n    </div>\n<p>tail</p>",
+  "live_html_sha256": "0b36ce373fac9902b9c2ae29bb7e2ae258c67043770c38cbba34d6cccfee361a",
+  "live_tidy": "\n\n<p>after</p>\n<div class=\"list-pages-box\">\n<div class=\"list-pages-item\">\n<p>body</p>\n</div>\n</div>\n<p>tail</p>\n"
+ },
+ "1967-wikidot-code-html-reemit": {
+  "cluster": "html-stored-url",
+  "source_ref": "oc-live-audit-s8-20261207/fourway.json",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085913-a1a102d6",
+  "source": "[[module NoSuchMod]]\n[[code]]\nhi\n[[/code]]\n[[/module]]\nafter\n\n[[module NoSuchHtmlMod]]\n[[html]]\n<p>hi</p>\n[[/html]]\n[[/module]]\ntail\n\n[[module NoSuchRawMod]]\n@@[[code]]\nnot re-emitted\n[[/code]]@@\n[[/module]]\ndone\n",
+  "source_sha256": "b84d518e38c93518a638ae59f99516d685f29554ac0dd62f69fe6f867898a83a",
+  "live_html": "<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-12738483311215016431\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>",
+  "live_html_sha256": "33b24e2e942c38290be26ee8c12e9368c7b9d72f64d82763c9c0f5582d5c084d",
+  "live_tidy": "\n\n<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-12738483311215016431\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>\n"
+ },
+ "1963-04-blockquote-eof-underscore": {
+  "cluster": "blockquote-boundary",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "> line1 _",
+  "source_sha256": "0bac30292c3c0be1b0e655bd0115147e6a2d649838f01607398723521dbd6e47",
+  "live_html": "<blockquote>line1<br />\n<br /></blockquote>",
+  "live_html_sha256": "3ef77c8bb5bc84c2d9cf0cac0f2d7bc95ebc96b69b0b2d1ab0137f55b2a0e730",
+  "live_tidy": "\n\n<blockquote>line1<br />\n<br /></blockquote>\n"
+ },
+ "1963-09-blockquote-ul-trailing-br": {
+  "cluster": "blockquote-boundary",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "> [[ul]]\n> [[li]]a[[/li]]\n> [[/ul]]",
+  "source_sha256": "b6e01dac78987b3dc7a0053f6bf0ef58c0e509ee37d2376ca05dd21f6837553b",
+  "live_html": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>",
+  "live_html_sha256": "13ce2fcc53390e34e80bb4f422f62a3def41d5102ff61aacf390d6924e764a43",
+  "live_tidy": "\n\n<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>\n"
+ },
+ "1966-raw-02-empty-double-at-before-angle": {
+  "cluster": "raw-at-angle",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "@@@@@<**bold**>@",
+  "source_sha256": "fdbf29bc04fb974c31a599706f16d75bb8d3192ce863043c2372205f437a9b5e",
+  "live_html": "<p><span style=\"white-space: pre-wrap;\">**bold**</span></p>",
+  "live_html_sha256": "06af1e92115a72451d2a0e1c565c95ac4f574330d3f10b305ac5c4cfe0109e07",
+  "live_tidy": "\n\n<p><span style=\"white-space: pre-wrap;\">**bold**</span></p>\n"
+ },
+ "1966-math-02-underscore-line": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x _\ny $]]",
+  "source_sha256": "da3c8380a7a6264d3d4a8ecdd3f5d983fb30eb21e40b250a26017138ae091c7a",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1966-math-03-anchor-def": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x [[# a]] y $]]",
+  "source_sha256": "9b439bc8eb62a7db1c76b5ffdaea8d60dbaa7f6e52c5999e61f26c5e9a4e21ed",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1966-math-04-eref": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x [[eref e1]] y $]]",
+  "source_sha256": "6207caf59e96e59fa9dbd6b4a69b8cabf44f1143b8f4abacb210591dd6113e01",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1966-math-05-bibcite": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x ((bibcite b1)) y $]]",
+  "source_sha256": "c952d5248b1643585701cc56cc8a172c30d972abad5368e3c1329eb035465a9d",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1966-math-06-user": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x [[user alice]] y $]]",
+  "source_sha256": "1c3c0c94fe90a218c7f0b2c5cb37296eb4b3d42e11ad6cb5d8fc7e8b18d2e68c",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1966-math-07-button": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x [[button edit]] y $]]",
+  "source_sha256": "7e149b1817047cf1fee468a06e40f7eb9659183200fe0c150d43b426374da910",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1966-fn-01-footnote-in-math": {
+  "cluster": "mathinline-suppression",
+  "source_ref": "Rokurolize/ftml#2140",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s4",
+  "source": "[[$ x [[footnote]]fn[[/footnote]] y $]]",
+  "source_sha256": "f5f742c23022af67a443457c468f0ec40c63f17f547908eb6eec776ea938619f",
+  "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+  "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$$</span></p>\n"
+ },
+ "1964-embed-iframe-spaced-equals": {
+  "cluster": "embed-iframe",
+  "source_ref": "Rokurolize/ftml#2141",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s3",
+  "source": "[[embed]]<iframe src = \"https://example.com\"></iframe>[[/embed]]",
+  "source_sha256": "2ad9053c315e10fc5a75d6b8f798d29a13971e4fc6ad4e2793af12e107454eb5",
+  "live_html": "<div class=\"error-block\">Sorry, no match for the embedded content.</div>",
+  "live_html_sha256": "0d94a629bbda9bb7b87fcaf86579d5195ffef1ffcfd644fd09babead0f4c04b0",
+  "live_tidy": "\n\n<div class=\"error-block\">Sorry, no match for the embedded content.</div>\n"
+ },
+ "1964-image-link-newline": {
+  "cluster": "image-link-newline",
+  "source_ref": "Rokurolize/ftml#2141",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s3",
+  "source": "[[image https://example.com/a.png link=\"\nhttps://example.com/x\"]]",
+  "source_sha256": "3bb59706abda2d3e6ddf86522f4a3345377b9ba371ac06b0024d676249fadc60",
+  "live_html": "<p>[[image <a href=\"https://example.com/a.png\">https://example.com/a.png</a> link=&quot;<br />\n<a href=\"https://example.com/x\">https://example.com/x</a>&quot;]]</p>",
+  "live_html_sha256": "7cff053e1caeee63157805f7d114b1f600da2bbc27a0397f22af9a7f4180e07c",
+  "live_tidy": "\n\n<p>[[image <a href=\"https://example.com/a.png\">https://example.com/a.png</a> link=&quot;<br />\n<a href=\"https://example.com/x\">https://example.com/x</a>&quot;]]</p>\n"
+ },
+ "1896-collapsible-heading-head-tail": {
+  "cluster": "collapsible-heading",
+  "source_ref": "Rokurolize/ftml#2142",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s5",
+  "source": "+ Head [[collapsible]] tail\nA\n[[/collapsible]]\nAfter\n",
+  "source_sha256": "894e657309ff79c3325f496005850f956d27ab7084187ff2605eb09a777c0b3f",
+  "live_html": "<h1 id=\"toc0\"><span>Head</span></h1><div class=\"collapsible-block\"><h1 id=\"toc0\"></h1><div class=\"collapsible-block-folded\"><h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></h1><div class=\"collapsible-block-unfolded\" style=\"display:none\"><div class=\"collapsible-block-unfolded-link\"><h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></h1><div class=\"collapsible-block-content\"><h1 id=\"toc0\">tail</h1></div></div></div></div></div><p><span>A</span></p><span><br />\nAfter</span>",
+  "live_html_sha256": "6f5447d138e6362c5b60c992f4cc6819bb28a98eab9cb5d7c12099939b09c313",
+  "live_tidy": "\n\n<h1 id=\"toc0\"><span>Head</span></h1>\n<div class=\"collapsible-block\">\n<h1 id=\"toc0\"></h1>\n<div class=\"collapsible-block-folded\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></h1>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\">\n<h1 id=\"toc0\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></h1>\n<div class=\"collapsible-block-content\">\n<h1 id=\"toc0\">tail</h1>\n</div>\n</div>\n</div>\n</div>\n</div>\n<p><span>A</span></p>\n<span><br />\nAfter</span>"
+ },
+ "1897-anchor-reserved-head": {
+  "cluster": "url-expr-anchor",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[#expr 1+1]\n[#ifexpr 1+1]\n[#exprfoo Bar]\n",
+  "source_sha256": "13e577cdc5dc6c54545cc8722012a144203d5f507f6712f10e732c859ab98d6a",
+  "live_html": "<p><a href=\"#expr\">1+1</a><br />\n<a href=\"#ifexpr\">1+1</a><br />\n<a href=\"#exprfoo\">Bar</a></p>",
+  "live_html_sha256": "f5575546a393d049727904e128d86991d4f174bf44009414ca9a97aa823cca22",
+  "live_tidy": "\n\n<p><a href=\"#expr\">1+1</a><br />\n<a href=\"#ifexpr\">1+1</a><br />\n<a href=\"#exprfoo\">Bar</a></p>\n"
+ },
+ "1897-interwiki-invalid-target": {
+  "cluster": "interwiki-rparen",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[google:bar)x label]\n[google:bar?x label]\n[[google:bar)x label]]\n[[google:bar?x label]]\n[[google:bar)x]]\n[[google:bar?x]]\n",
+  "source_sha256": "a9e44263c95afa88de762ace502d29f2415ef281987ac40463875dedf4c9d5ec",
+  "live_html": "<p><a href=\"https://www.google.com/search?q=bar)x\" onclick=\"window.open(this.href, '_blank'); return false;\">label</a><br />\n[google:bar?x label]<br />\n[<a href=\"https://www.google.com/search?q=bar)x\" onclick=\"window.open(this.href, '_blank'); return false;\">label</a>]<br />\n[[google:bar?x label]]<br />\n[<a href=\"https://www.google.com/search?q=bar)x\" onclick=\"window.open(this.href, '_blank'); return false;\">bar)x</a>]<br />\n[[google:bar?x]]</p>",
+  "live_html_sha256": "ca3d882901d038350f24f48212725b7768931fb0ff4563615719cbb787835dc2",
+  "live_tidy": "\n\n<p><a href=\"https://www.google.com/search?q=bar)x\" onclick=\"window.open(this.href, '_blank'); return false;\">label</a><br />\n[google:bar?x label]<br />\n[<a href=\"https://www.google.com/search?q=bar)x\" onclick=\"window.open(this.href, '_blank'); return false;\">label</a>]<br />\n[[google:bar?x label]]<br />\n[<a href=\"https://www.google.com/search?q=bar)x\" onclick=\"window.open(this.href, '_blank'); return false;\">bar)x</a>]<br />\n[[google:bar?x]]</p>\n"
+ },
+ "1897-triple-slug-leading-slash-case": {
+  "cluster": "freelink-abs-case",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[[/Old:Page]]]\n[[[/Old:Page#Anchor]]]\n",
+  "source_sha256": "4d919a040b8780cadb79d843f3669636fac4b7567677ffa1031b45e163b0ee2b",
+  "live_html": "<a href=\"/Old:Page\">/Old:Page</a><br />\n<a href=\"/Old:Page#Anchor\">/Old:Page</a>",
+  "live_html_sha256": "5c13b110964bdf0ae9a0b7dde181af4bd257142532e5ac2a50cc789f251aefd8",
+  "live_tidy": "\n\n<a href=\"/Old:Page\">/Old:Page</a><br />\n<a href=\"/Old:Page#Anchor\">/Old:Page</a>"
+ },
+ "1897-strikethrough-span-end-after-opener": {
+  "cluster": "strikethrough-span",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[span]]a --[[/span]]b--\n",
+  "source_sha256": "18ef5994b5d42a4c6ed9ca333dcec900ccba8d5b444d6db6a16f3d677a1817dc",
+  "live_html": "<p><span>a b</span></p>",
+  "live_html_sha256": "ac9d9f997320c0708ea8b2fbc9a581e9d9ef79c81682c34f89f13732649b673c",
+  "live_tidy": "\n\n<p><span>a b</span></p>\n"
+ },
+ "1899-inline-math-apostrophe": {
+  "cluster": "mathinline-apostrophe",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[$ a'b $]]\n",
+  "source_sha256": "7bcf624b3bbe365a24ac79b58652fac5a07783d2ff82c27925ff6ade7a2f8dd7",
+  "live_html": "<p><span class=\"math-inline\">$a'b$</span></p>",
+  "live_html_sha256": "6ce4467d9fc858222614215570c8e9a449325a1e0f44dd845329524a01ac13e1",
+  "live_tidy": "\n\n<p><span class=\"math-inline\">$a'b$</span></p>\n"
+ },
+ "1900-empty-toc-headings": {
+  "cluster": "heading-empty",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "+ \n+ ****\n+ ////\n+ {{}}\n+ [[span]][[/span]]\n",
+  "source_sha256": "910f2ba0b3e6170dd4f7aebabede57cf11e59f98c978948024452f14d5e6b943",
+  "live_html": "<h1 id=\"toc6\"></h1><h1 id=\"toc7\"></h1><h1 id=\"toc8\"></h1><h1 id=\"toc9\"></h1>",
+  "live_html_sha256": "8eb7782512f83d5a70427421c9a17d4d2733bc6b08d7e0a351472a129c331565",
+  "live_tidy": "\n\n<h1 id=\"toc6\"></h1>\n<h1 id=\"toc7\"></h1>\n<h1 id=\"toc8\"></h1>\n<h1 id=\"toc9\"></h1>\n"
+ },
+ "1900-empty-notoc-headings": {
+  "cluster": "heading-empty",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "+* \n+* [!--hidden--]\n+* @@@@\n+* ****\n+* ////\n+* {{}}\n+* [[span]][[/span]]\n++* \n++++++* \n",
+  "source_sha256": "f85da4af0946c83222204f6693ec9f34cc92240511e6ddecaf65241f32fa005c",
+  "live_html": "",
+  "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "live_tidy": ""
+ },
+ "1900-list-heading-anchor-cross": {
+  "cluster": "anchor-nesting",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[div]]\n[[ul]]\n[[li]]\nx\n[[a href=\"http://example.org\"]]\n\n[[a href=\"http://example.org\"]]\n+ h[[/div]]\n[[/a]]\n[[/a]]\n[[/li]]\n[[/ul]]\n[[/div]]\n",
+  "source_sha256": "5d2c803f6d6d7efe10314932797e7039bb029ffa0961b50200ab322b7f583ce5",
+  "live_html": "<a href=\"http://example.org\"><br />\n<br /></a>\n<p><a href=\"http://example.org\"></a></p>\n<h1 id=\"toc12\"><a href=\"http://example.org\"><span>h</span></a></h1>",
+  "live_html_sha256": "c1b6e75f6d68db37c961d813159be89a8e9d1b1d8e484a8162f7ce4f55873ea1",
+  "live_tidy": "\n\n<a href=\"http://example.org\"><br />\n<br /></a>\n<p><a href=\"http://example.org\"></a></p>\n<h1 id=\"toc12\"><a href=\"http://example.org\"><span>h</span></a></h1>\n"
+ },
+ "1900-uppercase-cross-type-closer": {
+  "cluster": "explicit-list-case",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[ul]]\n[[li]]a[[/li]]\n[[/ol]]\n",
+  "source_sha256": "7b4acb7e982475ec73a646cffca713bdf3b9423b5c4ec2f79697f27c37690f8a",
+  "live_html": "<ul>\n<li>a</li>\n</ul>\n<br />",
+  "live_html_sha256": "a49fc7c79fbba4dc4f4d70786a7a1086e3a229e21296cc8215beba2a4f21de79",
+  "live_tidy": "\n\n<ul>\n<li>a</li>\n</ul>\n<br />\n"
+ },
+ "1900-uppercase-ul-absorbs-following": {
+  "cluster": "explicit-list-case",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[UL]]\n[[LI]]A[[/LI]]\n[[LI]]B[[/LI]]\n[[/UL]]\n\nAFTER",
+  "source_sha256": "641b7a06799fe69ef7d6694c935f1621cdb089fcd3b1aed4eb69de9de2f0176b",
+  "live_html": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER",
+  "live_html_sha256": "1a8ea31bc4b43bcdab28a102adce89c98b44e4b87a9ba8179ba74decdc8db9f6",
+  "live_tidy": "\n\n<ul>\n<li>A</li>\n<li>B<br />\nAFTER "
+ },
+ "1900-uppercase-ol-never-closes": {
+  "cluster": "explicit-list-case",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[OL]]\n[[LI]]Case[[/LI]]\n[[/OL]]",
+  "source_sha256": "91b18ba0ee7b0a480e2f1601a8f2bfee171809472aef8d32ef4afd3f1c7f61bb",
+  "live_html": "<li>Case<br />\n",
+  "live_html_sha256": "f1458d86a3cf1599941c9918d8795527a2ed1b41f6cb1e286684cd2953923ff7",
+  "live_tidy": "\n\n<ul>\n<li>Case<br />\n"
+ },
+ "1900-uppercase-ul-never-closes": {
+  "cluster": "explicit-list-case",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[UL]]\n[[LI]]Case[[/LI]]\n[[/UL]]",
+  "source_sha256": "8cfc619e46fa0a22817f7ab555006ea856be48228b7d11c4c6dcddf3d8e47fec",
+  "live_html": "<li>Case<br />\n",
+  "live_html_sha256": "f1458d86a3cf1599941c9918d8795527a2ed1b41f6cb1e286684cd2953923ff7",
+  "live_tidy": "\n\n<ul>\n<li>Case<br />\n"
+ },
+ "1900-uppercase-ul-lowercase-closers": {
+  "cluster": "explicit-list-case",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "[[UL]]\n[[LI]]Case[[/li]]\n[[/ul]]",
+  "source_sha256": "694fe2ecb42d049c3e7f8f05b91162e0dc47030605e00494c65f09b0607d3f05",
+  "live_html": "<li>Case<br />\n",
+  "live_html_sha256": "f1458d86a3cf1599941c9918d8795527a2ed1b41f6cb1e286684cd2953923ff7",
+  "live_tidy": "\n\n<ul>\n<li>Case<br />\n"
+ },
+ "1901-double-at-containing-complete-angle-raw": {
+  "cluster": "raw-at-angle",
+  "source_ref": "Rokurolize/ftml#2143",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6",
+  "source": "@@foo @< >@ bar@@",
+  "source_sha256": "c03cfcce7a43ff0108272aded9ca0f5aef103742a39b88d1317e34d166393db1",
+  "live_html": "",
+  "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "live_tidy": ""
+ },
+ "1951-anchor-nested-unclosed-inner-opener": {
+  "cluster": "anchor-nesting",
+  "source_ref": "Rokurolize/ftml#1951#issuecomment-7476462530",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[a href=\"/A\"]]x[[a href=\"/B\"]]y[[/a]]",
+  "source_sha256": "79866b71133840bd0ed46e1034f50480dd55d8b823ed52b0845d59360dfe0dab",
+  "live_html": "<p><a href=\"/A\">x[[a href=&quot;/B&quot;]]y</a></p>",
+  "live_html_sha256": "78b58fdfcabda0d7cad615e97adc6e7135dbbf2f4890ed8852cc292aafcdc78f",
+  "live_tidy": "\n\n<p><a href=\"/A\">x[[a href=&quot;/B&quot;]]y</a></p>\n"
+ },
+ "1951-anchor-scored-two-openers-two-closers": {
+  "cluster": "anchor-nesting",
+  "source_ref": "Rokurolize/ftml#1951#issuecomment-7476462530",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[a_ href=\"/1\"]]a [[a href=\"/2\"]]b[[/a]] c[[/a]]",
+  "source_sha256": "5166492c053fe9bcbc524c3183feac1f115b0d80cc6f944d462460bdc9e75eae",
+  "live_html": "<a href=\"/1\">a</a> <a href=\"/2\">b</a> c",
+  "live_html_sha256": "d165f605d2c00dd8d2aafee0bdf63ac0b205e749c2f84cabb7fed09376037351",
+  "live_tidy": "\n\n<a href=\"/1\">a</a> <a href=\"/2\">b</a> c"
+ },
+ "1951-anchor-three-openers-three-closers": {
+  "cluster": "anchor-nesting",
+  "source_ref": "Rokurolize/ftml#1951#issuecomment-7476462530",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[a href=\"/1\"]]a [[a href=\"/2\"]]b [[a href=\"/3\"]]c[[/a]] d[[/a]] e[[/a]]",
+  "source_sha256": "2f2632ac95c9c51f2f66ee282ba11e3b6949d219dfedd4724b45ca7a8bff3760",
+  "live_html": "<p><a href=\"/1\">a</a> <a href=\"/2\">b</a> <a href=\"/3\">c</a> d e</p>",
+  "live_html_sha256": "7ebb5b5bae499d21944219ea0b7a81bb280ca560a8db17f1d0c7dfab5d6b56dc",
+  "live_tidy": "\n\n<p><a href=\"/1\">a</a> <a href=\"/2\">b</a> <a href=\"/3\">c</a> d e</p>\n"
+ },
+ "1951-center-li-trailing-space": {
+  "cluster": "center-ownership",
+  "source_ref": "Rokurolize/ftml#1951#issuecomment-7476462530",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[ul]]\n[[li]] \n= hello\n[[/li]]\n[[/ul]]",
+  "source_sha256": "0e9dd95903282fd2ea8012867463f7a308981ac71440718b913ee2b9dd8c5709",
+  "live_html": "<ul>\n<li>\n<p style=\"text-align: center;\">hello</p>\n</li>\n</ul>\n<br />",
+  "live_html_sha256": "f65801b3b07d28f454b02e0bd653bcb761f6aba60a6181d2529e0add45d0f919",
+  "live_tidy": "\n\n<ul>\n<li>\n<p style=\"text-align: center;\">hello</p>\n</li>\n</ul>\n<br />\n"
+ },
+ "1951-center-li-blank-line": {
+  "cluster": "center-ownership",
+  "source_ref": "Rokurolize/ftml#1951#issuecomment-7476462530",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[ul]]\n[[li]]\n\n= hello\n[[/li]]\n[[/ul]]",
+  "source_sha256": "951a22c7be4581e84f65618525361ded4a40e820e98c3f143e1d1acf019a9fb1",
+  "live_html": "<ul>\n<li>= hello<br /></li>\n</ul>\n<br />",
+  "live_html_sha256": "430877453209b2c36753f0511473837ba43ec3e61925ab0c61530d1134b18c69",
+  "live_tidy": "\n\n<ul>\n<li>= hello<br /></li>\n</ul>\n<br />\n"
+ },
+ "1951-center-div-closer-trailing": {
+  "cluster": "center-ownership",
+  "source_ref": "Rokurolize/ftml#1951#issuecomment-7476462530",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[div_]]\nfirst\n= alpha [[/div]]\ntrailing",
+  "source_sha256": "3696adef436723a55c3c2e75e43e96095d3b5ce2bca8885df57dc3a0581df810",
+  "live_html": "<div>first\n<p style=\"text-align: center;\">alpha</p>\n</div>\n<p>trailing</p>",
+  "live_html_sha256": "657f0e60e61bbe0b6091dc2c70867a31b1f8c4572dc41d865632c8fe7a958194",
+  "live_tidy": "\n\n<div>first\n<p style=\"text-align: center;\">alpha</p>\n</div>\n<p>trailing</p>\n"
+ },
+ "2100-embed-iframe-quoted-edge-whitespace": {
+  "cluster": "embed-iframe",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[embed]]\n<iframe src=\"https://e.com\" width=\" x \" height=\" \"></iframe>\n[[/embed]]",
+  "source_sha256": "2cbed6c354142fe63988cea7dfd535c51065520f197aa328223a8a55de8a3aa9",
+  "live_html": "<p><iframe src=\"https://e.com\" width=\"x\" height=\"&nbsp;\"></iframe></p>",
+  "live_html_sha256": "93556ef8dbe8c57f1c607fe5013ed6bbdc0fbd23b7ea26474a96d15fa56c6a96",
+  "live_tidy": "\n\n<p><iframe src=\"https://e.com\" width=\"x\" height=\"&nbsp;\"></iframe></p>\n"
+ },
+ "2100-file-head-double-space-path": {
+  "cluster": "file-whitespace",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[file a  b.txt]]",
+  "source_sha256": "1300e7a8ede234096e5dce288a8b8d7774c7eb4807d9157251267e338353c1d9",
+  "live_html": "<p><a href=\"/local--files/probe-audit-20261207-s7/a%20b.txt\">a b.txt</a></p>",
+  "live_html_sha256": "821f093dde89ce35a643acaf4548c199b53a7d75d01313b93eb9063c2f5624e6",
+  "live_tidy": "\n\n<p><a href=\"/local--files/probe-audit-20261207-s7/a%20b.txt\">a b.txt</a></p>\n"
+ },
+ "2100-file-head-double-space-label": {
+  "cluster": "file-whitespace",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[file a.txt|lab  el]]",
+  "source_sha256": "f0b02a75910dfa117734de3704be3c219863fe142f2da8d1c7ca06b5f19c34f6",
+  "live_html": "<p><a href=\"/local--files/probe-audit-20261207-s7/a.txt\">lab el</a></p>",
+  "live_html_sha256": "99d2fbc346bc66c0b02f8d478358440742f541d284b73c40aa38186e724c1e25",
+  "live_tidy": "\n\n<p><a href=\"/local--files/probe-audit-20261207-s7/a.txt\">lab el</a></p>\n"
+ },
+ "2100-file-head-local-files-double-space": {
+  "cluster": "file-whitespace",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[file /local--files/a  b.pdf]]",
+  "source_sha256": "a9a672b99b5bdccea8a91de8f17c8175c523e7975a831b37ff71612cd583f6e6",
+  "live_html": "<p><a href=\"/local--files/local--files/a%20b.pdf\">/local--files/a b.pdf</a></p>",
+  "live_html_sha256": "0a8ce849d43d2bcddc58507bd847e20550841b1ce3356226ab6d6fa796c71ac8",
+  "live_tidy": "\n\n<p><a href=\"/local--files/local--files/a%20b.pdf\">/local--files/a b.pdf</a></p>\n"
+ },
+ "2100-file-interior-double-space-path": {
+  "cluster": "file-whitespace",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[file a  b.pdf]]",
+  "source_sha256": "0481f7b9d6217b63a9a839faf1899bacc4916cb7fad82c1ed21d29e68e72bbe9",
+  "live_html": "<p><a href=\"/local--files/probe-audit-20261207-s7/a%20b.pdf\">a b.pdf</a></p>",
+  "live_html_sha256": "56ccc9ca6589014f461319c89b004c7935e91bd14fff6538e2ea89182ba5c481",
+  "live_tidy": "\n\n<p><a href=\"/local--files/probe-audit-20261207-s7/a%20b.pdf\">a b.pdf</a></p>\n"
+ },
+ "2100-file-interior-double-space-label": {
+  "cluster": "file-whitespace",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[file a.pdf|x  y]]",
+  "source_sha256": "a3a27ed56412a6cb5114d04862eeb7f7480587d0a1847e4778e03eb8b62a51d1",
+  "live_html": "<p><a href=\"/local--files/probe-audit-20261207-s7/a.pdf\">x y</a></p>",
+  "live_html_sha256": "238fd5c7aa46bfc172970905652e59426fc7000db18b5bbcba23d1402b1a8e33",
+  "live_tidy": "\n\n<p><a href=\"/local--files/probe-audit-20261207-s7/a.pdf\">x y</a></p>\n"
+ },
+ "2100-file-interior-tab-path": {
+  "cluster": "file-whitespace",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[file a\tb.pdf]]",
+  "source_sha256": "79d0b39a4a81b29f7c6c8ac9534cccd516c1075841dd7e186b8b2aa1e1650464",
+  "live_html": "<p><a href=\"/local--files/probe-audit-20261207-s7/a%20b.pdf\">a b.pdf</a></p>",
+  "live_html_sha256": "56ccc9ca6589014f461319c89b004c7935e91bd14fff6538e2ea89182ba5c481",
+  "live_tidy": "\n\n<p><a href=\"/local--files/probe-audit-20261207-s7/a%20b.pdf\">a b.pdf</a></p>\n"
+ },
+ "2100-iframe-backslash-normalized": {
+  "cluster": "iframe-normalization",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[iframe http://exa\\mple.com]]",
+  "source_sha256": "9147fa6d4b06d74246cd6095f572a4f6826954e94ea6e5e04005f7b123c382aa",
+  "live_html": "<p><iframe src=\"http://exa/mple.com\" align=\"\" frameborder=\"\" height=\"\" scrolling=\"\" width=\"\" class=\"\" style=\"\"></iframe></p>",
+  "live_html_sha256": "ef09e0582b7b9565e8997ad4dbd08c4580f4b43e9fd0edca5097ecb33f37253a",
+  "live_tidy": "\n\n<p><iframe src=\"http://exa/mple.com\" align=\"\" frameborder=\"\" height=\"\" scrolling=\"\" width=\"\" class=\"\" style=\"\"></iframe></p>\n"
+ },
+ "2100-iframe-whitespace-attribute-values": {
+  "cluster": "iframe-normalization",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[iframe https://e.com width=\" \" height=\"x\ty\"]]",
+  "source_sha256": "dc0164a12050dcc5d94ef4f7f829d87f004b807166cc89eace6c450c0f61e523",
+  "live_html": "<p><iframe src=\"https://e.com\" align=\"\" frameborder=\"\" height=\"x y\" scrolling=\"\" width=\"\" class=\"\" style=\"\"></iframe></p>",
+  "live_html_sha256": "950fc555b363e6527c78eb0b51c9eeb8eaea8bd7e5ba0d3cb05e262f6241762f",
+  "live_tidy": "\n\n<p><iframe src=\"https://e.com\" align=\"\" frameborder=\"\" height=\"x y\" scrolling=\"\" width=\"\" class=\"\" style=\"\"></iframe></p>\n"
+ },
+ "2100-expr-vt-around-plus": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[#expr 1\u000b+\u000b1 ]]",
+  "source_sha256": "1e2e1e411dcdfd3720a075f8218567fc1eccda4f76ea9478d035e3d31380f3c5",
+  "live_html": "<p>syntax error near `+1`</p>",
+  "live_html_sha256": "81cec2b9d333e5db1340e338196e1dfa9964ec17f96702bab4a613c846bbcb40",
+  "live_tidy": "\n\n<p>syntax error near `+1`</p>\n"
+ },
+ "2100-ifexpr-vt-around-plus": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[#ifexpr 1\u000b+\u000b1 | yes | no ]]",
+  "source_sha256": "748e1d7a68e5f8e2561f47525fca1cc10e73f6f18f2656e478ac0d6a5f55575c",
+  "live_html": "<p>syntax error near `+1`</p>",
+  "live_html_sha256": "81cec2b9d333e5db1340e338196e1dfa9964ec17f96702bab4a613c846bbcb40",
+  "live_tidy": "\n\n<p>syntax error near `+1`</p>\n"
+ },
+ "2100-expr-vt-after-plus": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2100#issuecomment-7476462857",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[#expr 1+\u000b1 ]]",
+  "source_sha256": "042a1a5f18c1d68aaa4e7ee90ae12e863dae2aa460a7755b85067752fe8038e4",
+  "live_html": "<p>syntax error near `1`</p>",
+  "live_html_sha256": "06ac3f1dc5bc7be930e9ec4b1ba30f9945cb29fa9a113b646a08cab186dd15de",
+  "live_tidy": "\n\n<p>syntax error near `1`</p>\n"
+ },
+ "2104-list-blank-line-center": {
+  "cluster": "center-ownership",
+  "source_ref": "merged Rokurolize/ftml#2104 / orchestrator STATE.md:3238",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s7",
+  "source": "[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n\n= c\n",
+  "source_sha256": "8debb8f62922fa4da7df139612c1b306c87b5cd6b12631773ef201f590c440f4",
+  "live_html": "<ul>\n<li>a</li>\n</ul>\n<p style=\"text-align: center;\">c</p>",
+  "live_html_sha256": "b9f55889cd05b548dba0b076d63847c15405406edf72c509007ef935edda694f",
+  "live_tidy": "\n\n<ul>\n<li>a</li>\n</ul>\n<p style=\"text-align: center;\">c</p>\n"
+ },
+ "2015-expr-newline-separator": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2015",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#expr\n1+1]]",
+  "source_sha256": "f1d725461854fb2ecb653a1bf074cfdcb43a9283df8de242dce2a9d7b753a953",
+  "live_html": "<p>[[#expr<br />\n1+1]]</p>",
+  "live_html_sha256": "bebe55044c429f950fa5e15eddcfd5a2556083e8ca1e41f260cfee060b105f5f",
+  "live_tidy": "\n\n<p>[[#expr<br />\n1+1]]</p>\n"
+ },
+ "2015-ifexpr-newline-separator": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2015",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#ifexpr\n1 | yes | no]]",
+  "source_sha256": "7fa3e24d47a1c25d6c5d691f5a5bff23a999b309a36e3664301b91e7d751a2f9",
+  "live_html": "<p>[[#ifexpr<br />\n1 | yes | no]]</p>",
+  "live_html_sha256": "43fbf9b6de8503a35559a10cbaeef0b47a773aab305752e5ffbd94bcdea042a7",
+  "live_tidy": "\n\n<p>[[#ifexpr<br />\n1 | yes | no]]</p>\n"
+ },
+ "2015-expr-vt-separator": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2015",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#expr\u000b1+1]]",
+  "source_sha256": "d265211de79d662f07a7b597115dd5f9ece92d1aebc5d7311aee989a1acbd9c6",
+  "live_html": "<p>[[#expr1+1]]</p>",
+  "live_html_sha256": "c99517a7375c728e77df06f0ad19a88f5838ac63a0f780c739729a91408dfb01",
+  "live_tidy": "\n\n<p>[[#expr1+1]]</p>\n"
+ },
+ "2015-expr-ff-separator": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2015",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#expr\f1+1]]",
+  "source_sha256": "bf640db175704383c9ce5d1ba37a842c2d05f13b64f73d9b77e506798cfecc2c",
+  "live_html": "<p>[[#expr1+1]]</p>",
+  "live_html_sha256": "c99517a7375c728e77df06f0ad19a88f5838ac63a0f780c739729a91408dfb01",
+  "live_tidy": "\n\n<p>[[#expr1+1]]</p>\n"
+ },
+ "2015-ifexpr-vt-separator": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2015",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#ifexpr\u000b1 | yes | no]]",
+  "source_sha256": "98921d797e51cb22f08793834e2ba532c0052bb7cdd75e487a73282d69364e49",
+  "live_html": "<p>[[#ifexpr1 | yes | no]]</p>",
+  "live_html_sha256": "7aae00bee3240e15b2110e0371b995ab34a61150fd07bcbe3c0a9535dce18a2d",
+  "live_tidy": "\n\n<p>[[#ifexpr1 | yes | no]]</p>\n"
+ },
+ "2015-ifexpr-ff-separator": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2015",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#ifexpr\f1 | yes | no]]",
+  "source_sha256": "fc2e1a3440c7402c0acee33f01ec45d462ae9f7922f8489b0f2ec08e581d0e72",
+  "live_html": "<p>[[#ifexpr1 | yes | no]]</p>",
+  "live_html_sha256": "7aae00bee3240e15b2110e0371b995ab34a61150fd07bcbe3c0a9535dce18a2d",
+  "live_tidy": "\n\n<p>[[#ifexpr1 | yes | no]]</p>\n"
+ },
+ "2084-expr-vt-around-plus": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2084",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#expr 1\u000b+\u000b1]]",
+  "source_sha256": "31c0236472a84a3147492ae95b5846558491ab5def6ca9fa805fa989c40958cc",
+  "live_html": "<p>syntax error near `+1`</p>",
+  "live_html_sha256": "81cec2b9d333e5db1340e338196e1dfa9964ec17f96702bab4a613c846bbcb40",
+  "live_tidy": "\n\n<p>syntax error near `+1`</p>\n"
+ },
+ "2084-ifexpr-vt-around-plus": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2084",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#ifexpr 1\u000b+\u000b1 | yes | no]]",
+  "source_sha256": "44cccb20afe16123f82d878280918abaf33f1421ad9eae8cc552da1e2745cc57",
+  "live_html": "<p>syntax error near `+1`</p>",
+  "live_html_sha256": "81cec2b9d333e5db1340e338196e1dfa9964ec17f96702bab4a613c846bbcb40",
+  "live_tidy": "\n\n<p>syntax error near `+1`</p>\n"
+ },
+ "2084-expr-vt-after-plus": {
+  "cluster": "expr-control",
+  "source_ref": "Rokurolize/ftml#2084",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[#expr 1+\u000b1]]",
+  "source_sha256": "6538895ccef891cda3a18e44871a3131044c747b93224ef1f1a0d2cecc7c56a5",
+  "live_html": "<p>syntax error near `1`</p>",
+  "live_html_sha256": "06ac3f1dc5bc7be930e9ec4b1ba30f9945cb29fa9a113b646a08cab186dd15de",
+  "live_tidy": "\n\n<p>syntax error near `1`</p>\n"
+ },
+ "2136-angle-raw-noncharacter-hex": {
+  "cluster": "raw-noncharacter",
+  "source_ref": "Rokurolize/ftml#2136",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "@<&#xFDD0; &#xFDEF; &#xFFFE; &#xFFFF; &#x1FFFE;>@",
+  "source_sha256": "5d7a308a6c977e6571cbeefcf46044e31ee79d7f2a59cbdf89fc75510a370aaa",
+  "live_html": "<span style=\"white-space: pre-wrap;\">﷐&#32;﷯&#32;�&#32;�&#32;🿾</span>",
+  "live_html_sha256": "ee8ba398789ea466d7d0928c2fe0ac0f761f40514f1e16d198553c1ca8d8cf1e",
+  "live_tidy": "\n\n<span style=\"white-space: pre-wrap;\">﷐&#32;﷯&#32;�&#32;�&#32;🿾</span>"
+ },
+ "2136-angle-raw-noncharacter-decimal": {
+  "cluster": "raw-noncharacter",
+  "source_ref": "Rokurolize/ftml#2136",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "@<&#64976; &#65534; &#65535;>@",
+  "source_sha256": "9b88d987e3ffe6d747b19d7f0ea8e56428e6fa8f14f81bd21670a5baf8533602",
+  "live_html": "<span style=\"white-space: pre-wrap;\">﷐&#32;�&#32;�</span>",
+  "live_html_sha256": "6e5e4173fa6d444da13110af478440e471fcf8cc1e8068fbbf9a4c047920bdc2",
+  "live_tidy": "\n\n<span style=\"white-space: pre-wrap;\">﷐&#32;�&#32;�</span>"
+ },
+ "2121-date-ff-attribute-separator": {
+  "cluster": "date-control",
+  "source_ref": "Rokurolize/ftml#2121",
+  "live_probe_url": "https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s8",
+  "source": "[[date 1700000000\fformat=\"%Y\"]]",
+  "source_sha256": "d9655dc562b19a9bba4d31f76b7822c7bdf95a8d118e0e33d34ef499a9d6bdac",
+  "live_html": "<p><span class=\"odate time_1700000000\">14 Nov 2023 22:13</span></p>",
+  "live_html_sha256": "31c5eb0d1693d8968e94dc7e77dabcc0b28585a3866195915d482eefdd1d7f2c",
+  "live_tidy": "\n\n<p><span class=\"odate time_1700000000\">14 Nov 2023 22:13</span></p>\n"
+ }
+}

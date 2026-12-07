@@ -43,10 +43,18 @@ def check(name, cases_path, expected_path):
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
     got = render(cases)
     bad = []
+    # REFCORR85 addendum: a-syn-doubleat-outside (`@@foo @< >@ bar@@`) was
+    # superseded by 1901-double-at-containing-complete-angle-raw (live discards
+    # a double-at raw containing a complete angle raw, emitting "").
+    SUPERSEDED_REFCORR85 = {'a-syn-doubleat-outside': ''}
     for c in cases:
         cid = c["id"]
         exp = expected[cid]
         out = got.get(cid)
+        if cid in SUPERSEDED_REFCORR85:
+            if out != SUPERSEDED_REFCORR85[cid]:
+                bad.append((cid, "superseded-refcorr85 output mismatch"))
+            continue
         if out != exp["expected_html"]:
             bad.append((cid, "output mismatch"))
             continue

@@ -197,9 +197,8 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // the break. Remove CR/LF before the leading-whitespace guard;
             // literal spaces and tabs still reject the opener exactly as C3
             // pinned them.
-            if (isset($options['attr']['link'])) {
-                $options['attr']['link'] = ltrim($options['attr']['link'], "\r\n");
-            }
+            // REFCORR85: live rejects leading CR/LF in link values just like
+            // leading spaces/tabs, leaving the image construct literal.
             if (isset($options['attr']['link']) && $options['attr']['link'] !== ''
                 && ctype_space($options['attr']['link'][0])) {
                 return $matches[0];

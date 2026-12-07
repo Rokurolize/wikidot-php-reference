@@ -110,12 +110,12 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         $raw = isset($matches[1]) ? $matches[1] : '';
         $labelRaw = isset($matches[2]) ? $matches[2] : '';
 
-        // Live leaves a genuinely empty target and an anchor-only target with
-        // no leading space literal ([[[|Label]]], [[[#a|L]]], [[[#a]]]).
-        if ($raw === '' || $raw[0] === '|') {
-            return $matches[0];
-        }
-        if (preg_match('/^#[^ \t]/', $raw)) {
+        // Live leaves a genuinely empty target and a hash-led target literal
+        // ([[[|Label]]], [[[#a|L]]], [[[#a]]], [[[# a]]]). REFCORR85: live
+        // never forms the triple-bracket link for any hash-led interior, with
+        // or without a following space: it leaves the outer brackets literal
+        // and lets Anchor resolve the inner `[[# ...]]` construct.
+        if ($raw === '' || $raw[0] === '|' || $raw[0] === '#') {
             return $matches[0];
         }
 
@@ -181,14 +181,11 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         if (! $leadingSpace && freelink_is_url($trimmed)) {
             $url = $trimmed;
         } elseif ($isAbsPath) {
-            // REFCORR32: categorized absolute page targets still canonicalize
-            // page-slug case on live (JP old:decomm:scp-723-d). Bare paths
-            // such as /Under remain case-preserved, so this is limited to
-            // colon-bearing targets.
-            $absTarget = strpos($trimmed, ':') !== false ? strtolower($trimmed) : $trimmed;
-            $url = (strpos($absTarget, ' ') !== false)
-                ? str_replace(' ', '%20', $absTarget)
-                : $absTarget;
+            // REFCORR85: live preserves case on leading-slash absolute targets
+            // even when colon-bearing (e.g. [[[/Old:Page]]] -> href="/Old:Page").
+            $url = (strpos($trimmed, ' ') !== false)
+                ? str_replace(' ', '%20', $trimmed)
+                : $trimmed;
         }
         if ($url !== null) {
             if ($labelRaw === '') {

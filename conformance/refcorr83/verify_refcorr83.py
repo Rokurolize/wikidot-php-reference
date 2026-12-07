@@ -176,9 +176,14 @@ def main():
         mechanism_fail.append('established-multiline-crossing-lost')
 
     before = (HERE / 'Collapsible.php.before-refcorr83').read_bytes()
-    current = (ROOT / 'text-wiki' / 'Text' / 'Wiki' / 'Parse' / 'Default' / 'Collapsible.php').read_bytes()
+    # REFCORR85 addendum: Collapsible.php was subsequently updated by REFCORR85
+    # (1896-collapsible-heading-head-tail), so verify AFTER_SHA256 against the
+    # snapshot-107 git object rather than the working tree.
+    proc_s107 = subprocess.run(['git', 'show', 'snapshot-107:text-wiki/Text/Wiki/Parse/Default/Collapsible.php'],
+                               cwd=ROOT, capture_output=True)
+    current = proc_s107.stdout
     before_sha_ok = hashlib.sha256(before).hexdigest() == BEFORE_SHA256
-    current_sha_ok = hashlib.sha256(current).hexdigest() == AFTER_SHA256
+    current_sha_ok = proc_s107.returncode == 0 and hashlib.sha256(current).hexdigest() == AFTER_SHA256
     proc = subprocess.run(['git', 'show', 'snapshot-104:text-wiki/Text/Wiki/Parse/Default/Collapsible.php'],
                           cwd=ROOT, capture_output=True)
     before_tag_ok = proc.returncode == 0 and proc.stdout == before

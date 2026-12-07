@@ -50,8 +50,9 @@ class Text_Wiki_Render_Xhtml_Heading extends Text_Wiki_Render {
             // An anchored heading keeps <hN id="tocN">; the no-toc form below
             // emits a bare <hN> with no stray space.
             $idAttr = ($useId && isset($id) && $id !== '') ? ' id="'.$id.'"' : '';
+            $spanOpen = !empty($empty) ? '' : '<span>';
             return '
-<h'.$level.$idAttr.$css.($collapse !== null ? ' onclick="hideTOC(\''.$id.'\');"' : '').'><span>';
+<h'.$level.$idAttr.$css.($collapse !== null ? ' onclick="hideTOC(\''.$id.'\');"' : '').'>'.$spanOpen;
 
         case 'start-notoc':
             $css = $this->formatConf(' class="%s"', "css_h$level");
@@ -59,7 +60,8 @@ class Text_Wiki_Render_Xhtml_Heading extends Text_Wiki_Render {
 <h'.$level.$css.'><span>';
 
         case 'end':
-            return '</span></h'.$level.'>
+            $spanClose = !empty($empty) ? '' : '</span>';
+            return $spanClose.'</h'.$level.'>
 '.($collapse !== null ? '<a id="'.$id.'__link" href="javascript:void();" onclick="hideTOC(\''.$id.'\')">['.($collapse ? '+' : '-').']</a>
 ' : '');
         case 'startContent':

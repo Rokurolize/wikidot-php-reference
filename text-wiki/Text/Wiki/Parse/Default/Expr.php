@@ -16,7 +16,7 @@
 
 class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
 
-    public $regex = '/\[\[#expr\s+([^\]]*?)\]\]/i';
+    public $regex = '/\[\[#expr[ \t]+([^\]]*?)\]\]/i';
 
     function process($matches)
     {
@@ -101,7 +101,7 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
         $len = strlen($text);
         while ($i < $len) {
             $c = $text[$i];
-            if (ctype_space($c)) {
+            if ($c === ' ' || $c === "\t" || $c === "\n" || $c === "\r") {
                 $i++;
                 continue;
             }
@@ -122,7 +122,7 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                 $i++;
                 continue;
             }
-            return 'syntax error near `' . substr($text, $i, 10) . '`';
+            return 'syntax error near `' . trim(str_replace(array("\x0b", "\x0c"), '', substr($text, $i, 10))) . '`';
         }
         return $out;
     }
