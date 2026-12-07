@@ -832,6 +832,24 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return false;
     }
 
+    // REFCORR87 (#2184): a final blank-line-separated run inside a no-[[li]]
+    // explicit list (ending at explicit_none_item_end) stays bare at page root
+    // on saved live pages rather than wrapping in <p>.
+    protected function runHasExplicitNoneItemEnd($run) {
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (! preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $run, $ms)) {
+            return false;
+        }
+        foreach ($ms[1] as $id) {
+            $tok = isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
+            if ($tok !== null && $tok[0] === 'List'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_none_item_end') {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function process($matches) {
         $delim = $this->wiki->delim;
 
@@ -865,6 +883,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             return $matches[0];
         }
         if ($this->runHasBlockquoteEnd($matches[0])) {
+            return $matches[0];
+        }
+        if ($this->runHasExplicitNoneItemEnd($matches[0])) {
             return $matches[0];
         }
         if ($this->runHasExplicitQuoteListLead($matches[0])) {

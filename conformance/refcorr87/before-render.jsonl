@@ -1,0 +1,26 @@
+{"id": "2162-math-span", "output": "<p><span class=\"math-inline\">$x s y$</span></p>"}
+{"id": "2162-math-span-nested", "output": "<p><span class=\"math-inline\">$x a b c y$</span></p>"}
+{"id": "2162-math-size", "output": "<p><span class=\"math-inline\">$x s y$</span></p>"}
+{"id": "2162-math-span-tight", "output": "<p><span class=\"math-inline\">$x$</span></p>"}
+{"id": "2162-math-span-cross", "output": "<p><span class=\"p\">A <span class=\"math-inline\">$x y$</span></span></p>"}
+{"id": "2162-math-size-cross", "output": "<p><span style=\"font-size:120%;\">A <span class=\"math-inline\">$x y$</span></span></p>"}
+{"id": "2162-math-iframe", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "2162-math-file", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "2162-math-embed", "output": "<p><span class=\"math-inline\">$x  y$</span></p>"}
+{"id": "2162-math-table-pipes", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td><span class=\"math-inline\">$ab$</span></td>\n</tr>\n</table>"}
+{"id": "2162-math-footnote-no-footer", "output": "<p><span class=\"math-inline\">$$</span></p>\n\n<div class=\"footnotes-footer\"><div class=\"title\">Footnotes</div><div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div></div>"}
+{"id": "2162-span-strike-crossing", "output": "<p><span>a <span style=\"text-decoration: line-through;\"></span>b</span></p>"}
+{"id": "2190-image-link-leading-space", "output": "<p>[[image a.jpg link=&quot; x&quot;]]</p>"}
+{"id": "2195-iframe-width-nbsp", "output": "<p><iframe src=\"https://e.com\" align=\"\" frameborder=\"\" height=\"\" scrolling=\"\" width=\" \" class=\"\" style=\"\"></iframe></p>"}
+{"id": "2184-ul-noli-two-runs", "output": "<ul>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ul>\n<br />"}
+{"id": "2184-ul-noli-three-runs", "output": "<ul>\n<li style=\"list-style: none\">t1\n<p>t2</p>\n<p>t3</p>\n</li>\n</ul>\n<br />"}
+{"id": "variation-ol-noli-two-runs", "output": "<ol>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ol>\n<br />"}
+{"id": "variation-iframe-style-nbsp", "output": "<p><iframe src=\"https://e.com\" align=\"\" frameborder=\"\" height=\"\" scrolling=\"\" width=\"\" class=\"\" style=\"color: red\"></iframe></p>"}
+{"id": "control-math-iframe-literal", "output": "<p><span class=\"math-inline\">$x [[iframe a]] y$</span></p>"}
+{"id": "control-math-embed-space-literal", "output": "<p><span class=\"math-inline\">$x [[embed ]]e[[/embed]] y$</span></p>"}
+{"id": "control-math-embed-attr-literal", "output": "<p><span class=\"math-inline\">$x [[embed class=&quot;c&quot;]]e[[/embed]] y$</span></p>"}
+{"id": "control-math-embed-unclosed-literal", "output": "<p><span class=\"math-inline\">$x [[embed]]e y$</span></p>"}
+{"id": "control-image-link-ext-leading-space", "output": "<p>[[image foo.gif link=&quot; <a href=\"https://example.com/\">https://example.com/</a>&quot;]]</p>"}
+{"id": "control-image-link-ext-leading-nl", "output": "<p>[[image <a href=\"https://example.com/a.png\">https://example.com/a.png</a> link=&quot;<br />\n<a href=\"https://example.com/x\">https://example.com/x</a>&quot;]]</p>"}
+{"id": "control-image-link-nbsp", "output": "<a href=\"/%C2%A0\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>"}
+{"id": "control-footnote-outside-math", "output": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> <span class=\"math-inline\">$x$</span></p>\n\n<div class=\"footnotes-footer\"><div class=\"title\">Footnotes</div><div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div></div>"}

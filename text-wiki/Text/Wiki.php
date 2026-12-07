@@ -2006,7 +2006,9 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             || $sawBareInlineBeforeDiv
             || $sawFootnoteBlock
             || $this->outputHasUnknownModuleError($output)
-            || $this->outputHasEmptyBlockquote($output)) {
+            || $this->outputHasEmptyBlockquote($output)
+            || strpos($output, '<span style="text-decoration: line-through;"></span>') !== false
+            || preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1) {
             $output = $this->redistributeAnchorAcrossOpaqueConstructs($output);
             $output = $this->purifyRecoveredHtml($output);
         }

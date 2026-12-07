@@ -1,0 +1,194 @@
+{
+ "provenance": {
+  "round": "REFCORR87",
+  "live_access_in_this_round": false,
+  "issues_fixed": [
+   "https://github.com/Rokurolize/ftml/issues/2162",
+   "https://github.com/Rokurolize/ftml/issues/2184",
+   "https://github.com/Rokurolize/ftml/issues/2190",
+   "https://github.com/Rokurolize/ftml/issues/2195"
+  ],
+  "issues_audited_no_change": {
+   "https://github.com/Rokurolize/ftml/issues/2182": "Already fixed in snapshot-109 (conformance/refcorr86/).",
+   "https://github.com/Rokurolize/ftml/issues/2180": "Batch-page cross-case contamination artifact: Size runs before Div, so unclosed [[size]] openers in earlier [[div]] wrappers on ftml-batch-verify-20261207-175002-fef01a84 consumed [[/size]] closers in subsequent cases. snapshot-109 already matches the batched [[div]] behavior and standalone Size.php is not altered."
+  },
+  "saved_pages": [
+   {
+    "url": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+    "revision_id": "1548857423",
+    "source_sha256": "6ab9c6bd3a67de1dae20c09743e68af1ec95d8c4c82b4d8ed96e6ec669d5d25c",
+    "double_fetch_stable": true
+   },
+   {
+    "url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-195012-0907a430",
+    "revision_id": "1548868923",
+    "source_sha256": "0907a4303cb5b8ca86a476cbabc4a219bf72346bf492f40f37f3d6d5c18845cd",
+    "double_fetch_stable": true
+   },
+   {
+    "url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-201523-98df5cf8",
+    "revision_id": "1548869125",
+    "source_sha256": "98df5cf80dc88844f324b8cabbfe5490bdcf6535bdffec0b16463c912804b41c",
+    "double_fetch_stable": true
+   },
+   {
+    "url": "https://sandbox-for-codex.wikidot.com/ftml-c-root-explicit-20261208a-plainul-two-paragraph-root",
+    "revision_id": "1548868322",
+    "source_sha256": "a873d980bbd47e338fb1f58c8086655e1d4a5c841c74188b9772bc1ef7846cb1",
+    "double_fetch_stable": true
+   },
+   {
+    "url": "https://sandbox-for-codex.wikidot.com/ftml-c-root-explicit-20261208a-plainul-textonly-root",
+    "revision_id": "1548868301",
+    "source_sha256": "3b1455131c63cf9959a292c2b381fefffc03cf52bda06e10efb2dbc5f444fa0a",
+    "double_fetch_stable": true
+   }
+  ]
+ },
+ "cases": {
+  "2162-math-span": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[span class=\"c\"]]s[[/span]] y $]]",
+   "source_sha256": "fb0c29578287cfea12c5b8c887707f348b810bf3a1913ce81535765be65ecffb",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-span-nested": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[span]]a [[span]]b[[/span]] c[[/span]] y $]]",
+   "source_sha256": "db7ad774ee98f0a4dfa6717ecfaae9f1d6e4a37fd89b5c832b40c5b5e517eab4",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-size": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[size 120%]]s[[/size]] y $]]",
+   "source_sha256": "7dd6b0ced2980930c56c1abbff914701c2534dd17477b9a19da1422f67daa2a9",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-span-tight": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$[[span class=\"p\"]]x[[/span]]$]]",
+   "source_sha256": "cc8d009bf640c1ec4cfe7f5984830194703d3bc25af6720cfd15582c23a413c9",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-span-cross": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[span class=\"p\"]]A [[$ x [[/span]] y $]]",
+   "source_sha256": "d683bc282da174e3ed1412649a0043aea3b5b486602f83c3c32be8646027a38f",
+   "live_html": "<p><span class=\"p\">A <span class=\"math-inline\">$$</span></span></p>",
+   "live_html_sha256": "440e601cf8728e662e7ba2770f4d21bdbbb24fe5b7bbbbd33d0a1c923649b669"
+  },
+  "2162-math-size-cross": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[size 120%]]A [[$ x [[/size]] y $]]",
+   "source_sha256": "e889bec18c0880d316379c20453e40fdcfd3a0b14167c746ce59e0d8ac6e7657",
+   "live_html": "<p><span style=\"font-size:120%;\">A <span class=\"math-inline\">$$</span></span></p>",
+   "live_html_sha256": "4cef2629617f9ac233e9327ef38d9173c0120026ce7ada7d42edc4ccee6d8aff"
+  },
+  "2162-math-iframe": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[iframe https://example.com]] y $]]",
+   "source_sha256": "6fa3d03354a28a4131f390f86c69ed0b2c350d670e3d006247668886ba8ab68d",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-file": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[file a.txt name=\"n\"]] y $]]",
+   "source_sha256": "d4367e1876b00d508dbd4fb4c76da4d6b56c3d5afe1b8e96226c912bcbd81751",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-embed": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[embed]]<iframe src=\"https://example.com\"></iframe>[[/embed]] y $]]",
+   "source_sha256": "df60a5ac15aab7163c011c88b0e1263b0266deff7d0d69227bde78b19dd8d4bf",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-math-table-pipes": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "|| [[$ a || b $]] ||",
+   "source_sha256": "b72ce6afa9f6011d9c9de88018ec7348661f21fff22315e60a81fb68a60445cb",
+   "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td><span class=\"math-inline\">$$</span></td>\n</tr>\n</table>",
+   "live_html_sha256": "3e25fea576f0b7ca37211eab8bd80282c7514fea020207baa6e9456b4e862f7b"
+  },
+  "2162-math-footnote-no-footer": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[$ x [[footnote]]f[[/footnote]] y $]]",
+   "source_sha256": "60e8a79e6907a02216cb5da5de8befede3ea60446606681bc5a223975e12e9e7",
+   "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+   "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+  },
+  "2162-span-strike-crossing": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2162",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/dom-e-math-20261207-113848-6ab9c6bd",
+   "revision_id": "1548857423",
+   "source": "[[span]]a --[[/span]]b--",
+   "source_sha256": "419c1acf41b00f8d5b5730b3216f45527a4d8771f4e2784fd89e5ca30cfb5f61",
+   "live_html": "<p><span>a b</span></p>",
+   "live_html_sha256": "ac9d9f997320c0708ea8b2fbc9a581e9d9ef79c81682c34f89f13732649b673c"
+  },
+  "2190-image-link-leading-space": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2190",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-195012-0907a430",
+   "revision_id": "1548868923",
+   "source": "[[image a.jpg link=\" x\"]]",
+   "source_sha256": "41a2b2bb2c11bcc50083aa68d0bcb3cfb6327788bd7fb578dca3fe4fe53890a7",
+   "live_html": "<a href=\"/%20x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
+   "live_html_sha256": "6635f0e40cad7eb092085b921f6a84e43e5b6547cfad6e0ce3fa334cc2fb8c47"
+  },
+  "2195-iframe-width-nbsp": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2195",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-201523-98df5cf8",
+   "revision_id": "1548869125",
+   "source": "[[iframe https://e.com width=\" \"]]",
+   "source_sha256": "f091dcff17d1ec75a372f5b134fbf5aa42465a0f815d7c396dff7ef429aa3b01",
+   "live_html": "<p><iframe src=\"https://e.com\" align=\"\" frameborder=\"\" height=\"\" scrolling=\"\" width=\"&nbsp;\" class=\"\" style=\"\"></iframe></p>",
+   "live_html_sha256": "69351b3fbf3f74693c0c6f9452a11a7eb99536ef75ad8ad34bab3508951f181e"
+  },
+  "2184-ul-noli-two-runs": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2184",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/ftml-c-root-explicit-20261208a-plainul-two-paragraph-root",
+   "revision_id": "1548868322",
+   "source": "[[ul]]\nfirst\n\nsecond\n[[/ul]]",
+   "source_sha256": "a873d980bbd47e338fb1f58c8086655e1d4a5c841c74188b9772bc1ef7846cb1",
+   "live_html": "<ul>\n<li style=\"list-style: none\">firstsecond</li>\n</ul><br />",
+   "live_html_sha256": "625795641be17a0f38a168b6e9a20c2eff3bd4e4781fd4411ef52d3629195bb7"
+  },
+  "2184-ul-noli-three-runs": {
+   "issue": "https://github.com/Rokurolize/ftml/issues/2184",
+   "saved_page": "https://sandbox-for-codex.wikidot.com/ftml-c-root-explicit-20261208a-plainul-textonly-root",
+   "revision_id": "1548868301",
+   "source": "[[ul]]\nt1\n\nt2\n\nt3\n[[/ul]]",
+   "source_sha256": "3b1455131c63cf9959a292c2b381fefffc03cf52bda06e10efb2dbc5f444fa0a",
+   "live_html": "<ul>\n<li style=\"list-style: none\">t1\n<p>t2</p>\nt3</li>\n</ul>\n<br />",
+   "live_html_sha256": "910f477a870f16ca25a57b9128614f20489baee40483d7aeebe22189f8a85726"
+  }
+ }
+}
