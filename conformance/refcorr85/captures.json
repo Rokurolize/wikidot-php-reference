@@ -10,28 +10,42 @@
   "saved_source_matches": true,
   "page_stable": true,
   "observed_at": "2026-12-07T08:59:13Z save, 2026-12-07T08:59:34Z capture complete",
-  "evidence": "oc-live-audit-s8-20261207: one saved sandbox page, 14 batched cases; these four case fragments are the live bytes matched by REFCORR85"
+  "evidence": "oc-live-audit-s8-20261207: one saved sandbox page, 14 batched cases; these four case fragments are the live bytes matched by REFCORR85",
+  "artifacts": {
+   "live_audit": "/home/roku/.local/state/wikijump/muse-bhl/oc-live-audit-s8-20261207/live-audit.json",
+   "fourway": "/home/roku/.local/state/wikijump/muse-bhl/oc-live-audit-s8-20261207/fourway.json",
+   "page_content_capture": "/home/roku/.local/state/wikijump/muse-bhl/oc-live-audit-s8-20261207/page-content.capture.json",
+   "page_content_capture_sha256": "bb511741794495a71052513d25254722777662712ed05634ac84cd4efdada7bf"
+  }
  },
  "live": {
   "a1-hash-led-triple": {
    "source": "[[[# a]]]\n[[[# a | L]]]\n[[[# a L]]]\n[[[# a:b]]]\n[[[# a.b]]]\n[[[# ]]]\n[[[[# a]]]]\n[[[[# a | L]]]]\n",
    "html": "<p>[<a name=\"a\"></a>]<br />\n[[<a href=\"javascript:;\">a | L</a>]]<br />\n[[<a href=\"javascript:;\">a L</a>]]<br />\n[[<a href=\"javascript:;\">a:b</a>]]<br />\n[<a name=\"a.b\"></a>]<br />\n[[[# ]]]<br />\n[[<a name=\"a\"></a>]]<br />\n[[[<a href=\"javascript:;\">a | L</a>]]]</p>",
-   "tidy": "\n\n<p>[<a name=\"a\"></a>]<br />\n[[<a href=\"javascript:;\">a | L</a>]]<br />\n[[<a href=\"javascript:;\">a L</a>]]<br />\n[[<a href=\"javascript:;\">a:b</a>]]<br />\n[<a name=\"a.b\"></a>]<br />\n[[[# ]]]<br />\n[[<a name=\"a\"></a>]]<br />\n[[[<a href=\"javascript:;\">a | L</a>]]]</p>\n"
+   "tidy": "\n\n<p>[<a name=\"a\"></a>]<br />\n[[<a href=\"javascript:;\">a | L</a>]]<br />\n[[<a href=\"javascript:;\">a L</a>]]<br />\n[[<a href=\"javascript:;\">a:b</a>]]<br />\n[<a name=\"a.b\"></a>]<br />\n[[[# ]]]<br />\n[[<a name=\"a\"></a>]]<br />\n[[[<a href=\"javascript:;\">a | L</a>]]]</p>\n",
+   "html_sha256": "062223fca9316307708fa6b62880e2a85024b3986c4fca5491e2e31261abdb13",
+   "tidy_sha256": "3601a5f465a1da1002ea4e6df243732cae802b38a376230e5f9cbb73f518d353"
   },
   "a2-double-open": {
    "source": "[[table]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n",
    "html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
-   "tidy": "\n\n<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>\n"
+   "tidy": "\n\n<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>\n",
+   "html_sha256": "7fe91db2b4a87791cfe28e4211c55ebda68e17cd738523ece26fb6fa68baaf78",
+   "tidy_sha256": "700568f195fa05b2ad783d88c7ab5c18757a43716d27682d1ecf6f7947f6a330"
   },
   "a3-module-separators": {
    "source": "[[module  CSS]]\nbody { color: red; }\n[[/module]]\nafter\n\n[[module\tListPages]]\nbody\n[[/module]]\ntail\n",
    "html": "<p>after</p>\n<div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<p>body</p>\n</div>\n    \n    \n    \n    </div>\n<p>tail</p>",
-   "tidy": "\n\n<p>after</p>\n<div class=\"list-pages-box\">\n<div class=\"list-pages-item\">\n<p>body</p>\n</div>\n</div>\n<p>tail</p>\n"
+   "tidy": "\n\n<p>after</p>\n<div class=\"list-pages-box\">\n<div class=\"list-pages-item\">\n<p>body</p>\n</div>\n</div>\n<p>tail</p>\n",
+   "html_sha256": "0b36ce373fac9902b9c2ae29bb7e2ae258c67043770c38cbba34d6cccfee361a",
+   "tidy_sha256": "a4a1af6abde04bdb262e9b8d7a6725b566915807e62d2a7edddb63a2c58567bc"
   },
   "a4-stored-html": {
    "source": "[[module NoSuchMod]]\n[[code]]\nhi\n[[/code]]\n[[/module]]\nafter\n\n[[module NoSuchHtmlMod]]\n[[html]]\n<p>hi</p>\n[[/html]]\n[[/module]]\ntail\n\n[[module NoSuchRawMod]]\n@@[[code]]\nnot re-emitted\n[[/code]]@@\n[[/module]]\ndone\n",
    "html": "<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-12738483311215016431\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>",
-   "tidy": "\n\n<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-12738483311215016431\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>\n"
+   "tidy": "\n\n<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-12738483311215016431\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>\n",
+   "html_sha256": "33b24e2e942c38290be26ee8c12e9368c7b9d72f64d82763c9c0f5582d5c084d",
+   "tidy_sha256": "af3ad3b3ab5d63e3aac1d3afeb72a8f91a7d717c81b238dbe3cfac80519ef965"
   }
  }
 }

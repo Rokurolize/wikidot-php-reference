@@ -1,11 +1,11 @@
-{"id":"a1-hash-led-triple","source":"[[[# a]]]\n[[[# a | L]]]\n[[[# a L]]]\n[[[# a:b]]]\n[[[# a.b]]]\n[[[# ]]]\n[[[[# a]]]]\n[[[[# a | L]]]]\n"}
-{"id":"a2-double-open","source":"[[table]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n"}
-{"id":"a3-module-separators","source":"[[module  CSS]]\nbody { color: red; }\n[[/module]]\nafter\n\n[[module\tListPages]]\nbody\n[[/module]]\ntail\n"}
-{"id":"a4-stored-html","source":"[[module NoSuchMod]]\n[[code]]\nhi\n[[/code]]\n[[/module]]\nafter\n\n[[module NoSuchHtmlMod]]\n[[html]]\n<p>hi</p>\n[[/html]]\n[[/module]]\ntail\n\n[[module NoSuchRawMod]]\n@@[[code]]\nnot re-emitted\n[[/code]]@@\n[[/module]]\ndone\n","page":"ftml-batch-verify-20261207-085913-a1a102d6"}
-{"id":"c1-normal-triple","source":"[[[Foo Bar]]]"}
-{"id":"c2-hash-nospace-triple","source":"[[[#a]]]"}
-{"id":"c3-single-table","source":"[[table]]\n[[row]][[cell]]y[[/cell]][[/row]]\n[[/table]]"}
-{"id":"c4-attributed-nested","source":"[[table style=\"border-collapse:collapse; margin:0 auto;\"\"]]\n[[table]]\n[[row]]\n[[cell]]\nS6-CELL\n[[/cell]]\n[[/row]]\n[[/table]]"}
-{"id":"c5-module-single-space","source":"[[module CSS]]\nbody { color: red; }\n[[/module]]\nafter"}
-{"id":"c6-html-inline","source":"[[html]]x[[/html]]","page":"ftml-batch-verify-20261207-085913-a1a102d6"}
-{"id":"c7-html-empty","source":"[[html]][[/html]]","page":"ftml-batch-verify-20261207-085913-a1a102d6"}
+{"id":"a1-hash-led-triple","role":"correction","sha256":"d559e9712c22a2fbd689235025979858481c5122b0f5430e9515e408adf3de6b","source":"[[[# a]]]\n[[[# a | L]]]\n[[[# a L]]]\n[[[# a:b]]]\n[[[# a.b]]]\n[[[# ]]]\n[[[[# a]]]]\n[[[[# a | L]]]]\n"}
+{"id":"a2-double-open","role":"correction","sha256":"454597e545098f3e2558ff3783d6c02b397a97af64427d096a81d0a8d1727eca","source":"[[table]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n"}
+{"id":"a3-module-separators","role":"correction","sha256":"23063033fdf7fa7568562d5373ec106d9123e92c51193b323756a334fc6e8dab","source":"[[module  CSS]]\nbody { color: red; }\n[[/module]]\nafter\n\n[[module\tListPages]]\nbody\n[[/module]]\ntail\n"}
+{"id":"a4-stored-html","role":"correction","sha256":"b84d518e38c93518a638ae59f99516d685f29554ac0dd62f69fe6f867898a83a","page":"ftml-batch-verify-20261207-085913-a1a102d6","source":"[[module NoSuchMod]]\n[[code]]\nhi\n[[/code]]\n[[/module]]\nafter\n\n[[module NoSuchHtmlMod]]\n[[html]]\n<p>hi</p>\n[[/html]]\n[[/module]]\ntail\n\n[[module NoSuchRawMod]]\n@@[[code]]\nnot re-emitted\n[[/code]]@@\n[[/module]]\ndone\n"}
+{"id":"c1-normal-triple","role":"control","sha256":"5d2ac5f388716d404846dbd4c6ff5cde9b35844667c82b2b5388809437854efe","source":"[[[Foo Bar]]]"}
+{"id":"c2-hash-nospace-triple","role":"control","sha256":"2f2f03b87ff4037850c1badafd62b4e8c9faa17edc0dc183d5872f278e55bd10","source":"[[[#a]]]"}
+{"id":"c3-single-table","role":"control","sha256":"a51852fb79d8332b84e1136b051d92a033246d62d6c48e502e4592db40658ea3","source":"[[table]]\n[[row]][[cell]]y[[/cell]][[/row]]\n[[/table]]"}
+{"id":"c4-attributed-nested","role":"control","sha256":"3a98e103cea7309e000321e04c382919796b9a06fed5a5205b655ab9738b8721","source":"[[table style=\"border-collapse:collapse; margin:0 auto;\"\"]]\n[[table]]\n[[row]]\n[[cell]]\nS6-CELL\n[[/cell]]\n[[/row]]\n[[/table]]"}
+{"id":"c5-module-single-space","role":"control","sha256":"520832aebe45b15bb0fafb6e8d645fff7a4b4fb9964d237f494d5a4c5c6a9f96","source":"[[module CSS]]\nbody { color: red; }\n[[/module]]\nafter"}
+{"id":"c6-html-inline","role":"variation","sha256":"389dc35e6f42485c9ac13f197a75ce6ab5a1966b08768a36c74567ab1543e3fc","page":"ftml-batch-verify-20261207-085913-a1a102d6","source":"[[html]]x[[/html]]"}
+{"id":"c7-html-empty","role":"variation","sha256":"a1a6483a3e14b1230fea0c886f8e9bdda582b4c02b43d1abb64a9e761897d55c","page":"ftml-batch-verify-20261207-085913-a1a102d6","source":"[[html]][[/html]]"}

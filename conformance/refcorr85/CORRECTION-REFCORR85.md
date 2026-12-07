@@ -133,23 +133,34 @@ page segment.
 
 `conformance/refcorr85/` contains:
 
-- `cases.jsonl`: four live-backed cases and seven reference-behavior controls;
-- `captures.json`: the frozen capture provenance and the raw plus tidy live
-  fragments for the four audited cases (revision 0 cited above);
+- `cases.jsonl`: four live-backed `correction` cases, two `variation` cases
+  (the two digest controls that move with the new default `src`), and five
+  `control` cases, each with its exact source SHA-256;
+- `captures.json`: the frozen capture provenance and hashes, plus the raw and
+  tidy live fragments for the four audited cases (revision 0 cited above);
 - `expected.json`: exact reference renders after stripping only the batch
   driver's trailing-newline padding;
-- `verify_refcorr85.py`: exact byte pins, libtidy live-fidelity checks for a1/a2,
-  the masked module-seam check and Module token inventory for a3, and the page
-  segment, SHA-1 digest, token-shape and token-masked whole-fragment check for
-  a4;
+- `before-render.jsonl` and `after-render.jsonl`: the snapshot-107 predecessor
+  renders and the corrected renders for every pinned case;
+- `verify_refcorr85.py`: source SHA-256 pins, role inventory, capture
+  provenance and hashes, predecessor-copy and `snapshot-107` tag-chain checks,
+  exact byte pins, before/after replay and movement-scope checks, libtidy
+  live-fidelity checks for a1/a2, the masked module-seam check and Module
+  token inventory for a3, and the page segment, SHA-1 digest, token-shape and
+  token-masked whole-fragment check for a4;
 - `*.before-refcorr85`: byte-identical snapshot-107 predecessors of the six
   changed files.
 
 Verifier output on this tree:
 
 ```text
-REFCORR85 pins: 11 cases (4 live-backed + 7 controls)
+REFCORR85 pins: 11 cases (4 correction + 2 variation + 5 control)
+  source SHA-256 pins:          11/11
+  capture provenance/hashes:    4/4 live fragments
+  predecessor + tag chain:      6/6 at snapshot-107
   expected-render byte pins:    11/11
+  before/after replay records:  11/11
+  movement scope:               pass (4 correction + 2 variation moved; 5 controls identical)
   live tidy agreement (a1/a2):  2/2
   live module seam (a3):        pass; module tokens 2/2
   live stored-html URL (a4):    pass; page segment + SHA-1 exact, token masked
@@ -157,5 +168,17 @@ REFCORR85 pins: 11 cases (4 live-backed + 7 controls)
 
 ## Validation
 
-The full conformance verify set (every `conformance/*/verify_*.py`, 58 scripts
-including this round) passes 58/58 with zero failures on this tree.
+Runtime: PHP 8.6.0 CLI with FFI, libtidy 5.8.0, Python 3; the live-fidelity
+checks use the audit's `libtidy_wikidot.so` binding.
+
+Focused round verifier, from the repository root:
+
+```sh
+python3 conformance/refcorr85/verify_refcorr85.py
+```
+
+Full tree-enumerated verifier sweep (`rg --files conformance | rg '(^|/)verify_[^/]*\.py$'`,
+run with a per-script timeout): 60 scripts, 60 pass, zero failures. The sweep
+includes this round, the nested `conformance/table/tableadv/` Tableadv
+verifiers, and REFCORR46/REFCORR51, whose expected byte pins were re-pinned
+above.
