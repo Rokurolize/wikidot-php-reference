@@ -793,6 +793,7 @@ $2$3[[/li]]
 
             $items = array();
             $preNested = array();
+            $leadingLoose = '';
             $cursor = 0;
 
             foreach ($liMatches as $lm) {
@@ -812,6 +813,26 @@ $2$3[[/li]]
                 }
                 if (count($items) > 0 && preg_match('/\n[ \t]*\n/', $between) === 1) {
                     $items[count($items) - 1]['after_blank'] = true;
+                }
+
+                // REFCORR86 (snapshot-109): loose text in an explicit list
+                // that also has
+                // [[li]] items is preserved on live (ftml#2182, saved page
+                // sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-
+                // 141144-0b9626d4, revision 0 / revision id 1548860573).
+                // Text before the first item becomes a none-styled synthetic
+                // item; text between items is appended to the preceding item.
+                $loose = trim(preg_replace(
+                    '/\x02(?:EXPLIST|NATLIST)_\d+\x03/',
+                    '',
+                    $between
+                ));
+                if ($loose !== '') {
+                    if (count($items) > 0) {
+                        $items[count($items) - 1]['body'] .= $loose;
+                    } else {
+                        $leadingLoose .= $loose;
+                    }
                 }
 
                 $liAttrStr = isset($lm[1][0]) ? $lm[1][0] : '';
@@ -839,6 +860,12 @@ $2$3[[/li]]
             }
 
             $emittedItems = '';
+
+            if ($leadingLoose !== '') {
+                $noneStart = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_start'));
+                $noneEnd = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_end'));
+                $emittedItems .= $noneStart . $leadingLoose . $noneEnd;
+            }
 
             foreach ($preNested as $ph) {
                 $nInfo = $nestedMap[$ph];

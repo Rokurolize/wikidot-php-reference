@@ -1,0 +1,10 @@
+{"id": "ul-loose-before-li", "output": "<ul>\n<li>a</li>\n</ul><br />"}
+{"id": "ul-loose-between-li", "output": "<ul>\n<li>a</li>\n<li>b</li>\n</ul><br />"}
+{"id": "ol-loose-before-li", "output": "<ol>\n<li>a</li>\n</ol><br />"}
+{"id": "variation-ol-loose-between-li", "output": "<ol>\n<li>a</li>\n<li>b</li>\n</ol><br />"}
+{"id": "variation-scored-ul-loose-before-li", "output": "<ul>\n<li>a</li>\n</ul>"}
+{"id": "control-no-loose-items", "output": "<ul>\n<li>a</li>\n<li>b</li>\n</ul><br />"}
+{"id": "control-whitespace-between-items", "output": "<ul>\n<li>a</li>\n<li>b</li>\n</ul><br />"}
+{"id": "control-loose-after-last-item", "output": "<ul>\n<li>a</li>\n</ul><br />"}
+{"id": "control-text-only-no-li", "output": "<ul>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ul>\n<br />"}
+{"id": "control-nested-lists", "output": "<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul><br />"}

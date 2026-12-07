@@ -1,0 +1,12 @@
+{
+ "ul-loose-before-li": "<ul>\n<li style=\"list-style: none\">loose</li>\n<li>a</li>\n</ul><br />",
+ "ul-loose-between-li": "<ul>\n<li>aloose</li>\n<li>b</li>\n</ul><br />",
+ "ol-loose-before-li": "<ol>\n<li style=\"list-style: none\">loose</li>\n<li>a</li>\n</ol><br />",
+ "variation-ol-loose-between-li": "<ol>\n<li>aloose</li>\n<li>b</li>\n</ol><br />",
+ "variation-scored-ul-loose-before-li": "<ul>\n<li style=\"list-style: none\">loose</li>\n<li>a</li>\n</ul>",
+ "control-no-loose-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul><br />",
+ "control-whitespace-between-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul><br />",
+ "control-loose-after-last-item": "<ul>\n<li>a</li>\n</ul><br />",
+ "control-text-only-no-li": "<ul>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ul>\n<br />",
+ "control-nested-lists": "<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul><br />"
+}
