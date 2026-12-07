@@ -85,6 +85,13 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             // overlap rule only: an earlier @@ opener still owns an angle
             // opener inside its body.
             if ($this->completeAngleRawAt($src, $n, $j - 1)) {
+                if ($run >= 5) {
+                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, str_repeat('@', 4));
+                    $out .= str_repeat('@', $run - 5);
+                    $i = $j - 1;
+                    $atRawBoundary = true;
+                    continue;
+                }
                 if ($run >= 4 || !$this->ordinaryDoubleRawCloserExists($src, $n, $j)) {
                     $out .= str_repeat('@', $run - 1);
                     $i = $j - 1;
@@ -198,6 +205,12 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             if (strpos($body, "\n") !== false) {
                 $out .= substr($src, $i, $run);
                 $i = $j;
+                continue;
+            }
+            // REFCORR85: a @@...@@ body containing a complete @<...>@
+            // discards the whole double-at raw on live.
+            if ($run === 2 && preg_match('/@<[^\n]*?>@/', $body)) {
+                $i = $k;
                 continue;
             }
             $lead = $run - 2;
@@ -382,14 +395,23 @@ if (!function_exists('wikidotDecodeRawEntities')) {
         if (strpos($body, '&') !== false) return null;
         if ($body[0] === '#') {
             $rest = substr($body, 1);
-            $hex = (strlen($rest) > 1 && $rest[0] === 'x');
+            $hex = (strlen($rest) > 1 && ($rest[0] === 'x' || $rest[0] === 'X'));
             $digits = $hex ? substr($rest, 1) : $rest;
             if ($digits === '') return null;
             if ($hex) {
                 if (!ctype_xdigit($digits)) return null;
+                $cp = intval($digits, 16);
             } else {
                 if (!ctype_digit($digits)) return null;
+                $cp = intval($digits, 10);
             }
+            if ($cp === 0 || ($cp >= 0xD800 && $cp <= 0xDFFF) || $cp > 0x10FFFF || $cp === 0xFFFE || $cp === 0xFFFF) {
+                return "\xEF\xBF\xBD";
+            }
+            if ($cp < 0x80) return chr($cp);
+            if ($cp < 0x800) return chr(0xC0 | ($cp >> 6)) . chr(0x80 | ($cp & 0x3F));
+            if ($cp < 0x10000) return chr(0xE0 | ($cp >> 12)) . chr(0x80 | (($cp >> 6) & 0x3F)) . chr(0x80 | ($cp & 0x3F));
+            return chr(0xF0 | ($cp >> 18)) . chr(0x80 | (($cp >> 12) & 0x3F)) . chr(0x80 | (($cp >> 6) & 0x3F)) . chr(0x80 | ($cp & 0x3F));
         }
         $candidate = '&' . $body . ';';
         $decoded = html_entity_decode($candidate, ENT_QUOTES | ENT_HTML5, 'UTF-8');

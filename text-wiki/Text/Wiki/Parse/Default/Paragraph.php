@@ -814,6 +814,24 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return false;
     }
 
+    // REFCORR85: when a trailing ` _` break consumes the newline before a
+    // Blockquote end token, the run includes that end token; do not wrap it
+    // in <p>...</p>.
+    protected function runHasBlockquoteEnd($run) {
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (! preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $run, $ms)) {
+            return false;
+        }
+        foreach ($ms[1] as $id) {
+            $tok = isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
+            if ($tok !== null && $tok[0] === 'Blockquote'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function process($matches) {
         $delim = $this->wiki->delim;
 
@@ -844,6 +862,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             return $matches[0];
         }
         if ($this->runHasScoredDivEnd($matches[0])) {
+            return $matches[0];
+        }
+        if ($this->runHasBlockquoteEnd($matches[0])) {
             return $matches[0];
         }
         if ($this->runHasExplicitQuoteListLead($matches[0])) {
@@ -878,6 +899,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
                 $endLen = strlen($endTok);
                 if ($endLen > 0 && substr($trimmedRun, -$endLen) === $endTok && strpos($trimmedRun, $startTok) !== false) {
+                    return $matches[0];
+                }
+            }
+        }
+        if (!empty($this->wiki->vars['scored_nested_anchors']) && is_array($this->wiki->vars['scored_nested_anchors'])) {
+            $trimmedRun = trim($matches[0]);
+            foreach ($this->wiki->vars['scored_nested_anchors'] as $startTok => $unused) {
+                $startLen = strlen($startTok);
+                if ($startLen > 0 && substr($trimmedRun, 0, $startLen) === $startTok) {
                     return $matches[0];
                 }
             }

@@ -48,7 +48,6 @@ class Text_Wiki_Render_Xhtml_Mathinline extends Text_Wiki_Render {
             '<' => '&lt;',
             '>' => '&gt;',
             '"' => '&quot;',
-            "'" => '&#39;',
             "\0" => ' ',
         ));
         return '<span class="math-inline">$' . $escaped . '$</span>';

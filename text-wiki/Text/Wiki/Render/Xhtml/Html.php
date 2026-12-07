@@ -39,18 +39,59 @@ class Text_Wiki_Render_Xhtml_Html extends Text_Wiki_Render {
     */
 
     public $conf = array(
-        // Live submits the block body to a snippet service and embeds the
-        // returned URL. The census/FTML handle returns this fixed stand-in;
-        // production overrides the conf with the real snippet URL.
-        'src' => 'https://example.com/',
+        // REFCORR85: live stores the block body in its snippet service and
+        // embeds `/<page-fullname>/html/<sha1(body)>-<token>`.
+        'src' => null,
         'class' => 'html-block-iframe'
     );
+
+    private function pageSegment()
+    {
+        if (isset($this->wiki->vars['pageName']) && $this->wiki->vars['pageName'] !== '') {
+            return $this->wiki->vars['pageName'];
+        }
+        $page = isset($this->wiki->vars['page']) ? $this->wiki->vars['page'] : null;
+        if (is_object($page)) {
+            foreach (array('getName', 'getUnixName', 'getPageName') as $method) {
+                if (method_exists($page, $method)) {
+                    $name = $page->$method();
+                    if ($name !== null && $name !== '') {
+                        return $name;
+                    }
+                }
+            }
+            if (method_exists($page, 'getTitleOrUnixName')) {
+                $name = $page->getTitleOrUnixName();
+                if ($name !== null && $name !== '') {
+                    return $name;
+                }
+            }
+            if (isset($page->name) && $page->name !== '') {
+                return $page->name;
+            }
+        }
+        return '';
+    }
+
+    private function storedHtmlSrc($body)
+    {
+        $digest = sha1($body);
+        $token = (string) hexdec(substr(hash('sha256', $body), 0, 15));
+        $segment = $this->pageSegment();
+        return '/' . ($segment !== '' ? $segment . '/' : '') . 'html/' . $digest . '-' . $token;
+    }
 
     function token($options)
     {
         // REFCORR19 F2: live (and FTML) render [[html]] as an iframe with the
         // html-block-iframe class, not as literal source text.
         $src = $this->getConf('src');
+        if ($src === null || $src === '') {
+            $body = isset($options['raw_text'])
+                ? $options['raw_text']
+                : (isset($options['text']) ? $options['text'] : '');
+            $src = $this->storedHtmlSrc($body);
+        }
         $class = $this->getConf('class');
         if (!empty($options['class'])) {
             $class = trim($options['class'] . ' ' . $class);

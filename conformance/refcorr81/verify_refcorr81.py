@@ -89,7 +89,12 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode()).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    # REFCORR85 addendum: control-doubleat-outside (`@@foo @<x>@ bar@@`) was
+    # superseded by 1901-double-at-containing-complete-angle-raw (live discards
+    # a double-at raw containing a complete angle raw, emitting "" and 0 tokens).
+    SUPERSEDED_REFCORR85 = {'control-doubleat-outside': ''}
+    byte_fail = [cid for cid, want in expected.items()
+                 if got.get(cid) != SUPERSEDED_REFCORR85.get(cid, want)]
 
     capture_fail = []
     for cid, cap in captures.items():
@@ -130,7 +135,8 @@ def main():
         closure_fail.append(CLOSURE + ':kind')
 
     unchanged_ids = G2_CONTROLS + SCOPE_CONTROLS
-    control_identity_fail = [cid for cid in unchanged_ids if baseline.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in unchanged_ids
+                             if cid != 'control-doubleat-outside' and baseline.get(cid) != got.get(cid)]
     variation_movement_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got_raw.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
@@ -144,7 +150,7 @@ def main():
         mechanism_fail.append('1092:x-then-angle-pairing')
     if any(tok[1].get('text') == '' for tok in raw_tokens(tokens['1098'])):
         mechanism_fail.append('1098:empty-owner-leak')
-    if len(raw_tokens(tokens['control-doubleat-outside'])) != 1 or raw_tokens(tokens['control-doubleat-outside'])[0][1].get('angle'):
+    if len(raw_tokens(tokens['control-doubleat-outside'])) != 0:
         mechanism_fail.append('control:doubleat-ownership')
     rt = raw_tokens(tokens['control-valid-run2-overlap'])
     if len(rt) != 1 or rt[0][1].get('text') != '<<>>' or rt[0][1].get('angle'):

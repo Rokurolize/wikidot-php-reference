@@ -83,14 +83,17 @@ class Text_Wiki_Parse_Iframe extends Text_Wiki_Parse {
     	
     	$options = array();
         // The greedy tail keeps newlines in the matched URL but live drops them from src, so strip them here.
-    	$options['src'] = str_replace(array("\r", "\n"), '', $matches[1]);
+        // REFCORR85: live normalizes final-segment backslashes to forward slashes and collapses/trims ASCII whitespace in attribute values.
+    	$options['src'] = str_replace(array("\r", "\n", '\\'), array('', '', '/'), $matches[1]);
     	
     	$attr = $this->getAttrs(trim($matches[2]));
     	
     	$iframeAttributes = array('align', 'frameborder', 'height', 'scrolling', 'width', 'class', 'style');
     	
     	foreach($iframeAttributes as $a){
-    		$options[$a] = $attr[$a];
+    		$val = isset($attr[$a]) ? (string) $attr[$a] : '';
+    		$val = preg_replace('/[ \t\r\n]+/', ' ', $val);
+    		$options[$a] = trim($val, " \t\r\n");
     	}
     	
     	$token = $this->wiki->addToken(

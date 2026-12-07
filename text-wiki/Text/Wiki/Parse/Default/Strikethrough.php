@@ -87,31 +87,6 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
             $matchStr = $m[0][0];
             $matchPos = $m[0][1];
             $body = $m[1][0];
-            // REFCORR15 (S_diag d30): Span::parse() trims trailing spaces before
-            // [[/span]], gluing a literal `--` to the Span `end` placeholder
-            // (\xffN\xff). Reject an opening `--` immediately followed by a Span
-            // `end` token so `--` cannot pair across [[/span]].
-            $rejectSpanEnd = false;
-            if ($delim !== '' && $body !== '' && $body[0] === $delim) {
-                $closeDelim = strpos($body, $delim, 1);
-                if ($closeDelim !== false && $closeDelim > 1) {
-                    $tokId = substr($body, 1, $closeDelim - 1);
-                    if (ctype_digit($tokId)) {
-                        $idNum = (int) $tokId;
-                        if (isset($this->wiki->tokens[$idNum])
-                            && $this->wiki->tokens[$idNum][0] === 'Span'
-                            && isset($this->wiki->tokens[$idNum][1]['type'])
-                            && $this->wiki->tokens[$idNum][1]['type'] === 'end') {
-                            $rejectSpanEnd = true;
-                        }
-                    }
-                }
-            }
-            if ($rejectSpanEnd) {
-                $out .= substr($src, $offset, $matchPos - $offset + 2);
-                $offset = $matchPos + 2;
-                continue;
-            }
             // REFCORR75: trailing @ bytes owned by a canceled empty Raw stay
             // inside its strike close (live 1111 strikes both visible @@ lines).
             $closeStart = $matchPos + strlen($matchStr) - 2;

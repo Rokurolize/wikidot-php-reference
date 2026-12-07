@@ -76,7 +76,7 @@ $patterns = array(
 	// attribute value to match, and excludes '_' from attribute names.
 	// The alternative quote subpatterns give a backreference-free
 	// matched-quote test; the '?' makes the whole value clause optional.
-	'anyiframe' => ';^<iframe(\s+[a-z0-9]+(\s*=\s*("[^"]*"|\'[^\']*\'))?)+>\s*</iframe>$;si',
+	'anyiframe' => ';^<iframe(\s+[a-z0-9]+(=("[^"]*"|\'[^\']*\'))?)+>\s*</iframe>$;si',
 	'mybloglog' => ';^<script\s+type=(\'|")text/javascript(\'|") src=(\'|")http://[a-z0-9]+\.mybloglog\.com/[^\'"]+(\'|")>\s*</script>$;si',
 	'revver' => ';^<script\s+src="http://[a-z]+\.revver\.com/player/[^"]+"\s+type="text/javascript">\s*</script>$;si',
 	'youtube' => ';^<embed[^>]*?src="http://video\.google\.com/googleplayer\.swf[^"]+"[^>]*>\s*</embed>$;is',

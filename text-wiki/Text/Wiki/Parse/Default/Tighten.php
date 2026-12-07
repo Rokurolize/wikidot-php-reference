@@ -405,7 +405,36 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             $found = false;
             for ($i = 0; $i < $count; $i++) {
                 $tok = $this->residualToken($segments, $i);
-                if ($tok === null || !isset($tok[1]['type']) || $tok[1]['type'] !== 'start') {
+                if ($tok === null || !isset($tok[1]['type'])) {
+                    continue;
+                }
+                if ($tok[0] === 'Heading'
+                    && ($tok[1]['type'] === 'start' || $tok[1]['type'] === 'start-notoc')
+                    && empty($tok[1]['empty'])) {
+                    $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
+                    if ($pairEnd !== null) {
+                        $endTok = $this->residualToken($segments, $pairEnd);
+                        if (empty($endTok[1]['collapsible_crossing'])
+                            && $this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1)) {
+                            if ($tok[1]['type'] === 'start-notoc') {
+                                for ($j = $i; $j <= $pairEnd; $j++) {
+                                    $remove[$j] = true;
+                                }
+                            } else {
+                                $startTid = $segments[$i]['token'];
+                                $endTid = $segments[$pairEnd]['token'];
+                                $this->wiki->tokens[$startTid][1]['empty'] = true;
+                                $this->wiki->tokens[$endTid][1]['empty'] = true;
+                                for ($j = $i + 1; $j < $pairEnd; $j++) {
+                                    $remove[$j] = true;
+                                }
+                            }
+                            $found = true;
+                        }
+                    }
+                    continue;
+                }
+                if ($tok[1]['type'] !== 'start') {
                     continue;
                 }
                 if ($tok[0] === 'Div' && empty($tok[1]['vanished'])

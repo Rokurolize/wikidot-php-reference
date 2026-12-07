@@ -41,7 +41,7 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     // just like the REFCORR6 four. The check in expandSource is recursive,
     // so a Date at any depth suppresses; the four-rule set is otherwise
     // unchanged, as is the recursive source-span expansion itself.
-    public static $suppressRules = array('Freelink', 'Raw', 'Newline', 'Image', 'Date');
+    public static $suppressRules = array('Freelink', 'Raw', 'Newline', 'Image', 'Date', 'Break', 'Anchor', 'Equationreference', 'Bibcite', 'User', 'Button', 'Footnote');
 
     /**
     * REFCORR6: the one-level option-value replacement retained as a

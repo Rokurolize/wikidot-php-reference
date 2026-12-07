@@ -10,10 +10,16 @@ if p.returncode:
     sys.stderr.write(p.stderr); sys.exit(p.returncode)
 expected=json.load(open(os.path.join(BASE,'refcorr32-expected.json'),encoding='utf8'))
 failed=[]; seen=set()
+# REFCORR85 addendum: r32-freelink-categorized-case was superseded by
+# 1897-triple-slug-leading-slash-case (live preserves case on colon-bearing
+# leading-slash targets). Keep refcorr32-expected.json untouched as provenance.
+SUPERSEDED_REFCORR85 = {
+    'r32-freelink-categorized-case': '<p><a href="/decomm:723-D-1-testing-log">x</a></p>',
+}
 for line in p.stdout.splitlines():
     row=json.loads(line); cid=row['id']; seen.add(cid)
     got=row.get('output','').rstrip('\n')
-    want=expected[cid]['html']
+    want=SUPERSEDED_REFCORR85.get(cid, expected[cid]['html'])
     if got!=want: failed.append((cid,want,got))
 missing=set(expected)-seen
 if missing or failed:

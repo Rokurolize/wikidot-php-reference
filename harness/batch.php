@@ -43,6 +43,8 @@ while (($line = fgets(STDIN)) !== false) {
     // on the Bibliography owner's evidence (bib51/bib52, probes p11/p12),
     // disclosed in conformance-refphp/R2-NOTES.md. Root-owned stub.
     $caseTags = (isset($case['tags']) && is_array($case['tags'])) ? $case['tags'] : array();
+    // REFCORR85: optional per-case page unix name.
+    $casePageName = isset($case['page']) ? (string) $case['page'] : '';
     // Input stage: line-ending normalization (R2-INCLUDE.md C1).
     $src = str_replace("\r\n", "\n", $src);
     // Lone \r is NOT normalized here: it is still present at the
@@ -52,7 +54,8 @@ while (($line = fgets(STDIN)) !== false) {
     try {
         if ($mode === 'expand') {
             $wiki = new Text_Wiki(array('Include'));
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags);
+            $wiki->vars['pageName'] = $casePageName;
+            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
             $wiki->parse($src);
             $out = $wiki->source;
             $resp = array('id' => $id, 'output' => $out);
@@ -72,7 +75,8 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['footnotes'] = array();
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags);
+            $wiki->vars['pageName'] = $casePageName;
+            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
             $wiki->parse($src);
             $resp = array('id' => $id, 'output' => json_encode($wiki->tokens));
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
@@ -88,7 +92,8 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['footnotes'] = array();
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags);
+            $wiki->vars['pageName'] = $casePageName;
+            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
             $out = $wiki->transform($src, 'Xhtml');
             $resp = array('id' => $id, 'output' => $out);
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();

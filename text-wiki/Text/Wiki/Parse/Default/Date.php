@@ -56,6 +56,9 @@ class Text_Wiki_Parse_Date extends Text_Wiki_Parse {
      	$options['timestamp'] = $numeric ? $matches[1] : '';
      	
      	$attrText = $numeric ? (isset($matches[2]) ? $matches[2] : '') : (isset($matches[1]) ? $matches[1] : '');
+     	if ($attrText !== '' && $attrText[0] === "\x0c") {
+     		$attrText = '';
+     	}
      	$attr = $this->getAttrs(trim($attrText));
      	foreach($attr as $key => $a){
      		$options[$key] = $attr[$key];

@@ -159,7 +159,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         // separate unmodeled remainder (EXPR-EVAL); with the heads
         // excluded here the constructs pass through as literal text,
         // as [[#if]] did before its own evaluation was modeled.
-        $tmp_regex = '/\[(\*)?((?:' . $this->regexLiberal . ')|(?:#(?!(?:ifexpr|expr)[\s\]])[a-zA-Z0-9_\-%]*)|(?:\/[^ \\t\\n\"\''.$this->wiki->delim.']*)) ([^\]'.$this->wiki->delim.']+)\]/';
+        $tmp_regex = '/\[(\*)?((?:' . $this->regexLiberal . ')|(?:#[a-zA-Z0-9_\-%]*)|(?:\/[^ \\t\\n\"\''.$this->wiki->delim.']*)) ([^\]'.$this->wiki->delim.']+)\]/';
         
         // use a custom callback processing method to generate
         // the replacement text for matches.
