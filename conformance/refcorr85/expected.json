@@ -1,0 +1,13 @@
+{
+ "a1-hash-led-triple": "<p>[<a name=\"a\"></a>]<br />\n[[<a href=\"javascript:;\">a | L</a>]]<br />\n[[<a href=\"javascript:;\">a L</a>]]<br />\n[[<a href=\"javascript:;\">a:b</a>]]<br />\n[<a name=\"a.b\"></a>]<br />\n[[[# ]]]<br />\n[[<a name=\"a\"></a>]]<br />\n[[[<a href=\"javascript:;\">a | L</a>]]]</p>",
+ "a2-double-open": "<p>[[table]]</p>\n\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table><p>[[/table]]</p>",
+ "a3-module-separators": "þmodule \"CSS\" +module_body%3D%22body%2B%257B%2Bcolor%253A%2Bred%253B%2B%257D%22 þ<p>after</p>\n\nþmodule \"ListPages\" +module_body%3D%22body%22 þ<p>tail</p>",
+ "a4-stored-html": "<div class=\"error-block\">[[module <em>NoSuchMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>hi</code></pre></div>\n<br />\n[[/module]]<br />\nafter\n<div class=\"error-block\">[[module <em>NoSuchHtmlMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-745138217514769860\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\ntail</p>\n<div class=\"error-block\">[[module <em>NoSuchRawMod</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>done</p>",
+ "c1-normal-triple": "<p><a class=\"newpage\" href=\"/foo-bar\">Foo Bar</a></p>",
+ "c2-hash-nospace-triple": "<p>[[[#a]]]</p>",
+ "c3-single-table": "<table>\n<tr>\n<td>y</td>\n</tr>\n</table>",
+ "c4-attributed-nested": "<table style=\"border-collapse:collapse; margin:0 auto;&quot;\">\n<tr>\n<td>S6-CELL</td>\n</tr>\n</table>",
+ "c5-module-single-space": "þmodule \"CSS\" +module_body%3D%22body%2B%257B%2Bcolor%253A%2Bred%253B%2B%257D%22 þ<p>after</p>",
+ "c6-html-inline": "<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/11f6ad8ec52a2984abaafd7c3b516503785c2072-204651429991967492\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>",
+ "c7-html-empty": "<p><iframe src=\"/ftml-batch-verify-20261207-085913-a1a102d6/html/da39a3ee5e6b4b0d3255bfef95601890afd80709-1025426827051516353\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>"
+}

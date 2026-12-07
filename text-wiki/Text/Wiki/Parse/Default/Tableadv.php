@@ -59,6 +59,24 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
     function process($matches) {
         $head = $matches[1];
         $body = $matches[2];
+        // REFCORR85: two adjacent plain [[table]] openers are not a nested
+        // table. Live keeps the FIRST opener literal, opens the table on the
+        // SECOND, parses its row/cell, closes on the first [[/table]] and
+        // leaves the second closer literal. The PCRE pairing below pairs the
+        // outer (first) opener with the second closer, so the generic path
+        // demotes the inner opener and then rejects the outer for having no
+        // rows, leaving the whole region literal. Detect the exact evidenced
+        // shape (attributeless head, second plain opener with a zero-byte gap)
+        // and re-emit it as the literal first opener plus a fresh scan of its
+        // body, which opens the table on the second opener. Probe page
+        // ftml-batch-verify-20261207-085913-a1a102d6 revision 0
+        // (1902-double-open-double-close-literal).
+        if ($head === '' && strncasecmp(substr($body, 0, 9), '[[table]]', 9) === 0) {
+            $closerLen = strlen('[[/table]]');
+            $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
+            $closer = substr($matches[0], -$closerLen);
+            return $opener . $this->_scanTableadv($body) . $closer;
+        }
         // REFCORR27 C1: comments are invisible to the advanced-table grammar.
         // Comment leaves an opaque empty token behind when the comment was the
         // only text on an indented line (so paragraph framing outside tables is
@@ -359,6 +377,16 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $bodyStart = $p + strlen($om[0]);
         if (stripos($src, '[[/table]]', $bodyStart) === false) {
+            return $memo[$bk] = false;
+        }
+        // REFCORR85: an attributeless opener whose body begins with an
+        // adjacent (zero-byte gap) plain [[table]] is not a table: live keeps
+        // this FIRST opener literal and opens the table on the second. Reject
+        // the enclosing block so the scan advances and retries at the nested
+        // opener. This is the scanner counterpart of the process() branch and
+        // keeps the last-resort path byte-compatible. The attributed-head
+        // REFCORR35 demotion is unchanged for every non-zero gap.
+        if ($om[1] === '' && strncasecmp(substr($src, $bodyStart, 9), '[[table]]', 9) === 0) {
             return $memo[$bk] = false;
         }
         $c = $this->_tableadvBody($src, $bodyStart, $memo, $bodyStart);

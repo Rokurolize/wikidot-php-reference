@@ -54,7 +54,15 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // same literal closer). Requiring one or more body characters makes the
     // closer survive when the body is empty; non-empty bodies and all other
     // matching behavior are unchanged.
-    public $regex = "/^\[\[module\s([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
+    // REFCORR85: live accepts one-or-more whitespace bytes between `module`
+    // and the module name. The earlier single `\s` matched only one byte, so
+    // a tab (which Prefilter expands to four spaces) and a two-space separator
+    // both failed the name grammar and left the block literal. Probe page
+    // ftml-batch-verify-20261207-085913-a1a102d6 revision 0
+    // (1967-wikidot-opener-separator-literal): the tab-separated ListPages
+    // opener executed as a real list-pages box and the double-space CSS opener
+    // produced no visible literal text.
+    public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
     /**
      * 
@@ -98,7 +106,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         // check if not containing another module!!!
         $con = $matches[0];
         
-        if (preg_match_all('/^\[\[module\s([a-z0-9_\-\/]+)(\s+.*?)?\]\]/smi', $con, $dummy) > 1) {
+        if (preg_match_all('/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\]/smi', $con, $dummy) > 1) {
             // REFCORR10 general nested-module rule: consumption through
             // trailing closers applies to EVERY nested module opener, not
             // only one whose own tail already ends in a newline. The

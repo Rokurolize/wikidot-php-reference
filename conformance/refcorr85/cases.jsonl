@@ -1,0 +1,11 @@
+{"id":"a1-hash-led-triple","source":"[[[# a]]]\n[[[# a | L]]]\n[[[# a L]]]\n[[[# a:b]]]\n[[[# a.b]]]\n[[[# ]]]\n[[[[# a]]]]\n[[[[# a | L]]]]\n"}
+{"id":"a2-double-open","source":"[[table]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n"}
+{"id":"a3-module-separators","source":"[[module  CSS]]\nbody { color: red; }\n[[/module]]\nafter\n\n[[module\tListPages]]\nbody\n[[/module]]\ntail\n"}
+{"id":"a4-stored-html","source":"[[module NoSuchMod]]\n[[code]]\nhi\n[[/code]]\n[[/module]]\nafter\n\n[[module NoSuchHtmlMod]]\n[[html]]\n<p>hi</p>\n[[/html]]\n[[/module]]\ntail\n\n[[module NoSuchRawMod]]\n@@[[code]]\nnot re-emitted\n[[/code]]@@\n[[/module]]\ndone\n","page":"ftml-batch-verify-20261207-085913-a1a102d6"}
+{"id":"c1-normal-triple","source":"[[[Foo Bar]]]"}
+{"id":"c2-hash-nospace-triple","source":"[[[#a]]]"}
+{"id":"c3-single-table","source":"[[table]]\n[[row]][[cell]]y[[/cell]][[/row]]\n[[/table]]"}
+{"id":"c4-attributed-nested","source":"[[table style=\"border-collapse:collapse; margin:0 auto;\"\"]]\n[[table]]\n[[row]]\n[[cell]]\nS6-CELL\n[[/cell]]\n[[/row]]\n[[/table]]"}
+{"id":"c5-module-single-space","source":"[[module CSS]]\nbody { color: red; }\n[[/module]]\nafter"}
+{"id":"c6-html-inline","source":"[[html]]x[[/html]]","page":"ftml-batch-verify-20261207-085913-a1a102d6"}
+{"id":"c7-html-empty","source":"[[html]][[/html]]","page":"ftml-batch-verify-20261207-085913-a1a102d6"}

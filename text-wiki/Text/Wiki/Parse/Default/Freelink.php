@@ -110,12 +110,16 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         $raw = isset($matches[1]) ? $matches[1] : '';
         $labelRaw = isset($matches[2]) ? $matches[2] : '';
 
-        // Live leaves a genuinely empty target and an anchor-only target with
-        // no leading space literal ([[[|Label]]], [[[#a|L]]], [[[#a]]]).
-        if ($raw === '' || $raw[0] === '|') {
-            return $matches[0];
-        }
-        if (preg_match('/^#[^ \t]/', $raw)) {
+        // Live leaves a genuinely empty target and a hash-led target literal
+        // ([[[|Label]]], [[[#a|L]]], [[[#a]]]). REFCORR85: the earlier guard
+        // bailed only when `#` was followed by a non-space byte, so `[[[# a]]]`
+        // still formed a freelink. Live never forms the triple-bracket link
+        // for any hash-led interior, with or without a following space: it
+        // leaves the outer brackets literal and resolves the inner `[[# ...]]`
+        // as an anchor definition or anchor link. Probe page
+        // ftml-batch-verify-20261207-085913-a1a102d6 revision 0
+        // (1967-triple-anchor-def-reparse).
+        if ($raw === '' || $raw[0] === '|' || $raw[0] === '#') {
             return $matches[0];
         }
 
