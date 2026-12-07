@@ -38,3 +38,12 @@ Updated with REFCORR85 addenda while keeping original historical provenance file
 - `conformance/formraw/verify_refcorr_next.py` (`a-syn-doubleat-outside`)
 - `conformance/refcorr81/verify_refcorr81.py` (`control-doubleat-outside`)
 - `conformance/refcorr83/verify_refcorr83.py` (snapshot-107 `Collapsible.php` chain check)
+
+## Addendum (REFCORR87)
+
+Two snapshot-108 pins in `conformance/refcorr85/` were subsequently superseded by saved-page live evidence recorded in `Rokurolize/ftml#2162` (and `#2143` item 4) and implemented in `conformance/refcorr87/`:
+
+- `1966-fn-01-footnote-in-math`: saved live emits `<p><span class="math-inline">$$</span></p>` with no orphaned `<div class="footnotes-footer">` when a `[[footnote]]` is swallowed inside suppressed inline math.
+- `1897-strikethrough-span-end-after-opener`: saved live's `purifyHtml` trims the empty `<span style="text-decoration: line-through;"></span>` in `[[span]]a --[[/span]]b--`, yielding `<p><span>a b</span></p>`.
+
+Historical `expected.json` and `after-render.jsonl` remain untouched as snapshot-108 provenance; `verify_refcorr85.py` checks these two cases against the REFCORR87 expectations.

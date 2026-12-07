@@ -91,7 +91,21 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    # REFCORR87 addendum: two REFCORR85 pins were further refined against saved
+    # live pages in Rokurolize/ftml#2162 (and #2143 item 4):
+    # - 1966-fn-01-footnote-in-math: a footnote swallowed by suppressed inline
+    #   math leaves no orphaned footnotes-footer on saved live.
+    # - 1897-strikethrough-span-end-after-opener: live's purifyHtml trims the
+    #   empty <span style="text-decoration: line-through;"></span>, leaving
+    #   <p><span>a b</span></p>.
+    # Keep expected.json and after-render.jsonl untouched as historical
+    # snapshot-108 provenance and verify the REFCORR87 outputs here.
+    SUPERSEDED_REFCORR87 = {
+        '1966-fn-01-footnote-in-math': '<p><span class="math-inline">$$</span></p>',
+        '1897-strikethrough-span-end-after-opener': '<p><span>a b</span></p>',
+    }
+    byte_fail = [cid for cid, want in expected.items()
+                 if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
 
     capture_fail = []
     for cid in corrections:
@@ -116,7 +130,7 @@ def main():
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
 
     # Verify Module token creation for 1967-wikidot-opener-separator-literal
     # (serving-layer execution is outside batch.php).

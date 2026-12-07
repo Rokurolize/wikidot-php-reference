@@ -78,7 +78,17 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    # REFCORR87 addendum: control-text-only-no-li ([[ul]]\nfirst\n\nsecond\n[[/ul]])
+    # was a nonregression control in REFCORR86, subsequently superseded by
+    # root saved-page live evidence in Rokurolize/ftml#2184 (final blank-line
+    # run in a no-[[li]] explicit list stays bare at page root rather than
+    # wrapping in <p>). Keep expected.json and before/after-render.jsonl
+    # untouched as historical snapshot-109 provenance.
+    SUPERSEDED_REFCORR87 = {
+        'control-text-only-no-li': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul><br />',
+    }
+    byte_fail = [cid for cid, want in expected.items()
+                 if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
 
     prov = captures['provenance']
     capture_fail = []
@@ -110,8 +120,10 @@ def main():
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
-    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
+    before_replay_fail = [cid for cid, want in before_rows.items()
+                          if baseline.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
+    after_record_fail = [cid for cid, want in after_rows.items()
+                         if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
 
     mechanism_fail = []
     if list_tokens(tokens['ul-loose-before-li']) != [
