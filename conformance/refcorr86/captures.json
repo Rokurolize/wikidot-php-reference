@@ -1,0 +1,55 @@
+{
+ "provenance": {
+  "issue": "https://github.com/Rokurolize/ftml/issues/2182",
+  "evidence_cases_path": "/home/roku/.local/state/wikijump/muse-bhl/max-ftml-break-bq-list/ftml-c-live-batch-cases.json",
+  "evidence_cases_sha256": "3dce55e2aa3bbc64592bab5dcb43870fbcee940085114c2537dc5769537417de",
+  "evidence_results_path": "/home/roku/.local/state/wikijump/muse-bhl/max-ftml-break-bq-list/ftml-c-live-batch-results.json",
+  "evidence_results_sha256": "081c6275eb911b109590e069a7cd4e37d2b9bb95273485795b2694cf8d7cf844",
+  "saved_page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-141144-0b9626d4",
+  "saved_page_fullname": "sandbox-for-codex:ftml-batch-verify-20261207-141144-0b9626d4",
+  "page_id": 1470227051,
+  "revision_no": 0,
+  "revision_id": 1548860573,
+  "fetch_mode": "amc_listpages_content",
+  "saved_source_matches": true,
+  "page_source_sha256": "0b9626d4fc2a8ed156ddcddbd196b2f7a574ca704eb0305554d433e870e383fd",
+  "page_content_sha256": "54aeac3bc2ac2d4b0d94a0d36cc937c4085a2bd9384e6c41e3cf10c027864eb1",
+  "page_stable": true,
+  "all_cases_found": true,
+  "all_cases_stable": true,
+  "double_fetch_stable": true,
+  "live_access_in_this_round": false
+ },
+ "cases": {
+  "ul-loose-before-li": {
+   "css_class": "case-ul-loose-before-li",
+   "source": "[[ul]]\nloose\n[[li]]a[[/li]]\n[[/ul]]",
+   "source_sha256": "82f0bb101b93f03a926aa32d14a54d76056b0cd1772912585eb273fb17e27364",
+   "live_html": "<ul>\n<li style=\"list-style: none\">loose</li>\n<li>a</li>\n</ul>",
+   "live_html_sha256": "20e405b2ad9217ae82068e17925631f4701e35fc90bae644d21cada66e8a91eb",
+   "live_norm_html": "<ul> <li style=\"list-style: none\">loose</li> <li>a</li> </ul>",
+   "batch_page_scoping": "The saved batch page scopes each case fragment; a standalone top-level non-scored explicit list ends with the established live root terminator <br /> (see conformance/listblocks/SECTION.md and the frozen root capture ftml-c-root-captures.json plainul-textonly-root). The live fragment is therefore an exact prefix of the corrected root render, with <br /> as the only added bytes.",
+   "root_terminator": "<br />"
+  },
+  "ul-loose-between-li": {
+   "css_class": "case-ul-loose-between-li",
+   "source": "[[ul]]\n[[li]]a[[/li]]\nloose\n[[li]]b[[/li]]\n[[/ul]]",
+   "source_sha256": "bc7cdf0f9157d54fdf63c82ade6be3be0d64cf0473bb4f3e50f8f0a9fd43b6d3",
+   "live_html": "<ul>\n<li>aloose</li>\n<li>b</li>\n</ul>",
+   "live_html_sha256": "b4852f8befb335dc37fcb9345360cedfdd8e495cf0f7a12f8fe6e626e9a481ec",
+   "live_norm_html": "<ul> <li>aloose</li> <li>b</li> </ul>",
+   "batch_page_scoping": "The saved batch page scopes each case fragment; a standalone top-level non-scored explicit list ends with the established live root terminator <br /> (see conformance/listblocks/SECTION.md and the frozen root capture ftml-c-root-captures.json plainul-textonly-root). The live fragment is therefore an exact prefix of the corrected root render, with <br /> as the only added bytes.",
+   "root_terminator": "<br />"
+  },
+  "ol-loose-before-li": {
+   "css_class": "case-ol-loose-before-li",
+   "source": "[[ol]]\nloose\n[[li]]a[[/li]]\n[[/ol]]",
+   "source_sha256": "651564bb0f2ac0bd5811a638c16d672fddde625bf3bea8503a6055140c20b013",
+   "live_html": "<ol>\n<li style=\"list-style: none\">loose</li>\n<li>a</li>\n</ol>",
+   "live_html_sha256": "7c7dc97cb5c13b98ab9ba90537e203004dcd4e665fdec94720665c8d35cc1315",
+   "live_norm_html": "<ol> <li style=\"list-style: none\">loose</li> <li>a</li> </ol>",
+   "batch_page_scoping": "The saved batch page scopes each case fragment; a standalone top-level non-scored explicit list ends with the established live root terminator <br /> (see conformance/listblocks/SECTION.md and the frozen root capture ftml-c-root-captures.json plainul-textonly-root). The live fragment is therefore an exact prefix of the corrected root render, with <br /> as the only added bytes.",
+   "root_terminator": "<br />"
+  }
+ }
+}
