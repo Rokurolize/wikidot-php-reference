@@ -26,7 +26,8 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        return self::evaluate(rtrim($matches[1], " \t"));
+        // REFCORR92 (#2348 Case 2): trim trailing spaces, tabs, and newlines before `]]`.
+        return self::evaluate(rtrim($matches[1], " \t\n\r"));
     }
 
     /** Public entry point shared with the Ifexpr rule. */

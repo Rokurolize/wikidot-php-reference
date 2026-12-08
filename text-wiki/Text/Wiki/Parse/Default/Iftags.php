@@ -161,21 +161,19 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                     if ($name !== 'expr') {
                         return '';
                     }
-                    return Text_Wiki_Parse_Expr::evaluate(rtrim($interior, " \t"));
+                    // REFCORR92 (#2348 Case 2): live Wikidot trims trailing
+                    // spaces, tabs, and newlines before `]]` in [[#expr ...]].
+                    return Text_Wiki_Parse_Expr::evaluate(rtrim($interior, " \t\n\r"));
                 }
                 // #if
                 if ($name !== 'if') {
                     return $m[0];
                 }
                 $parts = preg_split('/[ \t]\|[ \t]/', $interior);
+                // REFCORR92 (#2347): on live Wikidot, [[#if ...]] closes at the
+                // first `]]` and evaluates to "" whenever no ` | ` separator is present.
                 if (count($parts) === 1) {
-                    $condTrim = trim($interior, " \t");
-                    if ($condTrim === '' || $condTrim === '0' || $condTrim === '1'
-                        || strpos($condTrim, '0|') === 0 || strpos($condTrim, '1|') === 0
-                        || strpos($condTrim, '0 |') === 0 || strpos($condTrim, '1 |') === 0) {
-                        return '';
-                    }
-                    return $m[0];
+                    return '';
                 }
                 $condition = $parts[0];
                 $authored = $condition;

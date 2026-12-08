@@ -1,0 +1,14 @@
+{"id": "i2347-1-if-math", "output": "<p>[[#if <span class=\"math-inline\">$x$</span> | Y | N]]</p>"}
+{"id": "i2347-2-if-table", "output": "<p>[[#if</p>\n\n<table>\n<tr>\n<td>a|b</td>\n</tr>\n</table><p>| Y | N]]</p>"}
+{"id": "i2347-3-if-collapsible", "output": "[[#if <div class=\"collapsible-block\"><div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div><div class=\"collapsible-block-unfolded\" style=\"display:none\"><div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div><div class=\"collapsible-block-content\"><p>a|b</p>\n\n</div></div></div>\n| Y | N]]"}
+{"id": "i2347-c1-if-unclosed-math", "output": "<p>[[#if <span class=\"math-inline\">$x$</span></p>"}
+{"id": "i2348-2-expr-underscore-nl", "output": "<p>syntax error near `<br />\n`</p>"}
+{"id": "i2348-c2-expr-trailing-nl", "output": "<p>syntax error near `<br />\n`</p>"}
+{"id": "i2348-c3-expr-nl-only", "output": "<p>syntax error near `<br />\n`</p>"}
+{"id": "var-if-nopipe-word", "output": "<p>A[<a href=\"#if\">foo</a>]B</p>"}
+{"id": "var-expr-trailing-crlf", "output": "<p>syntax error near `<br />\n`</p>"}
+{"id": "i2344-1-if-code", "output": "<p>[[code]][[/code]]</p>"}
+{"id": "i2345-c5-if-raw-cond", "output": "<p>Y</p>"}
+{"id": "i2346-1-ifexpr-1-fn", "output": "<p>[[footnote | X]]a[[/footnote]]</p>"}
+{"id": "i2346-3-if-1-fn", "output": "<p>[[footnote | X]]a[[/footnote]]</p>"}
+{"id": "i2346-c1-if-0-fn", "output": "<p>| X]]a[[/footnote]]</p>"}

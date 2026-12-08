@@ -1,0 +1,14 @@
+{"id": "i2347-1-if-math", "output": "<p>| Y | N]]</p>"}
+{"id": "i2347-2-if-table", "output": "<p>[[row]][[cell]]a|b[<a href=\"/cell]][[/row]][[/table]]\">| Y | N</a>]</p>"}
+{"id": "i2347-3-if-collapsible", "output": "<p>a|b[<a href=\"/collapsible]]\">| Y | N</a>]</p>"}
+{"id": "i2347-c1-if-unclosed-math", "output": ""}
+{"id": "i2348-2-expr-underscore-nl", "output": "<p>run-time error: undefined constant &quot;_&quot;</p>"}
+{"id": "i2348-c2-expr-trailing-nl", "output": "<p>3</p>"}
+{"id": "i2348-c3-expr-nl-only", "output": ""}
+{"id": "var-if-nopipe-word", "output": "<p>AB</p>"}
+{"id": "var-expr-trailing-crlf", "output": "<p>3</p>"}
+{"id": "i2344-1-if-code", "output": "<p>[[code]][[/code]]</p>"}
+{"id": "i2345-c5-if-raw-cond", "output": "<p>Y</p>"}
+{"id": "i2346-1-ifexpr-1-fn", "output": "<p>[[footnote | X]]a[[/footnote]]</p>"}
+{"id": "i2346-3-if-1-fn", "output": "<p>[[footnote | X]]a[[/footnote]]</p>"}
+{"id": "i2346-c1-if-0-fn", "output": "<p>| X]]a[[/footnote]]</p>"}
