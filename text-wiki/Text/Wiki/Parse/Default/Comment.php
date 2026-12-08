@@ -62,12 +62,13 @@ class Text_Wiki_Parse_Comment extends Text_Wiki_Parse {
         preg_match_all($this->regex, $source, $matches, PREG_OFFSET_CAPTURE);
         $out = '';
         $cursor = 0;
+        $srcLen = strlen($source);
         foreach ($matches[0] as $i => $match) {
             $full = $match[0];
             $start = $match[1];
             $removeFrom = $start;
             $indentedOnlyLine = false;
-            $lineBreak = strrpos(substr($source, 0, $start), "\n");
+            $lineBreak = ($start > 0) ? strrpos($source, "\n", $start - $srcLen - 1) : false;
             $lineStart = $lineBreak === false ? 0 : $lineBreak + 1;
             $prefix = substr($source, $lineStart, $start - $lineStart);
             if ($prefix !== '' && preg_match('/^[ \t]+$/', $prefix)) {
