@@ -14,6 +14,8 @@
  * @link       http://pear.php.net/package/Text_Wiki
  */
 
+require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
+
 /**
  * This class inserts an image in XHTML.
  *
@@ -79,23 +81,6 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             }
         }
         return '';
-    }
-
-    // R2-PARA correction C6: live percent-encodes non-ASCII bytes in the
-    // emitted src and href URLs but keeps the authored spelling in the alt
-    // text (probe p12 and pin image/nonascii-filename). This encodes only
-    // bytes outside ASCII, leaving existing percent escapes and punctuation
-    // untouched.
-    private function encodeNonAscii($value)
-    {
-        return preg_replace_callback('/[^\x00-\x7F]/', function ($m) {
-            $bytes = unpack('C*', $m[0]);
-            $out = '';
-            foreach ($bytes as $byte) {
-                $out .= '%' . strtoupper(str_pad(dechex($byte), 2, '0', STR_PAD_LEFT));
-            }
-            return $out;
-        }, $value);
     }
 
     function token($options)
@@ -235,7 +220,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // unset so it won't show up as an attribute
         unset($options['attr']['link']);
 
-        $output .= '<img src="' . htmlspecialchars($this->encodeNonAscii($src), ENT_COMPAT, 'UTF-8') . '"';
+        $output .= '<img src="' . htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($src), ENT_COMPAT, 'UTF-8') . '"';
 
         // get the CSS class but don't add it yet
         $css = "image";
@@ -286,7 +271,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             // ASCII space in an external image link (probe
             // muse-probe-refprobe-r28-image-links I37).
             $href = str_replace(' ', '%20', $href);
-            $href = htmlspecialchars($this->encodeNonAscii($href), ENT_COMPAT, 'UTF-8');
+            $href = htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($href), ENT_COMPAT, 'UTF-8');
             $css = $this->formatConf(' class="%s"', 'css_link');
             // R2-PARA correction C8: the fossil emitted a stray space before
             // '>' on every anchor and padded the target attribute with a

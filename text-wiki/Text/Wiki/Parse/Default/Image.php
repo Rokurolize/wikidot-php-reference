@@ -17,6 +17,8 @@
  *
  */
 
+require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
+
 /**
  *
  * Parses for image placement.
@@ -251,9 +253,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // authored bytes.
             foreach (array('link', 'width', 'class', 'style', 'height') as $trimKey) {
                 if (isset($options['attr'][$trimKey])) {
-                    $clean = preg_replace(
-                        '/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '',
-                        $options['attr'][$trimKey]);
+                    $clean = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($options['attr'][$trimKey]);
                     // REFCORR28 R28-IMG-1: live trims leading whitespace
                     // from width, height and class as well as the trailing
                     // run (probe I04 and r28x T01). link keeps the earlier

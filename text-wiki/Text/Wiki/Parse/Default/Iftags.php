@@ -25,6 +25,7 @@
  */
 require_once dirname(__FILE__) . '/Expr.php';
 require_once dirname(__FILE__) . '/Ifexpr.php';
+require_once dirname(__FILE__) . '/../../Internal/ExprEvaluator.php';
 
 class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
 
@@ -125,6 +126,14 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
     }
 
     /**
+     * Shared pipe branch splitter for [[#if ...]] and [[#ifexpr ...]].
+     */
+    public static function splitBranches($interior)
+    {
+        return Text_Wiki_Internal_ExprEvaluator::splitBranches($interior);
+    }
+
+    /**
      * REFCORR89 (#2280 + I1-I4 live parity): resolve Wikidot's [[#if ...]],
      * [[#ifexpr ...]], and [[#expr ...]] parser functions in a single
      * non-recursive left-to-right pass before Comment, Div, Anchor, Url, and
@@ -170,14 +179,12 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                 if ($name !== 'if') {
                     return '';
                 }
-                $parts = preg_split('/[ \t]\|[ \t]/', $interior);
+                $parts = self::splitBranches($interior);
                 // REFCORR92 (#2347): on live Wikidot, [[#if ...]] closes at the
                 // first `]]` and evaluates to "" whenever no ` | ` separator is present.
                 if (count($parts) === 1) {
                     return '';
                 }
-                $lastIdx = count($parts) - 1;
-                $parts[$lastIdx] = rtrim($parts[$lastIdx], " \t");
                 $condition = str_replace("\x01", "\t", $parts[0]);
                 $authored = $condition;
                 // REFCORR95 (#2528): live Wikidot trims ASCII spaces (not tabs)
