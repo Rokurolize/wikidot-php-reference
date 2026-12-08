@@ -133,7 +133,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             // REFCORR93 (#2398): on live Wikidot, invalid-name [[# ...]] is not
             // claimed by Anchor before Deflist; on a definition-list line (`: ...`),
             // keep an interior ` : ` separator visible so Deflist splits <dt>/<dd>.
-            $lineBreak = strrpos(substr($source, 0, $fullStart), "\n");
+            $srcLen = strlen($source);
+            $lineBreak = ($fullStart > 0) ? strrpos($source, "\n", $fullStart - $srcLen - 1) : false;
             $lineStart = ($lineBreak === false) ? 0 : $lineBreak + 1;
             if (substr($source, $lineStart, 2) === ': ' && strpos($name, ' : ') !== false) {
                 $out .= $m[0][0];

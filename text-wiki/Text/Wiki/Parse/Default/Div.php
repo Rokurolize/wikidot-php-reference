@@ -121,8 +121,11 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                     && isset($matches[6])) {
                     $openStart = intval($matches[6]);
                     $startPlaceholder = $this->wiki->delim . $startId . $this->wiki->delim;
-                    $beforeOpen = substr($this->wiki->source, 0, $openStart);
-                    $outerStartPos = strrpos($beforeOpen, $startPlaceholder);
+                    $phLen = strlen($startPlaceholder);
+                    $srcLen = strlen($this->wiki->source);
+                    $outerStartPos = ($openStart >= $phLen)
+                        ? strrpos($this->wiki->source, $startPlaceholder, $openStart - $phLen - $srcLen)
+                        : false;
                     if ($outerStartPos !== false) {
                         $insideBefore = substr(
                             $this->wiki->source,
@@ -181,12 +184,13 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 $inlineTableCell = false;
                 if ($matches[1] === '' && isset($matches[6])) {
                     $openStart = intval($matches[6]);
-                    $beforeOpen = substr($this->wiki->source, 0, $openStart);
-                    $lineStart = strrpos($beforeOpen, "\n");
-                    $linePrefix = ($lineStart === false)
-                        ? $beforeOpen
-                        : substr($beforeOpen, $lineStart + 1);
-                    if (strncmp($linePrefix, '||', 2) === 0) {
+                    $srcLen = strlen($this->wiki->source);
+                    $lineStart = ($openStart > 0)
+                        ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
+                        : false;
+                    $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
+                    if ($openStart - $lineStartPos >= 2
+                        && substr($this->wiki->source, $lineStartPos, 2) === '||') {
                         $inlineTableCell = true;
                     }
                 }
@@ -283,9 +287,22 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 $openEv['attrs'],
                 substr($src, $openEv['end'], $closeEv['start'] - $openEv['end']),
             );
-            if ($openEv['leadNl'] !== ''
-                && preg_match('/\[\[\/(?:ul|ol)\]\]\s*$/i', substr($src, 0, $openEv['start'])) === 1) {
-                $matches[5] = true;
+            if ($openEv['leadNl'] !== '') {
+                $p = $openEv['start'];
+                while ($p > 0) {
+                    $ch = $src[$p - 1];
+                    if ($ch === ' ' || $ch === "\t" || $ch === "\n" || $ch === "\r" || $ch === "\f") {
+                        $p--;
+                    } else {
+                        break;
+                    }
+                }
+                if ($p >= 7) {
+                    $tail7 = strtolower(substr($src, $p - 7, 7));
+                    if ($tail7 === '[[/ul]]' || $tail7 === '[[/ol]]') {
+                        $matches[5] = true;
+                    }
+                }
             }
             $matches[6] = $openEv['start'];
             $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);

@@ -291,16 +291,21 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             return;
         }
         $d = preg_quote($delim, '/');
-        $pattern = '/' . $d . '(' . implode('|', array_keys($tableadvTypes)) . ')' . $d . '/';
+        $pattern = '/' . $d . '(\d+)' . $d . '/';
         if (!preg_match_all($pattern, $src, $ms, PREG_OFFSET_CAPTURE)) {
             return;
         }
         $out = '';
         $cursor = 0;
+        $matched = false;
         foreach ($ms[0] as $idx => $wholem) {
+            $id = (int)$ms[1][$idx][0];
+            if (!isset($tableadvTypes[$id])) {
+                continue;
+            }
+            $matched = true;
             $pos = $wholem[1];
             $whole = $wholem[0];
-            $id = (int)$ms[1][$idx][0];
             $type = $tableadvTypes[$id];
             $out .= substr($src, $cursor, $pos - $cursor);
             if ($type === 'start') {
@@ -320,6 +325,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 }
             }
             $cursor = $pos + strlen($whole);
+        }
+        if (!$matched) {
+            return;
         }
         $out .= substr($src, $cursor);
         $this->wiki->source = $out;
@@ -989,7 +997,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         }
 
         $segments = $this->splitRunSegments($run, $delim);
-        $tokens = $this->wiki->tokens;
         $blockLeadSkipMap = $this->blockLeadSkipMap;
         $hasDiv = false;
         $hasExplicitListStart = false;
@@ -1004,10 +1011,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 continue;
             }
             $tid = $seg['token'];
-            if (!isset($tokens[$tid])) {
+            if (!isset($this->wiki->tokens[$tid])) {
                 continue;
             }
-            $tok = $tokens[$tid];
+            $tok = $this->wiki->tokens[$tid];
             $rule = $tok[0];
             $ruleLower = strtolower($rule);
             $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
