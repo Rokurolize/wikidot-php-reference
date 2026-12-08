@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
+
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Raw rule end renderer for Xhtml
@@ -30,26 +32,16 @@ class Text_Wiki_Render_Xhtml_Raw extends Text_Wiki_Render {
             return '<span style="white-space: pre-wrap;"></span>';
         }
         return '<span style="white-space: pre-wrap;">'
-            . wikidotEscapeRaw($options['text'], !empty($options['angle']))
+            . Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($options['text'], !empty($options['angle']))
             . '</span>';
     }
 }
 
 if (!function_exists('wikidotEscapeRaw')) {
+    /**
+     * Compatibility wrapper around Text_Wiki_Internal_WikidotEntityCodec::escapeRaw().
+     */
     function wikidotEscapeRaw($s, $angle = false) {
-        $table = array(
-            ' ' => '&#32;',
-            "\0" => ' ',
-            '>' => '&gt;',
-            '<' => '&lt;',
-            '&' => '&amp;',
-            "'" => "'",
-            '"' => '&quot;',
-        );
-        // REFCORR-NEXT: only the entity-decoded angle-raw form serializes
-        // U+00A0 as the &nbsp; entity, as live does. The @@ form is left on
-        // the original table so a literal NBSP byte stays literal there.
-        if ($angle) $table["\u{00A0}"] = '&nbsp;';
-        return strtr($s, $table);
+        return Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($s, $angle);
     }
 }

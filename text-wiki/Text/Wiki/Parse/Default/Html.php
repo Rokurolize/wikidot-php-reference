@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
 
 /**
 * 
@@ -66,26 +67,19 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
     */
     
     /**
-    * REFCORR95 (#2518): restore original authored source for earlier Raw/Rawold
-    * placeholders inside [[html]] before hashing the stored iframe body.
+    * REFCORR95 (#2518) / REFCORR96 (#2567): restore original authored source
+    * for earlier Raw/Rawold placeholders inside [[html]] before hashing the
+    * stored iframe body, leaving earlier Code token delimiters intact.
     */
     private function restoreRawSources($bytes, $depth = 0)
     {
-        if ($depth > 32 || strpos($bytes, $this->wiki->delim) === false) {
-            return $bytes;
-        }
-        $d = preg_quote($this->wiki->delim, '/');
-        return preg_replace_callback('/' . $d . '(\d+)' . $d . '/', function ($m) use ($depth) {
-            $tid = (int)$m[1];
-            // REFCORR96 (#2567): restrict restoration to Raw/Rawold tokens so
-            // earlier Code token delimiters remain intact in the hashed payload.
-            if (isset($this->wiki->tokenSource[$tid])
-                && isset($this->wiki->tokens[$tid][0])
-                && ($this->wiki->tokens[$tid][0] === 'Raw' || $this->wiki->tokens[$tid][0] === 'Rawold')) {
-                return $this->restoreRawSources($this->wiki->tokenSource[$tid], $depth + 1);
-            }
-            return $m[0];
-        }, $bytes);
+        return Text_Wiki_Internal_OpaqueBodyInspector::restoreAllowedSources(
+            $this->wiki,
+            $bytes,
+            Text_Wiki_Internal_OpaqueBodyInspector::HTML_RESTORE_RULES,
+            32,
+            $depth
+        );
     }
 
     function process($matches)
