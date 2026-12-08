@@ -260,62 +260,86 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR96 (#2568): standalone single-case live pages prove
                 // unclosed inner [[a...]] openers stay literal; only inner openers
                 // matched by an extra [[/a]] closer split into sibling <a> elements.
+                // REFCORR99 (#2626):
+                // 1) Allow a collapsed preceding block closer (e.g. `[[/div]][[div ...]]\n`)
+                //    before a block opener when checking $atBlockStart.
+                // 2) Split 2-deep mid-line matched nested `[[a]]...[[a]]...[[/a]]...[[/a]]`
+                //    (`$numInner === 1 && $closeCount === 1`) into sibling <a> elements
+                //    while preserving refcorr94's frozen 3-deep mid-line pin.
                 $atBlockStart = (trim($out, "\n") === ''
                     || substr($out, -2) === "\n\n"
-                    || preg_match('/(?:^|\n)\[\[(?:div_?|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
-                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false) ? $closeCount : 0;
+                    || preg_match('/(?:^|\n|\[\[\/[a-z_]+\]\])\[\[(?:div_?|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
+                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false || ($numInner === 1 && $closeCount === 1)) ? $closeCount : 0;
 
-                if ($splitCount > 0) {
-                    $segments = array();
-                    $segAttrs = array($attrs);
-                    $segStart = 0;
-                    for ($idx = 0; $idx < $splitCount; $idx++) {
-                        $inPos = $innerMs[$idx][0][1];
-                        $inLen = strlen($innerMs[$idx][0][0]);
-                        $inAttrStr = isset($innerMs[$idx][2][0]) ? $innerMs[$idx][2][0] : '';
-                        $segments[] = substr($body, $segStart, $inPos - $segStart);
-                        $segAttrs[] = $this->buildAnchorAttrs($inAttrStr);
-                        $segStart = $inPos + $inLen;
-                    }
-                    $segments[] = substr($body, $segStart);
-
-                    foreach ($segments as $idx => $segBody) {
-                        $segTrail = '';
-                        if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
-                            $segTrail = $tm[0];
-                            $segBody = substr($segBody, 0, -strlen($segTrail));
+                if ($splitCount > 0 || $closeCount > 0) {
+                    // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
+                    // still apply scored preceding/following newline stripping.
+                    if ($scored) {
+                        $prevIsHeading = (preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+[^\n]*\n{1,2}$/', $out) === 1);
+                        if (!$prevIsHeading && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                            $out = substr($out, 0, -strlen($pm[2]));
                         }
-                        $segScored = ($idx === 0 && $scored);
-                        $sOpts = array('type' => 'start', 'attrs' => $segAttrs[$idx]);
+                    }
+
+                    if ($splitCount > 0) {
+                        $segments = array();
+                        $segAttrs = array($attrs);
+                        $segStart = 0;
+                        for ($idx = 0; $idx < $splitCount; $idx++) {
+                            $inPos = $innerMs[$idx][0][1];
+                            $inLen = strlen($innerMs[$idx][0][0]);
+                            $inAttrStr = isset($innerMs[$idx][2][0]) ? $innerMs[$idx][2][0] : '';
+                            $segments[] = substr($body, $segStart, $inPos - $segStart);
+                            $segAttrs[] = $this->buildAnchorAttrs($inAttrStr);
+                            $segStart = $inPos + $inLen;
+                        }
+                        $segments[] = substr($body, $segStart);
+
+                        foreach ($segments as $idx => $segBody) {
+                            $segTrail = '';
+                            if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
+                                $segTrail = $tm[0];
+                                $segBody = substr($segBody, 0, -strlen($segTrail));
+                            }
+                            $segScored = ($idx === 0 && $scored);
+                            $sOpts = array('type' => 'start', 'attrs' => $segAttrs[$idx]);
+                            $eOpts = array('type' => 'end');
+                            if ($segScored) {
+                                $sOpts['scored'] = true;
+                                $eOpts['scored'] = true;
+                            }
+                            $sTok = $this->wiki->addToken($this->rule, $sOpts);
+                            $eTok = $this->wiki->addToken($this->rule, $eOpts);
+                            if ($segScored) {
+                                $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                            }
+                            $out .= $sTok . $segBody . $eTok . $segTrail;
+                        }
+                        $out .= $consumedText;
+                    } else {
+                        $sOpts = array('type' => 'start', 'attrs' => $attrs);
                         $eOpts = array('type' => 'end');
-                        if ($segScored) {
+                        if ($scored) {
                             $sOpts['scored'] = true;
                             $eOpts['scored'] = true;
                         }
                         $sTok = $this->wiki->addToken($this->rule, $sOpts);
                         $eTok = $this->wiki->addToken($this->rule, $eOpts);
-                        if ($segScored) {
+                        if ($scored) {
                             $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
                         }
-                        $out .= $sTok . $segBody . $eTok . $segTrail;
+                        $out .= $sTok . $body . $eTok . $consumedText;
                     }
-                    $out .= $consumedText;
-                    $cursor = $fullEnd + $consumedLen;
-                    continue;
-                } elseif ($closeCount > 0) {
-                    $sOpts = array('type' => 'start', 'attrs' => $attrs);
-                    $eOpts = array('type' => 'end');
+
+                    $nextPos = $fullEnd + $consumedLen;
                     if ($scored) {
-                        $sOpts['scored'] = true;
-                        $eOpts['scored'] = true;
+                        $afterScored = substr($source, $nextPos);
+                        $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)/i', $afterScored) === 1);
+                        if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
+                            $nextPos += strlen($nm[0]);
+                        }
                     }
-                    $sTok = $this->wiki->addToken($this->rule, $sOpts);
-                    $eTok = $this->wiki->addToken($this->rule, $eOpts);
-                    if ($scored) {
-                        $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
-                    }
-                    $out .= $sTok . $body . $eTok . $consumedText;
-                    $cursor = $fullEnd + $consumedLen;
+                    $cursor = $nextPos;
                     continue;
                 }
             }
