@@ -152,23 +152,50 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // Span/Size and the paired inline markers, and repeats it because a
         // space leaving an inner span can be exposed immediately inside an
         // outer strong/emphasis scope and must propagate outward as well.
-        for ($edgePass = 0; $edgePass < 8; $edgePass++) {
-            $beforeEdgePass = $source;
-            foreach ($this->wiki->tokens as $tid => $tok) {
-                if (! is_array($tok)
-                    || ! Text_Wiki_Internal_TokenTraits::isEdgeSpaceHoistRule($tok[0])) {
-                    continue;
-                }
-                $literal = Text_Wiki_Internal_TokenStream::placeholder($tid, $delim);
-                $pattern = preg_quote($literal, '/');
-                if (Text_Wiki_Internal_TokenTraits::shouldHoistLeadingEdgeSpace($tok)) {
-                    $source = preg_replace('/' . $pattern . ' /', ' ' . $literal, $source);
-                } elseif (Text_Wiki_Internal_TokenTraits::shouldEjectTrailingEdgeSpace($tok)) {
-                    $source = preg_replace('/ ' . $pattern . '/', $literal . ' ', $source);
-                }
+        $dq = preg_quote($delim, '/');
+        $hoistStart = array();
+        $ejectEnd = array();
+        foreach ($this->wiki->tokens as $tid => $tok) {
+            if (! is_array($tok)
+                || ! Text_Wiki_Internal_TokenTraits::isEdgeSpaceHoistRule($tok[0])) {
+                continue;
             }
-            if ($source === $beforeEdgePass) {
-                break;
+            if (Text_Wiki_Internal_TokenTraits::shouldHoistLeadingEdgeSpace($tok)) {
+                $hoistStart[(int)$tid] = true;
+            } elseif (Text_Wiki_Internal_TokenTraits::shouldEjectTrailingEdgeSpace($tok)) {
+                $ejectEnd[(int)$tid] = true;
+            }
+        }
+        if (!empty($hoistStart) || !empty($ejectEnd)) {
+            $hoistRegex = '/' . $dq . '(\d+)' . $dq . ' /';
+            $ejectRegex = '/ ' . $dq . '(\d+)' . $dq . '/';
+            for ($edgePass = 0; $edgePass < 8; $edgePass++) {
+                $beforeEdgePass = $source;
+                if (!empty($hoistStart)) {
+                    $source = preg_replace_callback(
+                        $hoistRegex,
+                        function ($m) use ($hoistStart, $delim) {
+                            return isset($hoistStart[(int)$m[1]])
+                                ? (' ' . $delim . $m[1] . $delim)
+                                : $m[0];
+                        },
+                        $source
+                    );
+                }
+                if (!empty($ejectEnd)) {
+                    $source = preg_replace_callback(
+                        $ejectRegex,
+                        function ($m) use ($ejectEnd, $delim) {
+                            return isset($ejectEnd[(int)$m[1]])
+                                ? ($delim . $m[1] . $delim . ' ')
+                                : $m[0];
+                        },
+                        $source
+                    );
+                }
+                if ($source === $beforeEdgePass) {
+                    break;
+                }
             }
         }
 
@@ -181,20 +208,20 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // space that a later rule's token deletion exposed at a paragraph or
         // break edge. Live probes tighten51, tighten53, tighten14 and
         // tighten56 settle the deletion-exposed cases at both edges.
+        $trimAfter = array();
+        $trimBefore = array();
         foreach ($this->wiki->tokens as $tid => $tok) {
             if (! is_array($tok)) {
                 continue;
             }
-            $literal = Text_Wiki_Internal_TokenStream::placeholder($tid, $delim);
-            $pattern = preg_quote($literal, '/');
             if ($tok[0] === 'Newline') {
-                $source = preg_replace('/' . $pattern . ' +/', $literal, $source);
-                $source = preg_replace('/ +' . $pattern . '/', $literal, $source);
+                $trimAfter[(int)$tid] = true;
+                $trimBefore[(int)$tid] = true;
                 continue;
             }
             if ($tok[0] === 'List' && isset($tok[1]['type'])
                 && substr($tok[1]['type'], -9) === '_item_end') {
-                $source = preg_replace('/ +' . $pattern . '/', $literal, $source);
+                $trimBefore[(int)$tid] = true;
                 continue;
             }
             if ($tok[0] !== 'Paragraph') {
@@ -202,10 +229,32 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             }
             $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
             if ($type === 'start') {
-                $source = preg_replace('/' . $pattern . ' +/', $literal, $source);
+                $trimAfter[(int)$tid] = true;
             } elseif ($type === 'end') {
-                $source = preg_replace('/ +' . $pattern . '/', $literal, $source);
+                $trimBefore[(int)$tid] = true;
             }
+        }
+        if (!empty($trimAfter)) {
+            $source = preg_replace_callback(
+                '/' . $dq . '(\d+)' . $dq . ' +/',
+                function ($m) use ($trimAfter, $delim) {
+                    return isset($trimAfter[(int)$m[1]])
+                        ? ($delim . $m[1] . $delim)
+                        : $m[0];
+                },
+                $source
+            );
+        }
+        if (!empty($trimBefore)) {
+            $source = preg_replace_callback(
+                '/ +' . $dq . '(\d+)' . $dq . '/',
+                function ($m) use ($trimBefore, $delim) {
+                    return isset($trimBefore[(int)$m[1]])
+                        ? ($delim . $m[1] . $delim)
+                        : $m[0];
+                },
+                $source
+            );
         }
 
         // REFCORR84: propagation of invisible-only content is a final

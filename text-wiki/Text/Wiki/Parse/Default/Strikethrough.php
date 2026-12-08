@@ -67,16 +67,32 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
         // opened in an earlier cell, though it remains eligible as a local
         // opener. Guard it with a whitespace byte during first-fit pairing,
         // the same ownership surface REFCORR44 measured for subscript.
+        if (strpos($this->wiki->source, '--') === false) {
+            if (strpos($this->wiki->source, "\x0B\x0B") !== false) {
+                $this->wiki->source = str_replace("\x0B\x0B", '', $this->wiki->source);
+            }
+            return;
+        }
         $edgeCells = array();
         foreach ($this->wiki->tokens as $tid => $tok) {
             if (is_array($tok) && $tok[0] === 'Table'
                 && isset($tok[1]['type']) && $tok[1]['type'] === 'cell_start'
                 && ! empty($tok[1]['edge_lead'])) {
-                $edgeCells[] = $this->wiki->delim . $tid . $this->wiki->delim . '--';
+                $edgeCells[(int)$tid] = true;
             }
         }
-        foreach ($edgeCells as $marker) {
-            $this->wiki->source = str_replace($marker, substr($marker, 0, -2) . "\x0B\x0B--", $this->wiki->source);
+        if (!empty($edgeCells)) {
+            $delim = $this->wiki->delim;
+            $dq = preg_quote($delim, '/');
+            $this->wiki->source = preg_replace_callback(
+                '/' . $dq . '(\d+)' . $dq . '--/',
+                function ($m) use ($edgeCells, $delim) {
+                    return isset($edgeCells[(int)$m[1]])
+                        ? ($delim . $m[1] . $delim . "\x0B\x0B--")
+                        : $m[0];
+                },
+                $this->wiki->source
+            );
         }
         $src = $this->wiki->source;
         $n = strlen($src);
