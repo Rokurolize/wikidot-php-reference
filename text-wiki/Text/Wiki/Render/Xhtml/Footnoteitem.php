@@ -50,7 +50,7 @@ class Text_Wiki_Render_Xhtml_Footnoteitem extends Text_Wiki_Render {
             $out = '<div class="footnote-footer" id="footnote-' . $idPrefix . $id . '">';
             $out .= '<a href="javascript:;" ' . 'onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-' . $idPrefix . $id . '\')">' . $id . '</a>.';
             // Live emits a separator space after the back-reference only when
-            // the collected note body is non-empty. The fossil appended it
+            // the collected note body is non-empty. Original Wikidot appended it
             // unconditionally, leaving a stray space before </div> on an empty
             // note; live settles this on muse-probe-r2notes-fni-p-empty and
             // -p-empty-ws (both fold a whitespace-only body to empty because
@@ -76,7 +76,7 @@ class Text_Wiki_Render_Xhtml_Footnoteitem extends Text_Wiki_Render {
                 },
                 $body);
             // REFCORR13 C-R5F-R3-3: once the single-break branch keeps the
-            // live-discarded control byte as its inline witness, the fossil
+            // live-discarded control byte as its inline witness, the original Wikidot
             // `[^ \t\n\r\x0B\x0C]` class is too narrow: live excludes every
             // byte of the discarded set D from the separator decision, so a
             // SOH/FF/etc. witness supplies no separator space (R3E-03, R3F-16),

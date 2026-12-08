@@ -50,8 +50,8 @@ class Text_Wiki_Parse_Emphasis extends Text_Wiki_Parse {
     * 
     */
     
-    // R2-INLINE2 C1 (fossil-era artifact, Stage-1 first-fit pairing):
-    // the fossil pattern required a non-whitespace body, so two adjacent
+    // R2-INLINE2 C1 (legacy Wikidot artifact, Stage-1 first-fit pairing):
+    // the original Wikidot pattern required a non-whitespace body, so two adjacent
     // // markers were never paired and a run like ////four//// bound its
     // first opener to its third marker, leaving a phantom body and a
     // dangling //. Live Wikidot pairs each // with the first following //

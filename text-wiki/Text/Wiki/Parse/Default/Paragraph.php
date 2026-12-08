@@ -36,7 +36,7 @@ require_once __DIR__ . '/../../Internal/TokenStream.php';
  * `wikidot_scored_close_joins_late_line` and
  * `wikidot_current_ends_with_scored_alias` helpers), and live probe
  * muse-probe-r2contain-span-p20 plus this stage's p08/p11/p17 settle the same
- * shape. The fossil had no handling for the scored form at all. The paragraph
+ * shape. Original Wikidot had no handling for the scored form at all. The paragraph
  * rule now builds the Span token pair by reusing the existing Span rule's
  * `process()` (so the attribute grammar is not duplicated here), removes the
  * adjacent break runs, and suppresses its wrapper for a run that is only a
@@ -602,7 +602,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // The divalign family is excepted: a lead before an alignment
         // block wraps on live (diag d31 and d43, holdout h019 and
         // h101), unlike the div, table, collapsible and list lead-ins
-        // measured bare. Alignment blocks keep the fossil wrap.
+        // measured bare. Alignment blocks keep the original Wikidot wrap.
         if ($this->blockLeadSkipMap === null) {
             $this->initSkipMaps();
         }
@@ -717,7 +717,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * too. A run whose only depth-zero content ahead of the block opener is
      * break lines is left bare by live Wikidot (fresh holdout h257, a break
      * line between an opening [[div]] and a nested [[div]]; h273, break
-     * lines running into the footnoteblock at page end), where the fossil
+     * lines running into the footnoteblock at page end), where the original Wikidot
      * wrapped the breaks in a paragraph. A break-only run with no block
      * opener inside the run still wraps (corpus page file-scp-9224-194b,
      * whose blank-line-bounded break live serves as <p><br /></p>), so the
@@ -1084,7 +1084,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // unwrapped: the lead line of a [[table]] block (h132), of a
         // || table (h155), of a same-line collapsible (h146), and the
         // stray-closer lead glued to a div opener (d42) are all bare on
-        // live, where the fossil wrapped any run not starting with a
+        // live, where original Wikidot wrapped any run not starting with a
         // delimiter.
         if ($hasExplicitListStart && $hasBlockquoteStart
             && $this->runHasExplicitQuoteListLeadSegments($segments)) {

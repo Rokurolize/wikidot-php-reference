@@ -39,7 +39,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
      * The regular expression used to find source text matching this
      * rule. Group 2 is the scored alias marker ("_" for [[div_]]):
      * live and ftml recognize the standalone scored opener and render a
-     * paragraph-stripped div, which the fossil skeleton missed (the
+     * paragraph-stripped div, which the original Wikidot skeleton missed (the
      * Concatlines N1 residual). Group 3 is the attribute tail and group 4
      * the body; the recursive body match keeps first-closer discipline.
      *
@@ -93,7 +93,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
 
         // Wikidot's div head keeps only class, id, style, role, type and
         // data-* attributes (case-sensitive names, data-* lowercased). The
-        // fossil kept only class and style and stripped hidden styles, both
+        // original Wikidot kept only class and style and stripped hidden styles, both
         // of which live contradicts.
         $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
             $attr,

@@ -91,7 +91,7 @@ class Text_Wiki_Parse_Math extends Text_Wiki_Parse {
 	   	// not the lower-case `type` key that live looks up. REFCORR11
 	   	// C-R5D-P2-4 generalizes the fallback: every cached live Math
 	   	// capture (bare `[[math]]`, variant names, labelled openers with
-	   	// no type) serves the fossil \begin{equation} envelope with the
+	   	// no type) serves the original Wikidot \begin{equation} envelope with the
 	   	// counter, so ANY missing exact lower-case `type` key now selects
 	   	// `equation`, whether genuinely absent or present only as a case
 	   	// variant. The REFCORR3 absent-type default `align` is retired.

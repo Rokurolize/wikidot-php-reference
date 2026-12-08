@@ -54,7 +54,7 @@ class WDStringUtils {
 			'Ĳ'=>'IJ',
 			'Ĵ'=>'J',
 			'Ķ'=>'K',
-			// REFCORR13 R13-AGY2 D12: the fossil typo mapped `Ł` to `K`;
+			// REFCORR13 R13-AGY2 D12: the original Wikidot typo mapped `Ł` to `K`;
 			// live resolves `Łukasz` to the user `lukasz`, i.e. `Ł -> l`.
 			// strtolower() below folds this `L` to `l`.
 			'Ł'=>'L','Ľ'=>'K','Ĺ'=>'K','Ļ'=>'K','Ŀ'=>'K',

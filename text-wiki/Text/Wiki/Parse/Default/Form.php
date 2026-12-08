@@ -2,14 +2,14 @@
 /**
  * Parses [[form]] blocks (R2 Form/Raw/Rawold corrected).
  *
- * The fossil's regex is retained: a line-start-independent [[form]] opener,
+ * Original Wikidot's regex is retained: a line-start-independent [[form]] opener,
  * a YAML-ish definition body, a '---' separator line, a data body, and a
  * [[/form]] closer, with /is. Live probes on sandbox-for-codex
  * (muse-probe-r2formraw-form-*) show that current live Wikidot does NOT expose
  * the interactive form widget on an anonymous page view: a matched block is
  * rendered as literal source text, one raw-style span per line, with the YAML
- * and data bodies untouched. The fossil's process() crashed here because
- * Wikidot_Form (and the YAML libraries it needs) are absent from the fossil
+ * and data bodies untouched. Original Wikidot's process() crashed here because
+ * Wikidot_Form (and the YAML libraries it needs) are absent from archived Wikidot
  * snapshot and from the reference tree; the interactive data-form behavior is
  * a serving-layer concern and is out of scope for the parse/render rules.
  * The corrected parser therefore stores one Raw-style token per source line,

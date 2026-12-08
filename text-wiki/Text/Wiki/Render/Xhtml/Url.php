@@ -104,9 +104,9 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
 
             // R2-inline1 C3: live's Wikidot renderer spells the new-tab clause
             // as target="_blank" (corpus pin
-            // test/link/star-killed-autolink-fallback/wikidot.html); the fossil
+            // test/link/star-killed-autolink-fallback/wikidot.html); the original Wikidot
             // emitted an onclick window.open fragment.
-            // REFCORR3 C-SUSPECT-INLINE-1/2: the fossil's extra suppression of
+            // REFCORR3 C-SUSPECT-INLINE-1/2: original Wikidot's extra suppression of
             // the authored target on on-page anchors and mailto: links is NOT
             // live behavior. Fresh probes muse-probe-suspect-inline-url-anchor-star,
             // -url-anchor-star2, -url-mailto-lower and -url-mailto-star2 show live

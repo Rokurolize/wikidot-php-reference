@@ -20,7 +20,7 @@
   * a newline before the parent item closes. A depth skip is carried by an
   * inline list-item wrapper whose close has no trailing newline. These are
   * the shapes observed on live saved pages and in the ftml list pins; they
-  * replace the fossil's pretty-printing tabs and inline nested tags.
+  * replace original Wikidot's pretty-printing tabs and inline nested tags.
   *
   * @category   Text
   * @package    Text_Wiki

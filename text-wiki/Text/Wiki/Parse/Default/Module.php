@@ -45,7 +45,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // anchored on live. Without the anchor a quoted example such as
     // "> [[/module]]" later in the page closes an earlier standalone
     // module and swallows the intervening body (JP corpus oem-hub).
-    // R2 MODULE CORRECTION (2026-11-20): the fossil's optional body group used
+    // R2 MODULE CORRECTION (2026-11-20): original Wikidot's optional body group used
     // (.*?), so an empty body still consumed the [[/module]] closer. Live
     // leaves that closer as literal text for both unknown and known modules
     // (probes muse-probe-r2mod-module-mod-probe-unknown-empty-body and

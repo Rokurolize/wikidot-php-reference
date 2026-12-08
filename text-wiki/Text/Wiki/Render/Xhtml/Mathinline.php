@@ -38,7 +38,7 @@ class Text_Wiki_Render_Xhtml_Mathinline extends Text_Wiki_Render {
     function token($options) {
         // Live Wikidot's saved-page shape for [[$ ... $]] is a span holding
         // the trimmed source between literal dollar signs; the observable
-        // HTML contains no generated image. The fossil's md5-named PNG path
+        // HTML contains no generated image. Original Wikidot's md5-named PNG path
         // and its no-PNG error span are an obsolete serving mechanism, so
         // both are replaced here. Escape as the legacy HtmlRender does:
         // ampersand, both angle brackets, double quote and apostrophe; all

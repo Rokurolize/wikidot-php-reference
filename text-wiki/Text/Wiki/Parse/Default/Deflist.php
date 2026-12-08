@@ -114,7 +114,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
             $term = trim($val[2]);
             if (! $this->termRendersEmpty($term)) {
                 // Live and ftml omit the <dt> tag when the term renders
-                // empty; the fossil emitted an empty <dt></dt> pair.
+                // empty; original Wikidot emitted an empty <dt></dt> pair.
                 $return .= $this->wiki->addToken($this->rule, array('type' => 'term_start')) .
                     $term .
                     $this->wiki->addToken($this->rule, array('type' => 'term_end'));

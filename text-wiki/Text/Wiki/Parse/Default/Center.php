@@ -50,7 +50,7 @@ class Text_Wiki_Parse_Center extends Text_Wiki_Parse {
     
     // REFVAL CORRECTION (2026-11-21): live Wikidot matches consecutive
     // `= ` lines (probes muse-probe-refval-center-p10, p11), whereas the
-    // fossil `/\n\= (.*?)\n/` consumed the trailing newline and skipped
+    // original Wikidot `/\n\= (.*?)\n/` consumed the trailing newline and skipped
     // the second consecutive centered line. Use a line-anchored pattern
     // without consuming the bounding newlines, and trim leading/trailing
     // horizontal spaces inside the centered paragraph (p08).

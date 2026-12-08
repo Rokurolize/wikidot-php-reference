@@ -55,7 +55,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
      *
      */
     
-    // R2-PARA correction C2: the fossil consumed an optional `[[/image]]`
+    // R2-PARA correction C2: original Wikidot consumed an optional `[[/image]]`
     // closer and captured its body as a "caption" that the renderer never
     // used. Live (probes p01 and p02) and the pinned ftml behaviour leave the
     // body and the unmatched `[[/image]]` as ordinary text after the image,
@@ -118,7 +118,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
         // head whitespace on live, not part of the file name. The scorpion-pit
         // corpus page authors `[[image `, then breaks the line before the URL;
         // live serves the image normally. Space-only empty-head behavior is
-        // unchanged because this trims the same whitespace the fossil later
+        // unchanged because this trims the same whitespace original Wikidot later
         // treats as the source/attribute separator only when it is leading.
         $matches[3] = ltrim($matches[3], "\r\n");
         // R2-PARA correction C7: a complete raw inline construct (`@@...@@`)
@@ -147,7 +147,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // R2-PARA correction C1: live emits a `title` attribute (probes
             // p09 and p17 and pin image/basic) and it precedes style, class,
             // alt, height and width in live's fixed attribute order. The
-            // fossil whitelist omitted it entirely. Putting it first in the
+            // original Wikidot whitelist omitted it entirely. Putting it first in the
             // option array makes the renderer's existing attribute loop emit
             // it in that position without disturbing the other attributes.
             if (isset($attr['title'])) {
@@ -190,7 +190,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // R2-PARA correction C3: a link value that starts with whitespace,
             // either directly or after the new-tab `*`, is not accepted by
             // live; the whole opener stays literal (probes p03 and p04, pin
-            // image/basic's `link=" https://..."` row). The fossil accepted
+            // image/basic's `link=" https://..."` row). Original Wikidot accepted
             // it and emitted a broken href with a leading space.
             // REFCORR27 C3: unlike a leading space or tab (the settled C3
             // rejection), a line break at the start of a quoted link value is
@@ -219,7 +219,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
 
             // REFCORR11 C-R5D-P3-1: an accepted Image link value is
             // right-trimmed of trailing whitespace before it becomes the
-            // anchor href. The fossil's getAttrs (Parse.php 224-247) keeps
+            // anchor href. Original Wikidot's getAttrs (Parse.php 224-247) keeps
             // every byte before the closing quote, so an authored trailing
             // space survived into href while live serves the trimmed URL.
             // This trims only the `link` value, after every acceptance guard

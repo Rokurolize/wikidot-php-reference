@@ -168,7 +168,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                     )
                 );
                 
-                // R2-BLOCK C3: the fossil left only one newline after a
+                // R2-BLOCK C3: original Wikidot left only one newline after a
                 // shallower-level end token, so the Paragraph rule never
                 // wrapped the first line back at the lower depth and the
                 // reference emitted a bare <br /> instead of a paragraph.

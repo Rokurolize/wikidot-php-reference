@@ -51,7 +51,7 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
      * 
      */
     
-    // R2-inline2 correction C1: the fossil regex required a non-whitespace
+    // R2-inline2 correction C1: the original Wikidot regex required a non-whitespace
     // character at both edges of the body, so a bare `****` (an empty bold
     // pair) never paired and its four markers survived as literal text. Live
     // Wikidot consumes the markers and emits nothing: saved-page probe

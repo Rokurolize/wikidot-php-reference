@@ -93,7 +93,7 @@ class Text_Wiki_Parse_Prefilter extends Text_Wiki_Parse {
         $this->wiki->source = preg_replace($find, $replace,
             $this->wiki->source);
         
-        // R2 CORRECTION (2026-11-20): the fossil's next step
+        // R2 CORRECTION (2026-11-20): original Wikidot's next step
         // stripped the sequence utf8_encode("\xFC") twice
         // ('\u{00fc}\u{00fc}') from the source. Live does NOT
         // strip it: probe muse-probe-r2f-frame1 renders the

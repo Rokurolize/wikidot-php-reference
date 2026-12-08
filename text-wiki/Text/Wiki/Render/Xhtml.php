@@ -39,7 +39,7 @@ class Text_Wiki_Render_Xhtml extends Text_Wiki_Render {
         // Reference-implementation era bridge (PHP >= 5.4): without
         // ENT_SUBSTITUTE, htmlentities/htmlspecialchars return an empty
         // string for input containing invalid UTF-8 bytes, and the parsed
-        // source always contains the \xFF token delimiter. The fossil era
+        // source always contains the \xFF token delimiter. The legacy Wikidot era
         // passed such bytes through. ENT_SUBSTITUTE keeps the delimiter
         // re-conversion below working; how invalid bytes in user text are
         // treated is an R2 adjudication item (see ref-php/INVENTORY.md).

@@ -33,7 +33,7 @@ class Text_Wiki_Parse_Comment extends Text_Wiki_Parse {
      * 
      * The regular expression used to find source text matching this
      * rule. A leading newline belongs to the comment; the body is
-     * dot-all and the delimiters are case-insensitive, as in the fossil.
+     * dot-all and the delimiters are case-insensitive, as in original Wikidot.
      * 
      * @access public
      * 
@@ -44,13 +44,13 @@ class Text_Wiki_Parse_Comment extends Text_Wiki_Parse {
     public $regex = '/(\n)?\[!\-\-(.*?)\-\-\]/si';
 
     /**
-     * Remove comment spans. The regex and the missing token are the fossil
+     * Remove comment spans. The regex and the missing token are the original Wikidot
      * behavior and live confirms both, including the `[[!-- ... --]]` form
      * where live leaves the enclosing `[]` exactly as this rule does. The one
      * live-driven change is that a comment occupying its own indented line
      * takes its leading horizontal whitespace with it: the saved probe
      * muse-probe-r2next-comment-nl-indented-spaces renders an empty line
-     * where the fossil left the two spaces as text. Prefilter has already
+     * where original Wikidot left the two spaces as text. Prefilter has already
      * converted tabs to spaces and normalized line endings by this point.
      */
     function parse()

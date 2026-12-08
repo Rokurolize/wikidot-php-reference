@@ -49,7 +49,7 @@ class Text_Wiki_Render_Xhtml_Math extends Text_Wiki_Render {
             return '<div class="error-block">' . _('Unsupported math environment "' . $this->_escapeMathText($resolved[1]) . '"') . '</div>';
         }
 
-        // REFCORR77: live no longer exposes the fossil PNG-generation
+        // REFCORR77: live no longer exposes the original Wikidot PNG-generation
         // boundary. A supported block is served as its escaped LaTeX
         // envelope in the page HTML, with the source's horizontal and line
         // whitespace joined to single spaces. Empty bodies keep the single

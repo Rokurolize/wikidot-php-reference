@@ -79,7 +79,7 @@ class Text_Wiki_Render_Xhtml_Colortext extends Text_Wiki_Render {
                 return '<span style="color:">';
             }
             // The Wikidot style string carries no trailing semicolon; the
-            // fossil inherited one from the non-Wikidot Text_Wiki styling
+            // original Wikidot inherited one from the non-Wikidot Text_Wiki styling
             // tradition. Live's saved pages and ftml's legacy render omit it.
             return "<span style=\"color: $color\">";
         }

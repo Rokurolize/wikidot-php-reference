@@ -284,7 +284,7 @@ class Text_Wiki {
     *
     * The next token id for this document. Token numbering is document-local:
     * a fresh parse starts at one even when several independent documents are
-    * rendered in one PHP process. The fossil kept this counter in a function
+    * rendered in one PHP process. Original Wikidot kept this counter in a function
     * static, which leaked numbering across batch cases and made placeholder
     * digits visible in Email and Date output diverge from live.
     *
@@ -958,7 +958,7 @@ class Text_Wiki {
      * REFCORR70: live allocates the module-family tokens before the
      * Raw/Rawold/Html family even though those earlier opaque rules must
      * still compose as if they had claimed their atoms first. Keep the
-     * fossil parse composition (which the corpus pins extensively) and
+     * original Wikidot parse composition (which the corpus pins extensively) and
      * renumber the finished token stream into live's allocation order.
      * Only delimited token references are rewritten; ordinary numeric
      * option values are untouched.
@@ -996,7 +996,7 @@ class Text_Wiki {
         }
 
         // In live allocation order the module family claims its body before
-        // Raw/Rawold/Html can scan it. The fossil composition used above may
+        // Raw/Rawold/Html can scan it. The original Wikidot composition used above may
         // already have allocated such an opaque token inside a module body.
         // That token is not reachable from the post-parse source (the module
         // token owns the body), so compact it away and restore the authored
@@ -1349,7 +1349,7 @@ class Text_Wiki {
             // A literal followed by digits leading into a real placeholder
             // collides with that placeholder's opening delimiter. When the
             // authored digits name an existing token, live renders that token
-            // at the collision point. The scan is local rather than a fossil
+            // at the collision point. The scan is local rather than an original Wikidot
             // pair cascade: the placeholder opening consumed as the closing
             // delimiter leaves its document-local digits visible, malformed
             // text remains in place, and later original placeholders still

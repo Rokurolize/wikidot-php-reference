@@ -71,7 +71,7 @@ class Text_Wiki_Render_Xhtml_Code extends Text_Wiki_Render {
         // space is preserved.
         $text = $this->wikidotTrimCodeBody($text);
 
-        // R2 Code: the fossil called Text_Highlighter::factory() statically,
+        // R2 Code: original Wikidot called Text_Highlighter::factory() statically,
         // which is a fatal error on PHP 8 ("Non-static method ... cannot be
         // called statically"). Instantiate the factory object and call it on
         // that instance; factory() returns by reference, so bind with '&'.

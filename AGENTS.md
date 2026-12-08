@@ -2,7 +2,7 @@
 
 ## Purpose and authority
 
-This repository is a standalone, runnable PHP reference implementation of Wikidot's wikitext parser, corrected rule by rule into an executable specification of live Wikidot behavior. Live Wikidot saved-page behavior is the single source of truth; never treat the fossil Text_Wiki source as authority merely because it is old, internally consistent, or already implemented here. Saved-page evidence outranks PagePreview evidence, and a PagePreview-only reading is provisional rather than a compatibility pin. When behavior is uncertain, adjudicate from live bytes or frozen provenance-backed captures before changing code.
+This repository is a standalone, runnable PHP reference implementation of Wikidot's wikitext parser, corrected rule by rule into an executable specification of live Wikidot behavior. Live Wikidot saved-page behavior is the single source of truth; never treat the original Wikidot Text_Wiki source as authority merely because it is old, internally consistent, or already implemented here. Saved-page evidence outranks PagePreview evidence, and a PagePreview-only reading is provisional rather than a compatibility pin. When behavior is uncertain, adjudicate from live bytes or frozen provenance-backed captures before changing code.
 
 Work only in the fork that owns this checkout. The upstream `scpwiki` repositories are read-only reference material; do not open, push, or merge changes there.
 
@@ -16,7 +16,7 @@ Work only in the fork that owns this checkout. The upstream `scpwiki` repositori
 
 `conformance/` is the evidence base. Family directories preserve the R2 differential records; `conformance/refcorrNN/` directories preserve post-R2 correction rounds with inputs, frozen captures, exact expectations, before/after renders, predecessor file copies, correction records, and verifiers. `conformance-ufffd/` carries the U+FFFD family record. Historical conformance files are provenance: amend their interpretation explicitly when superseded, but do not erase the evidence.
 
-`docs/` contains the inventory/provenance documents. `README.md` is the reader-facing correction history and runtime summary. Keep corrections, evidence, and behavior claims traceable to these records and the owning conformance round.
+`README.md` is the reader-facing architecture, runtime, and validation summary. Keep corrections, evidence, and behavior claims traceable to `conformance/` and the owning conformance round.
 
 ## Runtime requirements
 
@@ -77,7 +77,7 @@ A correction is not validated by the focused verifier alone. Run the focused rou
 
 ## Adding a REFCORR round
 
-Use the newest completed round as the structural template; at snapshot-107 that is `conformance/refcorr84/`. Create `conformance/refcorrNN/` for the new round and keep it self-contained: `cases.jsonl` with exact source bytes, roles, and SHA-256 values; `captures.json` with frozen evidence provenance and hashes; `expected.json` with exact corrected fragments after only the documented harness padding is stripped; `before-render.jsonl` and `after-render.jsonl`; a byte-exact `<Rule>.php.before-refcorrNN` copy for every touched PHP file; `CORRECTION-REFCORRNN.md`; and an executable `verify_refcorrNN.py`.
+Use the newest completed round as the structural template; at snapshot-124 that is `conformance/refcorr99/`. Create `conformance/refcorrNN/` for the new round and keep it self-contained: `cases.jsonl` with exact source bytes, roles, and SHA-256 values; `captures.json` with frozen evidence provenance and hashes; `expected.json` with exact corrected fragments after only the documented harness padding is stripped; `before-render.jsonl` and `after-render.jsonl`; a byte-exact `<Rule>.php.before-refcorrNN` copy for every touched PHP file; `CORRECTION-REFCORRNN.md`; and an executable `verify_refcorrNN.py`.
 
 Classify cases honestly. A `correction` is live-backed behavior being fixed, a `variation` is a mechanism movement pinned to constrain scope, and a `control` is a close nonregression boundary. Do not claim live agreement for harness-derived controls. Preserve exact bytes and hashes; do not normalize away the property being tested unless the correction record explicitly says that a canonical one-purify comparison is an additional, non-binding or binding metric.
 
@@ -85,7 +85,7 @@ Build the before-renderer in a temporary copy of the tree by restoring the prese
 
 When a later round supersedes an older pin, update the older verifier and correction record honestly: keep the original evidence, mark the contradicted expectation as superseded, name the newer round and evidence, and preserve the older round's historical claim boundary. Never delete or rewrite provenance to make the tree look as if it had always been correct.
 
-Make the narrowest parser or renderer change that reproduces the evidenced live behavior. Do not substitute modern web hardening or fossil-source aesthetics for compatibility; observable live behavior controls even when it looks broken, insecure, obsolete, or pathological. If reproducing it is impossible or crosses an explicit deployment boundary, document the evidence and the deliberate divergence instead of silently hardening the implementation.
+Make the narrowest parser or renderer change that reproduces the evidenced live behavior. Do not substitute modern web hardening or original-source aesthetics for compatibility; observable live behavior controls even when it looks broken, insecure, obsolete, or pathological. If reproducing it is impossible or crosses an explicit deployment boundary, document the evidence and the deliberate divergence instead of silently hardening the implementation.
 
 ## Refactoring guardrails and merge gate
 
