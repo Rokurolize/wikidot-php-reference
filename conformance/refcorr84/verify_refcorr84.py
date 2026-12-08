@@ -168,7 +168,16 @@ def main():
     # no <p></p> shell (<div class="x"></div>). Keep expected.json and
     # after-render.jsonl untouched as historical snapshot-106 provenance.
     SUPERSEDED_REFCORR88 = {'control-size-attributed-div': '<div class="x"></div>'}
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_REFCORR88.get(cid, want)]
+    # REFCORR101 addendum: Rokurolize/wikidot-php-reference#95 (ftml#2131)
+    # settled from saved live page ftml-mw03-t5-scored-div-20261208-183238-70b90be7
+    # (page_id=1470239566, rev 0 / revision_id=1548884738) that an attributeless
+    # scored [[div_]] wrapping an empty [[div]] vanishes to "" just like unscored
+    # [[div]], matching live libtidy drop-empty-elements. Keep expected.json and
+    # before/after-render.jsonl untouched as historical snapshot-106 provenance.
+    SUPERSEDED_REFCORR101 = {'control-scored-outer-nested-empty-boundary': ''}
+    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101}
+    byte_fail = [cid for cid, want in expected.items()
+                 if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     capture_fail = []
     cap968 = captures['968-target']
@@ -248,9 +257,11 @@ def main():
 
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid)]
-    control_identity_fail = [cid for cid in CONTROLS if cid not in SUPERSEDED_REFCORR88 and baseline.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in CONTROLS
+                             if cid not in SUPERSEDED_CURRENT and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR88.get(cid, want)]
+    after_record_fail = [cid for cid, want in after_rows.items()
+                         if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     role_inventory_fail = []
     if [c['id'] for c in cases if c['role'] == 'correction'] != CORRECTIONS:
@@ -286,8 +297,8 @@ def main():
     if attributed['1'][1].get('vanished'):
         mechanism_fail.append('attributed-div-vanished')
     scored = json.loads(tokens['control-scored-outer-nested-empty-boundary'])
-    if scored['1'][1].get('vanished'):
-        mechanism_fail.append('scored-div-boundary-vanished')
+    if not scored['1'][1].get('vanished'):
+        mechanism_fail.append('scored-div-boundary-not-vanished-refcorr101')
     a2 = json.loads(tokens['variation-a2-scored-inner-emptydiv'])
     if not all(a2[str(tid)][1].get('vanished') for tid in (1, 2, 3, 4)):
         mechanism_fail.append('a2-divs-not-all-vanished')
