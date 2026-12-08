@@ -50,7 +50,8 @@ class Text_Wiki_Internal_Stage2Purifier
                 && preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1)
             || self::outputHasSpanParagraphCrossing($output)
             || self::outputHasCombinedStructuralCrossing($output)
-            || self::outputHasListParagraphCrossing($output);
+            || self::outputHasListParagraphCrossing($output)
+            || self::outputHasDeflistTermBlock($output);
     }
 
     /**
@@ -458,6 +459,43 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             }
             if ($pos >= 0) {
                 array_splice($stack, $pos);
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether a definition-list term (<dt>) contains a block-level element
+     * (e.g. <ul> or <ol> emitted from explicit [[ul]]/[[ol]] in term position).
+     * In XHTML 1.0 Strict, <dt> only permits inline content, so live Wikidot's
+     * libtidy purifyHtml pass repairs block-in-<dt> by moving the block element
+     * into a <dd> (dropping the empty <dt>).
+     */
+    public static function outputHasDeflistTermBlock($html)
+    {
+        if (stripos($html, '<dt') === false) {
+            return false;
+        }
+        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
+            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
+            : $html;
+        if (!preg_match_all('/<(\/?)(dt|ul|ol|dl|div|table|blockquote|pre|h[1-6]|hr)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
+            return false;
+        }
+        $dtDepth = 0;
+        foreach ($matches as $m) {
+            $closing = $m[1] === '/';
+            $tag = strtolower($m[2]);
+            if ($tag === 'dt') {
+                if (!$closing) {
+                    $dtDepth++;
+                } elseif ($dtDepth > 0) {
+                    $dtDepth--;
+                }
+                continue;
+            }
+            if (!$closing && $dtDepth > 0) {
+                return true;
             }
         }
         return false;
