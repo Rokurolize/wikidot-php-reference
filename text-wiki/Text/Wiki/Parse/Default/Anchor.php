@@ -255,10 +255,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $closeCount++;
                 }
 
+                // REFCORR96 (#2568): standalone single-case live pages prove
+                // unclosed inner [[a...]] openers stay literal; only inner openers
+                // matched by an extra [[/a]] closer split into sibling <a> elements.
                 $atBlockStart = (trim($out, "\n") === ''
                     || substr($out, -2) === "\n\n"
                     || preg_match('/(?:^|\n)\[\[(?:div_?|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
-                $splitCount = $atBlockStart ? $numInner : ((strpos($body, "\n\n") !== false) ? $closeCount : 0);
+                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false) ? $closeCount : 0;
 
                 if ($splitCount > 0) {
                     $segments = array();
@@ -284,7 +287,6 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $eTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
                         if ($idx === 0 && $scored) {
                             $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
-                            $this->wiki->vars['scored_nested_anchors'][$sTok] = true;
                         }
                         $out .= $sTok . $segBody . $eTok . $segTrail;
                     }

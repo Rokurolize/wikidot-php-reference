@@ -1002,15 +1002,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 }
             }
         }
-        if (!empty($this->wiki->vars['scored_nested_anchors']) && is_array($this->wiki->vars['scored_nested_anchors'])) {
-            $trimmedRun = trim($matches[0]);
-            foreach ($this->wiki->vars['scored_nested_anchors'] as $startTok => $unused) {
-                $startLen = strlen($startTok);
-                if ($startLen > 0 && substr($trimmedRun, 0, $startLen) === $startTok) {
-                    return $matches[0];
-                }
-            }
-        }
         
         // does the match start with a delimiter?
         if (substr($matches[0], 0, 1) != $delim) {

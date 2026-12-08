@@ -1,0 +1,18 @@
+{"id": "i2554-span-canonical-attr-order", "output": "<p><span id=\"u-my-id\" class=\"a b\" style=\"color:red; font-weight:bold\" data-x=\"1\">in</span> <span class=\"o\">a <span class=\"i\">b</span> c</span></p>"}
+{"id": "i2566-descurl-tab-after-nonws", "output": "<p>BEGIN| <a href=\"http://example.com/path\">END</a></p>"}
+{"id": "i2566-descurl-spaces-after-bracket", "output": "<p>EW [ <a href=\"/abc\">def</a></p>"}
+{"id": "i2567-html-with-code-hash", "output": "<p><iframe src=\"/html/c063dd72cfd58a73072615a6fed2311e319e9da2-162810716583338448\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>"}
+{"id": "i2568-anchor-plain-one-close", "output": "<p><a href=\"/A\">x[[a href=&quot;/B&quot;]]y</a></p>"}
+{"id": "i2568-anchor-scored-span-one-close", "output": "<a href=\"/1\">a <span>x</span> [[a href=&quot;/2&quot;]]b</a>"}
+{"id": "i2568-anchor-code-shield-two-close", "output": "<p><a href=\"/1\">a `</a><a href=\"/x\">q` [[a href=&quot;/2&quot;]]b</a> c</p>"}
+{"id": "i2569-anchor-scored-two-close-p", "output": "<p><a href=\"/1\">a</a> <a href=\"/2\">b</a> c</p>"}
+{"id": "i2595-raw-c0-ctrl-1", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#1;</span></p>"}
+{"id": "i2595-raw-zero", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#0;</span></p>"}
+{"id": "i2595-raw-surrogate", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#xD800;</span></p>"}
+{"id": "i2595-raw-out-of-range", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#x110000;</span></p>"}
+{"id": "i2595-raw-overflow", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#999999999999999999;</span></p>"}
+{"id": "i2595-raw-del-c1", "output": "<p><span style=\"white-space: pre-wrap;\">&amp;#127;</span> <span style=\"white-space: pre-wrap;\">&amp;#128;</span></p>"}
+{"id": "i2595-raw-ht-lf-cr", "output": "<p><span style=\"white-space: pre-wrap;\"></span> <span style=\"white-space: pre-wrap;\"></span> <span style=\"white-space: pre-wrap;\"></span></p>"}
+{"id": "ctrl-2512-descurl-ws", "output": "<p><a href=\"https://example.com/a\">two-spaces</a> <a href=\"https://example.com/a\">tab</a> <a href=\"https://example.com/pic.png\">my pic</a></p>"}
+{"id": "ctrl-2595-valid-and-fffe", "output": "<p><span style=\"white-space: pre-wrap;\">A</span> <span style=\"white-space: pre-wrap;\">A</span> <span style=\"white-space: pre-wrap;\">A</span> <span style=\"white-space: pre-wrap;\">�</span> <span style=\"white-space: pre-wrap;\">&amp;#+65;</span></p>"}
+{"id": "ctrl-2554-span-normal-order", "output": "<p><span id=\"u-my-id\" class=\"a b\" style=\"color:red;\" data-x=\"1\">in</span></p>"}

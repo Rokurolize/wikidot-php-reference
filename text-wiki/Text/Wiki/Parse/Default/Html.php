@@ -77,7 +77,11 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
         $d = preg_quote($this->wiki->delim, '/');
         return preg_replace_callback('/' . $d . '(\d+)' . $d . '/', function ($m) use ($depth) {
             $tid = (int)$m[1];
-            if (isset($this->wiki->tokenSource[$tid])) {
+            // REFCORR96 (#2567): restrict restoration to Raw/Rawold tokens so
+            // earlier Code token delimiters remain intact in the hashed payload.
+            if (isset($this->wiki->tokenSource[$tid])
+                && isset($this->wiki->tokens[$tid][0])
+                && ($this->wiki->tokens[$tid][0] === 'Raw' || $this->wiki->tokens[$tid][0] === 'Rawold')) {
                 return $this->restoreRawSources($this->wiki->tokenSource[$tid], $depth + 1);
             }
             return $m[0];

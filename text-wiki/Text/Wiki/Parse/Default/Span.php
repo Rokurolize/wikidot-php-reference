@@ -165,15 +165,22 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 }
             }
         }
-        // Live puts id first and then preserves source order for the rest.
+        // REFCORR96 (#2554): live Wikidot emits canonical attribute order
+        // (id, class, style, role, type, then data-*).
         if (isset($attr['id']) && $attr['id'] !== '') {
             $id = $this->isolateId($attr['id']);
             if ($id !== '') {
                 $args['id'] = $id;
             }
         }
+        foreach (array('class', 'style', 'role', 'type') as $stdKey) {
+            if (isset($attr[$stdKey]) && $attr[$stdKey] !== '') {
+                $args[$stdKey] = $this->normalizeValue($attr[$stdKey]);
+            }
+        }
         foreach ($attr as $key => $value) {
-            if ($key === 'id') {
+            if ($key === 'id' || $key === 'class' || $key === 'style'
+                || $key === 'role' || $key === 'type') {
                 continue;
             }
             if ($value === '') {
@@ -187,14 +194,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 }
                 continue;
             }
-            if ($key === 'class' || $key === 'style'
-                || $key === 'role' || $key === 'type') {
-                // REFCORR13: technical values pass through the shared
-                // Wikidot attribute normalizer (drop D, collapse W runs,
-                // trim both ends); the REFCORR12 empty-value retention and
-                // the render 0xFF clear arm are unchanged.
-                $args[$key] = $this->normalizeValue($value);
-            } elseif (strpos($key, 'data-') === 0) {
+            if (strpos($key, 'data-') === 0) {
                 $args[strtolower($key)] = $this->normalizeValue($value);
             }
         }

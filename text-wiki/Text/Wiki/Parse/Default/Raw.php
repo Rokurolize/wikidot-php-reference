@@ -456,12 +456,27 @@ if (!function_exists('wikidotDecodeRawEntities')) {
             if ($digits === '') return null;
             if ($hex) {
                 if (!ctype_xdigit($digits)) return null;
-                $cp = intval($digits, 16);
+                $trimmed = ltrim($digits, '0');
+                if (strlen($trimmed) > 6) return null;
+                $cp = ($trimmed === '') ? 0 : intval($trimmed, 16);
             } else {
                 if (!ctype_digit($digits)) return null;
-                $cp = intval($digits, 10);
+                $trimmed = ltrim($digits, '0');
+                if (strlen($trimmed) > 7) return null;
+                $cp = ($trimmed === '') ? 0 : intval($trimmed, 10);
             }
-            if ($cp === 0 || ($cp >= 0xD800 && $cp <= 0xDFFF) || $cp > 0x10FFFF || $cp === 0xFFFE || $cp === 0xFFFF) {
+            // REFCORR96 (#2595): live Wikidot leaves zero, C0 controls other than
+            // HT/LF/CR (9/10/13), DEL (0x7F), C1 controls (0x80-0x9F), surrogates,
+            // out-of-range codepoints, and overflowing spellings literal, while
+            // mapping U+FFFE and U+FFFF to U+FFFD.
+            if ($cp === 0
+                || ($cp < 0x20 && $cp !== 9 && $cp !== 10 && $cp !== 13)
+                || ($cp >= 0x7F && $cp <= 0x9F)
+                || ($cp >= 0xD800 && $cp <= 0xDFFF)
+                || $cp > 0x10FFFF) {
+                return null;
+            }
+            if ($cp === 0xFFFE || $cp === 0xFFFF) {
                 return "\xEF\xBF\xBD";
             }
             if ($cp < 0x80) return chr($cp);
