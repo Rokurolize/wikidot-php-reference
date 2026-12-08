@@ -96,6 +96,11 @@ class Text_Wiki_Parse_Heading extends Text_Wiki_Parse {
         $hasToc = ($matches[2] === '');
         $prefix = htmlspecialchars($this->getConf('id_prefix'));
         $text = rtrim($matches[3], " \t");
+        // REFCORR93 (#2396): live Wikidot emits nothing for whitespace-only
+        // heading lines (`+ `, `++ `, `++++++   `) and does not consume a toc ID.
+        if ($text === '') {
+            return '';
+        }
 
         if ($hasToc) {
             $id = $prefix . $this->wiki->vars['headline_id'];

@@ -1,0 +1,264 @@
+{
+  "provenance": {
+    "round": "REFCORR93",
+    "snapshot": "snapshot-116",
+    "live_access_in_this_round": false,
+    "date_jst": "2026-12-08",
+    "issues": [
+      "Rokurolize/ftml#2393",
+      "Rokurolize/ftml#2394",
+      "Rokurolize/ftml#2395",
+      "Rokurolize/ftml#2396",
+      "Rokurolize/ftml#2397",
+      "Rokurolize/ftml#2398",
+      "Rokurolize/ftml#2399",
+      "Rokurolize/ftml#2400",
+      "Rokurolize/ftml#2401"
+    ]
+  },
+  "cases": {
+    "i2393-if-trim-spaces-true": {
+      "issue": "Rokurolize/ftml#2393",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261208-051619-1efaade5",
+      "revision_id": "1548874406",
+      "source": "X[[#if 1 |   a   | b]]Y",
+      "source_sha256": "289c70adbc8c8fb0eb539d6bec590cf4d9fcb11057f9b5d5fe0607e94595efe9",
+      "live_html": "<p>X a Y</p>",
+      "live_html_sha256": "48809092b5508883115c311f9d02ae71155564d913b3b374c61933f9b0e5ec72"
+    },
+    "i2393-if-trim-spaces-false": {
+      "issue": "Rokurolize/ftml#2393",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261208-051619-1efaade5",
+      "revision_id": "1548874406",
+      "source": "X[[#if 0 | a |   b   ]]Y",
+      "source_sha256": "c847bae6be8f37810e7a37bdc42910db32800d2047e680f6817ece77d15e6d03",
+      "live_html": "<p>X bY</p>",
+      "live_html_sha256": "c0ad06bde2a13de0ef826461e20a2b361117253a3240051ad6523e724d6616b4"
+    },
+    "i2393-if-trim-tabs-false": {
+      "issue": "Rokurolize/ftml#2393",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261208-051619-1efaade5",
+      "revision_id": "1548874406",
+      "source": "X[[#if 0 | a |\tb\t]]Y",
+      "source_sha256": "cdf7b14028cb279d13656c7e7001aeb77b9a84b8049dd116e99177d4235e0c77",
+      "live_html": "<p>X bY</p>",
+      "live_html_sha256": "c0ad06bde2a13de0ef826461e20a2b361117253a3240051ad6523e724d6616b4"
+    },
+    "i2393-split-code-head": {
+      "issue": "Rokurolize/ftml#2393",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "revision_id": "1548875902",
+      "source": "[[code[[#if 1 |  type=\"c\" | ]]]]\nx=1\n[[/code]]",
+      "source_sha256": "c480abb94a435bb56ca1835f5c6fa63c7d3430f62de463d12e11f634064fe237",
+      "live_html": "<p>[[code type=&quot;c&quot;]]<br />\nx=1<br />\n[[/code]]</p>",
+      "live_html_sha256": "7709d8a838d8a5a825808393af3235771d7556c1829b0107af644e92298e430b"
+    },
+    "i2394-form-text-prefix": {
+      "issue": "Rokurolize/ftml#2394",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-adopt-2235-20261208-033436-1043a042",
+      "revision_id": "1548872817",
+      "source": "a [[form]]\nline2\n[[/form]]",
+      "source_sha256": "728dd52cb3615bf2c9d20b6787c9cc7f4c4eb3c16fe741dc34fd9f950d0c9386",
+      "live_html": "<p>a [[form]]<br />\nline2<br />\n[[/form]]</p>",
+      "live_html_sha256": "a015db914b1cfc6ed2d0da44ef724e7cb5bc31e46653c7c55f5eaaf47e8671d3"
+    },
+    "i2394-form-colon-prefix": {
+      "issue": "Rokurolize/ftml#2394",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-adopt-2235-20261208-033436-1043a042",
+      "revision_id": "1548872817",
+      "source": ": [[form]]\nline2\n[[/form]]",
+      "source_sha256": "ea7c6e89808282841346478de6fa142faaef8e26a735c98914a438f54efa81bd",
+      "live_html": "<p>line2<br />\n[[/form]]</p>",
+      "live_html_sha256": "963005c2983e6da91845141b85d2203d5cbbb5fc57c20eeeb54a1fc68c262249"
+    },
+    "i2394-form-indent-two-spaces": {
+      "issue": "Rokurolize/ftml#2394",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-adopt-2247-20261208-033732-67344754",
+      "revision_id": "1548873061",
+      "source": "  [[form]]\nline2\n[[/form]]",
+      "source_sha256": "7049de6111632a8c895d24afa560d301992e5db2072c9c0a9418d63c9ac4b3db",
+      "live_html": "<p>[[form]]<br />\nline2<br />\n[[/form]]</p>",
+      "live_html_sha256": "cae9840c8a719be900ac1e8cc6f7ae8d0ff3db782fad2b1990a2f3e6d4d6c8ea"
+    },
+    "i2394-form-mid-word": {
+      "issue": "Rokurolize/ftml#2394",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-adopt-2247-20261208-033732-67344754",
+      "revision_id": "1548873061",
+      "source": "a[[form]]\nline2\n[[/form]]",
+      "source_sha256": "d10088ae0e64e557d4f889db1bbe33cf7f704047108363d18007b12b8ecf7a79",
+      "live_html": "<p>a[[form]]<br />\nline2<br />\n[[/form]]</p>",
+      "live_html_sha256": "975d6deff74e778ce0c119ecdfba22f948560b988db586961bc2aa563624342f"
+    },
+    "i2394-form-root-control": {
+      "issue": "Rokurolize/ftml#2394",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-adopt-2235-20261208-033436-1043a042",
+      "revision_id": "1548872817",
+      "source": "[[form]]\nline2\n[[/form]]",
+      "source_sha256": "0bc0ce0a60d45b36a76e02ea5587eda59e9054131403c1c4a30125717fac2229",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">line2</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>",
+      "live_html_sha256": "32be6cb021d31ea390276b67560ddb69834b60fa87e9bec9602fc6e5231f886c"
+    },
+    "i2395-size-leading-nl": {
+      "issue": "Rokurolize/ftml#2395",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-gem-f5-center-size-20261208-041327-4242d728",
+      "revision_id": "1548873809",
+      "source": "[[size \n2em]]x[[/size]]",
+      "source_sha256": "2a6c17acfeabf70b162cedc310b1b8e67dc996c906644c277bd24b19340794ca",
+      "live_html": "<p>[[size<br />\n2em]]x[[/size]]</p>",
+      "live_html_sha256": "62cf854be846c8dddce94eabcc3ab7183338bd604c3d0483b9307b32b7f8ae10"
+    },
+    "i2395-size-trailing-nl": {
+      "issue": "Rokurolize/ftml#2395",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-gem-f5-center-size-20261208-041327-4242d728",
+      "revision_id": "1548873809",
+      "source": "[[size 2em\n]]x[[/size]]",
+      "source_sha256": "a7de34b55c9a219ae6f694b158176f3549ee2b5f37dca389a90837e6bb7303ab",
+      "live_html": "<p>[[size 2em<br />\n]]x[[/size]]</p>",
+      "live_html_sha256": "f5949f34773ecd0a8d8ab97105777104112a9ee9995bd9bc154a66f2c6b402d6"
+    },
+    "i2395-size-s5-shadow-control": {
+      "issue": "Rokurolize/ftml#2395",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-gem-f5-center-size-20261208-041327-4242d728",
+      "revision_id": "1548873809",
+      "source": "[[size 2\nem]]outer [[size 120%]]inner[[/size]]",
+      "source_sha256": "ce89b256e570d2e9381aa9dfead77c68e758b5f2353b704dc84acb1c06d8e49d",
+      "live_html": "<p>[[size 2<br />\nem]]outer [[size 120%]]inner[[/size]]</p>",
+      "live_html_sha256": "199150e2edebf33fc1cadfaccc7e005dbada380a7705694046acbca986387a04"
+    },
+    "i2396-empty-h2": {
+      "issue": "Rokurolize/ftml#2396",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-g10-foot-toc-mod-20261208-051430-b6a38796",
+      "revision_id": "1548874368",
+      "source": "++ ",
+      "source_sha256": "e072236b75b0adada49a7dd15220c53b24367b847e5688be00807008acb35f03",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "i2396-empty-h6": {
+      "issue": "Rokurolize/ftml#2396",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-g10-foot-toc-mod-20261208-051430-b6a38796",
+      "revision_id": "1548874368",
+      "source": "++++++   ",
+      "source_sha256": "3212108db6d407842c219931d70ddc484ec4e0961176fa37580ca81ecdf2f5c4",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "i2397-comment-before-concatlines-control": {
+      "issue": "Rokurolize/ftml#2397",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-090141-afba8201",
+      "revision_id": "1548854790",
+      "source": "\\\\[!--x--]\nz",
+      "source_sha256": "e4932d9bdae6be0d5fc3aaec4147975fda1ae64c2eec912b92fb6fc2dbb24405",
+      "live_html": "<p>\\z</p>",
+      "live_html_sha256": "5de7d37121ec4508dc8f8f3898b1c1fc4df3322ffa2ee4fac3b93110be1330f8"
+    },
+    "i2398-anchor-deflist-alone": {
+      "issue": "Rokurolize/ftml#2398",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261208-013051-45b207c1",
+      "revision_id": "1548871416",
+      "source": ": [[# a : b]]",
+      "source_sha256": "bcbcf3d269bb9d4a30b61da61fb5f1ebddc4b6209d63adff58be37a7908f230d",
+      "live_html": "<dl>\n<dt>[[# a</dt>\n<dd>b]]</dd>\n</dl>",
+      "live_html_sha256": "6dfea3bd45668cb0858d82578f721eb4154b081213537137bf506a646d74bf62"
+    },
+    "i2398-anchor-deflist-context": {
+      "issue": "Rokurolize/ftml#2398",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261208-013051-45b207c1",
+      "revision_id": "1548871416",
+      "source": "x\n: [[# a : b]]\ny",
+      "source_sha256": "2f41c89256fd8cb5388cbc77728f00771eae30eb7b8709186ebf805f3987fc9a",
+      "live_html": "x<br />\n<dl>\n<dt>[[# a</dt>\n<dd>b]]</dd>\n</dl>\n<p>y</p>",
+      "live_html_sha256": "6bbf0264af0f02260e9cfae7e99b9bdf925bfcfb4ad5d5c45e3895d0304dc716"
+    },
+    "i2399-div-ul-noli-two-paras": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-141144-0b9626d4",
+      "revision_id": "1548860573",
+      "source": "[[div]]\n[[ul]]\nfirst\n\nsecond\n[[/ul]]\n[[/div]]",
+      "source_sha256": "eaa3944eec35d2a7d6d87c5d290a96e6c1bd1ef4b8356a483d1ccf2fbd551ae2",
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ul>\n</div>",
+      "live_html_sha256": "dfa6a341619fdccc30560906170a09b2d0e33d415ad0a5da93b961d28606bf9a"
+    },
+    "i2399-div-ol-noli-two-paras": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-141144-0b9626d4",
+      "revision_id": "1548860573",
+      "source": "[[div]]\n[[ol]]\nfirst\n\nsecond\n[[/ol]]\n[[/div]]",
+      "source_sha256": "5fe6a1d3bb904f390bae8ecb58d0256562d957941e07f2b65fb62d493fe8a713",
+      "live_html": "<div>\n<ol>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ol>\n</div>",
+      "live_html_sha256": "4ed81246c7afc8dd44179d162727679d32f1480194a2a52d9efda8ee417c4fc2"
+    },
+    "i2399-div-ul-noli-three-paras": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-141144-0b9626d4",
+      "revision_id": "1548860573",
+      "source": "[[div]]\n[[ul]]\na\n\nb\n\nc\n[[/ul]]\n[[/div]]",
+      "source_sha256": "10d4302fbb8e24035143d97f0aa3dcf9b6ec93755bb6f5d4729d5f1c9acc8456",
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none\">a\n<p>b</p>\n<p>c</p>\n</li>\n</ul>\n</div>",
+      "live_html_sha256": "4c05d2e27ebbb2851b0322efe7386ae65f925c1456d6e37bb750228a9b0c8042"
+    },
+    "i2399-li-trailing-blank": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085209-9cffa812",
+      "revision_id": "1548854680",
+      "source": "[[div]]\n[[ul]]\n[[li]]x\n\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "d8c334e3721f45a4eb33ae371fdb8e7541b12137bd4d7c8be6d87a95f8360858",
+      "live_html": "<div><ul>\n<li>x</li>\n</ul></div>",
+      "live_html_sha256": "631e0133b2f70666d0bad1291fd96705cf86d362c63e6cbfd9931390d6ec7f8a"
+    },
+    "i2399-li-leading-blank": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085209-9cffa812",
+      "revision_id": "1548854680",
+      "source": "[[div]]\n[[ul]]\n[[li]]\n\nx[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "5ab460f544d77baa74d34704ae9a2d2fcd2edd99b73e22721503ca3d364f3c14",
+      "live_html": "<div><ul>\n<li>x</li>\n</ul></div>",
+      "live_html_sha256": "631e0133b2f70666d0bad1291fd96705cf86d362c63e6cbfd9931390d6ec7f8a"
+    },
+    "i2399-ul-before-heading": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085209-9cffa812",
+      "revision_id": "1548854680",
+      "source": "[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n+ H",
+      "source_sha256": "2cd0421445fbfa229bdd9881f3b727afb7e4441a80cde79ee5a7b71cd9b163c6",
+      "live_html": "<ul>\n<li>a</li>\n</ul><br />\n\n<h1 id=\"toc0\"><span>H</span></h1>",
+      "live_html_sha256": "cb9c54dd91a1e69b464556700364506d91301d8301e3d6aaad6e54c901ae0261"
+    },
+    "i2399-ul-before-hr": {
+      "issue": "Rokurolize/ftml#2399",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-085209-9cffa812",
+      "revision_id": "1548854680",
+      "source": "[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n----",
+      "source_sha256": "57efd1f5df2dcd5c0e4975a9887221d7824dc6cf0ed5f059b7a7098bee23d917",
+      "live_html": "<ul>\n<li>a</li>\n</ul><br />\n<hr />",
+      "live_html_sha256": "b0363e9a14c8d28bf6c6a249f928c573d15d35b3942bf878d6f68f4a73dfa401"
+    },
+    "i2400-bold-a-trailing-space": {
+      "issue": "Rokurolize/ftml#2400",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-g8-div-span-table-20261208-051455-8a2cc95f",
+      "revision_id": "1548874380",
+      "source": "**[[a href=\"http://example.com/p\"]]text [[/a]]**",
+      "source_sha256": "2be8d0667274e04f5379216fd89131c77da335568faadc2ec04f9d4b8dd94d32",
+      "live_html": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>",
+      "live_html_sha256": "b8a64524d48c0199647cacd4e2b7be315940f60e0b42ee9d6d1b6dbdc2fdcbc2"
+    },
+    "i2400-bold-a-leading-space-control": {
+      "issue": "Rokurolize/ftml#2400",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-g8-div-span-table-20261208-051455-8a2cc95f",
+      "revision_id": "1548874380",
+      "source": "**[[a href=\"http://example.com/p\"]] text[[/a]]**",
+      "source_sha256": "9ba2d888f2eee286e9fa4aeb14848ad6bf966778974eb0aae8fcfb830a997c5d",
+      "live_html": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>",
+      "live_html_sha256": "b8a64524d48c0199647cacd4e2b7be315940f60e0b42ee9d6d1b6dbdc2fdcbc2"
+    },
+    "i2401-embed-entity-javascript-src": {
+      "issue": "Rokurolize/ftml#2401",
+      "live_page": "https://sandbox-for-codex.wikidot.com/ftml-l3-audit-20261208-101327-bd2b2ad2",
+      "revision_id": "1548876801",
+      "source": "[[embed]]<iframe src=\"&#106;avascript:alert(1)\"></iframe>[[/embed]]\n[[embed]]<iframe src='vbscript:msgbox(1)'></iframe>[[/embed]]\n[[embed]]<iframe src=\"https://example.com/\" 1onclick=\"1\"></iframe>[[/embed]]\n[[embed]]<iframe src=\"data:text/html,hi\"></iframe>[[/embed]]",
+      "source_sha256": "800b4f8b0f5bd72631cf4075657e07812af9904da2fcc8317c4bff426e0cce1c",
+      "live_html": "<p><br />\n<br />\n<iframe src=\"https://example.com/\"></iframe><br />\n<iframe src=\"data:text/html,hi\"></iframe></p>",
+      "live_html_sha256": "4e6d107f47c7f609f2e1ee0aa6c1b41c678ed9256ae70acf70f11510981acdf1"
+    }
+  }
+}

@@ -1056,8 +1056,14 @@ $2$3[[/li]]
         if ($hadBlankLineBeforeCenter) {
             $b = ltrim($b, "\n");
         } elseif (!$hadLeadSpaceBeforeNl && substr($b, 0, 1) === "\n") {
-            $b = substr($b, 1);
-            $b = preg_replace('/^[ \t]+/', '', $b);
+            if (trim($b) !== '') {
+                // REFCORR93 (#2399): live strips leading blank lines inside [[li]].
+                $b = preg_replace('/^(?:[ \t]*\n)+/', '', $b);
+                $b = preg_replace('/^[ \t]+/', '', $b);
+            } else {
+                $b = substr($b, 1);
+                $b = preg_replace('/^[ \t]+/', '', $b);
+            }
         }
 
         // REFCORR9 C-R5B-P1-4: an uppercase opener's empty item carries exactly
@@ -1116,6 +1122,10 @@ $2$3[[/li]]
             $blockTrimmed = rtrim($b, "\n");
             if ($blockTrimmed !== $b && $this->explicitBodyEndsWithBlock($blockTrimmed)) {
                 $b = $blockTrimmed;
+            } elseif (preg_match('/\n[ \t]*\n[ \t\n]*$/', $b) === 1 && trim($b) !== '') {
+                // REFCORR93 (#2399): live strips trailing blank lines inside [[li]]
+                // without emitting spurious <br /> tags.
+                $b = preg_replace('/(?:\n[ \t]*)+$/', '', $b);
             } elseif (substr($b, -1) === "\n") {
                 $b = substr($b, 0, -1);
                 $b = preg_replace('/[ \t]+$/', '', $b);
@@ -1345,6 +1355,62 @@ $2$3[[/li]]
             }
             $afterEnd = $ePos + strlen($eTok);
 
+            // REFCORR93 (#2399): inside a [[div]] wrapper, blank-line-separated
+            // runs in a no-[[li]] explicit list split into <p>...</p> paragraphs
+            // on live Wikidot (while root-level no-[[li]] lists retain the
+            // REFCORR87/#2184 bare final run).
+            $insideDiv = false;
+            $beforeSpan = substr($source, 0, $sPos);
+            if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $beforeSpan, $dm)) {
+                $divDepth = 0;
+                foreach ($dm[1] as $did) {
+                    $dtok = isset($this->wiki->tokens[(int)$did]) ? $this->wiki->tokens[(int)$did] : null;
+                    if ($dtok !== null && $dtok[0] === 'Div') {
+                        $dtype = isset($dtok[1]['type']) ? $dtok[1]['type'] : '';
+                        if ($dtype === 'start') {
+                            $divDepth++;
+                        } elseif ($dtype === 'end' && $divDepth > 0) {
+                            $divDepth--;
+                        }
+                    }
+                }
+                $insideDiv = ($divDepth > 0);
+            }
+            if ($insideDiv) {
+                $innerStart = $sPos + strlen($sTok);
+                $innerSpan = substr($source, $innerStart, $ePos - $innerStart);
+                if (preg_match('/^(' . $d . '(\d+)' . $d . ')(.*?)(' . $d . '(\d+)' . $d . ')$/s', $innerSpan, $nmNone)) {
+                    $nsTok = isset($this->wiki->tokens[(int)$nmNone[2]]) ? $this->wiki->tokens[(int)$nmNone[2]] : null;
+                    $neTok = isset($this->wiki->tokens[(int)$nmNone[5]]) ? $this->wiki->tokens[(int)$nmNone[5]] : null;
+                    if ($nsTok !== null && $nsTok[0] === $this->rule
+                        && isset($nsTok[1]['type']) && $nsTok[1]['type'] === 'explicit_none_item_start'
+                        && $neTok !== null && $neTok[0] === $this->rule
+                        && isset($neTok[1]['type']) && $neTok[1]['type'] === 'explicit_none_item_end'
+                        && preg_match('/\n[ \t]*\n/', $nmNone[3]) === 1) {
+                        $segments = $this->splitExplicitItemSegments($nmNone[3]);
+                        $rebuiltNone = array_shift($segments);
+                        foreach ($segments as $segment) {
+                            if (trim($segment) === '') {
+                                continue;
+                            }
+                            if ($this->explicitSegmentStartsWithBlock($segment)) {
+                                $rebuiltNone .= $segment;
+                            } else {
+                                $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
+                                $pStart = $this->wiki->addToken('Paragraph', array('type' => 'start'));
+                                $pEnd = $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                                $rebuiltNone .= $nlTok . $pStart . $segment . $pEnd;
+                            }
+                        }
+                        $newInner = $nmNone[1] . $rebuiltNone . $nmNone[4];
+                        $deltaInner = strlen($newInner) - strlen($innerSpan);
+                        $source = substr($source, 0, $innerStart) . $newInner . substr($source, $ePos);
+                        $ePos += $deltaInner;
+                        $afterEnd += $deltaInner;
+                    }
+                }
+            }
+
             if ($sPos >= 2 && $source[$sPos - 1] === "\n" && $source[$sPos - 2] !== "\n") {
                 $lineStart = strrpos(substr($source, 0, $sPos - 1), "\n");
                 $lineStart = ($lineStart === false) ? 0 : $lineStart + 1;
@@ -1405,6 +1471,18 @@ $2$3[[/li]]
                 if ($bqTok !== null && $bqTok[0] === 'Blockquote'
                     && isset($bqTok[1]['type']) && $bqTok[1]['type'] === 'end'
                     && !$scored && empty($info['synth'])) {
+                    $brTok = $this->wiki->addToken('Newline', array());
+                    $source = substr($source, 0, $afterEnd) . $brTok . $rest;
+                    continue;
+                }
+            }
+
+            if (!$scored && empty($info['synth'])
+                && preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $rest, $hm)) {
+                // REFCORR93 (#2399): live emits a <br /> between [[/ul]]/[[/ol]]
+                // and an immediately following heading or horizontal rule.
+                $nextTokObj = isset($this->wiki->tokens[(int)$hm[2]]) ? $this->wiki->tokens[(int)$hm[2]] : null;
+                if ($nextTokObj !== null && ($nextTokObj[0] === 'Heading' || $nextTokObj[0] === 'Horiz')) {
                     $brTok = $this->wiki->addToken('Newline', array());
                     $source = substr($source, 0, $afterEnd) . $brTok . $rest;
                     continue;

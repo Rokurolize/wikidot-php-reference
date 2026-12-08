@@ -175,6 +175,8 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                 if (count($parts) === 1) {
                     return '';
                 }
+                $lastIdx = count($parts) - 1;
+                $parts[$lastIdx] = rtrim($parts[$lastIdx], " \t");
                 $condition = $parts[0];
                 $authored = $condition;
                 $semantic = trim($condition, " \t");
@@ -184,10 +186,11 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                     && $semantic !== 'null' && $semantic !== 'false');
                 // REFCORR88 (#2218) + REFCORR89 (#2280): true branch is parts[1],
                 // false branch is parts[2] (discarding trailing fields beyond the
-                // third ` | ` separator).
+                // third ` | ` separator). REFCORR93 (#2393): preserve branch
+                // whitespace (only trailing spaces/tabs before `]]` are trimmed).
                 $whenTrue = isset($parts[1]) ? $parts[1] : '';
                 $whenFalse = isset($parts[2]) ? $parts[2] : '';
-                return trim($truth ? $whenTrue : $whenFalse, ' ');
+                return $truth ? $whenTrue : $whenFalse;
             }
             ,
             $src

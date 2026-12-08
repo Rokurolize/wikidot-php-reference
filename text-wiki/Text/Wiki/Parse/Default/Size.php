@@ -66,6 +66,11 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
     function process($matches)
     {
     		
+    		// REFCORR93 (#2395): live Wikidot rejects newlines inside the [[size ...]] opener.
+    		if (preg_match('/\A\[\[size[^\]]*[\r\n]/i', $matches[0])) {
+    			return $matches[0];
+    		}
+
     		$content =$matches[2];
     
     		$size = trim($matches[1]);

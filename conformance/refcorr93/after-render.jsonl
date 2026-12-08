@@ -1,0 +1,29 @@
+{"id": "i2393-if-trim-spaces-true", "output": "<p>X a Y</p>"}
+{"id": "i2393-if-trim-spaces-false", "output": "<p>X bY</p>"}
+{"id": "i2393-if-trim-tabs-false", "output": "<p>X bY</p>"}
+{"id": "i2393-split-code-head", "output": "<p>[[code type=&quot;c&quot;]]<br />\nx=1<br />\n[[/code]]</p>"}
+{"id": "i2394-form-text-prefix", "output": "<p>a [[form]]<br />\nline2<br />\n[[/form]]</p>"}
+{"id": "i2394-form-colon-prefix", "output": "<p>line2<br />\n[[/form]]</p>"}
+{"id": "i2394-form-indent-two-spaces", "output": "<p>[[form]]<br />\nline2<br />\n[[/form]]</p>"}
+{"id": "i2394-form-mid-word", "output": "<p>a[[form]]<br />\nline2<br />\n[[/form]]</p>"}
+{"id": "i2394-form-root-control", "output": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">line2</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>"}
+{"id": "i2395-size-leading-nl", "output": "<p>[[size<br />\n2em]]x[[/size]]</p>"}
+{"id": "i2395-size-trailing-nl", "output": "<p>[[size 2em<br />\n]]x[[/size]]</p>"}
+{"id": "i2395-size-s5-shadow-control", "output": "<p>[[size 2<br />\nem]]outer [[size 120%]]inner[[/size]]</p>"}
+{"id": "i2396-empty-h2", "output": ""}
+{"id": "i2396-empty-h6", "output": ""}
+{"id": "i2397-comment-before-concatlines-control", "output": "<p>\\z</p>"}
+{"id": "i2398-anchor-deflist-alone", "output": "<dl>\n<dt>[[# a</dt>\n<dd>b]]</dd>\n</dl>"}
+{"id": "i2398-anchor-deflist-context", "output": "x<br />\n<dl>\n<dt>[[# a</dt>\n<dd>b]]</dd>\n</dl>\n<p>y</p>"}
+{"id": "i2399-div-ul-noli-two-paras", "output": "<div>\n<ul>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ul>\n</div>"}
+{"id": "i2399-div-ol-noli-two-paras", "output": "<div>\n<ol>\n<li style=\"list-style: none\">first\n<p>second</p>\n</li>\n</ol>\n</div>"}
+{"id": "i2399-div-ul-noli-three-paras", "output": "<div>\n<ul>\n<li style=\"list-style: none\">a\n<p>b</p>\n<p>c</p>\n</li>\n</ul>\n</div>"}
+{"id": "i2399-li-trailing-blank", "output": "<div><ul>\n<li>x</li>\n</ul></div>"}
+{"id": "i2399-li-leading-blank", "output": "<div><ul>\n<li>x</li>\n</ul></div>"}
+{"id": "i2399-ul-before-heading", "output": "<ul>\n<li>a</li>\n</ul><br />\n\n<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i2399-ul-before-hr", "output": "<ul>\n<li>a</li>\n</ul><br />\n<hr />"}
+{"id": "i2400-bold-a-trailing-space", "output": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>"}
+{"id": "i2400-bold-a-leading-space-control", "output": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>"}
+{"id": "i2401-embed-entity-javascript-src", "output": "<p><br />\n<br />\n<iframe src=\"https://example.com/\"></iframe><br />\n<iframe src=\"data:text/html,hi\"></iframe></p>"}
+{"id": "var-2401-embed-hex-entity-js", "output": "<p></p>"}
+{"id": "var-2400-italic-a-trailing-space", "output": "<p><em><a href=\"http://example.com/p\">text</a></em></p>"}
