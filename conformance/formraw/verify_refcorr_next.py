@@ -47,6 +47,9 @@ def check(name, cases_path, expected_path):
     # superseded by 1901-double-at-containing-complete-angle-raw (live discards
     # a double-at raw containing a complete angle raw, emitting "").
     SUPERSEDED_REFCORR85 = {'a-syn-doubleat-outside': ''}
+    # REFCORR88 addendum: saved live Wikidot pages in Rokurolize/ftml#2251
+    # render no <p></p> shell for standalone empty @<>@.
+    SUPERSEDED_REFCORR88 = {'a-real-5018-empty': '', 'a-syn-empty': ''}
     for c in cases:
         cid = c["id"]
         exp = expected[cid]
@@ -54,6 +57,10 @@ def check(name, cases_path, expected_path):
         if cid in SUPERSEDED_REFCORR85:
             if out != SUPERSEDED_REFCORR85[cid]:
                 bad.append((cid, "superseded-refcorr85 output mismatch"))
+            continue
+        if cid in SUPERSEDED_REFCORR88:
+            if out != SUPERSEDED_REFCORR88[cid]:
+                bad.append((cid, "superseded-refcorr88 output mismatch"))
             continue
         if out != exp["expected_html"]:
             bad.append((cid, "output mismatch"))

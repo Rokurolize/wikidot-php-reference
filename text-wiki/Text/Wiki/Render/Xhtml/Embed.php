@@ -89,18 +89,9 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                 // muse-probe-refprobe-r28x-embed-non-src-schemes) all pass
                 // verbatim; the real src check above remains the only
                 // scheme-specific suppression arm.
-                // REFCORR85: trim ASCII edge whitespace in quoted attribute
-                // values of generic <iframe> embeds without trimming NBSP.
-                if (stripos($content, '<iframe') === 0) {
-                    $content = preg_replace_callback(
-                        '/([a-z0-9]+)=(["\'])([^"\']*)\2/i',
-                        function ($m) {
-                            $val = trim($m[3], " \t\r\n");
-                            return $m[1] . '=' . $m[2] . $val . $m[2];
-                        },
-                        $content
-                    );
-                }
+                // REFCORR88 (#2216): generic <iframe> embeds are normalized by
+                // live's purifyHtml/libtidy pass (Wiki.php $sawEmbedIframe)
+                // rather than pre-trimming quoted attribute edge whitespace.
                 return $content;
             }
         }

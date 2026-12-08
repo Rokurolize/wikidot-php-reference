@@ -47,3 +47,7 @@ Two snapshot-108 pins in `conformance/refcorr85/` were subsequently superseded b
 - `1897-strikethrough-span-end-after-opener`: saved live's `purifyHtml` trims the empty `<span style="text-decoration: line-through;"></span>` in `[[span]]a --[[/span]]b--`, yielding `<p><span>a b</span></p>`.
 
 Historical `expected.json` and `after-render.jsonl` remain untouched as snapshot-108 provenance; `verify_refcorr85.py` checks these two cases against the REFCORR87 expectations.
+
+## Addendum (REFCORR88)
+
+Two snapshot-108 embed-iframe pins (`2100-embed-iframe-quoted-edge-whitespace` and `control-embed-nbsp`) were superseded by saved-page live evidence in `Rokurolize/ftml#2216` (`conformance/refcorr88/`): generic `[[embed]]` `<iframe>` embeds now pass through live's `purifyHtml`/libtidy pipeline (`Wiki.php` `$sawEmbedIframe`) rather than pre-Tidy attribute trimming, which also serializes U+00A0 in `height` as `&nbsp;` (matching `captures.json` `live_html`). Historical `expected.json` and `after-render.jsonl` remain untouched; `verify_refcorr85.py` checks the REFCORR88 outputs and restores `snapshot-107` `Wiki.php` during baseline replay.

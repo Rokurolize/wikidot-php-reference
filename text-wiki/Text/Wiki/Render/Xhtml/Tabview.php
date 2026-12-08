@@ -72,7 +72,8 @@ EOT;
             if ($options['tabId'] != 0) {
                 $style = ' style="display:none"';
             }
-            return '<div id="wiki-tab-' . $options['tabviewId'] . '-' . $options['tabId'] . '"' . $style . '>';
+            // REFCORR88 (#2220): live emits wiki-tab-0-<tabId> for every tabview.
+            return '<div id="wiki-tab-0-' . $options['tabId'] . '"' . $style . '>';
         }
         if ($options['type'] == 'tabEnd') {
             return '</div>';

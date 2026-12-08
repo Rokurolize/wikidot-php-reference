@@ -1841,6 +1841,7 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         $sawTableadvFoster = false;
         $sawBareInlineBeforeDiv = false;
         $sawFootnoteBlock = false;
+        $sawEmbedIframe = false;
         $inFootnoteItem = false;
         $trailingLiteral = '';
         if (strpos($this->source, "\xEF\xBF\xBD") !== false) {
@@ -1917,6 +1918,9 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
                         }
                     }
                     $renderedToken = $this->renderObj[$rule]->token($opts);
+                    if ($rule === 'Embed' && stripos($renderedToken, '<iframe') === 0) {
+                        $sawEmbedIframe = true;
+                    }
                     $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
                         || $rule === 'Horiz'
                         || (in_array($rule, array('Div', 'Divalign', 'Center', 'Blockquote'), true)
@@ -2008,7 +2012,8 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             || $this->outputHasUnknownModuleError($output)
             || $this->outputHasEmptyBlockquote($output)
             || strpos($output, '<span style="text-decoration: line-through;"></span>') !== false
-            || preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1) {
+            || preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1
+            || $sawEmbedIframe) {
             $output = $this->redistributeAnchorAcrossOpaqueConstructs($output);
             $output = $this->purifyRecoveredHtml($output);
         }

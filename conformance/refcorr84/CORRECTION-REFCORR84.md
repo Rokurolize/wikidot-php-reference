@@ -89,3 +89,7 @@ REFCORR84 pins: 3 live-backed corrections + 36 mechanism variations + 28 nonregr
 ## Older-record updates
 
 Because these three findings are now settled, `conformance/refcorr79/` retains their original open rows only under `superseded_empty_element_questions`; 974 and 1153 remain open in that record's original API-unsettled sense even though PROBE-ELEM later closed them as measurement closures. `conformance/refcorr82/` keeps its correction pins intact and marks the balanced nested-empty control as superseded by this round rather than pretending that the older negative bearing still holds.
+
+## Addendum (REFCORR88)
+
+One snapshot-106 nonregression control (`control-size-attributed-div`, `[[div class="x"]]\n[[size large]][[/size]]\n[[/div]]`) was superseded by saved-page live evidence in `Rokurolize/ftml#2251` (`conformance/refcorr88/`), which showed that live Wikidot renders no `<p></p>` shell for empty `[[size]]` inside an attributed div (`<div class="x"></div>`). Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched; `verify_refcorr84.py` verifies the REFCORR88 expectation for that control.
