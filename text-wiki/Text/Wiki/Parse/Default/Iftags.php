@@ -166,6 +166,7 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                 }
                 $intLen = strlen($interior);
                 $firstSep = null;
+                $secondSep = null;
                 $lastSep = null;
                 $sepCount = 0;
                 for ($k = 1; $k < $intLen - 1; $k++) {
@@ -174,6 +175,8 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                         && ($interior[$k + 1] === ' ' || $interior[$k + 1] === "\t")) {
                         if ($firstSep === null) {
                             $firstSep = $k;
+                        } elseif ($secondSep === null) {
+                            $secondSep = $k;
                         }
                         $lastSep = $k;
                         $sepCount++;
@@ -198,8 +201,10 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                     $semantic = trim($condition, " \t");
                     $truth = ($authored !== '' && $semantic !== '0'
                         && $semantic !== 'null' && strcasecmp($semantic, 'false') !== 0);
+                    // REFCORR88 (#2218): terminate the true branch at the second
+                    // ` | ` separator rather than the last separator.
                     $whenTrue = ($sepCount > 1)
-                        ? substr($interior, $firstSep + 1, $lastSep - $firstSep - 1)
+                        ? substr($interior, $firstSep + 1, $secondSep - $firstSep - 1)
                         : substr($interior, $firstSep + 1);
                     $whenFalse = ($sepCount > 1)
                         ? substr($interior, $lastSep + 1)

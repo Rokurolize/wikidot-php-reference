@@ -1,0 +1,153 @@
+{
+  "provenance": {
+    "round": "REFCORR88",
+    "live_access_in_this_round": false,
+    "source_issues": [
+      "Rokurolize/ftml#2215",
+      "Rokurolize/ftml#2216",
+      "Rokurolize/ftml#2217",
+      "Rokurolize/ftml#2218",
+      "Rokurolize/ftml#2219",
+      "Rokurolize/ftml#2220",
+      "Rokurolize/ftml#2251"
+    ]
+  },
+  "cases": {
+    "2215-raw-html401-entities": {
+      "issue": "Rokurolize/ftml#2215",
+      "page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-232856-9c06b10c",
+      "revision_id": 1548870556,
+      "page_source_sha256": "9c06b10c24bacbfc4f8ea8c018e4bff33d1a1be8dbdfcb6b4f9d8bd2acc5dfbf",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">&amp;apos;&#32;©&#32;&nbsp;&#32;—&#32;&amp;CounterClockwiseContourIntegral;</span></p>",
+      "match_mode": "exact",
+      "source": "@<&apos; &copy; &nbsp; &mdash; &CounterClockwiseContourIntegral;>@",
+      "source_sha256": "0379376e4f475bf801c8b589707aa2ea8311d7258480ba935357b3903f70e520",
+      "live_html_sha256": "2a08f7f7273fb206001337b75bbcc9191b79ff4eee0c948b16cf04f6e73d2347"
+    },
+    "2216-embed-iframe-title-ws": {
+      "issue": "Rokurolize/ftml#2216",
+      "page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-232856-9c06b10c",
+      "revision_id": 1548870556,
+      "page_source_sha256": "9c06b10c24bacbfc4f8ea8c018e4bff33d1a1be8dbdfcb6b4f9d8bd2acc5dfbf",
+      "live_html": "<p><iframe src=\"https://example.com\" title=\" a b \" allowfullscreen=\"allowfullscreen\"></iframe></p>",
+      "match_mode": "exact",
+      "source": "[[embed]]<iframe src=\"https://example.com\" title=\"  a   b  \" allowfullscreen></iframe>[[/embed]]",
+      "source_sha256": "802eab1d232150641cff09a96ff37056d097a95f7f4d5cce45e9f836bb8de9a4",
+      "live_html_sha256": "4830ba248a4ce09b8eb9cbca56c202ad5ddc267568526111b160c37a170d3848"
+    },
+    "2217-date-format-zero": {
+      "issue": "Rokurolize/ftml#2217",
+      "page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-232856-9c06b10c",
+      "revision_id": 1548870556,
+      "page_source_sha256": "9c06b10c24bacbfc4f8ea8c018e4bff33d1a1be8dbdfcb6b4f9d8bd2acc5dfbf",
+      "live_html": "<p><span class=\"odate time_0\">01 Jan 1970 00:00</span></p>",
+      "match_mode": "exact",
+      "source": "[[date 0 format=\"0\"]]",
+      "source_sha256": "58cff1fc16921d75fa7cfacc9041f2080d651ae6c7424130e1c5610098f55f05",
+      "live_html_sha256": "896351582a382c98425b675b12ff8310d5389351d584ee68bbd6f5f723d20d65"
+    },
+    "2218-hashif-three-pipes": {
+      "issue": "Rokurolize/ftml#2218",
+      "page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-232727-7e2e0c18",
+      "revision_id": 1548870552,
+      "page_source_sha256": "de47b13827735e76ee186ec158feee916dc4ac381abf430a9f0a6b25e7f659b0",
+      "live_html": "<p>a</p>",
+      "match_mode": "exact",
+      "source": "[[#if 1 | a | b | c]]",
+      "source_sha256": "6b2b818c542d133cbda1551ff0e126e26f0fb8a3cccd2a58e05573684b71bb4b",
+      "live_html_sha256": "df5ddd75e1e0e3fee2eb4c4d7a160f2673560df8afb145ba651b43f100c0dc57"
+    },
+    "2219-module-blank-line-body": {
+      "issue": "Rokurolize/ftml#2219",
+      "page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-232727-7e2e0c18",
+      "revision_id": 1548870552,
+      "page_source_sha256": "de47b13827735e76ee186ec158feee916dc4ac381abf430a9f0a6b25e7f659b0",
+      "live_html": "<div class=\"error-block\">[[module <em>NonExistentAudit</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>[[/module]]</p>",
+      "match_mode": "exact",
+      "source": "[[module NonExistentAudit]]\n\n[[/module]]",
+      "source_sha256": "10d216f13da4537198bfa0435e3d260b8911814ad4134c95c459e87df2abba98",
+      "live_html_sha256": "8243b8b16f020fa82267e1cc6d9d7b6d8928a335e227886d567685fc69b5ff3a"
+    },
+    "2220-two-tabviews-panel-id": {
+      "issue": "Rokurolize/ftml#2220",
+      "page_url": "https://sandbox-for-codex.wikidot.com/ftml-batch-verify-20261207-232727-7e2e0c18",
+      "revision_id": 1548870552,
+      "page_source_sha256": "de47b13827735e76ee186ec158feee916dc4ac381abf430a9f0a6b25e7f659b0",
+      "live_html": "<div id=\"wiki-tab-0-0\">\n<p>one</p>\n</div>",
+      "match_mode": "tab_panel_id_zero",
+      "source": "[[tabview]]\n[[tab First]]one[[/tab]]\n[[/tabview]]\n\n[[tabview]]\n[[tab First]]one[[/tab]]\n[[/tabview]]",
+      "source_sha256": "5d64ae62ba4c0c2018dbcd14145bd6eeaddf5ca5d2a561a07b9ca24c15665ffd",
+      "live_html_sha256": "241b9f550d6bc396793cf2ffecad28978d235299beeb3f77a56454c6704c3c8b"
+    },
+    "2251-empty-size-bare": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060-bare-20261208-020524",
+      "revision_id": 1548871760,
+      "live_html": "",
+      "match_mode": "exact",
+      "source": "[[size 2em]][[/size]]",
+      "source_sha256": "2f716786823dbaed71bda8218a74e71772eb1401ee47520166dd07cd43af683e",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "2251-empty-span-bare": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060b-20261208-020629-376d1feb",
+      "revision_id": 1548871776,
+      "live_html": "",
+      "match_mode": "exact",
+      "source": "[[span]][[/span]]",
+      "source_sha256": "e228b1878458b003aca7d048195aaece5aee28b13e4f52be066574d38cb0d856",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "2251-empty-raw-bare": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060-bare-raw-20261208-020721",
+      "revision_id": 1548871774,
+      "live_html": "",
+      "match_mode": "exact",
+      "source": "@<>@",
+      "source_sha256": "cfa92933e31cdda7abc103a0ae24d5a2d4b05415ad564c2468b6816da8b7c352",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "2251-div-empty-size": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060-20261208-015923-440746b3",
+      "revision_id": 1548871710,
+      "live_html": "<div class=\"case-shell-empty\"></div>",
+      "match_mode": "exact",
+      "source": "[[div class=\"case-shell-empty\"]]\n[[size 2em]][[/size]]\n[[/div]]",
+      "source_sha256": "c73a2d6f0051e6148c9bf2b5d2fe12aa28a54957d619682d5b2660e25c8aed3d",
+      "live_html_sha256": "9e0e02eddc117f1373595abe1d9f51e6cb243181b942326f9e6fa696c9f37c2f"
+    },
+    "2251-div-ws-size": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060-20261208-015923-440746b3",
+      "revision_id": 1548871710,
+      "live_html": "<div class=\"case-shell-ws\"></div>",
+      "match_mode": "exact",
+      "source": "[[div class=\"case-shell-ws\"]]\n[[size 2em]]   [[/size]]\n[[/div]]",
+      "source_sha256": "27cc9afd1e56d8c4fefe9570e918aa85eac617eb055348f843c4d7dc62018579",
+      "live_html_sha256": "735fe6d6d653a8990a37f6be4edbf17fca03c6c2e2ac725efdf113c2df41ccb0"
+    },
+    "2251-two-adjacent-empty-size": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060-20261208-015923-440746b3",
+      "revision_id": 1548871710,
+      "live_html": "",
+      "match_mode": "exact",
+      "source": "[[size 2em]][[/size]][[size 2em]][[/size]]",
+      "source_sha256": "7e85f95d3112cd64e4af91e3381efa53d7bfc00f985384c7cd66209c133c4137",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "2251-blockquote-empty-size": {
+      "issue": "Rokurolize/ftml#2251",
+      "page_url": "http://sandbox-for-codex.wikidot.com/ftml-dom-a-2060-20261208-015923-440746b3",
+      "revision_id": 1548871710,
+      "live_html": "",
+      "match_mode": "exact",
+      "source": "> [[size 2em]][[/size]]",
+      "source_sha256": "ec5b44ecb567eca1aa7bb7f2fc38471c3f58d78248e0354a5b931bf55b40d6f8",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

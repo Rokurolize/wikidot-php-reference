@@ -414,7 +414,10 @@ if (!function_exists('wikidotDecodeRawEntities')) {
             return chr(0xF0 | ($cp >> 18)) . chr(0x80 | (($cp >> 12) & 0x3F)) . chr(0x80 | (($cp >> 6) & 0x3F)) . chr(0x80 | ($cp & 0x3F));
         }
         $candidate = '&' . $body . ';';
-        $decoded = html_entity_decode($candidate, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // REFCORR88 (#2215): live Wikidot decodes HTML 4.01 named entities
+        // (ENT_HTML401) rather than HTML5/XML-only entities such as &apos;
+        // or &CounterClockwiseContourIntegral;.
+        $decoded = html_entity_decode($candidate, ENT_QUOTES | ENT_HTML401, 'UTF-8');
         return ($decoded === $candidate) ? null : $decoded;
     }
 }

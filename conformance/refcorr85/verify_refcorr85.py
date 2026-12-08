@@ -71,6 +71,12 @@ def baseline_tree():
         shutil.copytree(ROOT / name, base / name)
     for snap, rel in RESTORE_MAP.items():
         shutil.copyfile(HERE / snap, base / rel)
+    # REFCORR88 addendum: restore snapshot-107 Wiki.php in the baseline copy so
+    # REFCORR88's $sawEmbedIframe purify trigger does not alter snapshot-107 replay.
+    proc = subprocess.run(['git', 'show', 'snapshot-107:text-wiki/Text/Wiki.php'],
+                          cwd=ROOT, capture_output=True)
+    if proc.returncode == 0:
+        (base / 'text-wiki/Text/Wiki.php').write_bytes(proc.stdout)
     return tmp, base
 
 
@@ -104,8 +110,18 @@ def main():
         '1966-fn-01-footnote-in-math': '<p><span class="math-inline">$$</span></p>',
         '1897-strikethrough-span-end-after-opener': '<p><span>a b</span></p>',
     }
+    # REFCORR88 addendum: Rokurolize/ftml#2216 replaced the REFCORR85 pre-Tidy
+    # iframe attribute trim with live's purifyHtml/libtidy pass ($sawEmbedIframe),
+    # which also serializes U+00A0 in iframe attributes as &nbsp; (matching
+    # captures.json live_html). Keep expected.json and after-render.jsonl
+    # untouched as historical snapshot-108 provenance.
+    SUPERSEDED_REFCORR88 = {
+        '2100-embed-iframe-quoted-edge-whitespace': '<p><iframe src="https://e.com" width="x" height="&nbsp;"></iframe></p>',
+        'control-embed-nbsp': '<p><iframe src="https://e.com" height="&nbsp;"></iframe></p>',
+    }
+    SUPERSEDED = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR88}
     byte_fail = [cid for cid, want in expected.items()
-                 if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
+                 if got.get(cid) != SUPERSEDED.get(cid, want)]
 
     capture_fail = []
     for cid in corrections:
@@ -128,9 +144,9 @@ def main():
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
-    control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in controls if cid not in SUPERSEDED_REFCORR88 and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED.get(cid, want)]
 
     # Verify Module token creation for 1967-wikidot-opener-separator-literal
     # (serving-layer execution is outside batch.php).

@@ -113,6 +113,12 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // as live keeps it; dropping it loses its leaked digit.
         $hasUfffd = strpos($source, "\xEF\xBF\xBD") !== false;
         if (! $hasUfffd) {
+            // REFCORR88 (#2251): saved live Wikidot pages render no <p></p>
+            // shell for paragraphs whose only content is empty inline
+            // constructs ([[size ...]][[/size]], [[span]][[/span]], @<>@).
+            // Run before empty Raw placeholders are stripped so @<>@ (angle)
+            // is distinguished from @@@@ @@@@ (non-angle, REFCORR49).
+            $source = $this->suppressEmptyInlineParagraphs($source);
             $emptyRawIds = array();
             foreach ($this->wiki->tokens as $tid => $tok) {
                 if (is_array($tok) && $tok[0] === 'Raw' && isset($tok[1]['text'])
@@ -236,6 +242,78 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * segments. Empty text parts produced by adjacent placeholders are not
      * represented; visibility tests only need non-empty residual bytes.
      */
+    /**
+     * REFCORR88 (#2251): drop Paragraph start/end pairs whose entire body
+     * consists of one or more empty inline tokens (Size/Span empty atoms or
+     * empty angle-raw @<>@ tokens) and optional ASCII spaces/tabs.
+     */
+    protected function suppressEmptyInlineParagraphs($source) {
+        $segments = $this->splitResidualSegments($source);
+        $count = count($segments);
+        $remove = array();
+        $found = false;
+        for ($i = 0; $i < $count; $i++) {
+            $tok = $this->residualToken($segments, $i);
+            if ($tok === null || $tok[0] !== 'Paragraph'
+                || !isset($tok[1]['type']) || $tok[1]['type'] !== 'start'
+                || !empty($tok[1]['divalign_shell'])) {
+                continue;
+            }
+            $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
+            if ($pairEnd === null || $pairEnd === $i + 1) {
+                continue;
+            }
+            $hasEmptyInline = false;
+            $ok = true;
+            for ($j = $i + 1; $j < $pairEnd; $j++) {
+                if (isset($segments[$j]['text'])) {
+                    if (trim($segments[$j]['text'], " \t") !== '') {
+                        $ok = false;
+                        break;
+                    }
+                    continue;
+                }
+                $inner = $this->residualToken($segments, $j);
+                if ($inner === null) {
+                    $ok = false;
+                    break;
+                }
+                $opts = isset($inner[1]) && is_array($inner[1]) ? $inner[1] : array();
+                if ((($inner[0] === 'Size' || $inner[0] === 'Span')
+                        && isset($opts['type']) && $opts['type'] === 'empty')
+                    || ($inner[0] === 'Raw' && !empty($opts['angle'])
+                        && isset($opts['text']) && $opts['text'] === '')) {
+                    $hasEmptyInline = true;
+                } else {
+                    $ok = false;
+                    break;
+                }
+            }
+            if ($ok && $hasEmptyInline) {
+                for ($j = $i; $j <= $pairEnd; $j++) {
+                    $remove[$j] = true;
+                }
+                $found = true;
+                $i = $pairEnd;
+            }
+        }
+        if (!$found) {
+            return $source;
+        }
+        $parts = array();
+        for ($i = 0; $i < $count; $i++) {
+            if (isset($remove[$i])) {
+                continue;
+            }
+            if (isset($segments[$i]['text'])) {
+                $parts[] = $segments[$i]['text'];
+            } else {
+                $parts[] = "\xFF" . $segments[$i]['token'] . "\xFF";
+            }
+        }
+        return implode('', $parts);
+    }
+
     protected function splitResidualSegments($source) {
         $parts = preg_split('/\xFF(\d+)\xFF/', $source, -1, PREG_SPLIT_DELIM_CAPTURE);
         $segments = array();

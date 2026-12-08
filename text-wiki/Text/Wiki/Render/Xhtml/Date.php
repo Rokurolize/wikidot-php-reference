@@ -27,7 +27,8 @@ class Text_Wiki_Render_Xhtml_Date extends Text_Wiki_Render {
         $timestamp = $this->canonicalTimestamp($raw);
         $format = isset($options['format']) ? (string)$options['format'] : '';
         $class = 'odate time_' . $timestamp;
-        if ($format !== '') {
+        // REFCORR88 (#2217): live uses PHP truthiness so format="0" omits format_0.
+        if ($format) {
             $class .= ' format_' . $this->encodeFormat(str_replace('%g', 'ago', $format));
         }
         $text = $this->formatTimestamp($timestamp);
