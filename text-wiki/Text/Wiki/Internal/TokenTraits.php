@@ -365,8 +365,10 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
-     * Whether a token is an attributeless, non-scored Div container eligible
-     * for invisible-only suppression in Tighten.
+     * Whether a token is an attributeless Div container (plain or scored)
+     * eligible for invisible-only suppression in Tighten (REFCORR84 /
+     * REFCORR101 #95: live Wikidot's libtidy drop-empty-elements removes any
+     * attributeless <div></div> regardless of whether it came from [[div]] or [[div_]]).
      *
      * @param mixed $tok
      * @return bool
@@ -374,8 +376,7 @@ class Text_Wiki_Internal_TokenTraits
     public static function isInvisibleDivContainer($tok)
     {
         return is_array($tok) && isset($tok[1])
-            && isset($tok[1]['args']) && $tok[1]['args'] === array()
-            && empty($tok[1]['scored']);
+            && isset($tok[1]['args']) && $tok[1]['args'] === array();
     }
 
     /**

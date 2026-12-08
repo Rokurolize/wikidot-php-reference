@@ -102,7 +102,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
 
         $nestedEmptyOuterEndId = null;
         $nestedEmptyOuterStartId = null;
-        if ($args === array() && $score === '') {
+        if ($args === array()) {
             $delim = preg_quote($this->wiki->delim, '/');
             if (preg_match('/^' . $delim . '(\d+)' . $delim . '$/', trim($content), $pm)) {
                 $endId = intval($pm[1]);
@@ -116,8 +116,6 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                     && $this->wiki->tokens[$startId][1]['type'] === 'start'
                     && isset($this->wiki->tokens[$startId][1]['args'])
                     && $this->wiki->tokens[$startId][1]['args'] === array()
-                    && empty($this->wiki->tokens[$startId][1]['scored'])
-                    && empty($this->wiki->tokens[$endId][1]['scored'])
                     && isset($matches[6])) {
                     $openStart = intval($matches[6]);
                     $startPlaceholder = $this->wiki->delim . $startId . $this->wiki->delim;

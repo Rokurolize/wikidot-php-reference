@@ -93,3 +93,7 @@ Because these three findings are now settled, `conformance/refcorr79/` retains t
 ## Addendum (REFCORR88)
 
 One snapshot-106 nonregression control (`control-size-attributed-div`, `[[div class="x"]]\n[[size large]][[/size]]\n[[/div]]`) was superseded by saved-page live evidence in `Rokurolize/ftml#2251` (`conformance/refcorr88/`), which showed that live Wikidot renders no `<p></p>` shell for empty `[[size]]` inside an attributed div (`<div class="x"></div>`). Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched; `verify_refcorr84.py` verifies the REFCORR88 expectation for that control.
+
+## Addendum (REFCORR101)
+
+One snapshot-106 nonregression control (`control-scored-outer-nested-empty-boundary`, `[[div_]]\n[[div]]\n[[/div]]\n[[/div]]`, originally an unverified reference-behavior pin) was superseded by saved-page live evidence in `Rokurolize/wikidot-php-reference#95` / `Rokurolize/ftml#2131` (`https://sandbox-for-codex.wikidot.com/ftml-mw03-t5-scored-div-20261208-183238-70b90be7`, page_id `1470239566`, rev `0` / `revision_id=1548884738`) and fixed in `conformance/refcorr101/`: live Wikidot vanishes an attributeless scored `[[div_]]` emptied by a vanished inner `[[div]]` (`""`) via `libtidy`'s `drop-empty-elements`, identically to unscored `[[div]]`. Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched; `verify_refcorr84.py` verifies `control-scored-outer-nested-empty-boundary` against the REFCORR101 expectation.
