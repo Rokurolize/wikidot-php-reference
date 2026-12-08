@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . '/../../Internal/TokenTraits.php';
+require_once __DIR__ . '/../../Internal/TokenStream.php';
+
 /**
 *
 * The rule removes all remaining newlines and performs the final
@@ -121,28 +124,18 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             $source = $this->suppressEmptyInlineParagraphs($source);
             $emptyRawIds = array();
             foreach ($this->wiki->tokens as $tid => $tok) {
-                if (is_array($tok) && $tok[0] === 'Raw' && isset($tok[1]['text'])
-                    && $tok[1]['text'] === '') {
+                if (Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)) {
                     $emptyRawIds[(int)$tid] = true;
                 }
             }
             if (! empty($emptyRawIds)) {
                 // REFCORR22 R1 consequence: placeholders must be scanned at
-                // token boundaries. Plain str_replace also matched across the
-                // boundary of two adjacent placeholders — in
-                // ÿ92ÿ10ÿ93ÿ the closing delimiter of token 92,
-                // the literal text "10", and the opening delimiter of token
-                // 93 look like empty-Raw placeholder 10. Deleting that false
-                // overlap welded the neighbors into the nonexistent token
-                // 9293. preg_replace_callback consumes real placeholders
-                // left-to-right, so an overlap beginning inside another
-                // placeholder is never eligible.
-                $source = preg_replace_callback(
-                    '/\xFF(\d+)\xFF/',
-                    function ($m) use ($emptyRawIds) {
-                        return isset($emptyRawIds[(int)$m[1]]) ? '' : $m[0];
-                    },
-                    $source
+                // token boundaries (left-to-right) so adjacent placeholders
+                // cannot weld across literal digits.
+                $source = Text_Wiki_Internal_TokenStream::stripPlaceholderIds(
+                    $source,
+                    $emptyRawIds,
+                    $delim
                 );
             }
         }
@@ -159,28 +152,18 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // Span/Size and the paired inline markers, and repeats it because a
         // space leaving an inner span can be exposed immediately inside an
         // outer strong/emphasis scope and must propagate outward as well.
-        $edgeInlineRules = array(
-            'Colortext' => true, 'Span' => true, 'Size' => true,
-            'Anchor' => true, 'Strong' => true, 'Emphasis' => true, 'Underline' => true,
-            'Strikethrough' => true, 'Tt' => true,
-            'Superscript' => true, 'Subscript' => true,
-        );
         for ($edgePass = 0; $edgePass < 8; $edgePass++) {
             $beforeEdgePass = $source;
             foreach ($this->wiki->tokens as $tid => $tok) {
-                if (! is_array($tok) || ! isset($edgeInlineRules[$tok[0]])) {
+                if (! is_array($tok)
+                    || ! Text_Wiki_Internal_TokenTraits::isEdgeSpaceHoistRule($tok[0])) {
                     continue;
                 }
-                $literal = $delim . $tid . $delim;
+                $literal = Text_Wiki_Internal_TokenStream::placeholder($tid, $delim);
                 $pattern = preg_quote($literal, '/');
-                $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
-                if ($type === 'start') {
-                    if ($tok[0] !== 'Anchor' || !empty($tok[1]['edge_lead'])) {
-                        $source = preg_replace('/' . $pattern . ' /', ' ' . $literal, $source);
-                    }
-                } elseif ($type === 'end'
-                    && $tok[0] !== 'Anchor'
-                    && empty($tok[1]['preserve_trailing_edge'])) {
+                if (Text_Wiki_Internal_TokenTraits::shouldHoistLeadingEdgeSpace($tok)) {
+                    $source = preg_replace('/' . $pattern . ' /', ' ' . $literal, $source);
+                } elseif (Text_Wiki_Internal_TokenTraits::shouldEjectTrailingEdgeSpace($tok)) {
                     $source = preg_replace('/ ' . $pattern . '/', $literal . ' ', $source);
                 }
             }
@@ -202,7 +185,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             if (! is_array($tok)) {
                 continue;
             }
-            $literal = $delim . $tid . $delim;
+            $literal = Text_Wiki_Internal_TokenStream::placeholder($tid, $delim);
             $pattern = preg_quote($literal, '/');
             if ($tok[0] === 'Newline') {
                 $source = preg_replace('/' . $pattern . ' +/', $literal, $source);
@@ -217,7 +200,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             if ($tok[0] !== 'Paragraph') {
                 continue;
             }
-            $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
+            $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
             if ($type === 'start') {
                 $source = preg_replace('/' . $pattern . ' +/', $literal, $source);
             } elseif ($type === 'end') {
@@ -281,11 +264,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     $ok = false;
                     break;
                 }
-                $opts = isset($inner[1]) && is_array($inner[1]) ? $inner[1] : array();
-                if ((($inner[0] === 'Size' || $inner[0] === 'Span')
-                        && isset($opts['type']) && $opts['type'] === 'empty')
-                    || ($inner[0] === 'Raw' && !empty($opts['angle'])
-                        && isset($opts['text']) && $opts['text'] === '')) {
+                if (Text_Wiki_Internal_TokenTraits::isEmptyInlineAtomToken($inner)) {
                     $hasEmptyInline = true;
                 } else {
                     $ok = false;
@@ -303,32 +282,11 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         if (!$found) {
             return $source;
         }
-        $parts = array();
-        for ($i = 0; $i < $count; $i++) {
-            if (isset($remove[$i])) {
-                continue;
-            }
-            if (isset($segments[$i]['text'])) {
-                $parts[] = $segments[$i]['text'];
-            } else {
-                $parts[] = "\xFF" . $segments[$i]['token'] . "\xFF";
-            }
-        }
-        return implode('', $parts);
+        return Text_Wiki_Internal_TokenStream::joinSegments($segments, $remove, $this->wiki->delim);
     }
 
     protected function splitResidualSegments($source) {
-        $parts = preg_split('/\xFF(\d+)\xFF/', $source, -1, PREG_SPLIT_DELIM_CAPTURE);
-        $segments = array();
-        $count = count($parts);
-        for ($i = 0; $i < $count; $i++) {
-            if ($i % 2 === 1) {
-                $segments[] = array('token' => (int)$parts[$i]);
-            } elseif ($parts[$i] !== '') {
-                $segments[] = array('text' => $parts[$i]);
-            }
-        }
-        return $segments;
+        return Text_Wiki_Internal_TokenStream::splitSegments($source, $this->wiki->delim);
     }
 
     /**
@@ -338,36 +296,14 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * guess that every unpaired or unfamiliar token is invisible.
      */
     protected function isDirectInvisibleResidualToken($tid) {
-        if (!isset($this->wiki->tokens[$tid]) || !is_array($this->wiki->tokens[$tid])) {
+        if (!isset($this->wiki->tokens[$tid])) {
             return false;
         }
-        $tok = $this->wiki->tokens[$tid];
-        $opts = isset($tok[1]) && is_array($tok[1]) ? $tok[1] : array();
-        if ($tok[0] === 'Comment') {
-            return true;
-        }
-        if ($tok[0] === 'Raw' && isset($opts['text']) && $opts['text'] === '') {
-            return true;
-        }
-        if ($tok[0] === 'Div' && !empty($opts['vanished'])) {
-            return true;
-        }
-        if (($tok[0] === 'Span' || $tok[0] === 'Size')
-            && isset($opts['type']) && $opts['type'] === 'empty') {
-            return true;
-        }
-        if ($tok[0] === 'Paragraph' && !empty($opts['divalign_shell'])) {
-            return true;
-        }
-        return false;
+        return Text_Wiki_Internal_TokenTraits::isDirectInvisibleToken($this->wiki->tokens[$tid]);
     }
 
     protected function residualToken($segments, $index) {
-        if (!isset($segments[$index]['token'])) {
-            return null;
-        }
-        $tid = $segments[$index]['token'];
-        return isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+        return Text_Wiki_Internal_TokenStream::tokenAt($segments, $index, $this->wiki->tokens);
     }
 
     /**
@@ -380,37 +316,20 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * crossing as a new empty pair.
      */
     protected function residualPairEnd($segments, $startIndex, $limitIndex) {
-        if (!isset($segments[$startIndex]['token'])) {
-            return null;
-        }
-        $startTid = $segments[$startIndex]['token'];
-        $startTok = $this->residualToken($segments, $startIndex);
-        if ($startTok === null) {
-            return null;
-        }
-        for ($i = $startIndex + 1; $i <= $limitIndex; $i++) {
-            if (!isset($segments[$i]['token']) || $segments[$i]['token'] !== $startTid + 1) {
-                continue;
-            }
-            $tok = $this->residualToken($segments, $i);
-            if ($tok !== null && $tok[0] === $startTok[0]
-                && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
-                return $i;
-            }
-            return null;
-        }
-        return null;
+        return Text_Wiki_Internal_TokenStream::findOwnedPairEnd(
+            $segments,
+            $startIndex,
+            $limitIndex,
+            $this->wiki->tokens
+        );
     }
 
     protected function invisibleDivContainer($tok) {
-        return is_array($tok) && isset($tok[1])
-            && isset($tok[1]['args']) && $tok[1]['args'] === array()
-            && empty($tok[1]['scored']);
+        return Text_Wiki_Internal_TokenTraits::isInvisibleDivContainer($tok);
     }
 
     protected function invisibleSpanContainer($tok) {
-        return is_array($tok) && isset($tok[1])
-            && isset($tok[1]['args']) && $tok[1]['args'] === array();
+        return Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok);
     }
 
     /**
@@ -551,18 +470,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     $this->wiki->tokens[$tid][1]['vanished'] = true;
                 }
             }
-            $parts = array();
-            for ($i = 0; $i < $count; $i++) {
-                if (isset($remove[$i])) {
-                    continue;
-                }
-                if (isset($segments[$i]['text'])) {
-                    $parts[] = $segments[$i]['text'];
-                } else {
-                    $parts[] = "\xFF" . $segments[$i]['token'] . "\xFF";
-                }
-            }
-            $newSource = implode('', $parts);
+            $newSource = Text_Wiki_Internal_TokenStream::joinSegments($segments, $remove, $this->wiki->delim);
             if ($newSource === $source) {
                 break;
             }
