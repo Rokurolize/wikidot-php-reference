@@ -320,7 +320,11 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
     protected function replaceScoredSpanEarly($matches) {
         $lead = $this->earlyRunHasBreak($matches[1])
             ? $this->earlyFilterLeadRun($matches[1]) : $matches[1];
-        $trail = $this->earlyRunHasBreak($matches[4])
+        // REFCORR97 (U1 p01a/b/c, p10): when horizontal whitespace follows
+        // `[[/span]]` before the line break, live preserves the line break
+        // (and paragraph/list terminator) rather than collapsing it.
+        $trailHasLeadSpace = (strlen($matches[4]) > 0 && ($matches[4][0] === ' ' || $matches[4][0] === "\t"));
+        $trail = (!$trailHasLeadSpace && $this->earlyRunHasBreak($matches[4]))
             ? $this->earlyFilterTrailRun($matches[4]) : $matches[4];
         $inner = trim($matches[3], "\r\n");
         $span = $this->process(array(

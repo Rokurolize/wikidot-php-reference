@@ -114,7 +114,17 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         // C1: append the anchor (and a /#/ hash-route suffix) in BOTH the
         // existing and new-page branches. The inherited Wikilink renderer
         // dropped the anchor in the new-page branch; live and ftml keep it.
-        $suffix = htmlspecialchars(trim($anchor), ENT_COMPAT, 'UTF-8') . htmlspecialchars(trim($extra), ENT_COMPAT, 'UTF-8');
+        // REFCORR97 (U1 p11): live percent-encodes non-ASCII bytes in local
+        // Freelink fragments (e.g. `[[[a#ä]]]` -> `/a#%C3%A4`).
+        $rawSuffix = htmlspecialchars(trim($anchor), ENT_COMPAT, 'UTF-8') . htmlspecialchars(trim($extra), ENT_COMPAT, 'UTF-8');
+        $suffix = preg_replace_callback('/[^\x00-\x7F]/', function ($m) {
+            $bytes = unpack('C*', $m[0]);
+            $out = '';
+            foreach ($bytes as $byte) {
+                $out .= '%' . strtoupper(str_pad(dechex($byte), 2, '0', STR_PAD_LEFT));
+            }
+            return $out;
+        }, $rawSuffix);
         $text = htmlspecialchars(trim($text), ENT_COMPAT, 'UTF-8');
         if ($nonbr) {
             $text = str_replace(' ', '&nbsp;', $text);

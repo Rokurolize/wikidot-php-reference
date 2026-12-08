@@ -68,15 +68,21 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($head !== '' && !preg_match('/^\s/', $head)) {
             return $matches[0];
         }
-        // REFCORR85: two adjacent plain [[table]] openers are not a nested
+        // REFCORR85 / REFCORR97 (#2617): two adjacent or horizontally-spaced
+        // plain [[table]] openers are not a nested
         // table. Live keeps the FIRST opener literal, opens the table on the
         // SECOND, parses its row/cell, closes on the first [[/table]] and
         // leaves the second closer literal.
-        if ($head === '' && strncasecmp(substr($body, 0, 9), '[[table]]', 9) === 0) {
+        if ($head === '' && preg_match('/^[ \t]*\[\[table\]\]/i', $body)) {
             $closerLen = strlen('[[/table]]');
             $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
             $closer = substr($matches[0], -$closerLen);
-            return $opener . $this->_scanTableadv($body) . $closer;
+            $trimmedBody = ltrim($body, " \t");
+            $inner = $this->_scanTableadv($trimmedBody);
+            if ($trimmedBody !== $body && $inner !== $trimmedBody) {
+                return $opener . "\n\n" . $inner . "\n\n" . $closer;
+            }
+            return $opener . $inner . $closer;
         }
         // REFCORR27 C1: comments are invisible to the advanced-table grammar.
         // Comment leaves an opaque empty token behind when the comment was the
@@ -491,9 +497,11 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if (stripos($src, '[[/table]]', $bodyStart) === false) {
             return $memo[$bk] = false;
         }
-        // REFCORR85: an attributeless opener whose body begins with an
-        // adjacent (zero-byte gap) plain [[table]] is not a table.
-        if ($om[1] === '' && strncasecmp(substr($src, $bodyStart, 9), '[[table]]', 9) === 0) {
+        // REFCORR85 / REFCORR97 (#2617): an attributeless opener whose body
+        // begins with an adjacent or horizontally-spaced plain [[table]] is
+        // not a table, allowing the inner [[table]]...[[/table]] to parse.
+        $afterSpaces = ltrim(substr($src, $bodyStart), " \t");
+        if ($om[1] === '' && strncasecmp(substr($afterSpaces, 0, 9), '[[table]]', 9) === 0) {
             return $memo[$bk] = false;
         }
         $c = $this->_tableadvBody($src, $bodyStart, $memo, $bodyStart);
