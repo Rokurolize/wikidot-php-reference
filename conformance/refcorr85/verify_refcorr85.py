@@ -73,10 +73,13 @@ def baseline_tree():
         shutil.copyfile(HERE / snap, base / rel)
     # REFCORR88 addendum: restore snapshot-107 Wiki.php in the baseline copy so
     # REFCORR88's $sawEmbedIframe purify trigger does not alter snapshot-107 replay.
-    proc = subprocess.run(['git', 'show', 'snapshot-107:text-wiki/Text/Wiki.php'],
-                          cwd=ROOT, capture_output=True)
-    if proc.returncode == 0:
-        (base / 'text-wiki/Text/Wiki.php').write_bytes(proc.stdout)
+    # REFCORR93 addendum: also restore snapshot-107 Heading.php so REFCORR93's
+    # empty-heading omission (#2396) does not alter snapshot-107 replay.
+    for extra_rel in ('text-wiki/Text/Wiki.php', 'text-wiki/Text/Wiki/Parse/Default/Heading.php'):
+        proc = subprocess.run(['git', 'show', f'snapshot-107:{extra_rel}'],
+                              cwd=ROOT, capture_output=True)
+        if proc.returncode == 0:
+            (base / extra_rel).write_bytes(proc.stdout)
     return tmp, base
 
 
@@ -119,7 +122,17 @@ def main():
         '2100-embed-iframe-quoted-edge-whitespace': '<p><iframe src="https://e.com" width="x" height="&nbsp;"></iframe></p>',
         'control-embed-nbsp': '<p><iframe src="https://e.com" height="&nbsp;"></iframe></p>',
     }
-    SUPERSEDED = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR88}
+    # REFCORR93 addendum: Rokurolize/ftml#2396 omits whitespace-only heading
+    # lines (+ , ++ , ++++++   ), bringing 1900-empty-toc-headings into exact
+    # agreement with its own captures.json live_html (4 <h1> elements rather
+    # than 5); Rokurolize/ftml#2399 strips spurious trailing <br /><br /> on
+    # [[li]] trailing blank lines in 1900-list-heading-anchor-cross. Keep
+    # expected.json and after-render.jsonl untouched as snapshot-108 provenance.
+    SUPERSEDED_REFCORR93 = {
+        '1900-empty-toc-headings': '\n<h1 id="toc0"></h1>\n\n<h1 id="toc1"></h1>\n\n<h1 id="toc2"></h1>\n\n<h1 id="toc3"></h1>',
+        '1900-list-heading-anchor-cross': '<div>\n<ul>\n<li>x<br />\n<a href="http://example.org"></a>\n<p><a href="http://example.org"></a></p>\n<h1 id="toc0"><a href="http://example.org"><span>h</span></a></h1>\n<p><a href="http://example.org"></a></p>\n</li>\n</ul>\n<br />\n[[/div]]',
+    }
+    SUPERSEDED = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR93}
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED.get(cid, want)]
 

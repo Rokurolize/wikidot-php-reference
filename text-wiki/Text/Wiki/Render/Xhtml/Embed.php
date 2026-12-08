@@ -77,7 +77,10 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                 // and a word boundary that excludes '-' keeps data-src out;
                 // a real script-scheme src still renders empty (se02/se06).
                 if (preg_match("/(?<![a-zA-Z0-9_-])src\s*=\s*([\"'])([^\"']*)\\1/i", $content, $sm)) {
-                    $srcScheme = strtolower(trim($sm[2]));
+                    // REFCORR93 (#2401): live Wikidot decodes HTML character references
+                    // in iframe src before checking javascript:/vbscript: schemes.
+                    $decodedSrc = html_entity_decode($sm[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $srcScheme = strtolower(trim($decodedSrc));
                     if (strpos($srcScheme, 'javascript:') === 0 || strpos($srcScheme, 'vbscript:') === 0) {
                         return '';
                     }

@@ -128,6 +128,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 continue;
             }
 
+            // REFCORR93 (#2398): on live Wikidot, invalid-name [[# ...]] is not
+            // claimed by Anchor before Deflist; on a definition-list line (`: ...`),
+            // keep an interior ` : ` separator visible so Deflist splits <dt>/<dd>.
+            $lineBreak = strrpos(substr($source, 0, $fullStart), "\n");
+            $lineStart = ($lineBreak === false) ? 0 : $lineBreak + 1;
+            if (substr($source, $lineStart, 2) === ': ' && strpos($name, ' : ') !== false) {
+                $out .= $m[0][0];
+                $cursor = $fullStart + $fullLen;
+                continue;
+            }
+
             // Invalid characters in [[# ...]]: if closed by ']]]' and not preceded
             // by '[', leave literal (so Url does not partially consume it).
             $precededByBracket = ($fullStart > 0 && $source[$fullStart - 1] === '[');
@@ -328,7 +339,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             if ($trailSpace) {
                 $nextChar = ($nextPos < $srcLen) ? $source[$nextPos] : '';
                 if ($nextChar !== '' && $nextChar !== "\n" && $nextChar !== ' ' && $nextChar !== "\t") {
-                    $suffix = ' ';
+                    // REFCORR93 (#2400): do not hoist a trailing space outside [[/a]]
+                    // immediately before a closing inline delimiter (** // __ --),
+                    // which would break the enclosing inline emphasis on live.
+                    $nextTwo = substr($source, $nextPos, 2);
+                    $lineBreak = strrpos($out, "\n");
+                    $linePrefix = ($lineBreak === false) ? $out : substr($out, $lineBreak + 1);
+                    $closesInline = in_array($nextTwo, array('**', '//', '__', '--'), true)
+                        && strpos($linePrefix, $nextTwo) !== false;
+                    if (!$closesInline) {
+                        $suffix = ' ';
+                    }
                 }
             }
 
