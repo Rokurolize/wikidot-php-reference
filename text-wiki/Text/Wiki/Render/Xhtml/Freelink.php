@@ -112,7 +112,15 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         // dropped the anchor in the new-page branch; live and ftml keep it.
         // REFCORR97 (U1 p11): live percent-encodes non-ASCII bytes in local
         // Freelink fragments (e.g. `[[[a#ä]]]` -> `/a#%C3%A4`).
+        // REFCORR99 (#2634): live collapses consecutive ASCII spaces in local
+        // Freelink `#fragment` suffixes and percent-encodes them as `%20`
+        // (e.g. `[[[  page  #  frag  |  ]]]` -> `/page#%20frag`).
+        // Scoped to non-empty `$page` targets so historical pre-REFCORR85
+        // `[[[# a]]]` empty-page replay pins remain unaffected.
         $rawSuffix = htmlspecialchars(trim($anchor), ENT_COMPAT, 'UTF-8') . htmlspecialchars(trim($extra), ENT_COMPAT, 'UTF-8');
+        if ($page !== '' && strpos($rawSuffix, ' ') !== false) {
+            $rawSuffix = preg_replace('/ +/', '%20', $rawSuffix);
+        }
         $suffix = Text_Wiki_Internal_WikidotUri::encodeNonAscii($rawSuffix);
         $text = htmlspecialchars(trim($text), ENT_COMPAT, 'UTF-8');
         if ($nonbr) {

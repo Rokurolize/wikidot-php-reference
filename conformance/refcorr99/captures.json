@@ -1,0 +1,30 @@
+{
+  "provenance": {
+    "round": "REFCORR99",
+    "live_access_in_this_round": false,
+    "sources": [
+      "/tmp/y-wave/y8/live-batch.json",
+      "/tmp/y-wave/y7/live-batch.json"
+    ]
+  },
+  "cases": {
+    "y8-p01-url-descr-backslash": {
+      "issue": "Rokurolize/ftml#2633",
+      "pin": "y8-links-media-mod-20261208-210954-03fc15d6::p01_url_descr_backslash_star (rev 1548886160)",
+      "match_mode": "norm",
+      "source": "[*http://example.com/a\\b\\c star-bs]\n\n[http://example.com/a\\b\\c plain-bs]\n\nhttp://example.com/a\\b\\c",
+      "source_sha256": "d00e44d1c000d703018e20c1d88eecaa985a4de29b29931cf3c0c38debec25ec",
+      "live_html": "<p><a href=\"http://example.com/a/b/c\" target=\"_blank\">star-bs</a></p>\n<p><a href=\"http://example.com/a/b/c\">plain-bs</a></p>\n<p><a href=\"http://example.com/a/b/c\">http://example.com/a\\b\\c</a></p>",
+      "live_html_sha256": "9293166f7cce13edc4e8859cc03011b1ece923c25b5c0c8a217491ead9910acf"
+    },
+    "y8-p09-freelink-whitespace-frag": {
+      "issue": "Rokurolize/ftml#2634",
+      "pin": "y8-links-media-mod-20261208-210954-03fc15d6::p09_freelink_pipe_whitespace_frag (rev 1548886160)",
+      "match_mode": "norm",
+      "source": "[[[page#frag | a | b | c]]]\n\n[[[  page  #  frag  |  ]]]\n\n[[[*page_star#123|Star]]]",
+      "source_sha256": "c8787c8083cb792e9928691c92cd709f5eebf734f8e0c8785c87f1d90e1643b7",
+      "live_html": "<p><a class=\"newpage\" href=\"/page#frag\">a | b | c</a></p>\n<p><a class=\"newpage\" href=\"/page#%20frag\">page</a></p>\n<p><a class=\"newpage\" href=\"/page-star#123\">Star</a></p>",
+      "live_html_sha256": "9eea3ce0f14d0e51ecb786487e6bfcbcbeb025b77c97a50ddd3da5e6e4dc26c4"
+    }
+  }
+}

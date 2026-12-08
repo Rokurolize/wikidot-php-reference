@@ -1,0 +1,9 @@
+{
+  "y8-p01-url-descr-backslash": "<p><a href=\"http://example.com/a/b/c\" target=\"_blank\">star-bs</a></p>\n\n<p><a href=\"http://example.com/a/b/c\">plain-bs</a></p>\n\n<p><a href=\"http://example.com/a/b/c\">http://example.com/a\\b\\c</a></p>",
+  "y8-p09-freelink-whitespace-frag": "<p><a class=\"newpage\" href=\"/page#frag\">a | b | c</a></p>\n\n<p><a class=\"newpage\" href=\"/page#%20frag\">page</a></p>\n\n<p><a class=\"newpage\" href=\"/page-star#123\">Star</a></p>",
+  "var-freelink-multi-space-mid-frag": "<p><a class=\"newpage\" href=\"/page#foo%20bar\">Label</a></p>",
+  "ctrl-url-inline-backslash": "<p><a href=\"http://example.com/a/b/c\">http://example.com/a\\b\\c</a></p>",
+  "ctrl-url-descr-plain": "<p><a href=\"https://example.com/a/b/c\" target=\"_blank\">star</a></p>\n\n<p><a href=\"https://example.com/a/b/c\">plain</a></p>",
+  "ctrl-freelink-nonascii-frag": "<p><a class=\"newpage\" href=\"/a#%C3%A4\">a</a></p>",
+  "ctrl-freelink-plain-frag": "<p><a class=\"newpage\" href=\"/page#frag\">a | b | c</a></p>"
+}
