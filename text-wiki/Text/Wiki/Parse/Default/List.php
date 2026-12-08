@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . '/../../Internal/TokenTraits.php';
+require_once __DIR__ . '/../../Internal/TokenStream.php';
+
 /**
 *
 * Parses for bulleted and numbered lists.
@@ -260,11 +263,12 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
             $self = $this;
             $this->wiki->source = preg_replace_callback(
                 '/(\n[ ]*[*#] [^\n]*\n)((?:' . $d . '\d+' . $d . '\n)+)(?=[ ]*[*#] )/s',
-                function ($m) use ($self, $d) {
-                    if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $m[2], $tids)) {
-                        foreach ($tids[1] as $tid) {
-                            $tok = isset($self->wiki->tokens[(int)$tid]) ? $self->wiki->tokens[(int)$tid] : null;
-                            if ($tok === null || $tok[0] !== 'Comment') {
+                function ($m) use ($self, $delim) {
+                    $tids = Text_Wiki_Internal_TokenStream::findAllIds($m[2], $delim);
+                    if (!empty($tids)) {
+                        foreach ($tids as $tid) {
+                            $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
+                            if (!Text_Wiki_Internal_TokenTraits::isCommentToken($tok)) {
                                 return $m[0];
                             }
                         }
@@ -370,22 +374,19 @@ $2$3[[/li]]
             // iterations (a none-item's body is never rescanned for
             // lists on live).
             $noneSpans = array();
-            $delimEsc = preg_quote($this->wiki->delim, '/');
-            if (preg_match_all('/' . $delimEsc . '(\\d+)' . $delimEsc . '/', $source, $tm2, PREG_OFFSET_CAPTURE)) {
-                $openNone = null;
-                foreach ($tm2[0] as $idx2 => $whole2) {
-                    $tok2 = isset($this->wiki->tokens[(int)$tm2[1][$idx2][0]])
-                        ? $this->wiki->tokens[(int)$tm2[1][$idx2][0]] : null;
-                    if ($tok2 === null || $tok2[0] !== $this->rule) {
-                        continue;
-                    }
-                    $ty2 = isset($tok2[1]['type']) ? $tok2[1]['type'] : '';
-                    if ($ty2 === 'explicit_none_item_start') {
-                        $openNone = $whole2[1] + strlen($whole2[0]);
-                    } elseif ($ty2 === 'explicit_none_item_end' && $openNone !== null) {
-                        $noneSpans[] = array($openNone, $whole2[1]);
-                        $openNone = null;
-                    }
+            $openNone = null;
+            foreach (Text_Wiki_Internal_TokenStream::findAll($source, $this->wiki->delim) as $tm2) {
+                $tok2 = isset($this->wiki->tokens[$tm2['id']])
+                    ? $this->wiki->tokens[$tm2['id']] : null;
+                if ($tok2 === null || $tok2[0] !== $this->rule) {
+                    continue;
+                }
+                $ty2 = Text_Wiki_Internal_TokenTraits::tokenType($tok2);
+                if ($ty2 === 'explicit_none_item_start') {
+                    $openNone = $tm2['offset'] + $tm2['length'];
+                } elseif ($ty2 === 'explicit_none_item_end' && $openNone !== null) {
+                    $noneSpans[] = array($openNone, $tm2['offset']);
+                    $openNone = null;
                 }
             }
 
@@ -558,18 +559,20 @@ $2$3[[/li]]
                 // REFCORR10 general rule: a nested list in a raw-case opener's
                 // body supplies following content, so the outer list closes
                 // even when its own would-be closer is the last non-space text.
-                $hasNestedListTok = false;
-                $d = preg_quote($this->wiki->delim, '/');
-                if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $body, $tmTok)) {
-                    foreach ($tmTok[1] as $tokKey) {
-                        $tk = isset($this->wiki->tokens[(int)$tokKey]) ? $this->wiki->tokens[(int)$tokKey] : null;
-                        if ($tk !== null && $tk[0] === $this->rule && isset($tk[1]['type'])
-                            && in_array($tk[1]['type'], array('explicit_list_start', 'bullet_list_start', 'number_list_start'), true)) {
-                            $hasNestedListTok = true;
-                            break;
-                        }
-                    }
-                }
+                $ruleName = $this->rule;
+                $hasNestedListTok = Text_Wiki_Internal_TokenStream::anyToken(
+                    $body,
+                    $this->wiki->tokens,
+                    function ($tk) use ($ruleName) {
+                        return $tk[0] === $ruleName
+                            && in_array(
+                                Text_Wiki_Internal_TokenTraits::tokenType($tk),
+                                Text_Wiki_Internal_TokenTraits::LIST_START_TYPES,
+                                true
+                            );
+                    },
+                    $this->wiki->delim
+                );
                 if ($unclosed7 && (preg_match('/\[\[(?:ul|ol)(?:_)?(?:\s+[^\]]*)?\]\]/i', $body)
                         || $hasNestedListTok)) {
                     $unclosed7 = false;
@@ -627,15 +630,12 @@ $2$3[[/li]]
                 $insideAll12 = $tail12;
                 $afterList12 = '';
                 $hoistPos12 = null;
-                $delim12 = preg_quote($this->wiki->delim, '/');
-                if (preg_match_all('/' . $delim12 . '(\d+)' . $delim12 . '/', $tail12, $pm12, PREG_OFFSET_CAPTURE)) {
-                    foreach ($pm12[1] as $pi => $tokId12) {
-                        $tk12 = isset($this->wiki->tokens[(int)$tokId12[0]])
-                            ? $this->wiki->tokens[(int)$tokId12[0]] : null;
-                        if ($tk12 !== null && isset($tk12[0]) && $tk12[0] === 'Footnoteblock') {
-                            $hoistPos12 = $pm12[0][$pi][1];
-                            break;
-                        }
+                foreach (Text_Wiki_Internal_TokenStream::findAll($tail12, $this->wiki->delim) as $pm12) {
+                    $tk12 = isset($this->wiki->tokens[$pm12['id']])
+                        ? $this->wiki->tokens[$pm12['id']] : null;
+                    if ($tk12 !== null && isset($tk12[0]) && $tk12[0] === 'Footnoteblock') {
+                        $hoistPos12 = $pm12['offset'];
+                        break;
                     }
                 }
                 if ($hoistPos12 === null) {
@@ -1211,7 +1211,6 @@ $2$3[[/li]]
     protected function splitExplicitItemSegments($body)
     {
         $delim = $this->wiki->delim;
-        $quoted = preg_quote($delim, '/');
         $parts = array();
         $start = 0;
         $depth = 0;
@@ -1219,23 +1218,24 @@ $2$3[[/li]]
         $pos = 0;
         while ($pos < $len) {
             if ($body[$pos] === $delim) {
-                $end = strpos($body, $delim, $pos + 1);
-                if ($end !== false) {
-                    $id = substr($body, $pos + 1, $end - $pos - 1);
-                    if (preg_match('/^\d+$/', $id) && isset($this->wiki->tokens[(int)$id])) {
-                        $tok = $this->wiki->tokens[(int)$id];
-                        $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
-                        if (in_array($tok[0], array(
-                            'Blockquote', 'Center', 'Collapsible', 'Deflist', 'Div', 'Divalign',
-                            'Gallery', 'Heading', 'Note', 'Table', 'Tableadv', 'Toc'
-                        ), true)) {
-                            if ($type === 'start' || substr($type, -6) === '_start') {
+                $parsed = Text_Wiki_Internal_TokenStream::placeholderAt($body, $pos, $delim);
+                if ($parsed !== null) {
+                    if (isset($this->wiki->tokens[$parsed[0]])) {
+                        $tok = $this->wiki->tokens[$parsed[0]];
+                        $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
+                        if (Text_Wiki_Internal_TokenTraits::isExplicitListBlockRule($tok)) {
+                            if (Text_Wiki_Internal_TokenTraits::isStartType($type)) {
                                 $depth++;
-                            } elseif (($type === 'end' || substr($type, -4) === '_end') && $depth > 0) {
+                            } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type) && $depth > 0) {
                                 $depth--;
                             }
                         }
                     }
+                    $pos += $parsed[1];
+                    continue;
+                }
+                $end = strpos($body, $delim, $pos + 1);
+                if ($end !== false) {
                     $pos = $end + 1;
                     continue;
                 }
@@ -1255,17 +1255,15 @@ $2$3[[/li]]
 
     protected function explicitSegmentStartsWithBlock($segment)
     {
-        $delim = preg_quote($this->wiki->delim, '/');
-        if (!preg_match('/^\s*' . $delim . '(\d+)' . $delim . '/', $segment, $m)) {
+        $trimmed = ltrim($segment, " \t\n\r\f\v");
+        $id = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($trimmed, $this->wiki->delim);
+        if ($id === null) {
             return false;
         }
-        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-        return $tok !== null && isset($tok[1]['type'])
-            && ($tok[1]['type'] === 'start' || substr($tok[1]['type'], -6) === '_start')
-            && in_array($tok[0], array(
-                'Blockquote', 'Center', 'Collapsible', 'Deflist', 'Div', 'Divalign',
-                'Gallery', 'Heading', 'Note', 'Table', 'Tableadv', 'Toc'
-            ), true);
+        $tok = isset($this->wiki->tokens[$id]) ? $this->wiki->tokens[$id] : null;
+        return $tok !== null
+            && Text_Wiki_Internal_TokenTraits::isStartType(Text_Wiki_Internal_TokenTraits::tokenType($tok))
+            && Text_Wiki_Internal_TokenTraits::isExplicitListBlockRule($tok);
     }
 
     protected function explicitBodyEndsWithBlock($body)
@@ -1280,14 +1278,7 @@ $2$3[[/li]]
             return false;
         }
         $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-        return $tok !== null && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
-            // REFCORR94 (#2456): on live Wikidot, [[note]], [[=]] (Divalign),
-            // and [[collapsible]] as final children of [[li]] still emit a
-            // trailing <br /> inside <li> before </li>.
-            && in_array($tok[0], array(
-                'Blockquote', 'Center', 'Deflist',
-                'Gallery', 'Heading', 'Table', 'Tableadv', 'Toc'
-            ), true);
+        return Text_Wiki_Internal_TokenTraits::isExplicitListCloserToken($tok);
     }
 
     /**
@@ -1295,18 +1286,17 @@ $2$3[[/li]]
      */
     protected function maskNativeListsInBody($body, &$nativeMap, &$nativeCounter)
     {
-        $delim = $this->wiki->delim;
-        $d = preg_quote($delim, '/');
-        if (!preg_match_all('/' . $d . '(\d+)' . $d . '/', $body, $tms, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        $tms = Text_Wiki_Internal_TokenStream::findAll($body, $this->wiki->delim);
+        if (empty($tms)) {
             return $body;
         }
 
         $spans = array();
         $openStart = null;
         foreach ($tms as $tm) {
-            $key = (int)$tm[1][0];
-            $pos = $tm[0][1];
-            $len = strlen($tm[0][0]);
+            $key = $tm['id'];
+            $pos = $tm['offset'];
+            $len = $tm['length'];
             if (!isset($this->wiki->tokens[$key]) || $this->wiki->tokens[$key][0] !== $this->rule) {
                 continue;
             }
@@ -1399,21 +1389,19 @@ $2$3[[/li]]
             // REFCORR87/#2184 bare final run).
             $insideDiv = false;
             $beforeSpan = substr($source, 0, $sPos);
-            if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $beforeSpan, $dm)) {
-                $divDepth = 0;
-                foreach ($dm[1] as $did) {
-                    $dtok = isset($this->wiki->tokens[(int)$did]) ? $this->wiki->tokens[(int)$did] : null;
-                    if ($dtok !== null && $dtok[0] === 'Div') {
-                        $dtype = isset($dtok[1]['type']) ? $dtok[1]['type'] : '';
-                        if ($dtype === 'start') {
-                            $divDepth++;
-                        } elseif ($dtype === 'end' && $divDepth > 0) {
-                            $divDepth--;
-                        }
+            $divDepth = 0;
+            foreach (Text_Wiki_Internal_TokenStream::findAllIds($beforeSpan, $delim) as $did) {
+                $dtok = isset($this->wiki->tokens[$did]) ? $this->wiki->tokens[$did] : null;
+                if ($dtok !== null && $dtok[0] === 'Div') {
+                    $dtype = Text_Wiki_Internal_TokenTraits::tokenType($dtok);
+                    if ($dtype === 'start') {
+                        $divDepth++;
+                    } elseif ($dtype === 'end' && $divDepth > 0) {
+                        $divDepth--;
                     }
                 }
-                $insideDiv = ($divDepth > 0);
             }
+            $insideDiv = ($divDepth > 0);
             if ($insideDiv) {
                 $innerStart = $sPos + strlen($sTok);
                 $innerSpan = substr($source, $innerStart, $ePos - $innerStart);
@@ -1463,15 +1451,17 @@ $2$3[[/li]]
                     $insideCell = ($openCells > $closeCells);
                     $restAfter = substr($source, $afterEnd);
                     $closesBq = false;
-                    if (preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $restAfter, $_bqm)
-                        && preg_match_all('/' . $d . '(\d+)' . $d . '/', $_bqm[1], $_bqIds)) {
-                        $closesBq = true;
-                        foreach ($_bqIds[1] as $_bqId) {
-                            $_bqTok = isset($this->wiki->tokens[(int)$_bqId]) ? $this->wiki->tokens[(int)$_bqId] : null;
-                            if ($_bqTok === null || $_bqTok[0] !== 'Blockquote'
-                                || !isset($_bqTok[1]['type']) || $_bqTok[1]['type'] !== 'end') {
-                                $closesBq = false;
-                                break;
+                    if (preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $restAfter, $_bqm)) {
+                        $_bqIds = Text_Wiki_Internal_TokenStream::findAllIds($_bqm[1], $delim);
+                        if (!empty($_bqIds)) {
+                            $closesBq = true;
+                            foreach ($_bqIds as $_bqId) {
+                                $_bqTok = isset($this->wiki->tokens[$_bqId]) ? $this->wiki->tokens[$_bqId] : null;
+                                if ($_bqTok === null || $_bqTok[0] !== 'Blockquote'
+                                    || Text_Wiki_Internal_TokenTraits::tokenType($_bqTok) !== 'end') {
+                                    $closesBq = false;
+                                    break;
+                                }
                             }
                         }
                     }
@@ -1480,16 +1470,17 @@ $2$3[[/li]]
                         $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl', 'inline_list_lead' => true));
                         $brKey = $this->extractTokenKey($brTok);
                         $listSegment = substr($source, $sPos, $ePos - $sPos);
-                        if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $listSegment, $lm)) {
-                            foreach ($lm[1] as $listTid) {
-                                $listTok = isset($this->wiki->tokens[(int)$listTid])
-                                    ? $this->wiki->tokens[(int)$listTid] : null;
-                                if ($listTok !== null && $listTok[0] === 'Blockquote'
-                                    && isset($listTok[1]['type']) && $listTok[1]['type'] === 'start') {
-                                    $this->wiki->tokens[$brKey][1]['quote_list_lead'] = true;
-                                    break;
-                                }
-                            }
+                        $hasQuoteStart = Text_Wiki_Internal_TokenStream::anyToken(
+                            $listSegment,
+                            $this->wiki->tokens,
+                            function ($listTok) {
+                                return $listTok[0] === 'Blockquote'
+                                    && Text_Wiki_Internal_TokenTraits::tokenType($listTok) === 'start';
+                            },
+                            $delim
+                        );
+                        if ($hasQuoteStart) {
+                            $this->wiki->tokens[$brKey][1]['quote_list_lead'] = true;
                         }
                         $source = substr($source, 0, $sPos - 1) . $brTok . "\n\n" . substr($source, $sPos);
                         $delta = strlen($brTok) + 1;
@@ -1534,12 +1525,13 @@ $2$3[[/li]]
             // REFCORR95 (#2504): handle nested >> [[ul]] closing multiple
             // consecutive Blockquote end tokens before EOF.
             if (preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $rest, $bqm)) {
-                if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $bqm[1], $bqIds)) {
+                $bqIds = Text_Wiki_Internal_TokenStream::findAllIds($bqm[1], $delim);
+                if (!empty($bqIds)) {
                     $allBqEnd = true;
-                    foreach ($bqIds[1] as $bqId) {
-                        $bqTok = isset($this->wiki->tokens[(int)$bqId]) ? $this->wiki->tokens[(int)$bqId] : null;
+                    foreach ($bqIds as $bqId) {
+                        $bqTok = isset($this->wiki->tokens[$bqId]) ? $this->wiki->tokens[$bqId] : null;
                         if ($bqTok === null || $bqTok[0] !== 'Blockquote'
-                            || !isset($bqTok[1]['type']) || $bqTok[1]['type'] !== 'end') {
+                            || Text_Wiki_Internal_TokenTraits::tokenType($bqTok) !== 'end') {
                             $allBqEnd = false;
                             break;
                         }
