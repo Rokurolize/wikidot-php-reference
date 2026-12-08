@@ -1,0 +1,182 @@
+{"id": "f10-expr-lt-unary-plus", "output": "<p>syntax error near `&lt;+ 2`</p>"}
+{"id": "f10-expr-lt-unary-plus-nospace", "output": "<p>syntax error near `&lt;+2`</p>"}
+{"id": "f10-expr-lt-space-unary-plus", "output": "<p>syntax error near `&lt; +2`</p>"}
+{"id": "f10-expr-lt-unary-minus", "output": "<p>syntax error near `&lt;- 2`</p>"}
+{"id": "f10-expr-gt-unary-plus", "output": "<p>syntax error near `&gt;+ 2`</p>"}
+{"id": "f10-expr-eq-unary-plus", "output": "<p>syntax error near `==+ 2`</p>"}
+{"id": "f10-expr-le-unary-plus", "output": "<p>syntax error near `&lt;=+ 2`</p>"}
+{"id": "f10-expr-trailing-gt", "output": "<p>syntax error near `&gt;`</p>"}
+{"id": "f10-expr-trailing-lt", "output": "<p>syntax error near `&lt;`</p>"}
+{"id": "f10-expr-trailing-eq", "output": "<p>syntax error near `==`</p>"}
+{"id": "f10-expr-trailing-ne", "output": "<p>syntax error near `!=`</p>"}
+{"id": "f10-expr-trailing-ge", "output": "<p>syntax error near `&gt;=`</p>"}
+{"id": "f10-expr-trailing-le", "output": "<p>syntax error near `&lt;=`</p>"}
+{"id": "f10-expr-trailing-plus", "output": "<p>syntax error</p>"}
+{"id": "f10-expr-basic-lt-control", "output": "<p>syntax error near `&lt; 2`</p>"}
+{"id": "f10-expr-unary-plus-control", "output": "<p>2</p>"}
+{"id": "f10-expr-add-unary-plus", "output": "<p>3</p>"}
+{"id": "f10-expr-paren-lt-unary-plus", "output": "<p>syntax error near `&lt; (+ 2)`</p>"}
+{"id": "h9-tbl-adv-hcell-attrs", "output": "<table>\n<tr>\n<th id=\"u-hid\" class=\"hc\" scope=\"col\" colspan=\"2\" rowspan=\"1\" headers=\"h1\">H</th>\n</tr>\n</table>"}
+{"id": "h10-pre-if-false-3pipes", "output": "<p>c</p>"}
+{"id": "i1-c01-upper-ifexpr", "output": "<p>yes</p>"}
+{"id": "i1-c02-mixed-ifexpr", "output": "<p>yes</p>"}
+{"id": "i1-c03-tab-after-name", "output": "<p>yes</p>"}
+{"id": "i1-c04-newline-after-name", "output": "<p>[[#ifexpr<br />\n1 | yes | no]]</p>"}
+{"id": "i1-c05-no-space-after-name", "output": "<p>[<a href=\"#ifexpr1\">| yes | no</a>]</p>"}
+{"id": "i1-c06-multi-space-after-name", "output": "<p>yes</p>"}
+{"id": "i1-c07-space-before-hash", "output": "<p>[[ #ifexpr 1 | yes | no]]</p>"}
+{"id": "i1-c08-pipes-tight", "output": "<p>a</p>"}
+{"id": "i1-c09-pipes-spaced", "output": "<p>a</p>"}
+{"id": "i1-c10-pipes-mixed-left", "output": "<p>a</p>"}
+{"id": "i1-c11-pipes-mixed-right", "output": "<p>a</p>"}
+{"id": "i1-c12-no-false-true", "output": "<p>XaY</p>"}
+{"id": "i1-c13-no-false-false", "output": "<p>XY</p>"}
+{"id": "i1-c14-no-pipes-true", "output": "<p>XY</p>"}
+{"id": "i1-c15-no-pipes-false", "output": "<p>XY</p>"}
+{"id": "i1-c16-extra-pipes-false", "output": "<p>b</p>"}
+{"id": "i1-c17-extra-pipes-true", "output": "<p>a</p>"}
+{"id": "i1-c18-empty-true-branch", "output": "<p>XY</p>"}
+{"id": "i1-c19-empty-false-branch", "output": "<p>XY</p>"}
+{"id": "i1-c20-trim-spaces-true", "output": "<p>XaY</p>"}
+{"id": "i1-c21-trim-spaces-false", "output": "<p>XbY</p>"}
+{"id": "i1-c22-trim-tabs-true", "output": "<p>XaY</p>"}
+{"id": "i1-c23-trim-tabs-false", "output": "<p>XbY</p>"}
+{"id": "i1-c24-trim-newlines-true", "output": "<p>XaY</p>"}
+{"id": "i1-c25-multiline-cond", "output": "<p>yes</p>"}
+{"id": "i1-c26-multiline-pipes", "output": "<p>yes</p>"}
+{"id": "i1-c27-blankline-in-branch", "output": "<p>yes</p>"}
+{"id": "i1-c28-comment-in-cond", "output": "<p>yes</p>"}
+{"id": "i1-c29-comment-in-branch", "output": "<p>ab</p>"}
+{"id": "i1-c30-comment-hides-pipe", "output": "<p>yes</p>"}
+{"id": "i1-c31-line-cont-in-ifexpr", "output": "<p>syntax error near `_`</p>"}
+{"id": "i1-c32-branch-bold-tag", "output": "<p>[[bx[<a href=\"/b]]\">| y</a>]</p>"}
+{"id": "i1-c33-branch-triple-link", "output": "<p>[[[page|label] | y]]</p>"}
+{"id": "i1-c34-branch-table-true", "output": ""}
+{"id": "i1-c35-branch-table-false", "output": ""}
+{"id": "i1-c36-branch-raw-pipe", "output": "<p><span style=\"white-space: pre-wrap;\">a|b</span></p>"}
+{"id": "i1-c37-branch-single-rbracket", "output": "<p>[<a href=\"#ifexpr\">1 | a</a>b | y]]</p>"}
+{"id": "i1-c38-branch-paren-pipe", "output": "<p>(a|b)</p>"}
+{"id": "i1-c39-branch-nested-ifexpr", "output": "<p>[<a href=\"#ifexpr\">0 | innerT | innerF | outerF</a>]</p>"}
+{"id": "i1-c40-raw-escaped-ifexpr", "output": "<p><span style=\"white-space: pre-wrap;\">[[#ifexpr&#32;1&#32;|&#32;yes&#32;|&#32;no]]</span></p>"}
+{"id": "i2-cmp_eq_single", "output": "<p>syntax error near `= 1`</p>"}
+{"id": "i2-cmp_eq_double", "output": "<p>T</p>"}
+{"id": "i2-cmp_ne_bang", "output": "<p>T</p>"}
+{"id": "i2-cmp_ne_angle", "output": "<p>syntax error near `&lt;`</p>"}
+{"id": "i2-cmp_lt_spaces", "output": "<p>T</p>"}
+{"id": "i2-cmp_gt", "output": "<p>T</p>"}
+{"id": "i2-cmp_le", "output": "<p>T</p>"}
+{"id": "i2-cmp_ge", "output": "<p>F</p>"}
+{"id": "i2-cmp_chain_lt", "output": "<p>F</p>"}
+{"id": "i2-cmp_chain_eq", "output": "<p>syntax error near `= 1 = 1`</p>"}
+{"id": "i2-cmp_in_parens", "output": "<p>syntax error near `&lt; 2) + 1`</p>"}
+{"id": "i2-log_and_2_3", "output": "<p>syntax error near `and`</p>"}
+{"id": "i2-log_or_0_5", "output": "<p>syntax error near `or`</p>"}
+{"id": "i2-log_not_0", "output": "<p>syntax error near `not`</p>"}
+{"id": "i2-log_upper_and_or_not", "output": "<p>syntax error near `NOT`</p>"}
+{"id": "i2-log_c_and", "output": "<p>syntax error near `&amp;&amp; 1`</p>"}
+{"id": "i2-log_c_or", "output": "<p>1</p>"}
+{"id": "i2-log_c_not", "output": "<p>syntax error near `!0`</p>"}
+{"id": "i2-log_prec_or_and", "output": "<p>syntax error near `or`</p>"}
+{"id": "i2-log_prec_not_add", "output": "<p>syntax error near `not`</p>"}
+{"id": "i2-log_prec_not_paren", "output": "<p>syntax error near `not`</p>"}
+{"id": "i2-arith_pow_assoc", "output": "<p>syntax error near `^3^2`</p>"}
+{"id": "i2-arith_pow_negbase", "output": "<p>syntax error near `^2`</p>"}
+{"id": "i2-arith_mod", "output": "<p>syntax error near `mod`</p>"}
+{"id": "i2-arith_percent", "output": "<p>syntax error near `%`</p>"}
+{"id": "i2-arith_div", "output": "<p>syntax error near `div`</p>"}
+{"id": "i2-arith_floordiv", "output": "<p>syntax error near `/`</p>"}
+{"id": "i2-unary_double_minus", "output": "<p>T</p>"}
+{"id": "i2-unary_plus_minus", "output": "<p>T</p>"}
+{"id": "i2-unary_double_plus", "output": "<p>T</p>"}
+{"id": "i2-unary_sub_neg", "output": "<p>T</p>"}
+{"id": "i2-unary_add_pos_spaced", "output": "<p>T</p>"}
+{"id": "i2-implicit_mul_num_paren", "output": "<p>syntax error near `(`</p>"}
+{"id": "i2-implicit_mul_paren_paren", "output": "<p>syntax error near `(`</p>"}
+{"id": "i2-lit_sci_lower", "output": "<p>syntax error near `e2`</p>"}
+{"id": "i2-lit_sci_upper_neg", "output": "<p>syntax error near `E-2`</p>"}
+{"id": "i2-lit_dot_leading_trailing", "output": "<p>syntax error near `.`</p>"}
+{"id": "i2-lit_hex", "output": "<p>syntax error near `x10`</p>"}
+{"id": "i2-lit_octal", "output": "<p>T</p>"}
+{"id": "i2-lit_underscore", "output": "<p>syntax error near `_000`</p>"}
+{"id": "i3-fn-abs-paren", "output": "<p>T</p>"}
+{"id": "i3-fn-abs-noparen", "output": "<p>syntax error near `abs`</p>"}
+{"id": "i3-fn-abs-upper", "output": "<p>T</p>"}
+{"id": "i3-fn-floor", "output": "<p>syntax error near `floor`</p>"}
+{"id": "i3-fn-ceil", "output": "<p>syntax error near `ceil`</p>"}
+{"id": "i3-fn-trunc", "output": "<p>syntax error near `trunc`</p>"}
+{"id": "i3-fn-round-1arg-paren", "output": "<p>syntax error near `round`</p>"}
+{"id": "i3-fn-round-1arg-noparen", "output": "<p>syntax error near `round`</p>"}
+{"id": "i3-fn-round-2arg-infix", "output": "<p>syntax error near `round`</p>"}
+{"id": "i3-fn-round-2arg-comma", "output": "<p>syntax error near `, 2)`</p>"}
+{"id": "i3-fn-sin", "output": "<p>syntax error near `sin`</p>"}
+{"id": "i3-fn-cos", "output": "<p>syntax error near `cos`</p>"}
+{"id": "i3-fn-tan", "output": "<p>syntax error near `tan`</p>"}
+{"id": "i3-fn-asin-acos-atan", "output": "<p>syntax error near `asin` ; syntax error near `acos` ; syntax error near `atan`</p>"}
+{"id": "i3-fn-ln", "output": "<p>syntax error near `ln`</p>"}
+{"id": "i3-fn-log", "output": "<p>syntax error near `log`</p>"}
+{"id": "i3-fn-exp", "output": "<p>syntax error near `exp`</p>"}
+{"id": "i3-fn-sqrt", "output": "<p>syntax error near `sqrt`</p>"}
+{"id": "i3-fn-min-max-pow", "output": "<p>syntax error near `, 5)` ; syntax error near `, 5)` ; syntax error near `, 3)`</p>"}
+{"id": "i3-ctrl-expr-fns", "output": "<p>5 ; syntax error near `floor` ; syntax error near `ceil` ; syntax error near `round` ; syntax error near `sqrt` ; syntax error near `sin` ; syntax error near `ln` ; syntax error near `exp`</p>"}
+{"id": "i3-const-e", "output": "<p>syntax error near `e` ; syntax error near `e`</p>"}
+{"id": "i3-const-pi", "output": "<p>syntax error near `pi` ; syntax error near `pi`</p>"}
+{"id": "i3-const-true", "output": "<p>syntax error near `true` ; syntax error near `true`</p>"}
+{"id": "i3-const-false", "output": "<p>syntax error near `false` ; syntax error near `false`</p>"}
+{"id": "i3-const-inf", "output": "<p>syntax error near `INF` ; syntax error near `INF`</p>"}
+{"id": "i3-const-nan", "output": "<p>syntax error near `NAN` ; syntax error near `NAN`</p>"}
+{"id": "i3-const-case-variants", "output": "<p>syntax error near `PI` ; syntax error near `TRUE` ; syntax error near `FALSE`</p>"}
+{"id": "i3-truth-zero-variants", "output": "<p>F1 ; F2 ; F3</p>"}
+{"id": "i3-truth-tiny-pos", "output": "<p>T</p>"}
+{"id": "i3-truth-tiny-neg", "output": "<p>T</p>"}
+{"id": "i3-truth-neg-one", "output": "<p>T</p>"}
+{"id": "i3-truth-empty-cond", "output": "<p>syntax error</p>"}
+{"id": "i3-truth-ws-cond", "output": "<p>syntax error</p>"}
+{"id": "i3-truth-empty-quotes", "output": "<p>syntax error near `&quot;&quot;`</p>"}
+{"id": "i3-err-div-zero", "output": "<p>F ; division by zero</p>"}
+{"id": "i3-err-mod-zero", "output": "<p>syntax error near `mod` ; syntax error near `mod`</p>"}
+{"id": "i3-err-sqrt-neg", "output": "<p>syntax error near `sqrt` ; syntax error near `sqrt`</p>"}
+{"id": "i3-err-ln-zero-neg", "output": "<p>syntax error near `ln` ; syntax error near `ln`</p>"}
+{"id": "i3-err-overflow-inf", "output": "<p>syntax error near `^400` ; syntax error near `^400` ; syntax error near `e400` ; syntax error near `e400`</p>"}
+{"id": "i3-err-zero-div-zero", "output": "<p>F ; division by zero</p>"}
+{"id": "i4-err-trailing-plus", "output": "<p>syntax error</p>"}
+{"id": "i4-err-bare-plus", "output": "<p>syntax error</p>"}
+{"id": "i4-err-unclosed-paren", "output": "<p>syntax error near `| yes | no`</p>"}
+{"id": "i4-err-unmatched-rparen", "output": "<p>syntax error near `| yes | no`</p>"}
+{"id": "i4-err-two-numbers", "output": "<p>syntax error near `2`</p>"}
+{"id": "i4-err-ident-foo", "output": "<p>syntax error near `foo`</p>"}
+{"id": "i4-err-listpages-var", "output": "<p>syntax error near `%%rating%%`</p>"}
+{"id": "i4-err-include-var", "output": "<p>syntax error near `{$var}`</p>"}
+{"id": "i4-err-bad-char-at", "output": "<p>syntax error near `@`</p>"}
+{"id": "i4-err-string-literal", "output": "<p>syntax error near `&quot;a&quot;`</p>"}
+{"id": "i4-err-div-zero", "output": "<p>no</p>"}
+{"id": "i4-err-empty-cond", "output": "<p>syntax error</p>"}
+{"id": "i4-err-div-zero-one-branch", "output": ""}
+{"id": "i4-expr-err-trailing-plus", "output": "<p>syntax error</p>"}
+{"id": "i4-expr-err-div-zero", "output": "<p>division by zero</p>"}
+{"id": "i4-expr-err-ident-foo", "output": "<p>syntax error near `foo`</p>"}
+{"id": "i4-expr-err-unclosed-paren", "output": "<p>syntax error near `)`</p>"}
+{"id": "i4-expr-err-string-literal", "output": "<p>syntax error near `&quot;a&quot;`</p>"}
+{"id": "i4-nest-expr-in-cond-eq", "output": "<p>syntax error near `= 2`</p>"}
+{"id": "i4-nest-expr-in-cond-eq2", "output": "<p>yes</p>"}
+{"id": "i4-nest-ifexpr-in-true", "output": "<p>[<a href=\"#ifexpr\">0 | a | b | c</a>]</p>"}
+{"id": "i4-nest-ifexpr-in-false", "output": "<p>[<a href=\"#ifexpr\">1 | b | c</a>]</p>"}
+{"id": "i4-nest-if-in-ifexpr", "output": "<p>a</p>"}
+{"id": "i4-nest-ifexpr-in-if", "output": "<p>[<a href=\"#if\">1 | a | c</a>]</p>"}
+{"id": "i4-nest-lazy-expr-untaken-true", "output": "<p>safe</p>"}
+{"id": "i4-nest-lazy-expr-untaken-false", "output": "<p>safe</p>"}
+{"id": "i4-nest-lazy-ifexpr-untaken", "output": "<p>| safe]]</p>"}
+{"id": "i4-nest-if-in-cond", "output": "<p>yes</p>"}
+{"id": "i4-nest-expr-in-taken", "output": "<p>5</p>"}
+{"id": "i4-ctx-div", "output": "<div class=\"inner\"><p>inside-div</p>\n\n</div>"}
+{"id": "i4-ctx-span", "output": "<p><span class=\"inner\">inside-span</span></p>"}
+{"id": "i4-ctx-size", "output": "<p><span style=\"font-size:120%;\">inside-size</span></p>"}
+{"id": "i4-ctx-collapsible", "output": "<div class=\"collapsible-block\"><div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Open</a></div><div class=\"collapsible-block-unfolded\" style=\"display:none\"><div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Close</a></div><div class=\"collapsible-block-content\"><p>inside-coll</p>\n\n</div></div></div>"}
+{"id": "i4-ctx-table-cell", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>cell-yes</td>\n<td>other</td>\n</tr>\n</table>"}
+{"id": "i4-ctx-code-block", "output": "\n<div class=\"code\">\n<pre><code>[[#ifexpr 1 | evaluated | no]]</code></pre></div>"}
+{"id": "i4-ctx-raw-at", "output": "<p><span style=\"white-space: pre-wrap;\">[[#ifexpr&#32;1&#32;|&#32;evaluated&#32;|&#32;no]]</span></p>"}
+{"id": "i4-ctx-raw-angle", "output": "<p><span style=\"white-space: pre-wrap;\">[[#ifexpr&#32;1&#32;|&#32;evaluated&#32;|&#32;no]]</span></p>"}
+{"id": "i4-ctx-heading", "output": "\n<h1 id=\"toc0\"><span>Title</span></h1>"}
+{"id": "i4-ctx-list", "output": "<ul>\n<li>Item</li>\n</ul>"}
+{"id": "var-2297-cell-scope-headers", "output": "<table>\n<tr>\n<td scope=\"row\" headers=\"h1\" colspan=\"2\">C</td>\n</tr>\n</table>"}
+{"id": "var-2280-hashif-4pipes-false", "output": "<p>d</p>"}
+{"id": "var-expr-implicit-mul-chain", "output": "<p>syntax error near `(`</p>"}

@@ -1,45 +1,48 @@
 <?php
 /**
- * REFCORR19 F10: [[#ifexpr]] evaluation. Shares Expr's evaluator and
- * splices the selected branch back into the source at parse time.
+ * REFCORR89: Live-Wikidot parity [[#ifexpr]] evaluation.
+ *
+ * Unified single-pass left-to-right expansion with `[[#if]]` and `[[#expr]]`
+ * runs in `Iftags::evalHashIf()` before `Comment`, so `Ifexpr::parse()` is a
+ * no-op when invoked later.
  */
 require_once dirname(__FILE__) . '/Expr.php';
 
 class Text_Wiki_Parse_Ifexpr extends Text_Wiki_Parse {
 
-    public $regex = '/\[\[#ifexpr[ \t]+([^\]]*?)\]\]/i';
+    public $regex = '/\[\[#ifexpr[ \t](.*?)\]\]/s';
+
+    function parse()
+    {
+        // Unified single-pass [[#if]] / [[#ifexpr]] / [[#expr]] expansion
+        // runs in Iftags::evalHashIf() before Comment.
+    }
 
     function process($matches)
     {
-        $body = $matches[1];
-        // Split on top-level pipes: condition | true | false.
-        $fields = array();
-        $depth = 0;
-        $cur = '';
-        $len = strlen($body);
-        for ($i = 0; $i < $len; $i++) {
-            $c = $body[$i];
-            if ($c === '(' || $c === '[' || $c === '{') {
-                $depth++;
-            } elseif ($c === ')' || $c === ']' || $c === '}') {
-                $depth--;
-            }
-            if ($c === '|' && $depth === 0) {
-                $fields[] = $cur;
-                $cur = '';
-            } else {
-                $cur .= $c;
-            }
-        }
-        $fields[] = $cur;
-        $condition = isset($fields[0]) ? trim($fields[0]) : '';
+        return self::evalBody($matches[1]);
+    }
+
+    /**
+     * Evaluate the interior of [[#ifexpr <interior>]] (after consuming the
+     * single [ \t] separator after `#ifexpr`).
+     */
+    public static function evalBody($body)
+    {
+        // Greedy left-to-right split on `[ \t]\|[ \t]`. Only the first two
+        // separators define true (parts[1]) and false (parts[2]) branches;
+        // trailing spaces/tabs before `]]` are trimmed on the final segment.
+        $parts = preg_split('/[ \t]\|[ \t]/', $body);
+        $lastIdx = count($parts) - 1;
+        $parts[$lastIdx] = rtrim($parts[$lastIdx], " \t");
+        $condition = $parts[0];
         list($value, $truth) = Text_Wiki_Parse_Expr::condition($condition);
-        if (!is_numeric($value) && strpos($value, 'syntax error') === 0) {
+        if ($truth === null) {
             return $value;
         }
         if ($truth) {
-            return isset($fields[1]) ? trim($fields[1]) : '';
+            return isset($parts[1]) ? $parts[1] : '';
         }
-        return isset($fields[2]) ? trim($fields[2]) : '';
+        return isset($parts[2]) ? $parts[2] : '';
     }
 }
