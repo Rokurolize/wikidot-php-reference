@@ -644,17 +644,52 @@ $2$3[[/li]]
                     'attrs'           => $this->buildListAttrs($liAttrStr),
                     'body'            => $liBody,
                     'attached_nested' => array(),
+                    'tail_after_nested' => '',
                     'after_blank' => false,
                 );
             }
 
             $tailBetween = substr($body, $cursor);
-            if (preg_match_all('/\x02EXPLIST_\d+\x03/', $tailBetween, $bm)) {
-                foreach ($bm[0] as $ph) {
+            $hasTailNested = (preg_match_all('/\x02EXPLIST_\d+\x03/', $tailBetween, $bm, PREG_OFFSET_CAPTURE) > 0);
+            if ($hasTailNested) {
+                foreach ($bm[0] as $phMatch) {
+                    $ph = $phMatch[0];
                     if (count($items) > 0) {
                         $items[count($items) - 1]['attached_nested'][] = $ph;
                     } else {
                         $preNested[] = $ph;
+                    }
+                }
+            }
+            // REFCORR100 (Rokurolize/ftml#2624): live Wikidot preserves loose
+            // text after the final [[/li]] before [[/ul]]/[[/ol]] by appending
+            // it to the last item (after any attached nested list if one
+            // precedes the trailing text). Leading newline/blank-line runs and
+            // trailing whitespace are stripped, while a same-line leading space
+            // (e.g. `[[/li]] tail`) is preserved.
+            if (count($items) > 0) {
+                $stripTailLoose = function ($raw) {
+                    $clean = preg_replace('/\x02(?:EXPLIST|NATLIST)_\d+\x03/', '', $raw);
+                    $clean = preg_replace('/^(?:[ \t]*\r?\n)+/', '', $clean);
+                    $clean = rtrim($clean, " \t\r\n");
+                    return (trim($clean) === '') ? '' : $clean;
+                };
+                if ($hasTailNested) {
+                    $firstPos = $bm[0][0][1];
+                    $lastMatch = $bm[0][count($bm[0]) - 1];
+                    $lastEnd = $lastMatch[1] + strlen($lastMatch[0]);
+                    $beforeNested = $stripTailLoose(substr($tailBetween, 0, $firstPos));
+                    if ($beforeNested !== '') {
+                        $items[count($items) - 1]['body'] .= $beforeNested;
+                    }
+                    $afterNested = $stripTailLoose(substr($tailBetween, $lastEnd));
+                    if ($afterNested !== '') {
+                        $items[count($items) - 1]['tail_after_nested'] .= $afterNested;
+                    }
+                } else {
+                    $tailLoose = $stripTailLoose($tailBetween);
+                    if ($tailLoose !== '') {
+                        $items[count($items) - 1]['body'] .= $tailLoose;
                     }
                 }
             }
@@ -963,6 +998,9 @@ $2$3[[/li]]
                 $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
                 $b .= $nlTok . $nInfo['str'];
             }
+        }
+        if (isset($item['tail_after_nested']) && $item['tail_after_nested'] !== '') {
+            $b .= $item['tail_after_nested'];
         }
 
         $liStart = $this->wiki->addToken($this->rule, array(
