@@ -980,15 +980,20 @@ class Text_Wiki {
         );
 
         $needsRenumber = false;
+        $hasModuleBeforeCompact = false;
+        $hasRawBeforeCompact = false;
         foreach ($this->tokens as $token) {
             $rule = isset($token[0]) ? $token[0] : '';
-            if (in_array($rule, array('Modulepre', 'Module', 'Module654'), true)) {
+            if (isset($moduleFamily[$rule])) {
                 $hasModuleBeforeCompact = true;
-            } elseif (in_array($rule, array('Raw', 'Rawold', 'Html'), true)) {
+            } elseif (isset($rawFamily[$rule])) {
                 $hasRawBeforeCompact = true;
             }
         }
-        $needsRenumber = !empty($hasModuleBeforeCompact) && !empty($hasRawBeforeCompact);
+        $needsRenumber = $hasModuleBeforeCompact && $hasRawBeforeCompact;
+        if (!$needsRenumber) {
+            return;
+        }
 
         // In live allocation order the module family claims its body before
         // Raw/Rawold/Html can scan it. The fossil composition used above may
@@ -999,11 +1004,12 @@ class Text_Wiki {
         // allocation-only unless a corrupted delimiter later probes the token
         // numbering, which is exactly the behavior REFCORR70 pins.
         $moduleOwned = array();
-        $placeholderRegex = '/' . preg_quote($this->delim, '/') . '(\d+)'
-            . preg_quote($this->delim, '/') . '/';
+        $delim = $this->delim;
+        $placeholderRegex = '/' . preg_quote($delim, '/') . '(\d+)'
+            . preg_quote($delim, '/') . '/';
         foreach ($this->tokens as $ownerId => $ownerToken) {
             $ownerRule = isset($ownerToken[0]) ? $ownerToken[0] : '';
-            if (!in_array($ownerRule, array('Modulepre', 'Module', 'Module654'), true)
+            if (!isset($moduleFamily[$ownerRule])
                 || !isset($ownerToken[1]['module_body'])
                 || !is_string($ownerToken[1]['module_body'])) {
                 continue;
@@ -1017,10 +1023,10 @@ class Text_Wiki {
                     continue;
                 }
                 $candRule = isset($this->tokens[$candId][0]) ? $this->tokens[$candId][0] : '';
-                if (!in_array($candRule, array('Raw', 'Rawold', 'Html'), true)) {
+                if (!isset($rawFamily[$candRule])) {
                     continue;
                 }
-                $ph = $this->delim . $candId . $this->delim;
+                $ph = $delim . $candId . $delim;
                 if (strpos($this->source, $ph) === false) {
                     $moduleOwned[$candId] = true;
                 }
@@ -1079,85 +1085,134 @@ class Text_Wiki {
             }
         }
 
-        $hasModule = false;
-        $hasRaw = false;
-        $ordered = array();
+        $buckets = array(0 => array(), 1 => array(), 2 => array(), 3 => array());
+        $prevId = -1;
+        $keysSorted = true;
         foreach ($this->tokens as $oldId => $token) {
+            if ($oldId <= $prevId) {
+                $keysSorted = false;
+            }
+            $prevId = $oldId;
             $rule = isset($token[0]) ? $token[0] : '';
             if (isset($moduleFamily[$rule])) {
-                $rank = 1;
-                $hasModule = true;
+                $buckets[1][$oldId] = $token;
             } elseif (isset($rawFamily[$rule])) {
-                $rank = 2;
-                $hasRaw = true;
+                $buckets[2][$oldId] = $token;
             } elseif (isset($beforeFamily[$rule])) {
-                $rank = 0;
+                $buckets[0][$oldId] = $token;
             } else {
-                $rank = 3;
+                $buckets[3][$oldId] = $token;
             }
-            $ordered[] = array($rank, $oldId, $token);
         }
-        if (!$needsRenumber) {
-            return;
+        if (!$keysSorted) {
+            ksort($buckets[0], SORT_NUMERIC);
+            ksort($buckets[1], SORT_NUMERIC);
+            ksort($buckets[2], SORT_NUMERIC);
+            ksort($buckets[3], SORT_NUMERIC);
         }
-
-        usort($ordered, function ($a, $b) {
-            if ($a[0] === $b[0]) {
-                return $a[1] < $b[1] ? -1 : ($a[1] > $b[1] ? 1 : 0);
-            }
-            return $a[0] < $b[0] ? -1 : 1;
-        });
 
         $map = array();
         $newTokens = array();
         $newId = 1;
-        foreach ($ordered as $row) {
-            $oldId = $row[1];
-            $map[$oldId] = $newId;
-            $newTokens[$newId] = $row[2];
-            $newId++;
+        $anyChanged = false;
+        foreach ($buckets as $bucket) {
+            foreach ($bucket as $oldId => $token) {
+                $map[$oldId] = $newId;
+                if ($oldId !== $newId) {
+                    $anyChanged = true;
+                }
+                $newTokens[$newId] = $token;
+                $newId++;
+            }
         }
 
-        $rewrite = function ($text) use (&$rewrite, $map) {
-            if (is_array($text)) {
-                $out = array();
-                foreach ($text as $key => $value) {
-                    $out[$key] = $rewrite($value);
-                }
-                return $out;
-            }
-            if (!is_string($text) || strpos($text, $this->delim) === false) {
+        if (!$anyChanged) {
+            $this->tokens = $newTokens;
+            $this->nextTokenId = $newId;
+            return;
+        }
+
+        $rewriteString = function ($text) use ($map, $delim) {
+            $parts = explode($delim, $text);
+            $count = count($parts);
+            if ($count < 3) {
                 return $text;
             }
-            $regex = '/' . preg_quote($this->delim, '/') . '(\d+)'
-                . preg_quote($this->delim, '/') . '/';
-            return preg_replace_callback($regex, function ($m) use ($map) {
-                $old = intval($m[1]);
-                if (!isset($map[$old])) {
-                    return $m[0];
+            $modified = false;
+            $p = 1;
+            $limit = $count - 1;
+            while ($p < $limit) {
+                $seg = $parts[$p];
+                if ($seg !== '' && ctype_digit($seg)) {
+                    $old = (int)$seg;
+                    if (isset($map[$old]) && (string)$map[$old] !== $seg) {
+                        $parts[$p] = (string)$map[$old];
+                        $modified = true;
+                    }
+                    $p += 2;
+                } else {
+                    $p += 1;
                 }
-                return $this->delim . $map[$old] . $this->delim;
-            }, $text);
+            }
+            return $modified ? implode($delim, $parts) : $text;
         };
 
-        foreach ($newTokens as $id => $token) {
-            if (isset($token[1])) {
-                $token[1] = $rewrite($token[1]);
+        $rewriteInPlace = function (&$val) use (&$rewriteInPlace, $rewriteString, $delim) {
+            if (is_string($val)) {
+                if (strpos($val, $delim) !== false) {
+                    $val = $rewriteString($val);
+                }
+            } elseif (is_array($val)) {
+                foreach ($val as &$child) {
+                    if (is_string($child)) {
+                        if (strpos($child, $delim) !== false) {
+                            $child = $rewriteString($child);
+                        }
+                    } elseif (is_array($child)) {
+                        $rewriteInPlace($child);
+                    }
+                }
+                unset($child);
             }
-            $newTokens[$id] = $token;
-        }
-        $oldTokenSource = $this->tokenSource;
-        $this->tokenSource = array();
-        foreach ($oldTokenSource as $id => $span) {
-            if (isset($map[$id])) {
-                $this->tokenSource[$map[$id]] = $rewrite($span);
-            }
-        }
+        };
 
+        foreach ($newTokens as $id => &$token) {
+            if (isset($token[1]) && is_array($token[1])) {
+                foreach ($token[1] as &$optVal) {
+                    if (is_string($optVal)) {
+                        if (strpos($optVal, $delim) !== false) {
+                            $optVal = $rewriteString($optVal);
+                        }
+                    } elseif (is_array($optVal)) {
+                        $rewriteInPlace($optVal);
+                    }
+                }
+                unset($optVal);
+            } elseif (isset($token[1]) && is_string($token[1]) && strpos($token[1], $delim) !== false) {
+                $token[1] = $rewriteString($token[1]);
+            }
+        }
+        unset($token);
+
+        $oldTokenSource = $this->tokenSource;
+        $newTokenSource = array();
+        if (!empty($oldTokenSource)) {
+            foreach ($map as $oldId => $mappedId) {
+                if (isset($oldTokenSource[$oldId])) {
+                    $span = $oldTokenSource[$oldId];
+                    if (is_string($span) && strpos($span, $delim) !== false) {
+                        $span = $rewriteString($span);
+                    }
+                    $newTokenSource[$mappedId] = $span;
+                }
+            }
+        }
+        $this->tokenSource = $newTokenSource;
         $this->tokens = $newTokens;
         $this->nextTokenId = $newId;
-        ksort($this->tokenSource);
-        $this->source = $rewrite($this->source);
+        if (is_string($this->source) && strpos($this->source, $delim) !== false) {
+            $this->source = $rewriteString($this->source);
+        }
     }
 
     /**
@@ -1525,13 +1580,6 @@ class Text_Wiki {
         // the eventual output text
         $output = '';
 
-        // when passing through the parsed source text, keep track of when
-        // we are in a delimited section
-        $in_delim = false;
-
-        // when in a delimited section, capture the token key number
-        $key = '';
-
         // load the format object, or crap out if we can't find it
         $result = $this->loadFormatObj($format);
         if ($this->isError($result)) {
@@ -1562,23 +1610,35 @@ class Text_Wiki {
             $this->loadRenderObj($format, $rule);
         }
 
-        // pass through the parsed source text character by character
-        $k = strlen($this->source);
-        for ($i = 0; $i < $k; $i++) {
+        static $footnoteBlockRules = array(
+            'List' => true, 'Deflist' => true, 'Blockquote' => true,
+            'Heading' => true, 'Center' => true, 'Code' => true,
+            'Bibliography' => true, 'Math' => true,
+        );
+        static $blockBoundaryRules = array(
+            'Div' => true, 'Divalign' => true, 'Center' => true, 'Blockquote' => true,
+        );
 
-            // the current character
-            $char = $this->source[$i];
-
-            // are alredy in a delimited section?
-            if ($in_delim) {
-
-                // yes; are we ending the section?
-                if ($char == $this->delim) {
-
-                    // yes, get the replacement text for the delimited
-                    // token number and unset the flag.
+        // Linear C-level split on $this->delim replaces the byte-by-byte PHP
+        // loop: even indices are literal text outside delimiters; odd indices
+        // with a following closing delimiter ($p + 1 < $partCount) are token
+        // keys. An odd trailing delimiter leaves its tail unclosed and dropped,
+        // matching the original $in_delim state machine byte-for-byte.
+        $parts = explode($this->delim, $this->source);
+        $partCount = count($parts);
+        for ($p = 0; $p < $partCount; $p++) {
+            if (($p & 1) === 0) {
+                $chunk = $parts[$p];
+                if ($chunk !== '') {
+                    $output .= $chunk;
+                    $trailingLiteral .= $chunk;
+                }
+            } else {
+                if ($p + 1 >= $partCount) {
+                    break;
+                }
+                $key = $parts[$p];
                     if ($key === '' || !ctype_digit($key) || !isset($this->tokens[(int)$key])) {
-                        $in_delim = false;
                         continue;
                     }
                     $key = (int)$key;
@@ -1609,14 +1669,12 @@ class Text_Wiki {
                     if ($rule === 'Div' && isset($opts['type']) && $opts['type'] === 'start'
                         && empty($opts['vanished'])
                         && (!isset($opts['args']['class']) || $opts['args']['class'] !== 'error-block')
+                        && $trailingLiteral !== ''
                         && trim($trailingLiteral) !== ''
                         && $this->outputEndsWithBareInlineText($output)) {
                         $sawBareInlineBeforeDiv = true;
                     }
-                    if ($inFootnoteItem && in_array($rule, array(
-                        'List', 'Deflist', 'Blockquote', 'Heading', 'Center',
-                        'Code', 'Bibliography', 'Math'
-                    ), true)) {
+                    if ($inFootnoteItem && isset($footnoteBlockRules[$rule])) {
                         $sawFootnoteBlock = true;
                     }
                     if ($rule === 'Footnoteitem' && isset($opts['type'])) {
@@ -1638,40 +1696,19 @@ class Text_Wiki {
                         && stripos($renderedToken, '<iframe') === 0) {
                         $this->requiresPurify = true;
                     }
-                    $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
-                        || $rule === 'Horiz'
-                        || (in_array($rule, array('Div', 'Divalign', 'Center', 'Blockquote'), true)
-                            && isset($opts['type']) && ($opts['type'] === 'start' || substr($opts['type'], -6) === '_start'));
-                    if ($startsMeasuredBlockBoundary && $output !== '' && ! ctype_space(substr($output, -1))
-                        && trim($trailingLiteral) !== ''
-                        && $this->outputEndsWithBareInlineText($output)) {
-                        $output .= "\n";
+                    if ($trailingLiteral !== '' && $output !== '' && !ctype_space($output[strlen($output) - 1])) {
+                        $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
+                            || $rule === 'Horiz'
+                            || (isset($blockBoundaryRules[$rule])
+                                && isset($opts['type']) && ($opts['type'] === 'start' || substr($opts['type'], -6) === '_start'));
+                        if ($startsMeasuredBlockBoundary
+                            && trim($trailingLiteral) !== ''
+                            && $this->outputEndsWithBareInlineText($output)) {
+                            $output .= "\n";
+                        }
                     }
                     $output .= $renderedToken;
                     $trailingLiteral = '';
-                    $in_delim = false;
-
-                } else {
-
-                    // no, add to the dlimited token key number
-                    $key .= $char;
-
-                }
-
-            } else {
-
-                // not currently in a delimited section.
-                // are we starting into a delimited section?
-                if ($char == $this->delim) {
-                    // yes, reset the previous key and
-                    // set the flag.
-                    $key = '';
-                    $in_delim = true;
-                } else {
-                    // no, add to the output as-is
-                    $output .= $char;
-                    $trailingLiteral .= $char;
-                }
             }
         }
         }
@@ -1688,20 +1725,30 @@ class Text_Wiki {
         // concern; this exact pure-paragraph repair is the measured Embed
         // boundary and does not alter mixed inline runs.
         $embedNoMatch = '<div class="error-block">Sorry, no match for the embedded content.</div>';
-        $output = str_replace('<p>' . $embedNoMatch . '</p>', $embedNoMatch, $output);
-        $output = preg_replace('/<dl>\s*<\/dl>\s*/', '', $output);
-        $output = preg_replace_callback('/(<div class="yui-content">)(.*?)(<\/div><\/div><script)/s',
-            function ($m) {
-                return $m[1] . preg_replace('/<p>\s*<\/p>\s*/', '', $m[2]) . $m[3];
-            }, $output);
-        $output = preg_replace('/<\/div>(?!þmodule)(?=[^<\s])/', "</div>\n", $output);
+        if (strpos($output, $embedNoMatch) !== false) {
+            $output = str_replace('<p>' . $embedNoMatch . '</p>', $embedNoMatch, $output);
+        }
+        if (strpos($output, '<dl>') !== false) {
+            $output = preg_replace('/<dl>\s*<\/dl>\s*/', '', $output);
+        }
+        if (strpos($output, '<div class="yui-content">') !== false) {
+            $output = preg_replace_callback('/(<div class="yui-content">)(.*?)(<\/div><\/div><script)/s',
+                function ($m) {
+                    return $m[1] . preg_replace('/<p>\s*<\/p>\s*/', '', $m[2]) . $m[3];
+                }, $output);
+        }
+        if (strpos($output, '</div>') !== false) {
+            $output = preg_replace('/<\/div>(?!þmodule)(?=[^<\s])/', "</div>\n", $output);
+        }
 
 		// this is a nasty hack... should be put somewhere else, e.g. Postfilter?
 		
 		// fix TOC tags within entries
 		// C-SUSPECT-XRULE-4: NUL pair matches Render/Xhtml/Toc.php's sentinel.
 		$d = "\x00";
-		$output = preg_replace_callback("/$d$d(.*?)$d$d/s", array($this, 'strip'), $output);
+		if (strpos($output, "\x00\x00") !== false) {
+			$output = preg_replace_callback("/$d$d(.*?)$d$d/s", array($this, 'strip'), $output);
+		}
 
         $this->_stage1Signals = array(
             'sawCollapsible' => $sawCollapsible,

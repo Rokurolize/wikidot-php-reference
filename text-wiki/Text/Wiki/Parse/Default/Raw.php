@@ -31,11 +31,24 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
         $this->wiki->vars['rawCancelOwners'] = array();
         $startTokCount = count($this->wiki->tokens);
         $src = $this->wiki->source;
+        if (strpos($src, '@') === false) {
+            return;
+        }
         $n = strlen($src);
         $out = '';
         $i = 0;
         $atRawBoundary = false;
         while ($i < $n) {
+            if ($src[$i] !== '@') {
+                $nextAt = strpos($src, '@', $i);
+                if ($nextAt === false) {
+                    $out .= substr($src, $i);
+                    break;
+                }
+                $out .= substr($src, $i, $nextAt - $i);
+                $i = $nextAt;
+                $atRawBoundary = false;
+            }
             // REFCORR15: single left-to-right pass over @<...>@ and @@...@@ so
             // earlier @< wins over interior @@@@ (formraw basic AT4: @<@@@@>@)
             // and earlier @@ wins over interior @<...>@ (@@foo @< >@ bar@@).
