@@ -545,6 +545,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenLead = false;
         $seenFootnoteLead = false;
         $firstBlockRule = null;
+        $firstBlockIsExplicitList = false;
+        $seenNewlineBeforeBlock = false;
+        $seenCodeInsideExplicitList = false;
         $depth = 0;
         foreach ($parts as $part) {
             if ($part === '') {
@@ -553,6 +556,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             if (preg_match('/^' . $quoted . '([0-9]+)' . $quoted . '$/', $part, $km)) {
                 $tok = isset($this->wiki->tokens[(int)$km[1]])
                     ? $this->wiki->tokens[(int)$km[1]] : null;
+                if (!$seenBlock && $tok !== null && strtolower($tok[0]) === 'newline') {
+                    $seenNewlineBeforeBlock = true;
+                }
+                if ($firstBlockIsExplicitList && $depth > 0 && $tok !== null && strtolower($tok[0]) === 'code') {
+                    $seenCodeInsideExplicitList = true;
+                }
                 if ($tok === null
                     || !in_array(strtolower($tok[0]), $skip, true)) {
                     // REFCORR78: a footnote reference is visible inline
@@ -579,8 +588,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         // REFCORR94 (#2456): inline prose before an explicit [[ul]]/[[ol]]
                         // (e.g. `before [[ul]][[li]]a[[/li]][[/ul]]`) wraps in <p>before</p>
                         // on live Wikidot rather than staying bare.
+                        // REFCORR95 (#2505): only when the explicit list closes within
+                        // this run (`depth === 0`); lists split by an inner [[code]] block
+                        // leave the leading prose bare.
                         if ($firstBlockRule === 'list' && $type === 'explicit_list_start') {
-                            return false;
+                            $firstBlockIsExplicitList = true;
                         }
                     }
                     $seenBlock = true;
@@ -595,11 +607,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 continue;
             }
             if ($seenBlock && $depth === 0) {
+                if ($seenCodeInsideExplicitList) {
+                    continue;
+                }
                 return false;
             }
             if (! $seenBlock) {
                 $seenLead = true;
+                if (strpos($part, "\n") !== false) {
+                    $seenNewlineBeforeBlock = true;
+                }
             }
+        }
+        if ($firstBlockIsExplicitList && $depth === 0 && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
+            return false;
         }
         return $seenBlock && ($seenLead
             || ($seenFootnoteLead && $firstBlockRule === 'footnoteblock'));

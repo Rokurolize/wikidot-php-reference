@@ -103,9 +103,10 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         
         // rows are separated by newlines in the matched text
         $rows = explode("\n", $matches[1]);
+        $trailingClosers = '';
         
         // loop through each row
-        foreach ($rows as $row) {
+        foreach ($rows as $rowIdx => $row) {
             
             // increase the row count
             $num_rows ++;
@@ -121,6 +122,22 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             
             // get the number of cells (columns) in this row
             $last = count($cell) - 1;
+            // REFCORR95 (#2500 p13): when a simple table ends an explicit [[li]],
+            // List has already placed explicit_item_end / explicit_list_end tokens
+            // after the final `||` on the last row. Preserve them after </table>.
+            if ($rowIdx === count($rows) - 1 && $last >= 1 && $cell[$last] !== ''
+                && strpos($cell[$last], $this->wiki->delim) !== false) {
+                $d = preg_quote($this->wiki->delim, '/');
+                if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $cell[$last], $tcm)) {
+                    foreach ($tcm[1] as $tid) {
+                        $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                        if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])
+                            && ($tok[1]['type'] === 'explicit_item_end' || $tok[1]['type'] === 'explicit_list_end')) {
+                            $trailingClosers .= $this->wiki->delim . $tid . $this->wiki->delim;
+                        }
+                    }
+                }
+            }
             
             // is this more than the current column count?
             // (we decrease by 1 because we never use cell zero)
@@ -258,6 +275,9 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             );
         
         // we're done!
+        if ($trailingClosers !== '') {
+            return "\n$return" . $trailingClosers . "\n";
+        }
         return "\n$return\n\n";
     }
 }

@@ -92,6 +92,56 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     ? $this->wiki->tokens[(int)$m[1]] : null;
                 return ($token !== null && $token[0] === 'Comment') ? '' : $m[0];
             }, $body);
+        // REFCORR95 (#2498): when a [[cell]] contains a Blockquote followed by
+        // a nested [[table]]...[[/table]] and a trailing native List, live leaves
+        // the inner [[table]]/[[row]] literal in cell 1, promotes the inner
+        // [[cell]] to a sibling <td> in the outer row, closes the outer table at
+        // the inner [[/row]][[/table]], and ejects the trailing List outside.
+        if (stripos($body, '[[table') !== false
+            && preg_match('~^\s*\[\[row((?:\s[^\]]*)?)\]\]\s*\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)(\[\[table(?:\s[^\]]*)?\]\]\s*\[\[row(?:\s[^\]]*)?\]\])\s*\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]\s*\[\[/row\]\]\s*\[\[/table\]\](.*?)\[\[/(cell|hcell)\]\]\s*\[\[/row\]\]\s*$~si', $body, $pm)) {
+            $beforeInner = $pm[4];
+            $afterInner = $pm[10];
+            $hasBq = false;
+            $hasList = false;
+            if (preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $beforeInner, $bm)) {
+                foreach ($bm[1] as $tid) {
+                    if (isset($this->wiki->tokens[(int)$tid]) && $this->wiki->tokens[(int)$tid][0] === 'Blockquote') {
+                        $hasBq = true;
+                        break;
+                    }
+                }
+            }
+            if (preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $afterInner, $lm)) {
+                foreach ($lm[1] as $tid) {
+                    if (isset($this->wiki->tokens[(int)$tid]) && $this->wiki->tokens[(int)$tid][0] === 'List') {
+                        $hasList = true;
+                        break;
+                    }
+                }
+            }
+            if ($hasBq && $hasList) {
+                $tableAttrs = $this->buildAttrs($head, 'table');
+                $rowAttrs = $this->buildAttrs($pm[1], 'row');
+                $c1Header = ($pm[11] === 'hcell');
+                $c1Attrs = $this->buildAttrs($pm[3], 'cell');
+                $c1Content = trim($beforeInner) . trim($pm[5]);
+                $c2Header = ($pm[9] === 'hcell');
+                $c2Attrs = $this->buildAttrs($pm[7], 'cell');
+                $c2Content = "\n\n" . trim($pm[8]) . "\n\n";
+                $start = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $tableAttrs));
+                $rStart = $this->wiki->addToken($this->rule, array('type' => 'rowStart', 'attrs' => $rowAttrs));
+                $c1 = $this->wiki->addToken($this->rule, array('type' => 'cellStart', 'header' => $c1Header, 'attrs' => $c1Attrs))
+                    . $c1Content
+                    . $this->wiki->addToken($this->rule, array('type' => 'cellEnd', 'header' => $c1Header));
+                $c2 = $this->wiki->addToken($this->rule, array('type' => 'cellStart', 'header' => $c2Header, 'attrs' => $c2Attrs))
+                    . $c2Content
+                    . $this->wiki->addToken($this->rule, array('type' => 'cellEnd', 'header' => $c2Header));
+                $rEnd = $this->wiki->addToken($this->rule, array('type' => 'rowEnd'));
+                $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                return $start . $rStart . $c1 . $c2 . $rEnd . $end . "\n\n" . trim($afterInner);
+            }
+        }
+
         // Nested tables are converted to opaque tokens before the enclosing
         // body is split into rows, so inner [[row]] and [[cell]] never leak
         // into the outer row or cell grammar.
@@ -112,6 +162,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
         $hasInterRowContent = false;
+        $unprefixedBqTail = null;
         foreach ($rows as $row) {
             $gap = substr($body, $rowCursor, $row[0][1] - $rowCursor);
             $gap = $this->interRowContent($gap);
@@ -123,8 +174,29 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             if (count($cells) === 0) {
                 return $matches[0];
             }
-            if (trim(preg_replace($cellRe, '', $row[2][0])) !== '') {
-                return $matches[0];
+            $residual = trim(preg_replace($cellRe, '', $row[2][0]));
+            if ($residual !== '') {
+                // REFCORR95 (#2493): `> [[table]] / > [[row]] / > [[cell]]A[[/cell]]`
+                // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
+                // end token inside the row body. Live still opens `<table><tr><td>A</td>`
+                // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
+                $isBqEndOnly = false;
+                if (preg_match('/^(?:' . $delim . '([0-9]+)' . $delim . '\s*)+$/', $residual)
+                    && preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $residual, $rbm)) {
+                    $isBqEndOnly = true;
+                    foreach ($rbm[1] as $rtid) {
+                        $rtok = isset($this->wiki->tokens[(int)$rtid]) ? $this->wiki->tokens[(int)$rtid] : null;
+                        if ($rtok === null || $rtok[0] !== 'Blockquote'
+                            || !isset($rtok[1]['type']) || $rtok[1]['type'] !== 'end') {
+                            $isBqEndOnly = false;
+                            break;
+                        }
+                    }
+                }
+                if (!$isBqEndOnly) {
+                    return $matches[0];
+                }
+                $unprefixedBqTail = $residual;
             }
             $cellsOut = '';
             foreach ($cells as $cell) {
@@ -133,7 +205,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // lower-case closer. An upper-case [[/HCELL]] is a plain cell.
                 $isHeader = ($cell[4] === 'hcell');
                 $attrs = $this->buildAttrs($cell[2], 'cell');
-                $content = $cell[3];
+                // REFCORR95 (#2500 p26): balance crossed [[div]] tokens across cells.
+                $content = $this->balanceCrossedDivsInCell($cell[3]);
                 // Keep paragraph boundaries when the authored body carries
                 // a blank line, otherwise trim the cell body to its text.
                 if (strpos($content, "\n\n") === false) {
@@ -166,7 +239,45 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $start = $this->wiki->addToken($this->rule, $startOpts);
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+        if ($unprefixedBqTail !== null) {
+            return $start . $rowsOut . $end . $unprefixedBqTail . "\n\n[[/row]]\n[[/table]]";
+        }
         return $start . $rowsOut . $end;
+    }
+
+    /**
+     * REFCORR95 (#2500 p26): when a [[div]]...[[/div]] spans across [[/cell]][[cell]],
+     * close unclosed Div start tokens at the end of the opening cell and drop
+     * orphaned Div end tokens in the closing cell (matching live/Tidy).
+     */
+    private function balanceCrossedDivsInCell($content) {
+        if (strpos($content, $this->wiki->delim) === false) {
+            return $content;
+        }
+        $d = preg_quote($this->wiki->delim, '/');
+        $divDepth = 0;
+        $content = preg_replace_callback('/' . $d . '([0-9]+)' . $d . '/', function ($m) use (&$divDepth) {
+            $tid = (int)$m[1];
+            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+            if ($tok !== null && $tok[0] === 'Div') {
+                $t = isset($tok[1]['type']) ? $tok[1]['type'] : '';
+                if ($t === 'start') {
+                    $divDepth++;
+                } elseif ($t === 'end') {
+                    if ($divDepth > 0) {
+                        $divDepth--;
+                    } else {
+                        return '';
+                    }
+                }
+            }
+            return $m[0];
+        }, $content);
+        while ($divDepth > 0) {
+            $content .= "\n\n" . $this->wiki->addToken('Div', array('type' => 'end'));
+            $divDepth--;
+        }
+        return $content;
     }
 
     function parse() {

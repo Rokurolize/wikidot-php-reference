@@ -166,8 +166,9 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                     return Text_Wiki_Parse_Expr::evaluate(rtrim($interior, " \t\n\r"));
                 }
                 // #if
+                // REFCORR95 (#2525): wrong-case #IF/#If matches dispatcher and renders empty.
                 if ($name !== 'if') {
-                    return $m[0];
+                    return '';
                 }
                 $parts = preg_split('/[ \t]\|[ \t]/', $interior);
                 // REFCORR92 (#2347): on live Wikidot, [[#if ...]] closes at the
@@ -177,9 +178,11 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                 }
                 $lastIdx = count($parts) - 1;
                 $parts[$lastIdx] = rtrim($parts[$lastIdx], " \t");
-                $condition = $parts[0];
+                $condition = str_replace("\x01", "\t", $parts[0]);
                 $authored = $condition;
-                $semantic = trim($condition, " \t");
+                // REFCORR95 (#2528): live Wikidot trims ASCII spaces (not tabs)
+                // before checking falsy sentinels, so `\t0\t` is truthy.
+                $semantic = trim($condition, " ");
                 // REFCORR91 (#2338): live Wikidot checks `false` and `null`
                 // case-sensitively (`FALSE` and `NULL` are both truthy).
                 $truth = ($authored !== '' && $semantic !== '0'

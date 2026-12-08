@@ -275,7 +275,8 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                     $output[] = array_pop($opStack);
                 }
                 if (!$found) {
-                    return 'parser error: unexpected token `,`';
+                    // REFCORR95 (#2527): exact live diagnostic for misplaced comma.
+                    return 'parser error: missing token `(` or misplaced token `,`';
                 }
                 $sCount = count($opStack);
                 if ($sCount >= 2 && $opStack[$sCount - 2]['type'] === 'func') {
@@ -413,13 +414,18 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                     $stack[] = $a / $b;
                     break;
                 case '%':
-                    // REFCORR91 (#2342 j7-09, j7-10): integer truncation modulo
-                    // and exact `rest-division by zero` diagnostic.
-                    $ib = (int) $b;
-                    if ($ib === 0) {
+                    // REFCORR91 (#2342 j7-09, j7-10) + REFCORR95 (#2526): live
+                    // checks `$b == 0` before integer coercion, so `5 % 0` raises
+                    // `rest-division by zero` while `5 % 0.5` yields `false`.
+                    if ((float) $b == 0.0) {
                         return 'run-time error: rest-division by zero';
                     }
-                    $stack[] = (int) $a % $ib;
+                    $ib = (int) $b;
+                    if ($ib === 0) {
+                        $stack[] = false;
+                    } else {
+                        $stack[] = (int) $a % $ib;
+                    }
                     break;
                 case '^':  $stack[] = pow($a, $b); break;
                 case '==': $stack[] = ($a == $b); break;

@@ -65,6 +65,25 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
     *
     */
     
+    /**
+    * REFCORR95 (#2518): restore original authored source for earlier Raw/Rawold
+    * placeholders inside [[html]] before hashing the stored iframe body.
+    */
+    private function restoreRawSources($bytes, $depth = 0)
+    {
+        if ($depth > 32 || strpos($bytes, $this->wiki->delim) === false) {
+            return $bytes;
+        }
+        $d = preg_quote($this->wiki->delim, '/');
+        return preg_replace_callback('/' . $d . '(\d+)' . $d . '/', function ($m) use ($depth) {
+            $tid = (int)$m[1];
+            if (isset($this->wiki->tokenSource[$tid])) {
+                return $this->restoreRawSources($this->wiki->tokenSource[$tid], $depth + 1);
+            }
+            return $m[0];
+        }, $bytes);
+    }
+
     function process($matches)
     {
         $text = isset($matches[1]) ? $matches[1] : '';
@@ -82,7 +101,7 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
             }
         }
         if ($rawBody !== null) {
-            $options['raw_text'] = $rawBody;
+            $options['raw_text'] = $this->restoreRawSources($rawBody);
         }
         if (preg_match('/\[\[html\s+([^\]]*)\]\]/is', $opener, $am)) {
             $attr = $this->getAttrs(trim($am[1]));

@@ -1240,6 +1240,11 @@ $2$3[[/li]]
 
     protected function explicitBodyEndsWithBlock($body)
     {
+        // REFCORR95 (#2503, #2500 p03): Tableadv runs after List, so a final
+        // [[/table]] closer inside [[li]] has not been tokenized yet.
+        if (preg_match('/\[\[\/table\]\][ \t]*$/i', $body) === 1) {
+            return true;
+        }
         $delim = preg_quote($this->wiki->delim, '/');
         if (!preg_match('/' . $delim . '(\d+)' . $delim . '\s*$/', $body, $m)) {
             return false;
@@ -1419,27 +1424,49 @@ $2$3[[/li]]
                 $lineStart = ($lineStart === false) ? 0 : $lineStart + 1;
                 $prevLine = substr($source, $lineStart, ($sPos - 1) - $lineStart);
                 if ($prevLine !== '' && strpos($prevLine, '||') === false && substr($prevLine, -1) !== $delim) {
-                    $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl', 'inline_list_lead' => true));
-                    $brKey = $this->extractTokenKey($brTok);
-                    $listSegment = substr($source, $sPos, $ePos - $sPos);
-                    if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $listSegment, $lm)) {
-                        foreach ($lm[1] as $listTid) {
-                            $listTok = isset($this->wiki->tokens[(int)$listTid])
-                                ? $this->wiki->tokens[(int)$listTid] : null;
-                            if ($listTok !== null && $listTok[0] === 'Blockquote'
-                                && isset($listTok[1]['type']) && $listTok[1]['type'] === 'start') {
-                                $this->wiki->tokens[$brKey][1]['quote_list_lead'] = true;
+                    // REFCORR95 (#2500 p02, #2504, #2505): inside a [[cell]]/[[hcell]],
+                    // after a bare `--` strikethrough opener, or inside a Blockquote
+                    // whose [[/ul]] closes immediately before </blockquote>, live keeps
+                    // the preceding lead bare (`lead<br /><ul>...`) without wrapping in <p>.
+                    $openCells = preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $beforeSpan, $_cm1);
+                    $closeCells = preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $beforeSpan, $_cm2);
+                    $insideCell = ($openCells > $closeCells);
+                    $restAfter = substr($source, $afterEnd);
+                    $closesBq = false;
+                    if (preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $restAfter, $_bqm)
+                        && preg_match_all('/' . $d . '(\d+)' . $d . '/', $_bqm[1], $_bqIds)) {
+                        $closesBq = true;
+                        foreach ($_bqIds[1] as $_bqId) {
+                            $_bqTok = isset($this->wiki->tokens[(int)$_bqId]) ? $this->wiki->tokens[(int)$_bqId] : null;
+                            if ($_bqTok === null || $_bqTok[0] !== 'Blockquote'
+                                || !isset($_bqTok[1]['type']) || $_bqTok[1]['type'] !== 'end') {
+                                $closesBq = false;
                                 break;
                             }
                         }
                     }
-                    $source = substr($source, 0, $sPos - 1) . $brTok . "
-
-" . substr($source, $sPos);
-                    $delta = strlen($brTok) + 1;
-                    $sPos += $delta;
-                    $ePos += $delta;
-                    $afterEnd += $delta;
+                    $keepBareLead = $insideCell || ($prevLine === '--') || $closesBq;
+                    if (!$keepBareLead) {
+                        $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl', 'inline_list_lead' => true));
+                        $brKey = $this->extractTokenKey($brTok);
+                        $listSegment = substr($source, $sPos, $ePos - $sPos);
+                        if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $listSegment, $lm)) {
+                            foreach ($lm[1] as $listTid) {
+                                $listTok = isset($this->wiki->tokens[(int)$listTid])
+                                    ? $this->wiki->tokens[(int)$listTid] : null;
+                                if ($listTok !== null && $listTok[0] === 'Blockquote'
+                                    && isset($listTok[1]['type']) && $listTok[1]['type'] === 'start') {
+                                    $this->wiki->tokens[$brKey][1]['quote_list_lead'] = true;
+                                    break;
+                                }
+                            }
+                        }
+                        $source = substr($source, 0, $sPos - 1) . $brTok . "\n\n" . substr($source, $sPos);
+                        $delta = strlen($brTok) + 1;
+                        $sPos += $delta;
+                        $ePos += $delta;
+                        $afterEnd += $delta;
+                    }
                 }
             }
 
@@ -1463,7 +1490,9 @@ $2$3[[/li]]
                 // REFCORR94 (#2456): inline prose-preceded [[ul]] at EOF (e.g.
                 // `before [[ul]][[li]]a[[/li]][[/ul]]`) does not emit a trailing
                 // <br /> after </ul> on live Wikidot.
-                $inlinePreceded = ($sPos > 0 && $source[$sPos - 1] !== "\n");
+                // REFCORR95 (#2495): a preceding token delimiter (e.g. consecutive
+                // [[/ul]] before [[ol]]) is not inline prose; keep the trailing <br />.
+                $inlinePreceded = ($sPos > 0 && $source[$sPos - 1] !== "\n" && $source[$sPos - 1] !== $delim);
                 if (!$scored && empty($info['synth']) && !$inlinePreceded) {
                     $brTok = $this->wiki->addToken('Newline', array());
                     $source = substr($source, 0, $afterEnd) . $brTok . $rest;
@@ -1472,15 +1501,24 @@ $2$3[[/li]]
             }
             // REFCORR85: an explicit list ending immediately before a Blockquote
             // end token at EOF also emits a trailing Newline (<br />) on live.
-            if (preg_match('/^\n*(' . $d . '\d+' . $d . ')\n*$/', $rest, $bqm)) {
-                $bqId = $this->extractTokenKey($bqm[1]);
-                $bqTok = isset($this->wiki->tokens[$bqId]) ? $this->wiki->tokens[$bqId] : null;
-                if ($bqTok !== null && $bqTok[0] === 'Blockquote'
-                    && isset($bqTok[1]['type']) && $bqTok[1]['type'] === 'end'
-                    && !$scored && empty($info['synth'])) {
-                    $brTok = $this->wiki->addToken('Newline', array());
-                    $source = substr($source, 0, $afterEnd) . $brTok . $rest;
-                    continue;
+            // REFCORR95 (#2504): handle nested >> [[ul]] closing multiple
+            // consecutive Blockquote end tokens before EOF.
+            if (preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $rest, $bqm)) {
+                if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $bqm[1], $bqIds)) {
+                    $allBqEnd = true;
+                    foreach ($bqIds[1] as $bqId) {
+                        $bqTok = isset($this->wiki->tokens[(int)$bqId]) ? $this->wiki->tokens[(int)$bqId] : null;
+                        if ($bqTok === null || $bqTok[0] !== 'Blockquote'
+                            || !isset($bqTok[1]['type']) || $bqTok[1]['type'] !== 'end') {
+                            $allBqEnd = false;
+                            break;
+                        }
+                    }
+                    if ($allBqEnd && !$scored && empty($info['synth'])) {
+                        $brTok = $this->wiki->addToken('Newline', array());
+                        $source = substr($source, 0, $afterEnd) . $brTok . $rest;
+                        continue;
+                    }
                 }
             }
 

@@ -59,6 +59,19 @@ class Text_Wiki_Parse_Prefilter extends Text_Wiki_Parse {
        // // concat lines ending in a backslash
        // $this->wiki->source = str_replace("\\\n", "",
         
+        // REFCORR95 (#2528): preserve literal tabs inside [[#if ... | ...]]
+        // conditions across tab-to-spaces expansion so `\t0\t` stays truthy
+        // when Iftags evaluates [[#if]].
+        if (stripos($this->wiki->source, '[[#if') !== false && strpos($this->wiki->source, "\t") !== false) {
+            $this->wiki->source = preg_replace_callback(
+                '/(\[\[#if[ \t])(.*?)([ \t]\|)/si',
+                function ($m) {
+                    return $m[1] . str_replace("\t", "\x01", $m[2]) . $m[3];
+                },
+                $this->wiki->source
+            );
+        }
+
         // convert tabs to four-spaces
         $this->wiki->source = str_replace("\t", "    ",
             $this->wiki->source);
