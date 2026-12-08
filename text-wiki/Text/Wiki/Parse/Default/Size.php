@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 /**
 * 
@@ -119,16 +121,10 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
         // line-end spaces still use the settled strip below. Keep these
         // bytes outside the token pair so the final Tighten pass can drop
         // them when the scope sits at a paragraph edge.
-        $leadSpace = '';
-        $trailSpace = '';
-        if (preg_match('/\A[ \t]+/', $content, $edgeMatch)) {
-            $leadSpace = $edgeMatch[0];
-            $content = substr($content, strlen($leadSpace));
-        }
-        if (preg_match('/[ \t]+\z/', $content, $edgeMatch)) {
-            $trailSpace = $edgeMatch[0];
-            $content = substr($content, 0, -strlen($trailSpace));
-        }
+        $edge = Text_Wiki_Internal_WikidotInlineEdgeHelper::hoistHorizontalEdges($content);
+        $leadSpace = $edge['lead'];
+        $trailSpace = $edge['trail'];
+        $content = $edge['body'];
         $stripped = '';
         $offset = 0;
         $contentLen = strlen($content);
@@ -160,7 +156,9 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
             // the empty atom so inline `a[[size 120%]]   [[/size]]b` preserves
             // its separating space (`a b`), while Tighten trims paragraph-edge
             // spaces when standalone.
-            return $this->wiki->addToken($this->rule, array('type' => 'empty')) . $leadSpace . $trailSpace;
+            return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
+                $this->wiki, $this->rule, $leadSpace, $trailSpace
+            );
         }
 
         $split = null;
@@ -300,83 +298,20 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
     }
     
     function parse(){
+        $scanConfig = array(
+            'open_prefix' => '[[size',
+            'open_regex' => '/\G\[\[size\s([^\]]+)\]\]/i',
+            'close_needle' => '[[/size]]',
+            'close_regex' => '/\G\[\[\/size\]\]/i',
+        );
         do {
             $oldSource = $this->wiki->source;
-            $this->wiki->source = $this->_scanSize($oldSource);
+            $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired(
+                $oldSource, $scanConfig, array($this, 'process')
+            );
         } while ($oldSource != $this->wiki->source);
         $placeholder = "\xFE\xFE";
         $this->wiki->source = str_replace($placeholder, ' ', $this->wiki->source);
-    }
-
-    /**
-     * REFCORR16: linear-time scan replacing the whole-document recursive (?R) preg_replace_callback, whose PCRE JIT stack exhaustion silently wiped large documents (measured on real pages in the package 2.1 holdout). The public $regex remains the definitional pattern; the scanner reproduces the pattern's pairing semantics exactly, including PCRE's preference order at each body position (closer first, then a complete nested block, then one character) and its demotion backtrack: a nested block that leaves the enclosing block unclosable is demoted to literal text so the enclosing block can close at the nested block's closer.
-     */
-    private function _scanSize($src) {
-        $n = strlen($src);
-        $out = '';
-        $last = 0;
-        $pos = 0;
-        $memo = array();
-        while ($pos < $n) {
-            $cand = stripos($src, '[[size', $pos);
-            if ($cand === false) {
-                break;
-            }
-            $m = $this->_sizeBlock($src, $cand, $memo);
-            if ($m === false) {
-                $pos = $cand + 1;
-                continue;
-            }
-            $out .= substr($src, $last, $cand - $last);
-            $out .= $this->process($m[1]);
-            $last = $m[0];
-            $pos = $m[0];
-        }
-        return $out . substr($src, $last);
-    }
-
-    private function _sizeBlock($src, $p, &$memo) {
-        $bk = 'b' . $p;
-        if (array_key_exists($bk, $memo)) {
-            return $memo[$bk];
-        }
-        if (!preg_match('/\G\[\[size\s([^\]]+)\]\]/i', $src, $om, 0, $p)) {
-            return $memo[$bk] = false;
-        }
-        $bodyStart = $p + strlen($om[0]);
-        if (stripos($src, '[[/size]]', $bodyStart) === false) {
-            return $memo[$bk] = false;
-        }
-        $c = $this->_sizeBody($src, $bodyStart, $memo);
-        if ($c === false) {
-            return $memo[$bk] = false;
-        }
-        $matches = array(substr($src, $p, $c[1] - $p), $om[1], substr($src, $bodyStart, $c[0] - $bodyStart));
-        return $memo[$bk] = array($c[1], $matches);
-    }
-
-    private function _sizeBody($src, $pos, &$memo) {
-        $sk = 's' . $pos;
-        if (array_key_exists($sk, $memo)) {
-            return $memo[$sk];
-        }
-        if (preg_match('/\G\[\[\/size\]\]/i', $src, $cm, 0, $pos)) {
-            return $memo[$sk] = array($pos, $pos + strlen($cm[0]));
-        }
-        if (stripos($src, '[[size', $pos) === $pos) {
-            $sub = $this->_sizeBlock($src, $pos, $memo);
-            if ($sub !== false) {
-                $rest = $this->_sizeBody($src, $sub[0], $memo);
-                if ($rest !== false) {
-                    return $memo[$sk] = $rest;
-                }
-            }
-        }
-        $next = strpos($src, '[[', $pos + 1);
-        if ($next === false) {
-            return $memo[$sk] = false;
-        }
-        return $memo[$sk] = $this->_sizeBody($src, $next, $memo);
     }
     
 }

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 /**
  *
  * @category   Text
@@ -48,24 +49,7 @@ class Text_Wiki_Render_Xhtml_Div extends Text_Wiki_Render {
         }
 
         if ($options['type'] == 'start') {
-            $args = $options['args'];
-            $argstr = '';
-            foreach ($args as $key => $value) {
-                // REFCORR4 Batch C: live escapes attribute values with
-                // ENT_COMPAT, and clears any value carrying a token
-                // placeholder to empty with the key kept. REFCORR8
-                // (C-R5-R1-1) narrows this: the bare u- shell that
-                // isolateId leaves for a whitespace-only authored id is
-                // NOT a placeholder carrier on live and is emitted
-                // verbatim (id="u-"). Only the 0xFF placeholder arm
-                // clears. R5R1-D1 live bytes:
-                //   <div id="u-">\n<p>body</p>\n</div>.
-                if (strpos($value, "\xFF") !== false) {
-                    $value = '';
-                }
-                $argstr .= ' ' . $key . '="' .
-                    htmlspecialchars($value, ENT_COMPAT, 'UTF-8') . '"';
-            }
+            $argstr = Text_Wiki_Internal_WikidotAttrNormalizer::renderAttrs($options['args']);
             // R4-corr correction (fossil artifact): the fossil's literal
             // "<div " carried a space the argument string does not need:
             // with no arguments it emitted "<div >", and each argument

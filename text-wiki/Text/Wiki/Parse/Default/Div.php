@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
+require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 
 /**
  *
@@ -55,27 +57,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
      * normalize_wikidot_html_attribute_value.
      */
     function normalizeValue($value) {
-        // REFCORR13: the live-discarded C0 class D is every byte below 0x20
-        // except TAB 9, LF 10, CR 13 and ESC 27; DEL 0x7F is kept too. The
-        // former wide [\x00-\x1F\x7F] dropped ESC and DEL, but live serves
-        // both verbatim in the same attribute value (C-R5F-S1-1, witnesses
-        // s07 type="A\x1bB" and s08 data-x="A\x7fB"). D is the same class
-        // REFCORR12 narrowed in Footnote/Bibitem/Bibliography/Tighten; the
-        // whitespace collapse and the REFCORR12 trailing rtrim are unchanged.
-        $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $value);
-        $value = preg_replace('/[ \t\r\n]+/', ' ', $value);
-        $value = ltrim($value, ' ');
-        // REFCORR12 general rule: the Wikidot attribute-value normalizer
-        // (ftml normalize_wikidot_html_attribute_value) also drops the
-        // trailing whitespace run, not only the leading one. The former
-        // ltrim-only shape left a trailing space on every normalized key
-        // except class, which the caller rtrimmed separately; live rtrims
-        // the whole family, so type/style/role/data-* carried one byte the
-        // live page does not (C-R5E-R1-1). The collapse above already turns
-        // any trailing space/tab/CR/LF run into one space, so this final
-        // rtrim over the ctype_space / PCRE \s byte set completes the
-        // normalization uniformly for every key.
-        return rtrim($value, " \t\n\r\v\f");
+        return Text_Wiki_Internal_WikidotAttrNormalizer::normalizeValue($value);
     }
 
     /**
@@ -85,34 +67,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
      * control bytes rather than whitespace.
      */
     function isolateId($value) {
-        if ($value === '') {
-            return '';
-        }
-        // REFCORR10 general rule: an authored id whose body carries a 0xFF
-        // token placeholder is preserved verbatim for ANY body, including
-        // one that already starts with u-, so the render's single 0xFF
-        // clear arm emits id="" with the key kept (C-R5C-R1-1, C-R5C-S1-1).
-        // The former u- prefix exclusion made the /u collapse return null
-        // and the caller drop the id, contradicting live. A whitespace-only
-        // authored id has no placeholder and still isolates to the bare
-        // u- shell (R5R1-D1), which the render emits verbatim.
-        if (strpos($value, "\xFF") !== false) {
-            return $value;
-        }
-        $clean = preg_replace('/[\x0B\x0C]/', '', $value);
-        if (preg_match('/^[ \t\n\r]/', $clean)) {
-            $leading = true;
-        } else {
-            $leading = false;
-        }
-        $collapsed = preg_replace('/[ \t\n\r]+/', ' ', trim($clean));
-        if ($collapsed === '') {
-            return 'u-';
-        }
-        if (strpos($value, 'u-') === 0) {
-            return $collapsed;
-        }
-        return 'u-' . ($leading ? ' ' : '') . $collapsed;
+        return Text_Wiki_Internal_WikidotAttrNormalizer::isolateId($value);
     }
 
     /**
@@ -140,75 +95,10 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // data-* attributes (case-sensitive names, data-* lowercased). The
         // fossil kept only class and style and stripped hidden styles, both
         // of which live contradicts.
-        $args = array();
-        // REFCORR8 C-R5-P1-1: carry, outside the compared token options,
-        // whether each stored key came from a non-empty authored value.
-        // A value authored non-empty but normalizing to empty (e.g. a
-        // whitespace-only class) is still a real attribute and renders as
-        // class=""; only a literally empty authored value is unset.
-        $authoredValue = array();
-        foreach ($attr as $key => $value) {
-            if ($key === 'id') {
-                $id = $this->isolateId($value);
-                if ($id !== '') {
-                    $args['id'] = $id;
-                }
-            } elseif ($key === 'class' || $key === 'style' || $key === 'role' || $key === 'type') {
-                $normalized = $this->normalizeValue($value);
-                if ($key === 'class') {
-                    // REFCORR12: now redundant — normalizeValue right-trims
-                    // every normalized value — but retained so the class
-                    // branch stays byte-identical for every cached case.
-                    $normalized = rtrim($normalized, " \t");
-                }
-                $args[$key] = $normalized;
-                $authoredValue[$key] = ($value !== '');
-            } elseif (strpos($key, 'data-') === 0) {
-                $lkey = strtolower($key);
-                // REFCORR8 C-R5-P1-2: case-variant duplicate data-*
-                // keys are last-wins on live, not first-wins. The
-                // lowercase key is unchanged; only the collision
-                // tie-break moves to the later authored value.
-                $args[$lkey] = $this->normalizeValue($value);
-                // REFCORR9 C-R5B-P1-5: a later case-variant authored-empty
-                // value must not clear the authored-nonempty record for the
-                // same lowercased key. Live keeps the last (empty) value as
-                // an attribute when an earlier variant authored a nonempty
-                // value; the reference's empty-unset dropped it because the
-                // flag was overwritten to false. Keep the last-wins value
-                // itself and make only the authored flag monotone across
-                // case-variant duplicates.
-                $authoredValue[$lkey] = !empty($authoredValue[$lkey]) || ($value !== '');
-            }
-        }
-        // REFCORR2 correction C-STAGE2-1: live emits a div's attributes
-        // in a fixed order, id, class, style, role, type, followed by
-        // the data-* attributes in authored order (probes
-        // muse-probe-refcorr2-diva-a1 to a8, all valid, stable and
-        // source-matching). The fossil's ksort sorted every key by
-        // name, which puts class before id and sorts the data-*
-        // attributes among themselves; the order is therefore built
-        // explicitly here, where the authored data-* order is still
-        // available. Record:
-        // conformance-refphp/contain/CORRECTION-CSTAGE2-1.md.
-        $ordered = array();
-        foreach (array('id', 'class', 'style', 'role', 'type') as $key) {
-            if (array_key_exists($key, $args)) {
-                $ordered[$key] = $args[$key];
-            }
-        }
-        foreach ($args as $key => $value) {
-            if (strpos($key, 'data-') === 0) {
-                $ordered[$key] = $value;
-            }
-        }
-        $args = $ordered;
-
-        foreach ($args as $key => $value) {
-            if (trim($value) === '' && empty($authoredValue[$key])) {
-                unset($args[$key]);
-            }
-        }
+        $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
+            $attr,
+            array('keep_empty_data' => false)
+        );
 
         $nestedEmptyOuterEndId = null;
         $nestedEmptyOuterStartId = null;
@@ -362,43 +252,15 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 }
             }
         }
-        $nEv = count($events);
-        if ($nEv < 2) {
+        $pairs = Text_Wiki_Internal_WikidotRecursiveScanner::pairEvents($events);
+        if (empty($pairs)) {
             return $src;
-        }
-        $closersFrom = array_fill(0, $nEv + 1, 0);
-        for ($k = $nEv - 1; $k >= 0; $k--) {
-            $closersFrom[$k] = $closersFrom[$k + 1] + ($events[$k]['type'] === 'C' ? 1 : 0);
         }
         $out = '';
         $lastCopied = 0;
-        $idx = 0;
-        while ($idx < $nEv) {
-            $openEv = $events[$idx];
-            if ($openEv['type'] !== 'O' || $closersFrom[$idx + 1] < 1) {
-                $idx++;
-                continue;
-            }
-            $depth = 0;
-            $matchCloseIdx = -1;
-            for ($j = $idx + 1; $j < $nEv; $j++) {
-                if ($events[$j]['type'] === 'O') {
-                    if ($closersFrom[$j + 1] >= $depth + 2) {
-                        $depth++;
-                    }
-                } else {
-                    if ($depth === 0) {
-                        $matchCloseIdx = $j;
-                        break;
-                    }
-                    $depth--;
-                }
-            }
-            if ($matchCloseIdx === -1) {
-                $idx++;
-                continue;
-            }
-            $closeEv = $events[$matchCloseIdx];
+        foreach ($pairs as $pair) {
+            $openEv = $pair[0];
+            $closeEv = $pair[1];
             $matches = array(
                 substr($src, $openEv['start'], $closeEv['end'] - $openEv['start']),
                 $openEv['leadNl'],
@@ -414,7 +276,6 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);
             $out .= $this->process($matches);
             $lastCopied = $closeEv['end'];
-            $idx = $matchCloseIdx + 1;
         }
         if ($lastCopied === 0) {
             return $src;
