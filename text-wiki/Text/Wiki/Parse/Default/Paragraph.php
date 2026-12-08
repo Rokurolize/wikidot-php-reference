@@ -267,10 +267,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     protected function tokenizeScoredSpans() {
         $delim = preg_quote($this->wiki->delim, '/');
         $unit = '(?:[ \t\r\n]|' . $delim . '[0-9]+' . $delim . ')';
-        $pattern = '/(' . $unit . '*)\[\[span_([^\]]*)\]\](.*?)\[\[\/span\]\]('
+        // REFCORR90 (#2299, #2300): require either `]]` or ASCII whitespace
+        // immediately after `[[span_` (rejecting non-space/Unicode suffixes),
+        // and match innermost-first in a loop so nested `[[span_]]` pairs
+        // cleanly into nested <span> elements.
+        $pattern = '/(' . $unit . '*)\[\[span_((?:\s[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s[^\]]*)?\]\]).)*?)\[\[\/span\]\]('
             . $unit . '*)/is';
-        $this->wiki->source = preg_replace_callback(
-            $pattern, array(&$this, 'replaceScoredSpan'), $this->wiki->source);
+        do {
+            $oldSource = $this->wiki->source;
+            $this->wiki->source = preg_replace_callback(
+                $pattern, array(&$this, 'replaceScoredSpan'), $oldSource);
+        } while ($oldSource !== $this->wiki->source);
     }
 
     /**

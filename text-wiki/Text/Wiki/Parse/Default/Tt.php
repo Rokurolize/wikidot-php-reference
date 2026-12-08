@@ -145,7 +145,11 @@ class Text_Wiki_Parse_Tt extends Text_Wiki_Parse {
         }
         $body = preg_replace('/[ \t]+/', ' ', $body);
 
-        if ($body === '' || $body === '0') {
+        // REFCORR90 (#2272): PHP's empty() suppresses bare {{0}} (no edge
+        // padding), while space/tab-padded zero ({{ 0 }}, {{ 0}}, {{0 }},
+        // {{\t0\t}}) is non-empty before trimming and renders <tt>0</tt> with
+        // hoisted edge spaces.
+        if ($body === '' || ($body === '0' && $leading === '' && $trailing === '')) {
             if ($body === '' && ($leading !== '' || $trailing !== '')) {
                 return ' ';
             }

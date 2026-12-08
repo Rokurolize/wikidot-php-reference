@@ -883,16 +883,19 @@ $2$3[[/li]]
                 // REFCORR10 general rule: an EMPTY item cannot hold a nested
                 // list. Keep the empty item with one break and emit the
                 // attached nested lists as siblings after this list closes.
+                // REFCORR90 (#2301): only an empty [[li]] with attached
+                // sibling nested lists (outside [[/li]]) hoists them as
+                // siblings after this list closes; an explicit [[ul]]/[[ol]]
+                // inside [[li]]...[[/li]] nests inside the outer <li>.
                 $nestedPhs = array();
-                foreach (array_merge(array($item['body']), $item['attached_nested']) as $srcPart) {
+                foreach ($item['attached_nested'] as $srcPart) {
                     if (preg_match_all('/\x02EXPLIST_\d+\x03/', $srcPart, $pm)) {
                         foreach ($pm[0] as $ph) {
                             $nestedPhs[] = $ph;
                         }
                     }
                 }
-                $bodyNoPh = preg_replace('/\s|\x02EXPLIST_\d+\x03/', '', $item['body']);
-                if ($bodyNoPh === '' && count($nestedPhs) > 0) {
+                if (trim($item['body']) === '' && count($nestedPhs) > 0) {
                     $emptyBr = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl'));
                     $emptyLiStart = $this->wiki->addToken($this->rule, array('type' => 'explicit_item_start', 'attrs' => $item['attrs'], 'lead' => ''));
                     $emptyLiEnd = $unclosed ? '' : $this->wiki->addToken($this->rule, array('type' => 'explicit_item_end', 'lead' => ''));
@@ -1088,6 +1091,14 @@ $2$3[[/li]]
             $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
             $leadBeforeLiClose = "\n";
             $b = $prefixText . $nlTok . $natInfo['str'];
+        } elseif (preg_match('/^\s*(\x02EXPLIST_\d+\x03)\s*$/s', $b, $em)) {
+            // REFCORR90 (#2301): nested explicit [[ul]]/[[ol]] at the start of
+            // [[li]] renders directly inside the outer <li>.
+            $ph = $em[1];
+            $nInfo = $nestedMap[$ph];
+            $this->wiki->tokens[$nInfo['end_key']][1]['trail'] = "\n";
+            $leadAfterLiOpen = "\n";
+            $b = $nInfo['str'];
         } elseif (preg_match('/^(.*?)(\s*)(\x02EXPLIST_\d+\x03)\s*$/s', $b, $em)) {
             // REFCORR29: when a nested explicit list is the final structural
             // child, indentation before its placeholder and same-line opener

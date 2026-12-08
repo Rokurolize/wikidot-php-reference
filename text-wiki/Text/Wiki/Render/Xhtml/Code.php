@@ -91,15 +91,22 @@ class Text_Wiki_Render_Xhtml_Code extends Text_Wiki_Render {
             // Strip them so the token stream matches the live-adjudicated
             // ftml corpus pins (code/highlight-* wikidot.html).
             $text = preg_replace('/<span class="hl-[a-z]+"><\/span>/', '', $text);
-            // R2 Code FRAME item: live puts a newline after the wrapper's
-            // opening <div> and around the hl-main child. The vendor output
-            // already carries the hl-main div, so insert the newlines inside
-            // it rather than adding a second wrapper.
-            $text = str_replace(
-                array('<div class="hl-main">', '</pre></div>'),
-                array("<div class=\"hl-main\">\n", "</pre></div>\n"),
-                $text
-            );
+            // REFCORR90 (#2282): live post-Tidy strips empty <pre></pre>
+            // inside <div class="hl-main"> for empty/whitespace-only
+            // highlighted code blocks.
+            if ($text === '<div class="hl-main"><pre></pre></div>') {
+                $text = "<div class=\"hl-main\"></div>\n";
+            } else {
+                // R2 Code FRAME item: live puts a newline after the wrapper's
+                // opening <div> and around the hl-main child. The vendor output
+                // already carries the hl-main div, so insert the newlines inside
+                // it rather than adding a second wrapper.
+                $text = str_replace(
+                    array('<div class="hl-main">', '</pre></div>'),
+                    array("<div class=\"hl-main\">\n", "</pre></div>\n"),
+                    $text
+                );
+            }
             $text = "<div class=\"code\">\n" . $text . "</div>";
         } elseif (trim($text) === '') {
             // Empty (or all-whitespace) bodies render as a bare wrapper on

@@ -1,0 +1,48 @@
+{"id": "2269-mailto-upper", "output": "<p><a href=\"MAILTO:a@b.com\">MAILTO:a@b.com</a></p>"}
+{"id": "2269-tel-mixed", "output": "<p><a href=\"Tel:12345\">Tel:12345</a></p>"}
+{"id": "2269-news-upper", "output": "<p><a href=\"NEWS:comp.lang.rust\">NEWS:comp.lang.rust</a></p>"}
+{"id": "2269-mailto-label", "output": "<p><a href=\"MAILTO:a@b.com\">Email Us</a></p>"}
+{"id": "2269-sms-upper", "output": "<p><a href=\"SMS:+1234567890\">SMS:+1234567890</a></p>"}
+{"id": "2269-mailto-lower-ctrl", "output": "<p><a href=\"mailto:a@b.com\">mailto:a@b.com</a></p>"}
+{"id": "2272-pad-both", "output": "<p>ab</p>"}
+{"id": "2272-pad-left", "output": "<p>ab</p>"}
+{"id": "2272-pad-right", "output": "<p>ab</p>"}
+{"id": "2272-pad-tabs", "output": "<p>ab</p>"}
+{"id": "2272-bare-zero-ctrl", "output": "<p>ab</p>"}
+{"id": "2272-pad-00-ctrl", "output": "<p>a <tt>00</tt> b</p>"}
+{"id": "2272-pad-spaces-ctrl", "output": "<p>a b</p>"}
+{"id": "2274-sub3-triple-nested", "output": "<p><span style=\"white-space: pre-wrap;\">@a&#32;@&lt;x&gt;@&#32;b</span></p>"}
+{"id": "2274-double-nested-ctrl", "output": ""}
+{"id": "2274-at6-ctrl", "output": "<p>@<span style=\"white-space: pre-wrap;\">x</span></p>"}
+{"id": "2282-empty-cpp", "output": "\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre></pre></div>\n</div>"}
+{"id": "2282-ws-html", "output": "\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre></pre></div>\n</div>"}
+{"id": "2282-nl-html", "output": "\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre></pre></div>\n</div>"}
+{"id": "2282-nonempty-ctrl", "output": "\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-brackets\">&lt;</span><span class=\"hl-reserved\">b</span><span class=\"hl-brackets\">&gt;</span><span class=\"hl-code\">hi</span><span class=\"hl-brackets\">&lt;/</span><span class=\"hl-reserved\">b</span><span class=\"hl-brackets\">&gt;</span></pre></div>\n</div>"}
+{"id": "2294-bold-anchor", "output": "<p>** <a href=\"http://example.com/p\">text</a>**</p>"}
+{"id": "2294-italic-anchor", "output": "<p>// <a href=\"http://example.com/p\">text</a>//</p>"}
+{"id": "2294-underline-anchor", "output": "<p>__ <a href=\"http://example.com/p\">text</a>__</p>"}
+{"id": "2294-strike-anchor", "output": "<p>&#8212; <a href=\"http://example.com/p\">text</a>&#8212;</p>"}
+{"id": "2294-nospace-ctrl", "output": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>"}
+{"id": "2296-table-zwsp", "output": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "2296-row-ideosp", "output": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "2296-cell-bom", "output": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "2296-hcell-lrm", "output": "<table>\n<tr>\n<th>x</th>\n</tr>\n</table>"}
+{"id": "2296-table-nbsp", "output": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "2296-table-foo", "output": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "2296-valid-ctrl", "output": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "2298-class-spaces", "output": "<img src=\"https://example.com/a.png\" class=\"a  b\" alt=\"a.png\" />"}
+{"id": "2298-class-tab", "output": "<img src=\"https://example.com/a.png\" class=\"a    b\" alt=\"a.png\" />"}
+{"id": "2298-style-spaces", "output": "<img src=\"https://example.com/a.png\" style=\"color:  red\" alt=\"a.png\" class=\"image\" />"}
+{"id": "2298-title-nl", "output": "<img src=\"https://example.com/a.png\" title=\"a\nb\" alt=\"a.png\" class=\"image\" />"}
+{"id": "2298-alt-mixed", "output": "<img src=\"https://example.com/a.png\" alt=\"a  b    c\nd\" class=\"image\" />"}
+{"id": "2299-span-scored-nested", "output": "<p><span>[[span_]]leaf</span>[[/span]]</p>"}
+{"id": "2299-span-regular-nested-ctrl", "output": "<p><span><span>leaf</span></span></p>"}
+{"id": "2300-span-zwsp", "output": "<span>x</span>"}
+{"id": "2300-span-ideosp", "output": "<span>x</span>"}
+{"id": "2300-span-bom", "output": "<span>x</span>"}
+{"id": "2300-span-nbsp", "output": "<span>x</span>"}
+{"id": "2300-span-foo", "output": "<span>x</span>"}
+{"id": "2300-span-valid-ctrl", "output": "<span>x</span>"}
+{"id": "2301-ul-ul", "output": "<div><ul>\n<li><br /></li>\n</ul>\n<ul>\n<li>leaf</li>\n</ul>\n<br />\n</div>"}
+{"id": "2301-ol-ol", "output": "<div><ol>\n<li><br /></li>\n</ol>\n<ol>\n<li>leaf</li>\n</ol>\n<br />\n</div>"}
+{"id": "2301-ul-ol", "output": "<div><ul>\n<li><br /></li>\n</ul>\n<ol>\n<li>leaf</li>\n</ol>\n<br />\n</div>"}

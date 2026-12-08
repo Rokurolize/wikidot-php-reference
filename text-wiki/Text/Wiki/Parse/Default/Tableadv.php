@@ -60,6 +60,14 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
     function process($matches) {
         $head = $matches[1];
         $body = $matches[2];
+        // REFCORR90 (#2296): live requires either an empty head or leading
+        // ASCII whitespace after `[[table`; non-space and Unicode suffixes
+        // (U+200B, U+3000, U+FEFF, U+200E, U+00A0, `tablefoo`) reject the
+        // table and stay literal. Checking in process() keeps the recursive
+        // (?R) head grammar intact for REFCORR24 nested quoted-head tables.
+        if ($head !== '' && !preg_match('/^\s/', $head)) {
+            return $matches[0];
+        }
         // REFCORR85: two adjacent plain [[table]] openers are not a nested
         // table. Live keeps the FIRST opener literal, opens the table on the
         // SECOND, parses its row/cell, closes on the first [[/table]] and
@@ -89,18 +97,18 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // into the outer row or cell grammar.
         $body = $this->_scanTableadv($body, true);
 
-        $rowRe = '~\[\[row([^\]]*)\]\](.*?)\[\[/row\]\]~si';
+        $rowRe = '~\[\[row((?:\s[^\]]*)?)\]\](.*?)\[\[/row\]\]~si';
         preg_match_all($rowRe, $body, $rows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
         if (count($rows) === 0) {
             return $matches[0];
         }
         $leadingRows = substr($body, 0, $rows[0][0][1]);
-        $leadingRows = preg_replace('~\[\[table(?:"[^"]*""|"[^"]*"|[^\]])*\]\]~si', '', $leadingRows);
+        $leadingRows = preg_replace('~\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\]~si', '', $leadingRows);
         if (trim($leadingRows) !== '') {
             return $matches[0];
         }
 
-        $cellRe = '~\[\[(cell|hcell)([^\]]*)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
+        $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
         $hasInterRowContent = false;

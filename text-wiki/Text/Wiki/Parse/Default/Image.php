@@ -262,6 +262,19 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
                     $options['attr'][$trimKey] = ($trimKey !== 'link')
                         ? trim($clean, " \t\n\r\f\v")
                         : rtrim($clean, " \t\n\r\f\v");
+                    // REFCORR90 (#2298): live post-Tidy collapses interior
+                    // spaces, tabs, and newlines in quoted [[image]]
+                    // attributes to a single space.
+                    if ($trimKey !== 'link') {
+                        $options['attr'][$trimKey] = preg_replace('/[ \t\r\n]+/', ' ', $options['attr'][$trimKey]);
+                    }
+                }
+            }
+            foreach (array('title', 'alt') as $textKey) {
+                if (isset($options['attr'][$textKey])) {
+                    // REFCORR90 (#2298): collapse interior spaces, tabs, and
+                    // newlines to a single space while preserving edge spaces.
+                    $options['attr'][$textKey] = preg_replace('/[ \t\r\n]+/', ' ', $options['attr'][$textKey]);
                 }
             }
         }

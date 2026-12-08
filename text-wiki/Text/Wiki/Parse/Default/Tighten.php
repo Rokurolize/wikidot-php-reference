@@ -161,7 +161,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // outer strong/emphasis scope and must propagate outward as well.
         $edgeInlineRules = array(
             'Colortext' => true, 'Span' => true, 'Size' => true,
-            'Strong' => true, 'Emphasis' => true, 'Underline' => true,
+            'Anchor' => true, 'Strong' => true, 'Emphasis' => true, 'Underline' => true,
             'Strikethrough' => true, 'Tt' => true,
             'Superscript' => true, 'Subscript' => true,
         );
@@ -175,8 +175,11 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 $pattern = preg_quote($literal, '/');
                 $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
                 if ($type === 'start') {
-                    $source = preg_replace('/' . $pattern . ' /', ' ' . $literal, $source);
+                    if ($tok[0] !== 'Anchor' || !empty($tok[1]['edge_lead'])) {
+                        $source = preg_replace('/' . $pattern . ' /', ' ' . $literal, $source);
+                    }
                 } elseif ($type === 'end'
+                    && $tok[0] !== 'Anchor'
                     && empty($tok[1]['preserve_trailing_edge'])) {
                     $source = preg_replace('/ ' . $pattern . '/', $literal . ' ', $source);
                 }
