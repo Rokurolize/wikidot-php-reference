@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
 
 /**
 * 
@@ -46,7 +47,7 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     // "$$" just like the existing suppressRules set, and a Footnote token
     // swallowed by a suppressed formula leaves no footnote footer behind.
     // REFCORR95 (#2520): Rawold (``...``) also suppresses inline math to "$$".
-    public static $suppressRules = array('Freelink', 'Raw', 'Rawold', 'Newline', 'Image', 'Date', 'Break', 'Anchor', 'Equationreference', 'Bibcite', 'User', 'Button', 'Footnote', 'Span', 'Size', 'Iframe', 'File', 'Embed', 'Table');
+    public static $suppressRules = Text_Wiki_Internal_OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES;
 
     protected $swallowedFootnotes = array();
 
@@ -58,14 +59,7 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     */
     function optionReplacement($token)
     {
-        $options = isset($token[1]) && is_array($token[1]) ? $token[1] : array();
-        if (isset($options['text']) && is_string($options['text'])) {
-            return $options['text'];
-        }
-        if (isset($options['href']) && is_string($options['href'])) {
-            return $options['href'];
-        }
-        return '';
+        return Text_Wiki_Internal_OpaqueBodyInspector::optionReplacement($token);
     }
 
     /**
@@ -78,42 +72,14 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     */
     function expandSource($bytes, $seen, $depth)
     {
-        if ($depth > 64 || strpos($bytes, $this->wiki->delim) === false
-            || !preg_match_all('/\xFF(\d+)\xFF/', $bytes, $ph, PREG_OFFSET_CAPTURE)) {
-            return array(false, $bytes);
-        }
-        $out = '';
-        $pos = 0;
-        foreach ($ph[0] as $i => $hit) {
-            $whole = $hit[0];
-            $start = $hit[1];
-            if ($start > $pos) {
-                $out .= substr($bytes, $pos, $start - $pos);
-            }
-            $tid = $ph[1][$i][0];
-            $token = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
-            $name = ($token !== null && isset($token[0])) ? $token[0] : '';
-            if (in_array($name, self::$suppressRules, true)) {
-                return array(true, '');
-            }
-            if ($token === null || isset($seen[$tid])) {
-                $out .= $whole;
-            } elseif (isset($this->wiki->tokenSource[$tid])) {
-                $next = $seen;
-                $next[$tid] = true;
-                list($suppressed, $replacement) = $this->expandSource(
-                    $this->wiki->tokenSource[$tid], $next, $depth + 1);
-                if ($suppressed) {
-                    return array(true, '');
-                }
-                $out .= $replacement;
-            } else {
-                $out .= $this->optionReplacement($token);
-            }
-            $pos = $start + strlen($whole);
-        }
-        $out .= substr($bytes, $pos);
-        return array(false, $out);
+        return Text_Wiki_Internal_OpaqueBodyInspector::expandOrSuppress(
+            $this->wiki,
+            $bytes,
+            self::$suppressRules,
+            $seen,
+            $depth,
+            64
+        );
     }
 
     /**
@@ -154,14 +120,9 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
 
     protected function collectFootnoteIds($bytes)
     {
-        if (strpos($bytes, $this->wiki->delim) === false
-            || !preg_match_all('/\xFF(\d+)\xFF/', $bytes, $ph)) {
-            return;
-        }
-        foreach ($ph[1] as $tid) {
-            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
-            if ($tok !== null && isset($tok[0]) && $tok[0] === 'Footnote'
-                && isset($tok[1]['id'])) {
+        $tokens = Text_Wiki_Internal_OpaqueBodyInspector::collectTokensByRule($this->wiki, $bytes, 'Footnote');
+        foreach ($tokens as $tok) {
+            if (isset($tok[1]['id'])) {
                 $this->swallowedFootnotes[(int) $tok[1]['id']] = true;
             }
         }

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
 
 /**
 * 
@@ -107,15 +108,12 @@ class Text_Wiki_Parse_Math extends Text_Wiki_Parse {
         $options = array('label'=>$label, 'content'=>$content, 'id'=>$id, 'type' => $type);
         // REFCORR95 (#2516): Raw/Rawold placeholders inside [[math]] advance the
         // equation counter but empty <div class="math-equation"></div> on live.
-        if (strpos($content, $this->wiki->delim) !== false
-            && preg_match_all('/' . preg_quote($this->wiki->delim, '/') . '(\d+)' . preg_quote($this->wiki->delim, '/') . '/', $content, $ph)) {
-            foreach ($ph[1] as $tid) {
-                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
-                if ($tok !== null && ($tok[0] === 'Raw' || $tok[0] === 'Rawold')) {
-                    $options['suppressed'] = true;
-                    break;
-                }
-            }
+        if (Text_Wiki_Internal_OpaqueBodyInspector::containsAnyRule(
+            $this->wiki,
+            $content,
+            Text_Wiki_Internal_OpaqueBodyInspector::MATH_SUPPRESS_RULES
+        )) {
+            $options['suppressed'] = true;
         }
         $this->wiki->vars['equationsArray'][$label] = $id;
         $id++;
