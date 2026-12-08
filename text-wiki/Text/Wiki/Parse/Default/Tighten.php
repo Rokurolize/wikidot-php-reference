@@ -219,6 +219,10 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 $trimBefore[(int)$tid] = true;
                 continue;
             }
+            if ($tok[0] === 'Break' && !empty($tok[1]['trim_preceding_space'])) {
+                $trimBefore[(int)$tid] = true;
+                continue;
+            }
             if ($tok[0] === 'List' && isset($tok[1]['type'])
                 && substr($tok[1]['type'], -9) === '_item_end') {
                 $trimBefore[(int)$tid] = true;
