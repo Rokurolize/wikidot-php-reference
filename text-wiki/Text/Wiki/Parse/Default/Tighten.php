@@ -127,6 +127,33 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 if (Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)
                     || Text_Wiki_Internal_TokenTraits::isEmptyRawoldToken($tok)) {
                     $emptyRawIds[(int)$tid] = true;
+                } elseif (is_array($tok) && $tok[0] === 'Image' && isset($tok[1]['src'])
+                    && preg_match('/^:first/', $tok[1]['src'])) {
+                    // #2561: an empty-rendering [[image :first]] (no attached images on
+                    // the page) renders to "" in Xhtml/Image.php; make its placeholder
+                    // transparent to horizontal-space collapse so "before [[image :first]] after"
+                    // folds to "before after" as on live Wikidot.
+                    $emptyFirst = true;
+                    if (class_exists('DB_PagePeer') && class_exists('DB_FilePeer')
+                        && isset($GLOBALS['site']) && isset($this->wiki->vars['pageName'])) {
+                        $page = DB_PagePeer::instance()->selectByName(
+                            $GLOBALS['site']->getSiteId(),
+                            $this->wiki->vars['pageName']
+                        );
+                        if ($page) {
+                            $c = new Criteria();
+                            $c->add("page_id", $page->getPageId());
+                            $c->add("mimetype", "^image", "~*");
+                            $c->add("has_resized", true);
+                            $c->addOrderAscending("filename");
+                            if (DB_FilePeer::instance()->selectOne($c)) {
+                                $emptyFirst = false;
+                            }
+                        }
+                    }
+                    if ($emptyFirst) {
+                        $emptyRawIds[(int)$tid] = true;
+                    }
                 }
             }
             if (! empty($emptyRawIds)) {

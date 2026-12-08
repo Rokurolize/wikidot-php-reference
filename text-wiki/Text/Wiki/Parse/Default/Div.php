@@ -175,7 +175,22 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         if ($score !== '') {
             $body = ltrim($content, "\r\n");
             if (preg_match('/[\r\n]+$/', $body)) {
-                $body = rtrim($body, "\r\n") . "\n";
+                // #2625: a scored [[div_]] inline inside a `||` simple table row
+                // must not retain a trailing newline before the Div end token, or
+                // Table.php splits the row and drops the cell while leaking </div>||.
+                $inlineTableCell = false;
+                if ($matches[1] === '' && isset($matches[6])) {
+                    $openStart = intval($matches[6]);
+                    $beforeOpen = substr($this->wiki->source, 0, $openStart);
+                    $lineStart = strrpos($beforeOpen, "\n");
+                    $linePrefix = ($lineStart === false)
+                        ? $beforeOpen
+                        : substr($beforeOpen, $lineStart + 1);
+                    if (strncmp($linePrefix, '||', 2) === 0) {
+                        $inlineTableCell = true;
+                    }
+                }
+                $body = rtrim($body, "\r\n") . ($inlineTableCell ? '' : "\n");
             }
             return $matches[1] . $matches[1] . $start . $body . $end;
         }
