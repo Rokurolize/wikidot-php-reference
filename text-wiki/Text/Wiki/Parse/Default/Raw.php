@@ -213,12 +213,14 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             // REFCORR85 / REFCORR90 (#2274): a @@...@@ or @@@...@@ body
             // containing a complete @<...>@ discards the whole double-at raw
             // on live (for $run === 3 the third @ is part of the raw body).
-            // REFCORR97 (#2618): emit an empty Raw token rather than deleting
-            // the line so surrounding lines stay in one <p> with <br /><br />.
+            // REFCORR97 (#2618) / REFCORR98: emit an empty Raw token when the
+            // discarded span follows a non-empty line so both lines-between
+            // (`<br /><br />`) and paragraph-end before a blank line/heading
+            // (trailing `<br />`) preserve the line break, while standalone
+            // spans emit no Raw token (preserving refcorr81/85/90 pins).
             if (($run === 2 || $run === 3) && preg_match('/@<[^\n]*?>@/', $body)) {
-                $betweenLines = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n"
-                    && $k + 1 < $n && $src[$k] === "\n" && $src[$k + 1] !== "\n");
-                if ($betweenLines) {
+                $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
+                if ($afterLine) {
                     $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
                 }
                 $i = $k;
