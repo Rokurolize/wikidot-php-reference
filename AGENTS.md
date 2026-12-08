@@ -87,6 +87,26 @@ When a later round supersedes an older pin, update the older verifier and correc
 
 Make the narrowest parser or renderer change that reproduces the evidenced live behavior. Do not substitute modern web hardening or fossil-source aesthetics for compatibility; observable live behavior controls even when it looks broken, insecure, obsolete, or pathological. If reproducing it is impossible or crosses an explicit deployment boundary, document the evidence and the deliberate divergence instead of silently hardening the implementation.
 
+## Refactoring guardrails and merge gate
+
+Any structural cleanup, modularization, or performance refactor in `text-wiki/` or `harness/` must stay within the **4-Tier Refactoring Viability Matrix** and pass the **4-Stage Automated Merge Gate** (`php-ref-refactor-gate.py`) before merge.
+
+### 4-Tier Refactoring Viability Matrix
+
+| Tier | Classification | Permitted scope | Parity constraint |
+| --- | --- | --- | --- |
+| **Tier 1** | Pure equivalence | Dead-code removal, linear-time indexing, local cleanup, and doc/comment updates | Byte-identical output across `expand`, `tokens`, and `render` modes; zero token-ID or HTML drift |
+| **Tier 2** | Additive quirk-parameterized primitives | Extracting shared scanners, attribute parsers, placeholder-shielding helpers, token traits, or preprocessor/URI utilities | Every rule-specific live quirk must be explicitly parameterized per caller; never normalize away rule-specific edge cases behind a uniform abstraction |
+| **Tier 3** | Stage 1 / Stage 2 Tidy split | Isolating Stage 1 (parse, token emission, raw Xhtml render) from Stage 2 (FFI-backed `libtidy` 5.8.0 structural repair via `purifyRecoveredHtml()`) | Preserve exact Stage 1 bytes, exact Stage 2 trigger predicates, and live's measured FFI tidy pipeline (`indent=false`, `output-xhtml=true`, `wrap=0`, `preserve-entities=yes`, two save passes, no `tidyCleanAndRepair`) |
+| **Tier 4** | Do-Not-Over-Clean parity-invariant zones | Load-bearing parity mechanisms marked `// PARITY-INVARIANT:` in `text-wiki/Text/Wiki.php` (`$rules` application order, `renumberModuleFamilyBeforeRaw()`, `renderLiteralUfffdRecovery()`) | Off-limits to cleanup refactors; do not reorder rules, remove token renumbering/compaction, or simplify U+FFFD delimiter-collision / token-index-leak recovery. Any behavioral change requires live-backed evidence and a dedicated `REFCORR` round |
+
+### 4-Stage Automated Merge Gate (`php-ref-refactor-gate.py`)
+
+- **Gate 0 — Scope, Syntax, and Tier Guard**: Lint modified PHP files (`php -l`), confirm PHP CLI FFI + `libtidy.so.58` prerequisites, and verify no unauthorized executable edits inside Tier 4 `// PARITY-INVARIANT:` zones.
+- **Gate 1 — Token and Post-Parse Equivalence**: Compare `harness/batch.php` `tokens` and `expand` outputs (and `probe-source.php` / `state-restricted.php` where relevant) against `origin/main` to verify zero drift in token allocation order, options, or residual source.
+- **Gate 2 — Full Conformance Verifier Sweep**: Run the full tree-enumerated conformance verifier suite via `run_verifier_sweep.py` (`conformance/**/verify_*.py`); all verifiers must pass with 0 failures.
+- **Gate 3 — Corpus Render Differential**: Diff `harness/batch.php render` HTML output against `origin/main` across the corpus differential set; pure refactors (Tiers 1–3) require 0 byte diffs, and any intentional movement must be backed by a `REFCORR` round.
+
 ## Pull requests and snapshots
 
 Develop on a focused branch from current `origin/main`. Commit with a concise subject in the existing style and a body written as single flowing unwrapped lines. Push to this repository's `origin` fork, open the pull request explicitly against that fork's `main`, and include `## Summary`, `## Validation`, and `#### Test plan` sections. State whether live access was used; most correction rounds should use already frozen evidence and spend no live access at all.

@@ -49,6 +49,9 @@ class Text_Wiki {
     *
     */
 
+    // PARITY-INVARIANT: Tier 4 — Do not reorder, merge, or remove entries in
+    // $rules; rule application order governs token allocation, cross-rule
+    // shielding, and live Wikidot parity (requires a live-backed REFCORR round).
     public $rules = array(
     		'Include',
         'Prefilter',
@@ -916,6 +919,9 @@ class Text_Wiki {
      * Only delimited token references are rewritten; ordinary numeric
      * option values are untouched.
      */
+    // PARITY-INVARIANT: Tier 4 — Do not remove or simplify module-family-before-raw
+    // token renumbering/compaction; live allocates Module/Modulepre/Module654 before
+    // Raw/Rawold/Html and delimiter-collision probes pin exact token IDs (REFCORR70).
     function renumberModuleFamilyBeforeRaw()
     {
         if (!$this->tokens) {
@@ -1143,6 +1149,9 @@ class Text_Wiki {
     *
     */
 
+    // PARITY-INVARIANT: Tier 4 — Do not over-clean literal U+FFFD recovery,
+    // origin-tagged delimiter tracking, token-index leak walks, or the Stage 2
+    // FFI libtidy repair (R-UFFFD-1 / REFCORR7 / REFCORR66 / REFCORR95).
     function renderLiteralUfffdRecovery($format)
     {
         foreach (array_keys($this->parseObj) as $rule) {
