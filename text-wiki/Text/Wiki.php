@@ -2011,6 +2011,10 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
                     // yes, get the replacement text for the delimited
                     // token number and unset the flag.
+                    if ($key === '' || !ctype_digit($key) || !isset($this->tokens[(int)$key])) {
+                        $in_delim = false;
+                        continue;
+                    }
                     $key = (int)$key;
                     $rule = $this->tokens[$key][0];
                     $opts = $this->tokens[$key][1];
@@ -2056,7 +2060,9 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
                             $inFootnoteItem = false;
                         }
                     }
-                    $renderedToken = $this->renderObj[$rule]->token($opts);
+                    $renderedToken = (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule]))
+                        ? $this->renderObj[$rule]->token($opts)
+                        : '';
                     // Legacy compatibility for frozen pre-Tier-3 Embed render
                     // copies swapped in by historical conformance verifiers
                     // (e.g. refcorr93) that predate $this->wiki->requiresPurify.
