@@ -180,8 +180,10 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                 $condition = $parts[0];
                 $authored = $condition;
                 $semantic = trim($condition, " \t");
+                // REFCORR91 (#2338): live Wikidot checks `false` and `null`
+                // case-sensitively (`FALSE` and `NULL` are both truthy).
                 $truth = ($authored !== '' && $semantic !== '0'
-                    && $semantic !== 'null' && strcasecmp($semantic, 'false') !== 0);
+                    && $semantic !== 'null' && $semantic !== 'false');
                 // REFCORR88 (#2218) + REFCORR89 (#2280): true branch is parts[1],
                 // false branch is parts[2] (discarding trailing fields beyond the
                 // third ` | ` separator).

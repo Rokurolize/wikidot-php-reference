@@ -839,6 +839,22 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return false;
     }
 
+    // REFCORR91 (#2343): whether a paragraph run contains a Span end token.
+    protected function runHasSpanEnd($run) {
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (! preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $run, $ms)) {
+            return false;
+        }
+        foreach ($ms[1] as $id) {
+            $tok = isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
+            if ($tok !== null && $tok[0] === 'Span'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // REFCORR87 (#2184): a final blank-line-separated run inside a no-[[li]]
     // explicit list (ending at explicit_none_item_end) stays bare at page root
     // on saved live pages rather than wrapping in <p>.
@@ -989,13 +1005,28 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $skip = $this->getConf('skip', array());
         
         if (in_array($token_type, $skip)) {
-            if ($token_type === 'divalign'
-                && trim($matches[0]) === $delim . $key . $delim) {
-                $start = $this->wiki->addToken($this->rule, array(
-                    'type' => 'start', 'divalign_shell' => true));
-                $end = $this->wiki->addToken($this->rule, array(
-                    'type' => 'end', 'divalign_shell' => true));
-                return $start . trim($matches[0]) . $end . "\n\n";
+            if ($token_type === 'divalign') {
+                if (trim($matches[0]) === $delim . $key . $delim) {
+                    $start = $this->wiki->addToken($this->rule, array(
+                        'type' => 'start', 'divalign_shell' => true));
+                    $end = $this->wiki->addToken($this->rule, array(
+                        'type' => 'end', 'divalign_shell' => true));
+                    return $start . trim($matches[0]) . $end . "\n\n";
+                }
+                // REFCORR91 (#2343): when a Divalign end token shares a run
+                // with a closing Span token (e.g. `</div><br /></span>`), live
+                // wraps the run in <p>...</p>; purifyHtml then preserves the
+                // trailing empty `<p><span ...></span></p>` for attributed
+                // spans while dropping it for unattributed spans.
+                if (isset($this->wiki->tokens[$key][1]['type'])
+                    && $this->wiki->tokens[$key][1]['type'] === 'end'
+                    && $this->runHasSpanEnd($matches[0])) {
+                    $start = $this->wiki->addToken($this->rule, array(
+                        'type' => 'start'));
+                    $end = $this->wiki->addToken($this->rule, array(
+                        'type' => 'end'));
+                    return $start . trim($matches[0]) . $end . "\n\n";
+                }
             }
             // this type of token should not have paragraphs applied to it.
             // return the entire matched text.
