@@ -47,45 +47,33 @@ class Text_Wiki_Render_Xhtml extends Text_Wiki_Render {
         $charset = $this->getConf('charset', 'UTF-8');
 
         // have to check null and false because HTML_ENTITIES is a zero
-        if ($type === HTML_ENTITIES) {
+        if ($type === HTML_ENTITIES || $type === HTML_SPECIALCHARS) {
+            // Protect genuine token delimiters ($this->wiki->delim, "\xFF")
+            // with a unique ASCII sentinel before calling htmlentities() or
+            // htmlspecialchars() with ENT_SUBSTITUTE. Relying on ENT_SUBSTITUTE
+            // mapping "\xFF" to U+FFFD and reversing via str_replace() would
+            // also turn invalid UTF-8 bytes in user text into raw "\xFF"
+            // delimiters, corrupting token boundaries in Text_Wiki::render().
+            $delim = $this->wiki->delim;
+            $sentinel = '__TW_DELIM_SENTINEL__';
+            while (strpos($this->wiki->source, $sentinel) !== false) {
+                $sentinel .= '_X';
+            }
 
-			// keep a copy of the translated version of the delimiter
-			// so we can convert it back.
-			$new_delim = htmlentities($this->wiki->delim, $quotes, $charset);
+            $protected = str_replace($delim, $sentinel, $this->wiki->source);
 
-			// convert the entities.  we silence the call here so that
-			// errors about charsets don't pop up, per counsel from
-			// Jan at Horde.  (http://pear.php.net/bugs/bug.php?id=4474)
-			$this->wiki->source = @htmlentities(
-				$this->wiki->source,
-				$quotes,
-				$charset
-			);
+            // convert the entities.  we silence the call here so that
+            // errors about charsets don't pop up, per counsel from
+            // Jan at Horde.  (http://pear.php.net/bugs/bug.php?id=4474)
+            if ($type === HTML_ENTITIES) {
+                $escaped = @htmlentities($protected, $quotes, $charset);
+            } else {
+                $escaped = @htmlspecialchars($protected, $quotes);
+            }
 
-			// re-convert the delimiter
-			$this->wiki->source = str_replace(
-				$new_delim, $this->wiki->delim, $this->wiki->source
-			);
-
-		} elseif ($type === HTML_SPECIALCHARS) {
-
-			// keep a copy of the translated version of the delimiter
-			// so we can convert it back.
-			$new_delim = htmlspecialchars($this->wiki->delim, $quotes);
-
-			// convert the entities.  we silence the call here so that
-			// errors about charsets don't pop up, per counsel from
-			// Jan at Horde.  (http://pear.php.net/bugs/bug.php?id=4474)
-			$this->wiki->source = @htmlspecialchars(
-				$this->wiki->source,
-				$quotes
-			);
-
-			// re-convert the delimiter
-			$this->wiki->source = str_replace(
-				$new_delim, $this->wiki->delim, $this->wiki->source
-			);
-		}
+            // restore only the genuine delimiters
+            $this->wiki->source = str_replace($sentinel, $delim, $escaped);
+        }
     }
 
     function post()
