@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
+require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
@@ -283,9 +285,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $segTrail = $tm[0];
                             $segBody = substr($segBody, 0, -strlen($segTrail));
                         }
-                        $sTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $segAttrs[$idx]));
-                        $eTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
-                        if ($idx === 0 && $scored) {
+                        $segScored = ($idx === 0 && $scored);
+                        $sOpts = array('type' => 'start', 'attrs' => $segAttrs[$idx]);
+                        $eOpts = array('type' => 'end');
+                        if ($segScored) {
+                            $sOpts['scored'] = true;
+                            $eOpts['scored'] = true;
+                        }
+                        $sTok = $this->wiki->addToken($this->rule, $sOpts);
+                        $eTok = $this->wiki->addToken($this->rule, $eOpts);
+                        if ($segScored) {
                             $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
                         }
                         $out .= $sTok . $segBody . $eTok . $segTrail;
@@ -294,8 +303,14 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $cursor = $fullEnd + $consumedLen;
                     continue;
                 } elseif ($closeCount > 0) {
-                    $sTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs));
-                    $eTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                    $sOpts = array('type' => 'start', 'attrs' => $attrs);
+                    $eOpts = array('type' => 'end');
+                    if ($scored) {
+                        $sOpts['scored'] = true;
+                        $eOpts['scored'] = true;
+                    }
+                    $sTok = $this->wiki->addToken($this->rule, $sOpts);
+                    $eTok = $this->wiki->addToken($this->rule, $eOpts);
                     if ($scored) {
                         $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
                     }
@@ -323,25 +338,20 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             // Boundary horizontal space movement (spaces/tabs at body edges).
-            $bodyBeforeHorizontalEdgeTrim = $body;
-            $leadSpace = (preg_match('/^[ \t]+/', $body) === 1);
-            if ($leadSpace) {
-                $body = preg_replace('/^[ \t]+/', '', $body);
-            }
-            $preservesBlockMarkerEdge = preg_match('/(?:^|\n)[ \t]*[*#]+[ \t]+$/', $body) === 1
-                || preg_match('/(?:^|\n):[^\n]* :[ \t]+$/', $body) === 1
-                || preg_match('/(?:^|\n)=[ \t]+$/', $body) === 1
-                || preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+$/', $body) === 1
-                || preg_match('/(?:^|\n)[ \t]*>+[ \t]+$/', $body) === 1;
-            if (!$bodyStartIsSourceLineStart && preg_match('/^\*\*[ \t]+\z/', $bodyBeforeHorizontalEdgeTrim) === 1) {
-                if (strpos(substr($source, $fullEnd), '**') === false) {
-                    $preservesBlockMarkerEdge = false;
-                }
-            }
-            $trailSpace = (!$preservesBlockMarkerEdge && $body !== '' && preg_match('/[ \t]+$/', $body) === 1);
-            if ($trailSpace) {
-                $body = preg_replace('/[ \t]+$/', '', $body);
-            }
+            $allowStrongEdgeStrip = (!$bodyStartIsSourceLineStart
+                && preg_match('/^\*\*[ \t]+\z/', $body) === 1
+                && strpos(substr($source, $fullEnd), '**') === false);
+            $edge = Text_Wiki_Internal_WikidotInlineEdgeHelper::hoistHorizontalEdges(
+                $body,
+                array(
+                    'preserve_block_markers' => 'anchor',
+                    'trail_anchor' => 'pcre_dollar',
+                    'allow_strong_edge_strip' => $allowStrongEdgeStrip,
+                )
+            );
+            $leadSpace = ($edge['lead'] !== '');
+            $trailSpace = ($edge['trail'] !== '');
+            $body = $edge['body'];
 
             $nextPos = $fullEnd;
             if ($scored) {
@@ -402,8 +412,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 if ($prefix !== '') {
                     $startOpts['edge_lead'] = $prefix;
                 }
+                $endOpts = array('type' => 'end');
+                if ($scored) {
+                    $startOpts['scored'] = true;
+                    $endOpts['scored'] = true;
+                }
                 $startTok = $this->wiki->addToken($this->rule, $startOpts);
-                $endTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                $endTok = $this->wiki->addToken($this->rule, $endOpts);
                 if ($scored) {
                     $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
                 }
@@ -498,55 +513,33 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
     function buildAnchorAttrs($attrStr)
     {
         $rawAttrs = (trim($attrStr) !== '') ? $this->getAttrs($attrStr) : array();
-
-        $fixed = array();
-        $dataAttrs = array();
-        $rawHref = null;
         $delim = $this->wiki->delim;
 
+        $ordered = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
+            $rawAttrs,
+            array(
+                'keep_empty_data' => true,
+                'delim' => $delim,
+                'normalize_id_controls' => true,
+            )
+        );
+
+        $rawHref = null;
+        $target = null;
         foreach ($rawAttrs as $key => $rawVal) {
             if (!is_string($key)) {
                 continue;
             }
             if ($key === 'href') {
                 $rawHref = $rawVal;
-                continue;
-            }
-            if ($key === 'id') {
-                if ($rawVal === '' || strpos($rawVal, $delim) !== false) {
-                    unset($fixed['id']);
-                } else {
-                    $norm = $this->normalizeAttrValue($rawVal);
-                    if ($norm === '') {
-                        $fixed['id'] = 'u-';
-                    } elseif (strpos($rawVal, 'u-') === 0) {
-                        $fixed['id'] = $norm;
-                    } elseif (preg_match('/^[ \t\n\r]/', $rawVal)) {
-                        $fixed['id'] = 'u- ' . $norm;
-                    } else {
-                        $fixed['id'] = 'u-' . $norm;
-                    }
-                }
-                continue;
-            }
-            if ($key === 'class' || $key === 'style' || $key === 'role' || $key === 'type' || $key === 'target') {
+            } elseif ($key === 'target') {
                 if ($rawVal === '') {
-                    unset($fixed[$key]);
+                    $target = null;
                 } elseif (strpos($rawVal, $delim) !== false) {
-                    $fixed[$key] = '';
+                    $target = '';
                 } else {
-                    $fixed[$key] = $this->normalizeAttrValue($rawVal);
+                    $target = $this->normalizeAttrValue($rawVal);
                 }
-                continue;
-            }
-            if (strpos($key, 'data-') === 0) {
-                $dkey = strtolower($key);
-                if (strpos($rawVal, $delim) !== false) {
-                    $dataAttrs[$dkey] = '';
-                } else {
-                    $dataAttrs[$dkey] = $this->normalizeAttrValue($rawVal);
-                }
-                continue;
             }
         }
 
@@ -561,8 +554,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             if ($this->isVerbatimHref($hrefRest)) {
-                if ($starred && !isset($fixed['target'])) {
-                    $fixed['target'] = '_blank';
+                if ($starred && $target === null) {
+                    $target = '_blank';
                 }
                 if (strpos($hrefRest, $delim) !== false) {
                     $finalHref = '';
@@ -594,18 +587,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
         // 2. data-* (in authored order)
         // 3. href (always emitted)
         // 4. target
-        $ordered = array();
-        foreach (array('id', 'class', 'style', 'role', 'type') as $k) {
-            if (isset($fixed[$k])) {
-                $ordered[$k] = $fixed[$k];
-            }
-        }
-        foreach ($dataAttrs as $k => $v) {
-            $ordered[$k] = $v;
-        }
         $ordered['href'] = $finalHref;
-        if (isset($fixed['target'])) {
-            $ordered['target'] = $fixed['target'];
+        if ($target !== null) {
+            $ordered['target'] = $target;
         }
 
         return $ordered;
@@ -624,9 +608,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
     */
     function normalizeAttrValue($val)
     {
-        $clean = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $val);
-        $clean = preg_replace('/[ \t\n\r]+/', ' ', $clean);
-        return trim($clean, ' ');
+        return Text_Wiki_Internal_WikidotAttrNormalizer::normalizeValue($val);
     }
 
     /**
