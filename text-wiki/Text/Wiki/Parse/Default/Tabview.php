@@ -90,7 +90,14 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
         
         $this->_tabviewCounter++;
         
-        return $matches[1] . $matches[1] . $start . "\n\n" . $content . "\n\n" . $end;
+        // REFCORR98 (p08-view-class): separate echoed opener attributes from
+        // the Tabview start token with a space so libtidy emits the trailing
+        // space before `\n<script>` matching live Wikidot.
+        $prefix = $matches[1] . $matches[1];
+        if ($prefix !== '') {
+            $prefix .= ' ';
+        }
+        return $prefix . $start . "\n\n" . $content . "\n\n" . $end;
     
     }
 

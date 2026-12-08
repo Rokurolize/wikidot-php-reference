@@ -1,0 +1,67 @@
+{
+  "provenance": {
+    "round": "REFCORR98",
+    "live_access_in_this_round": false,
+    "sources": [
+      "/home/roku/.local/state/wikijump/muse-bhl/oc-refill3-dom-e-20261208/live-raw-angle-verify.json",
+      "conformance/contain/tabview/probe-captures.json",
+      "/tmp/muse-waves/mw-03/muse-mw03-t2-table-raw-comment-live.json"
+    ]
+  },
+  "cases": {
+    "w9-88-raw-basic": {
+      "issue": "W9-[88]",
+      "pin": "dom-e-raw-20261207-183048-88fe448b::raw-basic (rev 1548868354)",
+      "match_mode": "norm",
+      "source": "++ Standard\n\nBASIC @@**@@not bold@@**@@\nEMPTY @@@@\nAT1 @@@@@\nAT2 @@@@@@\n\nANGLE\n@@@<@@\n@@>@@@\n@@foo @< >@ bar@@\n\n++ Angle Brackets\n\nBASIC @<foo bar>@\nEMPTY @<>@\nAT1   @<@>@\nAT2   @<@@>@\nAT3   @<@@@>@\nAT4   @<@@@@>@\n",
+      "source_sha256": "ac3290cd4b8c6f4d2dbdda7328ce7d5c714a6d95b81549360814f096ca813906",
+      "live_html": "<h2><span>Standard</span></h2>\n<p>BASIC <span style=\"white-space: pre-wrap;\">**</span>not bold<span style=\"white-space: pre-wrap;\">**</span><br />\nEMPTY<br />\nAT1 @<br />\nAT2 @@</p>\n<p>ANGLE<br />\n<span style=\"white-space: pre-wrap;\">@&lt;</span><br />\n<span style=\"white-space: pre-wrap;\">&gt;</span>@<br /></p>\n<h2><span>Angle Brackets</span></h2>\n<p>BASIC <span style=\"white-space: pre-wrap;\">foo&#32;bar</span><br />\nEMPTY<br />\nAT1 <span style=\"white-space: pre-wrap;\">@</span><br />\nAT2 <span style=\"white-space: pre-wrap;\">@@</span><br />\nAT3 <span style=\"white-space: pre-wrap;\">@@@</span><br />\nAT4 <span style=\"white-space: pre-wrap;\">@@@@</span></p>",
+      "live_html_sha256": "a5f480052a4bf3494e6e31041348408a5724bba59ee1e413e13de6cf74b523dd"
+    },
+    "w9-68-tabview-p08-view-class": {
+      "issue": "W9-[68]",
+      "pin": "muse-probe-r2contain-tab-p08-view-class",
+      "match_mode": "norm",
+      "source": "[[tabview class=\"x\"]]\n[[tab A]]\nx\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "98a4e5ca815832e63c224affb274393fc9fd53da9c897e99ae0471823a1dc825",
+      "live_html": "class=&quot;x&quot; class=&quot;x&quot;\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-d531bfda15ed42b508a2649bcb9daa20\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>x</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewd531bfda15ed42b508a2649bcb9daa20 = new YAHOO.widget.TabView('wiki-tabview-d531bfda15ed42b508a2649bcb9daa20');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "5085016904691f94bacb53d0e22ffa103a7e9dff22b105d254ca4966aaff502b"
+    },
+    "ctrl-raw-standalone-discard": {
+      "issue": "W9-[88]-ctrl",
+      "pin": "dom-e-raw-20261207-183048-88fe448b::raw-isolated (rev 1548868354)",
+      "match_mode": "norm",
+      "source": "@@foo @< >@ bar@@",
+      "source_sha256": "c03cfcce7a43ff0108272aded9ca0f5aef103742a39b88d1317e34d166393db1",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ctrl-raw-between-lines": {
+      "issue": "W9-[88]-ctrl",
+      "pin": "dom-e-raw-20261207-183048-88fe448b::raw-between (rev 1548868354)",
+      "match_mode": "norm",
+      "source": "@@>@@@\n@@foo @< >@ bar@@\n@@a >@ b@@",
+      "source_sha256": "552c369923050f72a48199e8df7c09a990f3826bf81830ac6973df0e04d25bee",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">&gt;</span>@<br />\n<br />\n<span style=\"white-space: pre-wrap;\">a&#32;&gt;@&#32;b</span></p>",
+      "live_html_sha256": "3bc9ea831e780038b65213f7a628c2d55c4a3af84907d71cd2d24779cac7125b"
+    },
+    "ctrl-tabview-no-attrs": {
+      "issue": "W9-[68]-ctrl",
+      "pin": "muse-probe-r2contain-tab-p01-basic-two",
+      "match_mode": "norm",
+      "source": "[[tabview]]\n[[tab One]]\nfirst\n[[/tab]]\n[[tab Two]]\nsecond\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "eecdb197d1436afe57b93c4a6ef904702a39ef7f6633b6db60cd5c473daae5dd",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-f78b36a37c8322e40a7cc98d740aa8c7\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>One</em></a></li>\n<li><a href=\"javascript:;\"><em>Two</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>first</p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p>second</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewf78b36a37c8322e40a7cc98d740aa8c7 = new YAHOO.widget.TabView('wiki-tabview-f78b36a37c8322e40a7cc98d740aa8c7');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "93b29f5f4785c6d33775b6c5716d9b999b206c0f90932a1cd4f3c1852b031f83"
+    },
+    "ctrl-comment-raw-plain": {
+      "issue": "W9-[55]-audit-ctrl",
+      "pin": "ftml-batch-verify-20261208-183235-3200cdb3::comment-raw-plain (rev 1548884737)",
+      "match_mode": "norm",
+      "source": "[!-- a@@ --]@@@@x",
+      "source_sha256": "dbf89f6b7e6b509ca584bee73f28fae326becff4d7c3372fb10fb4016021c293",
+      "live_html": "<p>[!&#8212; a<span style=\"white-space: pre-wrap;\">&#32;--]</span>@@x</p>",
+      "live_html_sha256": "953e5b280fc4ae64dcf1fa5d97964b123d7fa43a0cfeafc4f380fad58d0f2868"
+    }
+  }
+}
