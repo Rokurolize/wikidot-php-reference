@@ -76,275 +76,331 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
     {
         $src = $this->_insertDivalignSegmentBreaks($this->wiki->source);
         $this->wiki->source = $src;
+
         // A blank-line run immediately inside a Span or Size opener is
         // inline content before it is paragraph layout. Live serves those
         // line breaks in the leading empty fragment that Stage 2 repair
         // leaves before a following block boundary; treating the run as a
         // paragraph separator here loses the fragment.
-        $newlineRun = '/\n{2,}/';
-        $leadOut = '';
-        $cursor = 0;
-        $search = 0;
-        while (preg_match($newlineRun, $src, $m, PREG_OFFSET_CAPTURE, $search)) {
-            $fullPos = $m[0][1];
-            $fullLen = strlen($m[0][0]);
-            $leadOut .= substr($src, $cursor, $fullPos - $cursor);
-            $replacement = $m[0][0];
-            $prefix = substr($src, 0, $fullPos);
-            $placeholder = '/' . preg_quote($this->wiki->delim, '/') . '(\d+)'
-                . preg_quote($this->wiki->delim, '/') . '/';
+        //
+        // Linear-time O(N) pass: pre-index all token placeholders in $src once
+        // ($src is immutable throughout the blank-line loop) and advance a
+        // single monotonic token cursor with incremental stack/depth trackers.
+        $delimQuoted = preg_quote($this->wiki->delim, '/');
+        $placeholder = '/' . $delimQuoted . '(\d+)' . $delimQuoted . '/';
+        $tokStart = array();
+        $tokEnd = array();
+        $tokId = array();
+        $numTokens = 0;
+        if (preg_match_all($placeholder, $src, $allMatches, PREG_OFFSET_CAPTURE)) {
+            $numTokens = count($allMatches[0]);
+            for ($ti = 0; $ti < $numTokens; $ti++) {
+                $start = $allMatches[0][$ti][1];
+                $tokStart[$ti] = $start;
+                $tokEnd[$ti] = $start + strlen($allMatches[0][$ti][0]);
+                $tokId[$ti] = (int)$allMatches[1][$ti][0];
+            }
+        }
+
+        if ($numTokens > 0) {
+            $newlineRun = '/\n{2,}/';
+            $leadOut = '';
+            $cursor = 0;
+            $search = 0;
+
+            $tokCursor = 0;
             $inlineDepth = 0;
             $inlineStack = array();
-            $allPrefixMatches = array();
-            $horizPrefixIndexes = array();
-            if (preg_match_all($placeholder, $prefix, $pm, PREG_OFFSET_CAPTURE)) {
-                $allPrefixMatches = $pm;
-                foreach ($pm[1] as $pi => $tidm) {
-                    $tid = $tidm[0];
-                    $tok = isset($this->wiki->tokens[(int)$tid])
-                        ? $this->wiki->tokens[(int)$tid] : null;
-                    if ($tok !== null && $tok[0] === 'Horiz') {
-                        $horizPrefixIndexes[] = $pi;
-                    }
-                    if ($tok === null || !in_array($tok[0], array('Span', 'Size', 'Anchor'), true)
-                        || !isset($tok[1]['type'])) {
-                        continue;
-                    }
-                    if ($tok[1]['type'] === 'start') {
-                        $inlineDepth++;
-                        $inlineStack[] = $pi;
-                    } elseif ($tok[1]['type'] === 'end' && $inlineDepth > 0) {
-                        $inlineDepth--;
-                        array_pop($inlineStack);
-                    }
-                }
-            }
-            $scopeAfterBlockEnd = false;
-            $scopePrevBlockRule = null;
-            if (!empty($inlineStack)) {
-                $scopePi = end($inlineStack);
-                if ($scopePi > 0) {
-                    $scopeStartPos = $allPrefixMatches[0][$scopePi][1];
-                    $prevEndPos = $allPrefixMatches[0][$scopePi - 1][1]
-                        + strlen($allPrefixMatches[0][$scopePi - 1][0]);
-                    $scopeBetween = substr($prefix, $prevEndPos, $scopeStartPos - $prevEndPos);
-                    $scopePrevTok = isset($this->wiki->tokens[(int)$allPrefixMatches[1][$scopePi - 1][0]])
-                        ? $this->wiki->tokens[(int)$allPrefixMatches[1][$scopePi - 1][0]] : null;
-                    $scopeAfterBlockEnd = $scopePrevTok !== null
-                        && preg_match('/\A\n[ \t]*\z/', $scopeBetween) === 1
-                        && isset($scopePrevTok[1]['type']) && $scopePrevTok[1]['type'] === 'end'
-                        && in_array($scopePrevTok[0], array('Div', 'Divalign', 'Center', 'Horiz', 'Table', 'Tableadv'), true);
-                    if ($scopeAfterBlockEnd) {
-                        $scopePrevBlockRule = $scopePrevTok[0];
-                    }
-                }
-                if (!$scopeAfterBlockEnd) {
-                    $looseLeadRule = $this->_inlineScopeBlockLeadRule(
-                        $prefix, $allPrefixMatches, $scopePi);
-                    if ($looseLeadRule !== null) {
-                        $scopeAfterBlockEnd = true;
-                        $scopePrevBlockRule = $looseLeadRule;
-                    }
-                }
-            }
-            $directInlineLead = false;
-            if (preg_match($placeholder, $prefix, $endm, PREG_OFFSET_CAPTURE) && preg_match_all($placeholder, $prefix, $allEnds, PREG_OFFSET_CAPTURE)) {
-                $lastIndex = count($allEnds[0]) - 1;
-                if ($allEnds[0][$lastIndex][1] + strlen($allEnds[0][$lastIndex][0]) === $fullPos) {
-                    $edgeTok = isset($this->wiki->tokens[(int)$allEnds[1][$lastIndex][0]])
-                        ? $this->wiki->tokens[(int)$allEnds[1][$lastIndex][0]] : null;
-                    $directInlineLead = $edgeTok !== null
-                        && in_array($edgeTok[0], array('Span', 'Size'), true)
-                        && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start';
-                    if ($directInlineLead) {
-                        $directInlineLead = false;
-                        if ($lastIndex > 0) {
-                            $inlineStartPos = $allEnds[0][$lastIndex][1];
-                            $prevEndPos = $allEnds[0][$lastIndex - 1][1]
-                                + strlen($allEnds[0][$lastIndex - 1][0]);
-                            $between = substr($prefix, $prevEndPos, $inlineStartPos - $prevEndPos);
-                            $prevTok = isset($this->wiki->tokens[(int)$allEnds[1][$lastIndex - 1][0]])
-                                ? $this->wiki->tokens[(int)$allEnds[1][$lastIndex - 1][0]] : null;
-                            if ($prevTok !== null
-                                && preg_match('/\A\n[ \t]*\z/', $between) === 1
-                                && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
-                                && in_array($prevTok[0], array('Div', 'Divalign', 'Center', 'Horiz', 'Table', 'Tableadv'), true)) {
-                                $directInlineLead = true;
+            $lastHorizPi = -1;
+            $lastBlockStartPi = -1;
+            $containerDepth = 0;
+            $blockBalance = 0;
+            $divalignDepth = 0;
+            $divalignAligns = array();
+            $lastCenterDivalignEndByDepth = array();
+
+            static $inlineScopeRules = array('Span' => true, 'Size' => true, 'Anchor' => true);
+            static $spanSizeRules = array('Span' => true, 'Size' => true);
+            static $blockLeadRules = array(
+                'Div' => true, 'Divalign' => true, 'Center' => true,
+                'Horiz' => true, 'Table' => true, 'Tableadv' => true,
+            );
+            static $blockStartRules = array(
+                'Center' => true, 'List' => true, 'Deflist' => true,
+                'Table' => true, 'Tableadv' => true, 'Blockquote' => true,
+                'Heading' => true, 'Div' => true, 'Divalign' => true,
+                'Collapsible' => true,
+            );
+            static $enclosingBlockRules = array('Div' => true, 'Divalign' => true, 'Collapsible' => true);
+            static $containerRules = array(
+                'Div' => true, 'Divalign' => true, 'Collapsible' => true, 'Blockquote' => true,
+            );
+            static $nextBlockStartRules = array(
+                'Collapsible' => true, 'Div' => true, 'Divalign' => true,
+                'Table' => true, 'Tableadv' => true,
+            );
+
+            while (preg_match($newlineRun, $src, $m, PREG_OFFSET_CAPTURE, $search)) {
+                $fullPos = $m[0][1];
+                $fullLen = strlen($m[0][0]);
+
+                // Advance incremental token state up to $fullPos.
+                while ($tokCursor < $numTokens && $tokEnd[$tokCursor] <= $fullPos) {
+                    $tid = $tokId[$tokCursor];
+                    $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+                    if ($tok !== null) {
+                        $rule = $tok[0];
+                        if ($rule === 'Horiz') {
+                            $lastHorizPi = $tokCursor;
+                        }
+                        if (isset($tok[1]['type'])) {
+                            $type = $tok[1]['type'];
+                            if (isset($blockStartRules[$rule])
+                                && ($type === 'start' || substr($type, -6) === '_start')) {
+                                $lastBlockStartPi = $tokCursor;
                             }
-                            if ($directInlineLead) {
-                                $openerEnd = $allEnds[0][$lastIndex][1] + strlen($allEnds[0][$lastIndex][0]);
-                                if (preg_match('/\A\s*' . preg_quote($this->wiki->delim, '/') . '(\d+)'
-                                    . preg_quote($this->wiki->delim, '/') . '/', substr($src, $openerEnd, 200), $bm)) {
-                                    $bodyTok = isset($this->wiki->tokens[(int)$bm[1]])
-                                        ? $this->wiki->tokens[(int)$bm[1]] : null;
-                                    if ($bodyTok !== null && $bodyTok[0] === 'Blockquote') {
-                                        $directInlineLead = false;
+                            if (isset($containerRules[$rule])) {
+                                if ($type === 'start') {
+                                    $containerDepth++;
+                                } elseif ($type === 'end' && $containerDepth > 0) {
+                                    $containerDepth--;
+                                }
+                            }
+                            if (isset($enclosingBlockRules[$rule])) {
+                                if ($type === 'start') {
+                                    $blockBalance++;
+                                } elseif ($type === 'end') {
+                                    $blockBalance--;
+                                    if ($inlineDepth > 0) {
+                                        $topIdx = $inlineDepth - 1;
+                                        if ($blockBalance < $inlineStack[$topIdx]['minBlockBalance']) {
+                                            $inlineStack[$topIdx]['minBlockBalance'] = $blockBalance;
+                                        }
+                                    }
+                                }
+                            }
+                            if ($rule === 'Divalign') {
+                                if ($type === 'start') {
+                                    $divalignDepth++;
+                                    $divalignAligns[] = isset($tok[1]['align']) ? $tok[1]['align'] : '';
+                                } elseif ($type === 'end' && $divalignDepth > 0) {
+                                    $endedAlign = array_pop($divalignAligns);
+                                    if ($endedAlign === 'center') {
+                                        $lastCenterDivalignEndByDepth[$divalignDepth] = array(
+                                            $tokCursor,
+                                            $tokStart[$tokCursor],
+                                            $tokEnd[$tokCursor],
+                                        );
+                                    }
+                                    $divalignDepth--;
+                                }
+                            }
+                            if (isset($inlineScopeRules[$rule])) {
+                                if ($type === 'start') {
+                                    $inlineStack[] = array(
+                                        'pi' => $tokCursor,
+                                        'tid' => $tid,
+                                        'openedInsideContainer' => ($containerDepth > 0),
+                                        'baseDivalignDepth' => $divalignDepth,
+                                        'blockBalance0' => $blockBalance,
+                                        'minBlockBalance' => $blockBalance,
+                                        'leadChecked' => false,
+                                        'afterBlockEnd' => false,
+                                        'prevBlockRule' => null,
+                                        'ordinaryInlineScanPos' => $tokEnd[$tokCursor],
+                                        'hasOrdinaryInlineLine' => false,
+                                    );
+                                    $inlineDepth++;
+                                } elseif ($type === 'end' && $inlineDepth > 0) {
+                                    $popped = array_pop($inlineStack);
+                                    $inlineDepth--;
+                                    if ($inlineDepth > 0) {
+                                        $topIdx = $inlineDepth - 1;
+                                        if ($popped['minBlockBalance'] < $inlineStack[$topIdx]['minBlockBalance']) {
+                                            $inlineStack[$topIdx]['minBlockBalance'] = $popped['minBlockBalance'];
+                                        }
                                     }
                                 }
                             }
                         }
                     }
+                    $tokCursor++;
                 }
-            }
-            $afterPos = $fullPos + $fullLen;
-            $after = substr($src, $afterPos, 300);
-            $beforeHoriz = false;
-            if (preg_match('/^\s*' . preg_quote($this->wiki->delim, '/') . '(\d+)'
-                . preg_quote($this->wiki->delim, '/') . '/', $after, $hm)) {
-                $horizTok = isset($this->wiki->tokens[(int)$hm[1]])
-                    ? $this->wiki->tokens[(int)$hm[1]] : null;
-                $beforeHoriz = $horizTok !== null && $horizTok[0] === 'Horiz';
-            }
-            $scopeHasPriorHoriz = false;
-            $scopeHasContentParagraphBreak = false;
-            $looseScopeContentBreaks = false;
-            $looseScopeTokenId = null;
-            $scopeTok = null;
-            if (!empty($inlineStack)) {
-                $scopePi = end($inlineStack);
-                foreach ($horizPrefixIndexes as $horizPi) {
-                    if ($horizPi > $scopePi) {
-                        $scopeHasPriorHoriz = true;
-                        break;
-                    }
+
+                // Fast path: outside any Span/Size/Anchor scope, no blank-line
+                // rewrite or token annotation can occur.
+                if ($inlineDepth === 0) {
+                    $search = $fullPos + $fullLen;
+                    continue;
                 }
-                $looseScopeTokenId = (int)$allPrefixMatches[1][$scopePi][0];
+
+                $topIdx = $inlineDepth - 1;
+                $scopeFrame = &$inlineStack[$topIdx];
+                $scopePi = $scopeFrame['pi'];
+                $looseScopeTokenId = $scopeFrame['tid'];
                 $scopeTok = isset($this->wiki->tokens[$looseScopeTokenId])
                     ? $this->wiki->tokens[$looseScopeTokenId] : null;
-                if ($scopeTok !== null && !empty($scopeTok[1]['loose_scope_content_breaks'])) {
-                    $scopeHasContentParagraphBreak = true;
+
+                if (!$scopeFrame['leadChecked']) {
+                    $scopeFrame['leadChecked'] = true;
+                    $scopeAfterBlockEnd = false;
+                    $scopePrevBlockRule = null;
+                    if ($scopePi > 0) {
+                        $scopeStartPos = $tokStart[$scopePi];
+                        $prevEndPos = $tokEnd[$scopePi - 1];
+                        $scopeBetween = substr($src, $prevEndPos, $scopeStartPos - $prevEndPos);
+                        $scopePrevTok = isset($this->wiki->tokens[$tokId[$scopePi - 1]])
+                            ? $this->wiki->tokens[$tokId[$scopePi - 1]] : null;
+                        $scopeAfterBlockEnd = $scopePrevTok !== null
+                            && preg_match('/\A\n[ \t]*\z/', $scopeBetween) === 1
+                            && isset($scopePrevTok[1]['type']) && $scopePrevTok[1]['type'] === 'end'
+                            && isset($blockLeadRules[$scopePrevTok[0]]);
+                        if ($scopeAfterBlockEnd) {
+                            $scopePrevBlockRule = $scopePrevTok[0];
+                        }
+                    }
+                    if (!$scopeAfterBlockEnd) {
+                        $looseLeadRule = $this->_inlineScopeBlockLeadRule(
+                            $src, $tokStart, $tokEnd, $tokId, $scopePi);
+                        if ($looseLeadRule !== null) {
+                            $scopeAfterBlockEnd = true;
+                            $scopePrevBlockRule = $looseLeadRule;
+                        }
+                    }
+                    $scopeFrame['afterBlockEnd'] = $scopeAfterBlockEnd;
+                    $scopeFrame['prevBlockRule'] = $scopePrevBlockRule;
                 }
-                if ($scopeAfterBlockEnd && !$directInlineLead) {
-                    if ($scopeTok !== null && empty($scopeTok[1]['loose_scope_content_breaks'])) {
-                        $scopeTokenStart = $allPrefixMatches[0][$scopePi][1];
-                        $scopeTokenEnd = $scopeTokenStart + strlen($allPrefixMatches[0][$scopePi][0]);
-                        $sinceOpener = substr($prefix, $scopeTokenEnd);
-                        $sinceText = preg_replace($placeholder, '', $sinceOpener);
-                        $hasOrdinaryInlineLine = false;
-                        foreach (preg_split('/\r\n|\r|\n/', $sinceText) as $sinceLine) {
-                            $lineText = trim($sinceLine);
-                            if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
-                                $hasOrdinaryInlineLine = true;
-                                break;
+                $scopeAfterBlockEnd = $scopeFrame['afterBlockEnd'];
+                $scopePrevBlockRule = $scopeFrame['prevBlockRule'];
+
+                $lastIndex = $tokCursor - 1;
+                $edgeAtFullPos = ($lastIndex >= 0 && $tokEnd[$lastIndex] === $fullPos);
+                $edgeTok = ($edgeAtFullPos && isset($this->wiki->tokens[$tokId[$lastIndex]]))
+                    ? $this->wiki->tokens[$tokId[$lastIndex]] : null;
+
+                $directInlineLead = false;
+                if ($edgeTok !== null
+                    && isset($spanSizeRules[$edgeTok[0]])
+                    && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start') {
+                    if ($lastIndex > 0) {
+                        $inlineStartPos = $tokStart[$lastIndex];
+                        $prevEndPos = $tokEnd[$lastIndex - 1];
+                        $between = substr($src, $prevEndPos, $inlineStartPos - $prevEndPos);
+                        $prevTok = isset($this->wiki->tokens[$tokId[$lastIndex - 1]])
+                            ? $this->wiki->tokens[$tokId[$lastIndex - 1]] : null;
+                        if ($prevTok !== null
+                            && preg_match('/\A\n[ \t]*\z/', $between) === 1
+                            && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
+                            && isset($blockLeadRules[$prevTok[0]])) {
+                            $directInlineLead = true;
+                        }
+                        if ($directInlineLead) {
+                            $openerEnd = $tokEnd[$lastIndex];
+                            if (preg_match('/\A\s*' . $delimQuoted . '(\d+)' . $delimQuoted . '/',
+                                substr($src, $openerEnd, 200), $bm)) {
+                                $bodyTok = isset($this->wiki->tokens[(int)$bm[1]])
+                                    ? $this->wiki->tokens[(int)$bm[1]] : null;
+                                if ($bodyTok !== null && $bodyTok[0] === 'Blockquote') {
+                                    $directInlineLead = false;
+                                }
                             }
                         }
-                        $sinceHasBlockToken = false;
-                        if (preg_match_all($placeholder, $sinceOpener, $sinceTokens)) {
-                            foreach ($sinceTokens[1] as $sinceTid) {
-                                $sinceTok = isset($this->wiki->tokens[(int)$sinceTid])
-                                    ? $this->wiki->tokens[(int)$sinceTid] : null;
-                                if ($sinceTok !== null && isset($sinceTok[1]['type'])
-                                    && ($sinceTok[1]['type'] === 'start' || substr($sinceTok[1]['type'], -6) === '_start')
-                                    && in_array($sinceTok[0], array('Center', 'List', 'Deflist', 'Table', 'Tableadv', 'Blockquote', 'Heading', 'Div', 'Divalign', 'Collapsible'), true)) {
-                                    $sinceHasBlockToken = true;
+                    }
+                }
+
+                $afterPos = $fullPos + $fullLen;
+                $after = substr($src, $afterPos, 300);
+                $beforeHoriz = false;
+                $hm = null;
+                if (preg_match('/^\s*' . $delimQuoted . '(\d+)' . $delimQuoted . '/', $after, $hm)) {
+                    $horizTok = isset($this->wiki->tokens[(int)$hm[1]])
+                        ? $this->wiki->tokens[(int)$hm[1]] : null;
+                    $beforeHoriz = $horizTok !== null && $horizTok[0] === 'Horiz';
+                }
+
+                $scopeHasPriorHoriz = ($lastHorizPi > $scopePi);
+                $scopeHasContentParagraphBreak = ($scopeTok !== null
+                    && !empty($scopeTok[1]['loose_scope_content_breaks']));
+                $looseScopeContentBreaks = false;
+                if ($scopeAfterBlockEnd && !$directInlineLead && !$scopeHasContentParagraphBreak
+                    && $scopeTok !== null && $scopePrevBlockRule === 'Divalign'
+                    && !$scopeHasPriorHoriz && !($lastBlockStartPi > $scopePi)) {
+                    if (!$scopeFrame['hasOrdinaryInlineLine']) {
+                        $chunkStart = $scopeFrame['ordinaryInlineScanPos'];
+                        if ($chunkStart < $fullPos) {
+                            $chunk = substr($src, $chunkStart, $fullPos - $chunkStart);
+                            $chunkText = preg_replace($placeholder, '', $chunk);
+                            foreach (preg_split('/\r\n|\r|\n/', $chunkText) as $sinceLine) {
+                                $lineText = trim($sinceLine);
+                                if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
+                                    $scopeFrame['hasOrdinaryInlineLine'] = true;
+                                    break;
+                                }
+                            }
+                            $scopeFrame['ordinaryInlineScanPos'] = $fullPos;
+                        }
+                    }
+                    $looseScopeContentBreaks = $scopeFrame['hasOrdinaryInlineLine'];
+                }
+
+                $endsAfterWhitespaceOnlyLine = ($fullPos >= 3 && substr($src, $fullPos - 3, 3) === "\xE3\x80\x80")
+                    || ($fullPos >= 1 && (
+                        $src[$fullPos - 1] === ' ' || $src[$fullPos - 1] === "\t"
+                        || $src[$fullPos - 1] === "\r" || $src[$fullPos - 1] === "\n"
+                    ));
+                $horizNeedsLooseScopeBreaks = !$directInlineLead
+                    && $beforeHoriz && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'
+                    && $scopeTok !== null && isset($spanSizeRules[$scopeTok[0]])
+                    && !$scopeHasPriorHoriz
+                    && !$scopeHasContentParagraphBreak && !$endsAfterWhitespaceOnlyLine;
+
+                $directBeforeBlockedHoriz = false;
+                if ($directInlineLead && $beforeHoriz
+                    && preg_match_all($placeholder, $after, $directRestTokens, PREG_OFFSET_CAPTURE)) {
+                    $directScanDepth = 1;
+                    foreach ($directRestTokens[1] as $directTid) {
+                        $directTok = isset($this->wiki->tokens[(int)$directTid[0]])
+                            ? $this->wiki->tokens[(int)$directTid[0]] : null;
+                        if ($directTok === null || !isset($directTok[1]['type'])) {
+                            continue;
+                        }
+                        if (isset($inlineScopeRules[$directTok[0]])) {
+                            if ($directTok[1]['type'] === 'start') {
+                                $directScanDepth++;
+                            } elseif ($directTok[1]['type'] === 'end') {
+                                $directScanDepth--;
+                                if ($directScanDepth === 0) {
                                     break;
                                 }
                             }
                         }
-                        $looseScopeContentBreaks = $scopePrevBlockRule === 'Divalign'
-                            && !$scopeHasPriorHoriz && $hasOrdinaryInlineLine && !$sinceHasBlockToken;
-                    }
-                }
-            }
-            $endsAfterWhitespaceOnlyLine = substr($prefix, -3) === "\xE3\x80\x80"
-                || preg_match('/[ \t\r\n]$/', $prefix) === 1;
-            $horizNeedsLooseScopeBreaks = $inlineDepth > 0 && !$directInlineLead
-                && $beforeHoriz && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'
-                && $scopeTok !== null && in_array($scopeTok[0], array('Span', 'Size'), true)
-                && !$scopeHasPriorHoriz
-                && !$scopeHasContentParagraphBreak && !$endsAfterWhitespaceOnlyLine;
-            $directBeforeBlockedHoriz = false;
-            if ($directInlineLead && $beforeHoriz
-                && preg_match_all($placeholder, $after, $directRestTokens, PREG_OFFSET_CAPTURE)) {
-                $directScanDepth = 1;
-                foreach ($directRestTokens[1] as $directTid) {
-                    $directTok = isset($this->wiki->tokens[(int)$directTid[0]])
-                        ? $this->wiki->tokens[(int)$directTid[0]] : null;
-                    if ($directTok === null || !isset($directTok[1]['type'])) {
-                        continue;
-                    }
-                    if (in_array($directTok[0], array('Span', 'Size', 'Anchor'), true)) {
-                        if ($directTok[1]['type'] === 'start') {
-                            $directScanDepth++;
-                        } elseif ($directTok[1]['type'] === 'end') {
-                            $directScanDepth--;
-                            if ($directScanDepth === 0) {
-                                break;
-                            }
-                        }
-                    }
-                    if ($directScanDepth > 0
-                        && in_array($directTok[0], array('Center', 'Divalign'), true)
-                        && ($directTok[1]['type'] === 'start'
-                            || substr($directTok[1]['type'], -6) === '_start')) {
-                        $directBeforeBlockedHoriz = true;
-                        break;
-                    }
-                }
-            }
-            $directInlineLeadForBreaks = $directInlineLead && !$directBeforeBlockedHoriz;
-            $scopeCrossedEnclosingBlockEnd = false;
-            if ($inlineDepth > 0 && !empty($inlineStack)) {
-                $enclosingScanDepth = 0;
-                foreach ($allPrefixMatches[1] as $scanPi => $scanTidm) {
-                    if ($scanPi <= $scopePi) {
-                        continue;
-                    }
-                    $scanTok = isset($this->wiki->tokens[(int)$scanTidm[0]])
-                        ? $this->wiki->tokens[(int)$scanTidm[0]] : null;
-                    if ($scanTok === null || !isset($scanTok[1]['type'])
-                        || !in_array($scanTok[0], array('Div', 'Divalign', 'Collapsible'), true)) {
-                        continue;
-                    }
-                    if ($scanTok[1]['type'] === 'start') {
-                        $enclosingScanDepth++;
-                    } elseif ($scanTok[1]['type'] === 'end') {
-                        if ($enclosingScanDepth > 0) {
-                            $enclosingScanDepth--;
-                        } else {
-                            $scopeCrossedEnclosingBlockEnd = true;
+                        if ($directScanDepth > 0
+                            && ($directTok[0] === 'Center' || $directTok[0] === 'Divalign')
+                            && ($directTok[1]['type'] === 'start'
+                                || substr($directTok[1]['type'], -6) === '_start')) {
+                            $directBeforeBlockedHoriz = true;
                             break;
                         }
                     }
                 }
-            }
-            $scopeOpenedInsideContainer = false;
-            if (!empty($inlineStack)) {
-                $containerDepth = 0;
-                foreach ($allPrefixMatches[1] as $scanPi => $scanTidm) {
-                    if ($scanPi >= $scopePi) {
-                        break;
-                    }
-                    $scanTok = isset($this->wiki->tokens[(int)$scanTidm[0]])
-                        ? $this->wiki->tokens[(int)$scanTidm[0]] : null;
-                    if ($scanTok === null || !isset($scanTok[1]['type'])
-                        || !in_array($scanTok[0], array('Div', 'Divalign', 'Collapsible', 'Blockquote'), true)) {
-                        continue;
-                    }
-                    if ($scanTok[1]['type'] === 'start') {
-                        $containerDepth++;
-                    } elseif ($scanTok[1]['type'] === 'end' && $containerDepth > 0) {
-                        $containerDepth--;
-                    }
-                }
-                $scopeOpenedInsideContainer = $containerDepth > 0;
-            }
-            $divalignLeadingBreaks = false;
-            if ($inlineDepth > 0 && isset($allEnds[0]) && !empty($allEnds[0])) {
-                $edgeIndex = count($allEnds[0]) - 1;
-                if ($allEnds[0][$edgeIndex][1] + strlen($allEnds[0][$edgeIndex][0]) === $fullPos) {
-                    $edgeTok = isset($this->wiki->tokens[(int)$allEnds[1][$edgeIndex][0]])
-                        ? $this->wiki->tokens[(int)$allEnds[1][$edgeIndex][0]] : null;
-                    $divalignLeadingBreaks = $edgeTok !== null && $edgeTok[0] === 'Divalign'
-                        && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start'
-                        && isset($edgeTok[1]['align']) && $edgeTok[1]['align'] === 'center';
-                    if ($divalignLeadingBreaks && $scopeTok !== null) {
+                $directInlineLeadForBreaks = $directInlineLead && !$directBeforeBlockedHoriz;
+
+                $scopeCrossedEnclosingBlockEnd = ($scopeFrame['minBlockBalance'] < $scopeFrame['blockBalance0']);
+                $scopeOpenedInsideContainer = $scopeFrame['openedInsideContainer'];
+
+                $divalignLeadingBreaks = false;
+                if ($edgeTok !== null && $edgeTok[0] === 'Divalign'
+                    && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start'
+                    && isset($edgeTok[1]['align']) && $edgeTok[1]['align'] === 'center') {
+                    $divalignLeadingBreaks = true;
+                    if ($scopeTok !== null) {
                         $alreadySupplied = !empty($scopeTok[1]['loose_scope_content_breaks']);
-                        if (!$alreadySupplied) {
-                            $scopeTokenEnd = $allPrefixMatches[0][$scopePi][1]
-                                + strlen($allPrefixMatches[0][$scopePi][0]);
-                            $edgeTokenStart = $allEnds[0][$edgeIndex][1];
-                            $beforeEdge = substr($prefix, $scopeTokenEnd, $edgeTokenStart - $scopeTokenEnd);
+                        if ($alreadySupplied) {
+                            $divalignLeadingBreaks = false;
+                        } else {
+                            $scopeTokenEnd = $tokEnd[$scopePi];
+                            $edgeTokenStart = $tokStart[$lastIndex];
+                            $beforeEdge = substr($src, $scopeTokenEnd, $edgeTokenStart - $scopeTokenEnd);
                             $beforeEdgeText = preg_replace($placeholder, '', $beforeEdge);
                             $hasOrdinaryText = false;
                             foreach (preg_split('/\r\n|\r|\n/', $beforeEdgeText) as $beforeLine) {
@@ -354,177 +410,114 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                 }
                             }
                             $hasBlockquote = false;
-                            if (preg_match_all($placeholder, $beforeEdge, $beforeTokens)) {
-                                foreach ($beforeTokens[1] as $beforeTid) {
-                                    $beforeTok = isset($this->wiki->tokens[(int)$beforeTid])
-                                        ? $this->wiki->tokens[(int)$beforeTid] : null;
-                                    if ($beforeTok !== null && $beforeTok[0] === 'Blockquote') {
+                            $scopeHasHorizBeforeEdge = false;
+                            for ($bi = $scopePi + 1; $bi < $lastIndex; $bi++) {
+                                $btok = isset($this->wiki->tokens[$tokId[$bi]])
+                                    ? $this->wiki->tokens[$tokId[$bi]] : null;
+                                if ($btok !== null) {
+                                    if ($btok[0] === 'Blockquote') {
                                         $hasBlockquote = true;
-                                        break;
+                                    } elseif ($btok[0] === 'Horiz') {
+                                        $scopeHasHorizBeforeEdge = true;
                                     }
                                 }
                             }
                             $alreadySupplied = !$hasOrdinaryText && !$hasBlockquote
                                 && preg_match('/\A\s*\z/', $beforeEdgeText) === 1
                                 && substr_count($beforeEdgeText, "\n") === 1;
-                        }
-                        $hasPriorInlineParagraphBreak = false;
-                        $scopeSegmentText = preg_replace($placeholder, 'X', $beforeEdge);
-                        $sawOrdinarySegmentLine = false;
-                        $pendingSegmentBlank = false;
-                        foreach (preg_split('/\r\n|\r|\n/', $scopeSegmentText) as $segmentLine) {
-                            $segmentLineText = trim($segmentLine);
-                            if ($segmentLineText === '') {
-                                if ($sawOrdinarySegmentLine) {
-                                    $pendingSegmentBlank = true;
+
+                            $hasPriorInlineParagraphBreak = false;
+                            $scopeSegmentText = preg_replace($placeholder, 'X', $beforeEdge);
+                            $sawOrdinarySegmentLine = false;
+                            $pendingSegmentBlank = false;
+                            foreach (preg_split('/\r\n|\r|\n/', $scopeSegmentText) as $segmentLine) {
+                                $segmentLineText = trim($segmentLine);
+                                if ($segmentLineText === '') {
+                                    if ($sawOrdinarySegmentLine) {
+                                        $pendingSegmentBlank = true;
+                                    }
+                                    continue;
                                 }
-                                continue;
+                                if (preg_match('/^(?:[*#=+>]|:|\|\|)/', $segmentLineText) !== 1) {
+                                    if ($pendingSegmentBlank && $sawOrdinarySegmentLine) {
+                                        $hasPriorInlineParagraphBreak = true;
+                                        break;
+                                    }
+                                    $sawOrdinarySegmentLine = true;
+                                }
                             }
-                            if (preg_match('/^(?:[*#=+>]|:|\|\|)/', $segmentLineText) !== 1) {
-                                if ($pendingSegmentBlank && $sawOrdinarySegmentLine) {
-                                    $hasPriorInlineParagraphBreak = true;
+                            $divalignLeadingBreaks = !$alreadySupplied && !$scopeCrossedEnclosingBlockEnd
+                                && !($scopeOpenedInsideContainer && $hasOrdinaryText)
+                                && !($hasPriorInlineParagraphBreak && !$scopeHasHorizBeforeEdge);
+                        }
+                    }
+                }
+
+                $divalignSegmentBreaks = false;
+                $divalignSegmentConsume = false;
+                $divalignSegmentEndPos = null;
+                if ($scopeTok !== null) {
+                    $targetDepth = $scopeFrame['baseDivalignDepth'] + 1;
+                    if (isset($lastCenterDivalignEndByDepth[$targetDepth])
+                        && $lastCenterDivalignEndByDepth[$targetDepth][0] > $scopePi) {
+                        $lastNestedDivalignEndPos = $lastCenterDivalignEndByDepth[$targetDepth][1];
+                        $lastNestedDivalignEndTokenEnd = $lastCenterDivalignEndByDepth[$targetDepth][2];
+                        if (!isset($scopeTok[1]['loose_scope_divalign_segment'])
+                            || $scopeTok[1]['loose_scope_divalign_segment'] !== $lastNestedDivalignEndPos) {
+                            $divalignSegmentConsume = true;
+                            $divalignSegmentEndPos = $lastNestedDivalignEndPos;
+                            $sinceBlockEnd = substr($src, $lastNestedDivalignEndTokenEnd,
+                                $fullPos - $lastNestedDivalignEndTokenEnd);
+                            $sinceText = preg_replace($placeholder, '', $sinceBlockEnd);
+                            foreach (preg_split('/\r\n|\r|\n/', $sinceText) as $sinceLine) {
+                                $lineText = trim($sinceLine);
+                                if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
+                                    $divalignSegmentBreaks = !$scopeCrossedEnclosingBlockEnd;
                                     break;
                                 }
-                                $sawOrdinarySegmentLine = true;
                             }
                         }
-                        $scopeHasHorizBeforeEdge = false;
-                        if ($hasPriorInlineParagraphBreak
-                            && preg_match_all($placeholder, $beforeEdge, $edgeTokens)) {
-                            foreach ($edgeTokens[1] as $edgeTid) {
-                                $edgeScanTok = isset($this->wiki->tokens[(int)$edgeTid])
-                                    ? $this->wiki->tokens[(int)$edgeTid] : null;
-                                if ($edgeScanTok !== null && $edgeScanTok[0] === 'Horiz') {
-                                    $scopeHasHorizBeforeEdge = true;
-                                    break;
-                                }
-                            }
-                        }
-                        $divalignLeadingBreaks = !$alreadySupplied && !$scopeCrossedEnclosingBlockEnd
-                            && !($scopeOpenedInsideContainer && $hasOrdinaryText)
-                            && !($hasPriorInlineParagraphBreak && !$scopeHasHorizBeforeEdge);
                     }
                 }
-            }
-            $divalignSegmentBreaks = false;
-            $divalignSegmentConsume = false;
-            $divalignSegmentEndPos = null;
-            if ($inlineDepth > 0 && !empty($inlineStack) && $scopeTok !== null) {
-                $baseDivalignDepth = 0;
-                $baseDivalignAligns = array();
-                foreach ($allPrefixMatches[1] as $scanPi => $scanTidm) {
-                    if ($scanPi >= $scopePi) {
-                        break;
-                    }
-                    $scanTok = isset($this->wiki->tokens[(int)$scanTidm[0]])
-                        ? $this->wiki->tokens[(int)$scanTidm[0]] : null;
-                    if ($scanTok === null || $scanTok[0] !== 'Divalign' || !isset($scanTok[1]['type'])) {
-                        continue;
-                    }
-                    if ($scanTok[1]['type'] === 'start') {
-                        $baseDivalignDepth++;
-                        $baseDivalignAligns[] = isset($scanTok[1]['align']) ? $scanTok[1]['align'] : '';
-                    } elseif ($scanTok[1]['type'] === 'end' && $baseDivalignDepth > 0) {
-                        $baseDivalignDepth--;
-                        array_pop($baseDivalignAligns);
-                    }
+                if ($divalignSegmentConsume) {
+                    $this->wiki->tokens[$looseScopeTokenId][1]['loose_scope_divalign_segment'] = $divalignSegmentEndPos;
                 }
-                $scanDivalignDepth = $baseDivalignDepth;
-                $scanDivalignAligns = $baseDivalignAligns;
-                $lastNestedDivalignEndPos = null;
-                $lastNestedDivalignEndTokenEnd = null;
-                foreach ($allPrefixMatches[1] as $scanPi => $scanTidm) {
-                    if ($scanPi <= $scopePi) {
-                        continue;
+
+                $replacement = null;
+                if ($directInlineLeadForBreaks || $horizNeedsLooseScopeBreaks
+                    || $looseScopeContentBreaks || $divalignLeadingBreaks || $divalignSegmentBreaks) {
+                    $crossesEnclosingBlockEnd = false;
+                    $scanAnchor = ($looseScopeContentBreaks
+                        || ($scopeTok !== null && $scopeTok[0] === 'Anchor'));
+                    $nestedBlockDepth = $blockBalance - $scopeFrame['minBlockBalance'];
+
+                    $afterTokIdx = $tokCursor;
+                    while ($afterTokIdx < $numTokens && $tokStart[$afterTokIdx] < $afterPos) {
+                        $afterTokIdx++;
                     }
-                    $scanTok = isset($this->wiki->tokens[(int)$scanTidm[0]])
-                        ? $this->wiki->tokens[(int)$scanTidm[0]] : null;
-                    if ($scanTok === null || $scanTok[0] !== 'Divalign' || !isset($scanTok[1]['type'])) {
-                        continue;
-                    }
-                    if ($scanTok[1]['type'] === 'start') {
-                        $scanDivalignDepth++;
-                        $scanDivalignAligns[] = isset($scanTok[1]['align']) ? $scanTok[1]['align'] : '';
-                    } elseif ($scanTok[1]['type'] === 'end') {
-                        $endedAlign = end($scanDivalignAligns);
-                        if ($scanDivalignDepth === $baseDivalignDepth + 1 && $endedAlign === 'center') {
-                            $lastNestedDivalignEndPos = $allPrefixMatches[0][$scanPi][1];
-                            $lastNestedDivalignEndTokenEnd = $lastNestedDivalignEndPos
-                                + strlen($allPrefixMatches[0][$scanPi][0]);
-                        }
-                        if ($scanDivalignDepth > 0) {
-                            $scanDivalignDepth--;
-                            array_pop($scanDivalignAligns);
-                        }
-                    }
-                }
-                if ($lastNestedDivalignEndPos !== null
-                    && (!isset($scopeTok[1]['loose_scope_divalign_segment'])
-                        || $scopeTok[1]['loose_scope_divalign_segment'] !== $lastNestedDivalignEndPos)) {
-                    $divalignSegmentConsume = true;
-                    $divalignSegmentEndPos = $lastNestedDivalignEndPos;
-                    $sinceBlockEnd = substr($prefix, $lastNestedDivalignEndTokenEnd);
-                    $sinceText = preg_replace($placeholder, '', $sinceBlockEnd);
-                    foreach (preg_split('/\r\n|\r|\n/', $sinceText) as $sinceLine) {
-                        $lineText = trim($sinceLine);
-                        if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
-                            $divalignSegmentBreaks = !$scopeCrossedEnclosingBlockEnd;
-                            break;
-                        }
-                    }
-                }
-            }
-            if ($divalignSegmentConsume && $looseScopeTokenId !== null) {
-                $this->wiki->tokens[$looseScopeTokenId][1]['loose_scope_divalign_segment'] = $divalignSegmentEndPos;
-            }
-            if ($inlineDepth > 0 && ($directInlineLeadForBreaks || $horizNeedsLooseScopeBreaks || $looseScopeContentBreaks || $divalignLeadingBreaks || $divalignSegmentBreaks)) {
-                $crossesEnclosingBlockEnd = false;
-                $scanInlineRules = array('Span', 'Size');
-                if ($looseScopeContentBreaks || ($scopeTok !== null && $scopeTok[0] === 'Anchor')) {
-                    $scanInlineRules[] = 'Anchor';
-                }
-                $nestedBlockDepth = 0;
-                if (!empty($inlineStack)) {
-                    foreach ($allPrefixMatches[1] as $scanPi => $scanTidm) {
-                        if ($scanPi <= $scopePi) {
-                            continue;
-                        }
-                        $scanTok = isset($this->wiki->tokens[(int)$scanTidm[0]])
-                            ? $this->wiki->tokens[(int)$scanTidm[0]] : null;
-                        if ($scanTok === null || !isset($scanTok[1]['type'])
-                            || !in_array($scanTok[0], array('Div', 'Divalign', 'Collapsible'), true)) {
-                            continue;
-                        }
-                        if ($scanTok[1]['type'] === 'start') {
-                            $nestedBlockDepth++;
-                        } elseif ($scanTok[1]['type'] === 'end' && $nestedBlockDepth > 0) {
-                            $nestedBlockDepth--;
-                        }
-                    }
-                }
-                if (preg_match_all($placeholder, substr($src, $afterPos), $restTokens, PREG_OFFSET_CAPTURE)) {
                     $scanDepth = 1;
-                    foreach ($restTokens[1] as $rtid) {
-                        $rtok = isset($this->wiki->tokens[(int)$rtid[0]])
-                            ? $this->wiki->tokens[(int)$rtid[0]] : null;
+                    for ($ri = $afterTokIdx; $ri < $numTokens; $ri++) {
+                        $rtok = isset($this->wiki->tokens[$tokId[$ri]])
+                            ? $this->wiki->tokens[$tokId[$ri]] : null;
                         if ($rtok === null || !isset($rtok[1]['type'])) {
                             continue;
                         }
-                        if (in_array($rtok[0], $scanInlineRules, true)) {
-                            if ($rtok[1]['type'] === 'start') {
+                        $rRule = $rtok[0];
+                        $rType = $rtok[1]['type'];
+                        if (isset($spanSizeRules[$rRule]) || ($scanAnchor && $rRule === 'Anchor')) {
+                            if ($rType === 'start') {
                                 $scanDepth++;
-                            } elseif ($rtok[1]['type'] === 'end') {
+                            } elseif ($rType === 'end') {
                                 $scanDepth--;
                                 if ($scanDepth === 0) {
                                     break;
                                 }
                             }
                         }
-                        if ($scanDepth > 0
-                            && in_array($rtok[0], array('Div', 'Divalign', 'Collapsible'), true)) {
-                            if ($rtok[1]['type'] === 'start') {
+                        if ($scanDepth > 0 && isset($enclosingBlockRules[$rRule])) {
+                            if ($rType === 'start') {
                                 $nestedBlockDepth++;
-                            } elseif ($rtok[1]['type'] === 'end') {
+                            } elseif ($rType === 'end') {
                                 if ($nestedBlockDepth > 0) {
                                     $nestedBlockDepth--;
                                 } else {
@@ -534,52 +527,60 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             }
                         }
                     }
-                }
-                $beforeCollapsible = $crossesEnclosingBlockEnd;
-                $beforeCenteredDivalign = false;
-                $scanOffset = 0;
-                while (preg_match($placeholder, $after, $nm, PREG_OFFSET_CAPTURE, $scanOffset)) {
-                    if ($nm[0][1] !== $scanOffset) {
-                        break;
-                    }
-                    $nextTok = isset($this->wiki->tokens[(int)$nm[1][0]])
-                        ? $this->wiki->tokens[(int)$nm[1][0]] : null;
-                    if ($nextTok !== null && in_array($nextTok[0], array('Collapsible', 'Div', 'Divalign', 'Table', 'Tableadv'), true)
-                        && isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start') {
-                        $beforeCollapsible = true;
-                        $beforeCenteredDivalign = $nextTok[0] === 'Divalign'
-                            && isset($nextTok[1]['align']) && $nextTok[1]['align'] === 'center';
-                        break;
-                    }
-                    if ($nextTok === null || $nextTok[0] !== 'Paragraph') {
-                        break;
-                    }
-                    $scanOffset += strlen($nm[0][0]);
-                }
-                if ($beforeCenteredDivalign && $divalignSegmentBreaks) {
-                    $beforeCollapsible = false;
-                }
-                if (($directInlineLeadForBreaks || $looseScopeContentBreaks) && $looseScopeTokenId !== null) {
-                    $this->wiki->tokens[$looseScopeTokenId][1]['loose_scope_content_breaks'] = true;
-                }
-                if (!$beforeCollapsible) {
-                    if ($horizNeedsLooseScopeBreaks) {
-                        $this->wiki->tokens[(int)$hm[1]][1]['loose_scope_breaks'] = true;
-                    } else {
-                        $breaks = '';
-                        for ($i = 0; $i < min(strlen($m[0][0]), 2); $i++) {
-                            $breaks .= $this->wiki->addToken($this->rule, array(), false, "\n");
+
+                    $beforeCollapsible = $crossesEnclosingBlockEnd;
+                    $beforeCenteredDivalign = false;
+                    $scanOffset = 0;
+                    while (preg_match($placeholder, $after, $nm, PREG_OFFSET_CAPTURE, $scanOffset)) {
+                        if ($nm[0][1] !== $scanOffset) {
+                            break;
                         }
-                        $replacement = $breaks . $m[0][0];
+                        $nextTok = isset($this->wiki->tokens[(int)$nm[1][0]])
+                            ? $this->wiki->tokens[(int)$nm[1][0]] : null;
+                        if ($nextTok !== null && isset($nextBlockStartRules[$nextTok[0]])
+                            && isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start') {
+                            $beforeCollapsible = true;
+                            $beforeCenteredDivalign = $nextTok[0] === 'Divalign'
+                                && isset($nextTok[1]['align']) && $nextTok[1]['align'] === 'center';
+                            break;
+                        }
+                        if ($nextTok === null || $nextTok[0] !== 'Paragraph') {
+                            break;
+                        }
+                        $scanOffset += strlen($nm[0][0]);
+                    }
+                    if ($beforeCenteredDivalign && $divalignSegmentBreaks) {
+                        $beforeCollapsible = false;
+                    }
+                    if ($directInlineLeadForBreaks || $looseScopeContentBreaks) {
+                        $this->wiki->tokens[$looseScopeTokenId][1]['loose_scope_content_breaks'] = true;
+                    }
+                    if (!$beforeCollapsible) {
+                        if ($horizNeedsLooseScopeBreaks) {
+                            $this->wiki->tokens[(int)$hm[1]][1]['loose_scope_breaks'] = true;
+                        } else {
+                            $breaks = '';
+                            for ($i = 0; $i < min($fullLen, 2); $i++) {
+                                $breaks .= $this->wiki->addToken($this->rule, array(), false, "\n");
+                            }
+                            $replacement = $breaks . $m[0][0];
+                        }
                     }
                 }
+                unset($scopeFrame);
+
+                if ($replacement !== null) {
+                    $leadOut .= substr($src, $cursor, $fullPos - $cursor) . $replacement;
+                    $cursor = $afterPos;
+                }
+                $search = $afterPos;
             }
-            $leadOut .= $replacement;
-            $cursor = $fullPos + $fullLen;
-            $search = $cursor;
+            if ($cursor > 0) {
+                $src = $leadOut . substr($src, $cursor);
+                $this->wiki->source = $src;
+            }
         }
-        $src = $leadOut . substr($src, $cursor);
-        $this->wiki->source = $src;
+
         if (!preg_match_all($this->regex, $src, $ms, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
             return;
         }
@@ -682,63 +683,71 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
         }
         $positions = array_keys($insertAt);
         rsort($positions);
+        $breaksByPos = array();
         foreach ($positions as $pos) {
             $breaks = '';
             for ($i = 0; $i < 2; $i++) {
                 $breaks .= $this->wiki->addToken($this->rule, array(), false, "\n");
             }
-            $src = substr($src, 0, $pos) . $breaks . substr($src, $pos);
+            $breaksByPos[$pos] = $breaks;
         }
-        return $src;
+        sort($positions);
+        $out = '';
+        $last = 0;
+        foreach ($positions as $pos) {
+            $out .= substr($src, $last, $pos - $last) . $breaksByPos[$pos];
+            $last = $pos;
+        }
+        return $out . substr($src, $last);
     }
 
     private function _divalignStartHasInlineLead($src, $pos)
     {
-        $before = substr($src, 0, $pos);
-        if ($before === '' || substr($before, -1) !== "\n") {
+        if ($pos <= 0 || $src[$pos - 1] !== "\n") {
             return false;
         }
-        $before = substr($before, 0, -1);
-        if ($before === '' || substr($before, -1) === "\n") {
+        $prevEnd = $pos - 1;
+        if ($prevEnd <= 0 || $src[$prevEnd - 1] === "\n") {
             return false;
         }
-        $lineStart = strrpos($before, "\n");
-        $line = substr($before, $lineStart === false ? 0 : $lineStart + 1);
+        $lastNl = strrpos($src, "\n", $prevEnd - strlen($src) - 1);
+        $lineStart = ($lastNl === false) ? 0 : $lastNl + 1;
+        $line = substr($src, $lineStart, $prevEnd - $lineStart);
         $quoted = preg_quote($this->wiki->delim, '/');
         $literal = preg_replace('/' . $quoted . '\d+' . $quoted . '/', '', $line);
         return trim($literal) !== '';
     }
 
-    private function _inlineScopeBlockLeadRule($prefix, $allPrefixMatches, $scopePi)
+    private function _inlineScopeBlockLeadRule($src, $tokStart, $tokEnd, $tokId, $scopePi)
     {
         if ($scopePi <= 0) {
             return null;
         }
-        $scopeStart = $allPrefixMatches[0][$scopePi][1];
+        $scopeStart = $tokStart[$scopePi];
         $scanPos = $scopeStart;
         $insideClosedInline = false;
         for ($pi = $scopePi - 1; $pi >= 0; $pi--) {
-            $tokStart = $allPrefixMatches[0][$pi][1];
-            $tokEnd = $tokStart + strlen($allPrefixMatches[0][$pi][0]);
-            if ($tokEnd > $scanPos) {
+            $tStart = $tokStart[$pi];
+            $tEnd = $tokEnd[$pi];
+            if ($tEnd > $scanPos) {
                 continue;
             }
-            $between = substr($prefix, $tokEnd, $scanPos - $tokEnd);
+            $between = substr($src, $tEnd, $scanPos - $tEnd);
             if (trim($between) !== '' && !$insideClosedInline) {
                 return null;
             }
-            $tok = isset($this->wiki->tokens[(int)$allPrefixMatches[1][$pi][0]])
-                ? $this->wiki->tokens[(int)$allPrefixMatches[1][$pi][0]] : null;
+            $tok = isset($this->wiki->tokens[$tokId[$pi]])
+                ? $this->wiki->tokens[$tokId[$pi]] : null;
             if ($tok === null) {
                 return null;
             }
             if ($tok[0] === 'Raw' && isset($tok[1]['text']) && $tok[1]['text'] === '') {
                 $insideClosedInline = true;
-                $scanPos = $tokStart;
+                $scanPos = $tStart;
                 continue;
             }
             if ($tok[0] === 'Newline' && trim($between) === '') {
-                $scanPos = $tokStart;
+                $scanPos = $tStart;
                 continue;
             }
             if (!isset($tok[1]['type'])) {
@@ -756,12 +765,12 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             if (in_array($tok[0], array('Span', 'Size', 'Anchor'), true)) {
                 if ($type === 'end' && preg_match('/\A(?:\n[ \t]*)?\z/', $between) === 1) {
                     $insideClosedInline = true;
-                    $scanPos = $tokStart;
+                    $scanPos = $tStart;
                     continue;
                 }
                 if ($type === 'start' && $insideClosedInline) {
                     $insideClosedInline = false;
-                    $scanPos = $tokStart;
+                    $scanPos = $tStart;
                     continue;
                 }
                 return null;
@@ -788,8 +797,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
     private function _tokenRuleAt($src, $pos, $forward)
     {
         $delim = $this->wiki->delim;
+        $n = strlen($src);
         if ($forward) {
-            if ($pos >= strlen($src) || $src[$pos] !== $delim) {
+            if ($pos >= $n || $src[$pos] !== $delim) {
                 return null;
             }
             $end = strpos($src, $delim, $pos + 1);
@@ -798,16 +808,16 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             }
             $id = substr($src, $pos + 1, $end - $pos - 1);
         } else {
-            if ($pos < 0 || $src[$pos] !== $delim) {
+            if ($pos <= 0 || $pos >= $n || $src[$pos] !== $delim) {
                 return null;
             }
-            $start = strrpos(substr($src, 0, $pos), $delim);
+            $start = strrpos($src, $delim, $pos - $n - 1);
             if ($start === false) {
                 return null;
             }
             $id = substr($src, $start + 1, $pos - $start - 1);
         }
-        if (!preg_match('/^\d+$/', $id)) {
+        if (!ctype_digit($id)) {
             return null;
         }
         $tok = isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
@@ -837,7 +847,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             return null;
         }
         $id = substr($src, $pos + 1, $end - $pos - 1);
-        if (!preg_match('/^\d+$/', $id)) {
+        if (!ctype_digit($id)) {
             return null;
         }
         return isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
@@ -862,15 +872,16 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
     private function _previousToken($src, $pos)
     {
         $delim = $this->wiki->delim;
-        if ($pos < 0 || $pos >= strlen($src) || $src[$pos] !== $delim) {
+        $n = strlen($src);
+        if ($pos <= 0 || $pos >= $n || $src[$pos] !== $delim) {
             return null;
         }
-        $start = strrpos(substr($src, 0, $pos), $delim);
+        $start = strrpos($src, $delim, $pos - $n - 1);
         if ($start === false) {
             return null;
         }
         $id = substr($src, $start + 1, $pos - $start - 1);
-        if (!preg_match('/^\d+$/', $id)) {
+        if (!ctype_digit($id)) {
             return null;
         }
         return isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
