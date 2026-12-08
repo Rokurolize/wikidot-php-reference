@@ -93,17 +93,58 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     protected $scoredSpans = array();
 
+    protected $skipMap = null;
+    protected $blockLeadSkipMap = null;
+    protected $emptyLeadExcludedMap = null;
+    protected $namedAnchorContainerMap = null;
+
+    protected function initSkipMaps() {
+        $skip = $this->getConf('skip', array());
+        $this->skipMap = array_flip($skip);
+        $this->blockLeadSkipMap = array_flip(
+            Text_Wiki_Internal_TokenTraits::blockLeadSkipRules($skip)
+        );
+        $this->emptyLeadExcludedMap = array_flip(
+            Text_Wiki_Internal_TokenTraits::EMPTY_LEAD_EXCLUDED_SKIP_RULES
+        );
+        $this->namedAnchorContainerMap = array_flip(
+            Text_Wiki_Internal_TokenTraits::NAMED_ANCHOR_CONTAINER_RULES
+        );
+    }
+
     /**
      * Prepare scored spans, then apply the ordinary paragraph regex. The
      * scored form must be handled before the regex runs because its line
      * joins change which source runs exist at all.
      */
     function parse() {
-        $this->suppressEmptyRawLinesBeforeHoriz();
-        $this->isolateAdvancedTableBoundaries();
-        $this->tokenizeScoredSpans();
+        $this->initSkipMaps();
+        $hasHoriz = false;
+        $hasTableadv = false;
+        $hasInlineListLead = false;
+        foreach ($this->wiki->tokens as $tok) {
+            $r = isset($tok[0]) ? $tok[0] : '';
+            if ($r === 'Horiz') {
+                $hasHoriz = true;
+            } elseif ($r === 'Tableadv') {
+                $hasTableadv = true;
+            } elseif ($r === 'List' && !empty($tok[1]['inline_list_lead'])) {
+                $hasInlineListLead = true;
+            }
+        }
+        if ($hasHoriz) {
+            $this->suppressEmptyRawLinesBeforeHoriz();
+        }
+        if ($hasTableadv) {
+            $this->isolateAdvancedTableBoundaries();
+        }
+        if (stripos($this->wiki->source, '[[span_') !== false) {
+            $this->tokenizeScoredSpans();
+        }
         parent::parse();
-        $this->collapseInlineListLeadSeparators();
+        if ($hasInlineListLead) {
+            $this->collapseInlineListLeadSeparators();
+        }
     }
 
     /**
@@ -232,25 +273,36 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * paragraph regex close and reopen runs around the table token.
      */
     protected function isolateAdvancedTableBoundaries() {
-        $matches = Text_Wiki_Internal_TokenStream::findAll($this->wiki->source, $this->wiki->delim);
-        if (empty($matches)) {
+        $tableadvTypes = array();
+        foreach ($this->wiki->tokens as $id => $tok) {
+            if ($tok[0] === 'Tableadv' && isset($tok[1]['type'])) {
+                $t = $tok[1]['type'];
+                if ($t === 'start' || $t === 'end') {
+                    $tableadvTypes[$id] = $t;
+                }
+            }
+        }
+        if (empty($tableadvTypes)) {
+            return;
+        }
+        $delim = $this->wiki->delim;
+        $src = $this->wiki->source;
+        if (strpos($src, $delim) === false) {
+            return;
+        }
+        $d = preg_quote($delim, '/');
+        $pattern = '/' . $d . '(' . implode('|', array_keys($tableadvTypes)) . ')' . $d . '/';
+        if (!preg_match_all($pattern, $src, $ms, PREG_OFFSET_CAPTURE)) {
             return;
         }
         $out = '';
         $cursor = 0;
-        foreach ($matches as $m) {
-            $pos = $m['offset'];
-            $whole = $m['raw'];
-            $id = $m['id'];
-            $tok = isset($this->wiki->tokens[$id]) ? $this->wiki->tokens[$id] : null;
-            if ($tok === null || $tok[0] !== 'Tableadv' || !isset($tok[1]['type'])) {
-                continue;
-            }
-            $type = $tok[1]['type'];
-            if ($type !== 'start' && $type !== 'end') {
-                continue;
-            }
-            $out .= substr($this->wiki->source, $cursor, $pos - $cursor);
+        foreach ($ms[0] as $idx => $wholem) {
+            $pos = $wholem[1];
+            $whole = $wholem[0];
+            $id = (int)$ms[1][$idx][0];
+            $type = $tableadvTypes[$id];
+            $out .= substr($src, $cursor, $pos - $cursor);
             if ($type === 'start') {
                 $lineStart = strrpos($out, "\n");
                 $sameLine = substr($out, $lineStart === false ? 0 : $lineStart + 1);
@@ -260,16 +312,16 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $out .= $whole;
             } else {
                 $out .= $whole;
-                $after = substr($this->wiki->source, $pos + strlen($whole), 512);
+                $after = substr($src, $pos + strlen($whole), 512);
                 $lineEnd = strpos($after, "\n");
                 $sameLine = substr($after, 0, $lineEnd === false ? strlen($after) : $lineEnd);
                 if (trim($sameLine) !== '') {
                     $out .= "\n\n";
                 }
             }
-            $cursor = $pos + $m['length'];
+            $cursor = $pos + strlen($whole);
         }
-        $out .= substr($this->wiki->source, $cursor);
+        $out .= substr($src, $cursor);
         $this->wiki->source = $out;
     }
 
@@ -459,10 +511,47 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if ($hasQuoteListLead) {
             return true;
         }
+        return $this->runHasExplicitQuoteListLeadSegments(
+            $this->splitRunSegments($run, $this->wiki->delim)
+        );
+    }
+
+    protected function splitRunSegments($run, $delim) {
+        $parts = explode($delim, $run);
+        $count = count($parts);
+        $segments = array();
+        $buf = $parts[0];
+        $p = 1;
+        $limit = $count - 1;
+        while ($p < $limit) {
+            $seg = $parts[$p];
+            if ($seg !== '' && ctype_digit($seg)) {
+                if ($buf !== '') {
+                    $segments[] = array('text' => $buf);
+                    $buf = '';
+                }
+                $segments[] = array('token' => (int)$seg);
+                $buf = $parts[$p + 1];
+                $p += 2;
+            } else {
+                $buf .= $delim . $seg;
+                $p += 1;
+            }
+        }
+        if ($p === $limit) {
+            $buf .= $delim . $parts[$limit];
+        }
+        if ($buf !== '') {
+            $segments[] = array('text' => $buf);
+        }
+        return $segments;
+    }
+
+    protected function runHasExplicitQuoteListLeadSegments(array $segments) {
         $seenLead = false;
         $inList = false;
         $sawQuote = false;
-        foreach (Text_Wiki_Internal_TokenStream::splitSegments($run, $this->wiki->delim) as $seg) {
+        foreach ($segments as $seg) {
             if (isset($seg['text'])) {
                 if (!$inList && trim($seg['text']) !== '') {
                     $seenLead = true;
@@ -496,13 +585,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * at block depth zero after the first such token.
      */
     protected function runIsBlockLead($run) {
+        return $this->runIsBlockLeadSegments(
+            $this->splitRunSegments($run, $this->wiki->delim)
+        );
+    }
+
+    protected function runIsBlockLeadSegments(array $segments) {
         // The divalign family is excepted: a lead before an alignment
         // block wraps on live (diag d31 and d43, holdout h019 and
         // h101), unlike the div, table, collapsible and list lead-ins
         // measured bare. Alignment blocks keep the fossil wrap.
-        $skip = Text_Wiki_Internal_TokenTraits::blockLeadSkipRules(
-            $this->getConf('skip', array())
-        );
+        if ($this->blockLeadSkipMap === null) {
+            $this->initSkipMaps();
+        }
+        $skipMap = $this->blockLeadSkipMap;
         $seenBlock = false;
         $seenLead = false;
         $seenFootnoteLead = false;
@@ -511,25 +607,28 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenNewlineBeforeBlock = false;
         $seenCodeInsideExplicitList = false;
         $depth = 0;
-        foreach (Text_Wiki_Internal_TokenStream::splitSegments($run, $this->wiki->delim) as $seg) {
+        foreach ($segments as $seg) {
             if (isset($seg['token'])) {
                 $tok = isset($this->wiki->tokens[$seg['token']])
                     ? $this->wiki->tokens[$seg['token']] : null;
-                if (!$seenBlock && $tok !== null && strtolower($tok[0]) === 'newline') {
+                if ($tok === null) {
+                    continue;
+                }
+                $ruleLower = strtolower($tok[0]);
+                if (!$seenBlock && $ruleLower === 'newline') {
                     $seenNewlineBeforeBlock = true;
                 }
-                if ($firstBlockIsExplicitList && $depth > 0 && $tok !== null && strtolower($tok[0]) === 'code') {
+                if ($firstBlockIsExplicitList && $depth > 0 && $ruleLower === 'code') {
                     $seenCodeInsideExplicitList = true;
                 }
-                if ($tok === null
-                    || !in_array(strtolower($tok[0]), $skip, true)) {
+                if (!isset($skipMap[$ruleLower])) {
                     // REFCORR78: a footnote reference is visible inline
                     // content even though it is not one of Paragraph's
                     // skipped block rules. Token-only reference leads are
                     // recognized below only when the block they run into is
                     // the fallback footnote footer; other block lead-ins keep
                     // the established literal-text test unchanged.
-                    if (!$seenBlock && $tok !== null && strtolower($tok[0]) === 'footnote') {
+                    if (!$seenBlock && $ruleLower === 'footnote') {
                         $seenFootnoteLead = true;
                     }
                     continue;
@@ -543,7 +642,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     // A skip-listed inline token (an image inside a
                     // prose run) opens no span and does not qualify.
                     if (!$seenBlock) {
-                        $firstBlockRule = strtolower($tok[0]);
+                        $firstBlockRule = $ruleLower;
                         // REFCORR94 (#2456): inline prose before an explicit [[ul]]/[[ol]]
                         // (e.g. `before [[ul]][[li]]a[[/li]][[/ul]]`) wraps in <p>before</p>
                         // on live Wikidot rather than staying bare.
@@ -638,12 +737,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * so no other kind can reach this test in the lead position.
      */
     protected function runIsEmptyLeadBlockLead($run) {
-        $skip = Text_Wiki_Internal_TokenTraits::blockLeadSkipRules(
-            $this->getConf('skip', array())
+        return $this->runIsEmptyLeadBlockLeadSegments(
+            $this->splitRunSegments($run, $this->wiki->delim)
         );
+    }
+
+    protected function runIsEmptyLeadBlockLeadSegments(array $segments) {
+        if ($this->blockLeadSkipMap === null) {
+            $this->initSkipMaps();
+        }
+        $skipMap = $this->blockLeadSkipMap;
+        $excludedMap = $this->emptyLeadExcludedMap;
         $seenBlockStart = false;
         $depth = 0;
-        foreach (Text_Wiki_Internal_TokenStream::splitSegments($run, $this->wiki->delim) as $seg) {
+        foreach ($segments as $seg) {
             if (isset($seg['token'])) {
                 $tok = isset($this->wiki->tokens[$seg['token']])
                     ? $this->wiki->tokens[$seg['token']] : null;
@@ -672,8 +779,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         && ($sub === 'start' || $sub === 'end')) {
                         continue;
                     }
-                    if (in_array($rule, $skip, true)
-                        && !in_array($rule, Text_Wiki_Internal_TokenTraits::EMPTY_LEAD_EXCLUDED_SKIP_RULES, true)
+                    if (isset($skipMap[$rule])
+                        && !isset($excludedMap[$rule])
                         && Text_Wiki_Internal_TokenTraits::isStandaloneOrStartType($sub)) {
                         // A start-typed token opens a span (depth 1); a
                         // standalone block token (a horizontal rule, a
@@ -690,7 +797,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     }
                     return false;
                 }
-                if (in_array($rule, $skip, true)) {
+                if (isset($skipMap[$rule])) {
                     $sub = Text_Wiki_Internal_TokenTraits::tokenType($tok);
                     if (Text_Wiki_Internal_TokenTraits::isStartType($sub)) {
                         $depth++;
@@ -716,9 +823,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
 
 
     protected function runHasTextBreakHorizLead($run) {
+        return $this->runHasTextBreakHorizLeadSegments(
+            $this->splitRunSegments($run, $this->wiki->delim)
+        );
+    }
+
+    protected function runHasTextBreakHorizLeadSegments(array $segments) {
         $seenText = false;
         $seenBreak = false;
-        foreach (Text_Wiki_Internal_TokenStream::splitSegments($run, $this->wiki->delim) as $seg) {
+        foreach ($segments as $seg) {
             if (isset($seg['token'])) {
                 $tok = isset($this->wiki->tokens[$seg['token']])
                     ? $this->wiki->tokens[$seg['token']] : null;
@@ -746,8 +859,18 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     }
 
     protected function runHasDirectNamedAnchorContainerLead($run) {
+        return $this->runHasDirectNamedAnchorContainerLeadSegments(
+            $this->splitRunSegments($run, $this->wiki->delim)
+        );
+    }
+
+    protected function runHasDirectNamedAnchorContainerLeadSegments(array $segments) {
+        if ($this->namedAnchorContainerMap === null) {
+            $this->initSkipMaps();
+        }
+        $containerMap = $this->namedAnchorContainerMap;
         $sawAnchor = false;
-        foreach (Text_Wiki_Internal_TokenStream::splitSegments($run, $this->wiki->delim) as $seg) {
+        foreach ($segments as $seg) {
             if (isset($seg['token'])) {
                 $tok = isset($this->wiki->tokens[$seg['token']])
                     ? $this->wiki->tokens[$seg['token']] : null;
@@ -756,7 +879,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 }
                 $rule = strtolower($tok[0]);
                 $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
-                if (in_array($rule, Text_Wiki_Internal_TokenTraits::NAMED_ANCHOR_CONTAINER_RULES, true)
+                if (isset($containerMap[$rule])
                     && Text_Wiki_Internal_TokenTraits::isStartType($type)) {
                     return $sawAnchor;
                 }
@@ -844,7 +967,90 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     }
 
     function process($matches) {
+        $run = $matches[0];
         $delim = $this->wiki->delim;
+
+        // Fast path: a paragraph run with no token delimiter cannot contain
+        // any block/anchor/image/scored-span token, so skip all token scans.
+        if (strpos($run, $delim) === false) {
+            $trimmed = trim($run);
+            if ($trimmed == '') {
+                return '';
+            }
+            $start = $this->wiki->addToken($this->rule, array(
+                'type' => 'start'));
+            $end = $this->wiki->addToken($this->rule, array(
+                'type' => 'end'));
+            return $start . $trimmed . $end . "\n\n";
+        }
+
+        if ($this->skipMap === null) {
+            $this->initSkipMaps();
+        }
+
+        $segments = $this->splitRunSegments($run, $delim);
+        $tokens = $this->wiki->tokens;
+        $blockLeadSkipMap = $this->blockLeadSkipMap;
+        $hasDiv = false;
+        $hasExplicitListStart = false;
+        $hasBlockquoteStart = false;
+        $hasSkippedBlock = false;
+        $hasAnchor = false;
+        $hasHoriz = false;
+        $hasSpanEnd = false;
+
+        foreach ($segments as $seg) {
+            if (!isset($seg['token'])) {
+                continue;
+            }
+            $tid = $seg['token'];
+            if (!isset($tokens[$tid])) {
+                continue;
+            }
+            $tok = $tokens[$tid];
+            $rule = $tok[0];
+            $ruleLower = strtolower($rule);
+            $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
+
+            if ($rule === 'Heading' && $type === 'end' && !empty($tok[1]['collapsible_crossing'])) {
+                return $run;
+            }
+            if ($rule === 'Div') {
+                $hasDiv = true;
+                if ($type === 'end' && !empty($tok[1]['scored'])) {
+                    return $run;
+                }
+            } elseif ($rule === 'Blockquote') {
+                if ($type === 'end') {
+                    return $run;
+                }
+                if ($type === 'start') {
+                    $hasBlockquoteStart = true;
+                }
+            } elseif ($ruleLower === 'list') {
+                if ($type === 'explicit_none_item_end') {
+                    return $run;
+                }
+                if ($type === 'explicit_br_no_nl' && !empty($tok[1]['quote_list_lead'])) {
+                    return $run;
+                }
+                if ($type === 'explicit_list_start') {
+                    $hasExplicitListStart = true;
+                }
+            } elseif ($ruleLower === 'image' && empty($tok[1]['align'])) {
+                return $run;
+            } elseif ($rule === 'Span' && $type === 'end') {
+                $hasSpanEnd = true;
+            } elseif ($ruleLower === 'anchor') {
+                $hasAnchor = true;
+            } elseif ($ruleLower === 'horiz') {
+                $hasHoriz = true;
+            }
+
+            if (isset($blockLeadSkipMap[$ruleLower])) {
+                $hasSkippedBlock = true;
+            }
+        }
 
         // R11-CONCAT: a continued block boundary keeps the leading text bare
         // (no <p> wrapper). Narrowed to a run that both holds a div opener
@@ -852,10 +1058,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // same-line openers keep their pinned paragraph wrapper.
         $leads = isset($this->wiki->vars['continued_div_leads'])
             ? $this->wiki->vars['continued_div_leads'] : array();
-        if (! empty($leads) && $this->runHasBlockStart($matches[0])) {
-            $plain = trim(Text_Wiki_Internal_TokenStream::stripAllPlaceholders($matches[0], $delim), " \t\n\r");
-            if (in_array($plain, $leads, true)) {
-                return $matches[0];
+        if (! empty($leads) && $hasDiv) {
+            $plain = '';
+            foreach ($segments as $seg) {
+                if (isset($seg['text'])) {
+                    $plain .= $seg['text'];
+                }
+            }
+            if (in_array(trim($plain, " \t\n\r"), $leads, true)) {
+                return $run;
             }
         }
 
@@ -868,39 +1079,26 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // stray-closer lead glued to a div opener (d42) are all bare on
         // live, where the fossil wrapped any run not starting with a
         // delimiter.
-        if ($this->runHasCollapsibleHeadingEnd($matches[0])) {
-            return $matches[0];
+        if ($hasExplicitListStart && $hasBlockquoteStart
+            && $this->runHasExplicitQuoteListLeadSegments($segments)) {
+            return $run;
         }
-        if ($this->runHasScoredDivEnd($matches[0])) {
-            return $matches[0];
+        if ($hasSkippedBlock && $this->runIsBlockLeadSegments($segments)) {
+            return $run;
         }
-        if ($this->runHasBlockquoteEnd($matches[0])) {
-            return $matches[0];
+        if ($hasAnchor && $this->runHasDirectNamedAnchorContainerLeadSegments($segments)) {
+            return $run;
         }
-        if ($this->runHasExplicitNoneItemEnd($matches[0])) {
-            return $matches[0];
+        if ($hasSkippedBlock && $this->runIsEmptyLeadBlockLeadSegments($segments)) {
+            return $run;
         }
-        if ($this->runHasExplicitQuoteListLead($matches[0])) {
-            return $matches[0];
-        }
-        if ($this->runIsBlockLead($matches[0])) {
-            return $matches[0];
-        }
-        if ($this->runHasDirectNamedAnchorContainerLead($matches[0])) {
-            return $matches[0];
-        }
-        if ($this->runHasUnalignedImage($matches[0])) {
-            return $matches[0];
-        }
-        if ($this->runIsEmptyLeadBlockLead($matches[0])) {
-            return $matches[0];
-        }
-        if ($this->runHasTextBreakHorizLead($matches[0])) {
-            return $matches[0];
+        if ($hasHoriz && $this->runHasTextBreakHorizLeadSegments($segments)) {
+            return $run;
         }
 
         // was anything there?
-        if (trim($matches[0]) == '') {
+        $trimmedRun = trim($run);
+        if ($trimmedRun == '') {
             return '';
         }
 
@@ -908,17 +1106,16 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // when a run ends with a scored anchor closing token (either standalone
         // [[a_]]X[[/a]] or a line ending with a scored anchor), keep it bare.
         if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
-            $trimmedRun = trim($matches[0]);
             foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
                 $endLen = strlen($endTok);
                 if ($endLen > 0 && substr($trimmedRun, -$endLen) === $endTok && strpos($trimmedRun, $startTok) !== false) {
-                    return $matches[0];
+                    return $run;
                 }
             }
         }
         
         // does the match start with a delimiter?
-        if (substr($matches[0], 0, 1) != $delim) {
+        if ($run[0] !== $delim) {
             // no.
              
 
@@ -928,19 +1125,19 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             $end = $this->wiki->addToken($this->rule, array(
                 'type' => 'end'));
             
-            return $start . trim($matches[0]) . $end . "\n\n";
+            return $start . $trimmedRun . $end . "\n\n";
         }
         
         // the line starts with a delimiter.  read in the delimited
         // token number, check the token, and see if we should
         // skip it.
-        $key = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($matches[0], $delim);
+        $key = isset($segments[0]['token']) ? $segments[0]['token'] : null;
         if ($key === null) {
             $start = $this->wiki->addToken($this->rule, array(
                 'type' => 'start'));
             $end = $this->wiki->addToken($this->rule, array(
                 'type' => 'end'));
-            return $start . trim($matches[0]) . $end . "\n\n";
+            return $start . $trimmedRun . $end . "\n\n";
         }
         
         // A run that is exactly one scored span keeps the bare <span> that
@@ -948,23 +1145,22 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // span still gets its wrapper, so only the recorded scored pair is
         // excepted here.
         if (isset($this->scoredSpans[$key])
-            && trim($matches[0]) === trim($this->scoredSpans[$key])) {
-            return $matches[0];
+            && $trimmedRun === trim($this->scoredSpans[$key])) {
+            return $run;
         }
 
         // look at the token and see if it's skippable (if we skip,
         // it will not be marked as a paragraph)
         $token_type = strtolower($this->wiki->tokens[$key][0]);
-        $skip = $this->getConf('skip', array());
         
-        if (in_array($token_type, $skip)) {
+        if (isset($this->skipMap[$token_type])) {
             if ($token_type === 'divalign') {
-                if (trim($matches[0]) === Text_Wiki_Internal_TokenStream::placeholder($key, $delim)) {
+                if ($trimmedRun === $delim . $key . $delim) {
                     $start = $this->wiki->addToken($this->rule, array(
                         'type' => 'start', 'divalign_shell' => true));
                     $end = $this->wiki->addToken($this->rule, array(
                         'type' => 'end', 'divalign_shell' => true));
-                    return $start . trim($matches[0]) . $end . "\n\n";
+                    return $start . $trimmedRun . $end . "\n\n";
                 }
                 // REFCORR91 (#2343): when a Divalign end token shares a run
                 // with a closing Span token (e.g. `</div><br /></span>`), live
@@ -973,17 +1169,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 // spans while dropping it for unattributed spans.
                 if (isset($this->wiki->tokens[$key][1]['type'])
                     && $this->wiki->tokens[$key][1]['type'] === 'end'
-                    && $this->runHasSpanEnd($matches[0])) {
+                    && $hasSpanEnd) {
                     $start = $this->wiki->addToken($this->rule, array(
                         'type' => 'start'));
                     $end = $this->wiki->addToken($this->rule, array(
                         'type' => 'end'));
-                    return $start . trim($matches[0]) . $end . "\n\n";
+                    return $start . $trimmedRun . $end . "\n\n";
                 }
             }
             // this type of token should not have paragraphs applied to it.
             // return the entire matched text.
-            return $matches[0];
+            return $run;
         } else {
             
             $start = $this->wiki->addToken($this->rule, array(
@@ -992,7 +1188,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             $end = $this->wiki->addToken($this->rule, array(
                 'type' => 'end'));
             
-            return $start . trim($matches[0]) . $end . "\n\n";
+            return $start . $trimmedRun . $end . "\n\n";
         }
     }
 }
