@@ -140,7 +140,24 @@ def main():
     SUPERSEDED_REFCORR94 = {
         '1951-anchor-nested-unclosed-inner-opener': '<p><a href="/A">x</a><a href="/B">y</a></p>',
     }
-    SUPERSEDED = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR93, **SUPERSEDED_REFCORR94}
+    # REFCORR96 addendum: Rokurolize/ftml#2568 and #2569 prove on standalone
+    # single-case saved live pages (stable: true) that (1) unclosed inner
+    # `[[a...]]` openers stay literal inside the outer <a> (restoring
+    # 1951-anchor-nested-unclosed-inner-opener back to refcorr85's original
+    # expected.json), and (2) `[[a_ href="/1"]]a [[a href="/2"]]b[[/a]] c[[/a]]`
+    # is wrapped in <p>...</p>. Keep expected.json and after-render.jsonl
+    # untouched as historical snapshot-108 provenance.
+    SUPERSEDED_REFCORR96 = {
+        '1951-anchor-nested-unclosed-inner-opener': '<p><a href="/A">x[[a href=&quot;/B&quot;]]y</a></p>',
+        '1951-anchor-scored-two-openers-two-closers': '<p><a href="/1">a</a> <a href="/2">b</a> c</p>',
+    }
+    SUPERSEDED = {
+        **SUPERSEDED_REFCORR87,
+        **SUPERSEDED_REFCORR88,
+        **SUPERSEDED_REFCORR93,
+        **SUPERSEDED_REFCORR94,
+        **SUPERSEDED_REFCORR96,
+    }
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED.get(cid, want)]
 

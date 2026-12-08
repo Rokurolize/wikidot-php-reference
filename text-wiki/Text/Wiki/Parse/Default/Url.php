@@ -305,11 +305,18 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
             return $matches[0];
         }
         // set options
-        // REFCORR95 (#2512): live Wikidot strips leading spaces/tabs before the
-        // described URL label text (`[https://example.com/a  two-spaces]`).
-        $label = ltrim($matches[3], " \t");
-        if ($label === '') {
-            $label = $matches[3];
+        // REFCORR95 (#2512) & REFCORR96 (#2566): live Wikidot hoists leading
+        // spaces/tabs from the described URL label outside <a>; Tighten folds
+        // or trims the hoisted space at whitespace / paragraph boundaries while
+        // preserving ` <a ...>` when immediately preceded by non-whitespace.
+        $leadSpace = '';
+        $label = $matches[3];
+        if (preg_match('/\A[ \t]+/', $label, $lm)) {
+            $trimmed = substr($label, strlen($lm[0]));
+            if ($trimmed !== '') {
+                $leadSpace = ' ';
+                $label = $trimmed;
+            }
         }
         $options = array(
             'type' => 'descr',
@@ -322,7 +329,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         }
         
         // tokenize; the described form is claimed whole (REFCORR6).
-        return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        return $leadSpace . $this->wiki->addToken($this->rule, $options, false, $matches[0]);
     }
     
      function processPV(&$matches)
