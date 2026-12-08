@@ -132,7 +132,15 @@ def main():
         '1900-empty-toc-headings': '\n<h1 id="toc0"></h1>\n\n<h1 id="toc1"></h1>\n\n<h1 id="toc2"></h1>\n\n<h1 id="toc3"></h1>',
         '1900-list-heading-anchor-cross': '<div>\n<ul>\n<li>x<br />\n<a href="http://example.org"></a>\n<p><a href="http://example.org"></a></p>\n<h1 id="toc0"><a href="http://example.org"><span>h</span></a></h1>\n<p><a href="http://example.org"></a></p>\n</li>\n</ul>\n<br />\n[[/div]]',
     }
-    SUPERSEDED = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR93}
+    # REFCORR94 addendum: Rokurolize/ftml#2458 proves via isolated saved-page
+    # capture (ftml-batch-verify-20261207-094415-3d658a89::exact-plain-one-close)
+    # that paragraph-start single-closer nested `[[a href="/A"]]x[[a href="/B"]]y[[/a]]`
+    # splits into two sibling <a> elements on live Wikidot. Keep expected.json
+    # and after-render.jsonl untouched as snapshot-108 provenance.
+    SUPERSEDED_REFCORR94 = {
+        '1951-anchor-nested-unclosed-inner-opener': '<p><a href="/A">x</a><a href="/B">y</a></p>',
+    }
+    SUPERSEDED = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR93, **SUPERSEDED_REFCORR94}
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED.get(cid, want)]
 
@@ -156,7 +164,7 @@ def main():
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
-    correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
+    correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR94 and baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if cid not in SUPERSEDED_REFCORR88 and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED.get(cid, want)]

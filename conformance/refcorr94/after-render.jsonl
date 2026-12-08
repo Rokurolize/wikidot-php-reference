@@ -1,0 +1,22 @@
+{"id": "i2448-size-trailing-nl", "output": "<p><span style=\"font-size:2em;\">x</span></p>"}
+{"id": "i2448-size-double-trailing-nl", "output": "<p><span style=\"font-size:2em;\">x</span></p>"}
+{"id": "i2448-size-both-nl", "output": "<p><span style=\"font-size:2em;\">x</span></p>"}
+{"id": "i2448-size-mid-nl-control", "output": "<p>[[size 2<br />\nem]]x[[/size]]</p>"}
+{"id": "i2449-freelink-hash-router-unlabeled", "output": "<p><a href=\"https://music.163.com/#/song?id=1433075058\">https://music.163.com/</a></p>"}
+{"id": "i2450-freelink-url-multi-space", "output": "<p><a href=\"https://example.com/a%20b\">label</a></p>"}
+{"id": "i2451-freelink-colon-at60", "output": "<p><a class=\"newpage\" href=\"/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">colon60</a></p>"}
+{"id": "i2452-user-anonymous", "output": "<p>Anonymous<br />\nAnonymous</p>"}
+{"id": "i2454-bq-ul-underline", "output": "<blockquote>\n<p><span style=\"text-decoration: underline;\">x<br /></span></p>\n<ul>\n<li><span style=\"text-decoration: underline;\">a</span></li>\n</ul>\n<span style=\"text-decoration: underline;\">y</span></blockquote>"}
+{"id": "i2454-bq-ul-underline-cjk", "output": "<blockquote>\n<p><span style=\"text-decoration: underline;\">a<br /></span></p>\n<ul>\n<li><span style=\"text-decoration: underline;\">b</span></li>\n</ul>\n乙丙丁</blockquote>"}
+{"id": "i2456-li-final-note-in-div", "output": "<div class=\"case-2004-li-final-note\"><ul>\n<li><div class=\"wiki-note\"><p>x</p>\n\n</div><br /></li>\n</ul></div>"}
+{"id": "i2456-li-final-align-in-div", "output": "<div class=\"case-2004-li-final-align\"><ul>\n<li><div style=\"text-align: center;\"><p>x</p>\n\n</div><br /></li>\n</ul></div>"}
+{"id": "i2456-inline-ul-prose-eof", "output": "<p>before</p>\n<ul>\n<li>a</li>\n</ul>"}
+{"id": "i2457-size-ws-between", "output": "<p>a b</p>"}
+{"id": "i2457-span-ws-between", "output": "<p>a b</p>\n\n<p>c d</p>"}
+{"id": "i2458-anchor-one-close", "output": "<p><a href=\"/A\">x</a><a href=\"/B\">y</a></p>"}
+{"id": "i2458-anchor-space-one-close", "output": "<p><a href=\"/A\">x</a> <a href=\"/B\">y</a></p>"}
+{"id": "i2458-anchor-three-deep-midline", "output": "<p>x <a href=\"/1\">a [[a href=&quot;/2&quot;]]b [[a href=&quot;/3&quot;]]c</a> d e</p>"}
+{"id": "i2458-anchor-linebreak-control", "output": "<p>P<br />\n<a href=\"/A\">x[[a href=&quot;/B&quot;]]y</a></p>"}
+{"id": "i2458-anchor-textsame-control", "output": "<p>P <a href=\"/A\">x[[a href=&quot;/B&quot;]]y</a></p>"}
+{"id": "i2461-heading-a-div-img", "output": "\n<h2 id=\"toc0\"><span>Heading</span></h2>\n<a class=\"x\" href=\"https://example.com\"></a><div class=\"y\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>"}
+{"id": "i2462-html-multiline-attr", "output": "<p><iframe src=\"/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-745138217514769860\" allowtransparency=\"true\" frameborder=\"0\" style=\"width: 600px; opacity: 90%;\" class=\"html-block-iframe\"></iframe></p>"}

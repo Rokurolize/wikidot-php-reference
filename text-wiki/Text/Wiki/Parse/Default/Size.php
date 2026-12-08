@@ -66,11 +66,10 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
     function process($matches)
     {
     		
-    		// REFCORR93 (#2395): live Wikidot rejects newlines inside the [[size ...]] opener.
-    		if (preg_match('/\A\[\[size[^\]]*[\r\n]/i', $matches[0])) {
-    			return $matches[0];
-    		}
-
+    		// REFCORR94 (#2448): isolated live captures prove leading/trailing newlines
+    		// around the size argument (e.g. `[[size 2em\n]]`, `[[size \n2em\n]]`) are
+    		// accepted by live Wikidot; only newlines inside the size value fail trim()
+    		// + $allowedSizes below.
     		$content =$matches[2];
     
     		$size = trim($matches[1]);
@@ -157,7 +156,11 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
             // here collapses adjacent source newlines and loses live's
             // <br /> / empty-paragraph framing. Claim it with a token whose
             // renderer emits nothing instead.
-            return $this->wiki->addToken($this->rule, array('type' => 'empty'));
+            // REFCORR94 (#2457): keep hoisted horizontal whitespace outside
+            // the empty atom so inline `a[[size 120%]]   [[/size]]b` preserves
+            // its separating space (`a b`), while Tighten trims paragraph-edge
+            // spaces when standalone.
+            return $this->wiki->addToken($this->rule, array('type' => 'empty')) . $leadSpace . $trailSpace;
         }
 
         $split = null;

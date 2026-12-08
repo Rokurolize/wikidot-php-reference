@@ -43,6 +43,11 @@ class Text_Wiki_Render_Xhtml_User extends Text_Wiki_Render {
     function token($options) {
         $userName = $options['userName'];
         $unixName = WDStringUtils::toUnixName($userName);
+        // REFCORR94 (#2452): live Wikidot special-cases `anonymous` for both
+        // [[user ...]] and [[*user ...]], rendering plain text `Anonymous`.
+        if ($unixName === 'anonymous') {
+            return 'Anonymous';
+        }
         $c = new Criteria();
         $c->add("unix_name", $unixName);
         $user = DB_OzoneUserPeer::instance()->selectOne($c);
