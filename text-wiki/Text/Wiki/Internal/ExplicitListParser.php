@@ -981,7 +981,7 @@ $2$3[[/li]]
                         continue;
                     }
                     if ($this->explicitSegmentStartsWithBlock($segment)) {
-                        $b .= $segment;
+                        $b .= "\n\n" . $segment;
                     } else {
                         $pStart = $this->wiki->addToken('Paragraph', array('type' => 'start'));
                         $pEnd = $this->wiki->addToken('Paragraph', array('type' => 'end'));
@@ -1038,7 +1038,8 @@ $2$3[[/li]]
                     if (isset($this->wiki->tokens[$parsed[0]])) {
                         $tok = $this->wiki->tokens[$parsed[0]];
                         $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
-                        if (Text_Wiki_Internal_TokenTraits::isExplicitListBlockRule($tok)) {
+                        if (Text_Wiki_Internal_TokenTraits::isExplicitListBlockRule($tok)
+                            && !Text_Wiki_Internal_TokenTraits::isExplicitListStandaloneBlockRule($tok)) {
                             if (Text_Wiki_Internal_TokenTraits::isStartType($type)) {
                                 $depth++;
                             } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type) && $depth > 0) {
@@ -1082,9 +1083,11 @@ $2$3[[/li]]
             return false;
         }
         $tok = isset($this->wiki->tokens[$id]) ? $this->wiki->tokens[$id] : null;
-        return $tok !== null
-            && Text_Wiki_Internal_TokenTraits::isStartType(Text_Wiki_Internal_TokenTraits::tokenType($tok))
-            && Text_Wiki_Internal_TokenTraits::isExplicitListBlockRule($tok);
+        if ($tok === null || !Text_Wiki_Internal_TokenTraits::isExplicitListBlockRule($tok)) {
+            return false;
+        }
+        return Text_Wiki_Internal_TokenTraits::isExplicitListStandaloneBlockRule($tok)
+            || Text_Wiki_Internal_TokenTraits::isStartType(Text_Wiki_Internal_TokenTraits::tokenType($tok));
     }
 
     /**

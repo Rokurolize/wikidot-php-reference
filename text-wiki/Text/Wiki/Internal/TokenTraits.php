@@ -47,18 +47,46 @@ class Text_Wiki_Internal_TokenTraits
      * inside explicit [[ul]]/[[ol]]/[[li]] bodies.
      */
     const EXPLICIT_LIST_BLOCK_RULES = array(
+        'Bibliography',
         'Blockquote',
         'Center',
+        'Clearfloat',
+        'Code',
         'Collapsible',
         'Deflist',
         'Div',
         'Divalign',
+        'Footnoteblock',
         'Gallery',
         'Heading',
+        'Horiz',
+        'Html',
+        'Iframe',
+        'Math',
+        'Module',
+        'Module654',
         'Note',
         'Table',
         'Tableadv',
+        'Tabview',
         'Toc',
+    );
+
+    /**
+     * Standalone (non-paired) block rules in EXPLICIT_LIST_BLOCK_RULES whose
+     * `type` option is absent or holds a non-structural value (e.g. Math
+     * environment name or Code syntax language).
+     */
+    const EXPLICIT_LIST_STANDALONE_BLOCK_RULES = array(
+        'Clearfloat',
+        'Code',
+        'Gallery',
+        'Horiz',
+        'Html',
+        'Iframe',
+        'Math',
+        'Module',
+        'Module654',
     );
 
     /**
@@ -349,6 +377,18 @@ class Text_Wiki_Internal_TokenTraits
     {
         return is_array($tok) && isset($tok[0])
             && in_array($tok[0], self::EXPLICIT_LIST_BLOCK_RULES, true);
+    }
+
+    /**
+     * Whether a token is a standalone (non-paired) explicit-list block rule.
+     *
+     * @param mixed $tok
+     * @return bool
+     */
+    public static function isExplicitListStandaloneBlockRule($tok)
+    {
+        return is_array($tok) && isset($tok[0])
+            && in_array($tok[0], self::EXPLICIT_LIST_STANDALONE_BLOCK_RULES, true);
     }
 
     /**
