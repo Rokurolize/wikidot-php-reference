@@ -910,6 +910,24 @@ class Text_Wiki {
         $this->nextTokenId = 1;
         $this->requiresPurify = false;
         $this->_stage1Signals = array();
+        // reset per-transform state so reused Text_Wiki instances are deterministic.
+        $this->vars['footnotes'] = array();
+        $this->vars['bibitems'] = array();
+        $this->vars['bibitemIds'] = array();
+        $this->vars['equationsArray'] = array();
+        $this->vars['scored_anchors'] = array();
+        $this->vars['continued_div_leads'] = array();
+        $this->vars['rawCancelOwners'] = array();
+        $this->vars['externalLinks'] = array();
+        $this->vars['internalLinksExist'] = array();
+        $this->vars['internalLinksNotExist'] = array();
+        $this->vars['inclusions'] = array();
+        $this->vars['inclusionsNotExist'] = array();
+        unset(
+            $this->vars['headline_id'],
+            $this->vars['math_id'],
+            $this->vars['prefilter_terminal_empty_center']
+        );
 
         // apply the parse() method of each requested rule to the source
         // text.
@@ -1442,6 +1460,13 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         $wrapped = $head . $code . $tail;
         $len = strlen($wrapped);
 
+        $doc = null;
+        $inbufInit = false;
+        $save1Init = false;
+        $save2Init = false;
+        $inbuf = null;
+        $save1 = null;
+        $save2 = null;
         try {
             $doc = $ffi->tidyCreate();
             $ffi->tidySetCharEncoding($doc, 'UTF8');
@@ -1454,6 +1479,7 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
             $inbuf = $ffi->new('TidyBuffer');
             $ffi->tidyBufInit(FFI::addr($inbuf));
+            $inbufInit = true;
             $input = $ffi->new('char[' . $len . ']');
             FFI::memcpy($input, $wrapped, $len);
             $ffi->tidyBufAppend(FFI::addr($inbuf), $input, $len);
@@ -1462,20 +1488,33 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             $save1 = $ffi->new('TidyBuffer');
             $save2 = $ffi->new('TidyBuffer');
             $ffi->tidyBufInit(FFI::addr($save1));
+            $save1Init = true;
             $ffi->tidyBufInit(FFI::addr($save2));
+            $save2Init = true;
             // The two saves mirror ext/tidy's update-properties pass and the
             // later cast to string. In particular there is deliberately no
             // tidyCleanAndRepair call; the CLI performs one and is not the
             // live oracle.
             $ffi->tidySaveBuffer($doc, FFI::addr($save1));
             $ffi->tidySaveBuffer($doc, FFI::addr($save2));
-            $cleaned = FFI::string($save2->bp, $save2->size);
-            $ffi->tidyBufFree(FFI::addr($inbuf));
-            $ffi->tidyBufFree(FFI::addr($save1));
-            $ffi->tidyBufFree(FFI::addr($save2));
-            $ffi->tidyRelease($doc);
+            $cleaned = ($save2->size > 0 && !FFI::isNull($save2->bp))
+                ? FFI::string($save2->bp, $save2->size)
+                : '';
         } catch (Throwable $e) {
             return $code;
+        } finally {
+            if ($inbufInit) {
+                $ffi->tidyBufFree(FFI::addr($inbuf));
+            }
+            if ($save1Init) {
+                $ffi->tidyBufFree(FFI::addr($save1));
+            }
+            if ($save2Init) {
+                $ffi->tidyBufFree(FFI::addr($save2));
+            }
+            if ($doc !== null) {
+                $ffi->tidyRelease($doc);
+            }
         }
 
         if (!is_string($cleaned) || strpos($cleaned, '<!--wrapdelimiter-->') === false) {
@@ -2522,6 +2561,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
     function isError(&$obj)
     {
-    	return is_a($obj, 'PEAR_Error');
+    	return is_object($obj) && is_a($obj, 'PEAR_Error');
     }
 }

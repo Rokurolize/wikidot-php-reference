@@ -145,6 +145,26 @@ class Text_Highlighter
      * @var string
      */
     public $_language = '';
+    public $_state = null;
+    public $_pos = 0;
+    public $_stack = array();
+    public $_tokenStack = array();
+    public $_lastinner = null;
+    public $_lastdelim = null;
+    public $_endpattern = null;
+    public $_str = '';
+    public $_len = 0;
+    public $_regs = array();
+    public $_counts = array();
+    public $_delim = array();
+    public $_inner = array();
+    public $_end = array();
+    public $_states = array();
+    public $_keywords = array();
+    public $_parts = array();
+    public $_subst = array();
+    public $_kwmap = array();
+    public $_defClass = null;
 
     // }}}
     // {{{ _checkDefines

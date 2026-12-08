@@ -145,7 +145,7 @@ class Text_Wiki_Parse_Wikilink extends Text_Wiki_Parse {
     *
     */
 
-    function processDescr(&$matches)
+    function processDescr($matches)
     {
         // set the options
         $options = array(

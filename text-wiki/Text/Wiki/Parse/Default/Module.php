@@ -122,9 +122,9 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         $moduleName = trim($matches[1]);
         
         // are there additional attribute arguments?
-        $attr = trim($matches[2]);
+        $attr = trim($matches[2] ?? '');
         
-        $body = trim($matches[3]); // optional module "body" between tags
+        $body = trim($matches[3] ?? ''); // optional module "body" between tags
 
         $options = array('moduleName' => $moduleName, 'attr' => $attr, 
             'module_body' => $body);

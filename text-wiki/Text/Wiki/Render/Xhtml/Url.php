@@ -135,7 +135,7 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
 
         /* Add to array of external links. */
         $wiki = $this->wiki;
-		if($wiki->vars['externalLinks'] == null){
+		if(($wiki->vars['externalLinks'] ?? null) == null){
 			$wiki->vars['externalLinks'] = array();	
 		}
 		if(preg_match(';^https?://;', $href0)){

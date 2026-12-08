@@ -56,7 +56,7 @@ class Text_Wiki_Render_Xhtml_User extends Text_Wiki_Render {
             return '<span class="error-inline">' . sprintf(_('<em>%s</em> does not match any existing user name'), htmlspecialchars($userName, ENT_COMPAT, 'UTF-8')) . '</span>';
         } else {
             $o = array();
-            if ($options['image']) {
+            if (!empty($options['image'])) {
                 $o['image'] = true;
             }
             return WDRenderUtils::renderUser($user, $o);

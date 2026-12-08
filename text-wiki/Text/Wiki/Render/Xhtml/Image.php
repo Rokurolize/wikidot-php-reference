@@ -88,7 +88,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // note the image source
         $src = $options['src'];
 
-        $size = $options['attr']['size'];
+        $size = $options['attr']['size'] ?? null;
         
         $postVars = $this->getConf("post_vars");
         
@@ -115,7 +115,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         		//check if valid arguments, handle sizes etc. 
         		preg_match("/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i", $src, $mat2);
         		$photoId = $mat2[1];
-        		$secret = $mat2[2];
+        		$secret = $mat2[2] ?? null;
         		if(!in_array($size, array("small", "medium", "thumbnail", "square", "large", "original"))){
 	        		$size = null;	
 	        }
@@ -152,7 +152,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             		if($size){
             			$src = preg_replace("/^\//", '', $src);
             			$src = "/local--resized-images/".$src.'/'.$size.'.jpg';
-            			if($options['attr']['link'] == null){
+            			if(($options['attr']['link'] ?? null) == null){
             				// link to the original image
             				$srch = preg_replace("/^\//", '', $options['src']);
             				$options['attr']['link'] = 	"/local--files/".$srch;
@@ -173,7 +173,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
 	       		if($size){
 	        			$src = "/local--resized-images/".
 					$this->pageSegment().'/'.$src.'/'.$size.'.jpg';
-					if($options['attr']['link'] == null){
+					if(($options['attr']['link'] ?? null) == null){
             				// link to the original image
             				$srch = preg_replace("/^\//", '', $options['src']);
             				$options['attr']['link'] = 	"/local--files/".$this->pageSegment() .'/'. $srch;
@@ -220,7 +220,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // unset so it won't show up as an attribute
         unset($options['attr']['link']);
 
-        $output .= '<img src="' . htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($src), ENT_COMPAT, 'UTF-8') . '"';
+        $output = '<img src="' . htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($src), ENT_COMPAT, 'UTF-8') . '"';
 
         // get the CSS class but don't add it yet
         $css = "image";
@@ -285,7 +285,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             $output = "<a$css href=\"$href\"$target>$output</a>";
         }
         
-        $align = $options['align'];
+        $align = $options['align'] ?? null;
 		
 		if($align){
 			

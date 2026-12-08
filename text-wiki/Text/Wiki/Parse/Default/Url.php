@@ -63,6 +63,8 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     
     public $footnoteCount = 0;
 
+    public $regexLiberal = null;
+
     /**
     * 
     * URL schemes recognized by this rule.
@@ -279,7 +281,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     * 
     */ 
     
-    function processDescr(&$matches)
+    function processDescr($matches)
     {
         // C5 (reference bug, live-settled by muse-probe-r2in1-x-x02): a
         // described URL whose label contains an inline-math opener is not
@@ -332,7 +334,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         return $leadSpace . $this->wiki->addToken($this->rule, $options, false, $matches[0]);
     }
     
-     function processPV(&$matches)
+     function processPV($matches)
     {
         // set options
         $options = array(

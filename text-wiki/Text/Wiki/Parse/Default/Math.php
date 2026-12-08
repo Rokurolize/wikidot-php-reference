@@ -62,7 +62,7 @@ class Text_Wiki_Parse_Math extends Text_Wiki_Parse {
     
     function process($matches){
         
-        if($this->wiki->vars['math_id'] == null){
+        if(($this->wiki->vars['math_id'] ?? null) == null){
     			$this->wiki->vars['math_id'] = 1;
     	}
     	$id = $this->wiki->vars['math_id'];

@@ -25,9 +25,9 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
 	function token($options){
     	
     	$type = strtolower($options['type']);
-    	$text = $options['text'];
-    	$style = $options['style'];
-    	$class = $options['class'];
+    	$text = $options['text'] ?? null;
+    	$style = $options['style'] ?? null;
+    	$class = $options['class'] ?? null;
 
     	$allowedTypes = array(
     		'edit',
@@ -126,8 +126,8 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     	if($style){
     		$out .= 'style="'.htmlspecialchars($style, ENT_COMPAT, 'UTF-8').'" ';	
     	} 
-    	$out .= 'href="'.($hrefs[$type]?$hrefs[$type]:'javascript:;').'" ';
-    	$out .= ($jsOnclick[$type]?'onclick="'.$jsOnclick[$type].'" ':' ');
+    	$out .= 'href="'.(!empty($hrefs[$type])?$hrefs[$type]:'javascript:;').'" ';
+    	$out .= (!empty($jsOnclick[$type])?'onclick="'.$jsOnclick[$type].'" ':' ');
     	
     	$out .= '>';
     	$out .= htmlspecialchars($text, ENT_COMPAT, 'UTF-8');

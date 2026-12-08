@@ -44,6 +44,7 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
      */
     
     public $patterns = array();
+    public $_patterns = array();
 
     public function __construct($obj) {
         parent::__construct($obj);

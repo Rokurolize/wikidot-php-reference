@@ -101,13 +101,15 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
     
     }
 
-    function parse() {
-        
+    function parse($isRecursive = false) {
+        if (!$isRecursive) {
+            $this->_tabviewCounter = 0;
+        }
         $oldSource = $this->wiki->source;
         $this->wiki->source = preg_replace_callback($this->regex, array(
             &$this, 'process'), $this->wiki->source);
         if ($oldSource != $this->wiki->source) {
-            $this->parse();
+            $this->parse(true);
         }
     }
 

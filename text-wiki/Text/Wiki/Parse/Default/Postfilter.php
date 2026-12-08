@@ -77,7 +77,7 @@ class Text_Wiki_Parse_Postfilter extends Text_Wiki_Parse {
         $this->wiki->source = preg_replace($find, $replace,
             $this->wiki->source);
         
-        $d = utf8_encode("\xFC");
+        $d = "\xC3\xBC";
         $this->wiki->source = str_replace("$d$d", '', $this->wiki->source); 
     }
 }

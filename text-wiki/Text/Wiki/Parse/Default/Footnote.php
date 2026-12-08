@@ -45,7 +45,7 @@ class Text_Wiki_Parse_Footnote extends Text_Wiki_Parse {
 
     function process($matches)
     {
-    		if($this->wiki->vars['footnotes'] == null){
+    		if(($this->wiki->vars['footnotes'] ?? null) == null){
     			$this->wiki->vars['footnotes'] = array();
     		}
     	 	$id = count($this->wiki->vars['footnotes'])+1;

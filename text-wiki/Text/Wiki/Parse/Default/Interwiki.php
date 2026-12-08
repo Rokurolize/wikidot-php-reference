@@ -100,7 +100,7 @@ class Text_Wiki_Parse_Interwiki extends Text_Wiki_Parse {
 
         $sites = $this->getConf('sites');
         
-        if ($sites[$matches[2]] == null) {
+        if (!isset($sites[$matches[2]]) || $sites[$matches[2]] == null) {
             return $matches[0];
         } else {
             return $this->wiki->addToken($this->rule, $options);
@@ -128,7 +128,7 @@ class Text_Wiki_Parse_Interwiki extends Text_Wiki_Parse {
      *
      */
     
-    function processDescr(&$matches) {
+    function processDescr($matches) {
         $options = array('site' => strtolower($matches[1]), 
             'page' => $matches[2], 
             'text' => $matches[3]);

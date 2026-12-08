@@ -72,7 +72,7 @@ class Text_Wiki_Parse_Email extends Text_Wiki_Parse {
         return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
     }
     
-	function processDescr(&$matches){
+	function processDescr($matches){
         $options = array(
            'email' => $matches[1],
             'text' => $matches[2]

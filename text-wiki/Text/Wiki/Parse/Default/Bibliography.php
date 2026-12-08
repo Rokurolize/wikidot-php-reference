@@ -41,8 +41,8 @@ class Text_Wiki_Parse_Bibliography extends Text_Wiki_Parse {
     function process($matches) {
         $inner = $matches[2];
         $args = $this->getAttrs($matches[1]);
-        $title = $args['title'];
-        if ($this->wiki->vars['bibitems'] == null) {
+        $title = $args['title'] ?? null;
+        if (($this->wiki->vars['bibitems'] ?? null) == null) {
             $this->wiki->vars['bibitems'] = array();
             $this->wiki->vars['bibitemIds'] = array();
         }
