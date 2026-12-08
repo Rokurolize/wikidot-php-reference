@@ -1,0 +1,463 @@
+{
+  "provenance": {
+    "round": "REFCORR90",
+    "snapshot_target": "snapshot-113",
+    "live_access_in_this_round": false,
+    "pins": {
+      "g5": {
+        "url": "https://sandbox-for-codex.wikidot.com/ftml-g5-links-email-20261208-051440-c3d5e589",
+        "revision": 0,
+        "revision_id": 1548874377
+      },
+      "g6": {
+        "url": "https://sandbox-for-codex.wikidot.com/gem-g6-typo-raw-inline-20261208-051439-e3b45733",
+        "revision": 0,
+        "revision_id": 1548874378
+      },
+      "g8": {
+        "url": "https://sandbox-for-codex.wikidot.com/ftml-g8-div-span-table-20261208-051455-8a2cc95f",
+        "revision": 0,
+        "revision_id": 1548874380
+      },
+      "g9": {
+        "url": "https://sandbox-for-codex.wikidot.com/ftml-gem-g9-media-special-20261208-051430-8e3f2afa",
+        "revision": 1,
+        "revision_id": 1548874391
+      }
+    }
+  },
+  "cases": {
+    "2269-mailto-upper": {
+      "issue": "#2269",
+      "pin": "g5",
+      "source": "[[[MAILTO:a@b.com]]]",
+      "source_sha256": "487f68326dbbefd0ac18ba61ef87c72ab4ef416975c2ce47e791685a2af007bd",
+      "live_html": "<p><a href=\"/mailto:a-b-com\">a@b.com</a></p>",
+      "live_html_sha256": "06f35bb0f356efb8764fa1a03e7d99d238cdec4cde8401c7e1e3c7f43fa75a67",
+      "match_mode": "strip_newpage"
+    },
+    "2269-tel-mixed": {
+      "issue": "#2269",
+      "pin": "g5",
+      "source": "[[[Tel:12345]]]",
+      "source_sha256": "8ad4b56b29b91f12ee02d610df4743169d12debf4d39ecdb7776971166da3014",
+      "live_html": "<p><a href=\"/tel:12345\">12345</a></p>",
+      "live_html_sha256": "5e479984246c2e006014beed385f7222f0754531cb2b9f244e67e41b0a307cd1",
+      "match_mode": "strip_newpage"
+    },
+    "2269-news-upper": {
+      "issue": "#2269",
+      "pin": "g5",
+      "source": "[[[NEWS:comp.lang.rust]]]",
+      "source_sha256": "116e882d4521ff424e4ac73e8af22251e0d6d8253122c093d8cb6eb083f7c393",
+      "live_html": "<p><a href=\"/news:comp-lang-rust\">comp.lang.rust</a></p>",
+      "live_html_sha256": "07b53148748d79c4ef55027eff44100ada2cd5c31a8f9da82437134d9afb9064",
+      "match_mode": "strip_newpage"
+    },
+    "2269-mailto-label": {
+      "issue": "#2269",
+      "pin": "g5",
+      "source": "[[[MAILTO:a@b.com|Email Us]]]",
+      "source_sha256": "cae42047fccaf78a4ce697e62b35b8244c142588ad444ac8c5bf81372d5b66f1",
+      "live_html": "<p><a href=\"/mailto:a-b-com\">Email Us</a></p>",
+      "live_html_sha256": "47fbc8b37431ee1819ab3bd63db0e1d5bbf667737f7bc3995661c99af0e5a72d",
+      "match_mode": "strip_newpage"
+    },
+    "2269-sms-upper": {
+      "issue": "#2269",
+      "pin": "g5",
+      "source": "[[[SMS:+1234567890]]]",
+      "source_sha256": "46b5076fa7b5d33368935acdd87c30f596c7e2f69b12ce54cbd1ec9856f7d36e",
+      "live_html": "<p><a href=\"/sms:1234567890\">+1234567890</a></p>",
+      "live_html_sha256": "76ce29027947932520df8ac1c7164d691a1e0bec237f89df41a164f5f40e0382",
+      "match_mode": "strip_newpage"
+    },
+    "2269-mailto-lower-ctrl": {
+      "issue": "#2269",
+      "pin": "g5",
+      "source": "[[[mailto:a@b.com]]]",
+      "source_sha256": "145cd5442cf3ae2de7af5ae75514c726ed25fcd11dbe29d7ec7817da4c959e45",
+      "live_html": "<p><a href=\"mailto:a@b.com\">mailto:a@b.com</a></p>",
+      "live_html_sha256": "ec897653adf6ed285b5360b6375006d913d8fa97b05044585f2dabc5850d6463",
+      "match_mode": "exact"
+    },
+    "2272-pad-both": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{ 0 }}b",
+      "source_sha256": "ba29a6819c4779166e8d4ea032047c17a171aefbb455a0c657814e3f6c442e6c",
+      "live_html": "<p>a <tt>0</tt> b</p>",
+      "live_html_sha256": "5de79b12d2e07ccd7f0238831856a3e1d6105219586429f4ca8aaf0e9315280a",
+      "match_mode": "exact"
+    },
+    "2272-pad-left": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{ 0}}b",
+      "source_sha256": "19c8071a1710ae45fa845b637f09b2c665b0a747bc858f9ce1cfeb74d13ccdc1",
+      "live_html": "<p>a <tt>0</tt>b</p>",
+      "live_html_sha256": "2ce8ffe8419f525b6a882c33b6eae207e73a6e3c437c6f3a74332e936875f704",
+      "match_mode": "exact"
+    },
+    "2272-pad-right": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{0 }}b",
+      "source_sha256": "be72d8bd25f5c207c16cafc60a724953f2c4888c57756249c030d819f3100c98",
+      "live_html": "<p>a<tt>0</tt> b</p>",
+      "live_html_sha256": "8b9651810797ee4571a1fb734856140228c5037ec28d4c411b42fcefbfdcb5b3",
+      "match_mode": "exact"
+    },
+    "2272-pad-tabs": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{\t0\t}}b",
+      "source_sha256": "f6b7b1cdbf033dd39126f37f734be323af8ceab9fd7ca6272067609ec2a57819",
+      "live_html": "<p>a <tt>0</tt> b</p>",
+      "live_html_sha256": "5de79b12d2e07ccd7f0238831856a3e1d6105219586429f4ca8aaf0e9315280a",
+      "match_mode": "exact"
+    },
+    "2272-bare-zero-ctrl": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{0}}b",
+      "source_sha256": "65c165dc27827acfe73a2c209940de52810e1d2ccea0797710ed406fcd2ad702",
+      "live_html": "<p>ab</p>",
+      "live_html_sha256": "6b8d75974208a43e5c2ddd5916023f1e0996f1ffa8278ffc2451e1c070901b4c",
+      "match_mode": "exact"
+    },
+    "2272-pad-00-ctrl": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{ 00 }}b",
+      "source_sha256": "b7ac203f1533af977c14a893f095de0c80727d91f828c7f66ea608a7ee792065",
+      "live_html": "<p>a <tt>00</tt> b</p>",
+      "live_html_sha256": "1ba7c2f91e7705e436ff7642b9e13e1e221f2b03d6047baad9d0eccda4bfccef",
+      "match_mode": "exact"
+    },
+    "2272-pad-spaces-ctrl": {
+      "issue": "#2272",
+      "pin": "g6",
+      "source": "a{{   }}b",
+      "source_sha256": "f590fe3416c661cf2b40b9a2c193c8cf1230179be4108ad7445d9a824adf6edb",
+      "live_html": "<p>a b</p>",
+      "live_html_sha256": "c0404946a2faae16136c44e6f88d6fd7c6093a745921b2848695b0c564e1aa1f",
+      "match_mode": "exact"
+    },
+    "2274-sub3-triple-nested": {
+      "issue": "#2274",
+      "pin": "g6",
+      "source": "@@@a @<x>@ b@@",
+      "source_sha256": "e4fdb2ba7535debe2177c0dddf1f6bfa49696c7167043931bcc1a7f04218b79c",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match_mode": "exact"
+    },
+    "2274-double-nested-ctrl": {
+      "issue": "#2274",
+      "pin": "g6",
+      "source": "@@a @<x>@ b@@",
+      "source_sha256": "2051880b153c8db9a65f98febd680b657b8ca4b9e4efd63eade42cbbed589b23",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match_mode": "exact"
+    },
+    "2274-at6-ctrl": {
+      "issue": "#2274",
+      "pin": "g6",
+      "source": "@@@@@@<x>@",
+      "source_sha256": "efba5b245f3bf4d245bc39dae92c1321f2571687a23d7e36aca38f7f18f21bce",
+      "live_html": "<p>@<span style=\"white-space: pre-wrap;\">x</span></p>",
+      "live_html_sha256": "e93c9f1dda8cfe3f1c92ec2ff4ada1766482fac67da50e0af15d8ecfb14dc7e7",
+      "match_mode": "exact"
+    },
+    "2282-empty-cpp": {
+      "issue": "#2282",
+      "pin": "g9",
+      "source": "[[code type=\"CPP\"]][[/code]]",
+      "source_sha256": "cf19c67ac0a93944c5e8131de4c9ae3074375cefc254973a859694a1338558bd",
+      "live_html": "<div class=\"code\">\n<div class=\"hl-main\"></div>\n</div>",
+      "live_html_sha256": "a98a4d045ad1294684113f28e88532f1daa98e9759d97c3f19b1d3d4616b7600",
+      "match_mode": "strip_lead_nl"
+    },
+    "2282-ws-html": {
+      "issue": "#2282",
+      "pin": "g9",
+      "source": "[[code type=\"html\"]]   [[/code]]",
+      "source_sha256": "4e946fb6680f80acd8a04c9cb4439df7cefaf7b2ac8dda0ad5a9b5925e904274",
+      "live_html": "<div class=\"code\">\n<div class=\"hl-main\"></div>\n</div>",
+      "live_html_sha256": "a98a4d045ad1294684113f28e88532f1daa98e9759d97c3f19b1d3d4616b7600",
+      "match_mode": "strip_lead_nl"
+    },
+    "2282-nl-html": {
+      "issue": "#2282",
+      "pin": "g9",
+      "source": "[[code type=\"html\"]]\n[[/code]]",
+      "source_sha256": "4555eab3a0fb5747491215db53f9b08745d2cc189be7ecde7a759b0ba9da47b7",
+      "live_html": "<div class=\"code\">\n<div class=\"hl-main\"></div>\n</div>",
+      "live_html_sha256": "a98a4d045ad1294684113f28e88532f1daa98e9759d97c3f19b1d3d4616b7600",
+      "match_mode": "strip_lead_nl"
+    },
+    "2282-nonempty-ctrl": {
+      "issue": "#2282",
+      "pin": "g9",
+      "source": "[[code type=\"html\"]]<b>hi</b>[[/code]]",
+      "source_sha256": "492798692026f29d79a94019db56c09c5fc2439869638a0e19c8a9c2cd6960e4",
+      "live_html": "<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-brackets\">&lt;</span><span class=\"hl-reserved\">b</span><span class=\"hl-brackets\">&gt;</span><span class=\"hl-code\">hi</span><span class=\"hl-brackets\">&lt;/</span><span class=\"hl-reserved\">b</span><span class=\"hl-brackets\">&gt;</span></pre></div>\n</div>",
+      "live_html_sha256": "2be339acdf6bba692cff8288b54e82cce9155c5cd6979b3c1341e6a603e2ab2b",
+      "match_mode": "strip_lead_nl"
+    },
+    "2294-bold-anchor": {
+      "issue": "#2294",
+      "pin": "g8",
+      "source": "**[[a href=\"http://example.com/p\"]] text[[/a]]**",
+      "source_sha256": "9ba2d888f2eee286e9fa4aeb14848ad6bf966778974eb0aae8fcfb830a997c5d",
+      "live_html": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>",
+      "live_html_sha256": "b8a64524d48c0199647cacd4e2b7be315940f60e0b42ee9d6d1b6dbdc2fdcbc2",
+      "match_mode": "exact"
+    },
+    "2294-italic-anchor": {
+      "issue": "#2294",
+      "pin": "g8",
+      "source": "//[[a href=\"http://example.com/p\"]] text[[/a]]//",
+      "source_sha256": "938f6e92b13169e538bb6fc4ae8985cb2313bd491f368e8085fe6e93e67e4736",
+      "live_html": "<p><em><a href=\"http://example.com/p\">text</a></em></p>",
+      "live_html_sha256": "be578b2d7a8ed0c9eea77d73a24525fb61a5b059fe1a04ccf6b05a4ed49bdcee",
+      "match_mode": "exact"
+    },
+    "2294-underline-anchor": {
+      "issue": "#2294",
+      "pin": "g8",
+      "source": "__[[a href=\"http://example.com/p\"]] text[[/a]]__",
+      "source_sha256": "106491b55ced83831cf409ca664b57785d7ee210c873ca30a70bb72ce2cdd1c5",
+      "live_html": "<p><span style=\"text-decoration: underline;\"><a href=\"http://example.com/p\">text</a></span></p>",
+      "live_html_sha256": "46b6e78723b72ccacae782708b7d8c58ecf6b9e0a03600e34896698c60c7bdf1",
+      "match_mode": "exact"
+    },
+    "2294-strike-anchor": {
+      "issue": "#2294",
+      "pin": "g8",
+      "source": "--[[a href=\"http://example.com/p\"]] text[[/a]]--",
+      "source_sha256": "a76d96d6d2b6349779fcedd2cf55d24e3d50fdc6d40a6306cd609bc8c140f93b",
+      "live_html": "<p><span style=\"text-decoration: line-through;\"><a href=\"http://example.com/p\">text</a></span></p>",
+      "live_html_sha256": "4a43bf8e22cc07495636af8c464f114cb2d960d01a1265a4e6a0a15c447f6796",
+      "match_mode": "exact"
+    },
+    "2294-nospace-ctrl": {
+      "issue": "#2294",
+      "pin": "g8",
+      "source": "**[[a href=\"http://example.com/p\"]]text[[/a]]**",
+      "source_sha256": "e600e8d70a35f8f2c403dec76a633b13b0e4bdee9a55213f3431ae1dc6be84c7",
+      "live_html": "<p><strong><a href=\"http://example.com/p\">text</a></strong></p>",
+      "live_html_sha256": "b8a64524d48c0199647cacd4e2b7be315940f60e0b42ee9d6d1b6dbdc2fdcbc2",
+      "match_mode": "exact"
+    },
+    "2296-table-zwsp": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[table​]][[row]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "085ea339a828c595a60743fceecb38997cff19cf59abea0e458cad3298b93470",
+      "live_html": "<p>[[table​]][[row]][[cell]]x[[/cell]][[/row]][[/table]]</p>",
+      "live_html_sha256": "20c63e31cedc3a00b9191f65aa9a2ec66b6048c5340ad0a3edd56ad7fb83aa8e",
+      "match_mode": "exact"
+    },
+    "2296-row-ideosp": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[table]][[row　]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "ac748fa33257ed445123b4f2bacf9f0c60597559db2c28fd9c36cdd1fc70e9c9",
+      "live_html": "<p>[[table]][[row　]][[cell]]x[[/cell]][[/row]][[/table]]</p>",
+      "live_html_sha256": "8693ce6d848c949452a0033ed4d0a57c2d5a445c684913814369c00a834a2c5d",
+      "match_mode": "exact"
+    },
+    "2296-cell-bom": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[table]][[row]][[cell﻿]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "afe012e06d5d2013a55cdd2b34f2404dbcfdce0d1ab3980b71bd22eccefd7811",
+      "live_html": "<p>[[table]][[row]][[cell﻿]]x[[/cell]][[/row]][[/table]]</p>",
+      "live_html_sha256": "3a7e617b2d26e317a24cfc9369629824274ed955fbe96230d2b7bea025ff4f3c",
+      "match_mode": "exact"
+    },
+    "2296-hcell-lrm": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[table]][[row]][[hcell‎]]x[[/hcell]][[/row]][[/table]]",
+      "source_sha256": "e94f9a0919069d4a494aeeefcc3350aa3f7fe638afd7ee2581aa555fb85e8e09",
+      "live_html": "<p>[[table]][[row]][[hcell‎]]x[[/hcell]][[/row]][[/table]]</p>",
+      "live_html_sha256": "dd2e4e9b6019bfb442cbe5904fd07636c4ddc812b97005af94901733937f6571",
+      "match_mode": "exact"
+    },
+    "2296-table-nbsp": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[table ]][[row]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "424c9ced599cf174ee5fc487e9bb4cf7f0c952c1712d9f7fd7d3c6fcdaa338df",
+      "live_html": "<p>[[table ]][[row]][[cell]]x[[/cell]][[/row]][[/table]]</p>",
+      "live_html_sha256": "b8e5f87d20a9f3943eede86e58268f1f63aae98fbb83d920991615ab55368eb9",
+      "match_mode": "exact"
+    },
+    "2296-table-foo": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[tablefoo]][[row]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "82c5d5128d8c340cf03c46b02ad4b0e7beeac3ab57ba9539b4663277b3dad17e",
+      "live_html": "<p>[[tablefoo]][[row]][[cell]]x[[/cell]][[/row]][[/table]]</p>",
+      "live_html_sha256": "7525bec6e1fc6523642f783bffceae039d6cd341e0845a02fabf679a9c77bc01",
+      "match_mode": "exact"
+    },
+    "2296-valid-ctrl": {
+      "issue": "#2296",
+      "pin": "g8",
+      "source": "[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "17806a92d0bb85bb88562f7c6c0d8f6d680d21907eb849f00617248e5675fdb8",
+      "live_html": "<table>\n<tr>\n<td>x</td>\n</tr>\n</table>",
+      "live_html_sha256": "3586233dee5e3e128d8f7f27dce43561f7707e3a13492b2e896b52ea5efb911d",
+      "match_mode": "exact"
+    },
+    "2298-class-spaces": {
+      "issue": "#2298",
+      "pin": "g9",
+      "source": "[[image https://example.com/a.png class=\"a  b\"]]",
+      "source_sha256": "cc6c68247772ba287e967838f45afa0401b143bf7635a0eaa1b628a12ea6f018",
+      "live_html": "<img src=\"https://example.com/a.png\" class=\"a b\" alt=\"a.png\" />",
+      "live_html_sha256": "0392aa420307018a2b738e05e99ecb5061283c5d5a49845e338fb9e35d78aa38",
+      "match_mode": "exact"
+    },
+    "2298-class-tab": {
+      "issue": "#2298",
+      "pin": "g9",
+      "source": "[[image https://example.com/a.png class=\"a\tb\"]]",
+      "source_sha256": "c4ec38b1ba8307e5c2141d292d7c2f3e92f19c5b3ea8c0529004fc9389524ffc",
+      "live_html": "<img src=\"https://example.com/a.png\" class=\"a b\" alt=\"a.png\" />",
+      "live_html_sha256": "0392aa420307018a2b738e05e99ecb5061283c5d5a49845e338fb9e35d78aa38",
+      "match_mode": "exact"
+    },
+    "2298-style-spaces": {
+      "issue": "#2298",
+      "pin": "g9",
+      "source": "[[image https://example.com/a.png style=\"color:  red\"]]",
+      "source_sha256": "0ac07fd1bf538835f856636626979bbbe897acc953d8562ddf7dc31e3ffd449f",
+      "live_html": "<img src=\"https://example.com/a.png\" style=\"color: red\" alt=\"a.png\" class=\"image\" />",
+      "live_html_sha256": "5a4a3ec02e9723305067ba83a5e5ec140666447904d2d099cd17caf35226bec3",
+      "match_mode": "exact"
+    },
+    "2298-title-nl": {
+      "issue": "#2298",
+      "pin": "g9",
+      "source": "[[image https://example.com/a.png title=\"a\nb\"]]",
+      "source_sha256": "0f1e207dc501394a409649925144737cf6977dd20cc6159c7b2e517e8554a293",
+      "live_html": "<img src=\"https://example.com/a.png\" title=\"a b\" alt=\"a.png\" class=\"image\" />",
+      "live_html_sha256": "b8c464fd846d308700128537440439f0b6fee34045dfadee8d60f4900df5ab15",
+      "match_mode": "exact"
+    },
+    "2298-alt-mixed": {
+      "issue": "#2298",
+      "pin": "g9",
+      "source": "[[image https://example.com/a.png alt=\"a  b\tc\nd\"]]",
+      "source_sha256": "fe683ea584ade9c7f5d0753187ddcc75a90945593bc18a99417f036cbedfb580",
+      "live_html": "<img src=\"https://example.com/a.png\" alt=\"a b c d\" class=\"image\" />",
+      "live_html_sha256": "0fb5ab7246852e7588b2f5f6922543af40a7d75f2e27121528e2536484666abc",
+      "match_mode": "exact"
+    },
+    "2299-span-scored-nested": {
+      "issue": "#2299",
+      "pin": "g8",
+      "source": "[[span_]][[span_]]leaf[[/span]][[/span]]",
+      "source_sha256": "87b97eed83bc48a6cdd684430aa33f29d3c7ea229730f9e401184be95209ecb8",
+      "live_html": "<span><span>leaf</span></span>",
+      "live_html_sha256": "31478529211747d1c7ce6d51c60a7042000e712eb2d42b91a4eaf90e247d6304",
+      "match_mode": "exact"
+    },
+    "2299-span-regular-nested-ctrl": {
+      "issue": "#2299",
+      "pin": "g8",
+      "source": "[[span]][[span]]leaf[[/span]][[/span]]",
+      "source_sha256": "5b2d1e1e7946b3038d226a3cc1f1f29e03aab56b806e2bf73c3be8d7b66d7334",
+      "live_html": "<p><span><span>leaf</span></span></p>",
+      "live_html_sha256": "ff8da59a1899ac2a920d81665e11bd51b6d7e3520e1c734c50367cb936e16c3b",
+      "match_mode": "exact"
+    },
+    "2300-span-zwsp": {
+      "issue": "#2300",
+      "pin": "g8",
+      "source": "[[span_​]]x[[/span]]",
+      "source_sha256": "b3417695a7924ac701492a3c83f5a150df0c2797cf580e9a5a9b867dd7d5cad1",
+      "live_html": "<p>[[span_​]]x[[/span]]</p>",
+      "live_html_sha256": "0ae769f261d78d8bd4f155b199a76cc1762a66d5990457a25c1db85894cfd45b",
+      "match_mode": "exact"
+    },
+    "2300-span-ideosp": {
+      "issue": "#2300",
+      "pin": "g8",
+      "source": "[[span_　]]x[[/span]]",
+      "source_sha256": "787cb78c675b4bed6bfbadbfa9d502f7f7ae29ddb0d2e1c4aabc51099b4137b9",
+      "live_html": "<p>[[span_　]]x[[/span]]</p>",
+      "live_html_sha256": "ef6e9d8f8f26d19373d2e4df13e26a17814229ad25858f17b85c72dc45504baa",
+      "match_mode": "exact"
+    },
+    "2300-span-bom": {
+      "issue": "#2300",
+      "pin": "g8",
+      "source": "[[span_﻿]]x[[/span]]",
+      "source_sha256": "9e935783b6f3f7b12a463aa51f9e0f4c990e3417268d77f885531519c08b10e9",
+      "live_html": "<p>[[span_﻿]]x[[/span]]</p>",
+      "live_html_sha256": "36f019b7a45bb28581a1c0a4b13ee864074ef6b0fce2780dc61e24dd6a3d312f",
+      "match_mode": "exact"
+    },
+    "2300-span-nbsp": {
+      "issue": "#2300",
+      "pin": "g8",
+      "source": "[[span_ ]]x[[/span]]",
+      "source_sha256": "35c74ac2ffb42374ef5e61e5dcc83009ec75183d80aa16a5d319e2c1d59e5f64",
+      "live_html": "<p>[[span_ ]]x[[/span]]</p>",
+      "live_html_sha256": "f2bb7723a80a16c30dd5267796b2047fbfa0d5a1a17644318456350153b83903",
+      "match_mode": "exact"
+    },
+    "2300-span-foo": {
+      "issue": "#2300",
+      "pin": "g8",
+      "source": "[[span_foo]]x[[/span]]",
+      "source_sha256": "4540d6d10c5b216108da80ab64b60451ce91f391b0906dfc14904fcb5382c660",
+      "live_html": "<p>[[span_foo]]x[[/span]]</p>",
+      "live_html_sha256": "68cca6e469aced35c94e3d9a5a8e53e2567a5ba115a88c303a6bf72db39fd086",
+      "match_mode": "exact"
+    },
+    "2300-span-valid-ctrl": {
+      "issue": "#2300",
+      "pin": "g8",
+      "source": "[[span_]]x[[/span]]",
+      "source_sha256": "98a16ebd2d0b56ecd151f7502bec5269c36775ee86f3b9972d28e6d6945f031a",
+      "live_html": "<span>x</span>",
+      "live_html_sha256": "8e328646e71fd9902b569d970dd2e233583d6c8d7681f1308dc3dadb8c0e7ec6",
+      "match_mode": "exact"
+    },
+    "2301-ul-ul": {
+      "issue": "#2301",
+      "pin": "g8",
+      "source": "[[div]]\n[[ul]][[li]][[ul]][[li]]leaf[[/li]][[/ul]][[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "9dc09523f381fc66b26729454eb83c00aa6ad4ccd2f002f6f0493534535c171e",
+      "live_html": "<div><ul>\n<li>\n<ul>\n<li>leaf</li>\n</ul>\n</li>\n</ul></div>",
+      "live_html_sha256": "31b6f02ef6b7fb7db389ce3bbb7ee96ff0155bace149e83ec22f9dbd96b149f1",
+      "match_mode": "exact"
+    },
+    "2301-ol-ol": {
+      "issue": "#2301",
+      "pin": "g8",
+      "source": "[[div]]\n[[ol]][[li]][[ol]][[li]]leaf[[/li]][[/ol]][[/li]][[/ol]]\n[[/div]]",
+      "source_sha256": "3a2c98653784e4dad805ef4c32579dfa1071d036ba0c74c487dc4801427846ec",
+      "live_html": "<div><ol>\n<li>\n<ol>\n<li>leaf</li>\n</ol>\n</li>\n</ol></div>",
+      "live_html_sha256": "05e14489daf817365e622fbe66eea8b1ee76bceb974b6ebe9a9a17a166ffad3b",
+      "match_mode": "exact"
+    },
+    "2301-ul-ol": {
+      "issue": "#2301",
+      "pin": "g8",
+      "source": "[[div]]\n[[ul]][[li]][[ol]][[li]]leaf[[/li]][[/ol]][[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "b5241f4cff1bd2be916795974cd47577054691b9f9be31daa6cd13e8fa8fbc4c",
+      "live_html": "<div><ul>\n<li>\n<ol>\n<li>leaf</li>\n</ol>\n</li>\n</ul></div>",
+      "live_html_sha256": "868f850a690e6490c3d5c28a1052aed060849d6ebc9142b0a39797e1e9d13bc0",
+      "match_mode": "exact"
+    }
+  }
+}

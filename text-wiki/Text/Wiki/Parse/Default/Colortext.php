@@ -68,7 +68,7 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
     function parse()
     {
         foreach ($this->wiki->tokens as $tid => $tok) {
-            if (! is_array($tok) || ($tok[0] !== 'Span' && $tok[0] !== 'Size')) {
+            if (! is_array($tok) || ($tok[0] !== 'Span' && $tok[0] !== 'Size' && $tok[0] !== 'Anchor')) {
                 continue;
             }
             $literal = $this->wiki->delim . $tid . $this->wiki->delim;

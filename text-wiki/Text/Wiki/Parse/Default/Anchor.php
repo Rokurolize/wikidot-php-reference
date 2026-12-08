@@ -349,7 +349,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 }
                 $out .= $prefix . $rebuilt . $suffix;
             } else {
-                $startTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs));
+                $startOpts = array('type' => 'start', 'attrs' => $attrs);
+                if ($prefix !== '') {
+                    $startOpts['edge_lead'] = $prefix;
+                }
+                $startTok = $this->wiki->addToken($this->rule, $startOpts);
                 $endTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
                 if ($scored) {
                     $this->wiki->vars['scored_anchors'][$endTok] = $startTok;

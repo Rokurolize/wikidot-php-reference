@@ -287,7 +287,14 @@ function freelink_is_url($s)
         'chrome-extension://', 'content://', 'cvs://', 'blob:', 'dns:',
         'mailto:', 'mms:', 'news:', 'nntp:', 'tel:', 'sms:', 'skype:', 'xmpp:');
     foreach ($schemes as $scheme) {
-        if (stripos($s, $scheme) === 0) {
+        // REFCORR90 (#2269): live Wikidot matches non-`://` opaque schemes
+        // (mailto:, tel:, news:, sms:, etc.) case-sensitively (lowercase only),
+        // slugifying uppercase/mixed-case spellings as local pages, while
+        // `://` schemes remain case-insensitive.
+        $matched = (strpos($scheme, '://') !== false)
+            ? (stripos($s, $scheme) === 0)
+            : (strpos($s, $scheme) === 0);
+        if ($matched) {
             return true;
         }
     }
