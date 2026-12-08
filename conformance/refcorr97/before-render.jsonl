@@ -1,0 +1,18 @@
+{"id": "i2616-ul-li-ul-oneline", "output": "<div><ul>\n<li style=\"list-style: none\">[[li]][[ul]]_</li>\n</ul>[[/li]][[/ul]]</div>"}
+{"id": "i2616-ul-li-ul-multiline", "output": "<div><ul>\n<li style=\"list-style: none\">[[li]]<br />\n[[ul]]_</li>\n</ul><br />\n[[/li]]<br />\n[[/ul]]</div>"}
+{"id": "i2617-spaced-dup-table", "output": "<p>[[table]] [[table]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>"}
+{"id": "i2618-raw-between", "output": "<p><span style=\"white-space: pre-wrap;\">&gt;</span>@</p>\n\n<p><span style=\"white-space: pre-wrap;\">a&#32;&gt;@&#32;b</span></p>"}
+{"id": "u1-p01a-span-trail-tab", "output": "<p>p<span>x</span>q</p>"}
+{"id": "u1-p01b-span-trail-space", "output": "<p>p<span>x</span>q</p>"}
+{"id": "u1-p01c-span-trail-tab-blank", "output": "<p>p<span>x</span>q</p>"}
+{"id": "u1-p05-hidden-ul", "output": "<p>[[hidden]]<br /></p>\n\n<ul>\n<li>u</li>\n</ul><br />\n[[/hidden]]"}
+{"id": "u1-p07a-tab-title-tab", "output": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/element-beta-min.js\"></script>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script><div id=\"wiki-tabview-0\" class=\"yui-navset\"><ul class=\"yui-nav\"><li class=\"selected\"><a href=\"javascript:;\"><em>untitled</em></a></li></ul><div class=\"yui-content\"><div id=\"wiki-tab-0-0\"><p>x</p>\n\n</div></div></div><script type=\"text/javascript\">\n(function(){\n\tvar tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n})();\n</script>"}
+{"id": "u1-p07b-tab-title-space", "output": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/element-beta-min.js\"></script>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script><div id=\"wiki-tabview-0\" class=\"yui-navset\"><ul class=\"yui-nav\"><li class=\"selected\"><a href=\"javascript:;\"><em>untitled</em></a></li></ul><div class=\"yui-content\"><div id=\"wiki-tab-0-0\"><p>x</p>\n\n</div></div></div><script type=\"text/javascript\">\n(function(){\n\tvar tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n})();\n</script>"}
+{"id": "u1-p08-bullet-multiline-comment", "output": "<ul>\n<li>i</li>\n</ul><p></p>\n\n<ul>\n<li>j</li>\n</ul>"}
+{"id": "u1-p09a-two-spaces-underscore", "output": "<p>a <br />\nb</p>"}
+{"id": "u1-p09b-three-spaces-underscore", "output": "<p>a <br />\nb</p>"}
+{"id": "u1-p10-bullet-span-trail-space", "output": "* <span>x</span>"}
+{"id": "u1-p11-freelink-nonascii-frag", "output": "<p><a class=\"newpage\" href=\"/a#ä\">a</a></p>"}
+{"id": "ctrl-standalone-doubleat-angle", "output": ""}
+{"id": "ctrl-tab-untitled-zero", "output": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/element-beta-min.js\"></script>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script><div id=\"wiki-tabview-0\" class=\"yui-navset\"><ul class=\"yui-nav\"><li class=\"selected\"><a href=\"javascript:;\"><em>untitled</em></a></li></ul><div class=\"yui-content\"><div id=\"wiki-tab-0-0\"><p>x</p>\n\n</div></div></div><script type=\"text/javascript\">\n(function(){\n\tvar tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n})();\n</script>"}
+{"id": "ctrl-single-space-underscore", "output": "<p>a<br />\nb</p>"}

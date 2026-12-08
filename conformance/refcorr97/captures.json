@@ -1,0 +1,208 @@
+{
+  "provenance": {
+    "round": "REFCORR97",
+    "snapshot_before": "snapshot-119",
+    "snapshot_target": "snapshot-120",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "i2616-ul-li-ul-oneline": {
+      "issue": "#2616",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-s112-colmod-20261208-092747-f8e344ab",
+      "page_id": 1470236004,
+      "revision_id": 1548876502,
+      "revision_no": 0,
+      "source": "[[div]]\n[[ul]][[li]][[ul]]_[[/ul]][[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "6298ee5564929818ef2659cd92d3c8895f29e12e25c1f125b039fb58a0ab5f7b",
+      "live_html": "<div>\n<ul>\n<li>\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n</li>\n</ul>\n</div>",
+      "live_html_sha256": "98dcb4119f9a9933022b4047756c22a6dde31be96a75c2479c3142985a7ee0f9"
+    },
+    "i2616-ul-li-ul-multiline": {
+      "issue": "#2616",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-s112-colmod-20261208-092747-f8e344ab",
+      "page_id": 1470236004,
+      "revision_id": 1548876502,
+      "revision_no": 0,
+      "source": "[[div]]\n[[ul]]\n[[li]]\n[[ul]]_[[/ul]]\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "97068012856960b43b116d9a9d4202ccc9869c50879395ee83f070225fce6d80",
+      "live_html": "<div>\n<ul>\n<li>\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n</li>\n</ul>\n</div>",
+      "live_html_sha256": "98dcb4119f9a9933022b4047756c22a6dde31be96a75c2479c3142985a7ee0f9"
+    },
+    "i2617-spaced-dup-table": {
+      "issue": "#2617",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-provenance-2165-20261207-160350-17bfc274",
+      "page_id": 1470228677,
+      "revision_id": 1548863393,
+      "revision_no": 0,
+      "source": "[[table]] [[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]",
+      "source_sha256": "39e01a65b9d801c135f8cba52933f8a1951767b6071e76f540b3be9db5380925",
+      "live_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "live_html_sha256": "7fe91db2b4a87791cfe28e4211c55ebda68e17cd738523ece26fb6fa68baaf78"
+    },
+    "i2618-raw-between": {
+      "issue": "#2618",
+      "url": "https://sandbox-for-codex.wikidot.com/dom-e-raw-20261207-183048-88fe448b",
+      "page_id": 1470232716,
+      "revision_id": 1548868354,
+      "revision_no": 0,
+      "source": "@@>@@@\n@@foo @< >@ bar@@\n@@a >@ b@@",
+      "source_sha256": "552c369923050f72a48199e8df7c09a990f3826bf81830ac6973df0e04d25bee",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">&gt;</span>@<br />\n<br />\n<span style=\"white-space: pre-wrap;\">a&#32;&gt;@&#32;b</span></p>",
+      "live_html_sha256": "3bc9ea831e780038b65213f7a628c2d55c4a3af84907d71cd2d24779cac7125b"
+    },
+    "u1-p01a-span-trail-tab": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "p\n[[span_]]x[[/span]]\t\nq",
+      "source_sha256": "7f9ec4ed0ed102868d9b05eb9d53c6affc18e718e0073c0784d17fcb8112da8b",
+      "live_html": "<p>p<span>x</span><br />\nq</p>",
+      "live_html_sha256": "5cc4b6409a01efc5bf07a565945cf18b41e8bd6cb86723bdad8c82a0ba0b00c1"
+    },
+    "u1-p01b-span-trail-space": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "p\n[[span_]]x[[/span]] \nq",
+      "source_sha256": "179fa3f451c239835693f1c8a0dd8145ff8bb1cf0ccdd27673200615bdd96a53",
+      "live_html": "<p>p<span>x</span><br />\nq</p>",
+      "live_html_sha256": "5cc4b6409a01efc5bf07a565945cf18b41e8bd6cb86723bdad8c82a0ba0b00c1"
+    },
+    "u1-p01c-span-trail-tab-blank": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "p\n\n[[span_]]x[[/span]]\t\n\nq",
+      "source_sha256": "cf5b5b16291485f03879ac005a4b89ec5c71e417306875efc7f8dba402acec40",
+      "live_html": "<p>p<span>x</span></p>\n<p>q</p>",
+      "live_html_sha256": "17188a65df8e066abc77e2b8ed0004a9f8c3ca265e52d1872665ef9e3a9df49d"
+    },
+    "u1-p05-hidden-ul": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "[[hidden]]\n[[ul]]\n[[li]]u[[/li]]\n[[/ul]]\n[[/hidden]]",
+      "source_sha256": "a21baf7871d1b06ae6bb8dc877d6b867a360092a97b9f92964edf188362808a5",
+      "live_html": "<p>[[hidden]]<br /></p>\n<ul>\n<li>u</li>\n</ul>\n[[/hidden]]",
+      "live_html_sha256": "001d510afcb448727ef304c260c0f6531a226ff67e0ad3ddfb854c57f1d20cc2"
+    },
+    "u1-p07a-tab-title-tab": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "[[tabview]]\n[[tab title=\"\t\"]]\nx\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "8775890018ccbd6f61301b137078d21c7670d2932980a7084a9179d50031d1f3",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-c915754f99bf6f07ce251129883bc9db\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>x</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewc915754f99bf6f07ce251129883bc9db = new YAHOO.widget.TabView('wiki-tabview-c915754f99bf6f07ce251129883bc9db');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "a7de55818ac7b3d05279481bcbaa20115b935c158439c7da786340df2375eec1"
+    },
+    "u1-p07b-tab-title-space": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "[[tabview]]\n[[tab title=\" \"]]\nx\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "d2ea4d61d850d0e2e3123711c88a8926050f66ef460598e143673ab889833d31",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-24c74f3c3b49db59b15536a521e3aff3\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>x</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView24c74f3c3b49db59b15536a521e3aff3 = new YAHOO.widget.TabView('wiki-tabview-24c74f3c3b49db59b15536a521e3aff3');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "60e18f1cae1fee399d848f766e6320b59c677b1f9b593e5f579a7f71ecd01625"
+    },
+    "u1-p08-bullet-multiline-comment": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "* i\n  [!--\n--]\n* j",
+      "source_sha256": "6af7bbbd87457e42073a2b1e9b3af841f972211e908e892ac15025497bfd44d9",
+      "live_html": "<ul>\n<li>i</li>\n<li>j</li>\n</ul>",
+      "live_html_sha256": "21c5079e4432bb9405ea7f3b194bd03af7fe16e0e063d20e0de63cd840947eb8"
+    },
+    "u1-p09a-two-spaces-underscore": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "a  _\nb",
+      "source_sha256": "ea26637a2997042a859f7653712f643c18610a60d4726a653032c64ba27bd8da",
+      "live_html": "<p>a<br />\nb</p>",
+      "live_html_sha256": "a9cbfe60373c4c33a399fbc904966ca82bc750eed50beb32adf283236c9a9dfa"
+    },
+    "u1-p09b-three-spaces-underscore": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "a   _\nb",
+      "source_sha256": "b79f46f82b814339e2752c125392d5a138fc991597aab07eacf15923b323c7e5",
+      "live_html": "<p>a<br />\nb</p>",
+      "live_html_sha256": "a9cbfe60373c4c33a399fbc904966ca82bc750eed50beb32adf283236c9a9dfa"
+    },
+    "u1-p10-bullet-span-trail-space": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "* [[span_]]x[[/span]] ",
+      "source_sha256": "5d8e95e157bc5c0025d2d28a958462f2eebfa8d22a9160b5a967d662fb378a16",
+      "live_html": "<ul>\n<li><span>x</span></li>\n</ul>",
+      "live_html_sha256": "4ab22cc61a7e0fb0b30d01009e0845702147b27c861f1f90d4e7d4499547aa09"
+    },
+    "u1-p11-freelink-nonascii-frag": {
+      "issue": "U1-live-batch",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "[[[a#ä]]]",
+      "source_sha256": "1a6efd5e09a77b43a85e19038e8ab98f8581cc7de7c580334fa091b79b3d49e2",
+      "live_html": "<p><a class=\"newpage\" href=\"/a#%C3%A4\">a</a></p>",
+      "live_html_sha256": "acd2eb96b14ffeeae64bed0d01922c9e8efa6cf5d44d88c5153e1fc22fc52671"
+    },
+    "ctrl-standalone-doubleat-angle": {
+      "issue": "#2618-ctrl",
+      "url": "https://sandbox-for-codex.wikidot.com/dom-e-raw-20261207-183048-88fe448b",
+      "page_id": 1470232716,
+      "revision_id": 1548868354,
+      "revision_no": 0,
+      "source": "@@foo @< >@ bar@@",
+      "source_sha256": "c03cfcce7a43ff0108272aded9ca0f5aef103742a39b88d1317e34d166393db1",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ctrl-tab-untitled-zero": {
+      "issue": "u1-p07-ctrl",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "[[tabview]]\n[[tab title=\"0\"]]\nx\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "a06d2fe788eaf1728cb348e0bc2d8951eaaed3625cda7fc2a1327d56cebda848",
+      "live_html": "<div id=\"wiki-tabview-0\" class=\"yui-navset\"><ul class=\"yui-nav\"><li class=\"selected\"><a href=\"javascript:;\"><em>untitled</em></a></li></ul><div class=\"yui-content\"><div id=\"wiki-tab-0-0\"><p>x</p></div></div></div>",
+      "live_html_sha256": "1c36c9bc53182d9c919e86226dcb8d32a84df494d61f692236e466f76a767165"
+    },
+    "ctrl-single-space-underscore": {
+      "issue": "u1-p09-ctrl",
+      "url": "https://sandbox-for-codex.wikidot.com/u1-t4-batch-20261208-194017-5a3226ab",
+      "page_id": 1470239828,
+      "revision_id": 1548885398,
+      "revision_no": 0,
+      "source": "a _\nb",
+      "source_sha256": "ac28be49b32ec0ecceaba9b36d0e65418677e71d45813f83d768484c3e8942ad",
+      "live_html": "<p>a<br />\nb</p>",
+      "live_html_sha256": "a9cbfe60373c4c33a399fbc904966ca82bc750eed50beb32adf283236c9a9dfa"
+    }
+  }
+}

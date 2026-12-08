@@ -250,6 +250,31 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
      */
     function parse()
     {
+        // REFCORR97 (U1 p08): an indented comment-only line between native
+        // list items (replaced by a Comment token in Comment.php) acts as an
+        // indented blank line on live, keeping the surrounding items in one
+        // list instead of splitting them with an empty <p></p>.
+        $delim = $this->wiki->delim;
+        if (strpos($this->wiki->source, $delim) !== false) {
+            $d = preg_quote($delim, '/');
+            $self = $this;
+            $this->wiki->source = preg_replace_callback(
+                '/(\n[ ]*[*#] [^\n]*\n)((?:' . $d . '\d+' . $d . '\n)+)(?=[ ]*[*#] )/s',
+                function ($m) use ($self, $d) {
+                    if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $m[2], $tids)) {
+                        foreach ($tids[1] as $tid) {
+                            $tok = isset($self->wiki->tokens[(int)$tid]) ? $self->wiki->tokens[(int)$tid] : null;
+                            if ($tok === null || $tok[0] !== 'Comment') {
+                                return $m[0];
+                            }
+                        }
+                        return $m[1] . "  \n";
+                    }
+                    return $m[0];
+                },
+                $this->wiki->source
+            );
+        }
         parent::parse();
         // REFCORR5 Batch 1: recognition is case-insensitive. An uppercase
         // [[UL]] opener must still enter list mode (it never closes on live).
@@ -446,8 +471,13 @@ $2$3[[/li]]
                         // outcome, verified when the narrowing landed).
                         if ($foundIdx > 0) {
                             $bottom = $stack[0];
+                            $outerBeforeInner = substr($source, $bottom['start'],
+                                $stack[$foundIdx]['start'] - $bottom['start']);
+                            $hasLiWrap = (preg_match('/\[\[li(?:\s[^\]]*)?\]\]/i', $outerBeforeInner) === 1
+                                && stripos(substr($source, $pos + $len), '[[/li]]') !== false);
                             if ($bottom['tag'] === strtolower($bottom['tag'])
                                 && $closeTag === $bottom['tag']
+                                && !$hasLiWrap
                                 && stripos(substr($source, $bottom['start'],
                                     $pos - $bottom['start']), '[[/li]]') === false) {
                                 $foundIdx = 0;
@@ -1536,7 +1566,8 @@ $2$3[[/li]]
 
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n") {
                 $nextChar = isset($rest[1]) ? $rest[1] : '';
-                if ($nextChar !== '' && $nextChar !== $delim && substr($rest, 1, 3) !== '[[/') {
+                if ($nextChar !== '' && $nextChar !== $delim
+                    && !preg_match('/^\[\[\/(?:h?cell|row|table|div|collapsible|tab|tabview)\]/i', substr($rest, 1))) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "
 ";
                     $tailSource = substr($rest, 1);

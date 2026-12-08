@@ -48,7 +48,8 @@ class Text_Wiki_Parse_Break extends Text_Wiki_Parse {
     * 
     */
     
-    public $regex = '/ _\n/';
+    // REFCORR97 (U1 p09a/p09b): live consumes all horizontal spaces before `_\n`.
+    public $regex = '/ +_\n/';
 
     /**
     * 
