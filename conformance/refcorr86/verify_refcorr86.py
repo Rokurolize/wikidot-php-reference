@@ -87,8 +87,20 @@ def main():
     SUPERSEDED_REFCORR87 = {
         'control-text-only-no-li': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul><br />',
     }
+    # REFCORR100 addendum: control-loose-after-last-item ([[ul]]\n[[li]]a[[/li]]\ntail\n[[/ul]])
+    # was an unverified nonregression control in REFCORR86 ("tail-after-last-item
+    # handling deliberately unchanged (no live evidence)"), subsequently superseded
+    # by saved-page live evidence in Rokurolize/ftml#2624
+    # (sandbox-for-codex.wikidot.com/ab1-explist-tail-20261208-215653-24f85b69,
+    # rev 0 / revision_id 1548886617): live Wikidot appends trailing loose text
+    # after the final [[/li]] onto the last <li> item. Keep expected.json and
+    # before/after-render.jsonl untouched as historical snapshot-109 provenance.
+    SUPERSEDED_REFCORR100 = {
+        'control-loose-after-last-item': '<ul>\n<li>atail</li>\n</ul><br />',
+    }
+    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR100}
     byte_fail = [cid for cid, want in expected.items()
-                 if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
+                 if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     prov = captures['provenance']
     capture_fail = []
@@ -119,11 +131,12 @@ def main():
 
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid)]
-    control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in CONTROLS
+                             if cid not in SUPERSEDED_REFCORR100 and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items()
                           if baseline.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
     after_record_fail = [cid for cid, want in after_rows.items()
-                         if got.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
+                         if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     mechanism_fail = []
     if list_tokens(tokens['ul-loose-before-li']) != [
