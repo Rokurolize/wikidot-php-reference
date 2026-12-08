@@ -17,6 +17,7 @@
  * The wikilink render class.
  */
 require_once 'Text/Wiki/Render/Xhtml/Wikilink.php';
+require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
 
 /**
  * This class renders free links in XHTML.
@@ -69,16 +70,11 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
                 ? ' target="' . htmlspecialchars($target, ENT_COMPAT, 'UTF-8') . '"'
                 : '';
             // REFCORR13 C-R5F-R2-4 plus D06: live percent-encodes every non-ASCII byte of the external Freelink href and keeps the peeled #fragment or /#/route suffix; the reference kept them raw or dropped them. Apply Url.php's bytewise encoder to the target plus suffix before the ENT_COMPAT escape; the authored label is untouched. REFCORR31: live gives that peeled suffix one escaping pass before the whole-href pass, so fragment ampersands are double-encoded while pre-fragment query ampersands and local-page anchors remain single-encoded.
-            $hrefUrl = preg_replace_callback('/[^\x00-\x7F]/', function ($m) {
-                $bytes = unpack('C*', $m[0]);
-                $out = '';
-                foreach ($bytes as $byte) {
-                    $out .= '%' . strtoupper(str_pad(dechex($byte), 2, '0', STR_PAD_LEFT));
-                }
-                return $out;
-            }, $url
+            $hrefUrl = Text_Wiki_Internal_WikidotUri::encodeNonAscii(
+                $url
                 . htmlspecialchars($anchor, ENT_COMPAT, 'UTF-8')
-                . htmlspecialchars($extra, ENT_COMPAT, 'UTF-8'));
+                . htmlspecialchars($extra, ENT_COMPAT, 'UTF-8')
+            );
             return '<a' . $targetAttr . ' href="' . htmlspecialchars($hrefUrl, ENT_COMPAT, 'UTF-8') . '">' . $text . '</a>';
         }
 
@@ -117,14 +113,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         // REFCORR97 (U1 p11): live percent-encodes non-ASCII bytes in local
         // Freelink fragments (e.g. `[[[a#ä]]]` -> `/a#%C3%A4`).
         $rawSuffix = htmlspecialchars(trim($anchor), ENT_COMPAT, 'UTF-8') . htmlspecialchars(trim($extra), ENT_COMPAT, 'UTF-8');
-        $suffix = preg_replace_callback('/[^\x00-\x7F]/', function ($m) {
-            $bytes = unpack('C*', $m[0]);
-            $out = '';
-            foreach ($bytes as $byte) {
-                $out .= '%' . strtoupper(str_pad(dechex($byte), 2, '0', STR_PAD_LEFT));
-            }
-            return $out;
-        }, $rawSuffix);
+        $suffix = Text_Wiki_Internal_WikidotUri::encodeNonAscii($rawSuffix);
         $text = htmlspecialchars(trim($text), ENT_COMPAT, 'UTF-8');
         if ($nonbr) {
             $text = str_replace(' ', '&nbsp;', $text);

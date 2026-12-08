@@ -7,6 +7,7 @@
  * no-op when invoked later.
  */
 require_once dirname(__FILE__) . '/Expr.php';
+require_once dirname(__FILE__) . '/../../Internal/ExprEvaluator.php';
 
 class Text_Wiki_Parse_Ifexpr extends Text_Wiki_Parse {
 
@@ -32,9 +33,7 @@ class Text_Wiki_Parse_Ifexpr extends Text_Wiki_Parse {
         // Greedy left-to-right split on `[ \t]\|[ \t]`. Only the first two
         // separators define true (parts[1]) and false (parts[2]) branches;
         // trailing spaces/tabs before `]]` are trimmed on the final segment.
-        $parts = preg_split('/[ \t]\|[ \t]/', $body);
-        $lastIdx = count($parts) - 1;
-        $parts[$lastIdx] = rtrim($parts[$lastIdx], " \t");
+        $parts = Text_Wiki_Internal_ExprEvaluator::splitBranches($body);
         $condition = $parts[0];
         list($value, $truth) = Text_Wiki_Parse_Expr::condition($condition);
         if ($truth === null) {
