@@ -124,7 +124,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             $source = $this->suppressEmptyInlineParagraphs($source);
             $emptyRawIds = array();
             foreach ($this->wiki->tokens as $tid => $tok) {
-                if (Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)) {
+                if (Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)
+                    || Text_Wiki_Internal_TokenTraits::isEmptyRawoldToken($tok)) {
                     $emptyRawIds[(int)$tid] = true;
                 }
             }

@@ -31,6 +31,14 @@ class Text_Wiki_Internal_WikidotEntityCodec {
             if ($semi === false) {
                 break;
             }
+            // REFCORR99 (#2629): when an unclosed '&' precedes a later '&'
+            // before the next ';', advance to the inner '&' instead of
+            // skipping past ';' so trailing entities like '&gt&gt;' decode.
+            $nextAmp = strpos($s, '&', $amp + 1);
+            if ($nextAmp !== false && $nextAmp < $semi) {
+                $offset = $nextAmp;
+                continue;
+            }
             $body = substr($s, $amp + 1, $semi - ($amp + 1));
             $decoded = self::decodeRawEntityBody($body);
             if ($decoded !== null) {
@@ -153,6 +161,13 @@ class Text_Wiki_Internal_WikidotEntityCodec {
         if ($angle) {
             $table["\u{00A0}"] = '&nbsp;';
         }
-        return strtr($s, $table);
+        $escaped = strtr($s, $table);
+        if ($angle) {
+            // REFCORR99 (#2630): live Wikidot's post-Tidy collapses embedded
+            // decoded HT/LF/CR runs inside @<...>@ to a literal ASCII space
+            // (distinct from authored spaces, which become &#32; above).
+            $escaped = preg_replace('/[\t\n\r]+/', ' ', $escaped);
+        }
+        return $escaped;
     }
 }

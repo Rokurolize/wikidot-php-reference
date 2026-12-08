@@ -205,6 +205,22 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
+     * Whether a token is a Rawold token that renders empty (e.g. ``@@x@@``
+     * where an embedded token placeholder's 0xFF delimiter makes UTF-8
+     * htmlspecialchars return '').
+     *
+     * @param mixed $tok
+     * @return bool
+     */
+    public static function isEmptyRawoldToken($tok)
+    {
+        return is_array($tok)
+            && isset($tok[0])
+            && $tok[0] === 'Rawold'
+            && (!isset($tok[1]['text']) || htmlspecialchars($tok[1]['text'], ENT_COMPAT, 'UTF-8') === '');
+    }
+
+    /**
      * Whether a token is a Raw token with missing or whitespace-only text.
      *
      * @param mixed $tok
