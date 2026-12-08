@@ -71,7 +71,7 @@ class Text_Wiki_Parse_Module654 extends Text_Wiki_Parse {
         $moduleName = trim($matches[1]);
         
         // are there additional attribute arguments?
-        $attr = trim($matches[2]);
+        $attr = trim($matches[2] ?? '');
         
         if ($rawBody !== '' && $this->textHasTokenRule($rawBody, 'Html')) {
             $options = array('moduleName' => $moduleName, 'attr' => $attr,
@@ -81,7 +81,7 @@ class Text_Wiki_Parse_Module654 extends Text_Wiki_Parse {
                 . $rawBody . $closer;
         }
 
-        $body = trim($matches[3]); // optional module "body" between tags
+        $body = trim($matches[3] ?? ''); // optional module "body" between tags
         
 
         $options = array('moduleName' => $moduleName, 'attr' => $attr, 

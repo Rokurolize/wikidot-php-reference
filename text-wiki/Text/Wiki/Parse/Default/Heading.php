@@ -88,7 +88,7 @@ class Text_Wiki_Parse_Heading extends Text_Wiki_Parse {
         // the '+' headings, in document order, starting at zero; a '*'
         // heading has no id and does not consume a number. This counter is
         // the sole source of the anchors the Toc rule links to.
-        if ($this->wiki->vars['headline_id'] === null) {
+        if (!isset($this->wiki->vars['headline_id']) || $this->wiki->vars['headline_id'] === null) {
             $this->wiki->vars['headline_id'] = 0;
         }
 

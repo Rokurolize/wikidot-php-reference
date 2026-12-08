@@ -86,7 +86,7 @@ class Text_Wiki_Parse_Iframe extends Text_Wiki_Parse {
         // REFCORR85: live normalizes final-segment backslashes to forward slashes and collapses/trims ASCII whitespace in attribute values.
     	$options['src'] = str_replace(array("\r", "\n", '\\'), array('', '', '/'), $matches[1]);
     	
-    	$attr = $this->getAttrs(trim($matches[2]));
+    	$attr = $this->getAttrs(trim($matches[2] ?? ''));
     	
     	$iframeAttributes = array('align', 'frameborder', 'height', 'scrolling', 'width', 'class', 'style');
     	

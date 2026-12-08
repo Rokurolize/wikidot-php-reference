@@ -87,7 +87,7 @@ class Text_Wiki_Parse_Toc extends Text_Wiki_Parse {
                 'type' => 'list_start',
                 'level' => 0,
                 'attr' => $attr,
-                'align' => $matches[1]
+                'align' => $matches[1] ?? null
             )
         );
         
@@ -125,7 +125,7 @@ class Text_Wiki_Parse_Toc extends Text_Wiki_Parse {
             $this->rule, array(
                 'type' => 'list_end',
                 'level' => 0,
-                'align' => $matches[1]
+                'align' => $matches[1] ?? null
             )
         );
         

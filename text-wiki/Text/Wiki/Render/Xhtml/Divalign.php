@@ -38,7 +38,7 @@ class Text_Wiki_Render_Xhtml_Divalign extends Text_Wiki_Render {
      */
     
     function token($options) {
-        $align = $options['align'];
+        $align = $options['align'] ?? null;
         
         if ($options['type'] == 'start') {
             return '<div style="text-align: ' . $align . ';">';

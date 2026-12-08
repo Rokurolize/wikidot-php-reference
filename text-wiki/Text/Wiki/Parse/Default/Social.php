@@ -44,9 +44,9 @@ class Text_Wiki_Parse_Social extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        $sites = trim($matches[1]);
+        $sites = trim($matches[1] ?? '');
         
-       	$d = utf8_encode("\xFE");
+       	$d = "\xC3\xBE";
        	
        	$out = $d."module \"wiki/social/SocialBookmarksModule\"";
 	    	if($sites!==null && $sites!=='') {$out.=" ".urlencode('sites="'.$sites.'"')." ";}

@@ -78,7 +78,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     
     	$pageName = $this->wiki->vars['pageName'];	
     		
-    	$size = $options['size'];
+    	$size = $options['size'] ?? null;
     			
     	if(!in_array($size, array("small", "medium", "thumbnail", "square", "original"))){
 	    		$size = "thumbnail";

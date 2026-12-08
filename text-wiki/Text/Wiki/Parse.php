@@ -234,7 +234,7 @@ class Text_Wiki_Parse {
 
     function getAttrs($text)
     {
-        $tmp = explode('="', trim($text));
+        $tmp = explode('="', trim((string) $text));
 
         // basic setup
         $k = count($tmp) - 1;

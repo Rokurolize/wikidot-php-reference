@@ -31,6 +31,12 @@
 class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
 
     private $collapsibleCount = 0;
+
+    function parse()
+    {
+        $this->collapsibleCount = 0;
+        parent::parse();
+    }
     
     /**
      * 

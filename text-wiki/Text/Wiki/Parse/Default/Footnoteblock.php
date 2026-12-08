@@ -83,8 +83,8 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     					.$this->wiki->addToken($fni->rule, array('type'=>'end', 'id' => $id+1));
     		}
     	
-    	$args = $this->getAttrs($matches[2]);
-    	$title = $args['title'];
+    	$args = $this->getAttrs($matches[2] ?? '');
+    	$title = $args['title'] ?? null;
         return "\n".$this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title))
         		.$inside
         		.$this->wiki->addToken($this->rule, array('type'=>'end'))."\n";

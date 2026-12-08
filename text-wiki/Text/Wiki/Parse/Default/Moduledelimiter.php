@@ -45,7 +45,7 @@ class Text_Wiki_Parse_Moduledelimiter extends Text_Wiki_Parse {
     function __construct(&$obj)
     {
         parent::__construct($obj);
-        $this->regex = "/".utf8_encode("\xFE")."/";
+        $this->regex = "/\xC3\xBE/";
     }
 
     /**
@@ -67,7 +67,7 @@ class Text_Wiki_Parse_Moduledelimiter extends Text_Wiki_Parse {
     {    
         return $this->wiki->addToken(
             $this->rule,
-            array('text' => utf8_encode("\xFE"))
+            array('text' => "\xC3\xBE")
         );
     }
 }

@@ -59,10 +59,10 @@ class Text_Wiki_Parse_Gallery extends Text_Wiki_Parse {
     
     function process($matches) {
         
-        $attr = $this->getAttrs(trim($matches[1]));
-        $sources = $matches[2];
+        $attr = $this->getAttrs(trim($matches[1] ?? ''));
+        $sources = $matches[2] ?? null;
         $options = array();
-        if ($attr['size']) {
+        if (!empty($attr['size'])) {
             $options['size'] = $attr['size'];
         }
         $options['sources'] = $sources;

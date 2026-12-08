@@ -92,7 +92,7 @@ class Text_Wiki_Internal_ExprEvaluator
         if (!$hasVal) {
             return array(false, false);
         }
-        return array($val, (bool) $val);
+        return array($val, (is_float($val) && is_nan($val)) ? true : (bool) $val);
     }
 
     /**

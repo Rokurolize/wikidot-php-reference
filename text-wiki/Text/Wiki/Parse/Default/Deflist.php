@@ -120,7 +120,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                     $this->wiki->addToken($this->rule, array('type' => 'term_end'));
             }
             $return .= $this->wiki->addToken($this->rule, array('type' => 'narr_start')) .
-                trim($val[4]) .
+                trim($val[4] ?? '') .
                 $this->wiki->addToken($this->rule, array('type' => 'narr_end'));
         }
 

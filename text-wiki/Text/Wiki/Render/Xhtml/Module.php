@@ -74,7 +74,7 @@ class Text_Wiki_Render_Xhtml_Module extends Text_Wiki_Render {
             $attr .= ' module_body="' . urlencode($options['module_body']) . '"';
         }
         $templateName = $mm->resolveWikiModuleName($moduleName);
-        $d = utf8_encode("\xFE");
+        $d = "\xC3\xBE";
         $out = $d . "module \"" . $templateName . "\"";
         if ($attr !== null && $attr !== '') {
             $out .= " " . urlencode($attr) . " ";

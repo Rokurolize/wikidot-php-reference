@@ -33,7 +33,7 @@ class Text_Wiki_Parse_Button extends Text_Wiki_Parse {
     function process($matches)
     {
         $type = $matches[1];
-        $attrString = $matches[2];
+        $attrString = $matches[2] ?? '';
         $attr = $this->getAttrs(trim($attrString));
         
         $allowedAttrs = array('text', 'class', 'style');
