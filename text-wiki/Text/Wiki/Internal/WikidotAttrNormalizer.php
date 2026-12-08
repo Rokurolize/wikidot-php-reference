@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/WikidotUri.php';
+
 /**
  * Shared attribute normalization, u- ID isolation, canonical attribute ordering,
- * and XHTML attribute rendering for Wikidot paired tags (Anchor, Span, Div).
+ * and XHTML attribute rendering for Wikidot tags (Anchor, Span, Div, Tableadv,
+ * ExplicitListParser).
  *
  * @category Text
  * @package  Text_Wiki
@@ -18,15 +21,23 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
     /**
      * Normalizes an HTML attribute value according to live Wikidot rules
      * (REFCORR12 / REFCORR13): strips discarded C0 control class D (bytes below
-     * 0x20 except TAB 9, LF 10, CR 13, ESC 27; DEL 0x7F is kept), collapses runs
-     * of ASCII whitespace to a single space, and trims both ends.
+     * 0x20 except TAB 9, LF 10, CR 13, ESC 27; DEL 0x7F is kept by default),
+     * collapses runs of ASCII whitespace to a single space, and trims both ends.
+     *
+     * Options:
+     * - 'strip_esc_and_del' (bool): when true (Tableadv, ExplicitListParser),
+     *   also strips ESC (0x1B) and DEL (0x7F) in addition to C0 class D.
      *
      * @param string $value
+     * @param array  $options
      * @return string
      */
-    public static function normalizeValue($value)
+    public static function normalizeValue($value, $options = array())
     {
-        $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $value);
+        $value = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($value);
+        if (!empty($options['strip_esc_and_del'])) {
+            $value = str_replace(array("\x1B", "\x7F"), '', $value);
+        }
         $value = preg_replace('/[ \t\r\n]+/', ' ', $value);
         $value = ltrim($value, ' ');
         return rtrim($value, " \t\n\r\v\f");
@@ -41,8 +52,15 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
      * - 'drop_on_delim' (bool): when true (Anchor), returns '' if value contains
      *   the delimiter; when false (Div/Span), returns $value verbatim so render
      *   clears it to id="" with key kept (REFCORR10).
-     * - 'normalize_controls' (bool): when true (Anchor), strips full C0 class D
-     *   via normalizeValue() and checks leading whitespace on the raw value.
+     * - 'normalize_controls' (bool): when true (Anchor, Tableadv,
+     *   ExplicitListParser), strips discarded controls via normalizeValue().
+     * - 'strip_esc_and_del' (bool): forwarded to normalizeValue() (and to the
+     *   leading-whitespace probe when 'leading_ws_after_strip' is true).
+     * - 'check_u_prefix_after_normalize' (bool): when true (ExplicitListParser),
+     *   checks for an existing "u-" prefix on the normalized value instead of
+     *   the raw value.
+     * - 'leading_ws_after_strip' (bool): when true (Tableadv), probes for
+     *   leading ASCII whitespace after stripping discarded C0 (and ESC/DEL).
      *
      * @param string $value
      * @param array  $options
@@ -59,14 +77,22 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
             return $dropOnDelim ? '' : $value;
         }
         if (!empty($options['normalize_controls'])) {
-            $norm = self::normalizeValue($value);
+            $norm = self::normalizeValue($value, $options);
             if ($norm === '') {
                 return 'u-';
             }
-            if (strpos($value, 'u-') === 0) {
+            $prefixTarget = !empty($options['check_u_prefix_after_normalize']) ? $norm : $value;
+            if (strpos($prefixTarget, 'u-') === 0) {
                 return $norm;
             }
-            if (preg_match('/^[ \t\n\r]/', $value)) {
+            $wsProbe = $value;
+            if (!empty($options['leading_ws_after_strip'])) {
+                $wsProbe = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($wsProbe);
+                if (!empty($options['strip_esc_and_del'])) {
+                    $wsProbe = str_replace(array("\x1B", "\x7F"), '', $wsProbe);
+                }
+            }
+            if (preg_match('/^[ \t\n\r]/', $wsProbe)) {
                 return 'u- ' . $norm;
             }
             return 'u-' . $norm;
@@ -94,6 +120,9 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
      * - 'delim' (string|null): when non-null (Anchor), drops id on delim and
      *   clears other allowed values containing delim to '' at parse time.
      * - 'normalize_id_controls' (bool): forwarded to isolateId() (Anchor).
+     * - 'strip_esc_and_del' (bool): forwarded to normalizeValue() and isolateId().
+     * - 'check_u_prefix_after_normalize' (bool): forwarded to isolateId().
+     * - 'leading_ws_after_strip' (bool): forwarded to isolateId().
      *
      * @param array $rawAttrs Associative array from Text_Wiki_Parse::getAttrs().
      * @param array $options
@@ -103,6 +132,10 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
     {
         $keepEmptyData = !empty($options['keep_empty_data']);
         $delim = array_key_exists('delim', $options) ? $options['delim'] : null;
+        $normOpts = array();
+        if (!empty($options['strip_esc_and_del'])) {
+            $normOpts['strip_esc_and_del'] = true;
+        }
         $idOpts = array();
         if ($delim !== null) {
             $idOpts['delim'] = $delim;
@@ -110,6 +143,15 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
         }
         if (!empty($options['normalize_id_controls'])) {
             $idOpts['normalize_controls'] = true;
+        }
+        if (!empty($options['strip_esc_and_del'])) {
+            $idOpts['strip_esc_and_del'] = true;
+        }
+        if (!empty($options['check_u_prefix_after_normalize'])) {
+            $idOpts['check_u_prefix_after_normalize'] = true;
+        }
+        if (!empty($options['leading_ws_after_strip'])) {
+            $idOpts['leading_ws_after_strip'] = true;
         }
 
         $fixed = array();
@@ -135,7 +177,7 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
                 } elseif ($delim !== null && strpos($value, $delim) !== false) {
                     $fixed[$key] = '';
                 } else {
-                    $fixed[$key] = self::normalizeValue($value);
+                    $fixed[$key] = self::normalizeValue($value, $normOpts);
                 }
                 continue;
             }
@@ -144,7 +186,7 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
                 if ($delim !== null && strpos($value, $delim) !== false) {
                     $dataAttrs[$lkey] = '';
                 } else {
-                    $dataAttrs[$lkey] = self::normalizeValue($value);
+                    $dataAttrs[$lkey] = self::normalizeValue($value, $normOpts);
                 }
                 $authoredValue[$lkey] = !empty($authoredValue[$lkey]) || ($value !== '');
                 continue;
