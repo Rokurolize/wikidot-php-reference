@@ -1,97 +1,88 @@
 <?php
 /**
- * REFCORR19 F10: [[#expr]] evaluation.
+ * REFCORR89: Live-Wikidot parity [[#expr]] / [[#ifexpr]] expression evaluator.
  *
- * The corpus's expression forms are arithmetic over integer literals plus
- * the Wikidot page variables (%%rating%%, {$amt}, ...) that the offline
- * harness cannot resolve. FTML's census driver reports those as
- * `syntax error near \`<token>\``; this evaluator reproduces that form and
- * evaluates the literal arithmetic the live probe battery uses (ordinary
- * precedence, parentheses, abs(), + - * / %).
- *
- * This is a parse-time rule: it replaces the construct with its result in
- * the source, so any markup in an ifexpr branch is still parsed by the
- * rules that follow.
+ * Models Wikidot's PHP shunting-yard / RPN evaluator (`evalMath`):
+ * - Space/tab-only tokenizer whitespace (newlines, VT, FF are syntax errors)
+ * - Decimal literals with leading or trailing dot (`.5`, `5.`), no scientific/hex/underscore
+ * - Operators: `||`, `&&`, `==`, `!=`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/`, `%`,
+ *   right-associative `^`, unary `+`/`-`/`!` binding tighter than `^`
+ * - Implicit multiplication before `(` (`2(3)`, `(2)(3)`)
+ * - Case-sensitive functions (`abs`, `min`, `max`, parens required) and constants (`true`, `false`, `PI`)
+ * - Exact `syntax error near \`...\``, `parser error: ...`, and `run-time error: ...` diagnostics
+ * - Unified single-pass left-to-right expansion with `[[#if]]` and `[[#ifexpr]]` runs in
+ *   `Iftags::evalHashIf()` before `Comment`, so `Expr::parse()` is a no-op when invoked later.
  */
 
 class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
 
-    public $regex = '/\[\[#expr[ \t]+([^\]]*?)\]\]/i';
+    public $regex = '/\[\[#expr[ \t](.*?)\]\]/s';
+
+    function parse()
+    {
+        // Unified single-pass [[#if]] / [[#ifexpr]] / [[#expr]] expansion
+        // runs in Iftags::evalHashIf() before Comment.
+    }
 
     function process($matches)
     {
-        return self::evaluate($matches[1]);
+        return self::evaluate(rtrim($matches[1], " \t"));
     }
 
     /** Public entry point shared with the Ifexpr rule. */
     public static function evaluate($expression)
     {
+        $res = self::evalValue($expression);
+        if (is_string($res)) {
+            return $res;
+        }
+        list($val, $hasVal) = $res;
+        if (!$hasVal) {
+            return '';
+        }
+        if (is_bool($val)) {
+            return $val ? 'true' : 'false';
+        }
+        if (is_float($val) && is_infinite($val)) {
+            return $val > 0 ? 'INF' : '-INF';
+        }
+        return (string) $val;
+    }
+
+    /**
+     * Evaluate a condition for [[#ifexpr]].
+     * Returns array($errorString, null) on error, or array($val, (bool)$truth).
+     */
+    public static function condition($expression)
+    {
+        $res = self::evalValue($expression);
+        if (is_string($res)) {
+            return array($res, null);
+        }
+        list($val, $hasVal) = $res;
+        if (!$hasVal) {
+            return array(false, false);
+        }
+        return array($val, (bool) $val);
+    }
+
+    /**
+     * Internal evaluator returning either an error string or array($value, $hasValue).
+     */
+    private static function evalValue($expression)
+    {
         $tokens = self::tokenize($expression);
         if (is_string($tokens)) {
             return $tokens;
         }
-        $pos = 0;
-        $value = self::parseSum($tokens, $pos);
-        if (is_string($value)) {
-            return $value;
+        if (count($tokens) === 0) {
+            return array(false, false);
         }
-        if ($pos !== count($tokens)) {
-            return 'syntax error near `' . self::near($tokens[$pos]) . '`';
+        $rpn = self::toRpn($tokens);
+        if (is_string($rpn)) {
+            return $rpn;
         }
-        return (string) $value;
-    }
-
-    /** Evaluate a condition; returns array(value_or_error, truth). */
-    public static function condition($expression)
-    {
-        // Comparison operators are evaluated at the top level only.
-        foreach (array('==', '!=', '>=', '<=', '>', '<') as $op) {
-            $parts = self::splitTop($expression, $op);
-            if ($parts !== null) {
-                $a = self::evaluate($parts[0]);
-                $b = self::evaluate($parts[1]);
-                if (!is_numeric($a) || !is_numeric($b)) {
-                    return array($a, false);
-                }
-                $a = (float) $a;
-                $b = (float) $b;
-                switch ($op) {
-                    case '==': $v = $a == $b; break;
-                    case '!=': $v = $a != $b; break;
-                    case '>=': $v = $a >= $b; break;
-                    case '<=': $v = $a <= $b; break;
-                    case '>':  $v = $a > $b; break;
-                    default:   $v = $a < $b; break;
-                }
-                return array($v ? '1' : '0', $v);
-            }
-        }
-        $v = self::evaluate($expression);
-        return array($v, is_numeric($v) && (float) $v != 0);
-    }
-
-    private static function near($token)
-    {
-        $s = is_array($token) ? (string) $token[1] : (string) $token;
-        return substr($s, 0, 10);
-    }
-
-    private static function splitTop($text, $op)
-    {
-        $depth = 0;
-        $len = strlen($text);
-        $olen = strlen($op);
-        for ($i = 0; $i < $len; $i++) {
-            $c = $text[$i];
-            if ($c === '(' || $c === '[' || $c === '{') {
-                $depth++;
-            } elseif ($c === ')' || $c === ']' || $c === '}') {
-                $depth--;
-            } elseif ($depth === 0 && substr($text, $i, $olen) === $op) {
-                return array(substr($text, 0, $i), substr($text, $i + $olen));
-            }
-        }
-        return null;
+        return self::evalRpn($rpn);
     }
 
     private static function tokenize($text)
@@ -101,118 +92,306 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
         $len = strlen($text);
         while ($i < $len) {
             $c = $text[$i];
-            if ($c === ' ' || $c === "\t" || $c === "\n" || $c === "\r") {
+            if ($c === ' ' || $c === "\t") {
                 $i++;
                 continue;
             }
             if (ctype_digit($c) || ($c === '.' && $i + 1 < $len && ctype_digit($text[$i + 1]))) {
-                preg_match('/[0-9]*\.?[0-9]+/', substr($text, $i), $m);
-                $out[] = array('num', $m[0]);
+                preg_match('/^(?:[0-9]+\.?[0-9]*|\.[0-9]+)/', substr($text, $i), $m);
+                $out[] = array('num', (float) $m[0]);
                 $i += strlen($m[0]);
                 continue;
             }
-            if (ctype_alpha($c) || $c === '_' || $c === '%' || $c === '$' || $c === '{' || $c === '}') {
-                preg_match('/[A-Za-z0-9_%${}\-]+/', substr($text, $i), $m);
-                $out[] = array('ident', $m[0]);
-                $i += strlen($m[0]);
-                continue;
+            if ($i + 1 < $len) {
+                $two = $c . $text[$i + 1];
+                if ($two === '&&' || $two === '||' || $two === '==' || $two === '!='
+                    || $two === '<=' || $two === '>=') {
+                    $out[] = array('op', $two);
+                    $i += 2;
+                    continue;
+                }
             }
-            if (strpos('+-*/%()', $c) !== false) {
+            if (strpos('+-*/%^<>!(),', $c) !== false) {
                 $out[] = array('op', $c);
                 $i++;
                 continue;
             }
-            return 'syntax error near `' . trim(str_replace(array("\x0b", "\x0c"), '', substr($text, $i, 10))) . '`';
+            if (ctype_alpha($c) || $c === '_') {
+                preg_match('/^[A-Za-z_][A-Za-z0-9_]*/', substr($text, $i), $m);
+                $name = $m[0];
+                $i += strlen($name);
+                $j = $i;
+                while ($j < $len && ($text[$j] === ' ' || $text[$j] === "\t")) {
+                    $j++;
+                }
+                if ($j < $len && $text[$j] === '(') {
+                    $out[] = array('func', $name);
+                } else {
+                    $out[] = array('const', $name);
+                }
+                continue;
+            }
+            $near = str_replace(array("\x0b", "\x0c"), '', substr($text, $i, 10));
+            return 'syntax error near `' . $near . '`';
         }
         return $out;
     }
 
-    private static function parseSum($tokens, &$pos)
+    private static function opInfo($sym, $isUnary)
     {
-        $left = self::parseProduct($tokens, $pos);
-        if (is_string($left)) {
-            return $left;
-        }
-        while ($pos < count($tokens) && $tokens[$pos][0] === 'op'
-               && ($tokens[$pos][1] === '+' || $tokens[$pos][1] === '-')) {
-            $op = $tokens[$pos++][1];
-            $right = self::parseProduct($tokens, $pos);
-            if (is_string($right)) {
-                return $right;
+        if ($isUnary) {
+            if ($sym === '+') {
+                return array('type' => 'op', 'code' => 'u+', 'sym' => '+', 'arity' => 1, 'prec' => 7, 'right' => true);
             }
-            $left = $op === '+' ? $left + $right : $left - $right;
+            if ($sym === '-') {
+                return array('type' => 'op', 'code' => 'u-', 'sym' => '-', 'arity' => 1, 'prec' => 7, 'right' => true);
+            }
+            if ($sym === '!') {
+                return array('type' => 'op', 'code' => 'u!', 'sym' => '!', 'arity' => 1, 'prec' => 7, 'right' => true);
+            }
         }
-        return $left;
+        switch ($sym) {
+            case '||': return array('type' => 'op', 'code' => '||', 'sym' => '||', 'arity' => 2, 'prec' => 1, 'right' => false);
+            case '&&': return array('type' => 'op', 'code' => '&&', 'sym' => '&&', 'arity' => 2, 'prec' => 2, 'right' => false);
+            case '==':
+            case '!=':
+            case '<':
+            case '>':
+            case '<=':
+            case '>=':
+                return array('type' => 'op', 'code' => $sym, 'sym' => $sym, 'arity' => 2, 'prec' => 3, 'right' => false);
+            case '+':
+            case '-':
+                return array('type' => 'op', 'code' => $sym, 'sym' => $sym, 'arity' => 2, 'prec' => 4, 'right' => false);
+            case '*':
+            case '/':
+            case '%':
+                return array('type' => 'op', 'code' => $sym, 'sym' => $sym, 'arity' => 2, 'prec' => 5, 'right' => false);
+            case '^':
+                return array('type' => 'op', 'code' => '^', 'sym' => '^', 'arity' => 2, 'prec' => 6, 'right' => true);
+        }
+        return null;
     }
 
-    private static function parseProduct($tokens, &$pos)
+    private static function pushOp($op, &$opStack, &$output)
     {
-        $left = self::parseUnary($tokens, $pos);
-        if (is_string($left)) {
-            return $left;
-        }
-        while ($pos < count($tokens) && $tokens[$pos][0] === 'op'
-               && in_array($tokens[$pos][1], array('*', '/', '%'), true)) {
-            $op = $tokens[$pos++][1];
-            $right = self::parseUnary($tokens, $pos);
-            if (is_string($right)) {
-                return $right;
+        while (count($opStack) > 0) {
+            $top = $opStack[count($opStack) - 1];
+            if ($top['type'] !== 'op') {
+                break;
             }
-            if (($op === '/' || $op === '%') && (float) $right == 0) {
-                return 'division by zero';
+            if ((!$op['right'] && $top['prec'] >= $op['prec'])
+                || ($op['right'] && $top['prec'] > $op['prec'])) {
+                $output[] = array_pop($opStack);
+            } else {
+                break;
             }
-            $left = $op === '*' ? $left * $right : ($op === '/' ? $left / $right : $left % $right);
         }
-        return $left;
+        $opStack[] = $op;
     }
 
-    private static function parseUnary($tokens, &$pos)
+    private static function toRpn($tokens)
     {
-        if ($pos < count($tokens) && $tokens[$pos][0] === 'op'
-            && ($tokens[$pos][1] === '-' || $tokens[$pos][1] === '+')) {
-            $sign = $tokens[$pos++][1];
-            $v = self::parseUnary($tokens, $pos);
-            return is_string($v) ? $v : ($sign === '-' ? -$v : $v);
-        }
-        if ($pos >= count($tokens)) {
-            return 'syntax error';
-        }
-        $t = $tokens[$pos];
-        if ($t[0] === 'num') {
-            $pos++;
-            return $t[1] + 0;
-        }
-        if ($t[0] === 'op' && $t[1] === '(') {
-            $pos++;
-            $v = self::parseSum($tokens, $pos);
-            if (is_string($v)) {
-                return $v;
+        $output = array();
+        $opStack = array();
+        $prevKind = null; // null, 'val', 'op', 'lparen', 'comma', 'func'
+        $count = count($tokens);
+
+        for ($i = 0; $i < $count; $i++) {
+            $tok = $tokens[$i];
+            $kind = $tok[0];
+            $val = $tok[1];
+
+            if ($kind === 'num') {
+                $output[] = array('type' => 'num', 'val' => $val);
+                $prevKind = 'val';
+                continue;
             }
-            if ($pos >= count($tokens) || $tokens[$pos][1] !== ')') {
-                return 'syntax error near `)`';
+            if ($kind === 'const') {
+                $output[] = array('type' => 'const', 'name' => $val);
+                $prevKind = 'val';
+                continue;
             }
-            $pos++;
-            return $v;
-        }
-        if ($t[0] === 'ident') {
-            if (strtolower($t[1]) === 'abs') {
-                $pos++;
-                if ($pos < count($tokens) && $tokens[$pos][1] === '(') {
-                    $pos++;
-                    $v = self::parseSum($tokens, $pos);
-                    if (is_string($v)) {
-                        return $v;
-                    }
-                    if ($pos < count($tokens) && $tokens[$pos][1] === ')') {
-                        $pos++;
-                    }
-                    return abs($v);
+            if ($kind === 'func') {
+                $opStack[] = array('type' => 'func', 'name' => $val, 'argc' => 0);
+                $prevKind = 'func';
+                continue;
+            }
+            if ($val === '(') {
+                if ($prevKind === 'val') {
+                    // Implicit multiplication: 2(3), (2)(3)
+                    self::pushOp(self::opInfo('*', false), $opStack, $output);
                 }
-                return 'syntax error near `abs`';
+                if ($prevKind === 'func' && count($opStack) > 0) {
+                    $isEmptyCall = ($i + 1 < $count && $tokens[$i + 1][0] === 'op' && $tokens[$i + 1][1] === ')');
+                    $opStack[count($opStack) - 1]['argc'] = $isEmptyCall ? 0 : 1;
+                }
+                $opStack[] = array('type' => 'lparen');
+                $prevKind = 'lparen';
+                continue;
             }
-            // Unresolved Wikidot variable: report it the way FTML does.
-            return 'syntax error near `' . self::near($t) . '`';
+            if ($val === ',') {
+                $found = false;
+                while (count($opStack) > 0) {
+                    $top = $opStack[count($opStack) - 1];
+                    if ($top['type'] === 'lparen') {
+                        $found = true;
+                        break;
+                    }
+                    $output[] = array_pop($opStack);
+                }
+                if (!$found) {
+                    return 'parser error: unexpected token `,`';
+                }
+                $sCount = count($opStack);
+                if ($sCount >= 2 && $opStack[$sCount - 2]['type'] === 'func') {
+                    $opStack[$sCount - 2]['argc']++;
+                }
+                $prevKind = 'comma';
+                continue;
+            }
+            if ($val === ')') {
+                $found = false;
+                while (count($opStack) > 0) {
+                    $top = $opStack[count($opStack) - 1];
+                    if ($top['type'] === 'lparen') {
+                        array_pop($opStack);
+                        $found = true;
+                        break;
+                    }
+                    $output[] = array_pop($opStack);
+                }
+                if (!$found) {
+                    return 'parser error: unexpected token `)`';
+                }
+                if (count($opStack) > 0 && $opStack[count($opStack) - 1]['type'] === 'func') {
+                    $output[] = array_pop($opStack);
+                }
+                $prevKind = 'val';
+                continue;
+            }
+            $isUnary = ($val === '!')
+                || (($val === '+' || $val === '-')
+                    && ($prevKind === null || $prevKind === 'op' || $prevKind === 'lparen' || $prevKind === 'comma'));
+            $op = self::opInfo($val, $isUnary);
+            if ($op === null) {
+                return 'syntax error near `' . $val . '`';
+            }
+            self::pushOp($op, $opStack, $output);
+            $prevKind = 'op';
         }
-        return 'syntax error near `' . self::near($t) . '`';
+
+        while (count($opStack) > 0) {
+            $top = array_pop($opStack);
+            if ($top['type'] === 'lparen') {
+                return 'parser error: incorrect nesting of `(` and `)`';
+            }
+            $output[] = $top;
+        }
+        return $output;
+    }
+
+    private static function evalRpn($rpn)
+    {
+        $stack = array();
+        foreach ($rpn as $tok) {
+            $type = $tok['type'];
+            if ($type === 'num') {
+                $stack[] = $tok['val'];
+                continue;
+            }
+            if ($type === 'const') {
+                $name = $tok['name'];
+                if ($name === 'true') {
+                    $stack[] = true;
+                } elseif ($name === 'false') {
+                    $stack[] = false;
+                } elseif ($name === 'PI') {
+                    $stack[] = M_PI;
+                } else {
+                    return 'run-time error: undefined constant "' . $name . '"';
+                }
+                continue;
+            }
+            if ($type === 'func') {
+                $name = $tok['name'];
+                $argc = $tok['argc'];
+                if ($name !== 'abs' && $name !== 'min' && $name !== 'max') {
+                    return 'run-time error: undefined function "' . $name . '"';
+                }
+                if (count($stack) < $argc) {
+                    return 'run-time error: too few parameters for function "' . $name . '" (' . $argc . ' -> ' . count($stack) . ')';
+                }
+                $args = array();
+                for ($k = 0; $k < $argc; $k++) {
+                    array_unshift($args, array_pop($stack));
+                }
+                if ($name === 'abs') {
+                    if ($argc !== 1) {
+                        return 'run-time error: too few parameters for function "abs" (1 -> ' . $argc . ')';
+                    }
+                    $stack[] = abs($args[0]);
+                } elseif ($name === 'min') {
+                    if ($argc < 1) {
+                        return 'run-time error: too few parameters for function "min" (1 -> 0)';
+                    }
+                    $stack[] = min($args);
+                } else {
+                    if ($argc < 1) {
+                        return 'run-time error: too few parameters for function "max" (1 -> 0)';
+                    }
+                    $stack[] = max($args);
+                }
+                continue;
+            }
+            $arity = $tok['arity'];
+            if (count($stack) < $arity) {
+                return 'run-time error: too few parameters for operator "' . $tok['sym'] . '" (' . $arity . ' -> ' . count($stack) . ')';
+            }
+            if ($arity === 1) {
+                $a = array_pop($stack);
+                switch ($tok['code']) {
+                    case 'u+': $stack[] = +$a; break;
+                    case 'u-': $stack[] = -$a; break;
+                    case 'u!': $stack[] = !$a; break;
+                }
+                continue;
+            }
+            $b = array_pop($stack);
+            $a = array_pop($stack);
+            switch ($tok['code']) {
+                case '+':  $stack[] = $a + $b; break;
+                case '-':  $stack[] = $a - $b; break;
+                case '*':  $stack[] = $a * $b; break;
+                case '/':
+                    if ((float) $b == 0.0) {
+                        return 'run-time error: division by zero';
+                    }
+                    $stack[] = $a / $b;
+                    break;
+                case '%':
+                    if ((float) $b == 0.0) {
+                        return 'run-time error: division by zero';
+                    }
+                    $stack[] = fmod((float) $a, (float) $b);
+                    break;
+                case '^':  $stack[] = pow($a, $b); break;
+                case '==': $stack[] = ($a == $b); break;
+                case '!=': $stack[] = ($a != $b); break;
+                case '<':  $stack[] = ($a < $b); break;
+                case '>':  $stack[] = ($a > $b); break;
+                case '<=': $stack[] = ($a <= $b); break;
+                case '>=': $stack[] = ($a >= $b); break;
+                case '&&': $stack[] = ($a && $b); break;
+                case '||': $stack[] = ($a || $b); break;
+            }
+        }
+        if (count($stack) === 0) {
+            return array(false, false);
+        }
+        if (count($stack) > 1) {
+            return 'run-time error: too many values in the stack';
+        }
+        return array($stack[0], true);
     }
 }

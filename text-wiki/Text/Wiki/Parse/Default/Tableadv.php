@@ -40,17 +40,18 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
     // The Wikitext safe-attribute allowlist, lower-case names only at this
     // block level; data- names are allowed. aria- names and align are dropped
     // on live (REFCORR3 C-R45-2, C-R45-3).
+    // REFCORR89 (#2297): live strips `headers` and `scope` on [[hcell]]/cells.
     private $safeAttrs = array(
         'accept', 'alt', 'autocapitalize', 'autoplay', 'background',
         'bgcolor', 'border', 'buffered', 'checked', 'cite', 'class', 'cols',
         'colspan', 'contenteditable', 'controls', 'coords', 'datetime',
         'decoding', 'default', 'dir', 'dirname', 'disabled', 'download',
-        'draggable', 'for', 'form', 'frameborder', 'headers', 'height',
+        'draggable', 'for', 'form', 'frameborder', 'height',
         'hidden', 'high', 'href', 'hreflang', 'id', 'inputmode', 'ismap',
         'itemprop', 'kind', 'label', 'lang', 'list', 'loop', 'low', 'max',
         'maxlength', 'min', 'minlength', 'multiple', 'muted', 'name',
         'optimum', 'pattern', 'placeholder', 'poster', 'preload', 'readonly',
-        'required', 'reversed', 'role', 'rows', 'rowspan', 'scope', 'selected',
+        'required', 'reversed', 'role', 'rows', 'rowspan', 'selected',
         'shape', 'size', 'sizes', 'span', 'spellcheck', 'src', 'srclang',
         'start', 'step', 'style', 'tabindex', 'target', 'title', 'translate',
         'type', 'usemap', 'value', 'width', 'wrap'

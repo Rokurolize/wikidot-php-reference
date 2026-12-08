@@ -23,6 +23,9 @@
  * @author Michal Frackowiak
  * 
  */
+require_once dirname(__FILE__) . '/Expr.php';
+require_once dirname(__FILE__) . '/Ifexpr.php';
+
 class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
 
 
@@ -122,106 +125,73 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
     }
 
     /**
-     * REFCORR15: resolve Wikidot's [[#if cond | true | false]] parser function
-     * before Comment, Div, Anchor, Url, and Paragraph rules run (while already
-     * after Code/Html/Raw tokenization).
+     * REFCORR89 (#2280 + I1-I4 live parity): resolve Wikidot's [[#if ...]],
+     * [[#ifexpr ...]], and [[#expr ...]] parser functions in a single
+     * non-recursive left-to-right pass before Comment, Div, Anchor, Url, and
+     * Paragraph rules run (while already after Code/Html/Raw tokenization).
      */
     private function evalHashIf()
     {
         $src = $this->wiki->source;
-        if (strpos($src, '[[#if') === false) {
+        if (stripos($src, '[[#if') === false && stripos($src, '[[#expr') === false) {
             return;
         }
-        for ($pass = 0; $pass < 64; $pass++) {
-            $n = strlen($src);
-            $out = '';
-            $lastCopied = 0;
-            $cursor = 0;
-            $changed = false;
-            while ($cursor < $n) {
-                $pos = strpos($src, '[[#if', $cursor);
-                if ($pos === false) {
-                    break;
-                }
-                if ($pos + 5 >= $n || ($src[$pos + 5] !== ' ' && $src[$pos + 5] !== "\t")) {
-                    $cursor = $pos + 5;
-                    continue;
-                }
-                $bodyStart = $pos + 6;
-                $closePos = strpos($src, ']]', $bodyStart);
-                if ($closePos === false) {
-                    break;
-                }
-                $interior = substr($src, $bodyStart, $closePos - $bodyStart);
-                // If an inner [[#if starts before ]], jump to it so innermost resolves first.
-                $innerIf = strpos($interior, '[[#if');
-                if ($innerIf !== false) {
-                    $cursor = $bodyStart + $innerIf;
-                    continue;
-                }
-                // Guard against unclosed or crossing [[...]] link brackets inside the body.
-                if (strpos($interior, '[[') !== false) {
-                    $cursor = $pos + 5;
-                    continue;
-                }
-                $intLen = strlen($interior);
-                $firstSep = null;
-                $secondSep = null;
-                $lastSep = null;
-                $sepCount = 0;
-                for ($k = 1; $k < $intLen - 1; $k++) {
-                    if ($interior[$k] === '|'
-                        && ($interior[$k - 1] === ' ' || $interior[$k - 1] === "\t")
-                        && ($interior[$k + 1] === ' ' || $interior[$k + 1] === "\t")) {
-                        if ($firstSep === null) {
-                            $firstSep = $k;
-                        } elseif ($secondSep === null) {
-                            $secondSep = $k;
-                        }
-                        $lastSep = $k;
-                        $sepCount++;
+        $unifiedExpr = method_exists('Text_Wiki_Parse_Ifexpr', 'evalBody');
+        $this->wiki->source = preg_replace_callback(
+            '/\[\[#(ifexpr|expr|if)([ \t])(.*?)\]\]/si',
+            function ($m) use ($unifiedExpr) {
+                $name = $m[1];
+                $lower = strtolower($name);
+                $interior = $m[3];
+                if ($lower === 'ifexpr') {
+                    if (!$unifiedExpr) {
+                        return $m[0];
                     }
+                    // Live Wikidot is case-sensitive: wrong-case #IFEXPR/#IfExpr
+                    // matches the parser-function dispatcher and renders empty.
+                    if ($name !== 'ifexpr') {
+                        return '';
+                    }
+                    return Text_Wiki_Parse_Ifexpr::evalBody($interior);
                 }
-                if ($sepCount === 0) {
+                if ($lower === 'expr') {
+                    if (!$unifiedExpr) {
+                        return $m[0];
+                    }
+                    if ($name !== 'expr') {
+                        return '';
+                    }
+                    return Text_Wiki_Parse_Expr::evaluate(rtrim($interior, " \t"));
+                }
+                // #if
+                if ($name !== 'if') {
+                    return $m[0];
+                }
+                $parts = preg_split('/[ \t]\|[ \t]/', $interior);
+                if (count($parts) === 1) {
                     $condTrim = trim($interior, " \t");
                     if ($condTrim === '' || $condTrim === '0' || $condTrim === '1'
                         || strpos($condTrim, '0|') === 0 || strpos($condTrim, '1|') === 0
                         || strpos($condTrim, '0 |') === 0 || strpos($condTrim, '1 |') === 0) {
-                        $replacement = '';
-                    } else {
-                        $cursor = $pos + 5;
-                        continue;
+                        return '';
                     }
-                } else {
-                    $condition = substr($interior, 0, $firstSep);
-                    $cLen = strlen($condition);
-                    $authored = ($cLen > 0 && ($condition[$cLen - 1] === ' ' || $condition[$cLen - 1] === "\t"))
-                        ? substr($condition, 0, -1)
-                        : $condition;
-                    $semantic = trim($condition, " \t");
-                    $truth = ($authored !== '' && $semantic !== '0'
-                        && $semantic !== 'null' && strcasecmp($semantic, 'false') !== 0);
-                    // REFCORR88 (#2218): terminate the true branch at the second
-                    // ` | ` separator rather than the last separator.
-                    $whenTrue = ($sepCount > 1)
-                        ? substr($interior, $firstSep + 1, $secondSep - $firstSep - 1)
-                        : substr($interior, $firstSep + 1);
-                    $whenFalse = ($sepCount > 1)
-                        ? substr($interior, $lastSep + 1)
-                        : '';
-                    $replacement = trim($truth ? $whenTrue : $whenFalse, ' ');
+                    return $m[0];
                 }
-                $out .= substr($src, $lastCopied, $pos - $lastCopied) . $replacement;
-                $lastCopied = $closePos + 2;
-                $cursor = $lastCopied;
-                $changed = true;
+                $condition = $parts[0];
+                $authored = $condition;
+                $semantic = trim($condition, " \t");
+                $truth = ($authored !== '' && $semantic !== '0'
+                    && $semantic !== 'null' && strcasecmp($semantic, 'false') !== 0);
+                // REFCORR88 (#2218) + REFCORR89 (#2280): true branch is parts[1],
+                // false branch is parts[2] (discarding trailing fields beyond the
+                // third ` | ` separator).
+                $whenTrue = isset($parts[1]) ? $parts[1] : '';
+                $whenFalse = isset($parts[2]) ? $parts[2] : '';
+                return trim($truth ? $whenTrue : $whenFalse, ' ');
             }
-            if (!$changed) {
-                break;
-            }
-            $src = $out . substr($src, $lastCopied);
-        }
-        $this->wiki->source = $src;
+            ,
+            $src
+        );
     }
 
     function process($matches)
