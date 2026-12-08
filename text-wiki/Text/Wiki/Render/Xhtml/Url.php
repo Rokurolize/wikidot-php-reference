@@ -69,7 +69,10 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         $pos = strrpos($href, '.');
         $ext = strtolower(substr($href, $pos + 1));
         $href0 = $href;
-        if ($type === 'inline') {
+        // REFCORR99 (#2633): live normalizes backslashes to forward slashes in
+        // both inline and described URLs ([http://...\... label] and
+        // [*http://...\... label]) while leaving inline link text raw.
+        if ($type === 'inline' || $type === 'descr') {
             $href = str_replace('\\', '/', $href);
         }
         // F-R2-68 correction (coordinator, 2026-11-20): live percent-encodes
