@@ -40,11 +40,30 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
         if (!$hasVal) {
             return '';
         }
+        if ($val === null) {
+            return '';
+        }
         if (is_bool($val)) {
             return $val ? 'true' : 'false';
         }
-        if (is_float($val) && is_infinite($val)) {
-            return $val > 0 ? 'INF' : '-INF';
+        if (is_float($val)) {
+            if (is_nan($val)) {
+                return 'NAN';
+            }
+            if (is_infinite($val)) {
+                return $val > 0 ? 'INF' : '-INF';
+            }
+            // REFCORR91 (#2342 j7-06, j7-12): normalize -0.0 to 0 and format
+            // floats with Wikidot's 12-significant-digit PHP precision.
+            if ($val == 0.0) {
+                return '0';
+            }
+            $prevPrec = ini_set('precision', '12');
+            $formatted = (string) $val;
+            if ($prevPrec !== false) {
+                ini_set('precision', $prevPrec);
+            }
+            return $formatted;
         }
         return (string) $val;
     }
@@ -194,7 +213,7 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
     {
         $output = array();
         $opStack = array();
-        $prevKind = null; // null, 'val', 'op', 'lparen', 'comma', 'func'
+        $prevKind = null; // null, 'val', 'rparen', 'op', 'lparen', 'comma', 'func'
         $count = count($tokens);
 
         for ($i = 0; $i < $count; $i++) {
@@ -203,22 +222,32 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
             $val = $tok[1];
 
             if ($kind === 'num') {
+                if ($prevKind === 'rparen') {
+                    // REFCORR91 (#2342 j7-17): implicit multiplication after `)` e.g. (2)3
+                    self::pushOp(self::opInfo('*', false), $opStack, $output);
+                }
                 $output[] = array('type' => 'num', 'val' => $val);
                 $prevKind = 'val';
                 continue;
             }
             if ($kind === 'const') {
+                if ($prevKind === 'rparen') {
+                    self::pushOp(self::opInfo('*', false), $opStack, $output);
+                }
                 $output[] = array('type' => 'const', 'name' => $val);
                 $prevKind = 'val';
                 continue;
             }
             if ($kind === 'func') {
+                if ($prevKind === 'rparen') {
+                    self::pushOp(self::opInfo('*', false), $opStack, $output);
+                }
                 $opStack[] = array('type' => 'func', 'name' => $val, 'argc' => 0);
                 $prevKind = 'func';
                 continue;
             }
             if ($val === '(') {
-                if ($prevKind === 'val') {
+                if ($prevKind === 'val' || $prevKind === 'rparen') {
                     // Implicit multiplication: 2(3), (2)(3)
                     self::pushOp(self::opInfo('*', false), $opStack, $output);
                 }
@@ -231,6 +260,10 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                 continue;
             }
             if ($val === ',') {
+                if ($prevKind === 'lparen' || $prevKind === 'comma') {
+                    // REFCORR91 (#2339): empty comma slot evaluates to 0.
+                    $output[] = array('type' => 'num', 'val' => 0.0);
+                }
                 $found = false;
                 while (count($opStack) > 0) {
                     $top = $opStack[count($opStack) - 1];
@@ -251,6 +284,10 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                 continue;
             }
             if ($val === ')') {
+                if ($prevKind === 'comma') {
+                    // REFCORR91 (#2339): trailing comma argument (e.g. min(1,)) supplies 0.
+                    $output[] = array('type' => 'num', 'val' => 0.0);
+                }
                 $found = false;
                 while (count($opStack) > 0) {
                     $top = $opStack[count($opStack) - 1];
@@ -267,7 +304,7 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                 if (count($opStack) > 0 && $opStack[count($opStack) - 1]['type'] === 'func') {
                     $output[] = array_pop($opStack);
                 }
-                $prevKind = 'val';
+                $prevKind = 'rparen';
                 continue;
             }
             $isUnary = ($val === '!')
@@ -306,6 +343,9 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                     $stack[] = true;
                 } elseif ($name === 'false') {
                     $stack[] = false;
+                } elseif ($name === 'null' || $name === 'NULL') {
+                    // REFCORR91 (#2342 j7-14, j7-15): null and NULL evaluate to null.
+                    $stack[] = null;
                 } elseif ($name === 'PI') {
                     $stack[] = M_PI;
                 } else {
@@ -319,27 +359,28 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                 if ($name !== 'abs' && $name !== 'min' && $name !== 'max') {
                     return 'run-time error: undefined function "' . $name . '"';
                 }
+                // REFCORR91 (#2339, #2342 j7-01, j7-04): exact live function
+                // arity (abs=1, min/max>=2) and wording (`arguments` with no
+                // space before `(expected -> got)`).
+                $minArity = ($name === 'abs') ? 1 : 2;
+                if ($argc < $minArity) {
+                    return 'run-time error: too few arguments for function "' . $name . '"(' . $minArity . ' -> ' . $argc . ')';
+                }
+                if ($name === 'abs' && $argc > 1) {
+                    return 'run-time error: too many arguments for function "abs"(1 -> ' . $argc . ')';
+                }
                 if (count($stack) < $argc) {
-                    return 'run-time error: too few parameters for function "' . $name . '" (' . $argc . ' -> ' . count($stack) . ')';
+                    return 'run-time error: too few arguments for function "' . $name . '"(' . $argc . ' -> ' . count($stack) . ')';
                 }
                 $args = array();
                 for ($k = 0; $k < $argc; $k++) {
                     array_unshift($args, array_pop($stack));
                 }
                 if ($name === 'abs') {
-                    if ($argc !== 1) {
-                        return 'run-time error: too few parameters for function "abs" (1 -> ' . $argc . ')';
-                    }
                     $stack[] = abs($args[0]);
                 } elseif ($name === 'min') {
-                    if ($argc < 1) {
-                        return 'run-time error: too few parameters for function "min" (1 -> 0)';
-                    }
                     $stack[] = min($args);
                 } else {
-                    if ($argc < 1) {
-                        return 'run-time error: too few parameters for function "max" (1 -> 0)';
-                    }
                     $stack[] = max($args);
                 }
                 continue;
@@ -353,7 +394,8 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                 switch ($tok['code']) {
                     case 'u+': $stack[] = +$a; break;
                     case 'u-': $stack[] = -$a; break;
-                    case 'u!': $stack[] = !$a; break;
+                    // REFCORR91 (#2342 j7-13): unary `!` returns 1/0 on live Wikidot.
+                    case 'u!': $stack[] = $a ? 0 : 1; break;
                 }
                 continue;
             }
@@ -370,10 +412,13 @@ class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
                     $stack[] = $a / $b;
                     break;
                 case '%':
-                    if ((float) $b == 0.0) {
-                        return 'run-time error: division by zero';
+                    // REFCORR91 (#2342 j7-09, j7-10): integer truncation modulo
+                    // and exact `rest-division by zero` diagnostic.
+                    $ib = (int) $b;
+                    if ($ib === 0) {
+                        return 'run-time error: rest-division by zero';
                     }
-                    $stack[] = fmod((float) $a, (float) $b);
+                    $stack[] = (int) $a % $ib;
                     break;
                 case '^':  $stack[] = pow($a, $b); break;
                 case '==': $stack[] = ($a == $b); break;

@@ -1,0 +1,27 @@
+{"id": "j7-20-if-bool-null-case", "output": "<p>F / T / F / T</p>"}
+{"id": "j7-05-expr-minmax-empty-comma", "output": "<p>run-time error: too few arguments for function &quot;min&quot;(2 -&gt; 0) | 0</p>"}
+{"id": "j7-01-expr-minmax-1arg", "output": "<p>run-time error: too few arguments for function &quot;min&quot;(2 -&gt; 1) / run-time error: too few arguments for function &quot;max&quot;(2 -&gt; 1)</p>"}
+{"id": "j7-04-expr-abs-arity-err", "output": "<p>run-time error: too few arguments for function &quot;abs&quot;(1 -&gt; 0) | run-time error: too many arguments for function &quot;abs&quot;(1 -&gt; 2)</p>"}
+{"id": "j7-06-expr-float-third", "output": "<p>0.333333333333</p>"}
+{"id": "j7-09-expr-neg-mod", "output": "<p>-1 | 1 | 1</p>"}
+{"id": "j7-10-expr-mod-zero", "output": "<p>run-time error: rest-division by zero</p>"}
+{"id": "j7-12-expr-neg-zero-pi", "output": "<p>0 | 3.14159265359</p>"}
+{"id": "j7-13-expr-bool-arith", "output": "<p>2 | true | true | 1</p>"}
+{"id": "j7-14-expr-null-const", "output": "<p>| true | 1</p>"}
+{"id": "j7-15-ifexpr-null", "output": "<p>NO / NO</p>"}
+{"id": "j7-17-expr-implicit-mul", "output": "<p>8 | 6 | 6</p>"}
+{"id": "blk-span-id-and-block-child", "output": "<p><span id=\"u-myspan\" class=\"sp-c\"><br /></span></p>\n<div style=\"text-align: center;\"><span id=\"u-myspan\" class=\"sp-c\"><br />\n<br /></span>\n<p><span id=\"u-myspan\" class=\"sp-c\">Centered in span</span></p>\n<p><span id=\"u-myspan\" class=\"sp-c\"></span></p>\n</div>\n<span id=\"u-myspan\" class=\"sp-c\"><br /></span>"}
+{"id": "j7-02-expr-minmax-3-4arg", "output": "<p>1 / 4</p>"}
+{"id": "j7-03-expr-nested-abs-min", "output": "<p>5</p>"}
+{"id": "j7-07-expr-float-small-sci", "output": "<p>1.0E-12 | run-time error: undefined constant &quot;e&quot;</p>"}
+{"id": "j7-08-expr-pow-large", "output": "<p>1.0E+20</p>"}
+{"id": "j7-11-expr-zero-pow-nan", "output": "<p>1 | NAN</p>"}
+{"id": "j7-16-ifexpr-nan-inf", "output": "<p>YES / YES</p>"}
+{"id": "j7-18-expr-unary-pow-cmp", "output": "<p>4 | false</p>"}
+{"id": "j7-19-if-zero-variants", "output": "<p>F / T / T / T</p>"}
+{"id": "blk-span-scored-multiline", "output": "<p>Start <span class=\"sc\">line A<br />\nline B</span> end.</p>"}
+{"id": "var-2338-if-upper-false-only", "output": "<p>YES</p>"}
+{"id": "var-2339-max-trailing-comma", "output": "<p>0</p>"}
+{"id": "var-2342-expr-bang-one", "output": "<p>0</p>"}
+{"id": "var-2342-expr-rparen-const", "output": "<p>6.28318530718</p>"}
+{"id": "var-2343-span-id-only-divalign", "output": "<p><span id=\"u-onlyid\"><br /></span></p>\n<div style=\"text-align: center;\"><span id=\"u-onlyid\"><br />\n<br /></span>\n<p><span id=\"u-onlyid\">X</span></p>\n<p><span id=\"u-onlyid\"></span></p>\n</div>\n<span id=\"u-onlyid\"><br /></span>"}
