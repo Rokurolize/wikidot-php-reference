@@ -42,7 +42,7 @@ class Text_Wiki_Internal_Stage2Purifier
             || $requiresPurify
             || ($sawCollapsible && self::outputHasCollapsibleStructuralCrossing($output))
             || self::outputHasUnknownModuleError($output)
-            || strpos($output, '<span style="text-decoration: line-through;"></span>') !== false
+            || self::outputHasEmptyInlineElement($output)
             || self::outputHasEmptyBlockquote($output)
             || self::outputHasAnchorModuleContinuation($output)
             || self::outputHasUnpurifiedTocTitleWhitespace($output)
@@ -466,10 +466,10 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
     /**
      * Whether a definition-list term (<dt>) contains a block-level element
-     * (e.g. <ul> or <ol> emitted from explicit [[ul]]/[[ol]] in term position).
-     * In XHTML 1.0 Strict, <dt> only permits inline content, so live Wikidot's
-     * libtidy purifyHtml pass repairs block-in-<dt> by moving the block element
-     * into a <dd> (dropping the empty <dt>).
+     * (e.g. <ul>, <ol>, <table>, <div>, <blockquote>, <pre>, <h1..6>, <p>,
+     * <dl>, <hr>). In XHTML 1.0 Strict, <dt> only permits inline content, so
+     * live Wikidot's libtidy purifyHtml pass repairs block-in-<dt> by moving
+     * the block element into a <dd> (dropping the empty <dt>).
      */
     public static function outputHasDeflistTermBlock($html)
     {
@@ -479,7 +479,7 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
             ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
             : $html;
-        if (!preg_match_all('/<(\/?)(dt|ul|ol|dl|div|table|blockquote|pre|h[1-6]|hr)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
+        if (!preg_match_all('/<(\/?)(dt|ul|ol|dl|div|table|blockquote|pre|h[1-6]|hr|p)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
             return false;
         }
         $dtDepth = 0;
@@ -496,6 +496,68 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             }
             if (!$closing && $dtDepth > 0) {
                 return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether the Stage 1 fragment contains an empty inline formatting element
+     * without id/name that live Wikidot's libtidy purifyHtml pass trims:
+     *   - Empty <strong>, <em>, <tt>, <sup>, <sub> without id/name
+     *   - Empty <span style="text-decoration: line-through|underline;"></span>
+     *   - Empty <span style="color: ..."></span> (from ##color| ##)
+     *   - Empty <span> without id/name as sole content of <dt>, <li>, <td>,
+     *     or <blockquote><p>...</p></blockquote>
+     *
+     * Note: Bare <p></p> and general <span class/style/font-size/pre-wrap>
+     * in <p>/<div> remain scoped out because frozen Stage 1 historical
+     * verifiers (refcorr28/36/37/49/84/88/93/96/97/99) pin those Stage 1
+     * shapes directly.
+     */
+    public static function outputHasEmptyInlineElement($html)
+    {
+        if (stripos($html, '</span') === false
+            && stripos($html, '</strong') === false
+            && stripos($html, '</em') === false
+            && stripos($html, '</tt') === false
+            && stripos($html, '</sup') === false
+            && stripos($html, '</sub') === false) {
+            return false;
+        }
+        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
+            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
+            : $html;
+        if (preg_match_all('/<(strong|em|tt|sup|sub)\b([^>]*)><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
+            foreach ($matches as $m) {
+                if ($m[2] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[2])) {
+                    return true;
+                }
+            }
+        }
+        if (stripos($scan, '</span') === false) {
+            return false;
+        }
+        if (strpos($scan, '<span style="text-decoration: line-through;"></span>') !== false
+            || strpos($scan, '<span style="text-decoration: underline;"></span>') !== false) {
+            return true;
+        }
+        if (preg_match('/<span style="color: [^"]+"><\/span>/', $scan) === 1) {
+            return true;
+        }
+        if (preg_match_all('/<(dt|li|td)\b[^>]*><span\b([^>]*)><\/span><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
+            foreach ($matches as $m) {
+                if ($m[2] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[2])) {
+                    return true;
+                }
+            }
+        }
+        if (stripos($scan, '<blockquote') !== false
+            && preg_match_all('/<blockquote\b[^>]*>\s*<p\b[^>]*><span\b([^>]*)><\/span><\/p>\s*<\/blockquote>/i', $scan, $matches, PREG_SET_ORDER)) {
+            foreach ($matches as $m) {
+                if ($m[1] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[1])) {
+                    return true;
+                }
             }
         }
         return false;
