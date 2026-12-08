@@ -1,0 +1,149 @@
+{
+  "provenance": {
+    "round": "REFCORR92",
+    "live_access_in_this_round": false,
+    "captured_batches": {
+      "k3": {
+        "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+        "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+        "page_id": 1470235714,
+        "revision_no": 0,
+        "revision_id": 1548875902,
+        "source_sha256": "09dea41c1ca3c4296046c5214ca70dbf3aa76d90f309afd408c838f016db6e12",
+        "page_content_sha256": "45ee99981e9a7802c714f41460e9a448c65c14abb1babf0f7e71dffe99631473"
+      }
+    }
+  },
+  "cases": {
+    "i2347-1-if-math": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if [[$x$]] | Y | N]]",
+      "source_sha256": "216e7012734633b9643c098295d02134a3782d38a6b3bb47432470b5ce340c50",
+      "live_html": "<p>| Y | N]]</p>",
+      "live_html_sha256": "f1ae2ac5819d7abbed2ee3a76ad4026434145f9d777cf884df3ed2aa1cddb041",
+      "match_mode": "exact"
+    },
+    "i2347-2-if-table": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if [[table]][[row]][[cell]]a|b[[/cell]][[/row]][[/table]] | Y | N]]",
+      "source_sha256": "32a84bd80bf8acb0d292d7b46cec70e51d56423087773c5dcd5d9dd05b58b008",
+      "live_html": "<p>[[row]][[cell]]a|b[<a href=\"/cell]][[/row]][[/table]]\">| Y | N</a>]</p>",
+      "live_html_sha256": "3c1c7d472e1f2c187149bbf03d2c14df174a223c83c896798240dde5acfddcbf",
+      "match_mode": "exact"
+    },
+    "i2347-3-if-collapsible": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if [[collapsible show=\"S\" hide=\"H\"]]a|b[[/collapsible]] | Y | N]]",
+      "source_sha256": "cfbea48b013d8c896f9c29438e0dd0cff7462bacc5f5dc6cf0c9140438d43e1d",
+      "live_html": "<p>a|b[<a href=\"/collapsible]]\">| Y | N</a>]</p>",
+      "live_html_sha256": "d5140136ca27f4467eb4fb5c3173aa76db2d55aa66f38559f20bba160186c965",
+      "match_mode": "exact"
+    },
+    "i2347-c1-if-unclosed-math": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if [[$x$]]",
+      "source_sha256": "f1de710f3842ce9ff565448fcaffa3dff607e8fa502a39404077eba3ae6f8031",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match_mode": "exact"
+    },
+    "i2348-2-expr-underscore-nl": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#expr _\n]]",
+      "source_sha256": "407b364b3898e50049f85aa7c994582c99e74bb3305f86486c76880eb3868fa6",
+      "live_html": "<p>run-time error: undefined constant &quot;_&quot;</p>",
+      "live_html_sha256": "334fa8a7a72fde611649d708ac9594ae8e9aaabc5b432731bd53d428c14f1c36",
+      "match_mode": "exact"
+    },
+    "i2344-1-if-code": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if 1 | [[code]]]][[/code]]",
+      "source_sha256": "a5667a85dbf54a8d8481ebdd7e4fb7cb944eedaf645190c055cceb25e2a1e664",
+      "live_html": "<p>[[code]][[/code]]</p>",
+      "live_html_sha256": "95753a202895952f36ae680313bf2392ec706ce3fecb2333eaccfce63f59d9ab",
+      "match_mode": "exact"
+    },
+    "i2345-c5-if-raw-cond": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if @@]]@@ | Y | N]]",
+      "source_sha256": "3eb37e9b3e31c60a2b7ad8728f9edd05ca4dcbf8660f59a33b441ca0d0de3583",
+      "live_html": "<p>Y</p>",
+      "live_html_sha256": "36a22a0b45468fbabfa63664a968c5bb9d0e958ca342173c9a93bf4453cfb18a",
+      "match_mode": "exact"
+    },
+    "i2346-1-ifexpr-1-fn": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#ifexpr 1 | [[footnote]] | X]]a[[/footnote]]",
+      "source_sha256": "af425e0530e6e1451f87fb3135e050f795630e39584d2201dff17973928e0f4b",
+      "live_html": "<p>[[footnote | X]]a[[/footnote]]</p>",
+      "live_html_sha256": "7fd550ce150a488b2907a2fc2b02753987cefd7fdb599139491350a7986c9ca3",
+      "match_mode": "exact"
+    },
+    "i2346-3-if-1-fn": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if 1 | [[footnote]] | X]]a[[/footnote]]",
+      "source_sha256": "3037ac1f1086746cea1a8add40c1712ff588a6b5dc9de2d5394a17021891f785",
+      "live_html": "<p>[[footnote | X]]a[[/footnote]]</p>",
+      "live_html_sha256": "7fd550ce150a488b2907a2fc2b02753987cefd7fdb599139491350a7986c9ca3",
+      "match_mode": "exact"
+    },
+    "i2346-c1-if-0-fn": {
+      "batch": "k3",
+      "url": "https://sandbox-for-codex.wikidot.com/ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page": "ftml-k3-ifexpr-edge-20261208-081641-09dea41c",
+      "page_id": 1470235714,
+      "revision_no": 0,
+      "revision_id": 1548875902,
+      "source": "[[#if 0 | [[footnote]] | X]]a[[/footnote]]",
+      "source_sha256": "2db8e590f0ca94b95dbfa6cd282ff8214365c7ffbdcce957c636797d0dac85e4",
+      "live_html": "<p>| X]]a[[/footnote]]</p>",
+      "live_html_sha256": "70577b28775b1eed41fa009507e65359775056d57958b0fb7ada9b6ca8c719bf",
+      "match_mode": "exact"
+    }
+  }
+}
