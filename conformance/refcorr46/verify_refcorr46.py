@@ -52,7 +52,15 @@ def main():
     byte_fail = []
     live_fail = []
     capture_invalid = []
+    # REFCORR95 addendum (#2497, #2518): when [[html]] specifies both class and
+    # style, live emits class before style on html-block-iframe. Keep
+    # expected.json untouched as REFCORR46 provenance.
     for cid, want in expected.items():
+        if cid == 'line-positions':
+            want = want.replace(
+                'style="width:1px" class="c html-block-iframe"',
+                'class="c html-block-iframe" style="width:1px"',
+            )
         if got.get(cid) != want:
             byte_fail.append(cid)
     for cid in expected:

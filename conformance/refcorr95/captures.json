@@ -1,0 +1,325 @@
+{
+  "provenance": {
+    "round": "REFCORR95",
+    "date": "2026-12-08",
+    "live_access_in_this_round": false,
+    "note": "Frozen saved-page captures from P1-P5 offline audit artifacts and prior conformance suites."
+  },
+  "cases": {
+    "i2495-ul-ol-p01": {
+      "issue": "Rokurolize/ftml#2495",
+      "pin": "muse-probe-refgaps-listblocks-p01",
+      "match_mode": "norm",
+      "source": "[[ul]]\n[[li]]Apple[[/li]]\n[[li]]Banana[[/li]]\n[[/ul]]\n[[ol]]\n[[li]]First[[/li]]\n[[li]]Second[[/li]]\n[[/ol]]",
+      "source_sha256": "0448dfc0c34497b2740c43efdf32217e6c38c02348ffe84bf8de2a435b484aa2",
+      "live_html": "<ul>\n<li>Apple</li>\n<li>Banana</li>\n</ul>\n<ol>\n<li>First</li>\n<li>Second</li>\n</ol>\n<br />",
+      "live_html_sha256": "d17e7e2d609dd82b72c94a2048c63853ed94b84316059991cfbca58de1c6ffb5"
+    },
+    "i2495-ul-ol-p08": {
+      "issue": "Rokurolize/ftml#2495",
+      "pin": "muse-probe-refgaps-listblocks-p08",
+      "match_mode": "norm",
+      "source": "[[ul]]\n* one\n* two\n[[/ul]]\n[[ol]]\n* bullet\n# num\n[[/ol]]",
+      "source_sha256": "907296c37cdfbd5d72f522008bf4dac701328f36b88f02fc0ba9c313ef036e37",
+      "live_html": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n</li>\n</ul>\n<ol>\n<li style=\"list-style: none; display: inline\">\n<ul>\n<li>bullet</li>\n</ul>\n<ol>\n<li>num</li>\n</ol>\n</li>\n</ol>\n<br />",
+      "live_html_sha256": "81bd0bc7f4dc16e8d8d01b0ff69c49c069fbb3a7b4c9852bab5b773c1b9bbd61"
+    },
+    "i2497-html-class-style": {
+      "issue": "Rokurolize/ftml#2497",
+      "pin": "ftml-l3-audit-20261208-101327-bd2b2ad2@rev1548876801::l3-26",
+      "match_mode": "norm",
+      "source": "[[HTML class=\"my-cls\" style=\"width:100%\" id=\"ignored\"]]\n<p>hi</p>\n[[/HTML]]\n[[html]]<b>inline</b>[[/html]] trailing",
+      "source_sha256": "d5c4eb482dc613dd6fbbe8726a96c82ce33eb71adadcf86499d84de1bcce0925",
+      "live_html": "<p><iframe src=\"/ftml-l3-audit-20261208-101327-bd2b2ad2/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-800641964482347472\" allowtransparency=\"true\" frameborder=\"0\" class=\"my-cls html-block-iframe\" style=\"width:100%\"></iframe></p>\n<p><iframe src=\"/ftml-l3-audit-20261208-101327-bd2b2ad2/html/4653d9123d39faed4843e2a3f87a9bcf54fc3852-6817658582028157131\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe> trailing</p>",
+      "live_html_sha256": "02aa362abae7ac44c99ee23755ffd79dbfab633d1c157363c680b1847ea529aa"
+    },
+    "i2499-ufffd-matrix": {
+      "issue": "Rokurolize/ftml#2499",
+      "pin": "devin-f2453-matrix-matrix@rev1548880351",
+      "match_mode": "norm",
+      "source": "A�@@a@@x�@@b@@R\n\nB�@@a@@�@@b@@R\n\nC�@@a@@ �@@b@@R\n\nD�@@a@@xx@@b@@R\n\nE�@@a@@�x@@b@@R\n\nF�@@a@@�@@b@@�@@c@@R\n\nG�@@a@@x�@@b@@y�@@c@@R",
+      "source_sha256": "a0b5eb83f662f9ae9227c05a6e5c2c6a0ae9965bdb863682c41262d8379c8c4e",
+      "live_html": "<p>A1x2R</p>\n<p>B3<span style=\"white-space: pre-wrap;\">b</span>R</p>\n<p>C5 6R</p>\n<p>D7xx<span style=\"white-space: pre-wrap;\">b</span>R</p>\n<p>E9x<span style=\"white-space: pre-wrap;\">b</span>R</p>\n<p>F11<span style=\"white-space: pre-wrap;\">b</span>13R</p>\n<p>G14x15y16R</p>\n\n",
+      "live_html_sha256": "76c3fc32cef827d30082d3ac58f5b4b8fc2a0dc20c967f4ee580de8c3aaffcf1"
+    },
+    "i2499-ufffd-angle": {
+      "issue": "Rokurolize/ftml#2499",
+      "pin": "devin-f2453-angle-angle@rev1548880459",
+      "match_mode": "norm",
+      "source": "H�@<h>@R\n\nI@<h>@�@<i>@R\n\nJ@@a@@�@<h>@R\n\nK@<h>@�@@a@@R",
+      "source_sha256": "b325584306dcc063ba0c58436325bfc4908ab90d321a3e6fba22dfa65307e10a",
+      "live_html": "<p>H1R</p>\n<p>I<span style=\"white-space: pre-wrap;\">h</span>3R</p>\n<p>J<span style=\"white-space: pre-wrap;\">a</span>4R</p>\n<p>K<span style=\"white-space: pre-wrap;\">h</span>7R</p>\n\n",
+      "live_html_sha256": "6b5397871c0de5faf9b3afb842f48015e161fd2812817880e840df9516507936"
+    },
+    "i2501-span-scored-div": {
+      "issue": "Rokurolize/ftml#2501",
+      "pin": "muse-probe-r2para-x-x2-03-scored-span-in-div",
+      "match_mode": "norm",
+      "source": "[[div]]\n[[span_]]100[[/span]]\n[[/div]]",
+      "source_sha256": "8d2ce346404802f208c236e6c01affce83d744a9aa0c33593c4657ebf8542d7a",
+      "live_html": "<p>[[div]]<span>100</span>[[/div]]</p>",
+      "live_html_sha256": "0895de174185009935c49e555ca3dcae9dfc2947fe130df9908af256ec75765e"
+    },
+    "i2501-span-scored-center": {
+      "issue": "Rokurolize/ftml#2501",
+      "pin": "muse-probe-r2para-x-x2-05-scored-span-then-heading",
+      "match_mode": "norm",
+      "source": "[[span_]]100[[/span]]\n= H =\ntext",
+      "source_sha256": "0e1e1e90adc7bf39059b5084f103afe6bf3180de3ce81990f92a04720f4b01d3",
+      "live_html": "<p><span>100</span>= H =<br />\ntext</p>",
+      "live_html_sha256": "e881d6b53f1639f2534ebba1f097be5a29f0090ebd1d281b61e1cd2678c68554"
+    },
+    "i2502-url-image-tail": {
+      "issue": "Rokurolize/ftml#2502",
+      "pin": "muse-probe-r2para-x-x14-image-caption-with-link",
+      "match_mode": "norm",
+      "source": "[[image http://example.com/a.png]]click [[http://example.com|here]][[/image]]",
+      "source_sha256": "890afd2aef23a787c51229cffcff85e2fd1cdddfa1662a0749d219a33a845ea8",
+      "live_html": "<img src=\"http://example.com/a.png\" alt=\"a.png\" class=\"image\" />click [[<a href=\"http://example.com|here]][[/image\">http://example.com|here]][[/image</a>]]",
+      "live_html_sha256": "6cdc16f9610a78fc082ded509a7777d3083f8d159042a1cab8636c0602f23b5c"
+    },
+    "i2503-li-final-table": {
+      "issue": "Rokurolize/ftml#2503",
+      "pin": "ftml-batch-verify-20261207-085209-9cffa812::2004-li-final-table",
+      "match_mode": "norm",
+      "source": "[[div class=\"case-2004-li-final-table\"]]\n[[ul]]\n[[li]]\n[[table]]\n[[row]]\n[[cell]]x[[/cell]]\n[[/row]]\n[[/table]]\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "0a68ba382a8f9faab5e610b4642f1e00627140fa7c21ddbfc2a4107f10d9a5f3",
+      "live_html": "<div class=\"case-2004-li-final-table\"><ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n</li>\n</ul></div>",
+      "live_html_sha256": "aa0ac60b158bc473c71ebc35bf1a4a8781ff1025706459a1e6b35e86fc393c84"
+    },
+    "i2504-bq-ul-prefix": {
+      "issue": "Rokurolize/ftml#2504",
+      "pin": "ftml-batch-verify-20261207-121524-68c93eaf::bq-ul-inline-item-prefix",
+      "match_mode": "norm",
+      "source": "> x\n> [[ul]]\n> [[li]]a[[/li]]\n> [[/ul]]",
+      "source_sha256": "53d8da7e6abc1e3f5a44d7a2ae0650546f9ce337d82925af733e34e819864639",
+      "live_html": "<blockquote>x<br />\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>",
+      "live_html_sha256": "676feab4390e90d84bdd6ec6aff7aae9fa9f50778dde2d208f3bbf41ed3fb623"
+    },
+    "i2504-bq-ul-nested": {
+      "issue": "Rokurolize/ftml#2504",
+      "pin": "ftml-batch-verify-20261207-121524-68c93eaf::bq-ul-inline-item-nested-quote",
+      "match_mode": "norm",
+      "source": ">> [[ul]]\n>> [[li]]a[[/li]]\n>> [[/ul]]",
+      "source_sha256": "3e49f2f89915b785bb076e6c9794df27f6c6aa90497c306ece7b9003e8e2d3ca",
+      "live_html": "<blockquote>\n<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>\n</blockquote>",
+      "live_html_sha256": "6e59618aaeef8cf60570e526792dbed309515e2f9b8e6c30d7781698b0b93978"
+    },
+    "i2505-strike-ul-s44": {
+      "issue": "Rokurolize/ftml#2505",
+      "pin": "muse-probe-r2in2-strike-s44",
+      "match_mode": "norm",
+      "source": "--\n[[ul]]\n[[li]]\nx\n[[/li]]\n[[li]]\ny--\n[[/li]]\n[[/ul]]",
+      "source_sha256": "bad2587858bd5f3bbfec2a003491e100387a877d40fcbf798cf485c8415806bd",
+      "live_html": "<span style=\"text-decoration: line-through;\"><br /></span>\n<ul>\n<li><span style=\"text-decoration: line-through;\">x<br /></span></li>\n<li><span style=\"text-decoration: line-through;\">y</span><br /></li>\n</ul>\n<br />",
+      "live_html_sha256": "f24c554037a2f20fe804e64b6fc746c8c816273cfeafb56429efee58bd4a9970"
+    },
+    "i2505-code-in-item": {
+      "issue": "Rokurolize/ftml#2505",
+      "pin": "harv2188-matrix-20261208-matrix::code-in-item",
+      "match_mode": "norm",
+      "source": "before [[ul]]\n[[li]]\n[[code]]\nx\n[[/code]]\n[[/li]]\n[[/ul]] after",
+      "source_sha256": "89cf2684ba015b3ea87217585d4c071eb4a53672f006e17f4cebd95a08c44515",
+      "live_html": "before\n<ul>\n<li>\n<div class=\"code\">\n<pre><code>x</code></pre></div>\n<br /></li>\n</ul>\nafter",
+      "live_html_sha256": "36d04004948e58c51daa377136e4d756dea4e0ae5c0a07d957fd302879eb8891"
+    },
+    "i2500-p02-cell-ul-prose": {
+      "issue": "Rokurolize/ftml#2500",
+      "pin": "p-wave-p2-crossnest-20261208-135222-0c0b95ab@rev1548881466::p02",
+      "match_mode": "norm",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nlead\n[[ul]]\n[[li]]item1[[/li]]\n[[/ul]]\ntail\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "82b59428a2fb5ba1ec226205c61ad67161c2ab54495fe5481dc520dcaa5cebbb",
+      "live_html": "<table>\n<tr>\n<td>lead<br />\n<ul>\n<li>item1</li>\n</ul>\ntail</td>\n</tr>\n</table>",
+      "live_html_sha256": "3b7d1b87acc871ba40e0c0093384ca2b17ce6ab7c4b39f113010b1b9c892e776"
+    },
+    "i2500-p03-li-tadv": {
+      "issue": "Rokurolize/ftml#2500",
+      "pin": "p-wave-p2-crossnest-20261208-135222-0c0b95ab@rev1548881466::p03",
+      "match_mode": "norm",
+      "source": "[[div class=\"case-p03\"]]\n[[ul]]\n[[li]]\n[[table]]\n[[row]]\n[[cell]]in-li[[/cell]]\n[[/row]]\n[[/table]]\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "b190180036920984ce7ce513f79f0e7c46268ba4fbc28e608697537f237280ae",
+      "live_html": "<div class=\"case-p03\"><ul>\n<li>\n<table>\n<tr>\n<td>in-li</td>\n</tr>\n</table>\n</li>\n</ul></div>",
+      "live_html_sha256": "c7e86124fd18b8b1278acaf3d435b4cb80dae1a46492e3ebc390d18581165ca6"
+    },
+    "i2500-p13-li-simple-table": {
+      "issue": "Rokurolize/ftml#2500",
+      "pin": "p-wave-p2-crossnest-20261208-135222-0c0b95ab@rev1548881466::p13",
+      "match_mode": "norm",
+      "source": "[[div class=\"case-p13\"]]\n[[ul]]\n[[li]]\n|| A || B ||\n|| C || D ||\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "32720c223000420b9d119ed90d74b3a07c066de459a7d6e6447ddf80429f686e",
+      "live_html": "<div class=\"case-p13\"><ul>\n<li>|| A || B ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n</li>\n</ul></div>",
+      "live_html_sha256": "1a1a8a1d9b7f12ebae9bbf93e880f57747bc9db872d6b2050b5d7b6fe2cb2ed9"
+    },
+    "i2500-p26-crossed-div-cells": {
+      "issue": "Rokurolize/ftml#2500",
+      "pin": "p-wave-p2-crossnest-20261208-135222-0c0b95ab@rev1548881466::p26",
+      "match_mode": "norm",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[div class=\"x\"]]\nA[[/cell]]\n[[cell]]B\n[[/div]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "71576eac51815ed8164b45fbb6d6042ae554b79e8b341679bc81dc598b922e30",
+      "live_html": "<table>\n<tr>\n<td>\n<div class=\"x\">\n<p>A</p>\n</div>\n</td>\n<td>\n<p>B</p>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "479c4ee42acdd444263235d6d75a68378fcb38352d5eb51128f6923957f1c370"
+    },
+    "i2493-bq-tadv-unprefixed": {
+      "issue": "Rokurolize/ftml#2493",
+      "pin": "p-wave-p2-crossnest-20261208-135222-0c0b95ab@rev1548881466::p10",
+      "match_mode": "bq_tadv_sub",
+      "source": "> [[table]]\n> [[row]]\n> [[cell]]A[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "0609cbbb6abe96789e3f916b2e2c8060619a5376db94b02473dddfabc2a689af",
+      "live_html": "<blockquote><br />\n<p>[[/row]]<br />\n[[/table]]</p>\n<div class=\"case-p11_simple_table_in_blockquote_nested\">\n<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>A</td>\n<td>B</td>\n</tr>\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>E</td>\n<td>F</td>\n</tr>\n</table>\n</blockquote>\n</blockquote>\n</div>\n<div class=\"case-p12_simple_table_adjacent_native_list\">\n<table class=\"wiki-content-table\">\n<tr>\n<td>A</td>\n<td>B</td>\n</tr>\n</table>\n<ul>\n<li>item1</li>\n<li>item2</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n</div>\n<div class=\"case-p13_simple_table_in_explicit_li\">\n<ul>\n<li>|| A || B ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n</li>\n</ul>\n</div>\n<div class=\"case-p14_simple_table_in_scored_div_prose\">\n<div>lead<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>A</td>\n<td>B</td>\n</tr>\n</table>\ntail</div>\n</div>\n<div class=\"case-p15_simple_table_in_divalign\">\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<td>A</td>\n<td>B</td>\n</tr>\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n</div>\n</div>\n<div class=\"case-p16_native_list_in_nested_blockquote\">\n<blockquote>\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n<ol>\n<li>c</li>\n</ol>\n<blockquote>\n<ul>\n<li>d</li>\n</ul>\n</blockquote>\n<ul>\n<li>e</li>\n</ul>\n</blockquote>\n</div>\n<div class=\"case-p17_explicit_list_in_blockquote_prefixed\">\n<blockquote>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<br /></blockquote>\n</div>\n<div class=\"case-p18_explicit_list_in_blockquote_unprefixed_close\">\n<ul>\n<li>one</li>\n</ul>\n</div>\n<div class=\"case-p19_blockquote_in_explicit_li\">\n<ul>\n<li>\n<blockquote>\n<p>q1</p>\n<blockquote>\n<p>q2</p>\n</blockquote>\n</blockquote>\n<p>after<br /></p>\n</li>\n</ul>\n</div>\n<div class=\"case-p20_native_list_adjacent_blockquote\">\n<ul>\n<li>item1</li>\n</ul>\n<blockquote>\n<p>quote1</p>\n</blockquote>\n<ul>\n<li>item2</li>\n</ul>\n</div>\n<div class=\"case-p21_div_in_tadv_cell_multipara\">\n<table>\n<tr>\n<td>\n<div class=\"inner\">\n<p>foo</p>\n<p>bar</p>\n</div>\n</td>\n</tr>\n</table>\n</div>\n<div class=\"case-p22_divalign_in_tadv_cell\">\n<table>\n<tr>\n<td>\n<div style=\"text-align: center;\">\n<p>centered</p>\n</div>\n</td>\n</tr>\n</table>\n</div>\n<div class=\"case-p23_tadv_in_divalign_prose\">\n<div style=\"text-align: center;\">\n<p>pre</p>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p>post</p>\n</div>\n</div>\n<div class=\"case-p24_div_and_scored_div_in_explicit_li\">\n<ul>\n<li>\n<div class=\"a\">\n<p>hello</p>\n</div>\n<br /></li>\n<li>\n<div class=\"b\">world</div>\n<br /></li>\n</ul>\n</div>\n<div class=\"case-p25_divalign_in_blockquote_list_table\">\n<blockquote>\n<div style=\"text-align: center;\">\n<ul>\n<li>item1</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>A</td>\n<td>B</td>\n</tr>\n</table>\n</div>\n</blockquote>\n</div>\n<div class=\"case-p26_crossed_div_across_tadv_cells\">\n<table>\n<tr>\n<td>\n<div class=\"x\">\n<p>A</p>\n</div>\n</td>\n<td>\n<p>B</p>\n</td>\n</tr>\n</table>\n</div>\n<div class=\"case-p27_inline_glued_tadv_in_div\">\n<div>\n<p>pre</p>\n<table>\n<tr>\n<td>mid</td>\n</tr>\n</table>\n<p>post</p>\n</div>\n</div>\n<div class=\"case-p28_ul_and_tadv_followed_by_div\">\n<ul>\n<li>a</li>\n</ul>\n<br />\n<div class=\"d\">\n<p>b</p>\n</div>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<div class=\"e\">\n<p>d</p>\n</div>\n</div>\n<div class=\"case-p29_crossed_div_divalign\">\n<div class=\"outer\">\n<div style=\"text-align: center;\">\n<p>inside</p>\n</div>\n</div>\n</div>\n<div class=\"case-p30_nested_tadv_with_bq_and_list_in_cell\">\n<table>\n<tr>\n<td>\n<blockquote>\n<p>q</p>\n</blockquote>\n[[table]]<br />\n[[row]]</td>\n<td>\n<p>inner</p>\n</td>\n</tr>\n</table>\n<ul>\n<li>li1</li>\n</ul>\n</div>\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>\n</blockquote>",
+      "live_html_sha256": "74cce39e226b812bfb8922158f5ef46264d6655fc3f7b635f2d980a1006940e5"
+    },
+    "i2498-nested-tadv-bq-list": {
+      "issue": "Rokurolize/ftml#2498",
+      "pin": "p-wave-p2-crossnest-20261208-135222-0c0b95ab@rev1548881466::p30",
+      "match_mode": "norm",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n> q\n[[table]]\n[[row]]\n[[cell]]inner[[/cell]]\n[[/row]]\n[[/table]]\n* li1\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "0fbcf453a7634708c27c95d1edd35d6409b841e0c35aed67127fb5cc8e8fbed5",
+      "live_html": "<table>\n<tr>\n<td>\n<blockquote>\n<p>q</p>\n</blockquote>\n[[table]]<br />\n[[row]]</td>\n<td>\n<p>inner</p>\n</td>\n</tr>\n</table>\n<ul>\n<li>li1</li>\n</ul>",
+      "live_html_sha256": "aeb07855e95ca492e041e982e90bfbb859a1dd4cf1c30749baa983d18d6fbf32"
+    },
+    "i2525-hash-if-wrong-case": {
+      "issue": "Rokurolize/ftml#2525",
+      "pin": "p3-parser-fn-audit-20261208-135303-82097556@rev1548881479::p3-13",
+      "match_mode": "norm",
+      "source": "A:[[#IF 1 | T | F]] B:[[#If 1 | T | F]] C:[[#IFEXPR 1 | T | F]] D:[[#IfExpr 1 | T | F]] E:[[#if\n1 | T | F]] F:[[#ifexpr\n1 | T | F]]",
+      "source_sha256": "4d98c4ef6eb3236a48a90f6099852b3563fc1f83aec2404e23a91c52d3521d69",
+      "live_html": "<p>A: B: C: D: E:[[#if<br />\n1 | T | F]] F:[[#ifexpr<br />\n1 | T | F]]</p>",
+      "live_html_sha256": "7d0ab8ab689436ac82b255aca8f9195997444fd720b3807c6d3433472377ae8b"
+    },
+    "i2526-expr-mod-sub1": {
+      "issue": "Rokurolize/ftml#2526",
+      "pin": "p3-parser-fn-audit-20261208-135303-82097556@rev1548881479::p3-04",
+      "match_mode": "norm",
+      "source": "A:[[#expr 2^3^2]] B:[[#expr (-1)^0.5]] C:[[#expr 10^400]] D:[[#expr -7 % 3]] E:[[#expr 7.9 % 2.9]] F:[[#expr 5 % 0.5]]",
+      "source_sha256": "8ba2bf9ecb4de9a8d967713f0ecf44aa77ec2b2759ad5516a123e3efbdf5f36c",
+      "live_html": "<p>A:512&#160;B:NAN C:INF D:-1&#160;E:1&#160;F:false</p>",
+      "live_html_sha256": "c6916d7a092ad724b4ac0a9817caeb0dac6978070aca435c5a07b593e715c1fb"
+    },
+    "i2527-expr-misplaced-comma": {
+      "issue": "Rokurolize/ftml#2527",
+      "pin": "p3-parser-fn-audit-20261208-135303-82097556@rev1548881479::p3-08",
+      "match_mode": "norm",
+      "source": "A:[[#expr min(5, 2, 8, -1)]] B:[[#expr max(1, 2, 3)]] C:[[#expr min()]] D:[[#expr abs()]] E:[[#expr abs(1, 2)]] F:[[#expr (1, 2)]] G:[[#expr ,1]]",
+      "source_sha256": "5df7cc04ca8c2864a8c6fbbb9173301e4669eb73777be3b6330ef817f25777d3",
+      "live_html": "<p>A:-1&#160;B:3&#160;C:run-time error: too few arguments for function &quot;min&quot;(2 -&gt; 0) D:run-time error: too few arguments for function &quot;abs&quot;(1 -&gt; 0) E:run-time error: too many arguments for function &quot;abs&quot;(1 -&gt; 2) F:run-time error: too many values in the stack G:parser error: missing token `(` or misplaced token `,`</p>",
+      "live_html_sha256": "90a6a7f140841917e9572473d257d6e44121027b3178ac286e7757ded56b2192"
+    },
+    "i2528-if-tab-zero": {
+      "issue": "Rokurolize/ftml#2528",
+      "pin": "p3-parser-fn-audit-20261208-135303-82097556@rev1548881479::p3-11",
+      "match_mode": "norm",
+      "source": "A:[[#if  | T | F]] B:[[#if 0.0 | T | F]] C:[[#if -0 | T | F]] D:[[#if 00 | T | F]] E:[[#if False | T | F]] F:[[#if Null | T | F]] G:[[#if \t0\t | T | F]] H:[[#if \n | T | F]]",
+      "source_sha256": "c23c59abbe5ec61e0d5b5263134009e811ce8713b484f916f3e86bc9bc32f523",
+      "live_html": "<p>A:F B:T C:T D:T E:T F:T G:T H:T</p>",
+      "live_html_sha256": "791f52166cae2c46ba15128276bc745b366099316ce22433e2839d9c7fc6b74d"
+    },
+    "i2512-url-descr-ws": {
+      "issue": "Rokurolize/ftml#2512",
+      "pin": "p4-link-typo-audit-20261208-135258-e80dd7fb@rev1548881473::u04",
+      "match_mode": "norm",
+      "source": "[https://example.com/a  two-spaces] [https://example.com/a\ttab] [https://example.com/pic.png my pic]",
+      "source_sha256": "243a42cf87abeee60c9d86fb3c97a74bf0d81e5dff7456eeab7854170f0047b8",
+      "live_html": "<p><a href=\"https://example.com/a\">two-spaces</a> <a href=\"https://example.com/a\">tab</a> <a href=\"https://example.com/pic.png\">my pic</a></p>",
+      "live_html_sha256": "9defae4adc682bb577bf48b57cfe803a50596da4d47f5aa3526fbb42d63f7edc"
+    },
+    "i2519-anchor-spaced-trail": {
+      "issue": "Rokurolize/ftml#2519",
+      "pin": "p4-link-typo-audit-20261208-135258-e80dd7fb@rev1548881473::a02",
+      "match_mode": "norm",
+      "source": "[[# invalid name!]] [[#  spaced  ]] [[# ]]",
+      "source_sha256": "d5b46ca638d981b2d91c9cbc0998df1a707c1c97bfe98542d1e16a070c53b710",
+      "live_html": "<p>[<a href=\"javascript:;\">invalid name!</a>] [ <a href=\"javascript:;\">spaced</a> ] [[# ]]</p>",
+      "live_html_sha256": "cbe6d9657ad21a4bbf6ce73e6b7738073178c0f418bb131abdee70ff1d2383d0"
+    },
+    "i2516-math-raw": {
+      "issue": "Rokurolize/ftml#2516",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p19",
+      "match_mode": "math_empty",
+      "source": "[[math]]\nx + @@y@@\n[[/math]]",
+      "source_sha256": "e2fd5635e1f3dc135016d8df9bddcabae73e64a74bb3fe94f29a33e9774634e7",
+      "live_html": "<span class=\"equation-number\">(4)</span>\n<div class=\"math-equation\" id=\"equation-139622-4\"></div>",
+      "live_html_sha256": "7b8005ab630c15eec78144ae516a797397644dd96e601e13d4571e48167e69f5"
+    },
+    "i2516-math-rawold": {
+      "issue": "Rokurolize/ftml#2516",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p20",
+      "match_mode": "math_empty",
+      "source": "[[math]]\nx + ``y``\n[[/math]]",
+      "source_sha256": "3159bc933708cee0ef3506bfb31b08f38ac2d41d7eb3cad410733fa5e730bd81",
+      "live_html": "<span class=\"equation-number\">(5)</span>\n<div class=\"math-equation\" id=\"equation-139622-5\"></div>",
+      "live_html_sha256": "f39c3db9a53483a342092efbffa87229f9e9d9f333a6dda6c9a2c53e797ff159"
+    },
+    "i2518-html-style-class-apos": {
+      "issue": "Rokurolize/ftml#2518",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p06",
+      "match_mode": "norm",
+      "source": "[[html class=\"a   b\" style=\"color: red; content: 'x & y'\"]]\n<p>hi</p>\n[[/html]]",
+      "source_sha256": "584f9c4def66c0c26cf8334214de037abafdc9e307ca4b1cc6508860a0770d3e",
+      "live_html": "<p><iframe src=\"/p5-opaque-audit-20261208-135353-b3e40dfd/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-3547998662132394988\" allowtransparency=\"true\" frameborder=\"0\" class=\"a b html-block-iframe\" style=\"color: red; content: 'x &amp; y'\"></iframe></p>",
+      "live_html_sha256": "b1c33f912ed931c883fd75b1bad695c8c672c8c1b6d548c958903c0133d59765"
+    },
+    "i2518-html-nested-raw": {
+      "issue": "Rokurolize/ftml#2518",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p07",
+      "match_mode": "norm",
+      "source": "[[html]]\n<p>@@raw@@</p>\n[[/html]]",
+      "source_sha256": "3b0b5ca23980fa454d012b7dc0f1d962fa24999d43ef1d34c7165a445cfa8634",
+      "live_html": "<p><iframe src=\"/p5-opaque-audit-20261208-135353-b3e40dfd/html/43058c15e55f55b21e524e7a282ff3ec4e841599-1371143437727914940\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>",
+      "live_html_sha256": "88f33525f0ff2d21ac527aa3b632879e44b9d264b0018e727cf5df23e4ec07e5"
+    },
+    "i2518-html-nested-rawold": {
+      "issue": "Rokurolize/ftml#2518",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p08",
+      "match_mode": "norm",
+      "source": "[[html]]\n<p>``x``</p>\n[[/html]]",
+      "source_sha256": "ce2131826db0126783301ab35b67ef166b76e60e9716ae3cd30b4b9aca7ccc1f",
+      "live_html": "<p><iframe src=\"/p5-opaque-audit-20261208-135353-b3e40dfd/html/0c81b727e8c295ff07142460454013f64accad45-1814272790911033079\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>",
+      "live_html_sha256": "5b7516ce6e0aa86c0aa3b214b5135eeb76dfc5caaab399082aa1ff2ea147503f"
+    },
+    "i2520-mathinline-rawold": {
+      "issue": "Rokurolize/ftml#2520",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p23",
+      "match_mode": "norm",
+      "source": "[[$ a + ``b`` $]]",
+      "source_sha256": "8dd8abe83a3afb9640cafcffe69e6230076522b77d5a8947dfb0a0e57996f3d2",
+      "live_html": "<p><span class=\"math-inline\">$$</span></p>",
+      "live_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+    },
+    "i2521-code-hl-apos": {
+      "issue": "Rokurolize/ftml#2521",
+      "pin": "p5-opaque-audit-20261208-135353-b3e40dfd@rev1548881482::p03",
+      "match_mode": "norm",
+      "source": "[[code type=\"HTML\"]]\n<div>&amp; 'a' \"b\"</div>\n[[/code]]",
+      "source_sha256": "c0dd206d1c14ec006efa72a5409a55dacc401a35aaea73d214afb6afb408bd2c",
+      "live_html": "<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-brackets\">&lt;</span><span class=\"hl-reserved\">div</span><span class=\"hl-brackets\">&gt;</span><span class=\"hl-special\">&amp;amp;</span><span class=\"hl-code\"> 'a' &quot;b&quot;</span><span class=\"hl-brackets\">&lt;/</span><span class=\"hl-reserved\">div</span><span class=\"hl-brackets\">&gt;</span></pre></div>\n</div>",
+      "live_html_sha256": "15b4d0464beb3d3eaef17079d80e82e86cbe7344498d4930e4b0806d7594f89a"
+    },
+    "ctrl-html-style-only": {
+      "issue": "Rokurolize/ftml#2462",
+      "pin": "n10-en-triage-20261208-120156-5cf1a104::i2462",
+      "match_mode": "norm",
+      "source": "[[html style=\"width: 600px;\n  opacity: 90%;\"]]\n<p>hi</p>\n[[/html]]",
+      "source_sha256": "543efe10654636d72df5be772167dde01a1b8b16121c6a704267e5d68f96ecda",
+      "live_html": "<p><iframe src=\"/n10-en-triage-20261208-120156-5cf1a104/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-9380749451152130442\" allowtransparency=\"true\" frameborder=\"0\" style=\"width: 600px; opacity: 90%;\" class=\"html-block-iframe\"></iframe></p>",
+      "live_html_sha256": "8d23a20cddced8556ecfaef0eef2ab15433a87ebc1f76376944be602b96917bc"
+    },
+    "ctrl-inline-ul-prose-eof": {
+      "issue": "Rokurolize/ftml#2456",
+      "pin": "refcorr94::i2456-inline-ul-prose-eof",
+      "match_mode": "norm",
+      "source": "before [[ul]][[li]]a[[/li]][[/ul]]",
+      "source_sha256": "4067f8e6e039ec8f75b66b413c951b46ad24530c91deb4cc06235416e16a6f99",
+      "live_html": "<p>before</p>\n<ul>\n<li>a</li>\n</ul>",
+      "live_html_sha256": "9b5e30f43dd16929f8c3fd0f288c440e2258739d478ff3046936deb0cadbd1e1"
+    },
+    "ctrl-expr-mod-zero": {
+      "issue": "Rokurolize/ftml#2526",
+      "pin": "refcorr91::j7-09",
+      "match_mode": "norm",
+      "source": "[[#expr 5 % 0]]",
+      "source_sha256": "413131a9f13951c07b81878798a880c0d7a4dd8342ad6c2e7447a45f023c7329",
+      "live_html": "<p>run-time error: rest-division by zero</p>",
+      "live_html_sha256": "ae9092530589f3c1426b578c56840d2399bb4247f66bb3d219d499b2491d1772"
+    }
+  }
+}

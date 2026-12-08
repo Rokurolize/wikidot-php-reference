@@ -101,10 +101,20 @@ class Text_Wiki_Render_Xhtml_Html extends Text_Wiki_Render {
             'allowtransparency="true"',
             'frameborder="0"'
         );
-        if (!empty($options['style'])) {
-            $parts[] = 'style="' . htmlspecialchars($options['style'], ENT_COMPAT, 'UTF-8') . '"';
+        // REFCORR95 (#2497, #2518): when class is authored, live emits
+        // class="... html-block-iframe" before style; when only style is
+        // authored, live emits style before default class="html-block-iframe".
+        if (!empty($options['class'])) {
+            $parts[] = 'class="' . htmlspecialchars($class, ENT_COMPAT, 'UTF-8') . '"';
+            if (!empty($options['style'])) {
+                $parts[] = 'style="' . htmlspecialchars($options['style'], ENT_COMPAT, 'UTF-8') . '"';
+            }
+        } else {
+            if (!empty($options['style'])) {
+                $parts[] = 'style="' . htmlspecialchars($options['style'], ENT_COMPAT, 'UTF-8') . '"';
+            }
+            $parts[] = 'class="' . htmlspecialchars($class, ENT_COMPAT, 'UTF-8') . '"';
         }
-        $parts[] = 'class="' . htmlspecialchars($class, ENT_COMPAT, 'UTF-8') . '"';
         return '<iframe ' . implode(' ', $parts) . '></iframe>';
     }
 }

@@ -37,6 +37,12 @@ class Text_Wiki_Render_Xhtml_Math extends Text_Wiki_Render {
     
     function token($options) {
         $content = $this->_joinMathSource($options['content']);
+        if (!empty($options['suppressed'])) {
+            $idPrefix = $this->getConf("id_prefix");
+            $equationNumberLabel = '<span class="equation-number">(' . $options['id'] . ')</span>';
+            $out = '<div class="math-equation" id="equation-' . $idPrefix . $options['id'] . '"></div>';
+            return $equationNumberLabel . "\n" . $out;
+        }
         $type = (string) $options['type'];
         $resolved = $this->_resolveEnvironment($type, $content);
         if ($resolved[0] === false) {

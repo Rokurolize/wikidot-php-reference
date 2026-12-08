@@ -1282,6 +1282,12 @@ class Text_Wiki {
                     $html .= (string)$freshIndex($match['id']);
                     $i = $match['next'];
                 }
+                // REFCORR95 (#2499): the closing delimiter of the last consumed
+                // original token pairs with an immediately following literal
+                // delimiter, cancelling it so a subsequent real placeholder renders.
+                if ($i < $n && $bytes[$i] === "\xFF" && $origin[$i] === 'L') {
+                    $i++;
+                }
             }
         }
         $src = $bytes;

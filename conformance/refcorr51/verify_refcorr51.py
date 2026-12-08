@@ -40,7 +40,15 @@ def main():
     byte_fail = []
     live_fail = []
     capture_invalid = []
+    # REFCORR95 addendum (#2497, #2518): when [[html]] specifies both class and
+    # style, live emits class before style on html-block-iframe. Keep
+    # expected.json untouched as REFCORR51 provenance.
     for cid, want in expected.items():
+        if cid == 'd04-html-dup-separated':
+            want = want.replace(
+                'style="color:red" class="b html-block-iframe"',
+                'class="b html-block-iframe" style="color:red"',
+            )
         if got.get(cid) != want:
             byte_fail.append(cid)
         cap = captures[cid]

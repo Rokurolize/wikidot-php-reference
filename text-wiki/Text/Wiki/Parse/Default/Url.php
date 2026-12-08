@@ -230,7 +230,9 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         // swallowing it into the href. This does not touch pipe handling.
         $url = $matches[3];
         $trailing = isset($matches[6]) ? $matches[6] : '';
-        $math = strpos($url, '[[');
+        // REFCORR95 (#2502): C4 stops a bare URL at an inline-math opener (`[[$`),
+        // not at an arbitrary `[[` such as `[[/image]]`.
+        $math = strpos($url, '[[$');
         if ($math !== false) {
             // A pipe immediately before the opener belongs to the label
             // surface, not the target, when the opener follows it.
@@ -303,10 +305,16 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
             return $matches[0];
         }
         // set options
+        // REFCORR95 (#2512): live Wikidot strips leading spaces/tabs before the
+        // described URL label text (`[https://example.com/a  two-spaces]`).
+        $label = ltrim($matches[3], " \t");
+        if ($label === '') {
+            $label = $matches[3];
+        }
         $options = array(
             'type' => 'descr',
             'href' => $matches[2],
-            'text' => $matches[3]
+            'text' => $label
         );
         
         if($matches[1] == '*'){

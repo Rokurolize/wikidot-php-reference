@@ -155,7 +155,8 @@ class Text_Highlighter_Renderer_Html extends Text_Highlighter_Renderer
     function acceptToken($class, $content)
     {
         $theClass = $this->_getFullClassName($class);
-        $content = htmlspecialchars($content);
+        // REFCORR95 (#2521): keep single quotes literal (PHP 5/live ENT_COMPAT).
+        $content = htmlspecialchars($content, ENT_COMPAT, 'UTF-8');
         if (!$this->_output || $class != $this->_lastClass) {
             $tag = '';
             if ($this->_output) {

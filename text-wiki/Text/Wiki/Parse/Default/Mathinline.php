@@ -45,7 +45,8 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     // Embed, and Table tokens inside [[$ ... $]] suppress the whole formula to
     // "$$" just like the existing suppressRules set, and a Footnote token
     // swallowed by a suppressed formula leaves no footnote footer behind.
-    public static $suppressRules = array('Freelink', 'Raw', 'Newline', 'Image', 'Date', 'Break', 'Anchor', 'Equationreference', 'Bibcite', 'User', 'Button', 'Footnote', 'Span', 'Size', 'Iframe', 'File', 'Embed', 'Table');
+    // REFCORR95 (#2520): Rawold (``...``) also suppresses inline math to "$$".
+    public static $suppressRules = array('Freelink', 'Raw', 'Rawold', 'Newline', 'Image', 'Date', 'Break', 'Anchor', 'Equationreference', 'Bibcite', 'User', 'Button', 'Footnote', 'Span', 'Size', 'Iframe', 'File', 'Embed', 'Table');
 
     protected $swallowedFootnotes = array();
 

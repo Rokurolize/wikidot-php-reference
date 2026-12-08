@@ -162,7 +162,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
             if (preg_match('/^(.*?)([ \t]+)$/s', $trimmed, $tm)) {
                 $trimmed = $tm[1];
-                $trailWs = $tm[2];
+                // REFCORR95 (#2519): live collapses hoisted trailing space runs
+                // on invalid named anchors (`[[#  spaced  ]]`) to a single space.
+                $trailWs = ' ';
             }
 
             $tok = $this->wiki->addToken($this->rule, array(

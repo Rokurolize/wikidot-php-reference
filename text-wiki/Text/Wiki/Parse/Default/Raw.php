@@ -27,6 +27,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     function parse()
     {
         $this->wiki->vars['rawCancelOwners'] = array();
+        $startTokCount = count($this->wiki->tokens);
         $src = $this->wiki->source;
         $n = strlen($src);
         $out = '';
@@ -297,6 +298,60 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 }
             }
             $i = $k;
+        }
+        // REFCORR95 (#2499): live allocates @<...>@ raw tokens before @@...@@
+        // raw tokens; renumber when both kinds occur while keeping single-pass
+        // left-to-right precedence intact.
+        $endTokCount = count($this->wiki->tokens);
+        $angleIds = array();
+        $plainIds = array();
+        for ($tid = $startTokCount; $tid < $endTokCount; $tid++) {
+            if (!isset($this->wiki->tokens[$tid]) || $this->wiki->tokens[$tid][0] !== $this->rule) {
+                continue;
+            }
+            if (!empty($this->wiki->tokens[$tid][1]['angle'])) {
+                $angleIds[] = $tid;
+            } else {
+                $plainIds[] = $tid;
+            }
+        }
+        if (!empty($angleIds) && !empty($plainIds)) {
+            $allOld = array_merge($angleIds, $plainIds);
+            $sortedSlots = $allOld;
+            sort($sortedSlots, SORT_NUMERIC);
+            $oldToNew = array();
+            $origTokens = array();
+            $origSources = array();
+            $origCancel = $this->wiki->vars['rawCancelOwners'];
+            foreach ($allOld as $idx => $oldId) {
+                $newId = $sortedSlots[$idx];
+                $oldToNew[$oldId] = $newId;
+                $origTokens[$oldId] = $this->wiki->tokens[$oldId];
+                if (isset($this->wiki->tokenSource[$oldId])) {
+                    $origSources[$oldId] = $this->wiki->tokenSource[$oldId];
+                }
+            }
+            $newCancel = array();
+            foreach ($oldToNew as $oldId => $newId) {
+                $this->wiki->tokens[$newId] = $origTokens[$oldId];
+                if (isset($origSources[$oldId])) {
+                    $this->wiki->tokenSource[$newId] = $origSources[$oldId];
+                } else {
+                    unset($this->wiki->tokenSource[$newId]);
+                }
+                if (!empty($origCancel[$oldId])) {
+                    $newCancel[$newId] = true;
+                }
+            }
+            $this->wiki->vars['rawCancelOwners'] = $newCancel;
+            $d = preg_quote($this->wiki->delim, '/');
+            $out = preg_replace_callback('/' . $d . '(\d+)' . $d . '/', function ($m) use ($oldToNew) {
+                $oid = (int)$m[1];
+                if (isset($oldToNew[$oid])) {
+                    return $this->wiki->delim . $oldToNew[$oid] . $this->wiki->delim;
+                }
+                return $m[0];
+            }, $out);
         }
         $this->wiki->source = $out;
     }
