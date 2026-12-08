@@ -183,13 +183,16 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         } elseif ($isAbsPath) {
             // REFCORR85: live preserves case on leading-slash absolute targets
             // even when colon-bearing (e.g. [[[/Old:Page]]] -> href="/Old:Page").
+            // REFCORR94 (#2450): collapse consecutive spaces in href to a single %20.
             $url = (strpos($trimmed, ' ') !== false)
-                ? str_replace(' ', '%20', $trimmed)
+                ? preg_replace('/ +/', '%20', $trimmed)
                 : $trimmed;
         }
         if ($url !== null) {
             if ($labelRaw === '') {
-                $text = $isAbsPath ? $trimmed : $url;
+                // REFCORR94 (#2449): preserve the trailing slash before /#/ in
+                // unlabeled hash-router URL anchor text (matching $textRaw).
+                $text = ($isAbsPath ? $trimmed : $url) . ($extra !== '' ? '/' : '');
             } else {
                 $text = substr($labelRaw, 1);
             }
@@ -202,7 +205,7 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
                 'text' => $text,
                 'anchor' => $anchor,
                 'extra' => ($extra !== '' ? '/' . $extra : ''),
-                'url' => str_replace(' ', '%20', $url),
+                'url' => preg_replace('/ +/', '%20', $url),
                 'textFromTitle' => $emptyPipe ? true : null,
             );
             // Only a starred URL adds the target option, so the pinned
@@ -232,8 +235,9 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
             $slugSource = freelink_transliterate($slugSource);
         }
         $page = WDStringUtils::toUnixName($slugSource);
+        // REFCORR94 (#2451): 60-char unixName truncation also strips a trailing colon.
         if (strlen($page) > 60) {
-            $page = rtrim(substr($page, 0, 60), '-');
+            $page = rtrim(substr($page, 0, 60), '-:');
         }
 
         if ($labelRaw === '') {

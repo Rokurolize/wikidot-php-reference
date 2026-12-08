@@ -100,6 +100,34 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $this->isolateAdvancedTableBoundaries();
         $this->tokenizeScoredSpans();
         parent::parse();
+        $this->collapseInlineListLeadSeparators();
+    }
+
+    /**
+     * REFCORR94 (#2454): List.php injects a synthetic `\n\n` after a
+     * prose line preceding an explicit [[ul]]/[[ol]] so Paragraph wraps the
+     * lead line in <p>...</p>. Once Paragraph finishes, replace that synthetic
+     * `\n\n` with an explicit_raw_nl token so downstream inline rules
+     * (Underline `__`, Strikethrough `--`) can pair across the list.
+     */
+    protected function collapseInlineListLeadSeparators() {
+        $delim = $this->wiki->delim;
+        $d = preg_quote($delim, '/');
+        $pattern = '/(' . $d . '(\d+)' . $d . ')(' . $d . '(\d+)' . $d . ')\n\n(?=' . $d . '(\d+)' . $d . ')/';
+        $self = $this;
+        $this->wiki->source = preg_replace_callback($pattern, function ($m) use ($self) {
+            $brTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
+            $pEndTok = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
+            $listTok = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
+            if ($brTok !== null && $brTok[0] === 'List' && !empty($brTok[1]['inline_list_lead'])
+                && $pEndTok !== null && $pEndTok[0] === 'Paragraph'
+                && isset($pEndTok[1]['type']) && $pEndTok[1]['type'] === 'end'
+                && $listTok !== null && $listTok[0] === 'List'
+                && isset($listTok[1]['type']) && $listTok[1]['type'] === 'explicit_list_start') {
+                return $m[1] . $m[3];
+            }
+            return $m[0];
+        }, $this->wiki->source);
     }
 
     /**
@@ -548,6 +576,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     // prose run) opens no span and does not qualify.
                     if (!$seenBlock) {
                         $firstBlockRule = strtolower($tok[0]);
+                        // REFCORR94 (#2456): inline prose before an explicit [[ul]]/[[ol]]
+                        // (e.g. `before [[ul]][[li]]a[[/li]][[/ul]]`) wraps in <p>before</p>
+                        // on live Wikidot rather than staying bare.
+                        if ($firstBlockRule === 'list' && $type === 'explicit_list_start') {
+                            return false;
+                        }
                     }
                     $seenBlock = true;
                 } elseif ($type === 'end' || substr($type, -4) === '_end') {

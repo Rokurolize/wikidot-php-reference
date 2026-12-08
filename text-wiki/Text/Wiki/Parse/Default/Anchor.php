@@ -228,9 +228,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $attrs = $this->buildAnchorAttrs($attrStr);
             $bodyStartIsSourceLineStart = false;
 
-            // REFCORR85: pair nested [[a...]] openers left-to-right only when
-            // matching [[/a]] closers exist after the first [[/a]]; unclosed
-            // inner openers stay literal inside the enclosing <a>.
+            // REFCORR94 (#2458): nested [[a...]] pairing depends on whether the
+            // outer opener begins at paragraph/block start (BOF, after blank line,
+            // or immediately after a block opener line like [[div...]]\n).
+            // At paragraph/block start (or when $body spans a blank line), split
+            // nested [[a...]] openers into sibling <a> elements even with a single
+            // [[/a]] closer; mid-line / mid-paragraph nested openers stay literal
+            // inside the outer <a> while still consuming extra matching [[/a]] closers.
             if (preg_match_all($openerPattern, $body, $innerMs, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
                 $numInner = count($innerMs);
                 $restAfter = substr($source, $fullEnd);
@@ -249,11 +253,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $closeCount++;
                 }
 
-                if ($closeCount > 0) {
+                $atBlockStart = (trim($out, "\n") === ''
+                    || substr($out, -2) === "\n\n"
+                    || preg_match('/(?:^|\n)\[\[(?:div_?|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
+                $splitCount = $atBlockStart ? $numInner : ((strpos($body, "\n\n") !== false) ? $closeCount : 0);
+
+                if ($splitCount > 0) {
                     $segments = array();
                     $segAttrs = array($attrs);
                     $segStart = 0;
-                    for ($idx = 0; $idx < $closeCount; $idx++) {
+                    for ($idx = 0; $idx < $splitCount; $idx++) {
                         $inPos = $innerMs[$idx][0][1];
                         $inLen = strlen($innerMs[$idx][0][0]);
                         $inAttrStr = isset($innerMs[$idx][2][0]) ? $innerMs[$idx][2][0] : '';
@@ -265,7 +274,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
                     foreach ($segments as $idx => $segBody) {
                         $segTrail = '';
-                        if ($idx < $closeCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
+                        if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                             $segTrail = $tm[0];
                             $segBody = substr($segBody, 0, -strlen($segTrail));
                         }
@@ -280,12 +289,23 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $out .= $consumedText;
                     $cursor = $fullEnd + $consumedLen;
                     continue;
+                } elseif ($closeCount > 0) {
+                    $sTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs));
+                    $eTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                    if ($scored) {
+                        $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                    }
+                    $out .= $sTok . $body . $eTok . $consumedText;
+                    $cursor = $fullEnd + $consumedLen;
+                    continue;
                 }
             }
 
             if ($scored) {
-                // If preceded by non-newline content across 1-2 newlines, join onto previous line.
-                if (preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                // If preceded by non-newline content across 1-2 newlines, join onto previous line,
+                // EXCEPT do not pull a scored [[a_]] onto a preceding heading line (REFCORR94 #2461).
+                $prevIsHeading = (preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+[^\n]*\n{1,2}$/', $out) === 1);
+                if (!$prevIsHeading && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
                 }
                 // Strip a single leading and trailing newline inside the scored anchor body.
@@ -321,8 +341,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
             $nextPos = $fullEnd;
             if ($scored) {
-                // If followed by 1-2 newlines and then non-newline content, join the following line.
-                if (preg_match('/^\n{1,2}(?=[^\n])/s', substr($source, $fullEnd), $nm)) {
+                // If followed by 1-2 newlines and then non-newline content, join the following line,
+                // EXCEPT do not pull a following block directive (e.g. [[div_]]) or heading onto
+                // the scored anchor line (REFCORR94 #2461).
+                $afterScored = substr($source, $fullEnd);
+                $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)/i', $afterScored) === 1);
+                if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                 }
             }

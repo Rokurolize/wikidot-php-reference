@@ -1246,9 +1246,12 @@ $2$3[[/li]]
         }
         $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
         return $tok !== null && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
+            // REFCORR94 (#2456): on live Wikidot, [[note]], [[=]] (Divalign),
+            // and [[collapsible]] as final children of [[li]] still emit a
+            // trailing <br /> inside <li> before </li>.
             && in_array($tok[0], array(
-                'Blockquote', 'Center', 'Collapsible', 'Deflist', 'Divalign',
-                'Gallery', 'Heading', 'Note', 'Table', 'Tableadv', 'Toc'
+                'Blockquote', 'Center', 'Deflist',
+                'Gallery', 'Heading', 'Table', 'Tableadv', 'Toc'
             ), true);
     }
 
@@ -1416,7 +1419,7 @@ $2$3[[/li]]
                 $lineStart = ($lineStart === false) ? 0 : $lineStart + 1;
                 $prevLine = substr($source, $lineStart, ($sPos - 1) - $lineStart);
                 if ($prevLine !== '' && strpos($prevLine, '||') === false && substr($prevLine, -1) !== $delim) {
-                    $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl'));
+                    $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl', 'inline_list_lead' => true));
                     $brKey = $this->extractTokenKey($brTok);
                     $listSegment = substr($source, $sPos, $ePos - $sPos);
                     if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $listSegment, $lm)) {
@@ -1457,7 +1460,11 @@ $2$3[[/li]]
             }
 
             if (preg_match('/^\n*$/', $rest)) {
-                if (!$scored && empty($info['synth'])) {
+                // REFCORR94 (#2456): inline prose-preceded [[ul]] at EOF (e.g.
+                // `before [[ul]][[li]]a[[/li]][[/ul]]`) does not emit a trailing
+                // <br /> after </ul> on live Wikidot.
+                $inlinePreceded = ($sPos > 0 && $source[$sPos - 1] !== "\n");
+                if (!$scored && empty($info['synth']) && !$inlinePreceded) {
                     $brTok = $this->wiki->addToken('Newline', array());
                     $source = substr($source, 0, $afterEnd) . $brTok . $rest;
                 }
