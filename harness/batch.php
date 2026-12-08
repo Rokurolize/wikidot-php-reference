@@ -7,7 +7,8 @@
 //   expand: run ONLY the Include rule's parse over the source and
 //           print the expanded source (the counterpart of ftml's
 //           include() output, comparable to the G1.4 driver).
-//   render: full transform to Xhtml.
+//   render: full transform to Xhtml (Stage 1 + Stage 2 Tidy purification).
+//   render-raw: Stage 1 raw Text_Wiki Xhtml before Stage 2 Tidy purification.
 //   tokens: full parse, print the token array as JSON in "output".
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_WARNING);
 ini_set('display_errors', 'stderr');
@@ -79,6 +80,24 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
             $wiki->parse($src);
             $resp = array('id' => $id, 'output' => json_encode($wiki->tokens));
+            $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
+            if (!empty($stubsHit)) {
+                $resp['stub_mediated'] = true;
+                $resp['stubs'] = $stubsHit;
+            }
+            echo json_encode($resp), "\n";
+        } elseif ($mode === 'render-raw') {
+            $wiki = ref_configure_wiki(new Text_Wiki());
+            $wiki->vars['footnotes'] = array();
+            $wiki->vars['bibitems'] = array();
+            $wiki->vars['bibitemIds'] = array();
+            $wiki->vars['pageName'] = $casePageName;
+            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
+            $wiki->currentFormat = 'Xhtml';
+            $wiki->parse($src);
+            $out = $wiki->renderRaw('Xhtml');
+            $wiki->currentFormat = null;
+            $resp = array('id' => $id, 'output' => $out);
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
             if (!empty($stubsHit)) {
                 $resp['stub_mediated'] = true;

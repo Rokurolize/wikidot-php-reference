@@ -400,6 +400,26 @@ class Text_Wiki {
 	public $currentFormat;
 
     /**
+     * Explicit Stage 2 purification flag that render rules may set (e.g.,
+     * Embed iframe normalization) to request Stage 2 Tidy purification
+     * without output string-sniffing in Text_Wiki::render().
+     *
+     * @access public
+     *
+     * @var bool
+     */
+    public $requiresPurify = false;
+
+    /**
+     * Stage 1 structural signals recorded during renderStage1() so
+     * needsStage2Purify() can decide whether Stage 2 Tidy purification
+     * should run.
+     *
+     * @var array
+     */
+    private $_stage1Signals = array();
+
+    /**
     *
     * The directory separator character.
     *
@@ -888,6 +908,8 @@ class Text_Wiki {
         $this->tokens = array();
         $this->tokenSource = array();
         $this->nextTokenId = 1;
+        $this->requiresPurify = false;
+        $this->_stage1Signals = array();
 
         // apply the parse() method of each requested rule to the source
         // text.
@@ -1152,7 +1174,7 @@ class Text_Wiki {
     // PARITY-INVARIANT: Tier 4 — Do not over-clean literal U+FFFD recovery,
     // origin-tagged delimiter tracking, token-index leak walks, or the Stage 2
     // FFI libtidy repair (R-UFFFD-1 / REFCORR7 / REFCORR66 / REFCORR95).
-    function renderLiteralUfffdRecovery($format)
+    function renderLiteralUfffdRecovery($format, $purify = true)
     {
         foreach (array_keys($this->parseObj) as $rule) {
             $this->loadRenderObj($format, $rule);
@@ -1302,7 +1324,7 @@ class Text_Wiki {
         $src = $bytes;
 
         $this->source = $src;
-        return $this->purifyRecoveredHtml($html);
+        return $purify ? $this->purifyRecoveredHtml($html) : $html;
     }
 
     /**
@@ -1815,6 +1837,43 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
     /**
     *
+    * Stage 2 Tidy purification boundary: applies anchor redistribution across
+    * opaque constructs followed by live's libtidy-backed purifyRecoveredHtml().
+    *
+    * @access public
+    *
+    * @param string $html Stage 1 raw XHTML fragment.
+    *
+    * @return string The Stage 2 purified XHTML.
+    *
+    */
+
+    public function purifyStage2($html)
+    {
+        $html = $this->redistributeAnchorAcrossOpaqueConstructs($html);
+        return $this->purifyRecoveredHtml($html);
+    }
+
+    /**
+    *
+    * Stage 1 raw rendering boundary: renders tokens back into the source text
+    * for the requested format without running Stage 2 Tidy purification.
+    *
+    * @access public
+    *
+    * @param string $format The target output format, typically 'xhtml'.
+    *
+    * @return string The Stage 1 raw rendered text.
+    *
+    */
+
+    public function renderRaw($format = 'Xhtml')
+    {
+        return $this->renderStage1($format, false);
+    }
+
+    /**
+    *
     * Renders tokens back into the source text, based on the requested format.
     *
     * @access public
@@ -1828,6 +1887,32 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
     */
 
     function render($format = 'Xhtml')
+    {
+        $output = $this->renderStage1($format, true);
+        if ($this->isError($output)) {
+            return $output;
+        }
+
+        if ($this->needsStage2Purify($output)) {
+            $output = $this->purifyStage2($output);
+        }
+
+        // return the rendered source text.
+        return $output;
+    }
+
+    /**
+    *
+    * Internal Stage 1 renderer shared by renderRaw() and render().
+    *
+    * @param string $format Target output format.
+    * @param bool $purifyUfffd Whether literal-U+FFFD recovery runs purifyRecoveredHtml inline.
+    *
+    * @return mixed Rendered Stage 1 string or PEAR error object.
+    *
+    */
+
+    private function renderStage1($format, $purifyUfffd)
     {
         // the rendering method we're going to use from each rule
         $format = ucwords(strtolower($format));
@@ -1856,11 +1941,11 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         $sawTableadvFoster = false;
         $sawBareInlineBeforeDiv = false;
         $sawFootnoteBlock = false;
-        $sawEmbedIframe = false;
+        $this->requiresPurify = false;
         $inFootnoteItem = false;
         $trailingLiteral = '';
         if (strpos($this->source, "\xEF\xBF\xBD") !== false) {
-            $output .= $this->renderLiteralUfffdRecovery($format);
+            $output .= $this->renderLiteralUfffdRecovery($format, $purifyUfffd);
         } else {
         // pre-rendering activity
         if (is_object($this->formatObj[$format])) {
@@ -1933,8 +2018,14 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
                         }
                     }
                     $renderedToken = $this->renderObj[$rule]->token($opts);
-                    if ($rule === 'Embed' && stripos($renderedToken, '<iframe') === 0) {
-                        $sawEmbedIframe = true;
+                    // Legacy compatibility for frozen pre-Tier-3 Embed render
+                    // copies swapped in by historical conformance verifiers
+                    // (e.g. refcorr93) that predate $this->wiki->requiresPurify.
+                    if ($rule === 'Embed'
+                        && !$this->requiresPurify
+                        && !defined(get_class($this->renderObj[$rule]) . '::SIGNALS_REQUIRES_PURIFY')
+                        && stripos($renderedToken, '<iframe') === 0) {
+                        $this->requiresPurify = true;
                     }
                     $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
                         || $rule === 'Horiz'
@@ -2001,6 +2092,33 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 		$d = "\x00";
 		$output = preg_replace_callback("/$d$d(.*?)$d$d/s", array($this, 'strip'), $output);
 
+        $this->_stage1Signals = array(
+            'sawCollapsible' => $sawCollapsible,
+            'sawTableadvFoster' => $sawTableadvFoster,
+            'sawBareInlineBeforeDiv' => $sawBareInlineBeforeDiv,
+            'sawFootnoteBlock' => $sawFootnoteBlock,
+        );
+
+        return $output;
+    }
+
+    /**
+    *
+    * Whether the Stage 1 output requires Stage 2 Tidy purification.
+    *
+    * @param string $output Stage 1 rendered output.
+    *
+    * @return bool
+    *
+    */
+
+    private function needsStage2Purify($output)
+    {
+        $sawCollapsible = !empty($this->_stage1Signals['sawCollapsible']);
+        $sawTableadvFoster = !empty($this->_stage1Signals['sawTableadvFoster']);
+        $sawBareInlineBeforeDiv = !empty($this->_stage1Signals['sawBareInlineBeforeDiv']);
+        $sawFootnoteBlock = !empty($this->_stage1Signals['sawFootnoteBlock']);
+
         // REFCORR30: live passes every rendered fragment through
         // WikiTransformation::purifyHtml. The reference models the common
         // whitespace consequences in Tighten, but some render-time surfaces
@@ -2013,7 +2131,7 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         // Apply the existing tidy-backed purifier only when one of those
         // unrepaired shapes is present, so other well-formed documents keep
         // their established frame.
-        if (($sawCollapsible && $this->outputHasCollapsibleStructuralCrossing($output))
+        return ($sawCollapsible && $this->outputHasCollapsibleStructuralCrossing($output))
             || $sawTableadvFoster
             || $this->outputHasUnpurifiedTocTitleWhitespace($output)
             || $this->outputHasSpanParagraphCrossing($output)
@@ -2028,13 +2146,7 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             || $this->outputHasEmptyBlockquote($output)
             || strpos($output, '<span style="text-decoration: line-through;"></span>') !== false
             || preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1
-            || $sawEmbedIframe) {
-            $output = $this->redistributeAnchorAcrossOpaqueConstructs($output);
-            $output = $this->purifyRecoveredHtml($output);
-        }
-
-        // return the rendered source text.
-        return $output;
+            || $this->requiresPurify;
     }
     
     public function strip($matches){

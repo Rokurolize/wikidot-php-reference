@@ -21,6 +21,12 @@
  * @link       http://pear.php.net/package/Text_Wiki
  */
 class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
+
+    /**
+     * Indicates this render rule explicitly sets $this->wiki->requiresPurify
+     * when emitting content that needs Stage 2 Tidy purification.
+     */
+    public const SIGNALS_REQUIRES_PURIFY = true;
     
     public $conf = array();
     
@@ -93,8 +99,11 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                 // verbatim; the real src check above remains the only
                 // scheme-specific suppression arm.
                 // REFCORR88 (#2216): generic <iframe> embeds are normalized by
-                // live's purifyHtml/libtidy pass (Wiki.php $sawEmbedIframe)
+                // live's purifyHtml/libtidy pass (Wiki.php $requiresPurify)
                 // rather than pre-trimming quoted attribute edge whitespace.
+                if (stripos($content, '<iframe') === 0) {
+                    $this->wiki->requiresPurify = true;
+                }
                 return $content;
             }
         }
