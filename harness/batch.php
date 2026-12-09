@@ -27,6 +27,24 @@ $mode = $argv[1] ?? 'expand';
 $GLOBALS['REF_PAGES'] = ref_page_map();
 $GLOBALS['REF_EXISTING_PAGES'] = array_keys(ref_page_map());
 
+// Reuse a single configured Text_Wiki instance per batch process when running
+// against a reuse-safe tree (snapshot-123+ where Text_Wiki::parse() and rule
+// classes reset all per-transform state). Historical verify_refcorr*.py
+// before-replays overlay pre-snapshot-123 rule files onto this harness, so
+// fall back to fresh instances whenever the overlaid tree lacks the markers.
+$reuseWiki = ($mode === 'expand') || (
+    is_file($root . '/Text/Wiki/Parse/Default/Paragraph.php')
+    && strpos((string) file_get_contents($root . '/Text/Wiki.php'), 'reused Text_Wiki instances') !== false
+    && strpos((string) file_get_contents($root . '/Text/Wiki/Parse/Default/Paragraph.php'), 'initSkipMaps') !== false
+);
+$makeWiki = function () use ($mode) {
+    if ($mode === 'expand') {
+        return new Text_Wiki(array('Include'));
+    }
+    return ref_configure_wiki(new Text_Wiki());
+};
+$wiki = $reuseWiki ? $makeWiki() : null;
+
 while (($line = fgets(STDIN)) !== false) {
     $line = trim($line);
     if ($line === '') continue;
@@ -52,9 +70,11 @@ while (($line = fgets(STDIN)) !== false) {
     // Include stage in original Wikidot's order (Prefilter, rule 2,
     // converts it afterwards), and the scanner/grammar split
     // treats it asymmetrically (see R2-INCLUDE.md C1).
+    if (!$reuseWiki || $wiki === null) {
+        $wiki = $makeWiki();
+    }
     try {
         if ($mode === 'expand') {
-            $wiki = new Text_Wiki(array('Include'));
             $wiki->vars['pageName'] = $casePageName;
             $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
             $wiki->parse($src);
@@ -67,12 +87,6 @@ while (($line = fgets(STDIN)) !== false) {
             }
             echo json_encode($resp), "\n";
         } elseif ($mode === 'tokens') {
-            $wiki = ref_configure_wiki(new Text_Wiki());
-            // R2-notes: defensive per-case reset of footnote/bibliography
-            // document state. Text_Wiki::$vars is an instance property and
-            // each case gets a fresh Text_Wiki, so no leak was observed. These
-            // lines are behaviour-neutral insurance and are disclosed in
-            // conformance-refphp/R2-NOTES.md.
             $wiki->vars['footnotes'] = array();
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
@@ -87,7 +101,6 @@ while (($line = fgets(STDIN)) !== false) {
             }
             echo json_encode($resp), "\n";
         } elseif ($mode === 'render-raw') {
-            $wiki = ref_configure_wiki(new Text_Wiki());
             $wiki->vars['footnotes'] = array();
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
@@ -105,9 +118,6 @@ while (($line = fgets(STDIN)) !== false) {
             }
             echo json_encode($resp), "\n";
         } else {
-            $wiki = ref_configure_wiki(new Text_Wiki());
-            // R2-notes defensive per-case footnote/bibliography state reset
-            // (see the tokens branch above and R2-NOTES.md for the audit).
             $wiki->vars['footnotes'] = array();
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
@@ -123,6 +133,7 @@ while (($line = fgets(STDIN)) !== false) {
             echo json_encode($resp), "\n";
         }
     } catch (Throwable $e) {
+        $wiki = null;
         $resp = array('id' => $id,
             'error' => get_class($e) . ': ' . $e->getMessage());
         $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
