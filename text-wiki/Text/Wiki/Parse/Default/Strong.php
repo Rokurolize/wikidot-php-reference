@@ -126,6 +126,20 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
     function process($matches) {
         $body = isset($matches[1]) ? $matches[1] : '';
         $delim = preg_quote($this->wiki->delim, '/');
+        // REFCORR111 (ak-005): explicit_raw_nl represents a real source
+        // newline inside an explicit list item (e.g. before a nested native
+        // list). Strong cannot cross a newline, so reject matches whose body
+        // spans an explicit_raw_nl token.
+        if ($body !== '' && strpos($body, $this->wiki->delim) !== false
+            && preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $body, $tm)) {
+            foreach ($tm[1] as $tid) {
+                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                if ($tok !== null && $tok[0] === 'List'
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
+                    return $matches[0];
+                }
+            }
+        }
         if (preg_match('/^' . $delim . '(\d+)' . $delim . '$/', $body, $m)) {
             $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
             if ($tok !== null && $tok[0] === 'Anchor'

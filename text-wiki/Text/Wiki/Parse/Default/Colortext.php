@@ -113,6 +113,20 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
     
     
     function process($matches) {
+        // REFCORR111 (ak-011): explicit_raw_nl represents a real source
+        // newline inside an explicit list item (such as a blank line before a
+        // nested explicit list). Colortext cannot cross a newline, so reject
+        // matches whose body spans an explicit_raw_nl token.
+        if (strpos($matches[2], $this->wiki->delim) !== false
+            && preg_match_all('/' . preg_quote($this->wiki->delim, '/') . '(\d+)' . preg_quote($this->wiki->delim, '/') . '/', $matches[2], $tm)) {
+            foreach ($tm[1] as $tid) {
+                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                if ($tok !== null && $tok[0] === 'List'
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
+                    return $matches[0];
+                }
+            }
+        }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start', 
             'color' => $matches[1]));
