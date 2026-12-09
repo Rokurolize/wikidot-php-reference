@@ -225,28 +225,6 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                     
             }
 
-            // R2-Table correction C2 continued: a row whose cells were all
-            // empty, or whose only text sat after the final unmatched pipe,
-            // still owns one empty cell on live and in pins such as fail and
-            // simple-unterminated-row-opener-only.
-            if (! $has_cell) {
-                $return .= $this->wiki->addToken(
-                    $this->rule,
-                    array(
-                        'type' => 'cell_start',
-                        'attr' => null,
-                        'span' => 1
-                    )
-                );
-                $return .= $this->wiki->addToken(
-                    $this->rule,
-                    array(
-                        'type' => 'cell_end',
-                        'attr' => null,
-                        'span' => 1
-                    )
-                );
-            }
             
             // end the row
             $return .= $this->wiki->addToken(
