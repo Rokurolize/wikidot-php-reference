@@ -59,7 +59,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         $postVars = $this->getConf("post_vars");
         
         if (preg_match('/^:first/', $src)) {
-    		$page = DB_PagePeer::instance()->selectByName($GLOBALS['site']->getSiteId(), $this->wiki->vars['pageName']);
+    		$page = DB_PagePeer::instance()->selectByName($GLOBALS['site']->getSiteId(), $this->wiki->vars['pageName'] ?? '');
     		if (! $page) {
     			return "";
     		}
@@ -80,7 +80,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         if (strpos($src, 'flickr:') !== false) {
         		//check if valid arguments, handle sizes etc. 
         		preg_match("/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i", $src, $mat2);
-        		$photoId = $mat2[1];
+        		$photoId = $mat2[1] ?? '';
         		$secret = $mat2[2] ?? null;
         		if(!in_array($size, array("small", "medium", "thumbnail", "square", "large", "original"))){
 	        		$size = null;	

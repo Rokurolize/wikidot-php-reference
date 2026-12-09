@@ -144,17 +144,19 @@ class Text_Wiki_Render_Xhtml_Social extends Text_Wiki_Render {
      */
     
     function token($options) {
-        $sites = trim($options['sites']);
+        $sites = trim((string)($options['sites'] ?? ''));
         
         // split sites by ", "
         $ss = preg_split('/,\s*/', $sites);
         
         $out = '';
         $imageUrl = "/common--images/social/";
+        $ss2 = array();
         if ($sites && $sites != "") {
             foreach ($ss as $siteName) {
-                if ($this->sites[strtolower($siteName)]) {
-                    $ss2[] = $this->sites[$siteName];
+                $siteKey = strtolower($siteName);
+                if (isset($this->sites[$siteKey])) {
+                    $ss2[] = $this->sites[$siteKey];
                 }
             }
         } else {
@@ -163,8 +165,8 @@ class Text_Wiki_Render_Xhtml_Social extends Text_Wiki_Render {
         
         // render
         $wikiSite = $GLOBALS['site'];
-        $pageTitle = $this->wiki->vars['pageTitle'];
-        $pageName = $this->wiki->vars['pageName'];
+        $pageTitle = $this->wiki->vars['pageTitle'] ?? '';
+        $pageName = $this->wiki->vars['pageName'] ?? '';
         
         $permalink = 'http://' . $wikiSite->getDomain() . '/' . $pageName;
         

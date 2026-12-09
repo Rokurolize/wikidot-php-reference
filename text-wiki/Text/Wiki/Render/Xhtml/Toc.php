@@ -63,16 +63,16 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
             $html = '';
 
             // add the div, class, and id
-            if(!$options['align']){
+            if(!($options['align'] ?? null)){
             		// explorero stupido.
             		$html .= '<table style="margin:0; padding:0"><tr><td style="margin:0; padding:0">';
             }
             $html .= '<div';
            
 			$class = null;
-			if($options['align'] == "f<"){
+			if(($options['align'] ?? null) == "f<"){
 				$class="floatleft";
-			}elseif($options['align'] == "f>"){
+			}elseif(($options['align'] ?? null) == "f>"){
 				$class="floatright";
 			}
             $div_id = $this->getConf('div_id');
@@ -96,7 +96,7 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
 
         case 'list_end':
         		$out = '';
-        		if(!$options['align']){
+        		if(!($options['align'] ?? null)){
             		$out .= "</td></tr></table>";
             }
            	return "\n</div></div>$out\n\n";

@@ -249,7 +249,12 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             && strpos($source, $delim) !== false) {
             $hoistRegex = '/' . $dq . '(\d+)' . $dq . ' /';
             $ejectRegex = '/ ' . $dq . '(\d+)' . $dq . '/';
-            for ($edgePass = 0; $edgePass < 8; $edgePass++) {
+            // L1e B1: the fixed 8-pass bound broke at nesting depth >= 9
+            // (a space crosses one placeholder per pass). Bound by token
+            // count instead; the no-change break below still fires first
+            // for every shallower document, so output is unchanged there.
+            $maxEdgePasses = max(8, count($this->wiki->tokens) + 2);
+            for ($edgePass = 0; $edgePass < $maxEdgePasses; $edgePass++) {
                 $beforeEdgePass = $source;
                 if (!empty($hoistStart)) {
                     $source = preg_replace_callback(
@@ -315,6 +320,12 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 );
             }
         }
+
+        // L1e B3: the regex trims above require the space immediately
+        // beside the edge token, so a direct-invisible placeholder (an
+        // empty Span/Size atom) between the edge and the space blocks the
+        // trim. Run the segment pass for that intervening-invisible case.
+        $source = $this->trimEdgeSpacesThroughInvisible($source, $trimAfter, $trimBefore);
 
         // REFCORR84: propagation of invisible-only content is a final
         // parse-stream property, not a property of one authoring rule. Later
@@ -409,6 +420,86 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
     }
 
     /**
+     * L1e B3: edge-space trim through direct-invisible placeholders.
+     * After a $trimAfter token (or before a $trimBefore token), skip any
+     * run of direct-invisible token segments and all-space text segments,
+     * stripping the horizontal space at the first real text segment.
+     * A visible token stops the scan, so authored spaces beside visible
+     * content are preserved exactly as the regex trims above leave them.
+     */
+    protected function trimEdgeSpacesThroughInvisible($source, $trimAfter, $trimBefore) {
+        // Literal-U+FFFD recovery owns placeholder adjacency and can leak
+        // token indexes (Wiki.php renderLiteralUfffdRecovery); deleting
+        // the space beside a placeholder here would manufacture that
+        // adjacency. Mirror suppressInvisibleOnlyContainers' gate.
+        if (strpos($source, "\xEF\xBF\xBD") !== false) {
+            return $source;
+        }
+        if ((empty($trimAfter) && empty($trimBefore))
+            || strpos($source, ' ') === false
+            || strpos($source, $this->wiki->delim) === false) {
+            return $source;
+        }
+        $segments = $this->splitResidualSegments($source);
+        $count = count($segments);
+        $changed = false;
+        for ($i = 0; $i < $count; $i++) {
+            if (!isset($segments[$i]['token'])) {
+                continue;
+            }
+            $tid = $segments[$i]['token'];
+            if (!empty($trimAfter) && isset($trimAfter[$tid])) {
+                $j = $i + 1;
+                while ($j < $count) {
+                    if (isset($segments[$j]['token'])
+                        && $this->isDirectInvisibleResidualToken($segments[$j]['token'])) {
+                        $j++;
+                        continue;
+                    }
+                    if (isset($segments[$j]['text'])) {
+                        $new = preg_replace('/^[ \t]+/', '', $segments[$j]['text']);
+                        if ($new !== $segments[$j]['text']) {
+                            $segments[$j]['text'] = $new;
+                            $changed = true;
+                        }
+                        if ($new === '') {
+                            $j++;
+                            continue;
+                        }
+                    }
+                    break;
+                }
+            }
+            if (!empty($trimBefore) && isset($trimBefore[$tid])) {
+                $j = $i - 1;
+                while ($j >= 0) {
+                    if (isset($segments[$j]['token'])
+                        && $this->isDirectInvisibleResidualToken($segments[$j]['token'])) {
+                        $j--;
+                        continue;
+                    }
+                    if (isset($segments[$j]['text'])) {
+                        $new = preg_replace('/[ \t]+$/', '', $segments[$j]['text']);
+                        if ($new !== $segments[$j]['text']) {
+                            $segments[$j]['text'] = $new;
+                            $changed = true;
+                        }
+                        if ($new === '') {
+                            $j--;
+                            continue;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        if (!$changed) {
+            return $source;
+        }
+        return Text_Wiki_Internal_TokenStream::joinSegments($segments, array(), $this->wiki->delim);
+    }
+
+    /**
      * Whether this placeholder is already known to render zero bytes. The
      * list is deliberately limited to token forms whose renderer or owning
      * correction has already settled that behavior; it is not a generic
@@ -465,6 +556,12 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         }
         for ($i = $startIndex; $i <= $endIndex; $i++) {
             if (isset($segments[$i]['text'])) {
+                // L1e B2: a space/tab-only residual segment (the leadSpace
+                // an empty atom emits) is invisible here too, mirroring
+                // suppressEmptyInlineParagraphs above; real text is visible.
+                if (preg_match('/\A[ \t]*\z/', $segments[$i]['text']) === 1) {
+                    continue;
+                }
                 return false;
             }
             if (!isset($segments[$i]['token'])) {

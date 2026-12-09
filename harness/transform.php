@@ -31,6 +31,12 @@ $src = str_replace("\r\n", "\n", $src);
 // Lone \r stays: see batch.php's note (R2-INCLUDE.md C1).
 require_once __DIR__ . '/wiki-config.php';
 $wiki = ref_configure_wiki(new Text_Wiki());
+// L1e: mirror batch.php's per-case environment (an always-present untagged
+// page object and page name) so single-shot renders see the same vars the
+// batch/census drivers and production set; previously Gallery/Iftags read
+// unset vars here and warned under E_ALL.
+$wiki->vars['pageName'] = '';
+$wiki->vars['page'] = new RefPage('', 0, array(), null, '');
 if ($mode === 'tokens') {
     $wiki->parse($src);
     echo json_encode($wiki->tokens, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE), "\n";
