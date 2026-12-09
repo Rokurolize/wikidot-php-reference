@@ -66,7 +66,7 @@ CASES = [
     (
         'ak036_ctrl_bq_ol_span_underscore',
         '> # [[span_]]x[[/span]]',
-        '<blockquote><ol>\n<li><span>x</span></li>\n</ol></blockquote>',
+        '<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>',
     ),
     (
         'ak016_ctrl_deflist_two_items',
@@ -107,7 +107,7 @@ CASES = [
     (
         'guard_url_unmatched_star_0702',
         '[*http://ab|\\c\xa0label]',
-        '<p>[<a href="http://ab|/c%C2%A0label" target="_blank">http://ab|\\c\xa0label</a>]</p>',
+        '<p>[<a href="http://ab|/c%C2%A0label" target="_blank">http://ab|\\c&nbsp;label</a>]</p>',
     ),
     (
         'guard_span_underscore_nested',

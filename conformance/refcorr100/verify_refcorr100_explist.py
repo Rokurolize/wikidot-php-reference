@@ -28,37 +28,37 @@ CASES = [
     (
         'p01_lst09_y5',
         '[[ol type="a" start="3" class="c"]]\n[[li value="5"]]A[[/li]]\nloose tail\n[[/ol]]',
-        '<ol class="c" type="a">\n<li>Aloose tail</li>\n</ol><br />',
+        '<ol class="c" type="a">\n<li>Aloose tail</li>\n</ol>\n<br />',
     ),
     (
         'p02_refcorr86_ctrl_tail',
         '[[ul]]\n[[li]]a[[/li]]\ntail\n[[/ul]]',
-        '<ul>\n<li>atail</li>\n</ul><br />',
+        '<ul>\n<li>atail</li>\n</ul>\n<br />',
     ),
     (
         'p03_sameline_tail',
         '[[ul]]\n[[li]]a[[/li]]tail[[/ul]]',
-        '<ul>\n<li>atail</li>\n</ul><br />',
+        '<ul>\n<li>atail</li>\n</ul>\n<br />',
     ),
     (
         'p04_sameline_space_tail',
         '[[ul]]\n[[li]]a[[/li]] tail\n[[/ul]]',
-        '<ul>\n<li>a tail</li>\n</ul><br />',
+        '<ul>\n<li>a tail</li>\n</ul>\n<br />',
     ),
     (
         'p05_multiline_tail',
         '[[ul]]\n[[li]]a[[/li]]\ntail1\ntail2\n[[/ul]]',
-        '<ul>\n<li>atail1<br />\ntail2</li>\n</ul><br />',
+        '<ul>\n<li>atail1<br />\ntail2</li>\n</ul>\n<br />',
     ),
     (
         'p06_blankline_tail',
         '[[ul]]\n[[li]]a[[/li]]\n\ntail\n[[/ul]]',
-        '<ul>\n<li>atail</li>\n</ul><br />',
+        '<ul>\n<li>atail</li>\n</ul>\n<br />',
     ),
     (
         'p07_two_items_tail',
         '[[ul]]\n[[li]]a[[/li]]\n[[li]]b[[/li]]\ntail\n[[/ul]]',
-        '<ul>\n<li>a</li>\n<li>btail</li>\n</ul><br />',
+        '<ul>\n<li>a</li>\n<li>btail</li>\n</ul>\n<br />',
     ),
     (
         'p08_scored_ul_tail',
@@ -68,12 +68,12 @@ CASES = [
     (
         'p09_nested_list_and_tail',
         '[[ul]]\n[[li]]a[[/li]]\n[[ul]]\n[[li]]b[[/li]]\n[[/ul]]\ntail\n[[/ul]]',
-        '<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\ntail</li>\n</ul><br />',
+        '<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\ntail</li>\n</ul>\n<br />',
     ),
     (
         'p10_empty_li_with_tail',
         '[[ul]]\n[[li]][[/li]]\ntail\n[[/ul]]',
-        '<ul>\n<li>tail</li>\n</ul><br />',
+        '<ul>\n<li>tail</li>\n</ul>\n<br />',
     ),
 ]
 

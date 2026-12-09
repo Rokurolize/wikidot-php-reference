@@ -37,6 +37,9 @@ def canon_ref(raw):
 def main():
     cases = [json.loads(line) for line in (HERE / 'cases.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     renders = {k: v.rstrip('\n') for k, v in run_batch('render', cases).items()}
     tokens = {k: json.loads(v) for k, v in run_batch('tokens', cases).items()}

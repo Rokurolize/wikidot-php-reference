@@ -34,7 +34,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '*  _',
         'live_html': '<ul><li><br /></li></ul>',
-        'expected': '<ul>\n<li><br />\n</li>\n</ul>',
+        'expected': '<ul>\n<li><br /></li>\n</ul>',
     },
     {
         'id': 'i2225_ol_2sp',
@@ -43,7 +43,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '#  _',
         'live_html': '<ol><li><br /></li></ol>',
-        'expected': '<ol>\n<li><br />\n</li>\n</ol>',
+        'expected': '<ol>\n<li><br /></li>\n</ol>',
     },
     {
         'id': 'i2225_ul_3sp',
@@ -52,7 +52,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '*   _',
         'live_html': '<ul><li><br /></li></ul>',
-        'expected': '<ul>\n<li><br />\n</li>\n</ul>',
+        'expected': '<ul>\n<li><br /></li>\n</ul>',
     },
     {
         'id': 'i2225_ul_2sp_next_text',
@@ -88,7 +88,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '* a\n*  _',
         'live_html': '<ul><li>a</li><li><br /></li></ul>',
-        'expected': '<ul>\n<li>a</li>\n<li><br />\n</li>\n</ul>',
+        'expected': '<ul>\n<li>a</li>\n<li><br /></li>\n</ul>',
     },
     {
         'id': 'i2225_ul_2sp_blank_b',
@@ -97,7 +97,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '*  _\n\nb',
         'live_html': '<ul><li><br /></li></ul><p>b</p>',
-        'expected': '<ul>\n<li><br />\n</li>\n</ul><p>b</p>',
+        'expected': '<ul>\n<li><br /></li>\n</ul>\n<p>b</p>',
     },
     {
         'id': 'i2225_ol_2sp_blank_b',
@@ -106,7 +106,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '#  _\n\nb',
         'live_html': '<ol><li><br /></li></ol><p>b</p>',
-        'expected': '<ol>\n<li><br />\n</li>\n</ol><p>b</p>',
+        'expected': '<ol>\n<li><br /></li>\n</ol>\n<p>b</p>',
     },
     {
         'id': 'i2225_bq_ul_2sp',
@@ -115,7 +115,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '> *  _',
         'live_html': '<blockquote><ul><li><br /></li></ul></blockquote>',
-        'expected': '<blockquote><ul>\n<li><br />\n</li>\n</ul></blockquote>',
+        'expected': '<blockquote>\n<ul>\n<li><br /></li>\n</ul>\n</blockquote>',
     },
     {
         'id': 'i2225_ul_nested_2sp',
@@ -124,7 +124,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '* a\n *  _',
         'live_html': '<ul><li>a\n<ul><li><br /></li></ul></li></ul>',
-        'expected': '<ul>\n<li>a\n<ul>\n<li><br />\n</li>\n</ul>\n</li>\n</ul>',
+        'expected': '<ul>\n<li>a\n<ul>\n<li><br /></li>\n</ul>\n</li>\n</ul>',
     },
     {
         'id': 'i2225_ul_tab_underscore',
@@ -133,7 +133,7 @@ CASES = [
         'revision_id': 1548873805,
         'source': '*\t_',
         'live_html': '<ul><li><br /></li></ul>',
-        'expected': '<ul>\n<li><br />\n</li>\n</ul>',
+        'expected': '<ul>\n<li><br /></li>\n</ul>',
     },
     # REFCORR97 u1-p09a/b + single-space nonregression controls
     {

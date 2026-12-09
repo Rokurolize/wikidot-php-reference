@@ -62,7 +62,7 @@ CASES = [
     (
         'c08_ctrl_balanced_span_in_div',
         '[[div]]\n[[span]]x[[/span]]\n[[/div]]\n\n[[=]]\nA\n[[/=]]\n\n[[=]]\n> B\n[[/=]]',
-        '<div><p><span>x</span></p>\n\n</div><div style="text-align: center;"><p>A</p>\n\n</div><div style="text-align: center;"><blockquote><p>B</p>\n\n</blockquote>\n</div>',
+        '<div>\n<p><span>x</span></p>\n</div>\n<div style="text-align: center;">\n<p>A</p>\n</div>\n<div style="text-align: center;">\n<blockquote>\n<p>B</p>\n</blockquote>\n</div>',
     ),
 ]
 

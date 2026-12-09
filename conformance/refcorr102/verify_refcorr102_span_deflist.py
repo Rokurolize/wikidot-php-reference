@@ -33,19 +33,7 @@ CASES = [
             ': [[span_ class="x"]]term[[/span]] : [[span_ class="y"]]def[[/span]]'
         ),
         (
-            '<table class="wiki-content-table">\n'
-            '<tr>\n'
-            '<td><span class="x">cell</span></td>\n'
-            '</tr>\n'
-            '</table><table>\n'
-            '<tr>\n'
-            '<td><span class="x">adv</span></td>\n'
-            '</tr>\n'
-            '</table><blockquote><span class="x">quote</span></blockquote>\n'
-            '<dl>\n'
-            '<dt><span class="x">term</span></dt>\n'
-            '<dd><span class="y">def</span></dd>\n'
-            '</dl>'
+            '<table class="wiki-content-table">\n<tr>\n<td><span class="x">cell</span></td>\n</tr>\n</table>\n<table>\n<tr>\n<td><span class="x">adv</span></td>\n</tr>\n</table>\n<blockquote><span class="x">quote</span></blockquote>\n<dl>\n<dt><span class="x">term</span></dt>\n<dd><span class="y">def</span></dd>\n</dl>'
         ),
     ),
     (

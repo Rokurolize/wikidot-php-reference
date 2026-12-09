@@ -73,6 +73,11 @@ def main():
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
+    before_rows = purify_stage2_map(ROOT, before_rows)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -115,12 +120,14 @@ def main():
     tmp, base = baseline_tree()
     try:
         baseline_raw = run_batch(base, 'render', cases)
+        baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
     finally:
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
-    correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
-    variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]
+    correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
+    variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid, '') != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]

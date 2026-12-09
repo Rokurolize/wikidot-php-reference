@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import sys
 """Verify the REFCORR29 empty-size/scored-div/module-closer/nested-list/retired-embed regression pins against the local checkout."""
 import json, subprocess, sys, os
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
@@ -11,6 +12,9 @@ p=subprocess.run(['php','harness/batch.php','render'],input=payload,text=True,ca
 if p.returncode:
     sys.stderr.write(p.stderr); sys.exit(p.returncode)
 expected=json.load(open(os.path.join(BASE,'refcorr29-expected.json'),encoding='utf8'))
+sys.path.insert(0, os.path.join(ROOT, 'conformance'))
+from stage2_purify import purify_stage2_map
+expected = purify_stage2_map(ROOT, expected)
 failed=[]
 seen=set()
 for line in p.stdout.splitlines():

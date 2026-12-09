@@ -71,72 +71,42 @@ CASES = [
         'min_repro_tabview_math',
         '**[[ul]]\n[[li]]\n[[tabview]]\n[[tab A]]\n[[math]]\nm\n[[/math]]\n[[/tab]]\n[[/tabview]]\n[[/li]]\n[[/ul]]**',
         (
-            '**<ul>\n'
-            '<li><script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>'
-            '<div id="wiki-tabview-0" class="yui-navset"><ul class="yui-nav">'
-            '<li class="selected"><a href="javascript:;"><em>A</em></a></li></ul>'
-            '<div class="yui-content"><div id="wiki-tab-0-0"><span class="equation-number">(1)</span>\n'
-            '<div class="math-equation" id="equation-1">\\begin{equation} m \\end{equation}</div>'
-            '</div></div></div><script type="text/javascript">\n'
-            'OZONE.dom.onDomReady(function(){\n'
-            '\tvar tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n'
-            '\t\t}, "dummy-ondomready-block");\n'
-            '\t\n'
-            '</script><br /></li>\n'
-            '</ul>**'
+            '**\n<ul>\n<li>\n<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>\n<div id="wiki-tabview-0" class="yui-navset">\n<ul class="yui-nav">\n<li class="selected"><a href="javascript:;"><em>A</em></a></li>\n</ul>\n<div class="yui-content">\n<div id="wiki-tab-0-0"><span class="equation-number">(1)</span>\n<div class="math-equation" id="equation-1">\\begin{equation} m \\end{equation}</div>\n</div>\n</div>\n</div>\n<script type="text/javascript">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n                }, "dummy-ondomready-block");\n        \n//]]>\n</script><br /></li>\n</ul>\n**'
         ),
     ),
     (
         'lead_then_math_block',
         '**[[ul]]\n[[li]]\na\n\n[[math]]\nm\n[[/math]]\n[[/li]]\n[[/ul]]**',
-        '**<ul>\n<li>a<span class="equation-number">(1)</span>\n<div class="math-equation" id="equation-1">\\begin{equation} m \\end{equation}</div></li>\n</ul>**',
+        '**\n<ul>\n<li>a<span class="equation-number">(1)</span>\n<div class="math-equation" id="equation-1">\\begin{equation} m \\end{equation}</div>\n</li>\n</ul>\n**',
     ),
     (
         'lead_then_code_block',
         '**[[ul]]\n[[li]]\na\n\n[[code]]\nk\n[[/code]]\n[[/li]]\n[[/ul]]**',
-        '**<ul>\n<li>a\n<div class="code">\n<pre><code>k</code></pre></div>\n\n<br /></li>\n</ul>**',
+        '**\n<ul>\n<li>a\n<div class="code">\n<pre><code>k</code></pre></div>\n<br /></li>\n</ul>\n**',
     ),
     (
         'lead_then_tabview',
         '[[ul]]\n[[li]]\na\n\n[[tabview]]\n[[tab A]]\nt\n[[/tab]]\n[[/tabview]]\n[[/li]]\n[[/ul]]',
         (
-            '<ul>\n'
-            '<li>a<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>'
-            '<div id="wiki-tabview-0" class="yui-navset"><ul class="yui-nav">'
-            '<li class="selected"><a href="javascript:;"><em>A</em></a></li></ul>'
-            '<div class="yui-content"><div id="wiki-tab-0-0"><p>t</p>\n\n'
-            '</div></div></div><script type="text/javascript">\n'
-            'OZONE.dom.onDomReady(function(){\n'
-            '\tvar tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n'
-            '\t\t}, "dummy-ondomready-block");\n'
-            '\t\n'
-            '</script><br /></li>\n'
-            '</ul><br />'
+            '<ul>\n<li>a\n<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>\n<div id="wiki-tabview-0" class="yui-navset">\n<ul class="yui-nav">\n<li class="selected"><a href="javascript:;"><em>A</em></a></li>\n</ul>\n<div class="yui-content">\n<div id="wiki-tab-0-0">\n<p>t</p>\n</div>\n</div>\n</div>\n<script type="text/javascript">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n                }, "dummy-ondomready-block");\n        \n//]]>\n</script><br /></li>\n</ul>\n<br />'
         ),
     ),
     (
         'footnoteblock_in_li',
         'a[[footnote]]b[[/footnote]]\n[[ul]]\n[[li]][[footnoteblock]][[/li]]\n[[/ul]]',
         (
-            'a<sup class="footnoteref"><a id="footnoteref-1" href="javascript:;" class="footnoteref" '
-            'onclick="WIKIDOT.page.utils.scrollToReference(\'footnote-1\')">1</a></sup><br />\n'
-            '<ul>\n'
-            '<li><div class="footnotes-footer"><div class="title">Footnotes</div>'
-            '<div class="footnote-footer" id="footnote-1">'
-            '<a href="javascript:;" onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-1\')">1</a>. b'
-            '</div></div><br /></li>\n'
-            '</ul><br />'
+            'a<sup class="footnoteref"><a id="footnoteref-1" href="javascript:;" class="footnoteref" onclick="WIKIDOT.page.utils.scrollToReference(\'footnote-1\')">1</a></sup><br />\n<ul>\n<li>\n<div class="footnotes-footer">\n<div class="title">Footnotes</div>\n<div class="footnote-footer" id="footnote-1"><a href="javascript:;" onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-1\')">1</a>. b</div>\n</div>\n<br /></li>\n</ul>\n<br />'
         ),
     ),
     (
         'ctrl_two_prose_paragraphs',
         '[[ul]]\n[[li]]\na\n\nb\n[[/li]]\n[[/ul]]',
-        '<ul>\n<li>a <p>b<br /></p>\n\n</li>\n</ul><br />',
+        '<ul>\n<li>a\n<p>b<br /></p>\n</li>\n</ul>\n<br />',
     ),
     (
         'ctrl_inline_strong_in_li',
         '[[ul]]\n[[li]]**bold**[[/li]]\n[[/ul]]',
-        '<ul>\n<li><strong>bold</strong></li>\n</ul><br />',
+        '<ul>\n<li><strong>bold</strong></li>\n</ul>\n<br />',
     ),
 ]
 

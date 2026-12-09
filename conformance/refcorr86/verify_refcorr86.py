@@ -71,6 +71,11 @@ def main():
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map, purify_stage2_str
+    expected = purify_stage2_map(ROOT, expected)
+    before_rows = purify_stage2_map(ROOT, before_rows)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -91,9 +96,9 @@ def main():
     SUPERSEDED_REFCORR87 = {
         'control-text-only-no-li': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul>\n<br />',
     }
-    SUPERSEDED_BASELINE = {
+    SUPERSEDED_BASELINE = purify_stage2_map(ROOT, {
         'control-text-only-no-li': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul><br />',
-    }
+    })
     # REFCORR100 addendum: control-loose-after-last-item ([[ul]]\n[[li]]a[[/li]]\ntail\n[[/ul]])
     # was an unverified nonregression control in REFCORR86 ("tail-after-last-item
     # handling deliberately unchanged (no live evidence)"), subsequently superseded
@@ -105,7 +110,7 @@ def main():
     SUPERSEDED_REFCORR100 = {
         'control-loose-after-last-item': '<ul>\n<li>atail</li>\n</ul><br />',
     }
-    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR100}
+    SUPERSEDED_CURRENT = purify_stage2_map(ROOT, {**SUPERSEDED_REFCORR87, **SUPERSEDED_REFCORR100})
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
@@ -126,7 +131,7 @@ def main():
             live_exact_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             live_exact_fail.append(cid + ':live-html-sha')
-        if got.get(cid) != cap['live_html'] + cap['root_terminator']:
+        if got.get(cid) != purify_stage2_str(ROOT, cap['live_html'] + cap['root_terminator']):
             live_exact_fail.append(cid + ':live-fragment-not-exact-prefix')
 
     tmp, base = baseline_tree()

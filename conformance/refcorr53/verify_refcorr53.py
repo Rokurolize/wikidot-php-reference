@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import sys
 import json,re,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -23,6 +24,9 @@ def footnote_item(html,n=1):
 def main():
     cases=[json.loads(l) for l in (HERE/'cases.jsonl').read_text(encoding='utf8').splitlines() if l.strip()]
     expected=json.loads((HERE/'expected.json').read_text(encoding='utf8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
     captures=json.loads((HERE/'captures.json').read_text(encoding='utf8'))
     payload=''.join(json.dumps({'id':c['id'],'source':c['source']},ensure_ascii=False)+'\n' for c in cases)
     proc=subprocess.run(['php',str(ROOT/'harness'/'batch.php'),'render'],input=payload,text=True,capture_output=True,cwd=ROOT,timeout=300)

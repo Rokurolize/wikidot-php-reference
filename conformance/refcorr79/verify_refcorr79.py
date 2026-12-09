@@ -46,6 +46,10 @@ def run_batch(cases):
 def main():
     cases = load_jsonl(HERE / 'cases.jsonl')
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected_raw = expected
+    expected = purify_stage2_map(ROOT, expected)
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     remainders = json.loads((HERE / 'open-remainders.json').read_text(encoding='utf-8'))
     api_failure = json.loads((HERE / 'api-failure.json').read_text(encoding='utf-8'))
@@ -70,7 +74,7 @@ def main():
             capture_fail.append(cid + ':validity')
         if cap['raw_html_available'] is not False:
             capture_fail.append(cid + ':raw-html-flag')
-        if cap['reference_exact_fragment'] != expected[cid]:
+        if cap['reference_exact_fragment'] != expected_raw[cid]:
             capture_fail.append(cid + ':fragment-pin')
 
     # The frozen rows are not raw HTML. These oracles check exactly what the

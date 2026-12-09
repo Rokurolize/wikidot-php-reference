@@ -144,6 +144,10 @@ def main():
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -186,7 +190,8 @@ def main():
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
-    control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
+    baseline_p = purify_stage2_map(ROOT, baseline)
+    control_identity_fail = [cid for cid in controls if baseline_p.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid, '') != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
 

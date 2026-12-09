@@ -26,7 +26,7 @@ RENDER_CASES = [
     (
         'ak_005_table_cell_explist_bold_native',
         '[[table]][[row]][[cell]][[ul]][[li]]**\n* * x**\n[[/li]][[/ul]][[/cell]][[/row]][[/table]]',
-        '<table>\n<tr>\n<td><ul>\n<li>**\n<ul>\n<li>* x**</li>\n</ul>\n</li>\n</ul></td>\n</tr>\n</table>',
+        '<table>\n<tr>\n<td>\n<ul>\n<li>**\n<ul>\n<li>* x**</li>\n</ul>\n</li>\n</ul>\n</td>\n</tr>\n</table>',
     ),
     # ak-006: Span crossing blank-line-split explicit list item preserves <br /><br />
     (
@@ -56,7 +56,7 @@ RENDER_CASES = [
     (
         'ctrl_explist_blank_without_span',
         '[[ul]]\n[[li]]\nfirst\n\nsecond\n[[/li]]\n[[/ul]]',
-        '<ul>\n<li>first <p>second<br /></p>\n\n</li>\n</ul><br />',
+        '<ul>\n<li>first\n<p>second<br /></p>\n</li>\n</ul>\n<br />',
     ),
     (
         'ctrl_color_same_line_explist',
@@ -66,7 +66,7 @@ RENDER_CASES = [
     (
         'ctrl_strong_same_line_control',
         '[[ul]][[li]]**bold**[[/li]][[/ul]]',
-        '<ul>\n<li><strong>bold</strong></li>\n</ul><br />',
+        '<ul>\n<li><strong>bold</strong></li>\n</ul>\n<br />',
     ),
     (
         'ctrl_explicit_table_invalid_residual_stays_literal',

@@ -75,6 +75,11 @@ def main():
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
+    before_rows = purify_stage2_map(ROOT, before_rows)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -115,10 +120,11 @@ def main():
     # Specific mechanism pins for REFCORR98:
     # 1. w9-88-raw-basic preserves trailing <br /> before </p>
     # 2. w9-68-tabview-p08-view-class separates echoed attrs from <script> with a space
+    got_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(ROOT, 'render-raw', cases).items()}
     mechanism_fail = []
-    if '<span style="white-space: pre-wrap;">&gt;</span>@<br />\n</p>' not in got.get('w9-88-raw-basic', ''):
+    if '<span style="white-space: pre-wrap;">&gt;</span>@<br />\n</p>' not in got_stage1.get('w9-88-raw-basic', ''):
         mechanism_fail.append('w9-88-raw-basic:missing-trailing-br')
-    if not got.get('w9-68-tabview-p08-view-class', '').startswith(' class=&quot;x&quot; class=&quot;x&quot; <script'):
+    if not got_stage1.get('w9-68-tabview-p08-view-class', '').startswith(' class=&quot;x&quot; class=&quot;x&quot; <script'):
         mechanism_fail.append('w9-68-tabview-p08-view-class:missing-space-before-script')
 
     tmp, base = baseline_tree()

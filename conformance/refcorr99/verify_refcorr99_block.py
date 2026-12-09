@@ -45,16 +45,13 @@ CASES = [
     (
         "2561_ctrl_empty_raw",
         "before @@@@ after",
-        "<p>before after</p>\n\n",
+        '<p>before after</p>',
     ),
     (
         "2625_tbl_04_standalone",
         '|| [[span_ style="color:red"]]R[[/span]] || [[div_ class="x"]]D[[/div]] ||\n'
         '|| [[span]]S[[/span]] || [[div]]\nB\n[[/div]] ||',
-        '<table class="wiki-content-table">\n<tr>\n'
-        '<td><span style="color:red">R</span></td>\n'
-        '<td><div class="x">B</div></td>\n'
-        '</tr>\n</table>',
+        '<table class="wiki-content-table">\n<tr>\n<td><span style="color:red">R</span></td>\n<td>\n<div class="x">B</div>\n</td>\n</tr>\n</table>',
     ),
     (
         "2625_tbl_04_div_wrapped",
@@ -62,26 +59,17 @@ CASES = [
         '|| [[span_ style="color:red"]]R[[/span]] || [[div_ class="x"]]D[[/div]] ||\n'
         '|| [[span]]S[[/span]] || [[div]]\nB\n[[/div]] ||\n'
         '[[/div]]',
-        '<div class="case"><table class="wiki-content-table">\n<tr>\n'
-        '<td><span style="color:red">R</span></td>\n'
-        '<td><div class="x">B</div></td>\n'
-        '</tr>\n</table></div>',
+        '<div class="case">\n<table class="wiki-content-table">\n<tr>\n<td><span style="color:red">R</span></td>\n<td>\n<div class="x">B</div>\n</td>\n</tr>\n</table>\n</div>',
     ),
     (
         "2625_inline_scored_div_in_cell",
         '|| A || [[div_ class="x"]]\nB\n[[/div]] ||',
-        '<table class="wiki-content-table">\n<tr>\n'
-        '<td>A</td>\n'
-        '<td><div class="x">B</div></td>\n'
-        '</tr>\n</table>',
+        '<table class="wiki-content-table">\n<tr>\n<td>A</td>\n<td>\n<div class="x">B</div>\n</td>\n</tr>\n</table>',
     ),
     (
         "2625_ctrl_divscore_table",
         '[[div_ class="d1"]]\n||A||\n||B||\n[[/div]]',
-        '<div class="d1">||A||<br />\n'
-        '<table class="wiki-content-table">\n<tr>\n'
-        '<td>B</td>\n'
-        '</tr>\n</table></div>',
+        '<div class="d1">||A||<br />\n<table class="wiki-content-table">\n<tr>\n<td>B</td>\n</tr>\n</table>\n</div>',
     ),
 ]
 

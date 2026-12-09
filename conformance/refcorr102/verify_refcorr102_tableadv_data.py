@@ -60,7 +60,7 @@ CASES = [
     (
         'p04_explist_unified_normalizer_quirks',
         '[[ul id=" u-list" class="a\x1bb\x7fc" data-Empty=""]]\n[[li class="" data-Item="x\x7fy"]]A[[/li]]\n[[/ul]]',
-        '<ul id="u-list" class="abc" data-empty="">\n<li data-item="xy">A</li>\n</ul><br />',
+        '<ul id="u-list" class="abc" data-empty="">\n<li data-item="xy">A</li>\n</ul>\n<br />',
     ),
     (
         'p05_span_keeps_esc_and_del_control',
