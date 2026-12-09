@@ -34,7 +34,9 @@ class Text_Wiki_Parse_Ifexpr extends Text_Wiki_Parse {
         // separators define true (parts[1]) and false (parts[2]) branches;
         // trailing spaces/tabs before `]]` are trimmed on the final segment.
         $parts = Text_Wiki_Internal_ExprEvaluator::splitBranches($body);
-        $condition = $parts[0];
+        // REFCORR102 (#129): trim trailing spaces, tabs, and newlines on the
+        // condition argument before evaluation (matching #expr / REFCORR92 #2348).
+        $condition = rtrim($parts[0], " \t\n\r");
         list($value, $truth) = Text_Wiki_Parse_Expr::condition($condition);
         if ($truth === null) {
             return $value;

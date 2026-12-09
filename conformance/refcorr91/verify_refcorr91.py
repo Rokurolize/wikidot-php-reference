@@ -76,7 +76,18 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    # REFCORR102 addendum (#130): var-2342-expr-rparen-const (`[[#expr (2)PI]]`)
+    # was an unverified mechanism variation in REFCORR91, subsequently superseded
+    # by saved-page live evidence in Rokurolize/wikidot-php-reference#130
+    # (sandbox-for-codex.wikidot.com/ad7-preproc-20261208-224833-d06a6b09,
+    # rev 0 / revision_id 1548887079): live Wikidot does NOT insert implicit `*`
+    # between `)` and constants, producing a stack error. Keep expected.json and
+    # before/after-render.jsonl untouched as historical snapshot-114 provenance.
+    SUPERSEDED_REFCORR102 = {
+        'var-2342-expr-rparen-const': '<p>run-time error: too many values in the stack</p>',
+    }
+    byte_fail = [cid for cid, want in expected.items()
+                 if got.get(cid) != SUPERSEDED_REFCORR102.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -103,10 +114,12 @@ def main():
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
-    variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]
+    variation_fail = [cid for cid in variations
+                      if cid not in SUPERSEDED_REFCORR102 and baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
+    after_record_fail = [cid for cid, want in after_rows.items()
+                         if got.get(cid) != SUPERSEDED_REFCORR102.get(cid, want)]
 
     mechanism_fail = []
     # #2343: blk-span-id-and-block-child allocates 3 Paragraph pairs (the third wraps </div><br /></span>)

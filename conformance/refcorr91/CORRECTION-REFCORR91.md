@@ -29,3 +29,7 @@ Zero older verifiers required reconciliation; all 65 pre-existing verifiers cont
 - `php -l` passed with zero syntax errors on all 3 modified PHP files (`Iftags.php`, `Expr.php`, `Paragraph.php`).
 - `python3 conformance/refcorr91/verify_refcorr91.py`: PASS (13 live-backed corrections, 5 mechanism variations, 9 nonregression controls, 3/3 `snapshot-113` before-copies).
 - Full verifier sweep (`python3 /home/roku/.local/state/wikijump/muse-bhl/php-refcorr85-prep/run_verifier_sweep.py /home/roku/src/Rokurolize/wikidot-php-reference /tmp/refcorr91-sweep-final 360`): 66/66 PASS (PHP 8.6.0, Python 3.15.2, libtidy 5.8.0).
+
+## Addendum (REFCORR102)
+
+Mechanism variation `var-2342-expr-rparen-const` (`[[#expr (2)PI]]`, originally an unverified harness variation) was subsequently superseded by saved-page live evidence in `Rokurolize/wikidot-php-reference#130` (`https://sandbox-for-codex.wikidot.com/ad7-preproc-20261208-224833-d06a6b09`, rev 0 / `revision_id=1548887079`) and fixed in `conformance/refcorr102/`: live Wikidot does not insert implicit `*` between `)` and constants, so `(2)PI` yields `<p>run-time error: too many values in the stack</p>` (while `(2)3` still yields `<p>6</p>`). Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched as provenance; `verify_refcorr91.py` verifies `var-2342-expr-rparen-const` against the REFCORR102 expectation.

@@ -241,9 +241,8 @@ class Text_Wiki_Internal_ExprEvaluator
                 continue;
             }
             if ($kind === 'const') {
-                if ($prevKind === 'rparen') {
-                    self::pushOp(self::opInfo('*', false), $opStack, $output);
-                }
+                // REFCORR102 (#130): live Wikidot does NOT insert implicit `*`
+                // between `)` and constants (e.g. `(2)PI` yields stack error).
                 $output[] = array('type' => 'const', 'name' => $val);
                 $prevKind = 'val';
                 continue;
@@ -390,9 +389,11 @@ class Text_Wiki_Internal_ExprEvaluator
                 if ($name === 'abs') {
                     $stack[] = abs($args[0]);
                 } elseif ($name === 'min') {
-                    $stack[] = min($args);
+                    // REFCORR102 (#131): cast min()/max() result to float so
+                    // min(null, -1) -> 0 while max(false, -1) -> -1 on live.
+                    $stack[] = (float) min($args);
                 } else {
-                    $stack[] = max($args);
+                    $stack[] = (float) max($args);
                 }
                 continue;
             }
