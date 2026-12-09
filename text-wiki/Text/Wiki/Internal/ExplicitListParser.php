@@ -201,6 +201,8 @@ class Text_Wiki_Internal_ExplicitListParser
             && ($this->isTok($ntm[2], $this->rule, 'bullet_list_end') || $this->isTok($ntm[2], $this->rule, 'number_list_end'))) {
             return rtrim($chunk, "\n");
         }
+        // ak-098: token-only chunk (e.g. Blockquote end before [[/ol]]) is contiguous in s129; a retained "\n" becomes a stray <br />.
+        if (preg_match('/^(?:' . $d . '\d+' . $d . '|\s)*$/', $chunk) === 1) { return rtrim($chunk, "\n"); }
         return (substr($chunk, -1) === "\n") ? substr($chunk, 0, -1) : $chunk;
     }
     protected function stripNativeListStartNewline($out, $d)

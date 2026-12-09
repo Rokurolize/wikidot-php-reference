@@ -13,8 +13,6 @@
  * @link       http://pear.php.net/package/Text_Wiki
  */
 
-require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
-
 /**
  * This class renders URL links in XHTML.
  *
