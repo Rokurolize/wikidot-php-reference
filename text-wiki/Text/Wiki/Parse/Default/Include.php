@@ -36,12 +36,12 @@
 *
 * @author Paul M. Jones <pmjones@php.net>
 *
-* R2 REWRITE (2026-11-20, coordinator): the fossil's single regex
+* R2 REWRITE (2026-11-20, coordinator): original Wikidot's single regex
 * scanner is replaced by a hand scanner implementing the
 * live-adjudicated include grammar (GRAMMAR-INCLUDE.md rules
 * S1-S5, G1-G5, Q1-Q3, F1-F2, X1-X4; correction classes C2, C3
 * and C5 of conformance-refphp/R2-INCLUDE.md). Kept from the
-* fossil: the substitution fold (str_replace per argument, in
+* original Wikidot: the substitution fold (str_replace per argument, in
 * source order; already live-exact), the fetch through
 * DB_PagePeer::selectByName on the current site, the
 * missing-page error block, the "\n\n" splice padding, the
@@ -105,7 +105,7 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
     }
 
     // One expansion pass over $src (ftml include() is also one
-    // pass; the fossil recursion loop above re-runs passes).
+    // pass; the original Wikidot recursion loop above re-runs passes).
     function refExpandPass($src)
     {
         $len = strlen($src);
@@ -347,9 +347,9 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
         return array($key, $value);
     }
 
-    // Fetch and substitute (the fossil body, with the fold fed
+    // Fetch and substitute (the original Wikidot body, with the fold fed
     // by the ordered argument list). Returns the replacement
-    // text with the fossil's "\n\n" padding (class P).
+    // text with original Wikidot's "\n\n" padding (class P).
     function refFetch($resolved, $args)
     {
         list($siteName, $pageName) = $resolved;

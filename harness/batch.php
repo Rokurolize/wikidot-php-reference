@@ -49,7 +49,7 @@ while (($line = fgets(STDIN)) !== false) {
     // Input stage: line-ending normalization (R2-INCLUDE.md C1).
     $src = str_replace("\r\n", "\n", $src);
     // Lone \r is NOT normalized here: it is still present at the
-    // Include stage in the fossil's order (Prefilter, rule 2,
+    // Include stage in original Wikidot's order (Prefilter, rule 2,
     // converts it afterwards), and the scanner/grammar split
     // treats it asymmetrically (see R2-INCLUDE.md C1).
     try {

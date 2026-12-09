@@ -70,7 +70,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
      * div-end-to-table junctions of the package 2.1 holdout, while a
      * break before a line table or a div block is served. The block
      * set for the preceding token is the Paragraph rule's skip list.
-     * Every other single newline keeps the fossil behavior.
+     * Every other single newline keeps the original Wikidot behavior.
      */
     function parse()
     {

@@ -1,18 +1,18 @@
 <?php
 // Reference harness configuration: mirrors WikiTransformation::resetWiki()
-// (fossil php/utils/WikiTransformation.php) in its default page mode, so the
+// (original Wikidot php/utils/WikiTransformation.php) in its default page mode, so the
 // standalone Text_Wiki runs under the same configuration production used.
 // Mode-specific overrides (post/list) and per-page settings (setPage) are
 // environment, to be layered in as R2 needs them.
 
-// The fossil registers a global page-existence callback for freelinks.
+// Original Wikidot registers a global page-existence callback for freelinks.
 // The reference harness treats a fixed in-memory page set as existing;
 // R2 will wire it to the differential corpus's page set.
 // REFCORR13 R13-AGY2 D13: the callback's truthy value is the PAGE ID the
 // render rules pass to DB_PagePeer::selectByPrimaryKey(), not a bare bool.
 // Returning true here was what made textFromTitle resolution unreachable.
 //
-// REFCORR19 F9 (KO-input fragility): the fossil mints a small-integer page
+// REFCORR19 F9 (KO-input fragility): original Wikidot mints a small-integer page
 // id, but the reference's page universe is the census's full existing-pages
 // set (11k+ KO names) compressed into only 1000 possible ref_page_id values,
 // so id -> page is lossy (many names share an id). A textFromTitle link

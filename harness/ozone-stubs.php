@@ -23,7 +23,7 @@ if (!function_exists('mkdirfull')) {
 }
 
 // REFCORR13 R13-AGY2 D13: the harness must hand the Freelink/Wikilink
-// renderers a page ID (the fossil's `exists` value), and must be able to
+// renderers a page ID (original Wikidot's `exists` value), and must be able to
 // resolve that ID back to a RefPage carrying the authored page title. One
 // deterministic ID function is shared by wikiPageExists(), selectByName()
 // and selectByPrimaryKey() so the three lookups agree.
@@ -43,7 +43,7 @@ if (!isset($GLOBALS['REF_PAGE_TITLES'])) {
 
 // Iftags page-context stub (R2-next stage, root-owned, disclosed in
 // conformance-refphp/R2-NEXT.md). The harness injects a RefPage into
-// $wiki->vars['page'] for cases that declare a "tags" array, so the fossil
+// $wiki->vars['page'] for cases that declare a "tags" array, so the original Wikidot
 // Iftags parse rule reads a deterministic tag set instead of dereferencing
 // unset page state. Absent tags means an untagged page.
 class RefPage {
@@ -76,7 +76,7 @@ class RefPage {
 }
 
 // Math parse rule throws this on \include / \input in an equation body; the
-// fossil OZONE class is absent from the vendored snapshot, so the stub lets
+// original Wikidot OZONE class is absent from the vendored snapshot, so the stub lets
 // that branch be observed as a caught reference error rather than a fatal.
 if (!class_exists('ProcessException')) {
     class ProcessException extends Exception {}
@@ -184,7 +184,7 @@ class DB_PagePeer {
 // Math render drives an external LaTeX pipeline (OZONE's LatexRenderer
 // writes a PNG per equation). That is image generation, outside the
 // reference's parse-semantics scope. This no-op stub makes the render
-// rule take its own fossil failure path (the "equation has not been
+// rule take its own original Wikidot failure path (the "equation has not been
 // processed correctly" error block) instead of fataling; the Math and
 // Mathinline PARSE rules are unaffected and run for real.
 class LatexRenderer {
@@ -195,11 +195,11 @@ class LatexRenderer {
 }
 
 // Module environment stubs (R2 module stage). The OZONE module classes are
-// absent from this fossil snapshot, and module evaluation (what ListPages or
+// absent from this archived Wikidot snapshot, and module evaluation (what ListPages or
 // Rate compute) is a serving-layer concern outside the R2 reference's scope.
-// The fossil render rule only asks the environment two questions: can this
+// The original Wikidot render rule only asks the environment two questions: can this
 // site use the named module, and what is its template name. We model the
-// standard-site case: available names (case-insensitive) take the fossil's
+// standard-site case: available names (case-insensitive) take original Wikidot's
 // \xFEmodule ... \xFE handoff marker (the serving layer would expand that
 // marker, which we do not model); any other name takes the render rule's
 // "does not exist" error-block path. REFCORR13 R13-AGY2 D14 extends the

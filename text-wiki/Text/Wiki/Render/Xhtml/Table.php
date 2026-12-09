@@ -53,12 +53,12 @@ class Text_Wiki_Render_Xhtml_Table extends Text_Wiki_Render {
         extract($options);
 
         // Free format is an optional caller-supplied attribute fragment; when
-        // absent it contributes nothing. R2-Table correction C1: the fossil
+        // absent it contributes nothing. R2-Table correction C1: the original Wikidot
         // wrote a bare space before '>' on every cell tag and pretty-printed
         // tables with four/eight-space indents and blank lines around the
         // whole table. Live Wikidot and the pinned wikidot.html corpus emit
         // no indent, no surrounding blank lines, and no stray attribute
-        // space, so those fossil-era artifacts are removed here. The newline
+        // space, so those legacy Wikidot artifacts are removed here. The newline
         // after cell_end is live truth and is kept.
 
         $format = isset($format) ? ' '. $format : '';

@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
  * raw-escape table: spaces become &#32;, NUL becomes a regular space, the five
  * HTML-significant ASCII characters are entity-escaped, and apostrophes stay
  * literal (ftml's escape_wikidot_raw in render/html/escape.rs; live probe
- * muse-probe-r2formraw-raw-entities). The fossil's bare htmlspecialchars()
+ * muse-probe-r2formraw-raw-entities). Original Wikidot's bare htmlspecialchars()
  * emitted neither the wrapper nor the space escaping and escaped apostrophes
  * under PHP 8's ENT_QUOTES default.
  *

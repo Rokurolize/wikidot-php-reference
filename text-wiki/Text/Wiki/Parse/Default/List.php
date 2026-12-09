@@ -32,7 +32,7 @@ require_once __DIR__ . '/../../Internal/ExplicitListParser.php';
 * text. The outer regex finds a maximal run; process() then turns its lines
 * into the token stream consumed by the Xhtml render rule.
 *
-* R2 List corrections against live Wikidot (fossil-era artifacts): an item
+* R2 List corrections against live Wikidot (legacy Wikidot artifacts): an item
 * whose body is empty or whitespace-only is dropped unless a deeper item
 * immediately follows it, in which case it survives as an empty list item
 * holding the child list; a list whose every item is empty emits no list at

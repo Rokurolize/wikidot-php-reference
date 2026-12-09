@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
 /**
  * Parses @@...@@ raw spans (R2 Form/Raw/Rawold corrected).
  *
- * The fossil used a single lazy regex, which could not express the live
+ * Original Wikidot used a single lazy regex, which could not express the live
  * Wikidot/ftml run shapes and cross-line closer. The corrected rule is a
  * left-to-right scanner over the source mirroring ftml's
  * parsing/rule/impls/raw.rs special cases, verified against live probes

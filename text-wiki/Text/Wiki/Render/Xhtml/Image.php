@@ -196,7 +196,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
                 /** @todo This needs to honor interwiki (pmjones) */
                 /** @todo This needs to honor freelinks (pmjones) */
                 // R2-PARA correction C5: a fragment-only link stays a bare
-                // fragment on live, while the fossil prepended '/', turning
+                // fragment on live, while original Wikidot prepended '/', turning
                 // `link="#x"` into `href="/#x"` (probe p08, pin image/basic).
                 $linkValue = $options['attr']['link'];
                 if ($linkValue === '#') {
@@ -273,10 +273,10 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             $href = str_replace(' ', '%20', $href);
             $href = htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($href), ENT_COMPAT, 'UTF-8');
             $css = $this->formatConf(' class="%s"', 'css_link');
-            // R2-PARA correction C8: the fossil emitted a stray space before
+            // R2-PARA correction C8: original Wikidot emitted a stray space before
             // '>' on every anchor and padded the target attribute with a
             // trailing space (`<a href="x"  target="y" >`). Live and the pins
-            // emit the compact form, matching the same fossil-era artifact
+            // emit the compact form, matching the same legacy Wikidot artifact
             // corrected in the Table renderer.
             $target = '';
             if (!empty($options['target'])) {

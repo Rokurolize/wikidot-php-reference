@@ -45,7 +45,7 @@ class Text_Wiki_Parse_Superscript extends Text_Wiki_Parse {
     * 
     */
     
-    // R2-inline3 correction C1: the fossil regex required a non-whitespace
+    // R2-inline3 correction C1: the original Wikidot regex required a non-whitespace
     // character at both edges of the body, so a bare `^^^^` (an empty
     // superscript pair) never paired and its four markers survived as literal
     // text. Live Wikidot consumes the markers and emits nothing: saved-page

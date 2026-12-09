@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
  * Text span.
  *
  * Live Wikidot emits a bare <span> when the attribute set is empty. The
- * fossil template prefixed every attribute with a space on top of the space
+ * original Wikidot template prefixed every attribute with a space on top of the space
  * already present after "<span", producing "<span  ...>", and it rendered
  * even an empty attribute set; live probes muse-probe-r2contain-span-p01
  * through p34 settle the corrected form. Attribute values are escaped as

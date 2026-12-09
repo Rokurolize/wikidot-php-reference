@@ -50,7 +50,7 @@ class Text_Wiki_Render_Xhtml_Div extends Text_Wiki_Render {
 
         if ($options['type'] == 'start') {
             $argstr = Text_Wiki_Internal_WikidotAttrNormalizer::renderAttrs($options['args']);
-            // R4-corr correction (fossil artifact): the fossil's literal
+            // R4-corr correction (legacy Wikidot artifact): original Wikidot's literal
             // "<div " carried a space the argument string does not need:
             // with no arguments it emitted "<div >", and each argument
             // already carries its own leading space, so with arguments it

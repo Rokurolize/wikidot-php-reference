@@ -45,8 +45,8 @@ class Text_Wiki_Parse_Subscript extends Text_Wiki_Parse {
      * 
      */
     
-    // R2-INLINE3 C1 (fossil-era artifact, Stage-1 empty-pair drop):
-    // the fossil pattern requires a non-whitespace body, so an adjacent
+    // R2-INLINE3 C1 (legacy Wikidot artifact, Stage-1 empty-pair drop):
+    // the original Wikidot pattern requires a non-whitespace body, so an adjacent
     // pair of markers (,,,,) never matched and was left as literal text.
     // Live Wikidot pairs adjacent markers first-fit and drops the empty
     // pair: the frozen pin test/subscript/basic renders ",,,," as
@@ -112,7 +112,7 @@ class Text_Wiki_Parse_Subscript extends Text_Wiki_Parse {
     function process($matches) {
         // R2-INLINE3 C1: the ,,,, alternation has no body group; returning ''
         // consumes both markers and emits no token pair, which is the
-        // empty-pair drop live performs. A non-empty body keeps the fossil
+        // empty-pair drop live performs. A non-empty body keeps the original Wikidot
         // token pair unchanged.
         $body = isset($matches[1]) ? $matches[1] : '';
         if ($body === '') {

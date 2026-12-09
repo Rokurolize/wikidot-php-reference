@@ -46,9 +46,9 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
     * ordinary text plus token delimiters, which makes this the one place
     * where whole-document output shaping can be applied without touching a
     * construct's own content. Three operations are owed to live here; the
-    * fossil rule had only the first.
+    * original Wikidot rule had only the first.
     *
-    * Newline removal is the fossil behavior and stays as it was: it drops
+    * Newline removal is the original Wikidot behavior and stays as it was: it drops
     * the framework's leading and trailing padding newlines. Block renderers
     * emit their own inter-block newlines afterwards, so this cannot erase a
     * paragraph or a line break.
@@ -90,7 +90,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
     {
         $source = $this->wiki->source;
 
-        // Fossil behavior: remove all remaining newlines.
+        // Original Wikidot behavior: remove all remaining newlines.
         $source = str_replace("\n", '', $source);
 
         // R11-CONCAT: live's purifyHtml drops the discarded C0 control set

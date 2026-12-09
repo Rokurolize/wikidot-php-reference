@@ -61,7 +61,7 @@ class Text_Wiki_Render_Xhtml_Interwiki extends Text_Wiki_Render {
             $href = $this->conf['sites'][$site];
         } else {
             // REFCORR4 Batch C: live escapes the unknown-site fallback
-            // with ENT_COMPAT (probe p16/f10); the fossil returned it raw.
+            // with ENT_COMPAT (probe p16/f10); original Wikidot returned it raw.
             return htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
         }
 

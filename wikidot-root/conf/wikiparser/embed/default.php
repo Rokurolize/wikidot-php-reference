@@ -7,7 +7,7 @@ $patterns = array(
 	// del.icio.us "Save This Page"
 	'del_save' => ';^<a href="http://del\.icio\.us/post" onclick="window\.open\(\'http://del.icio.us/post[^"]*">[^<>]+</a>$;s',
 	// C-SUSPECT-CODEEMBED-1: live's deployed allowlist has retired the
-	// old digg script entry; the fossil config's entry is removed here.
+	// old digg script entry; the original Wikidot config's entry is removed here.
 	// digg this
 	'digg_this' => ';^<script>\s*digg_url\s*=\s*[\'"][^\'"]+[\'"]\;\s*</script>\s*<script src="http://digg.com/api/diggthis.js">\s*</script>\s*$;s',
 	
@@ -17,7 +17,7 @@ $patterns = array(
 	// standalone HTML-only statcounter form. Eight fresh valid/stable probes
 	// (bare img, data-src/http or javascript, real src/http or javascript,
 	// statcounter-domain img, anchored and comment-framed forms) all serve
-	// the no-match error block, so retaining this fossil pattern incorrectly
+	// the no-match error block, so retaining this legacy pattern incorrectly
 	// admits arbitrary <img> HTML before the sanitizer.
 	
 	//feedblitz - subscribe

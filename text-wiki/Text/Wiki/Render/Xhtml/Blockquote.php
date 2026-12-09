@@ -47,7 +47,7 @@ class Text_Wiki_Render_Xhtml_Blockquote extends Text_Wiki_Render {
         $type = $options['type'];
         $level = $options['level'];
 
-        // R2-BLOCK C1: the fossil pretty-printed nested blockquotes with four
+        // R2-BLOCK C1: original Wikidot pretty-printed nested blockquotes with four
         // spaces per level. Live (saved-page probes and ftml's corpus pins)
         // emits no such padding, and the level is not part of the observable
         // blockquote shape, so the padding is removed. $level stays in the

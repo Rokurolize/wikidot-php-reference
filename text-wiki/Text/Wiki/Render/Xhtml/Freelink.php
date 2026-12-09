@@ -78,7 +78,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
             return '<a' . $targetAttr . ' href="' . htmlspecialchars($hrefUrl, ENT_COMPAT, 'UTF-8') . '">' . $text . '</a>';
         }
 
-        // The fossil site branch (cross-site http://site.URL_DOMAIN/page) is
+        // The original Wikidot site branch (cross-site http://site.URL_DOMAIN/page) is
         // unreachable after the parse correction removed the :: convention;
         // live treats :: as a local slug. Kept for completeness only.
         if ($site) {
@@ -98,7 +98,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         }
 
         if ($exists && $textFromTitle) {
-            // Serving-layer lookup still owned by the fossil; a harness stub
+            // Serving-layer lookup still owned by original Wikidot; a harness stub
             // need is reported to root rather than edited by this rule owner.
             $pageObj = DB_PagePeer::instance()->selectByPrimaryKey($exists);
             $text = $pageObj->getTitleOrUnixName();

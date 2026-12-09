@@ -54,7 +54,7 @@ class Text_Wiki_Render_Xhtml_Form extends Text_Wiki_Render {
                 . $prefix . $line
                 . '</span>';
         }
-        // Kept for compatibility with the fossil's begin/field/end token
+        // Kept for compatibility with original Wikidot's begin/field/end token
         // shape; live evidence gives those no observable role on a saved
         // anonymous page view.
         return '';

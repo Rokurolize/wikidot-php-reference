@@ -1,7 +1,7 @@
 <?php
 // Minimal PEAR shim for the standalone reference implementation.
 //
-// The fossil stack ran against a system PEAR installation. The
+// The original Wikidot stack ran against a system PEAR installation. The
 // vendored code in this reference uses exactly two PEAR entry
 // points: PEAR::isError (Text_Highlighter's offline Generator,
 // not on the render path) and PEAR::raiseError (Text_Highlighter

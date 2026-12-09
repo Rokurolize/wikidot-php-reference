@@ -86,8 +86,8 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
             'mms://',
             // R2-inlined: live Wikidot autolinks these additional schemes
             // (ftml URL rule WIKIDOT_ONLY_AUTOLINK_SCHEMES plus the corpus pin
-            // test/link/autolink-wikidot-schemes/wikidot.html). The fossil list
-            // predates them; this is a fossil-era artifact correction (C1).
+            // test/link/autolink-wikidot-schemes/wikidot.html). The original Wikidot list
+            // predates them; this is a legacy Wikidot artifact correction (C1).
             'ssh://',
             'git://',
             'sftp://',
@@ -217,7 +217,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        // R2-inline1: the fossil's bare-URL matching is preserved here. An
+        // R2-inline1: original Wikidot's bare-URL matching is preserved here. An
         // earlier owner attempt split a double-bracket URL target at a pipe,
         // following ftml; the coordinator's live probe
         // muse-probe-r2in1-x-x04 shows live keeps the pipe inside the target,
