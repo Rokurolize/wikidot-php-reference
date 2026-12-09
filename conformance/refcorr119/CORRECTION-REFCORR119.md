@@ -6,7 +6,7 @@ HTTP requests were made.
 
 ## Symptom
 
-`> [[a]]\n> \n> [[ul]]\n> [[/ul]]\n> [[/a]]` (35 bytes, minimized from the
+`> [[a]]\n> \n> [[ul]]\n> [[/ul]]\n> [[/a]]` (38 bytes, minimized from the
 37,252-page corpus page `test/blockquote/quote-row-anchor-blank-line-reopen`)
 rendered as `<blockquote>71956284` — concatenated token ids — in both
 `render-raw` (Stage 1) and `render` (Stage 2). Snapshot-129 rendered cleanly;
@@ -27,8 +27,9 @@ loop in `Wiki.php` is not the root cause.)
 ## Fix
 
 Locate the anchor placeholder with `strrpos` over the head substring and cut
-there, falling back to the old arithmetic only if not found. Six added lines
-in `text-wiki/Text/Wiki/Internal/ExplicitListParser.php`; no other files.
+there, falling back to the old arithmetic only if not found. Eight inserted
+lines and one deleted in
+`text-wiki/Text/Wiki/Internal/ExplicitListParser.php`; no other files.
 
 ## Residual (documented, not claimed fixed)
 
