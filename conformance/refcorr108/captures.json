@@ -13,9 +13,9 @@
       "/tmp/ak-wave/master-3way-adjudication.json"
     ],
     "total_source_cases": 110,
-    "imported_cases": 94,
+    "imported_cases": 93,
     "tier_counts": {
-      "tier_1": 41,
+      "tier_1": 40,
       "tier_2": 38,
       "tier_3": 15
     },
@@ -31,7 +31,8 @@
         "ak-013",
         "ak-020",
         "ak-021",
-        "ak-031"
+        "ak-031",
+        "ak-049"
       ],
       "standalone_page_content_div_absorption": [
         "ak-018",
@@ -1293,37 +1294,6 @@
       "html": "<div style=\"text-align: center;\">\n<h1><span>h</span></h1>\n</div>\n<p>a</p>",
       "live_html": "<div style=\"text-align: center;\">\n<h1><span>h</span></h1>\n</div>\n<p>a</p>",
       "live_html_sha256": "07acd258ba13ff476d23197d60e945fb4a23334f4d6a5f2d283bd84089832156"
-    },
-    "ak-049": {
-      "site": "sandbox-for-codex",
-      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
-      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
-      "revision_id": 1548889764,
-      "revision_no": 0,
-      "capture_mode": "batch_clean",
-      "css_class": "case-ak-049",
-      "tier": 1,
-      "tier_label": "tier1_real_corpus_disagreements",
-      "cluster": "N19: inline-escape-plus-image-in-align-p-wrap",
-      "clusters": [
-        "N19: inline-escape-plus-image-in-align-p-wrap"
-      ],
-      "kind": "disagreement",
-      "severity": "structural",
-      "sources": [
-        "sources-25k"
-      ],
-      "orig_ids": [
-        "sources-25k:n19_inline_escape_plus_image_in_align_p_wrap"
-      ],
-      "saved_source_matches": true,
-      "stable": true,
-      "wikitext": "[[=]]\n@@ @@\n[[image a.png]]\n+ h\n[[/=]]",
-      "source": "[[=]]\n@@ @@\n[[image a.png]]\n+ h\n[[/=]]",
-      "source_sha256": "a7f04f3a7366d5d5317d6c2288ccf5eee080962f921e3c6d76cf47c5165daa39",
-      "html": "[[=]]<br />\n<span style=\"white-space: pre-wrap;\">&#32;</span><br />\n<img src=\"/local--files/ak-wave-master-clean-20261209-031720-3f42f440/a.png\" alt=\"a.png\" class=\"image\" />\n<h1><span>h</span></h1>",
-      "live_html": "[[=]]<br />\n<span style=\"white-space: pre-wrap;\">&#32;</span><br />\n<img src=\"/local--files/ak-wave-master-clean-20261209-031720-3f42f440/a.png\" alt=\"a.png\" class=\"image\" />\n<h1><span>h</span></h1>",
-      "live_html_sha256": "f0913e7da11fee7d528c0aaaa646cae0930907fb168d3d517abf60bc021fe201"
     },
     "ak-050": {
       "site": "sandbox-for-codex",
