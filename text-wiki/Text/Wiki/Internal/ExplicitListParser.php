@@ -70,8 +70,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (substr($chunk, -1) === "\n") { $chunk = substr($chunk, 0, -1); }
                     $top = $stack[$depth - 1];
                     if ($top['in_li']) { $out .= $chunk . $m[0][0]; continue; } // s129 stream: inner [[li]] stays literal in the open item body
-                    if (!$top['has_li'] && !$top['in_li'] && trim($chunk) !== '' && strpos($chunk, $delim) === false) {
-                        $out .= $this->addListTok('explicit_none_item_start') . $chunk . $this->addListTok('explicit_none_item_end');
+                    if (!$top['has_li'] && !$top['in_li'] && trim($chunk) !== '') { // s129: loose chunk wraps even when it holds tokens (e.g. Blockquote end)
+                        $stack[$depth - 1]['loose_wrapped'] = true; $out .= $this->addListTok('explicit_none_item_start') . rtrim($chunk, "\n") . $this->addListTok('explicit_none_item_end');
                     } else { $out .= $chunk; }
                     $out .= $this->addListTok('explicit_item_start', array(
                         'attrs' => $this->buildListAttrs($attrStr), 'lead' => '',
@@ -161,7 +161,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         continue;
                     }
                     $chunk = $this->formatLiChunk($chunk, $stack[$depth - 1]['in_span']);
-                    $out .= $chunk . $this->addListTok('explicit_item_end', array('omit_close' => true)) . $residual;
+                    $out .= $chunk . $this->addListTok('explicit_item_end', array('omit_close' => empty($stack[$depth - 1]['loose_wrapped']))) . $residual; // crossed loose-wrap lists need a real </li> for tidy repair
                     $stack[$depth - 1]['in_li'] = false;
                     if ($pos < $srcLen && $source[$pos] === "\n") {
                         while ($pos < $srcLen && preg_match('/^\n[ \t]*(?=\n|$)/', substr($source, $pos), $nlm)) {
