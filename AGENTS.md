@@ -11,7 +11,7 @@ Work only in this fork (`Rokurolize/wikidot-php-reference`). Upstream `scpwiki` 
 - `text-wiki/` — Working Text_Wiki library: parse rules (`Text/Wiki/Parse/Default/`), Xhtml render rules (`Text/Wiki/Render/Xhtml/`), modular internal helpers (`Text/Wiki/Internal/`, including `Stage2Purifier.php` which owns unconditional Stage 2 `libtidy.so.58` purification and anchor redistribution), and the pipeline frame (`Text/Wiki.php`, owning the 71-rule order, token allocation, module-family renumbering, and literal U+FFFD recovery).
 - `wikidot-root/` — Minimal runtime root (`conf/wikiparser/`, `lib/WDStringUtils.php`, `lib/PEAR.php` shim, and the external `lib/Text_Highlighter/` boundary). Keep parser logic out of `Text_Highlighter`.
 - `harness/` — Offline CLI drivers (`transform.php`, `batch.php`, `probe-source.php`, `state-restricted.php`, `render-restricted.php`, `prefix-source.php`, `rule-bisect.php`, `batch-census.php`, `statics-probe.php`, `pages.php`, `ozone-stubs.php`, `wiki-config.php`). No database, web server, or network access is needed.
-- `conformance/` and `conformance-ufffd/` — Provenance-backed differential records (`refcorrNN/` rounds through `refcorr117`, `stage2_purify.py` for purifying frozen pre-Stage-2 archive pins, and the U+FFFD family). Historical evidence is append-only: when a later round supersedes an older pin, mark the old expectation superseded and name the new round rather than erasing prior evidence.
+- `conformance/` and `conformance-ufffd/` — Provenance-backed differential records (`refcorrNN/` rounds, `stage2_purify.py` for purifying frozen pre-Stage-2 archive pins, and the U+FFFD family). Historical evidence is append-only: when a later round supersedes an older pin, mark the old expectation superseded and name the new round rather than erasing prior evidence.
 
 ## Runtime and rendering commands
 
@@ -48,7 +48,7 @@ Structural cleanup, modularization, or performance work in `text-wiki/` or `harn
 
 - **Gate 0 (Syntax and tier guard):** `php -l` passes on modified files, FFI + `libtidy.so.58` are active, and no unauthorized executable edits touch Tier 4 `// PARITY-INVARIANT:` zones.
 - **Gate 1 (Token and post-parse equivalence):** `harness/batch.php` `tokens`/`expand` outputs match `origin/main` with zero drift.
-- **Gate 2 (Full verifier sweep):** All `conformance/**/verify_*.py` scripts (98 currently; discovered dynamically via `rg --files conformance | rg '(^|/)verify_[^/]*\.py$' | sort`) pass with 0 failures.
+- **Gate 2 (Full verifier sweep):** All `conformance/**/verify_*.py` scripts (discovered dynamically via `rg --files conformance | rg '(^|/)verify_[^/]*\.py$' | sort`) pass with 0 failures.
 - **Gate 3 (Corpus render differential):** `harness/batch.php render` matches `origin/main` with 0 byte diffs for Tiers 1–3; any intentional diff is backed by a `REFCORR` round.
 
 ## Pull requests and snapshots
