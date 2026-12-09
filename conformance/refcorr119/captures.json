@@ -1,0 +1,30 @@
+{
+ "provenance": {
+  "round": "REFCORR119",
+  "saved_source_matches": true,
+  "note": "Offline round (zero live HTTP). Live pin for corpus-quote-row-anchor is the frozen ftml pin test/blockquote/quote-row-anchor-blank-line-reopen/wikidot.html (no digits; live reopens the anchor across the blank line — residual structural difference documented in CORRECTION-REFCORR119.md). leak-minimal is a harness-minimized derivative of that page. Exact after-bytes for leak-minimal/control shapes are harness-derived controls pinned by this round; the corpus page case asserts the live-pin property (no token-id digit leak) plus its pinned after-bytes.",
+  "source_of_cases": "L1d lane sub-125-unclosed minimal + verifier-A minimization; corpus page from ftml test/blockquote/quote-row-anchor-blank-line-reopen/input.ftml"
+ },
+ "cases": {
+  "leak-minimal": {
+   "source": "> [[a]]\n> \n> [[ul]]\n> [[/ul]]\n> [[/a]]",
+   "kind": "correction"
+  },
+  "corpus-quote-row-anchor": {
+   "source": "> [[a href=\"#x\"]]\n> \n> [[ul]]\n> [[li]]x[[/li]]\n> [[/ul]]\n> [[/a]]",
+   "kind": "correction"
+  },
+  "ak002-shape": {
+   "source": "> [[a href=\"#x\"]]\n> [[ul]]\n> [[li]]i[[/li]]\n> [[/ul]]\n> [[/a]]",
+   "kind": "control"
+  },
+  "plain-blockquote-list": {
+   "source": "> quote\n> [[ul]]\n> [[li]]i[[/li]]\n> [[/ul]]",
+   "kind": "control"
+  },
+  "plain-bold": {
+   "source": "Hello **bold** world.",
+   "kind": "control"
+  }
+ }
+}

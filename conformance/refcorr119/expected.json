@@ -1,0 +1,7 @@
+{
+ "leak-minimal": "<blockquote>\n<p><a href=\"\"><br /></a></p>\n</blockquote>",
+ "corpus-quote-row-anchor": "<blockquote>\n<p><a href=\"#x\"><br /></a></p>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>",
+ "ak002-shape": "<blockquote>\n<p><a href=\"#x\"><br /></a></p>\n<ul>\n<li>i</li>\n</ul>\n</blockquote>",
+ "plain-blockquote-list": "<blockquote>quote<br />\n<ul>\n<li>i</li>\n</ul>\n<br /></blockquote>",
+ "plain-bold": "<p>Hello <strong>bold</strong> world.</p>"
+}
