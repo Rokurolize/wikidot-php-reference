@@ -56,14 +56,6 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         // href, type)
         extract($options);
 
-        // REFCORR39: a described link is claimed before live's link-text
-        // sanitization removes the discarded C0 class, so a control-only
-        // label still renders an empty anchor rather than literalizing.
-        $href = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($href);
-        if (isset($text)) {
-            $text = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($text);
-        }
-
         // find the rightmost dot and determine the filename
         // extension.
         $pos = strrpos($href, '.');
@@ -75,12 +67,6 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         if ($type === 'inline' || $type === 'descr') {
             $href = str_replace('\\', '/', $href);
         }
-        // F-R2-68 correction (coordinator, 2026-11-20): live percent-encodes
-        // non-ASCII bytes in the emitted href (relay probe
-        // muse-probe-req-nbsp-url: the NBSP in an autolink href renders as
-        // %C2%A0, exactly as ftml has it; the reference kept the raw byte).
-        // Same bytewise encoding as the Image renderer's encodeNonAscii.
-        $href = Text_Wiki_Internal_WikidotUri::encodeNonAscii($href);
         $href = htmlspecialchars($href, ENT_COMPAT, 'UTF-8');
         if($href=="#"){
         	$href="javascript:;";
