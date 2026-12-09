@@ -73,10 +73,16 @@ CASES = [
         '* [[span_]]x[[/span]]',
         '<ul>\n<li><span>x</span></li>\n</ul>',
     ),
+    # REFCORR114 addendum: `p19_bullet_two_items` was a synthetic extrapolation
+    # (not present on live page ad8-inline-block-20261208-223710-0f0f7a6e) and
+    # is superseded by clean live capture `conformance/refcorr108/captures.json::ak-016`
+    # (`ak-wave-master-clean-20261209-031720-3f42f440`, rev 1548889764), which
+    # proves live consumes the trailing newline after scored `[[span_]]` on
+    # native list lines (`* [[span_]]x[[/span]]\n* m` -> `<ul>\n<li><span>x</span>* m</li>\n</ul>`).
     (
         'p19_bullet_two_items',
         '* [[span_]]x[[/span]]\n* y',
-        '<ul>\n<li><span>x</span></li>\n<li>y</li>\n</ul>',
+        '<ul>\n<li><span>x</span>* y</li>\n</ul>',
     ),
     (
         'ctrl_refcorr95_div_inline',
