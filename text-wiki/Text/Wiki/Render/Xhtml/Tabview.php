@@ -39,10 +39,7 @@ class Text_Wiki_Render_Xhtml_Tabview extends Text_Wiki_Render {
     function token($options) {
         
         if ($options['type'] == 'start') {
-            $out = <<<EOT
-<script type="text/javascript" src="/common--javascript/yahooui/element-beta-min.js"></script>
-<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>
-EOT;
+            $out = '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>';
             $args = $options['args'];
             $out .= '<div id="wiki-tabview-' . $options['tabviewId'] . '" class="yui-navset"><ul class="yui-nav">';
             foreach ($options['tabs'] as $tab) {
@@ -91,9 +88,10 @@ EOT;
 
             $out .= <<<EOT
 <script type="text/javascript">
-(function(){
+OZONE.dom.onDomReady(function(){
 	var tabView{$options['tabviewId']} = new YAHOO.widget.TabView('wiki-tabview-{$options['tabviewId']}');
-})();
+		}, "dummy-ondomready-block");
+	
 </script>
 EOT;
             

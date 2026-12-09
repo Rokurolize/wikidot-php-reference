@@ -380,7 +380,7 @@ class WDRenderUtils {
         if (!empty($options['image'])) {
             return '<span class="printuser avatarhover"><a href="' . $href
                 . '" onclick="' . $onclick . '"><img class="small" src="https://www.wikidot.com/avatar.php?userid='
-                . $id . '&amp;amp;size=small&amp;amp;timestamp=0" alt="' . $name
+                . $id . '&amp;size=small&amp;timestamp=0" alt="' . $name
                 . '" style="background-image:url(https://www.wikidot.com/userkarma.php?u='
                 . $id . ')" /></a><a href="' . $href . '" onclick="' . $onclick
                 . '">' . $name . '</a></span>';
