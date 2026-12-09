@@ -186,14 +186,14 @@ class Text_Wiki_Internal_ExplicitListParser
     }
     protected function findMatchingOpener(array $stack, $closeTag)
     {
-        for ($i = count($stack) - 1; $i >= 0; $i--) {
+        $firstUpper = -1; for ($i = count($stack) - 1; $i >= 0; $i--) {
             if ($stack[$i]['is_upper']) {
                 if ($stack[$i]['tag'] === $closeTag) { return array($i, true); }
-                continue;
+                $firstUpper = $i; continue;
             }
             return array($i, false);
         }
-        return array(-1, false);
+        return array($firstUpper, $firstUpper >= 0); // s129 synthetic: cross-type closer with only uppercase openers degrades the bottom-most one
     }
     protected function trimBeforeListClose($chunk, $d)
     {
