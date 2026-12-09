@@ -158,6 +158,10 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
             return "\n";
 
         case 'explicit_empty':
+            if (!empty($options['inline_empty']) && !empty($options['list_type'])) {
+                $listTag = ($options['list_type'] === 'ol') ? 'ol' : 'ul';
+                return '<' . $listTag . '></' . $listTag . '>';
+            }
         default:
             return '';
         }
