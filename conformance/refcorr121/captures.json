@@ -36,6 +36,14 @@
   "div-at-at-at-at": {
    "source": "[[div]]\n@@@@\n[[/div]]",
    "kind": "control"
+  },
+  "div-blank-separated-runs": {
+   "source": "[[div]]\n@@\n@@\n\n@@\n@@\n[[/div]]",
+   "kind": "control"
+  },
+  "image-crossline-raw": {
+   "source": "[[image http://e/\n@@\n@@]]",
+   "kind": "control"
   }
  },
  "live_html_gem_2406": "<div>\n<p><br /></p>\n</div>"

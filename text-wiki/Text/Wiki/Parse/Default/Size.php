@@ -313,7 +313,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
         // REFCORR121: the cross-line empty-raw sentinel is
         // flattened in Newline (immediately before Paragraph) instead, so Div
         // can still tell a raw-derived space from source whitespace.
-        // $placeholder left in the source on purpose.
+        // The sentinel is deliberately left in the source here.
     }
     
 }

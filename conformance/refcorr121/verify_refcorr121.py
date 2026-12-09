@@ -49,7 +49,7 @@ def main() -> int:
         failures.append(f"[live] gem case != frozen live capture: got {gem!r} want {live!r}")
     for label, table in (("render", rendered), ("render-raw", rendered_raw)):
         for cid, got in sorted(table.items()):
-            if "\xfe" in got:
+            if "\xfe" in got or "%FE" in got.upper():
                 failures.append(f"[{label}] {cid}: raw sentinel \\xFE leaked into output")
     before = {json.loads(l)["id"]: json.loads(l)["output"]
               for l in (HERE / "before-render.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}

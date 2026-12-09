@@ -6,3 +6,5 @@
 {"id": "div-whitespace-only", "source": "[[div]]\n  \n[[/div]]", "kind": "control"}
 {"id": "div-plain-text", "source": "[[div]]\nhi\n[[/div]]", "kind": "control"}
 {"id": "div-at-at-at-at", "source": "[[div]]\n@@@@\n[[/div]]", "kind": "control"}
+{"id": "div-blank-separated-runs", "source": "[[div]]\n@@\n@@\n\n@@\n@@\n[[/div]]", "kind": "control"}
+{"id": "image-crossline-raw", "source": "[[image http://e/\n@@\n@@]]", "kind": "control"}

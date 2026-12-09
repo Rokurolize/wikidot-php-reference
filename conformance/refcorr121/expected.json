@@ -6,5 +6,7 @@
  "div-truly-empty": "",
  "div-whitespace-only": "",
  "div-plain-text": "<div>\n<p>hi</p>\n</div>",
- "div-at-at-at-at": ""
+ "div-at-at-at-at": "",
+ "div-blank-separated-runs": "",
+ "image-crossline-raw": "<img src=\"http://e/\" alt=\" \" class=\"image\" />"
 }

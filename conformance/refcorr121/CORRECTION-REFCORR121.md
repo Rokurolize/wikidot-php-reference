@@ -26,18 +26,28 @@ the div vanished.
    Layer 2 still diverges (see Residual) and needs its own live-pinned
    round.
 
-## Fix (variant 2, measured by L1d verifier-B)
+## Fix (variant 2, measured by L1d verifier-B; hardened on review)
 
 - `Size.php`: stop flattening `\xFE\xFE` to a space (sentinel survives to
   Div; Div can tell raw-derived space from source whitespace).
 - `Newline.php`: flatten `\xFE\xFE` to a single space at the start of
   `parse()` (immediately before Paragraph, preserving the old downstream
   bytes; rule order Raw → Size → Div → Newline → Paragraph verified in
-  `Wiki.php`).
+  `Wiki.php`) **and** flatten the sentinel in token string values captured
+  by rules between Size and Newline (e.g. Image src baked `%FE%FE` into
+  its token when only the source was flattened). Pre-REFCORR121 the Size
+  flattening made both forms spaces; the token walk restores that.
 - `Div.php`: an attributeless div is vanished only when content is
-  whitespace-only (sentinel counted as space) **and** no paragraph run of
-  ≥ 2 raw-only lines is present. Truly-empty and whitespace-only divs keep
-  the C-STAGE2-2 suppression.
+  whitespace-only with sentinel pairs counted as space **and** no
+  paragraph run of ≥ 2 raw-only lines (counting `\xFE\xFE` pairs) is
+  present. Truly-empty and whitespace-only divs keep the C-STAGE2-2
+  suppression. (Review caught the first cut using raw `trim()`, which
+  never strips `\xFE` and made the run detector dead code; the clause now
+  uses the sentinel-replaced trim so the detector is live.)
+
+Known remaining window (probe-only path): restricted renders that include
+Size but not Newline can still leak the sentinel; full-pipeline renders
+always flatten in Newline. Sets without Size already leaked pre-round.
 
 ## Residual (documented, not claimed fixed)
 
@@ -56,6 +66,8 @@ the div vanished.
 
 - `before-render.jsonl` / `after-render.jsonl`: only the gem case changes
   (`<p><br /></p>` → `<div>\n<p><br /></p>\n</div>`, byte-equal to the
-  frozen live capture); all 7 controls byte-identical.
+  frozen live capture); all 9 controls byte-identical, including the
+  image-crossline-raw leak guard (sentinel in a captured token value
+  flattens back to the pre-round space) and blank-separated raw runs.
 - `verify_refcorr121.py`: red on the `.before-refcorr121` files, green
   after.

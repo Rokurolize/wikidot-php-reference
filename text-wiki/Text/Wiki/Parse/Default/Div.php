@@ -157,7 +157,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // wrapper: live renders <div><p><br /></p></div> (bank
         // gem-m4-live-results::2406_div_two_ml_raw; ftml 1.42.1 agrees).
         $rawLineRun = 0;
-        if ($args === array() && trim(str_replace("\xFE", ' ', $content)) === '') {
+        if ($args === array() && trim(str_replace("\xFE\xFE", ' ', $content)) === '') {
             $run = 0;
             $max = 0;
             $lineRaw = false;
@@ -180,15 +180,17 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                     $lineOther = false;
                     continue;
                 }
-                if ($ch === "\xFE") {
+                if ($ch === "\xFE" && $i > 0 && $content[$i - 1] === "\xFE") {
                     $lineRaw = true;
+                } elseif ($ch === "\xFE") {
+                    // first byte of a sentinel pair (counted on the second)
                 } elseif ($ch !== ' ' && $ch !== "\t" && $ch !== "\r") {
                     $lineOther = true;
                 }
             }
             $rawLineRun = $max;
         }
-        $vanished = (($args === array()) && trim($content) === '' && $rawLineRun < 2)
+        $vanished = (($args === array()) && trim(str_replace("\xFE\xFE", ' ', $content)) === '' && $rawLineRun < 2)
             || $nestedEmptyOuterEndId !== null;
 
         $startOpts = array('args' => $args, 'type' => 'start');
