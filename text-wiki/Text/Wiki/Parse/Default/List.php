@@ -118,26 +118,7 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
             );
         }
 
-        // REFCORR3 C-SUSPECT-LISTTABLE-6: a whitespace-only item survives
-        // only when a SURVIVING deeper item follows it. The old test read the
-        // unfiltered next line, so stacked empty items left a spurious parent
-        // behind; live emits no list at all for that shape. A backward
-        // fixpoint over the raw items is the minimal correction; R2's empty
-        // parent with a real child still survives.
-        $items = array();
-        $total = count($raw);
-        $survive = array_fill(0, $total, false);
-        for ($i = $total - 1; $i >= 0; $i--) {
-            $empty = (trim($raw[$i]['body']) === '');
-            $hasSurvivingChild = ($i + 1 < $total && $survive[$i + 1]
-                && $raw[$i + 1]['depth'] > $raw[$i]['depth']);
-            $survive[$i] = (! $empty || $hasSurvivingChild);
-        }
-        for ($i = 0; $i < $total; $i++) {
-            if ($survive[$i]) {
-                $items[] = $raw[$i];
-            }
-        }
+        $items = $raw;
         if (count($items) === 0) {
             return "\n\n";
         }
