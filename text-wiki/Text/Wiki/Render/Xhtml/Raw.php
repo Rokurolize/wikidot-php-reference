@@ -36,12 +36,3 @@ class Text_Wiki_Render_Xhtml_Raw extends Text_Wiki_Render {
             . '</span>';
     }
 }
-
-if (!function_exists('wikidotEscapeRaw')) {
-    /**
-     * Compatibility wrapper around Text_Wiki_Internal_WikidotEntityCodec::escapeRaw().
-     */
-    function wikidotEscapeRaw($s, $angle = false) {
-        return Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($s, $angle);
-    }
-}

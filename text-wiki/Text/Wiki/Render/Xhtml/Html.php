@@ -45,39 +45,11 @@ class Text_Wiki_Render_Xhtml_Html extends Text_Wiki_Render {
         'class' => 'html-block-iframe'
     );
 
-    private function pageSegment()
-    {
-        if (isset($this->wiki->vars['pageName']) && $this->wiki->vars['pageName'] !== '') {
-            return $this->wiki->vars['pageName'];
-        }
-        $page = isset($this->wiki->vars['page']) ? $this->wiki->vars['page'] : null;
-        if (is_object($page)) {
-            foreach (array('getName', 'getUnixName', 'getPageName') as $method) {
-                if (method_exists($page, $method)) {
-                    $name = $page->$method();
-                    if ($name !== null && $name !== '') {
-                        return $name;
-                    }
-                }
-            }
-            if (method_exists($page, 'getTitleOrUnixName')) {
-                $name = $page->getTitleOrUnixName();
-                if ($name !== null && $name !== '') {
-                    return $name;
-                }
-            }
-            if (isset($page->name) && $page->name !== '') {
-                return $page->name;
-            }
-        }
-        return '';
-    }
-
     private function storedHtmlSrc($body)
     {
         $digest = sha1($body);
         $token = (string) hexdec(substr(hash('sha256', $body), 0, 15));
-        $segment = $this->pageSegment();
+        $segment = $this->resolvePageSegment();
         return '/' . ($segment !== '' ? $segment . '/' : '') . 'html/' . $digest . '-' . $token;
     }
 

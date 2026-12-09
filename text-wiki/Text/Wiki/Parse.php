@@ -232,7 +232,7 @@ class Text_Wiki_Parse {
     *
     */
 
-    function getAttrs($text)
+    public static function getAttrs($text)
     {
         $tmp = explode('="', trim((string) $text));
 

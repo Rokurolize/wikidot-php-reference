@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
+
 /**
  * Form rule end renderer for Xhtml (R2 Form/Raw/Rawold corrected).
  *
@@ -8,25 +10,6 @@
  * the serving layer and is out of scope here. The parse rule stores one token
  * per line, so this renderer emits the same pre-wrap span as the Raw rule.
  */
-if (!function_exists('wikidotEscapeRaw')) {
-    // Canonical definition: Render/Xhtml/Form.php is loaded before Raw.php,
-    // so this is the copy that actually runs. REFCORR-NEXT (m2 FIX 1) adds
-    // the optional angle-raw NBSP serialization; Form's own calls pass no
-    // flag and therefore keep the original table.
-    function wikidotEscapeRaw($s, $angle = false) {
-        $table = array(
-            ' ' => '&#32;',
-            "\0" => ' ',
-            '>' => '&gt;',
-            '<' => '&lt;',
-            '&' => '&amp;',
-            "'" => "'",
-            '"' => '&quot;',
-        );
-        if ($angle) $table["\u{00A0}"] = '&nbsp;';
-        return strtr($s, $table);
-    }
-}
 
 class Text_Wiki_Render_Xhtml_Form extends Text_Wiki_Render {
 
@@ -36,7 +19,7 @@ class Text_Wiki_Render_Xhtml_Form extends Text_Wiki_Render {
             return '';
         }
         if (isset($options['text'])) {
-            $line = wikidotEscapeRaw($options['text']);
+            $line = Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($options['text']);
             // Live Form's literal lines indent with a Wikidot nbsp/space
             // alternation: each leading pair of spaces is &nbsp;&#32;, with
             // a trailing single space rendered as &#32; (probes

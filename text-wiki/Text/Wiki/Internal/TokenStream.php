@@ -257,21 +257,6 @@ class Text_Wiki_Internal_TokenStream
     }
 
     /**
-     * Remove all token placeholders from `$text`.
-     *
-     * @param string $text
-     * @param string $delim
-     * @return string
-     */
-    public static function stripAllPlaceholders($text, $delim = "\xFF")
-    {
-        if (strpos($text, $delim) === false) {
-            return $text;
-        }
-        return preg_replace(self::pattern($delim), '', $text);
-    }
-
-    /**
      * Remove placeholders whose integer token id is a key in `$removeIds`
      * using left-to-right token-boundary scanning (REFCORR22 R1 safe).
      *
