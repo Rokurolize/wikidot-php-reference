@@ -779,7 +779,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 }
                 $rule = strtolower($tok[0]);
                 if (! $seenBlockStart) {
-                    if ($rule === 'newline' || $rule === 'break') {
+                    // REFCORR116: indented-only comment lines emit a Comment
+                    // token that renders to the empty string. Treat it like a
+                    // break or empty Raw in an empty-lead run so a break line
+                    // between two <table> or <dl> blocks stays bare (<br />)
+                    // on live instead of wrapping in <p><br /></p>.
+                    if ($rule === 'newline' || $rule === 'break' || $rule === 'comment') {
                         continue;
                     }
                     // REFCORR36: a Size pair suppressed by Collapsible's
