@@ -1055,6 +1055,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if ($type === 'explicit_none_item_end') {
                     return $run;
                 }
+                if ($type === 'explicit_list_end' && !empty($tok[1]['no_li_root'])) {
+                    return $run;
+                }
                 if ($type === 'explicit_br_no_nl' && !empty($tok[1]['quote_list_lead'])) {
                     return $run;
                 }

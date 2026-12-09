@@ -974,8 +974,14 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             return false;
         }
         $next = $this->_nextBlockToken($src, $off + $len);
-        return $next !== null && strtolower($next[0]) === 'list'
-            && isset($next[1]['type']) && $next[1]['type'] === 'explicit_item_end';
+        if ($next === null || strtolower($next[0]) !== 'list'
+            || !isset($next[1]['type']) || $next[1]['type'] !== 'explicit_item_end') {
+            return false;
+        }
+        if (!empty($next[1]['omit_close']) && in_array(strtolower($prev[0]), array('collapsible', 'div', 'divalign', 'note'), true)) {
+            return false;
+        }
+        return true;
     }
 
     private function _betweenBlocks($src, $off, $len)
