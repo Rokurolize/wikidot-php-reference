@@ -175,7 +175,16 @@ def main():
     # [[div]], matching live libtidy drop-empty-elements. Keep expected.json and
     # before/after-render.jsonl untouched as historical snapshot-106 provenance.
     SUPERSEDED_REFCORR101 = {'control-scored-outer-nested-empty-boundary': ''}
-    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101}
+    # REFCORR107 (S03b) addendum: live Wikidot (inline3/tt/captures::tt17)
+    # confirms empty {{}} renders "" (and <div class="x"></div> inside an
+    # attributed div, matching control-size-attributed-div from REFCORR88)
+    # rather than leaving a bare <p></p> shell. Keep expected.json and
+    # before/after-render.jsonl untouched as historical provenance.
+    SUPERSEDED_REFCORR107 = {
+        'control-tt-empty-paragraph-root': '',
+        'control-970-attributed-div': '<div class="x"></div>',
+    }
+    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101, **SUPERSEDED_REFCORR107}
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 

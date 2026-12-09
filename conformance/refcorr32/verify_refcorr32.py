@@ -16,10 +16,21 @@ failed=[]; seen=set()
 SUPERSEDED_REFCORR85 = {
     'r32-freelink-categorized-case': '<p><a href="/decomm:723-D-1-testing-log">x</a></p>',
 }
+# REFCORR107 (Variant B1) addendum: live Wikidot (button/probes4-captures::sb07)
+# confirms the wrapping <p> around <div class="error-block"> is stripped by
+# Stage 2 purifyHtml. Keep refcorr32-expected.json untouched as provenance.
+SUPERSEDED_REFCORR107 = {
+    'r32-button-invalid-negative': (
+        '<div class="error-block"><em>lock</em> is not a valid button type</div>\n'
+        '<br />\n'
+        '<div class="error-block"><em>sitetools</em> is not a valid button type</div>'
+    ),
+}
+SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR85, **SUPERSEDED_REFCORR107}
 for line in p.stdout.splitlines():
     row=json.loads(line); cid=row['id']; seen.add(cid)
     got=row.get('output','').rstrip('\n')
-    want=SUPERSEDED_REFCORR85.get(cid, expected[cid]['html'])
+    want=SUPERSEDED_CURRENT.get(cid, expected[cid]['html'])
     if got!=want: failed.append((cid,want,got))
 missing=set(expected)-seen
 if missing or failed:

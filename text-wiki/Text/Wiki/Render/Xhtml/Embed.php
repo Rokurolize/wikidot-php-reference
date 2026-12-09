@@ -89,6 +89,9 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                     $decodedSrc = html_entity_decode($sm[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
                     $srcScheme = strtolower(trim($decodedSrc));
                     if (strpos($srcScheme, 'javascript:') === 0 || strpos($srcScheme, 'vbscript:') === 0) {
+                        // REFCORR107 (S02): rejected javascript:/vbscript: embed leaves an
+                        // empty <p></p> in Stage 1; live's purifyHtml strips it to "".
+                        $this->wiki->requiresPurify = true;
                         return '';
                     }
                 }

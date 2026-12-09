@@ -11,12 +11,19 @@ p=subprocess.run(['php','harness/batch.php','render'],input=payload,text=True,ca
 if p.returncode:
     sys.stderr.write(p.stderr); sys.exit(p.returncode)
 expected=json.load(open(os.path.join(BASE,'refcorr28-expected.json'),encoding='utf8'))
+# REFCORR107 (S02) addendum: live Wikidot captures (embed/captures::p17,
+# probes2::se02/se04/se06) confirm rejected javascript:/vbscript: [[embed]]
+# renders "" rather than Stage 1 <p></p>. Keep refcorr28-expected.json
+# untouched as frozen provenance.
+SUPERSEDED_REFCORR107 = {
+    'r28-embed-src-js-control': '',
+}
 failed=[]
 seen=set()
 for line in p.stdout.splitlines():
     row=json.loads(line); cid=row['id']; seen.add(cid)
     got=row.get('output','').rstrip('\n')
-    want=expected[cid]['html']
+    want=SUPERSEDED_REFCORR107.get(cid, expected[cid]['html'])
     if got!=want:
         failed.append((cid,want,got))
 missing=set(expected)-seen

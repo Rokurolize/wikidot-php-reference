@@ -75,6 +75,7 @@ class Text_Wiki_Parse_Tt extends Text_Wiki_Parse {
 
     function parse()
     {
+        $this->wiki->vars['tt_empty_suppressed'] = false;
         if (! $this->regex) {
             return;
         }
@@ -150,6 +151,7 @@ class Text_Wiki_Parse_Tt extends Text_Wiki_Parse {
         // {{\t0\t}}) is non-empty before trimming and renders <tt>0</tt> with
         // hoisted edge spaces.
         if ($body === '' || ($body === '0' && $leading === '' && $trailing === '')) {
+            $this->wiki->vars['tt_empty_suppressed'] = true;
             if ($body === '' && ($leading !== '' || $trailing !== '')) {
                 return ' ';
             }
