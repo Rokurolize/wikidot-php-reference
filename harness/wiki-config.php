@@ -24,9 +24,14 @@
 // census-supplied authored title. This is a harness-modeling choice; the
 // render rules only use the value as a truth flag, an array key and a
 // selectByPrimaryKey() argument, all of which accept a string.
-$GLOBALS['REF_EXISTING_PAGES'] = array();
+if (!isset($GLOBALS['REF_EXISTING_PAGES']) || !is_array($GLOBALS['REF_EXISTING_PAGES'])) {
+    $GLOBALS['REF_EXISTING_PAGES'] = array();
+}
 function wikiPageExists($page) {
-    if (in_array($page, $GLOBALS['REF_EXISTING_PAGES'], true)) {
+    $existing = (isset($GLOBALS['REF_EXISTING_PAGES']) && is_array($GLOBALS['REF_EXISTING_PAGES']))
+        ? $GLOBALS['REF_EXISTING_PAGES']
+        : array();
+    if (in_array($page, $existing, true)) {
         return $page;
     }
     return false;

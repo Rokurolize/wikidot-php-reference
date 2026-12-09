@@ -16,6 +16,9 @@ if (!function_exists('_')) {
 }
 if (!function_exists('mkdirfull')) {
     function mkdirfull($dir) {
+        if (!is_string($dir) || $dir === '') {
+            return;
+        }
         if (!file_exists($dir)) {
             mkdir($dir, 0777, true);
         }
@@ -28,7 +31,7 @@ if (!function_exists('mkdirfull')) {
 // deterministic ID function is shared by wikiPageExists(), selectByName()
 // and selectByPrimaryKey() so the three lookups agree.
 if (!function_exists('ref_page_id')) {
-    function ref_page_id($page) { return 1000 + crc32($page) % 1000; }
+    function ref_page_id($page) { return 1000 + crc32((string) ($page ?? '')) % 1000; }
 }
 
 // The pre-created live sandbox page whose special-character title minted the
@@ -53,11 +56,11 @@ class RefPage {
     private $title;
     private $name;
     public function __construct($source, $id, $tags = array(), $title = null, $name = '') {
-        $this->source = $source;
+        $this->source = (string) ($source ?? '');
         $this->id = $id;
-        $this->tags = $tags;
+        $this->tags = is_array($tags) ? $tags : array();
         $this->title = $title;
-        $this->name = $name;
+        $this->name = (string) ($name ?? '');
     }
     public function getSource() { return $this->source; }
     public function getPageId() { return $this->id; }
@@ -84,6 +87,7 @@ if (!class_exists('ProcessException')) {
 
 class RefSite {
     public function getSiteId() { return 1; }
+    public function getUnixName() { return 'sandbox'; }
     public function getLocalFilesPath() {
         return WIKIDOT_ROOT . '/tmp';
     }
@@ -113,6 +117,7 @@ class DB_PagePeer {
         return self::$inst;
     }
     public function selectByName($siteId, $pageName) {
+        $pageName = (string) ($pageName ?? '');
         $pages = $GLOBALS['REF_PAGES'] ?? array();
         if (array_key_exists($pageName, $pages)) {
             $titles = $GLOBALS['REF_PAGE_TITLES'] ?? array();
@@ -133,6 +138,9 @@ class DB_PagePeer {
     // rules dereference getTitleOrUnixName() unconditionally on that path,
     // and a null was the KO/JP/CN fatal (91/32/15 per 1000).
     public function selectByPrimaryKey($id) {
+        if ($id === null || $id === false || $id === '') {
+            return null;
+        }
         $pages = $GLOBALS['REF_PAGES'] ?? array();
         $titles = $GLOBALS['REF_PAGE_TITLES'] ?? array();
         if (is_string($id)) {
@@ -170,7 +178,7 @@ class DB_PagePeer {
     // pages by their Display form ":{site}:{page}", the same
     // key the G1.4 driver's MapIncluder uses.
     public function selectBySiteAndName($site, $pageName) {
-        $key = ':' . $site . ':' . $pageName;
+        $key = ':' . (string) ($site ?? '') . ':' . (string) ($pageName ?? '');
         $pages = $GLOBALS['REF_PAGES'] ?? array();
         if (array_key_exists($key, $pages)) {
             $titles = $GLOBALS['REF_PAGE_TITLES'] ?? array();
@@ -212,6 +220,9 @@ class LatexRenderer {
 class RefWikiSite {
     public function getUnixName() { return 'sandbox'; }
     public function getSiteId() { return 1; }
+    public function getLocalFilesPath() {
+        return WIKIDOT_ROOT . '/tmp';
+    }
 }
 $GLOBALS['site'] = new RefWikiSite();
 
@@ -241,7 +252,7 @@ class ModuleManager {
         return self::$inst;
     }
     public function canWikiUseModule($siteName, $moduleName) {
-        return in_array(strtolower($moduleName), self::$available, true);
+        return in_array(strtolower((string) ($moduleName ?? '')), self::$available, true);
     }
     public function resolveWikiModuleName($moduleName) {
         return $moduleName;
@@ -293,6 +304,7 @@ class Criteria {
     private $orders = array();
 
     public function add($column, $value = null, $comparison = '=') {
+        $column = (string) ($column ?? '');
         $this->conditions[$column] = array(
             'value' => $value,
             'comparison' => $comparison,
@@ -308,10 +320,15 @@ class Criteria {
     }
 
     public function getCondition($column, $default = null) {
+        $column = (string) ($column ?? '');
         if (array_key_exists($column, $this->conditions)) {
             return $this->conditions[$column]['value'];
         }
         return $default;
+    }
+
+    public function getOrders() {
+        return $this->orders;
     }
 }
 
@@ -377,7 +394,7 @@ class WDRenderUtils {
         $name = htmlspecialchars((string) $user->getName(), ENT_COMPAT, 'UTF-8');
         $href = 'https://www.wikidot.com/user:info/' . $unix;
         $onclick = 'WIKIDOT.page.listeners.userInfo(' . $id . '); return false;';
-        if (!empty($options['image'])) {
+        if (is_array($options) && !empty($options['image'])) {
             return '<span class="printuser avatarhover"><a href="' . $href
                 . '" onclick="' . $onclick . '"><img class="small" src="https://www.wikidot.com/avatar.php?userid='
                 . $id . '&amp;size=small&amp;timestamp=0" alt="' . $name
@@ -418,6 +435,16 @@ class DB_FilePeer {
             foreach ((array) $GLOBALS['REF_FILES'][$pageId] as $item) {
                 $out[] = ($item instanceof RefFile) ? $item : new RefFile($item);
             }
+            if ($criteria instanceof Criteria) {
+                foreach ($criteria->getOrders() as $ord) {
+                    if ($ord[1] === 'filename') {
+                        $dir = ($ord[0] === 'desc') ? -1 : 1;
+                        usort($out, function ($a, $b) use ($dir) {
+                            return $dir * strcmp($a->getFilename(), $b->getFilename());
+                        });
+                    }
+                }
+            }
             return $out;
         }
         return array();
@@ -447,6 +474,7 @@ class FlickrHandler {
 
     public function photos_getInfo($photoId, $secret = null) {
         ref_record_stub('flickr');
+        $photoId = (string) ($photoId ?? '');
         if (isset($GLOBALS['REF_FLICKR']) && is_array($GLOBALS['REF_FLICKR'])
             && array_key_exists($photoId, $GLOBALS['REF_FLICKR'])) {
             return $GLOBALS['REF_FLICKR'][$photoId];
@@ -456,8 +484,9 @@ class FlickrHandler {
 
     public function buildPhotoURL($photo, $size = null) {
         if (is_array($photo) && isset($photo['_attributes']['server'], $photo['_attributes']['id'], $photo['_attributes']['secret'])) {
-            return 'http://static.flickr.com/' . $photo['_attributes']['server'] . '/'
-                . $photo['_attributes']['id'] . '_' . $photo['_attributes']['secret'] . '.jpg';
+            return 'http://static.flickr.com/' . rawurlencode((string) $photo['_attributes']['server']) . '/'
+                . rawurlencode((string) $photo['_attributes']['id']) . '_'
+                . rawurlencode((string) $photo['_attributes']['secret']) . '.jpg';
         }
         return '';
     }
