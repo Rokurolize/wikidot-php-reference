@@ -27,7 +27,9 @@
  */
 
 class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
-    
+
+    public const REUSE_SAFE = true;
+
     private $_tabviewCounter = 0;
     
     /**

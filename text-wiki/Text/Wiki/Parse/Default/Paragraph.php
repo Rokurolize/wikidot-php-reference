@@ -99,6 +99,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     protected $namedAnchorContainerMap = null;
 
     protected function initSkipMaps() {
+        if ($this->skipMap !== null) {
+            return;
+        }
         $skip = $this->getConf('skip', array());
         $this->skipMap = array_flip($skip);
         $this->blockLeadSkipMap = array_flip(
@@ -118,6 +121,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * joins change which source runs exist at all.
      */
     function parse() {
+        $this->scoredSpans = array();
         $this->initSkipMaps();
         $hasHoriz = false;
         $hasTableadv = false;
