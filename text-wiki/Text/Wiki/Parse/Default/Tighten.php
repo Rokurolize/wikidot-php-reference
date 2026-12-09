@@ -428,6 +428,13 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * content are preserved exactly as the regex trims above leave them.
      */
     protected function trimEdgeSpacesThroughInvisible($source, $trimAfter, $trimBefore) {
+        // Literal-U+FFFD recovery owns placeholder adjacency and can leak
+        // token indexes (Wiki.php renderLiteralUfffdRecovery); deleting
+        // the space beside a placeholder here would manufacture that
+        // adjacency. Mirror suppressInvisibleOnlyContainers' gate.
+        if (strpos($source, "\xEF\xBF\xBD") !== false) {
+            return $source;
+        }
         if ((empty($trimAfter) && empty($trimBefore))
             || strpos($source, ' ') === false
             || strpos($source, $this->wiki->delim) === false) {

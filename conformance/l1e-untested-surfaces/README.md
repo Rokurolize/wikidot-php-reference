@@ -36,6 +36,12 @@ multi-call `transform()` state, and harness string/page-var setup).
   beside the edge token; a direct-invisible empty-atom placeholder
   blocked the trim (`<p> x</p>` raw). New segment pass trims through
   direct-invisible placeholders only; visible tokens still block.
+  The pass is U+FFFD-gated like its sibling passes: ungated, it deleted
+  the space between a literal U+FFFD and a placeholder, manufacturing
+  the adjacency `renderLiteralUfffdRecovery` treats as a token-index
+  leak (pr-reviewer blocking issue on the first head; gated output
+  verified byte-identical to the `2ecf738` baseline on U+FFFD shapes
+  and pinned in the verifier §G).
 - **Newline** `Parse/Default/Newline.php`: `_blockSkipList()` cached the
   first instance's Paragraph `skip` conf in a function static, leaking it
   to every later `Text_Wiki` instance in the process (proven pre-fix by

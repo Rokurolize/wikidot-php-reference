@@ -162,6 +162,30 @@ check("F:blockskiplist-per-instance",
       skips.get("a") == ["alpha"] and skips.get("b") == ["beta"],
       f"got {skips!r} (pre-fix both were ['alpha'])")
 
+# --- G. B3 must stay U+FFFD-gated (pr-reviewer blocking issue) ----------
+# Ungated B3 deleted the space between a literal U+FFFD and a placeholder,
+# manufacturing the adjacency renderLiteralUfffdRecovery treats as a leak
+# run ("a13" for the first case). Gated output must equal the 2ecf738
+# baseline raw+final for every UFFFD shape (verified against a baseline
+# worktree at 2ecf738 during the fix).
+G_RAW = {
+    "ufffd-at-paraend": ("a\ufffd [[span]] [[/span]]", "<p>a </p>\n\n"),
+    "ufffd-at-parastart": ("[[span]] [[/span]]\ufffdd", "<p> d</p>\n\n"),
+    "ufffd-mid": ("x\ufffd [[span]] [[/span]]y", "<p>x  y</p>\n\n"),
+}
+_, gout_raw = batch("render-raw", [(n, s) for n, (s, _e) in G_RAW.items()])
+_, gout_fin = batch("render", [(n, s) for n, (s, _e) in G_RAW.items()])
+for name, (_src, exact_raw) in G_RAW.items():
+    check(f"G:{name}:raw-baseline", gout_raw.get(name) == exact_raw,
+          f"got {gout_raw.get(name)!r}")
+check("G:ufffd-at-paraend:no-leaked-index",
+      gout_fin.get("ufffd-at-paraend") == "<p>a</p>",
+      f"got {gout_fin.get('ufffd-at-paraend')!r} (ungated B3 gave '<p>a13</p>')")
+check("G:ufffd-at-parastart:final", gout_fin.get("ufffd-at-parastart") == "<p>d</p>",
+      f"got {gout_fin.get('ufffd-at-parastart')!r}")
+check("G:ufffd-mid:final", gout_fin.get("ufffd-mid") == "<p>x y</p>",
+      f"got {gout_fin.get('ufffd-mid')!r}")
+
 # --- E. Toc tokens mode under true E_ALL --------------------------------
 proc = run(["php", str(HERE / "eall_tokens_driver.php")], "[[toc]] + H\n+ H2")
 check("E:toc-tokens-eall-clean", proc.returncode == 0 and proc.stderr == "",
