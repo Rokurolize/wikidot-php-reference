@@ -2,10 +2,16 @@
 """Verify slim ExplicitListParser hoisted-OL (blockquote) parity with s129.
 
 Offline verifier (zero live HTTP calls; no live captures claimed): expected
-values derive from the frozen snapshot-129 differential probe cross-checked
-against the ftml live pin `test/list/hoisted-ol-degrades-to-unclosed-ul/
-wikidot.html` (``> [[ol]]\\n[[li]]u[[/li]]\\n[[/ol]]``), keeping this tree's
-post-#155 tidy whitespace.
+values derive solely from the frozen snapshot-129 differential probe
+(s129 regression restoration for the blockquote shapes below; render and
+Stage-1 byte-identical to s129), keeping this tree's post-#155 tidy
+whitespace. GATE CHECK (L1f-cross-repo-adjudicator): the ftml
+`wikidot.html` pin for `hoisted-ol-degrades-to-unclosed-ul` is Tier-0 —
+not live-proven (H11-05 UNDECIDABLE_OFFLINE, pending live verification) —
+and is NOT cited as live evidence here. Residual s129 divergences, also
+pending H11-05: the native-list-context variant (`# [[ol]]...`) emits a
+clean `<ol>` here vs s129's degraded `<ul>`, and collbody-hoisted shapes
+still differ from s129 in empty-item emission.
 
 Shape: a blockquote-quoted explicit-list opener whose first ``[[li]]`` is
 preceded by a loose chunk containing the Blockquote-end token (the chunk
