@@ -89,6 +89,14 @@ def main():
     # Tabview live-parity addendum: keep expected.json, before-render.jsonl, and
     # after-render.jsonl untouched as historical provenance and reconcile here.
     def _reconcile_tabview(s):
+        # REFCORR120: REFCORR98's appended space (and the leading space it
+        # preserved through tidy) is not in its own saved live capture
+        # (`class=&quot;x&quot; class=&quot;x&quot;\n<script`); map the historical
+        # pin prefix to the live form (files stay untouched as provenance).
+        s = s.replace(
+            'class=&quot;x&quot; class=&quot;x&quot; \n'
+            '<script type="text/javascript" src="/common--javascript/yahooui/element-beta-min.js"></script> \n',
+            'class=&quot;x&quot; class=&quot;x&quot;\n')
         s = re.sub(r'<script type="text/javascript" src="/common--javascript/yahooui/element-beta-min\.js"></script> ?\n', '', s)
         return re.sub(
             r'\(function\(\)\{\n(\t|        )var tabView(\w+) = new YAHOO\.widget\.TabView\(\'wiki-tabview-\2\'\);\n\}\)\(\);',
@@ -119,13 +127,14 @@ def main():
 
     # Specific mechanism pins for REFCORR98:
     # 1. w9-88-raw-basic preserves trailing <br /> before </p>
-    # 2. w9-68-tabview-p08-view-class separates echoed attrs from <script> with a space
+    # 2. w9-68-tabview-p08-view-class: REFCORR120 supersedes REFCORR98's
+    #    space claim — the saved live capture has no space before <script>
     got_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(ROOT, 'render-raw', cases).items()}
     mechanism_fail = []
     if '<span style="white-space: pre-wrap;">&gt;</span>@<br />\n</p>' not in got_stage1.get('w9-88-raw-basic', ''):
         mechanism_fail.append('w9-88-raw-basic:missing-trailing-br')
-    if not got_stage1.get('w9-68-tabview-p08-view-class', '').startswith(' class=&quot;x&quot; class=&quot;x&quot; <script'):
-        mechanism_fail.append('w9-68-tabview-p08-view-class:missing-space-before-script')
+    if not got_stage1.get('w9-68-tabview-p08-view-class', '').startswith(' class=&quot;x&quot; class=&quot;x&quot;<script'):
+        mechanism_fail.append('w9-68-tabview-p08-view-class:unexpected-space-before-script')
 
     tmp, base = baseline_tree()
     try:
@@ -134,7 +143,14 @@ def main():
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
-    correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
+    # REFCORR120 reverts REFCORR98's only Tabview delta (the appended space;
+    # the pre-REFCORR98 file echoes the attrs twice with no space), so for
+    # w9-68 baseline == current is the expected post-correction state.
+    superseded_by_120 = {'w9-68-tabview-p08-view-class'}
+    correction_fail = [
+        cid for cid in corrections
+        if (baseline.get(cid) == got.get(cid)) != (cid in superseded_by_120)
+    ]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid, '') != _reconcile_tabview(want)]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != _reconcile_tabview(want)]
