@@ -344,12 +344,8 @@ class Text_Wiki_Internal_ExplicitListParser
                 && $this->isTok($abm[2], 'Blockquote', 'start') && $this->isTok($abm[4], 'Anchor', 'start')
                 && $this->isTok($aam[2], 'Anchor', 'end') && $this->isTok($aam[4], 'Blockquote', 'end')) {
                 $this->wiki->tokens[$endKey][1]['trail'] = "\n";
-                // REFCORR119: the anchor-start placeholder does not
-                // necessarily end at $sPos - 1 (PCRE `$` also matches
-                // just before one trailing newline), so locate it
-                // instead of subtracting its length.
-                $head = substr($source, 0, $sPos - 1);
-                $anchorAt = strrpos($head, $abm[3]);
+                // REFCORR119: locate anchor-start via strrpos (PCRE $ also matches before one trailing \n).
+                $anchorAt = strrpos(substr($source, 0, $sPos - 1), $abm[3]);
                 if ($anchorAt === false) { $anchorAt = ($sPos - 1) - strlen($abm[3]); }
                 $source = substr($source, 0, $anchorAt)
                     . $this->wiki->addToken('Paragraph', array('type' => 'start'))
@@ -414,10 +410,7 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         return $source;
     }
-    protected function addListTok($type, array $extra = array())
-    {
-        $extra['type'] = $type; return $this->wiki->addToken($this->rule, $extra);
-    }
+    protected function addListTok($type, array $extra = array()) { $extra['type'] = $type; return $this->wiki->addToken($this->rule, $extra); }
     protected function isTok($id, $rule, $type)
     {
         $tk = isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
@@ -428,9 +421,7 @@ class Text_Wiki_Internal_ExplicitListParser
         if (!preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $rest, $bqm)) { return false; }
         $ids = Text_Wiki_Internal_TokenStream::findAllIds($bqm[1], $delim);
         if (empty($ids)) { return false; }
-        foreach ($ids as $id) {
-            if (!$this->isTok($id, 'Blockquote', 'end')) { return false; }
-        }
+        foreach ($ids as $id) { if (!$this->isTok($id, 'Blockquote', 'end')) { return false; } }
         return true;
     }
     protected function openTokenDepth($prefix, $ruleName)
@@ -448,10 +439,9 @@ class Text_Wiki_Internal_ExplicitListParser
     }
     protected function buildListAttrs($attrStr)
     {
-        if (trim($attrStr) === '') { return array(); }
-        return Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs($this->parseRule->getAttrs($attrStr), array(
-            'keep_empty_data' => true, 'delim' => $this->wiki->delim, 'normalize_id_controls' => true,
-            'strip_esc_and_del' => true, 'check_u_prefix_after_normalize' => true,
-        ));
+        return (trim($attrStr) === '') ? array() : Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
+            $this->parseRule->getAttrs($attrStr),
+            array('keep_empty_data' => true, 'delim' => $this->wiki->delim, 'normalize_id_controls' => true, 'strip_esc_and_del' => true, 'check_u_prefix_after_normalize' => true)
+        );
     }
 }
