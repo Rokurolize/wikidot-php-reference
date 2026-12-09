@@ -519,7 +519,8 @@ $2$3[[/li]]
                 $body,
                 $matchedPair['residualBracket'],
                 $unclosed7,
-                $synthetic7
+                $synthetic7,
+                $this->hasOpenTokenBefore($source, $op['start'], 'Span')
             );
 
             if (!empty($matchedPair['closeUpper']) && $fullEnd < strlen($source)
@@ -539,7 +540,7 @@ $2$3[[/li]]
     /**
      * Builds the token sequence for a single matched [[ul]]/[[ol]] block.
      */
-    protected function buildExplicitListBlock($tag, $scored, $attrStr, $body, $residualBracket, $unclosed = false, $synthetic = false)
+    protected function buildExplicitListBlock($tag, $scored, $attrStr, $body, $residualBracket, $unclosed = false, $synthetic = false, $insideSpan = false)
     {
         $attrs = $this->buildListAttrs($attrStr);
 
@@ -748,7 +749,7 @@ $2$3[[/li]]
                     }
                     continue;
                 }
-                $formatted = $this->formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed && $isLastItem, $scored);
+                $formatted = $this->formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed && $isLastItem, $scored, $insideSpan);
                 if ($formatted !== '') {
                     $emittedItems .= $formatted;
                     $survivingCount++;
@@ -899,7 +900,7 @@ $2$3[[/li]]
     /**
      * Formats a single [[li...]]...[[/li]] item and any sibling nested lists attached to it.
      */
-    protected function formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed = false, $scored = false)
+    protected function formatExplicitLiItem($item, $nestedMap, $nativeMap, $unclosed = false, $scored = false, $insideSpan = false)
     {
         $b = $item['body'];
         // REFCORR85: preserve newline ownership for `[[li]] \n= ...` (centers)
@@ -971,7 +972,16 @@ $2$3[[/li]]
             $ph = $em[3];
             $nInfo = $nestedMap[$ph];
             $this->wiki->tokens[$nInfo['end_key']][1]['trail'] = "\n";
-            $brTok = ($em[2] === '') ? '' : $this->wiki->addToken('Newline', array());
+            // REFCORR111 (ak-011): a blank line between item text and a nested
+            // explicit list emits a raw newline (no <br />) on live and blocks
+            // single-line inline rules like Colortext from crossing it.
+            if ($em[2] === '') {
+                $brTok = '';
+            } elseif (preg_match('/\n[ \t]*\n/', $em[2]) === 1) {
+                $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
+            } else {
+                $brTok = $this->wiki->addToken('Newline', array());
+            }
             $b = $prefixText . $brTok . $nInfo['str'];
         } else {
             $blockTrimmed = rtrim($b, "\n");
@@ -1001,6 +1011,16 @@ $2$3[[/li]]
                     }
                     if ($this->explicitSegmentStartsWithBlock($segment)) {
                         $b .= "\n\n" . $segment;
+                    } elseif ($insideSpan
+                        && !$this->explicitBodyEndsWithBlock($b)
+                        && trim(preg_replace('/' . preg_quote($this->wiki->delim, '/') . '\d+' . preg_quote($this->wiki->delim, '/') . '/', '', $segment)) !== '') {
+                        // REFCORR111 (ak-006): inside an open [[span]], live keeps
+                        // `<br />\n<br />` on the first fragment before `<p>`.
+                        $br1 = $this->wiki->addToken('Newline', array());
+                        $br2 = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl'));
+                        $pStart = $this->wiki->addToken('Paragraph', array('type' => 'start'));
+                        $pEnd = $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                        $b .= $br1 . $br2 . $pStart . $segment . $pEnd;
                     } else {
                         $pStart = $this->wiki->addToken('Paragraph', array('type' => 'start'));
                         $pEnd = $this->wiki->addToken('Paragraph', array('type' => 'end'));
@@ -1301,14 +1321,24 @@ $2$3[[/li]]
             $insideDiv = false;
             $beforeSpan = substr($source, 0, $sPos);
             $divDepth = 0;
+            $anchorDepth = 0;
             foreach (Text_Wiki_Internal_TokenStream::findAllIds($beforeSpan, $delim) as $did) {
                 $dtok = isset($this->wiki->tokens[$did]) ? $this->wiki->tokens[$did] : null;
-                if ($dtok !== null && $dtok[0] === 'Div') {
-                    $dtype = Text_Wiki_Internal_TokenTraits::tokenType($dtok);
+                if ($dtok === null) {
+                    continue;
+                }
+                $dtype = Text_Wiki_Internal_TokenTraits::tokenType($dtok);
+                if ($dtok[0] === 'Div') {
                     if ($dtype === 'start') {
                         $divDepth++;
                     } elseif ($dtype === 'end' && $divDepth > 0) {
                         $divDepth--;
+                    }
+                } elseif ($dtok[0] === 'Anchor') {
+                    if ($dtype === 'start') {
+                        $anchorDepth++;
+                    } elseif ($dtype === 'end' && $anchorDepth > 0) {
+                        $anchorDepth--;
                     }
                 }
             }
@@ -1393,8 +1423,13 @@ $2$3[[/li]]
                         if ($hasQuoteStart) {
                             $this->wiki->tokens[$brKey][1]['quote_list_lead'] = true;
                         }
-                        $source = substr($source, 0, $sPos - 1) . $brTok . "\n\n" . substr($source, $sPos);
-                        $delta = strlen($brTok) + 1;
+                        // REFCORR111 (ak-007): when an [[a ...]] anchor is open
+                        // across an explicit list, do not split the paragraph
+                        // with synthetic "\n\n" before <ul>; Stage 2 Tidy then
+                        // closes <a> at <ul> without reopening it in <li>/tail.
+                        $sepAfterBr = ($anchorDepth > 0) ? '' : "\n\n";
+                        $source = substr($source, 0, $sPos - 1) . $brTok . $sepAfterBr . substr($source, $sPos);
+                        $delta = strlen($brTok) + strlen($sepAfterBr) - 1;
                         $sPos += $delta;
                         $ePos += $delta;
                         $afterEnd += $delta;
@@ -1561,6 +1596,34 @@ $2$3[[/li]]
         }
 
         return $source;
+    }
+
+    /**
+     * Returns true when a paired start/end token of $ruleName is open before
+     * byte offset $offset in $source.
+     */
+    protected function hasOpenTokenBefore($source, $offset, $ruleName)
+    {
+        if ($offset <= 0) {
+            return false;
+        }
+        $prefix = substr($source, 0, $offset);
+        if (strpos($prefix, $this->wiki->delim) === false) {
+            return false;
+        }
+        $depth = 0;
+        foreach (Text_Wiki_Internal_TokenStream::findAllIds($prefix, $this->wiki->delim) as $tid) {
+            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+            if ($tok !== null && $tok[0] === $ruleName) {
+                $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
+                if ($type === 'start') {
+                    $depth++;
+                } elseif ($type === 'end' && $depth > 0) {
+                    $depth--;
+                }
+            }
+        }
+        return ($depth > 0);
     }
 
     /**

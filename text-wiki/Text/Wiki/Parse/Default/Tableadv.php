@@ -119,15 +119,22 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 return $matches[0];
             }
             $residual = trim(preg_replace($cellRe, '', $row[2][0]));
+            $rowTrailingResidual = '';
             if ($residual !== '') {
                 // REFCORR95 (#2493): `> [[table]] / > [[row]] / > [[cell]]A[[/cell]]`
                 // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
                 // end token inside the row body. Live still opens `<table><tr><td>A</td>`
                 // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
-                if (!Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($residual, $this->wiki)) {
-                    return $matches[0];
+                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($residual, $this->wiki)) {
+                    $unprefixedBqTail = $residual;
+                } else {
+                    $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($residual, $this->wiki);
+                    if ($listCellTail === null) {
+                        return $matches[0];
+                    }
+                    $rowTrailingResidual = $listCellTail;
+                    $hasInterRowContent = true;
                 }
-                $unprefixedBqTail = $residual;
             }
             $cellsOut = '';
             foreach ($cells as $cell) {
@@ -158,6 +165,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $rowsOut .= $this->wiki->addToken($this->rule, array(
                 'type' => 'rowStart', 'attrs' => $rowAttrs))
                 . $cellsOut
+                . $rowTrailingResidual
                 . $this->wiki->addToken($this->rule, array('type' => 'rowEnd'));
             $rowCursor = $row[0][1] + strlen($row[0][0]);
         }

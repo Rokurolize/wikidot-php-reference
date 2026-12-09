@@ -172,6 +172,45 @@ class Text_Wiki_Internal_TableadvHelper
     }
 
     /**
+     * REFCORR111 (ak-022): when a native list inside a [[cell]] consumes a
+     * `[[/cell]]` closer inside a list item, the cell regex closes at that
+     * inner closer and leaves the list's closing tokens followed by the outer
+     * `[[/cell]]`/`[[/hcell]]` as row residual. Live still builds the table
+     * and lets Stage 2 Tidy foster-parent the stray closer before `<table>`
+     * while pruning the empty list.
+     *
+     * @param string    $residual
+     * @param Text_Wiki $wiki
+     * @return string|null Normalized residual to emit inside the row, or null.
+     */
+    public static function extractTrailingListEndAndCellCloser($residual, $wiki)
+    {
+        $delim = preg_quote($wiki->delim, '/');
+        if (!preg_match('/^((?:' . $delim . '[0-9]+' . $delim . '\s*)+)(\[\[\/(?:h)?cell\]\])$/i', $residual, $m)) {
+            return null;
+        }
+        $ids = Text_Wiki_Internal_TokenStream::findAllIds($m[1], $wiki->delim);
+        if (count($ids) === 0) {
+            return null;
+        }
+        $listEndTypes = array(
+            'bullet_item_end', 'bullet_list_end',
+            'number_item_end', 'number_list_end',
+        );
+        $tokStr = '';
+        foreach ($ids as $rtid) {
+            $rtok = isset($wiki->tokens[$rtid]) ? $wiki->tokens[$rtid] : null;
+            if ($rtok === null || $rtok[0] !== 'List'
+                || !isset($rtok[1]['type'])
+                || !in_array($rtok[1]['type'], $listEndTypes, true)) {
+                return null;
+            }
+            $tokStr .= $wiki->delim . $rtid . $wiki->delim;
+        }
+        return $tokStr . $m[2];
+    }
+
+    /**
      * REFCORR95 (#2500 p26): when a [[div]]...[[/div]] spans across
      * [[/cell]][[cell]], close unclosed Div start tokens at the end of the
      * opening cell and drop orphaned Div end tokens in the closing cell.
