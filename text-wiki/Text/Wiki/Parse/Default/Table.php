@@ -149,9 +149,6 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             // by default, cells span only one column (their own)
             $span = 1;
 
-            // whether any content cell was emitted in this row
-            $has_cell = false;
-            
             // ignore cell zero, and ignore the "last" cell; cell zero
             // is before the first double-pipe, and the "last" cell is
             // after the last double-pipe. both are always empty.
@@ -169,8 +166,7 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                 } else {
                     
                     // this cell has content.
-                    $has_cell = true;
-                    
+
                     // find any special "attr"ibute cell markers
                     if (substr($cell[$i], 0, 2) == '> ') {
                         // right-align
