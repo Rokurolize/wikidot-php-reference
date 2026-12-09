@@ -698,9 +698,13 @@ $2$3[[/li]]
             $emittedItems = '';
 
             if ($leadingLoose !== '') {
-                $noneStart = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_start'));
-                $noneEnd = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_end'));
-                $emittedItems .= $noneStart . $leadingLoose . $noneEnd;
+                if ($this->isOnlyNativeListEndTokens($leadingLoose)) {
+                    $emittedItems .= $leadingLoose;
+                } else {
+                    $noneStart = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_start'));
+                    $noneEnd = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_end'));
+                    $emittedItems .= $noneStart . $leadingLoose . $noneEnd;
+                }
             }
 
             foreach ($preNested as $ph) {
@@ -813,7 +817,7 @@ $2$3[[/li]]
                         $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
                         $innerContent .= $nlTok;
                     }
-                    $innerContent .= $natInfo['str'];
+                    $innerContent .= $this->restorePlaceholders($natInfo['str'], $nestedMap, array());
                 }
             }
 
@@ -932,14 +936,14 @@ $2$3[[/li]]
             $natInfo = $nativeMap[$ph];
             $leadAfterLiOpen = "\n";
             $leadBeforeLiClose = "\n";
-            $b = $natInfo['str'];
+            $b = $this->restorePlaceholders($natInfo['str'], $nestedMap, array());
         } elseif (preg_match('/^(.*?)\s*(\x02NATLIST_\d+\x03)\s*$/s', $b, $nm)) {
             $prefixText = trim($nm[1]);
             $ph = $nm[2];
             $natInfo = $nativeMap[$ph];
             $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
             $leadBeforeLiClose = "\n";
-            $b = $prefixText . $nlTok . $natInfo['str'];
+            $b = $prefixText . $nlTok . $this->restorePlaceholders($natInfo['str'], $nestedMap, array());
         } elseif (preg_match('/^\s*(\x02EXPLIST_\d+\x03)\s*$/s', $b, $em)) {
             // REFCORR90 (#2301): nested explicit [[ul]]/[[ol]] at the start of
             // [[li]] renders directly inside the outer <li>.
@@ -994,6 +998,12 @@ $2$3[[/li]]
                         $pEnd = $this->wiki->addToken('Paragraph', array('type' => 'end'));
                         $b .= ' ' . $pStart . $segment . $pEnd;
                     }
+                }
+            }
+            foreach ($nestedMap as $ph => $nInfo) {
+                if (strpos($b, $ph . "\n") !== false) {
+                    $this->wiki->tokens[$nInfo['end_key']][1]['trail'] = "\n";
+                    $b = str_replace($ph . "\n", $nInfo['str'], $b);
                 }
             }
             $b = $this->restorePlaceholders($b, $nestedMap, $nativeMap);
@@ -1141,8 +1151,14 @@ $2$3[[/li]]
             $t = isset($opts['type']) ? $opts['type'] : '';
             $lvl = isset($opts['level']) ? $opts['level'] : -1;
             if (($t === 'bullet_list_start' || $t === 'number_list_start') && $lvl === 0 && $openStart === null) {
-                $openStart = array('pos' => $pos, 'key' => $key);
-            } elseif (($t === 'bullet_list_end' || $t === 'number_list_end') && $lvl === 0 && $openStart !== null) {
+                $openStart = array(
+                    'pos'  => $pos,
+                    'key'  => $key,
+                    'kind' => ($t === 'bullet_list_start' ? 'bullet' : 'number'),
+                );
+            } elseif (($t === 'bullet_list_end' || $t === 'number_list_end') && $lvl === 0 && $openStart !== null
+                && (($t === 'bullet_list_end' && $openStart['kind'] === 'bullet')
+                    || ($t === 'number_list_end' && $openStart['kind'] === 'number'))) {
                 $spans[] = array(
                     'start_pos' => $openStart['pos'],
                     'end_pos'   => $pos + $len,
@@ -1180,6 +1196,38 @@ $2$3[[/li]]
         }
 
         return $body;
+    }
+
+    /**
+     * Returns true when $str contains only native list end tokens and whitespace
+     * (e.g. orphaned closers from `* [[ul]]\n[[li]]x[[/li]]\n[[/ul]]`).
+     *
+     * @param string $str
+     * @return bool
+     */
+    protected function isOnlyNativeListEndTokens($str)
+    {
+        $delim = $this->wiki->delim;
+        $tms = Text_Wiki_Internal_TokenStream::findAll($str, $delim);
+        if (empty($tms)) {
+            return false;
+        }
+        $stripped = preg_replace('/' . preg_quote($delim, '/') . '\d+' . preg_quote($delim, '/') . '|\s+/', '', $str);
+        if ($stripped !== '') {
+            return false;
+        }
+        foreach ($tms as $tm) {
+            $tok = isset($this->wiki->tokens[$tm['id']]) ? $this->wiki->tokens[$tm['id']] : null;
+            if ($tok === null || $tok[0] !== $this->rule) {
+                return false;
+            }
+            $ty = Text_Wiki_Internal_TokenTraits::tokenType($tok);
+            if ($ty !== 'bullet_item_end' && $ty !== 'bullet_list_end'
+                && $ty !== 'number_item_end' && $ty !== 'number_list_end') {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -1336,10 +1384,51 @@ $2$3[[/li]]
                 continue;
             }
 
+            // REFCORR110 (ak-002): `> [[a href="#x"]]\n> [[ul]]...[[/ul]]\n> [[/a]]`
+            // wraps the anchor + explicit list in a Paragraph inside Blockquote without
+            // a trailing <br /> before </a> so Stage 2 Tidy produces
+            // `<blockquote>\n<p><a href="#x"><br /></a></p>\n<ul>...</ul>\n</blockquote>`.
+            if ($sPos >= 2 && $source[$sPos - 1] === "\n"
+                && preg_match('/(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')$/', substr($source, 0, $sPos - 1), $abm)
+                && preg_match('/^\n(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')/', $rest, $aam)) {
+                $bqStartTok = isset($this->wiki->tokens[(int)$abm[2]]) ? $this->wiki->tokens[(int)$abm[2]] : null;
+                $aStartTok  = isset($this->wiki->tokens[(int)$abm[4]]) ? $this->wiki->tokens[(int)$abm[4]] : null;
+                $aEndTok    = isset($this->wiki->tokens[(int)$aam[2]]) ? $this->wiki->tokens[(int)$aam[2]] : null;
+                $bqEndTok   = isset($this->wiki->tokens[(int)$aam[4]]) ? $this->wiki->tokens[(int)$aam[4]] : null;
+                if ($bqStartTok !== null && $bqStartTok[0] === 'Blockquote'
+                    && Text_Wiki_Internal_TokenTraits::tokenType($bqStartTok) === 'start'
+                    && $aStartTok !== null && $aStartTok[0] === 'Anchor'
+                    && Text_Wiki_Internal_TokenTraits::tokenType($aStartTok) === 'start'
+                    && $aEndTok !== null && $aEndTok[0] === 'Anchor'
+                    && Text_Wiki_Internal_TokenTraits::tokenType($aEndTok) === 'end'
+                    && $bqEndTok !== null && $bqEndTok[0] === 'Blockquote'
+                    && Text_Wiki_Internal_TokenTraits::tokenType($bqEndTok) === 'end') {
+                    $pStart = $this->wiki->addToken('Paragraph', array('type' => 'start'));
+                    $pEnd   = $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                    $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                    $aStartPos = ($sPos - 1) - strlen($abm[3]);
+                    $innerList = substr($source, $sPos, $afterEnd - $sPos);
+                    $afterAnchorEnd = $afterEnd + 1 + strlen($aam[1]);
+                    $source = substr($source, 0, $aStartPos)
+                        . $pStart . $abm[3] . "\n" . $innerList . $aam[1] . $pEnd
+                        . substr($source, $afterAnchorEnd);
+                    continue;
+                }
+            }
+
             if (preg_match('/^(\n+)(' . $d . '\d+' . $d . ')/', $rest, $rm)) {
                 $nextTok = $rm[2];
                 if (isset($this->explicitBlocks[$nextTok])) {
-                    $source = substr($source, 0, $afterEnd) . substr($rest, strlen($rm[1]));
+                    if (strlen($rm[1]) === 1) {
+                        $source = substr($source, 0, $afterEnd) . substr($rest, 1);
+                    } else {
+                        // REFCORR110 (ak-003): a blank line between two explicit lists
+                        // emits <br /> between them on live Wikidot.
+                        $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl'));
+                        $nlTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_raw_nl'));
+                        $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                        $source = substr($source, 0, $afterEnd) . $brTok . $nlTok . substr($rest, strlen($rm[1]));
+                    }
                     continue;
                 }
             }
@@ -1350,7 +1439,19 @@ $2$3[[/li]]
                 // <br /> after </ul> on live Wikidot.
                 // REFCORR95 (#2495): a preceding token delimiter (e.g. consecutive
                 // [[/ul]] before [[ol]]) is not inline prose; keep the trailing <br />.
+                // REFCORR110 (ak-004): a native list item opener (`* [[ul]]`) is also
+                // inline-preceded and does not emit a trailing <br />.
                 $inlinePreceded = ($sPos > 0 && $source[$sPos - 1] !== "\n" && $source[$sPos - 1] !== $delim);
+                if (!$inlinePreceded && $sPos > 0 && $source[$sPos - 1] === $delim
+                    && preg_match('/' . $d . '(\d+)' . $d . '$/', substr($source, 0, $sPos), $pmPrev)) {
+                    $prevTok = isset($this->wiki->tokens[(int)$pmPrev[1]]) ? $this->wiki->tokens[(int)$pmPrev[1]] : null;
+                    if ($prevTok !== null && $prevTok[0] === $this->rule) {
+                        $prevTy = Text_Wiki_Internal_TokenTraits::tokenType($prevTok);
+                        if ($prevTy === 'bullet_item_start' || $prevTy === 'number_item_start') {
+                            $inlinePreceded = true;
+                        }
+                    }
+                }
                 if (!$scored && empty($info['synth']) && !$inlinePreceded) {
                     $brTok = $this->wiki->addToken('Newline', array());
                     $source = substr($source, 0, $afterEnd) . $brTok . $rest;
