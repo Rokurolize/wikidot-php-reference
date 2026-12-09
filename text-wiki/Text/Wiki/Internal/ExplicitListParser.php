@@ -27,7 +27,6 @@ class Text_Wiki_Internal_ExplicitListParser
         $source = $this->wiki->source;
         $pattern = '/\[\[(ul|ol|li)(_)?(?:\s+([^\s\]][^\]]*))?\]\]|\[\[\/(ul|ol|li)\]\](\])?/i';
         if (!preg_match_all($pattern, $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) { return; }
-
         $delim = $this->wiki->delim; $d = preg_quote($delim, '/'); $srcLen = strlen($source);
         $stack = array(); $out = ''; $pos = 0;
 
@@ -38,13 +37,11 @@ class Text_Wiki_Internal_ExplicitListParser
             $pos = $mStart + strlen($m[0][0]);
             $isClose = (isset($m[4][0]) && $m[4][0] !== '');
             $residual = (isset($m[5][0]) && $m[5][0] === ']') ? ']' : '';
-
             if (!$isClose) {
                 $rawTag = $m[1][0];
                 $tag = strtolower($rawTag);
                 $scored = (isset($m[2][0]) && $m[2][0] === '_');
                 $attrStr = isset($m[3][0]) ? $m[3][0] : '';
-
                 if ($tag === 'ul' || $tag === 'ol') {
                     $isUpper = ($rawTag !== $tag);
                     if (!$isUpper && stripos($source, '[[/ul]]', $pos) === false && stripos($source, '[[/ol]]', $pos) === false) {
@@ -60,6 +57,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     $out .= $chunk;
                     $stack[] = array(
                         'tag' => $tag, 'emit_type' => $emitType, 'is_upper' => $isUpper,
+                        'raw' => $m[0][0], 'src' => $mStart,
                         'scored' => $scored, 'attrs' => $this->buildListAttrs($attrStr),
                         'start_tok' => null, 'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false,
@@ -107,14 +105,23 @@ class Text_Wiki_Internal_ExplicitListParser
                         $out .= $chunk . $m[0][0];
                         continue;
                     }
-
+                    $override = false;
+                    if ($foundIdx > 0 && !$stack[0]['is_upper'] && $closeTag === $stack[0]['tag']
+                        && stripos(substr($source, $stack[0]['src'], $mStart - $stack[0]['src']), '[[/li]]') === false
+                        && !(preg_match('/\[\[li(?:\s[^\]]*)?\]\]/i', substr($source, $stack[0]['src'], $stack[$foundIdx]['src'] - $stack[0]['src'])) === 1
+                            && stripos(substr($source, $pos), '[[/li]]') !== false)) {
+                        $override = true; $foundIdx = 0;
+                        for ($i = count($stack) - 1; $i >= 1; $i--) {
+                            $rp = $stack[$i]['start_out'];
+                            $out = substr($out, 0, $rp) . $stack[$i]['raw'] . substr($out, $rp);
+                        }
+                    }
                     $opener = $stack[$foundIdx];
                     if ($opener['in_li']) {
                         $chunk = $this->formatLiChunk($chunk, $opener['in_span']);
                     }
                     $chunk = $this->trimBeforeListClose($chunk, $d);
                     $out .= $chunk;
-
                     array_splice($stack, $foundIdx);
                     $isRoot = (count($stack) === 0);
                     $endOpts = array('list_type' => $opener['emit_type'], 'trail' => '');
@@ -124,9 +131,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         $endOpts['trail'] = "\n";
                     }
                     // ak-101: empty list with a stray block closer gets a none-item wrap.
-                    $akNone = !$opener['has_li'] && Text_Wiki_Internal_TokenStream::anyToken($chunk, $this->wiki->tokens,
+                    $akNone = !$opener['has_li'] && ($override || Text_Wiki_Internal_TokenStream::anyToken($chunk, $this->wiki->tokens,
                         function ($tk) { return in_array($tk[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)
-                            && Text_Wiki_Internal_TokenTraits::isEndType(Text_Wiki_Internal_TokenTraits::tokenType($tk)); }, $delim);
+                            && Text_Wiki_Internal_TokenTraits::isEndType(Text_Wiki_Internal_TokenTraits::tokenType($tk)); }, $delim));
                     $noneStart = $akNone ? $this->addListTok('explicit_none_item_start') : null;
                     $noneEnd = $akNone ? $this->addListTok('explicit_none_item_end') : null;
                     $startTok = $this->addListTok('explicit_list_start', array(
@@ -159,7 +166,6 @@ class Text_Wiki_Internal_ExplicitListParser
                     $chunk = $this->formatLiChunk($chunk, $stack[$depth - 1]['in_span']);
                     $out .= $chunk . $this->addListTok('explicit_item_end', array('omit_close' => true)) . $residual;
                     $stack[$depth - 1]['in_li'] = false;
-
                     if ($pos < $srcLen && $source[$pos] === "\n") {
                         while ($pos < $srcLen && preg_match('/^\n[ \t]*(?=\n|$)/', substr($source, $pos), $nlm)) {
                             $pos += strlen($nlm[0]);
@@ -171,8 +177,8 @@ class Text_Wiki_Internal_ExplicitListParser
         }
 
         for ($i = count($stack) - 1; $i >= 0; $i--) {
-            $st = $this->addListTok('explicit_list_start', array(
-                'list_type' => $stack[$i]['emit_type'], 'attrs' => $stack[$i]['attrs']));
+            $st = $stack[$i]['is_upper'] ? $this->addListTok('explicit_list_start', array(
+                'list_type' => $stack[$i]['emit_type'], 'attrs' => $stack[$i]['attrs'])) : $stack[$i]['raw'];
             $out = substr($out, 0, $stack[$i]['start_out']) . $st . substr($out, $stack[$i]['start_out']);
         }
         $out = $this->stripNativeListStartNewline($out . substr($source, $pos), $d);
@@ -291,7 +297,6 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         $delim = $this->wiki->delim;
         $d = preg_quote($delim, '/');
-
         foreach ($this->explicitBlocks as $sTok => $info) {
             $eTok = $info['end_tok'];
             $endKey = $info['end_key'];
