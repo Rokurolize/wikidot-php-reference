@@ -24,8 +24,7 @@ class Text_Wiki_Internal_ExplicitListParser
         $source = $this->wiki->source;
         $pattern = '/\[\[(ul|ol|li)(_)?(?:\s+([^\s\]][^\]]*))?\]\]|\[\[\/(ul|ol|li)\]\](\])?/i';
         if (!preg_match_all($pattern, $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) { return; }
-        $delim = $this->wiki->delim; $d = preg_quote($delim, '/'); $srcLen = strlen($source);
-        $stack = array(); $out = ''; $pos = 0;
+        $delim = $this->wiki->delim; $d = preg_quote($delim, '/'); $srcLen = strlen($source); $stack = array(); $out = ''; $pos = 0;
 
         foreach ($matches as $m) {
             $mStart = $m[0][1];
@@ -90,7 +89,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 if ($closeTag === 'ul' || $closeTag === 'ol') {
                     list($foundIdx, $absorbed) = $this->findMatchingOpener($stack, $closeTag);
                     if ($absorbed) {
-                        $out .= $chunk;
+                        $stack[$foundIdx]['absorbed_close'] = true; $out .= $chunk; // s129 degrade: no-item uppercase opener+swallowed closer strip at EOF flush
                         if ($pos < $srcLen && $source[$pos] === "\n") {
                             $out .= $this->wiki->addToken('Newline', array());
                             while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
@@ -176,7 +175,7 @@ class Text_Wiki_Internal_ExplicitListParser
 
         for ($i = count($stack) - 1; $i >= 0; $i--) {
             $st = ($stack[$i]['is_upper'] && $stack[$i]['has_li']) ? $this->addListTok('explicit_list_start', array(
-                'list_type' => $stack[$i]['emit_type'], 'attrs' => $stack[$i]['attrs'])) : $stack[$i]['raw'];
+                'list_type' => $stack[$i]['emit_type'], 'attrs' => $stack[$i]['attrs'])) : (($stack[$i]['is_upper'] && !empty($stack[$i]['absorbed_close'])) ? '' : $stack[$i]['raw']);
             $out = substr($out, 0, $stack[$i]['start_out']) . $st . substr($out, $stack[$i]['start_out']);
         }
         $eofUpper = false; foreach ($stack as $stDead) { if ($stDead['is_upper'] && $stDead['has_li']) { $eofUpper = true; break; } }
@@ -188,7 +187,7 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         for ($i = count($stack) - 1; $i >= 0; $i--) {
             if ($stack[$i]['is_upper']) {
-                if ($stack[$i]['tag'] === $closeTag) { return array(-1, true); }
+                if ($stack[$i]['tag'] === $closeTag) { return array($i, true); }
                 continue;
             }
             return array($i, false);
