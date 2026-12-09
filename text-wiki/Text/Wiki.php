@@ -1673,6 +1673,16 @@ class Text_Wiki {
             $output .= $this->formatObj[$format]->post();
         }
 
+        // Tier A note: this </div> newline shim is retained (unlike the
+        // other post-render shims above it historically sat beside). In
+        // crossed heading/div Stage-1 output (e.g. <span>Head</div>tail),
+        // libtidy.so.58 does not reproduce the space that the shimmed
+        // </div>\ntail form tidies to, so removing it caused byte diffs
+        // (heading/captures::p23-div-barrier-inline, corpus p01564).
+        if (strpos($output, '</div>') !== false) {
+            $output = preg_replace('/<\/div>(?!þmodule)(?=[^<\s])/', "</div>\n", $output);
+        }
+
 		// this is a nasty hack... should be put somewhere else, e.g. Postfilter?
 		
 		// fix TOC tags within entries
