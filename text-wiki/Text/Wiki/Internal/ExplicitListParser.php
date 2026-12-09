@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/TokenTraits.php';
 require_once __DIR__ . '/TokenStream.php';
+require_once __DIR__ . '/WikidotAttrNormalizer.php';
 
 /**
  * Self-contained parser for explicit Wikidot [[ul]] / [[ol]] / [[li]] list blocks.
@@ -773,7 +774,7 @@ $2$3[[/li]]
                 'trail'     => '',
                 'scored'    => $scored,
             ));
-            $endKey = $this->extractTokenKey($endTok);
+            $endKey = Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $this->wiki->delim);
             $this->explicitBlocks[$startTok] = array(
                 'end_tok' => $endTok,
                 'end_key' => $endKey,
@@ -838,7 +839,7 @@ $2$3[[/li]]
                 'trail'     => '',
                 'scored'    => $scored,
             ));
-            $endKey = $this->extractTokenKey($endTok);
+            $endKey = Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $this->wiki->delim);
             $this->explicitBlocks[$startTok] = array(
                 'end_tok' => $endTok,
                 'end_key' => $endKey,
@@ -865,7 +866,7 @@ $2$3[[/li]]
             'trail'     => '',
             'scored'    => $scored,
         ));
-        $endKey = $this->extractTokenKey($endTok);
+        $endKey = Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $this->wiki->delim);
         $this->explicitBlocks[$startTok] = array(
             'end_tok' => $endTok,
             'end_key' => $endKey,
@@ -1294,7 +1295,7 @@ $2$3[[/li]]
                     $keepBareLead = $insideCell || ($prevLine === '--') || $closesBq;
                     if (!$keepBareLead) {
                         $brTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_br_no_nl', 'inline_list_lead' => true));
-                        $brKey = $this->extractTokenKey($brTok);
+                        $brKey = Text_Wiki_Internal_TokenStream::singlePlaceholderId($brTok, $this->wiki->delim);
                         $listSegment = substr($source, $sPos, $ePos - $sPos);
                         $hasQuoteStart = Text_Wiki_Internal_TokenStream::anyToken(
                             $listSegment,
@@ -1426,15 +1427,6 @@ $2$3[[/li]]
     }
 
     /**
-     * Extracts integer token key from a delimited token string.
-     */
-    protected function extractTokenKey($tok)
-    {
-        $delim = $this->wiki->delim;
-        return (int)trim($tok, $delim);
-    }
-
-    /**
      * Parses and normalizes attributes for [[ul]], [[ol]], and [[li]] per live
      * Wikidot's allowlist (probes muse-probe-refgaps-listblocks-p06 and p07).
      */
@@ -1443,72 +1435,15 @@ $2$3[[/li]]
         if (trim($attrStr) === '') {
             return array();
         }
-        $rawAttrs = $this->parseRule->getAttrs($attrStr);
-        $fixed = array();
-        $dataAttrs = array();
-        $delim = $this->wiki->delim;
-
-        foreach ($rawAttrs as $key => $rawVal) {
-            if (!is_string($key)) {
-                continue;
-            }
-            if ($key === 'id') {
-                if ($rawVal === '' || strpos($rawVal, $delim) !== false) {
-                    unset($fixed['id']);
-                } else {
-                    $norm = $this->normalizeAttrValue($rawVal);
-                    if ($norm === '') {
-                        $fixed['id'] = 'u-';
-                    } elseif (strpos($norm, 'u-') === 0) {
-                        $fixed['id'] = $norm;
-                    } elseif (preg_match('/^[ \t\n\r]/', $rawVal)) {
-                        $fixed['id'] = 'u- ' . $norm;
-                    } else {
-                        $fixed['id'] = 'u-' . $norm;
-                    }
-                }
-                continue;
-            }
-            if ($key === 'class' || $key === 'style' || $key === 'role' || $key === 'type') {
-                if ($rawVal === '') {
-                    unset($fixed[$key]);
-                } elseif (strpos($rawVal, $delim) !== false) {
-                    $fixed[$key] = '';
-                } else {
-                    $fixed[$key] = $this->normalizeAttrValue($rawVal);
-                }
-                continue;
-            }
-            if (strpos($key, 'data-') === 0) {
-                $dkey = strtolower($key);
-                if (strpos($rawVal, $delim) !== false) {
-                    $dataAttrs[$dkey] = '';
-                } else {
-                    $dataAttrs[$dkey] = $this->normalizeAttrValue($rawVal);
-                }
-                continue;
-            }
-        }
-
-        $ordered = array();
-        foreach (array('id', 'class', 'style', 'role', 'type') as $k) {
-            if (isset($fixed[$k])) {
-                $ordered[$k] = $fixed[$k];
-            }
-        }
-        foreach ($dataAttrs as $k => $v) {
-            $ordered[$k] = $v;
-        }
-        return $ordered;
-    }
-
-    /**
-     * Normalizes an attribute value (strips C0 controls and DEL, collapses whitespace runs).
-     */
-    protected function normalizeAttrValue($val)
-    {
-        $clean = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $val);
-        $clean = preg_replace('/[ \t\n\r]+/', ' ', $clean);
-        return trim($clean, ' ');
+        return Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
+            $this->parseRule->getAttrs($attrStr),
+            array(
+                'keep_empty_data'                => true,
+                'delim'                          => $this->wiki->delim,
+                'normalize_id_controls'          => true,
+                'strip_esc_and_del'              => true,
+                'check_u_prefix_after_normalize' => true,
+            )
+        );
     }
 }

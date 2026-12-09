@@ -41,41 +41,6 @@ class Text_Wiki_Internal_TableadvHelper
     );
 
     /**
-     * REFCORR35: tab, LF and CR are whitespace collapsed to a single space;
-     * other C0 bytes and DEL (0x7F) are stripped.
-     *
-     * @param string $value
-     * @return string
-     */
-    public static function normalizeValue($value)
-    {
-        $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $value);
-        $value = preg_replace('/[ \t\r\n]+/', ' ', $value);
-        return trim($value);
-    }
-
-    /**
-     * Applies Tableadv's u- ID isolation (preserving leading-whitespace edge
-     * probe after C0/DEL stripping and skipping prefix when already u-).
-     *
-     * @param string $value
-     * @return string
-     */
-    public static function isolateId($value)
-    {
-        if ($value === '') {
-            return '';
-        }
-        $collapsed = self::normalizeValue($value);
-        if (strpos($value, 'u-') === 0) {
-            return $collapsed;
-        }
-        $edgeProbe = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $value);
-        $prefix = preg_match('/^[ \t\r\n]/', $edgeProbe) ? 'u- ' : 'u-';
-        return $prefix . $collapsed;
-    }
-
-    /**
      * Returns true when $key is a safe attribute for Tableadv elements.
      *
      * @param string $key
@@ -103,11 +68,19 @@ class Text_Wiki_Internal_TableadvHelper
     public static function buildAttrs(array $parsed, $owner)
     {
         $attrs = array();
+        $normOpts = array('strip_esc_and_del' => true);
+        $idOpts = array(
+            'delim'                  => '',
+            'normalize_controls'     => true,
+            'strip_esc_and_del'      => true,
+            'leading_ws_after_strip' => true,
+        );
         foreach ($parsed as $key => $value) {
             // REFCORR8 C-R5-P3-2 / REFCORR9 C-R5B-P3-2 / REFCORR10 C-R5C-P3-1:
             // exact lower-case `data-` prefix folds to lower case and validates
             // against [a-z0-9._-]; all other keys use ^[a-z][a-z0-9-]*$.
-            if (strpos($key, 'data-') === 0) {
+            $isData = (strpos($key, 'data-') === 0);
+            if ($isData) {
                 $key = strtolower($key);
                 if (preg_match('/^data-[a-z0-9._-]*$/', $key) !== 1) {
                     continue;
@@ -121,7 +94,9 @@ class Text_Wiki_Internal_TableadvHelper
             if ($owner !== 'cell' && ($key === 'colspan' || $key === 'rowspan')) {
                 continue;
             }
-            if ($value === '') {
+            // REFCORR102 (#121): live preserves explicitly authored empty
+            // data-*="" attributes while dropping empty standard attributes.
+            if ($value === '' && !$isData) {
                 continue;
             }
             if ($owner === 'cell'
@@ -130,8 +105,8 @@ class Text_Wiki_Internal_TableadvHelper
                 continue;
             }
             $normalized = $key === 'id'
-                ? self::normalizeValue(self::isolateId($value))
-                : self::normalizeValue($value);
+                ? Text_Wiki_Internal_WikidotAttrNormalizer::isolateId($value, $idOpts)
+                : Text_Wiki_Internal_WikidotAttrNormalizer::normalizeValue($value, $normOpts);
             $attrs[$key] = $normalized;
         }
         // REFCORR3 C-R45-1: stable uksort in Wikidot rank order.
