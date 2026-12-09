@@ -13,9 +13,7 @@ require_once __DIR__ . '/WikidotAttrNormalizer.php';
  */
 class Text_Wiki_Internal_ExplicitListParser
 {
-    private $wiki;
-    private $parseRule;
-    private $rule;
+    private $wiki; private $parseRule; private $rule;
     protected $explicitBlocks = array();
     public function __construct($wiki, $parseRule, $rule) { $this->wiki = $wiki; $this->parseRule = $parseRule; $this->rule = $rule; }
     public function parse()
@@ -70,6 +68,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (substr($chunk, -1) === "\n") { $chunk = substr($chunk, 0, -1); }
                     $top = $stack[$depth - 1];
                     if ($top['in_li']) { $out .= $chunk . $m[0][0]; continue; } // s129 stream: inner [[li]] stays literal in the open item body
+                    if ($top['is_upper'] && !$top['has_li'] && trim($chunk) === '' && $depth >= 2 && $stack[$depth - 2]['in_li']) { $out .= $this->addListTok('explicit_item_end', array('omit_close' => empty($stack[$depth - 2]['loose_wrapped']))); $sw = 'swallow_' . $top['tag']; $stack[$depth - 2][$sw] = (isset($stack[$depth - 2][$sw]) ? $stack[$depth - 2][$sw] + 1 : 1); array_pop($stack); $depth--; $stack[$depth - 1]['in_li'] = false; $top = $stack[$depth - 1]; $chunk = ''; } // REFCORR12: nested raw-case opener is an item boundary (flatten)
                     if (!$top['has_li'] && !$top['in_li'] && trim($chunk) !== '') { // s129: loose chunk wraps even when it holds tokens (e.g. Blockquote end)
                         $stack[$depth - 1]['loose_wrapped'] = true; $out .= $this->addListTok('explicit_none_item_start') . rtrim($chunk, "\n") . $this->addListTok('explicit_none_item_end');
                     } else { $out .= $chunk; }
@@ -87,6 +86,7 @@ class Text_Wiki_Internal_ExplicitListParser
             } else {
                 $closeTag = strtolower($m[4][0]);
                 if ($closeTag === 'ul' || $closeTag === 'ol') {
+                    if (count($stack) > 0 && !empty($stack[count($stack) - 1]['swallow_' . $closeTag])) { $stack[count($stack) - 1]['swallow_' . $closeTag]--; $stack[count($stack) - 1]['flatten_tail'] = true; $out .= $chunk; continue; } // REFCORR12 flattened closer swallowed
                     list($foundIdx, $absorbed) = $this->findMatchingOpener($stack, $closeTag);
                     if ($absorbed) {
                         $stack[$foundIdx]['absorbed_close'] = true; $out .= $chunk; // s129 degrade: no-item uppercase opener+swallowed closer strip at EOF flush
@@ -156,6 +156,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 } else {
                     // [[/li]] — omit </li> (omit_close => true) for uniform Stage 2 libtidy repair.
                     $depth = count($stack);
+                    if ($depth > 0 && !$stack[$depth - 1]['in_li'] && !empty($stack[$depth - 1]['flatten_tail'])) { $stack[$depth - 1]['flatten_tail'] = false; $out .= $chunk; continue; } // REFCORR12: outer [[/li]] after flattened closer is consumed
                     if ($depth <= 0 || !$stack[$depth - 1]['in_li']) {
                         $out .= $chunk . $m[0][0];
                         continue;
