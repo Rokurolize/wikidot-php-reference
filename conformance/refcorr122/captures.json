@@ -1,0 +1,69 @@
+{
+  "provenance": {
+    "round": "REFCORR122",
+    "live_access_in_this_round": false,
+    "pins": {
+      "g5": {
+        "url": "https://sandbox-for-codex.wikidot.com/ftml-g5-links-email-20261208-051440-c3d5e589",
+        "revision": 0,
+        "revision_id": 1548874377
+      },
+      "modulepre_known_css_654": {
+        "source_capture_file": "conformance/module/modulepre/captures.json",
+        "case": "known-css-654",
+        "fullname": "muse-probe-r2mod-modulepre-known-css-654",
+        "note": "Live #page-content is empty because CSS module serving layer emits to page <head>; parser harness intentionally retains þmodule \"CSS\" handoff wire (R2-MODULE.md X6, refcorr43/44/61/64/84/85)."
+      }
+    }
+  },
+  "cases": {
+    "h11-06-mailto-upper": {
+      "source": "[[[MAILTO:a@b.com]]]",
+      "source_sha256": "487f68326dbbefd0ac18ba61ef87c72ab4ef416975c2ce47e791685a2af007bd",
+      "live_html": "<p><a href=\"/mailto:a-b-com\">a@b.com</a></p>",
+      "live_html_sha256": "06f35bb0f356efb8764fa1a03e7d99d238cdec4cde8401c7e1e3c7f43fa75a67",
+      "match_mode": "exact",
+      "live_pin": "LIVE_PIN:wikidot-php-reference:conformance/refcorr90/captures.json:2269-mailto-upper"
+    },
+    "2269-mailto-label": {
+      "source": "[[[MAILTO:a@b.com|Email Us]]]",
+      "source_sha256": "cae42047fccaf78a4ce697e62b35b8244c142588ad444ac8c5bf81372d5b66f1",
+      "live_html": "<p><a href=\"/mailto:a-b-com\">Email Us</a></p>",
+      "live_html_sha256": "47fbc8b37431ee1819ab3bd63db0e1d5bbf667737f7bc3995661c99af0e5a72d",
+      "match_mode": "exact",
+      "live_pin": "LIVE_PIN:wikidot-php-reference:conformance/refcorr90/captures.json:2269-mailto-label"
+    },
+    "2269-tel-mixed": {
+      "source": "[[[Tel:12345]]]",
+      "source_sha256": "8ad4b56b29b91f12ee02d610df4743169d12debf4d39ecdb7776971166da3014",
+      "live_html": "<p><a href=\"/tel:12345\">12345</a></p>",
+      "live_html_sha256": "5e479984246c2e006014beed385f7222f0754531cb2b9f244e67e41b0a307cd1",
+      "match_mode": "exact",
+      "live_pin": "LIVE_PIN:wikidot-php-reference:conformance/refcorr90/captures.json:2269-tel-mixed"
+    },
+    "2269-news-upper": {
+      "source": "[[[NEWS:comp.lang.rust]]]",
+      "source_sha256": "116e882d4521ff424e4ac73e8af22251e0d6d8253122c093d8cb6eb083f7c393",
+      "live_html": "<p><a href=\"/news:comp-lang-rust\">comp.lang.rust</a></p>",
+      "live_html_sha256": "07b53148748d79c4ef55027eff44100ada2cd5c31a8f9da82437134d9afb9064",
+      "match_mode": "exact",
+      "live_pin": "LIVE_PIN:wikidot-php-reference:conformance/refcorr90/captures.json:2269-news-upper"
+    },
+    "2269-sms-upper": {
+      "source": "[[[SMS:+1234567890]]]",
+      "source_sha256": "46b5076fa7b5d33368935acdd87c30f596c7e2f69b12ce54cbd1ec9856f7d36e",
+      "live_html": "<p><a href=\"/sms:1234567890\">+1234567890</a></p>",
+      "live_html_sha256": "76ce29027947932520df8ac1c7164d691a1e0bec237f89df41a164f5f40e0382",
+      "match_mode": "exact",
+      "live_pin": "LIVE_PIN:wikidot-php-reference:conformance/refcorr90/captures.json:2269-sms-upper"
+    },
+    "ctrl-mailto-lower": {
+      "source": "[[[mailto:a@b.com]]]",
+      "source_sha256": "145cd5442cf3ae2de7af5ae75514c726ed25fcd11dbe29d7ec7817da4c959e45",
+      "live_html": "<p><a href=\"mailto:a@b.com\">mailto:a@b.com</a></p>",
+      "live_html_sha256": "ec897653adf6ed285b5360b6375006d913d8fa97b05044585f2dabc5850d6463",
+      "match_mode": "exact",
+      "live_pin": "LIVE_PIN:wikidot-php-reference:conformance/refcorr90/captures.json:2269-mailto-lower-ctrl"
+    }
+  }
+}

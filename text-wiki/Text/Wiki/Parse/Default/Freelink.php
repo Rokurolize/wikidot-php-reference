@@ -156,6 +156,14 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         if ($starUrl) {
             $options['star'] = true;
         }
+        // REFCORR122 (H11-06 / H08-14): non-`://` opaque URL schemes spelled
+        // with uppercase/mixed-case (e.g. MAILTO:, Tel:, NEWS:, SMS:) slugify
+        // as local pages (REFCORR90 #2269), and live omits class="newpage" on
+        // those scheme-prefixed local links (refcorr90 captures.json g5).
+        if (! $leadingSpace && ! $starUrl
+            && preg_match('/^(?:feed|blob|dns|mailto|mms|news|nntp|tel|sms|skype|xmpp):/i', $trimmed) === 1) {
+            $options['skipNewpage'] = true;
+        }
         return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
     }
 }

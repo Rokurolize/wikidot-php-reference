@@ -1,0 +1,14 @@
+{
+  "h11-06-mailto-upper": "<p><a href=\"/mailto:a-b-com\">a@b.com</a></p>",
+  "h08-14-mailto-upper-boss": "<p><a href=\"/mailto:boss-example-com\">Boss@Example.com</a></p>",
+  "2269-mailto-label": "<p><a href=\"/mailto:a-b-com\">Email Us</a></p>",
+  "2269-tel-mixed": "<p><a href=\"/tel:12345\">12345</a></p>",
+  "2269-news-upper": "<p><a href=\"/news:comp-lang-rust\">comp.lang.rust</a></p>",
+  "2269-sms-upper": "<p><a href=\"/sms:1234567890\">+1234567890</a></p>",
+  "ctrl-mailto-lower": "<p><a href=\"mailto:a@b.com\">mailto:a@b.com</a></p>",
+  "ctrl-normal-cat-newpage": "<p><a class=\"newpage\" href=\"/foo:bar\">bar</a></p>",
+  "ctrl-leading-space-scheme": "<p><a class=\"newpage\" href=\"/mailto:a-b-com\">a@b.com</a></p>",
+  "ctrl-star-mailto-upper": "<p><a class=\"newpage\" href=\"/mailto:a-b-com\">a@b.com</a></p>",
+  "ctrl-h12-15-module654-css-code": "þmodule \"CSS\" +module_body%3D%22.z15%257Bcolor%253Ared%257D%2B%255B%255Bcode%255D%255D%250A%252A%252AZXQ15%252A%252A%22 þ",
+  "ctrl-known-css-654": "þmodule \"CSS\" +module_body%3D%22.mp-probe-box%2B%257B%2Bcolor%253A%2Bred%253B%2B%257D%22 þ"
+}
