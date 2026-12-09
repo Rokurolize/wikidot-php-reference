@@ -92,23 +92,6 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             PREG_SET_ORDER
         );
         
-        // R2-BLOCK C2: live drops a quote run with no text at all rather than
-        // emitting an empty <blockquote></blockquote> container (saved-page
-        // probe muse-probe-r2block-bq-marker-space-before-text and the frozen
-        // notes probe muse-probe-r2notes-fnb-quote-empty-line; ftml agrees).
-        // Decide before any token is emitted: an all-empty run consumes its
-        // source lines but keeps only the paragraph break.
-        $has_text = false;
-        foreach ($list as $val) {
-            if (trim($val[2]) !== '') {
-                $has_text = true;
-                break;
-            }
-        }
-        if (!$has_text) {
-            return "\n\n";
-        }
-
         // a stack of starts and ends; we keep this so that we know what
         // indent level we're at.
         $stack = array();
