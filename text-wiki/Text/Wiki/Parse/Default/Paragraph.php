@@ -643,10 +643,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     if (!$seenBlock && $ruleLower === 'footnote') {
                         $seenFootnoteLead = true;
                     }
+                    // REFCORR112 (ak-052): a Freelink token leading directly
+                    // into a block opener (e.g. `[[[page]]][[collapsible]]`)
+                    // stays bare on live Wikidot rather than wrapping in <p>.
+                    if (!$seenBlock && $ruleLower === 'freelink') {
+                        $seenLead = true;
+                    }
                     continue;
                 }
                 $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
-                if (Text_Wiki_Internal_TokenTraits::isStartType($type)) {
+                if (Text_Wiki_Internal_TokenTraits::isStartType($type)
+                    || ($ruleLower === 'tabview' && $type === 'tabStart')) {
                     $depth++;
                     // Only a block-opening token can be the block a
                     // lead runs into: the measured bare runs lead
@@ -666,7 +673,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         }
                     }
                     $seenBlock = true;
-                } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type)) {
+                } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type)
+                    || ($ruleLower === 'tabview' && $type === 'tabEnd')) {
                     if ($depth > 0) {
                         $depth--;
                     }

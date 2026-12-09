@@ -756,8 +756,12 @@ $2$3[[/li]]
             }
 
             if ($survivingCount === 0 && count($preNested) === 0) {
-                $emptyTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_empty'));
-                return "\x02EXPDISSOLVED\x03" . $emptyTok;
+                $emptyTok = $this->wiki->addToken($this->rule, array(
+                    'type'      => 'explicit_empty',
+                    'list_type' => strtolower($tag),
+                ));
+                $residualTail = $residualBracket ? ']' : '';
+                return "\x02EXPDISSOLVED\x03" . $emptyTok . $residualTail;
             }
 
             $startTok = $this->wiki->addToken($this->rule, array(
@@ -795,8 +799,12 @@ $2$3[[/li]]
 
         $trimmedBody = trim($body);
         if ($trimmedBody === '') {
-            $emptyTok = $this->wiki->addToken($this->rule, array('type' => 'explicit_empty'));
-            return "\x02EXPDISSOLVED\x03" . $emptyTok;
+            $emptyTok = $this->wiki->addToken($this->rule, array(
+                'type'      => 'explicit_empty',
+                'list_type' => strtolower($tag),
+            ));
+            $residualTail = $residualBracket ? ']' : '';
+            return "\x02EXPDISSOLVED\x03" . $emptyTok . $residualTail;
         }
 
         $onlyListsCheck = preg_replace('/(?:\x02EXPLIST_\d+\x03|\x02NATLIST_\d+\x03|\s)+/', '', $trimmedBody);
@@ -1251,7 +1259,25 @@ $2$3[[/li]]
     {
         $delim = $this->wiki->delim;
         $d = preg_quote($delim, '/');
-        $source = preg_replace('/\x02EXPDISSOLVED\x03(' . $d . '\d+' . $d . ')\n?/', '$1', $source);
+        $self = $this;
+        $source = preg_replace_callback(
+            '/([^\n]*)\x02EXPDISSOLVED\x03(' . $d . '(\d+)' . $d . ')(\n?)/',
+            function ($m) use ($self) {
+                $prefix = $m[1];
+                $tokStr = $m[2];
+                $tokId = (int)$m[3];
+                $nl = $m[4];
+                if (trim($prefix) !== '' && isset($self->wiki->tokens[$tokId])
+                    && $self->wiki->tokens[$tokId][0] === $self->rule
+                    && isset($self->wiki->tokens[$tokId][1]['type'])
+                    && $self->wiki->tokens[$tokId][1]['type'] === 'explicit_empty') {
+                    $self->wiki->tokens[$tokId][1]['inline_empty'] = true;
+                    return $prefix . $tokStr . $nl;
+                }
+                return $prefix . $tokStr;
+            },
+            $source
+        );
 
         foreach ($this->explicitBlocks as $sTok => $info) {
             $eTok = $info['end_tok'];

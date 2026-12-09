@@ -370,7 +370,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 $body,
                 array(
                     'preserve_block_markers' => 'anchor',
-                    'trail_anchor' => 'pcre_dollar',
+                    'trail_anchor' => 'end_only',
                     'allow_strong_edge_strip' => $allowStrongEdgeStrip,
                 )
             );
