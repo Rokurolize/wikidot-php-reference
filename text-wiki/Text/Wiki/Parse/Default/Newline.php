@@ -131,7 +131,10 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 'Heading' => true, 'Div' => true, 'Divalign' => true,
                 'Collapsible' => true,
             );
-            static $enclosingBlockRules = array('Div' => true, 'Divalign' => true, 'Collapsible' => true);
+            static $enclosingBlockRules = array(
+                'Div' => true, 'Divalign' => true, 'Collapsible' => true,
+                'Footnoteitem' => true, 'Footnoteblock' => true,
+            );
             static $containerRules = array(
                 'Div' => true, 'Divalign' => true, 'Collapsible' => true, 'Blockquote' => true,
             );
@@ -623,7 +626,12 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
         if (!preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $src, $ms, PREG_OFFSET_CAPTURE)) {
             return $src;
         }
+        static $enclosingBlockRules = array(
+            'Div' => true, 'Collapsible' => true,
+            'Footnoteitem' => true, 'Footnoteblock' => true,
+        );
         $divaligns = array();
+        $blockBalance = 0;
         $inlineOpen = array();
         $insertAt = array();
         foreach ($ms[0] as $i => $wholem) {
@@ -636,10 +644,25 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             $type = $tok[1]['type'];
             $pos = $wholem[1];
             $endPos = $pos + strlen($wholem[0]);
+            if (isset($enclosingBlockRules[$rule])) {
+                if ($type === 'start') {
+                    $blockBalance++;
+                } elseif ($type === 'end') {
+                    $blockBalance--;
+                    foreach ($inlineOpen as $openId => $open) {
+                        if ($blockBalance < $open['block_balance0']) {
+                            $inlineOpen[$openId]['crossed_enclosing_block'] = true;
+                        }
+                    }
+                }
+                continue;
+            }
             if (($rule === 'Span' || $rule === 'Size') && $type === 'start') {
                 $inlineOpen[$id] = array(
                     'rule' => $rule,
                     'base_depth' => count($divaligns),
+                    'block_balance0' => $blockBalance,
+                    'crossed_enclosing_block' => false,
                     'segmented' => false,
                 );
                 continue;
@@ -660,7 +683,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 $align = isset($tok[1]['align']) ? $tok[1]['align'] : '';
                 if ($align === 'center' && !$this->_divalignStartHasInlineLead($src, $pos)) {
                     foreach ($inlineOpen as $open) {
-                        if (!empty($open['segmented'])) {
+                        if (!empty($open['segmented']) && empty($open['crossed_enclosing_block'])) {
                             $insertAt[$endPos] = true;
                             break;
                         }
@@ -673,7 +696,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 $align = array_pop($divaligns);
                 if ($align === 'center') {
                     foreach ($inlineOpen as $openId => $open) {
-                        $inlineOpen[$openId]['segmented'] = true;
+                        if (empty($open['crossed_enclosing_block'])) {
+                            $inlineOpen[$openId]['segmented'] = true;
+                        }
                     }
                 }
             }
