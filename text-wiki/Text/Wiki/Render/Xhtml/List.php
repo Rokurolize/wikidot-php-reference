@@ -136,6 +136,9 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
             return '<li' . $this->renderAttrs($attrs) . '>' . $lead;
 
         case 'explicit_item_end':
+            if (!empty($options['omit_close'])) {
+                return '';
+            }
             $lead = isset($options['lead']) ? $options['lead'] : '';
             return $lead . "</li>\n";
 
