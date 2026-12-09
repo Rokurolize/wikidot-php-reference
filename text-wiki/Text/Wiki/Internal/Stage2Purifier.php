@@ -82,6 +82,7 @@ class Text_Wiki_Internal_Stage2Purifier
         }
         static $ffi = null;
         static $ffiFailed = false;
+        static $optIds = null;
         if ($ffiFailed) {
             return $code;
         }
@@ -113,6 +114,16 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
                 return $code;
             }
         }
+        if ($optIds === null) {
+            $optIds = array(
+                'indent' => $ffi->tidyOptGetIdForName('indent'),
+                'output-xhtml' => $ffi->tidyOptGetIdForName('output-xhtml'),
+                'wrap' => $ffi->tidyOptGetIdForName('wrap'),
+                'preserve-entities' => $ffi->tidyOptGetIdForName('preserve-entities'),
+                'show-warnings' => $ffi->tidyOptGetIdForName('show-warnings'),
+                'show-errors' => $ffi->tidyOptGetIdForName('show-errors'),
+            );
+        }
 
         $head = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
         $tail = ' </body><!--wrapdelimiter--></html>';
@@ -129,12 +140,12 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         try {
             $doc = $ffi->tidyCreate();
             $ffi->tidySetCharEncoding($doc, 'UTF8');
-            $ffi->tidyOptSetInt($doc, $ffi->tidyOptGetIdForName('indent'), 0);
-            $ffi->tidyOptSetBool($doc, $ffi->tidyOptGetIdForName('output-xhtml'), 1);
-            $ffi->tidyOptSetInt($doc, $ffi->tidyOptGetIdForName('wrap'), 0);
-            $ffi->tidyOptSetBool($doc, $ffi->tidyOptGetIdForName('preserve-entities'), 1);
-            $ffi->tidyOptSetBool($doc, $ffi->tidyOptGetIdForName('show-warnings'), 0);
-            $ffi->tidyOptSetInt($doc, $ffi->tidyOptGetIdForName('show-errors'), 0);
+            $ffi->tidyOptSetInt($doc, $optIds['indent'], 0);
+            $ffi->tidyOptSetBool($doc, $optIds['output-xhtml'], 1);
+            $ffi->tidyOptSetInt($doc, $optIds['wrap'], 0);
+            $ffi->tidyOptSetBool($doc, $optIds['preserve-entities'], 1);
+            $ffi->tidyOptSetBool($doc, $optIds['show-warnings'], 0);
+            $ffi->tidyOptSetInt($doc, $optIds['show-errors'], 0);
 
             $inbuf = $ffi->new('TidyBuffer');
             $ffi->tidyBufInit(FFI::addr($inbuf));
@@ -517,32 +528,38 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
      */
     public static function outputHasEmptyInlineElement($html)
     {
-        if (stripos($html, '</span') === false
-            && stripos($html, '</strong') === false
-            && stripos($html, '</em') === false
-            && stripos($html, '</tt') === false
-            && stripos($html, '</sup') === false
-            && stripos($html, '</sub') === false) {
+        if (strpos($html, '></') === false) {
+            return false;
+        }
+        $hasSpanClose = stripos($html, '</span') !== false;
+        $hasOtherClose = stripos($html, '</strong') !== false
+            || stripos($html, '</em') !== false
+            || stripos($html, '</tt') !== false
+            || stripos($html, '</sup') !== false
+            || stripos($html, '</sub') !== false;
+        if (!$hasSpanClose && !$hasOtherClose) {
             return false;
         }
         $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
             ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
             : $html;
-        if (preg_match_all('/<(strong|em|tt|sup|sub)\b([^>]*)><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
+        if ($hasOtherClose
+            && preg_match_all('/<(strong|em|tt|sup|sub)\b([^>]*)><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $m) {
                 if ($m[2] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[2])) {
                     return true;
                 }
             }
         }
-        if (stripos($scan, '</span') === false) {
+        if (!$hasSpanClose || stripos($scan, '></span') === false) {
             return false;
         }
         if (strpos($scan, '<span style="text-decoration: line-through;"></span>') !== false
             || strpos($scan, '<span style="text-decoration: underline;"></span>') !== false) {
             return true;
         }
-        if (preg_match('/<span style="color: [^"]+"><\/span>/', $scan) === 1) {
+        if (strpos($scan, '<span style="color: ') !== false
+            && preg_match('/<span style="color: [^"]+"><\/span>/', $scan) === 1) {
             return true;
         }
         if (preg_match_all('/<(dt|li|td)\b[^>]*><span\b([^>]*)><\/span><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
@@ -681,13 +698,16 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
      */
     private static function outputHasCombinedStructuralCrossing($html)
     {
-        $checkInline = stripos($html, '<a') !== false
-            || stripos($html, '<em') !== false
-            || stripos($html, '<span') !== false
+        if (strpos($html, '<') === false) {
+            return false;
+        }
+        $checkInline = stripos($html, '<span') !== false
+            || stripos($html, '<a') !== false
             || stripos($html, '<strong') !== false
-            || stripos($html, '<sub') !== false
+            || stripos($html, '<em') !== false
+            || stripos($html, '<tt') !== false
             || stripos($html, '<sup') !== false
-            || stripos($html, '<tt') !== false;
+            || stripos($html, '<sub') !== false;
         $checkPara = strpos($html, 'text-align: center') !== false
             && stripos($html, '<p') !== false;
         $checkQuote = stripos($html, '<blockquote') !== false;

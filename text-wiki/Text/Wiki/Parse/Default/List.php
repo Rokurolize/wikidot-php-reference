@@ -247,33 +247,36 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
      */
     function parse()
     {
-        // REFCORR97 (U1 p08): an indented comment-only line between native
-        // list items (replaced by a Comment token in Comment.php) acts as an
-        // indented blank line on live, keeping the surrounding items in one
-        // list instead of splitting them with an empty <p></p>.
-        $delim = $this->wiki->delim;
-        if (strpos($this->wiki->source, $delim) !== false) {
-            $d = preg_quote($delim, '/');
-            $self = $this;
-            $this->wiki->source = preg_replace_callback(
-                '/(\n[ ]*[*#] [^\n]*\n)((?:' . $d . '\d+' . $d . '\n)+)(?=[ ]*[*#] )/s',
-                function ($m) use ($self, $delim) {
-                    $tids = Text_Wiki_Internal_TokenStream::findAllIds($m[2], $delim);
-                    if (!empty($tids)) {
-                        foreach ($tids as $tid) {
-                            $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
-                            if (!Text_Wiki_Internal_TokenTraits::isCommentToken($tok)) {
-                                return $m[0];
+        $src = $this->wiki->source;
+        if (strpos($src, '* ') !== false || strpos($src, '# ') !== false) {
+            // REFCORR97 (U1 p08): an indented comment-only line between native
+            // list items (replaced by a Comment token in Comment.php) acts as an
+            // indented blank line on live, keeping the surrounding items in one
+            // list instead of splitting them with an empty <p></p>.
+            $delim = $this->wiki->delim;
+            if (strpos($src, $delim) !== false) {
+                $d = preg_quote($delim, '/');
+                $self = $this;
+                $this->wiki->source = preg_replace_callback(
+                    '/(\n[ ]*[*#] [^\n]*\n)((?:' . $d . '\d+' . $d . '\n)+)(?=[ ]*[*#] )/s',
+                    function ($m) use ($self, $delim) {
+                        $tids = Text_Wiki_Internal_TokenStream::findAllIds($m[2], $delim);
+                        if (!empty($tids)) {
+                            foreach ($tids as $tid) {
+                                $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
+                                if (!Text_Wiki_Internal_TokenTraits::isCommentToken($tok)) {
+                                    return $m[0];
+                                }
                             }
+                            return $m[1] . "  \n";
                         }
-                        return $m[1] . "  \n";
-                    }
-                    return $m[0];
-                },
-                $this->wiki->source
-            );
+                        return $m[0];
+                    },
+                    $src
+                );
+            }
+            parent::parse();
         }
-        parent::parse();
         // REFCORR5 Batch 1: recognition is case-insensitive. An uppercase
         // [[UL]] opener must still enter list mode (it never closes on live).
         if (stripos($this->wiki->source, '[[ul') !== false || stripos($this->wiki->source, '[[ol') !== false) {

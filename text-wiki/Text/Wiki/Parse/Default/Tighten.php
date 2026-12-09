@@ -102,32 +102,32 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         $source = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $source);
 
         $delim = $this->wiki->delim;
-
-        // REFCORR5 Batch 6: an empty Raw token renders as nothing, so its
-        // placeholder must be transparent to the horizontal-space collapse
-        // below. Without this, "a @@@@ b" would move from the pinned "a b"
-        // to "a  b". Removing the placeholder from the residual stream is
-        // safe: the token stays in the token array (so indices and Date
-        // format strings that reference it are unchanged) and its render
-        // would have been the empty string. REFCORR7 (idx-after): when the
-        // document carries a literal U+FFFD the recovery path walks the
-        // whole adjacent placeholder run and leaks every index, so the
-        // empty Raw placeholder must stay in the residual stream exactly
-        // as live keeps it; dropping it loses its leaked digit.
         $hasUfffd = strpos($source, "\xEF\xBF\xBD") !== false;
-        if (! $hasUfffd) {
-            // REFCORR88 (#2251): saved live Wikidot pages render no <p></p>
-            // shell for paragraphs whose only content is empty inline
-            // constructs ([[size ...]][[/size]], [[span]][[/span]], @<>@).
-            // Run before empty Raw placeholders are stripped so @<>@ (angle)
-            // is distinguished from @@@@ @@@@ (non-angle, REFCORR49).
-            $source = $this->suppressEmptyInlineParagraphs($source);
-            $emptyRawIds = array();
-            foreach ($this->wiki->tokens as $tid => $tok) {
+
+        // Single pass over tokens to gather all Tighten sets and gate
+        // expensive segment-splitting passes when no candidate tokens exist.
+        $emptyRawIds = array();
+        $hoistStart = array();
+        $ejectEnd = array();
+        $trimAfter = array();
+        $trimBefore = array();
+        $hasNonDivalignParaStart = false;
+        $hasEmptyInlineAtom = false;
+        $hasInvisibleContainerCandidate = false;
+
+        foreach ($this->wiki->tokens as $tid => $tok) {
+            if (! is_array($tok)) {
+                continue;
+            }
+            $rule = $tok[0];
+            if (! $hasUfffd) {
+                if (Text_Wiki_Internal_TokenTraits::isEmptyInlineAtomToken($tok)) {
+                    $hasEmptyInlineAtom = true;
+                }
                 if (Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)
                     || Text_Wiki_Internal_TokenTraits::isEmptyRawoldToken($tok)) {
                     $emptyRawIds[(int)$tid] = true;
-                } elseif (is_array($tok) && $tok[0] === 'Image' && isset($tok[1]['src'])
+                } elseif ($rule === 'Image' && isset($tok[1]['src'])
                     && preg_match('/^:first/', $tok[1]['src'])) {
                     // #2561: an empty-rendering [[image :first]] (no attached images on
                     // the page) renders to "" in Xhtml/Image.php; make its placeholder
@@ -156,6 +156,66 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     }
                 }
             }
+            if (Text_Wiki_Internal_TokenTraits::isEdgeSpaceHoistRule($rule)) {
+                if (Text_Wiki_Internal_TokenTraits::shouldHoistLeadingEdgeSpace($tok)) {
+                    $hoistStart[(int)$tid] = true;
+                } elseif (Text_Wiki_Internal_TokenTraits::shouldEjectTrailingEdgeSpace($tok)) {
+                    $ejectEnd[(int)$tid] = true;
+                }
+            }
+            if ($rule === 'Newline') {
+                $trimAfter[(int)$tid] = true;
+                $trimBefore[(int)$tid] = true;
+            } elseif ($rule === 'Break' && !empty($tok[1]['trim_preceding_space'])) {
+                $trimBefore[(int)$tid] = true;
+            } elseif ($rule === 'List' && isset($tok[1]['type'])
+                && substr($tok[1]['type'], -9) === '_item_end') {
+                $trimBefore[(int)$tid] = true;
+            } elseif ($rule === 'Paragraph') {
+                $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
+                if ($type === 'start') {
+                    $trimAfter[(int)$tid] = true;
+                    if (empty($tok[1]['divalign_shell'])) {
+                        $hasNonDivalignParaStart = true;
+                    }
+                } elseif ($type === 'end') {
+                    $trimBefore[(int)$tid] = true;
+                }
+            } elseif (!$hasInvisibleContainerCandidate && !$hasUfffd && isset($tok[1]['type'])) {
+                $t = $tok[1]['type'];
+                if ($rule === 'Heading'
+                    && ($t === 'start' || $t === 'start-notoc')
+                    && empty($tok[1]['empty'])) {
+                    $hasInvisibleContainerCandidate = true;
+                } elseif ($t === 'start') {
+                    if (($rule === 'Div' && empty($tok[1]['vanished']) && $this->invisibleDivContainer($tok))
+                        || ($rule === 'Span' && $this->invisibleSpanContainer($tok))) {
+                        $hasInvisibleContainerCandidate = true;
+                    }
+                }
+            }
+        }
+
+        // REFCORR5 Batch 6: an empty Raw token renders as nothing, so its
+        // placeholder must be transparent to the horizontal-space collapse
+        // below. Without this, "a @@@@ b" would move from the pinned "a b"
+        // to "a  b". Removing the placeholder from the residual stream is
+        // safe: the token stays in the token array (so indices and Date
+        // format strings that reference it are unchanged) and its render
+        // would have been the empty string. REFCORR7 (idx-after): when the
+        // document carries a literal U+FFFD the recovery path walks the
+        // whole adjacent placeholder run and leaks every index, so the
+        // empty Raw placeholder must stay in the residual stream exactly
+        // as live keeps it; dropping it loses its leaked digit.
+        if (! $hasUfffd) {
+            // REFCORR88 (#2251): saved live Wikidot pages render no <p></p>
+            // shell for paragraphs whose only content is empty inline
+            // constructs ([[size ...]][[/size]], [[span]][[/span]], @<>@).
+            // Run before empty Raw placeholders are stripped so @<>@ (angle)
+            // is distinguished from @@@@ @@@@ (non-angle, REFCORR49).
+            if ($hasNonDivalignParaStart && $hasEmptyInlineAtom) {
+                $source = $this->suppressEmptyInlineParagraphs($source);
+            }
             if (! empty($emptyRawIds)) {
                 // REFCORR22 R1 consequence: placeholders must be scanned at
                 // token boundaries (left-to-right) so adjacent placeholders
@@ -170,7 +230,9 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
 
         // Fold residual horizontal whitespace runs to one space. Token
         // delimiters hold no spaces or tabs, so tokenized bodies survive.
-        $source = preg_replace('/[ \t]+/', ' ', $source);
+        if (strpos($source, '  ') !== false || strpos($source, "\t") !== false) {
+            $source = preg_replace('/[ \t]+/', ' ', $source);
+        }
 
         // Move an edge space out of an inline scope. Hoisting the leading
         // space to before the opener and ejecting the trailing space to after
@@ -181,20 +243,10 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // space leaving an inner span can be exposed immediately inside an
         // outer strong/emphasis scope and must propagate outward as well.
         $dq = preg_quote($delim, '/');
-        $hoistStart = array();
-        $ejectEnd = array();
-        foreach ($this->wiki->tokens as $tid => $tok) {
-            if (! is_array($tok)
-                || ! Text_Wiki_Internal_TokenTraits::isEdgeSpaceHoistRule($tok[0])) {
-                continue;
-            }
-            if (Text_Wiki_Internal_TokenTraits::shouldHoistLeadingEdgeSpace($tok)) {
-                $hoistStart[(int)$tid] = true;
-            } elseif (Text_Wiki_Internal_TokenTraits::shouldEjectTrailingEdgeSpace($tok)) {
-                $ejectEnd[(int)$tid] = true;
-            }
-        }
-        if (!empty($hoistStart) || !empty($ejectEnd)) {
+        $edgeChanged = false;
+        if ((!empty($hoistStart) || !empty($ejectEnd))
+            && strpos($source, ' ') !== false
+            && strpos($source, $delim) !== false) {
             $hoistRegex = '/' . $dq . '(\d+)' . $dq . ' /';
             $ejectRegex = '/ ' . $dq . '(\d+)' . $dq . '/';
             for ($edgePass = 0; $edgePass < 8; $edgePass++) {
@@ -224,69 +276,44 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 if ($source === $beforeEdgePass) {
                     break;
                 }
+                $edgeChanged = true;
             }
         }
 
         // Hoisting and ejecting can create a new run of two spaces; fold
         // again before the edge trims so both are single-space decisions.
-        $source = preg_replace('/[ \t]+/', ' ', $source);
+        if ($edgeChanged && strpos($source, '  ') !== false) {
+            $source = preg_replace('/[ \t]+/', ' ', $source);
+        }
 
         // Trim a space at a paragraph or line-break token edge. This removes
         // a hoisted or ejected space at a paragraph boundary and a single
         // space that a later rule's token deletion exposed at a paragraph or
         // break edge. Live probes tighten51, tighten53, tighten14 and
         // tighten56 settle the deletion-exposed cases at both edges.
-        $trimAfter = array();
-        $trimBefore = array();
-        foreach ($this->wiki->tokens as $tid => $tok) {
-            if (! is_array($tok)) {
-                continue;
+        if (strpos($source, ' ') !== false && strpos($source, $delim) !== false) {
+            if (!empty($trimAfter)) {
+                $source = preg_replace_callback(
+                    '/' . $dq . '(\d+)' . $dq . ' +/',
+                    function ($m) use ($trimAfter, $delim) {
+                        return isset($trimAfter[(int)$m[1]])
+                            ? ($delim . $m[1] . $delim)
+                            : $m[0];
+                    },
+                    $source
+                );
             }
-            if ($tok[0] === 'Newline') {
-                $trimAfter[(int)$tid] = true;
-                $trimBefore[(int)$tid] = true;
-                continue;
+            if (!empty($trimBefore)) {
+                $source = preg_replace_callback(
+                    '/ +' . $dq . '(\d+)' . $dq . '/',
+                    function ($m) use ($trimBefore, $delim) {
+                        return isset($trimBefore[(int)$m[1]])
+                            ? ($delim . $m[1] . $delim)
+                            : $m[0];
+                    },
+                    $source
+                );
             }
-            if ($tok[0] === 'Break' && !empty($tok[1]['trim_preceding_space'])) {
-                $trimBefore[(int)$tid] = true;
-                continue;
-            }
-            if ($tok[0] === 'List' && isset($tok[1]['type'])
-                && substr($tok[1]['type'], -9) === '_item_end') {
-                $trimBefore[(int)$tid] = true;
-                continue;
-            }
-            if ($tok[0] !== 'Paragraph') {
-                continue;
-            }
-            $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
-            if ($type === 'start') {
-                $trimAfter[(int)$tid] = true;
-            } elseif ($type === 'end') {
-                $trimBefore[(int)$tid] = true;
-            }
-        }
-        if (!empty($trimAfter)) {
-            $source = preg_replace_callback(
-                '/' . $dq . '(\d+)' . $dq . ' +/',
-                function ($m) use ($trimAfter, $delim) {
-                    return isset($trimAfter[(int)$m[1]])
-                        ? ($delim . $m[1] . $delim)
-                        : $m[0];
-                },
-                $source
-            );
-        }
-        if (!empty($trimBefore)) {
-            $source = preg_replace_callback(
-                '/ +' . $dq . '(\d+)' . $dq . '/',
-                function ($m) use ($trimBefore, $delim) {
-                    return isset($trimBefore[(int)$m[1]])
-                        ? ($delim . $m[1] . $delim)
-                        : $m[0];
-                },
-                $source
-            );
         }
 
         // REFCORR84: propagation of invisible-only content is a final
@@ -299,7 +326,9 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // on live. Suppress that container here without deleting empty
         // paragraphs generally: a standalone empty paragraph and one inside
         // an attributed div are established neighboring behavior.
-        $source = $this->suppressInvisibleOnlyContainers($source);
+        if ($hasInvisibleContainerCandidate) {
+            $source = $this->suppressInvisibleOnlyContainers($source);
+        }
 
         $this->wiki->source = $source;
     }

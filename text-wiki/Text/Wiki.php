@@ -424,6 +424,22 @@ class Text_Wiki {
     private $_stage1Signals = array();
 
     /**
+     * Normalized format name for currently cached $this->renderObj entries.
+     *
+     * @var string|null
+     */
+    private $_renderObjFormat = null;
+
+    /**
+     * Parse rules that must be freshly instantiated per parse() call
+     * (e.g. legacy pre-snapshot-123 Tabview copies overlaid by historical
+     * conformance verifiers that do not reset per-document counters).
+     *
+     * @var array
+     */
+    private $_nonReusableParseRules = array();
+
+    /**
     *
     * The directory separator character.
     *
@@ -496,6 +512,7 @@ class Text_Wiki {
         } else {
             $this->parseConf[$rule][$arg1] = $arg2;
         }
+        unset($this->parseObj[$rule]);
     }
 
     /**
@@ -578,6 +595,7 @@ class Text_Wiki {
         } else {
             $this->renderConf[$format][$rule][$arg1] = $arg2;
         }
+        unset($this->renderObj[$rule]);
     }
 
     /**
@@ -654,6 +672,7 @@ class Text_Wiki {
         } else {
             $this->formatConf[$format][$arg1] = $arg2;
         }
+        unset($this->formatObj[$format]);
     }
 
     /**
@@ -939,12 +958,14 @@ class Text_Wiki {
             // do not parse the rules listed in $disable
             if (! in_array($name, $this->disable)) {
 
-                // load the parsing object
-                $this->loadParseObj($name);
+                // load the parsing object (reuse already-instantiated rule object)
+                if (!isset($this->parseObj[$name]) || isset($this->_nonReusableParseRules[$name])) {
+                    $this->loadParseObj($name);
+                }
 
                 // load may have failed; only parse if
                 // an object is in the array now
-                if (is_object($this->parseObj[$name])) {
+                if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
                     $this->parseObj[$name]->parse();
                 }
             }
@@ -1585,6 +1606,10 @@ class Text_Wiki {
         if ($this->isError($result)) {
         	return $result;
         }
+        if ($this->_renderObjFormat !== $format) {
+            $this->renderObj = array();
+            $this->_renderObjFormat = $format;
+        }
 
         // A literal U+FFFD in post-parse text collides with the delimiter
         // bytes once pre() runs (R-UFFFD-1). Live recovers that stream and
@@ -1603,11 +1628,6 @@ class Text_Wiki {
         // pre-rendering activity
         if (is_object($this->formatObj[$format])) {
             $output .= $this->formatObj[$format]->pre();
-        }
-
-        // load the render objects
-        foreach (array_keys($this->parseObj) as $rule) {
-            $this->loadRenderObj($format, $rule);
         }
 
         static $footnoteBlockRules = array(
@@ -1683,6 +1703,9 @@ class Text_Wiki {
                         } elseif ($opts['type'] === 'end') {
                             $inFootnoteItem = false;
                         }
+                    }
+                    if (!isset($this->renderObj[$rule])) {
+                        $this->loadRenderObj($format, $rule);
                     }
                     $renderedToken = (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule]))
                         ? $this->renderObj[$rule]->token($opts)
@@ -1930,11 +1953,17 @@ class Text_Wiki {
     function loadParseObj($rule)
     {
         $rule = ucwords(strtolower($rule));
-        $file = $rule . '.php';
         $class = "Text_Wiki_Parse_$rule";
-		
+        if (isset($this->parseObj[$rule])
+            && $this->parseObj[$rule] instanceof $class
+            && !isset($this->_nonReusableParseRules[$rule])) {
+            return;
+        }
+
+        if (!class_exists($class, false)) {
+            $file = $rule . '.php';
             $loc = $this->findFile('parse', $file);
-         
+
             if ($loc) {
                 // found the class
                 include_once $loc;
@@ -1946,6 +1975,11 @@ class Text_Wiki {
                 	"Parse rule '$rule' not found"
                 );
             }
+        }
+
+        if ($rule === 'Tabview' && !defined($class . '::REUSE_SAFE')) {
+            $this->_nonReusableParseRules[$rule] = true;
+        }
 
         $this->parseObj[$rule] = new $class($this);
 
@@ -1965,9 +1999,13 @@ class Text_Wiki {
     {
         $format = ucwords(strtolower($format));
         $rule = ucwords(strtolower($rule));
-        $file = "$format/$rule.php";
         $class = "Text_Wiki_Render_$format" . "_$rule";
+        if (isset($this->renderObj[$rule]) && $this->renderObj[$rule] instanceof $class) {
+            return;
+        }
 
+        if (!class_exists($class, false)) {
+            $file = "$format/$rule.php";
             // load the class
             $loc = $this->findFile('render', $file);
             if ($loc) {
@@ -1979,6 +2017,7 @@ class Text_Wiki {
                 	"Render rule '$rule' in format '$format' not found"
                 );
             }
+        }
 
         $this->renderObj[$rule] = new $class($this);
     }
@@ -1996,9 +2035,13 @@ class Text_Wiki {
     function loadFormatObj($format)
     {
         $format = ucwords(strtolower($format));
-        $file = $format . '.php';
         $class = "Text_Wiki_Render_$format";
+        if (isset($this->formatObj[$format]) && $this->formatObj[$format] instanceof $class) {
+            return;
+        }
 
+        if (!class_exists($class, false)) {
+            $file = $format . '.php';
             $loc = $this->findFile('render', $file);
             if ($loc) {
                 // found the class
@@ -2009,6 +2052,7 @@ class Text_Wiki {
                 	"Rendering format class '$class' not found"
                 );
             }
+        }
 
         $this->formatObj[$format] = new $class($this);
     }
@@ -2034,6 +2078,13 @@ class Text_Wiki {
             $this->path[$type] = array($dir);
         } else {
             array_unshift($this->path[$type], $dir);
+        }
+        if ($type === 'parse') {
+            $this->parseObj = array();
+        } elseif ($type === 'render') {
+            $this->renderObj = array();
+            $this->formatObj = array();
+            $this->_renderObjFormat = null;
         }
     }
 

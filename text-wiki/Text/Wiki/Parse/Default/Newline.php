@@ -74,8 +74,38 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
      */
     function parse()
     {
-        $src = $this->_insertDivalignSegmentBreaks($this->wiki->source);
-        $this->wiki->source = $src;
+        $src = $this->wiki->source;
+        $hasNewline = (strpos($src, "\n") !== false);
+        $hasDelim = (strpos($src, $this->wiki->delim) !== false);
+
+        $hasDivalign = false;
+        $hasSpanOrSize = false;
+        $hasInlineScope = false;
+        if ($hasDelim && !empty($this->wiki->tokens)) {
+            foreach ($this->wiki->tokens as $tok) {
+                if (!is_array($tok)) {
+                    continue;
+                }
+                $r = $tok[0];
+                if ($r === 'Divalign') {
+                    $hasDivalign = true;
+                } elseif ($r === 'Span' || $r === 'Size') {
+                    $hasSpanOrSize = true;
+                    $hasInlineScope = true;
+                } elseif ($r === 'Anchor') {
+                    $hasInlineScope = true;
+                }
+            }
+        }
+
+        if (!$hasNewline && !($hasDivalign && $hasSpanOrSize)) {
+            return;
+        }
+
+        if ($hasDivalign && $hasSpanOrSize) {
+            $src = $this->_insertDivalignSegmentBreaks($src);
+            $this->wiki->source = $src;
+        }
 
         // A blank-line run immediately inside a Span or Size opener is
         // inline content before it is paragraph layout. Live serves those
@@ -86,19 +116,25 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
         // Linear-time O(N) pass: pre-index all token placeholders in $src once
         // ($src is immutable throughout the blank-line loop) and advance a
         // single monotonic token cursor with incremental stack/depth trackers.
-        $delimQuoted = preg_quote($this->wiki->delim, '/');
-        $placeholder = '/' . $delimQuoted . '(\d+)' . $delimQuoted . '/';
-        $tokStart = array();
-        $tokEnd = array();
-        $tokId = array();
+        if (!$hasNewline) {
+            return;
+        }
+
         $numTokens = 0;
-        if (preg_match_all($placeholder, $src, $allMatches, PREG_OFFSET_CAPTURE)) {
-            $numTokens = count($allMatches[0]);
-            for ($ti = 0; $ti < $numTokens; $ti++) {
-                $start = $allMatches[0][$ti][1];
-                $tokStart[$ti] = $start;
-                $tokEnd[$ti] = $start + strlen($allMatches[0][$ti][0]);
-                $tokId[$ti] = (int)$allMatches[1][$ti][0];
+        if ($hasInlineScope && strpos($src, "\n\n") !== false) {
+            $delimQuoted = preg_quote($this->wiki->delim, '/');
+            $placeholder = '/' . $delimQuoted . '(\d+)' . $delimQuoted . '/';
+            $tokStart = array();
+            $tokEnd = array();
+            $tokId = array();
+            if (preg_match_all($placeholder, $src, $allMatches, PREG_OFFSET_CAPTURE)) {
+                $numTokens = count($allMatches[0]);
+                for ($ti = 0; $ti < $numTokens; $ti++) {
+                    $start = $allMatches[0][$ti][1];
+                    $tokStart[$ti] = $start;
+                    $tokEnd[$ti] = $start + strlen($allMatches[0][$ti][0]);
+                    $tokId[$ti] = (int)$allMatches[1][$ti][0];
+                }
             }
         }
 
