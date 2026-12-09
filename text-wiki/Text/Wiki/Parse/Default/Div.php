@@ -151,7 +151,44 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // paragraph. The pair is now claimed with a 'vanished' flag
         // and the renderer suppresses the tags instead. Record:
         // conformance-refphp/contain/CORRECTION-CSTAGE2-2.md.
-        $vanished = (($args === array()) && trim($content) === '')
+        // REFCORR121: an attributeless div is suppressed on live
+        // only when its body renders nothing. A paragraph run of >= 2 lines
+        // that each hold an empty cross-line raw (sentinel byte) keeps the
+        // wrapper: live renders <div><p><br /></p></div> (bank
+        // gem-m4-live-results::2406_div_two_ml_raw; ftml 1.42.1 agrees).
+        $rawLineRun = 0;
+        if ($args === array() && trim(str_replace("\xFE", ' ', $content)) === '') {
+            $run = 0;
+            $max = 0;
+            $lineRaw = false;
+            $lineOther = false;
+            $len = strlen($content);
+            for ($i = 0; $i <= $len; $i++) {
+                $ch = ($i < $len) ? $content[$i] : "\n";
+                if ($ch === "\n") {
+                    if ($lineOther) {
+                        $run = 0;
+                    } elseif ($lineRaw) {
+                        $run++;
+                        if ($run > $max) {
+                            $max = $run;
+                        }
+                    } else {
+                        $run = 0;
+                    }
+                    $lineRaw = false;
+                    $lineOther = false;
+                    continue;
+                }
+                if ($ch === "\xFE") {
+                    $lineRaw = true;
+                } elseif ($ch !== ' ' && $ch !== "\t" && $ch !== "\r") {
+                    $lineOther = true;
+                }
+            }
+            $rawLineRun = $max;
+        }
+        $vanished = (($args === array()) && trim($content) === '' && $rawLineRun < 2)
             || $nestedEmptyOuterEndId !== null;
 
         $startOpts = array('args' => $args, 'type' => 'start');

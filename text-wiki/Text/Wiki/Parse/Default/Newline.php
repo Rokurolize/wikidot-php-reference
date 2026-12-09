@@ -74,6 +74,10 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
      */
     function parse()
     {
+        // REFCORR121: flatten the Raw empty-cross-line sentinel to
+        // a single space immediately before Paragraph runs.
+        $this->wiki->source = str_replace("\xFE\xFE", ' ', $this->wiki->source);
+
         $src = $this->wiki->source;
         $hasNewline = (strpos($src, "\n") !== false);
         $hasDelim = (strpos($src, $this->wiki->delim) !== false);

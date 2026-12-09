@@ -310,8 +310,10 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
                 $oldSource, $scanConfig, array($this, 'process')
             );
         } while ($oldSource != $this->wiki->source);
-        $placeholder = "\xFE\xFE";
-        $this->wiki->source = str_replace($placeholder, ' ', $this->wiki->source);
+        // REFCORR121: the cross-line empty-raw sentinel is
+        // flattened in Newline (immediately before Paragraph) instead, so Div
+        // can still tell a raw-derived space from source whitespace.
+        // $placeholder left in the source on purpose.
     }
     
 }
