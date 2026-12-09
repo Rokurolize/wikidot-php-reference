@@ -103,7 +103,15 @@ def main():
         'i2395-size-leading-nl': '<p><span style="font-size:2em;">x</span></p>',
         'i2395-size-trailing-nl': '<p><span style="font-size:2em;">x</span></p>',
     }
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_REFCORR94.get(cid, want)]
+    # REFCORR107 (S02) addendum: live Wikidot captures (embed/captures::p17,
+    # probes2::se02/se04/se06) confirm rejected javascript:/vbscript: [[embed]]
+    # renders "" rather than Stage 1 <p></p>. Keep expected.json and
+    # after-render.jsonl untouched as historical snapshot-116 provenance.
+    SUPERSEDED_REFCORR107 = {
+        'var-2401-embed-hex-entity-js': '',
+    }
+    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR94, **SUPERSEDED_REFCORR107}
+    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -133,7 +141,7 @@ def main():
     variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR94.get(cid, want)]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     chain_fail = []
     for snap, (rel, want_sha) in RESTORE_MAP.items():

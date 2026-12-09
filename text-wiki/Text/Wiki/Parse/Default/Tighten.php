@@ -213,8 +213,9 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             // constructs ([[size ...]][[/size]], [[span]][[/span]], @<>@).
             // Run before empty Raw placeholders are stripped so @<>@ (angle)
             // is distinguished from @@@@ @@@@ (non-angle, REFCORR49).
-            if ($hasNonDivalignParaStart && $hasEmptyInlineAtom) {
-                $source = $this->suppressEmptyInlineParagraphs($source);
+            $hasEmptyTt = !empty($this->wiki->vars['tt_empty_suppressed']);
+            if ($hasNonDivalignParaStart && ($hasEmptyInlineAtom || $hasEmptyTt)) {
+                $source = $this->suppressEmptyInlineParagraphs($source, $hasEmptyTt);
             }
             if (! empty($emptyRawIds)) {
                 // REFCORR22 R1 consequence: placeholders must be scanned at
@@ -343,7 +344,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * consists of one or more empty inline tokens (Size/Span empty atoms or
      * empty angle-raw @<>@ tokens) and optional ASCII spaces/tabs.
      */
-    protected function suppressEmptyInlineParagraphs($source) {
+    protected function suppressEmptyInlineParagraphs($source, $allowEmptyBody = false) {
         $segments = $this->splitResidualSegments($source);
         $count = count($segments);
         $remove = array();
@@ -356,7 +357,16 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 continue;
             }
             $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
-            if ($pairEnd === null || $pairEnd === $i + 1) {
+            if ($pairEnd === null) {
+                continue;
+            }
+            if ($pairEnd === $i + 1) {
+                if ($allowEmptyBody) {
+                    $remove[$i] = true;
+                    $remove[$pairEnd] = true;
+                    $found = true;
+                    $i = $pairEnd;
+                }
                 continue;
             }
             $hasEmptyInline = false;
@@ -381,7 +391,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     break;
                 }
             }
-            if ($ok && $hasEmptyInline) {
+            if ($ok && ($hasEmptyInline || $allowEmptyBody)) {
                 for ($j = $i; $j <= $pairEnd; $j++) {
                     $remove[$j] = true;
                 }

@@ -27,3 +27,7 @@ Evidence: JP corpus `old:decomm:scp-723-d` renders `[[[/decomm:723-D-1-testing-l
 ## Pins
 
 `conformance/refcorr32/` contains eleven cases: positive matrices/witnesses for C1-C4 plus the Freelink witness and negative controls against overreach. Run `python3 conformance/refcorr32/verify_refcorr32.py`.
+
+## REFCORR107 Addendum
+
+In REFCORR107 (Stage2Purifier Variant B1), replacing the ad-hoc structural-crossing predicates with a single-pass HTML tag-stack and nesting detector triggers Stage 2 `libtidy` repair whenever a block element (`<div class="error-block">`) is opened inside `<p>`. Live Wikidot (`conformance/refval/button/probes4-captures.json::sb07`) confirms the wrapping `<p>` around `<div class="error-block">` is stripped. `verify_refcorr32.py` marks `r32-button-invalid-negative` superseded to `<div class="error-block"><em>lock</em> is not a valid button type</div>\n<br />\n<div class="error-block"><em>sitetools</em> is not a valid button type</div>` while keeping `refcorr32-expected.json` untouched as historical provenance.

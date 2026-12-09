@@ -19,7 +19,6 @@ class Text_Wiki_Internal_Stage2Purifier
      */
     public static function needsStage2Purify($output, array $stage1Signals = array(), $requiresPurify = false)
     {
-        $sawCollapsible = !empty($stage1Signals['sawCollapsible']);
         $sawTableadvFoster = !empty($stage1Signals['sawTableadvFoster']);
         $sawBareInlineBeforeDiv = !empty($stage1Signals['sawBareInlineBeforeDiv']);
         $sawFootnoteBlock = !empty($stage1Signals['sawFootnoteBlock']);
@@ -40,7 +39,6 @@ class Text_Wiki_Internal_Stage2Purifier
             || $sawBareInlineBeforeDiv
             || $sawFootnoteBlock
             || $requiresPurify
-            || ($sawCollapsible && self::outputHasCollapsibleStructuralCrossing($output))
             || self::outputHasUnknownModuleError($output)
             || self::outputHasEmptyInlineElement($output)
             || self::outputHasEmptyBlockquote($output)
@@ -48,11 +46,7 @@ class Text_Wiki_Internal_Stage2Purifier
             || self::outputHasUnpurifiedTocTitleWhitespace($output)
             || (strpos($output, '<li style="list-style: none">') !== false
                 && preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1)
-            || self::outputHasSpanParagraphCrossing($output)
-            || self::outputHasCombinedStructuralCrossing($output)
-            || self::outputHasListParagraphCrossing($output)
-            || self::outputHasDeflistTermBlock($output)
-            || self::outputHasListStructuralCrossing($output);
+            || self::outputHasHtmlStructuralAnomaly($output);
     }
 
     /**
@@ -220,80 +214,31 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
     }
 
     /**
-     * Whether any span element is still open at a paragraph end. Span-like
-     * inline constructs can pair across a blank line in Stage 1; live's
-     * purifyHtml repair closes and reopens the span in the separate
-     * paragraphs instead of emitting crossing tags.
+     * Single-pass HTML tag-stack and nesting detector (Variant B1).
+     *
+     * Skips <script>, <style>, and HTML comments, then validates tag balance
+     * and XHTML structural nesting in O(n). Triggers Stage 2 libtidy repair on:
+     *   - unbalanced tags (stray closer, crossed closer, stray void closer,
+     *     or unclosed tag at EOF)
+     *   - block-level element opened inside an inline element, <p>, or <dt>
+     *   - nested <a> inside <a>
+     *   - direct <li> inside <li>
      */
-    public static function outputHasSpanParagraphCrossing($html)
+    public static function outputHasHtmlStructuralAnomaly($html)
     {
-        if (stripos($html, '<span') === false || stripos($html, '</p') === false) {
+        if (strpos($html, '<') === false) {
             return false;
         }
-        if (! preg_match_all('/<(\/?)(span|p)\b([^>]*)>/i', $html, $matches, PREG_SET_ORDER)) {
-            return false;
-        }
-        $stack = array();
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
-            if (! $closing) {
-                $stack[] = $tag;
-                continue;
-            }
-            if ($tag === 'p') {
-                if (in_array('span', $stack, true)) {
-                    return true;
-                }
-                while ($stack) {
-                    if (array_pop($stack) === 'p') {
-                        break;
-                    }
-                }
-                continue;
-            }
-            // closing span: pop it when well-formed, otherwise leave the
-            // stack intact so a following block boundary still reports the
-            // crossing that made it malformed.
-            if ($stack && end($stack) === 'span') {
-                array_pop($stack);
+        $scan = $html;
+        if (strpos($html, '<!--') !== false
+            || stripos($html, '<script') !== false
+            || stripos($html, '<style') !== false) {
+            $stripped = preg_replace('/<!--.*?-->|<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html);
+            if ($stripped !== null) {
+                $scan = $stripped;
             }
         }
-        return false;
-    }
-
-    /**
-     * Whether a collapsible is caught in a centered paragraph or list-item
-     * boundary that live's purifyHtml pass repairs.
-     */
-    public static function outputHasCollapsibleStructuralCrossing($html)
-    {
-        if (preg_match('/<p\b[^>]*style="text-align:\s*center;?"[^>]*>(?:(?!<\/p>).)*<div class="collapsible-block">/s', $html)) {
-            return true;
-        }
-        return strpos($html, '<div class="collapsible-block-content"></li>') !== false;
-    }
-
-    /**
-     * Whether a paired-token inline element crosses a block-element boundary or
-     * another inline element emitted by the pair rules. Well-formed documents are
-     * left in the reference frame.
-     */
-    public static function outputHasInlineCrossing($html)
-    {
-        if (stripos($html, '<a') === false
-            && stripos($html, '<em') === false
-            && stripos($html, '<span') === false
-            && stripos($html, '<strong') === false
-            && stripos($html, '<sub') === false
-            && stripos($html, '<sup') === false
-            && stripos($html, '<tt') === false) {
-            return false;
-        }
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if (! preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
+        if (!preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_PATTERN_ORDER)) {
             return false;
         }
         static $inline = null;
@@ -301,84 +246,94 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         static $void = null;
         if ($inline === null) {
             $inline = array_flip(array(
-                'a', 'em', 'span', 'strong', 'sub', 'sup', 'tt'
+                'a', 'abbr', 'acronym', 'b', 'bdo', 'big', 'cite', 'code',
+                'dfn', 'em', 'font', 'i', 'kbd', 'label', 'q', 's', 'samp',
+                'small', 'span', 'strike', 'strong', 'sub', 'sup', 'tt', 'u',
+                'var',
             ));
             $block = array_flip(array(
                 'address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div',
                 'dl', 'dt', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
-                'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'li', 'main', 'nav',
-                'ol', 'p', 'pre', 'section', 'table', 'tbody', 'td', 'tfoot', 'th',
-                'thead', 'tr', 'ul'
+                'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main',
+                'nav', 'ol', 'p', 'pre', 'section', 'table', 'tbody', 'td', 'tfoot',
+                'th', 'thead', 'tr', 'ul',
             ));
             $void = array_flip(array(
                 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-                'meta', 'param', 'source', 'track', 'wbr'
+                'meta', 'param', 'source', 'track', 'wbr',
             ));
         }
+        $slashes = $matches[1];
+        $tags = $matches[2];
+        $attrsList = $matches[3];
+        $n = count($tags);
         $stack = array();
+        $stackLen = 0;
         $openInlineCount = 0;
         $openACount = 0;
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
+        $openPCount = 0;
+        $openDtCount = 0;
+        for ($idx = 0; $idx < $n; $idx++) {
+            $tag = strtolower($tags[$idx]);
+            if ($slashes[$idx] !== '') {
+                if (isset($void[$tag])) {
+                    return true;
+                }
+                if ($stackLen === 0 || $stack[$stackLen - 1] !== $tag) {
+                    return true;
+                }
+                $stackLen--;
+                unset($stack[$stackLen]);
+                if (isset($inline[$tag])) {
+                    $openInlineCount--;
+                    if ($tag === 'a') {
+                        $openACount--;
+                    }
+                } elseif ($tag === 'p') {
+                    $openPCount--;
+                } elseif ($tag === 'dt') {
+                    $openDtCount--;
+                }
+                continue;
+            }
+            if ($tag === 'a' && $openACount > 0) {
+                return true;
+            }
+            if (isset($block[$tag]) && ($openInlineCount > 0 || $openPCount > 0 || $openDtCount > 0)) {
+                return true;
+            }
+            if ($tag === 'li' && $stackLen > 0 && $stack[$stackLen - 1] === 'li') {
+                return true;
+            }
             if (isset($void[$tag])) {
                 continue;
             }
-            $attrs = $m[3];
+            $attrs = $attrsList[$idx];
             if ($attrs !== '' && substr(rtrim($attrs), -1) === '/') {
                 continue;
             }
-            if (! $closing) {
-                if ($tag === 'a' && $openACount > 0) {
-                    return true;
-                }
-                if (isset($block[$tag]) && $openInlineCount > 0) {
-                    return true;
-                }
-                $stack[] = $tag;
-                if (isset($inline[$tag])) {
-                    $openInlineCount++;
-                    if ($tag === 'a') {
-                        $openACount++;
-                    }
-                }
-                continue;
-            }
-            $pos = -1;
-            for ($i = count($stack) - 1; $i >= 0; $i--) {
-                if ($stack[$i] === $tag) {
-                    $pos = $i;
-                    break;
-                }
-            }
-            if ($pos < 0) {
-                continue;
-            }
-            if (isset($block[$tag])) {
-                for ($i = count($stack) - 1; $i > $pos; $i--) {
-                    if (isset($inline[$stack[$i]])) {
-                        return true;
-                    }
-                }
-            }
+            $stack[$stackLen++] = $tag;
             if (isset($inline[$tag])) {
-                for ($i = count($stack) - 1; $i > $pos; $i--) {
-                    if (isset($inline[$stack[$i]])) {
-                        return true;
-                    }
+                $openInlineCount++;
+                if ($tag === 'a') {
+                    $openACount++;
                 }
+            } elseif ($tag === 'p') {
+                $openPCount++;
+            } elseif ($tag === 'dt') {
+                $openDtCount++;
             }
-            for ($i = count($stack) - 1; $i >= $pos; $i--) {
-                if (isset($inline[$stack[$i]])) {
-                    $openInlineCount--;
-                    if ($stack[$i] === 'a') {
-                        $openACount--;
-                    }
-                }
-            }
-            array_splice($stack, $pos);
         }
-        return false;
+        return $stackLen > 0;
+    }
+
+    /**
+     * Backwards-compatible alias for REFCORR106 predicate verifier;
+     * superseded by outputHasHtmlStructuralAnomaly() (REFCORR107 Variant B1).
+     */
+    public static function outputHasListStructuralCrossing($html)
+    {
+        return self::outputHasHtmlStructuralAnomaly($html);
     }
 
     public static function outputHasAnchorModuleContinuation($html)
@@ -440,165 +395,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
                 }
                 return $out;
             }, $html);
-    }
-
-    public static function outputHasListParagraphCrossing($html)
-    {
-        if (stripos($html, '<p') === false
-            || (stripos($html, '</li') === false && stripos($html, '</ul') === false && stripos($html, '</ol') === false)) {
-            return false;
-        }
-        if (!preg_match_all('/<(\/?)(ul|ol|li|p)\b([^>]*)>/i', $html, $matches, PREG_SET_ORDER)) {
-            return false;
-        }
-        $stack = array();
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
-            if (!$closing) {
-                $stack[] = $tag;
-                continue;
-            }
-            if (($tag === 'li' || $tag === 'ul' || $tag === 'ol') && in_array('p', $stack, true)) {
-                return true;
-            }
-            $pos = -1;
-            for ($i = count($stack) - 1; $i >= 0; $i--) {
-                if ($stack[$i] === $tag) {
-                    $pos = $i;
-                    break;
-                }
-            }
-            if ($pos >= 0) {
-                array_splice($stack, $pos);
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Whether a definition-list term (<dt>) contains a block-level element
-     * (e.g. <ul>, <ol>, <table>, <div>, <blockquote>, <pre>, <h1..6>, <p>,
-     * <dl>, <hr>). In XHTML 1.0 Strict, <dt> only permits inline content, so
-     * live Wikidot's libtidy purifyHtml pass repairs block-in-<dt> by moving
-     * the block element into a <dd> (dropping the empty <dt>).
-     */
-    /**
-     * Whether a list container (<ul>, <ol>, <li>) is unclosed at EOF, leaves
-     * an unclosed <li> before a sibling <li>, has a stray list closer, or
-     * crosses another container boundary (e.g. [[=]]/[[div]] or [[table]]
-     * crossing [[ul]]/[[ol]]/[[li]]). Live Wikidot's libtidy purifyHtml pass
-     * repairs these malformed list boundaries.
-     */
-    public static function outputHasListStructuralCrossing($html)
-    {
-        if (stripos($html, '<ul') === false
-            && stripos($html, '<ol') === false
-            && stripos($html, '<li') === false
-            && stripos($html, '</ul') === false
-            && stripos($html, '</ol') === false
-            && stripos($html, '</li') === false) {
-            return false;
-        }
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if (!preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
-            return false;
-        }
-        static $void = null;
-        if ($void === null) {
-            $void = array_flip(array(
-                'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-                'meta', 'param', 'source', 'track', 'wbr'
-            ));
-        }
-        $stack = array();
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
-            if (isset($void[$tag])) {
-                continue;
-            }
-            $attrs = $m[3];
-            if ($attrs !== '' && substr(rtrim($attrs), -1) === '/') {
-                continue;
-            }
-            if (!$closing) {
-                if ($tag === 'li') {
-                    for ($i = count($stack) - 1; $i >= 0; $i--) {
-                        if ($stack[$i] === 'li') {
-                            return true;
-                        }
-                        if ($stack[$i] === 'ul' || $stack[$i] === 'ol') {
-                            break;
-                        }
-                    }
-                }
-                $stack[] = $tag;
-                continue;
-            }
-            $pos = -1;
-            for ($i = count($stack) - 1; $i >= 0; $i--) {
-                if ($stack[$i] === $tag) {
-                    $pos = $i;
-                    break;
-                }
-            }
-            if ($pos < 0) {
-                if ($tag === 'ul' || $tag === 'ol' || $tag === 'li') {
-                    return true;
-                }
-                continue;
-            }
-            if ($pos !== count($stack) - 1) {
-                if ($tag === 'ul' || $tag === 'ol' || $tag === 'li') {
-                    return true;
-                }
-                for ($i = count($stack) - 1; $i > $pos; $i--) {
-                    if ($stack[$i] === 'ul' || $stack[$i] === 'ol' || $stack[$i] === 'li') {
-                        return true;
-                    }
-                }
-            }
-            array_splice($stack, $pos);
-        }
-        foreach ($stack as $openTag) {
-            if ($openTag === 'ul' || $openTag === 'ol' || $openTag === 'li') {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static function outputHasDeflistTermBlock($html)
-    {
-        if (stripos($html, '<dt') === false) {
-            return false;
-        }
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if (!preg_match_all('/<(\/?)(dt|ul|ol|dl|div|table|blockquote|pre|h[1-6]|hr|p)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
-            return false;
-        }
-        $dtDepth = 0;
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
-            if ($tag === 'dt') {
-                if (!$closing) {
-                    $dtDepth++;
-                } elseif ($dtDepth > 0) {
-                    $dtDepth--;
-                }
-                continue;
-            }
-            if (!$closing && $dtDepth > 0) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /**
@@ -670,60 +466,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
     }
 
     /**
-     * Whether a blockquote participates in a container crossing rather than
-     * nesting cleanly. Inline-scope crossings have their own narrower test
-     * above; this scan is for the blockquote/div/alignment class of malformed
-     * token assembly, where the first mismatched close is exactly the input
-     * live's purifyHtml repair receives.
-     */
-    public static function outputHasQuoteStructuralCrossing($html)
-    {
-        if (stripos($html, '<blockquote') === false) {
-            return false;
-        }
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if (! preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
-            return false;
-        }
-        $void = array_flip(array(
-            'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-            'meta', 'param', 'source', 'track', 'wbr'
-        ));
-        $stack = array();
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
-            if (isset($void[$tag]) || preg_match('/\/\s*$/', $m[3])) {
-                continue;
-            }
-            if (! $closing) {
-                $stack[] = $tag;
-                continue;
-            }
-            $pos = -1;
-            for ($i = count($stack) - 1; $i >= 0; $i--) {
-                if ($stack[$i] === $tag) {
-                    $pos = $i;
-                    break;
-                }
-            }
-            if ($pos < 0) {
-                continue;
-            }
-            if ($pos !== count($stack) - 1) {
-                $crossed = array_slice($stack, $pos + 1);
-                if ($tag === 'blockquote' || in_array('blockquote', $crossed, true)) {
-                    return true;
-                }
-            }
-            array_splice($stack, $pos);
-        }
-        return false;
-    }
-
-    /**
      * Whether a blockquote shell has no rendered content. Quote parsing emits
      * the shell before later block rules can vanish their empty contents;
      * live's purifyHtml pass removes the resulting empty shell.
@@ -734,188 +476,5 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             return false;
         }
         return preg_match('/<blockquote(?:\s[^>]*)?>\s*<\/blockquote>/i', $html) === 1;
-    }
-
-    public static function outputHasParagraphBlockCrossing($html)
-    {
-        if (strpos($html, 'text-align: center') === false || stripos($html, '<p') === false) {
-            return false;
-        }
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if (! preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
-            return false;
-        }
-        $void = array_flip(array(
-            'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-            'meta', 'param', 'source', 'track', 'wbr'
-        ));
-        $stack = array();
-        foreach ($matches as $m) {
-            $closing = $m[1] === '/';
-            $tag = strtolower($m[2]);
-            if (isset($void[$tag]) || preg_match('/\/\s*$/', $m[3])) {
-                continue;
-            }
-            if (! $closing) {
-                if ($tag === 'div' && in_array('p', $stack, true)
-                    && strpos($m[3], 'text-align: center') !== false) {
-                    return true;
-                }
-                $stack[] = $tag;
-                continue;
-            }
-            $pos = -1;
-            for ($i = count($stack) - 1; $i >= 0; $i--) {
-                if ($stack[$i] === $tag) {
-                    $pos = $i;
-                    break;
-                }
-            }
-            if ($pos >= 0) {
-                array_splice($stack, $pos);
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Single-pass combined check for outputHasInlineCrossing(),
-     * outputHasParagraphBlockCrossing(), and outputHasQuoteStructuralCrossing()
-     * so needsStage2Purify() runs the HTML tag regex and stack walk at most once.
-     */
-    private static function outputHasCombinedStructuralCrossing($html)
-    {
-        if (strpos($html, '<') === false) {
-            return false;
-        }
-        $checkInline = stripos($html, '<span') !== false
-            || stripos($html, '<a') !== false
-            || stripos($html, '<strong') !== false
-            || stripos($html, '<em') !== false
-            || stripos($html, '<tt') !== false
-            || stripos($html, '<sup') !== false
-            || stripos($html, '<sub') !== false;
-        $checkPara = strpos($html, 'text-align: center') !== false
-            && stripos($html, '<p') !== false;
-        $checkQuote = stripos($html, '<blockquote') !== false;
-        if (!$checkInline && !$checkPara && !$checkQuote) {
-            return false;
-        }
-
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if (! preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_PATTERN_ORDER)) {
-            return false;
-        }
-        static $inline = null;
-        static $block = null;
-        static $void = null;
-        if ($inline === null) {
-            $inline = array_flip(array(
-                'a', 'em', 'span', 'strong', 'sub', 'sup', 'tt'
-            ));
-            $block = array_flip(array(
-                'address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div',
-                'dl', 'dt', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
-                'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'li', 'main', 'nav',
-                'ol', 'p', 'pre', 'section', 'table', 'tbody', 'td', 'tfoot', 'th',
-                'thead', 'tr', 'ul'
-            ));
-            $void = array_flip(array(
-                'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-                'meta', 'param', 'source', 'track', 'wbr'
-            ));
-        }
-        $slashes = $matches[1];
-        $tags = $matches[2];
-        $attrsList = $matches[3];
-        $n = count($tags);
-        $stack = array();
-        $stackLen = 0;
-        $openInlineCount = 0;
-        $openACount = 0;
-        $openPCount = 0;
-        for ($idx = 0; $idx < $n; $idx++) {
-            $tag = strtolower($tags[$idx]);
-            if (isset($void[$tag])) {
-                continue;
-            }
-            $attrs = $attrsList[$idx];
-            if ($attrs !== '' && substr(rtrim($attrs), -1) === '/') {
-                continue;
-            }
-            if ($slashes[$idx] === '') {
-                if ($checkInline) {
-                    if ($tag === 'a' && $openACount > 0) {
-                        return true;
-                    }
-                    if (isset($block[$tag]) && $openInlineCount > 0) {
-                        return true;
-                    }
-                }
-                if ($checkPara && $tag === 'div' && $openPCount > 0
-                    && strpos($attrs, 'text-align: center') !== false) {
-                    return true;
-                }
-                $stack[$stackLen++] = $tag;
-                if ($checkInline && isset($inline[$tag])) {
-                    $openInlineCount++;
-                    if ($tag === 'a') {
-                        $openACount++;
-                    }
-                }
-                if ($checkPara && $tag === 'p') {
-                    $openPCount++;
-                }
-                continue;
-            }
-            $pos = -1;
-            for ($i = $stackLen - 1; $i >= 0; $i--) {
-                if ($stack[$i] === $tag) {
-                    $pos = $i;
-                    break;
-                }
-            }
-            if ($pos < 0) {
-                continue;
-            }
-            if ($pos !== $stackLen - 1) {
-                if ($checkInline && (isset($block[$tag]) || isset($inline[$tag]))) {
-                    for ($i = $stackLen - 1; $i > $pos; $i--) {
-                        if (isset($inline[$stack[$i]])) {
-                            return true;
-                        }
-                    }
-                }
-                if ($checkQuote) {
-                    if ($tag === 'blockquote') {
-                        return true;
-                    }
-                    for ($i = $stackLen - 1; $i > $pos; $i--) {
-                        if ($stack[$i] === 'blockquote') {
-                            return true;
-                        }
-                    }
-                }
-            }
-            for ($i = $stackLen - 1; $i >= $pos; $i--) {
-                $popped = $stack[$i];
-                if ($checkInline && isset($inline[$popped])) {
-                    $openInlineCount--;
-                    if ($popped === 'a') {
-                        $openACount--;
-                    }
-                }
-                if ($checkPara && $popped === 'p') {
-                    $openPCount--;
-                }
-                unset($stack[$i]);
-            }
-            $stackLen = $pos;
-        }
-        return false;
     }
 }
