@@ -213,10 +213,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             // constructs ([[size ...]][[/size]], [[span]][[/span]], @<>@).
             // Run before empty Raw placeholders are stripped so @<>@ (angle)
             // is distinguished from @@@@ @@@@ (non-angle, REFCORR49).
-            $hasEmptySuppressed = !empty($this->wiki->vars['tt_empty_suppressed'])
-                || !empty($this->wiki->vars['strong_empty_suppressed']);
-            if ($hasNonDivalignParaStart && ($hasEmptyInlineAtom || $hasEmptySuppressed)) {
-                $source = $this->suppressEmptyInlineParagraphs($source, $hasEmptySuppressed);
+            if ($hasNonDivalignParaStart && $hasEmptyInlineAtom) {
+                $source = $this->suppressEmptyInlineParagraphs($source);
             }
             if (! empty($emptyRawIds)) {
                 // REFCORR22 R1 consequence: placeholders must be scanned at

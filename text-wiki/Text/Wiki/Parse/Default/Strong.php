@@ -81,7 +81,6 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
     
     function parse()
     {
-        $this->wiki->vars['strong_empty_suppressed'] = false;
         parent::parse();
 
         $delim = preg_quote($this->wiki->delim, '/');
@@ -151,7 +150,6 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
         // R2-inline2 correction C1 (continued): an empty body consumes the
         // four markers but emits no start/end tokens, matching live and ftml.
         if ($body === '') {
-            $this->wiki->vars['strong_empty_suppressed'] = true;
             return '';
         }
         $start = $this->wiki->addToken($this->rule, array(

@@ -176,9 +176,6 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
         $tableAttrs = $this->buildAttrs($head, 'table');
         $startOpts = array('type' => 'start', 'attrs' => $tableAttrs);
-        if ($hasInterRowContent) {
-            $startOpts['foster_content'] = true;
-        }
         $start = $this->wiki->addToken($this->rule, $startOpts);
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
         if ($unprefixedBqTail !== null) {

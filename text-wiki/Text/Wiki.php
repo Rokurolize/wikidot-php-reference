@@ -404,26 +404,6 @@ class Text_Wiki {
 	public $currentFormat;
 
     /**
-     * Explicit Stage 2 purification flag that render rules may set (e.g.,
-     * Embed iframe normalization) to request Stage 2 Tidy purification
-     * without output string-sniffing in Text_Wiki::render().
-     *
-     * @access public
-     *
-     * @var bool
-     */
-    public $requiresPurify = false;
-
-    /**
-     * Stage 1 structural signals recorded during renderStage1() so
-     * needsStage2Purify() can decide whether Stage 2 Tidy purification
-     * should run.
-     *
-     * @var array
-     */
-    private $_stage1Signals = array();
-
-    /**
      * Normalized format name for currently cached $this->renderObj entries.
      *
      * @var string|null
@@ -931,8 +911,6 @@ class Text_Wiki {
         $this->tokens = array();
         $this->tokenSource = array();
         $this->nextTokenId = 1;
-        $this->requiresPurify = false;
-        $this->_stage1Signals = array();
         // reset per-transform state so reused Text_Wiki instances are deterministic.
         $this->vars['footnotes'] = array();
         $this->vars['bibitems'] = array();
@@ -1575,9 +1553,7 @@ class Text_Wiki {
             return $output;
         }
 
-        if ($this->needsStage2Purify($output)) {
-            $output = $this->purifyStage2($output);
-        }
+        $output = $this->purifyStage2($output);
 
         // return the rendered source text.
         return $output;
@@ -1616,12 +1592,6 @@ class Text_Wiki {
         // bytes once pre() runs (R-UFFFD-1). Live recovers that stream and
         // then tidy-repairs it (WikiTransformation::purifyHtml). Documents
         // with no literal U+FFFD take the original loop unchanged.
-        $sawCollapsible = false;
-        $sawTableadvFoster = false;
-        $sawBareInlineBeforeDiv = false;
-        $sawFootnoteBlock = false;
-        $this->requiresPurify = false;
-        $inFootnoteItem = false;
         $trailingLiteral = '';
         if (strpos($this->source, "\xEF\xBF\xBD") !== false) {
             $output .= $this->renderLiteralUfffdRecovery($format, $purifyUfffd);
@@ -1631,11 +1601,6 @@ class Text_Wiki {
             $output .= $this->formatObj[$format]->pre();
         }
 
-        static $footnoteBlockRules = array(
-            'List' => true, 'Deflist' => true, 'Blockquote' => true,
-            'Heading' => true, 'Center' => true, 'Code' => true,
-            'Bibliography' => true, 'Math' => true,
-        );
         static $blockBoundaryRules = array(
             'Div' => true, 'Divalign' => true, 'Center' => true, 'Blockquote' => true,
         );
@@ -1680,46 +1645,12 @@ class Text_Wiki {
                     if ($rule === 'Horiz' && isset($opts['loose_scope_breaks'])) {
                         $output .= '<br />' . "\n" . '<br />' . "\n";
                     }
-                    if ($rule === 'Collapsible') {
-                        $sawCollapsible = true;
-                    }
-                    if ($rule === 'Tableadv' && isset($opts['type'])
-                        && $opts['type'] === 'start' && !empty($opts['foster_content'])) {
-                        $sawTableadvFoster = true;
-                    }
-                    if ($rule === 'Div' && isset($opts['type']) && $opts['type'] === 'start'
-                        && empty($opts['vanished'])
-                        && (!isset($opts['args']['class']) || $opts['args']['class'] !== 'error-block')
-                        && $trailingLiteral !== ''
-                        && trim($trailingLiteral) !== ''
-                        && $this->outputEndsWithBareInlineText($output)) {
-                        $sawBareInlineBeforeDiv = true;
-                    }
-                    if ($inFootnoteItem && isset($footnoteBlockRules[$rule])) {
-                        $sawFootnoteBlock = true;
-                    }
-                    if ($rule === 'Footnoteitem' && isset($opts['type'])) {
-                        if ($opts['type'] === 'start') {
-                            $inFootnoteItem = true;
-                        } elseif ($opts['type'] === 'end') {
-                            $inFootnoteItem = false;
-                        }
-                    }
                     if (!isset($this->renderObj[$rule])) {
                         $this->loadRenderObj($format, $rule);
                     }
                     $renderedToken = (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule]))
                         ? $this->renderObj[$rule]->token($opts)
                         : '';
-                    // Legacy compatibility for frozen pre-Tier-3 Embed render
-                    // copies swapped in by historical conformance verifiers
-                    // (e.g. refcorr93) that predate $this->wiki->requiresPurify.
-                    if ($rule === 'Embed'
-                        && !$this->requiresPurify
-                        && !defined(get_class($this->renderObj[$rule]) . '::SIGNALS_REQUIRES_PURIFY')
-                        && stripos($renderedToken, '<iframe') === 0) {
-                        $this->requiresPurify = true;
-                    }
                     if ($trailingLiteral !== '' && $output !== '' && !ctype_space($output[strlen($output) - 1])) {
                         $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
                             || $rule === 'Horiz'
@@ -1742,25 +1673,12 @@ class Text_Wiki {
             $output .= $this->formatObj[$format]->post();
         }
 
-        // REFCORR22 R3: live's purifyHtml/tidy pass cannot keep a block-level
-        // error div inside a paragraph. When the paragraph consists solely of
-        // the Embed no-match block, tidy drops the paragraph wrapper. The
-        // generic div-splitting problem is much wider and remains a frame
-        // concern; this exact pure-paragraph repair is the measured Embed
-        // boundary and does not alter mixed inline runs.
-        $embedNoMatch = '<div class="error-block">Sorry, no match for the embedded content.</div>';
-        if (strpos($output, $embedNoMatch) !== false) {
-            $output = str_replace('<p>' . $embedNoMatch . '</p>', $embedNoMatch, $output);
-        }
-        if (strpos($output, '<dl>') !== false) {
-            $output = preg_replace('/<dl>\s*<\/dl>\s*/', '', $output);
-        }
-        if (strpos($output, '<div class="yui-content">') !== false) {
-            $output = preg_replace_callback('/(<div class="yui-content">)(.*?)(<\/div><\/div><script)/s',
-                function ($m) {
-                    return $m[1] . preg_replace('/<p>\s*<\/p>\s*/', '', $m[2]) . $m[3];
-                }, $output);
-        }
+        // Tier A note: this </div> newline shim is retained (unlike the
+        // other post-render shims above it historically sat beside). In
+        // crossed heading/div Stage-1 output (e.g. <span>Head</div>tail),
+        // libtidy.so.58 does not reproduce the space that the shimmed
+        // </div>\ntail form tidies to, so removing it caused byte diffs
+        // (heading/captures::p23-div-barrier-inline, corpus p01564).
         if (strpos($output, '</div>') !== false) {
             $output = preg_replace('/<\/div>(?!þmodule)(?=[^<\s])/', "</div>\n", $output);
         }
@@ -1774,35 +1692,9 @@ class Text_Wiki {
 			$output = preg_replace_callback("/$d$d(.*?)$d$d/s", array($this, 'strip'), $output);
 		}
 
-        $this->_stage1Signals = array(
-            'sawCollapsible' => $sawCollapsible,
-            'sawTableadvFoster' => $sawTableadvFoster,
-            'sawBareInlineBeforeDiv' => $sawBareInlineBeforeDiv,
-            'sawFootnoteBlock' => $sawFootnoteBlock,
-        );
-
         return $output;
     }
 
-    /**
-    *
-    * Whether the Stage 1 output requires Stage 2 Tidy purification.
-    *
-    * @param string $output Stage 1 rendered output.
-    *
-    * @return bool
-    *
-    */
-
-    private function needsStage2Purify($output)
-    {
-        return Text_Wiki_Internal_Stage2Purifier::needsStage2Purify(
-            $output,
-            $this->_stage1Signals,
-            $this->requiresPurify
-        );
-    }
-    
     public function strip($matches){
     	return strip_tags($matches[1]);	
     }

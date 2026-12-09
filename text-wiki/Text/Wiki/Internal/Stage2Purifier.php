@@ -3,27 +3,12 @@
  * Stage 2 HTML recovery and libtidy.so.58 FFI purification subsystem
  * extracted from Text_Wiki.
  *
- * Owns Stage 2 trigger detection (needsStage2Purify and structural-crossing
- * predicates), anchor redistribution across opaque constructs, and live
- * Wikidot's libtidy-backed purifyRecoveredHtml() pipeline.
+ * Owns anchor redistribution across opaque constructs and live
+ * Wikidot's libtidy-backed purifyRecoveredHtml() pipeline. Stage 2 runs
+ * unconditionally in Text_Wiki::render(), so no trigger predicates remain.
  */
 class Text_Wiki_Internal_Stage2Purifier
 {
-    /**
-     * Whether the Stage 1 output requires Stage 2 Tidy purification.
-     *
-     * @param string $output Stage 1 rendered output.
-     * @param array $stage1Signals Stage 1 structural signals recorded during renderStage1().
-     * @param bool $requiresPurify Explicit Stage 2 purification flag set by render rules.
-     * @return bool
-     */
-    public static function needsStage2Purify($output, array $stage1Signals = array(), $requiresPurify = false)
-    {
-        // Live Wikidot passes every rendered fragment through
-        // WikiTransformation::purifyHtml (libtidy). Run Stage 2
-        // unconditionally (uncond_prewrap_only profile).
-        return true;
-    }
 
     /**
      * Stage 2 Tidy purification boundary: applies anchor redistribution across
@@ -200,163 +185,10 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         return $out;
     }
 
-    /**
-     * Whether a rendered TOC title still carries whitespace that live's
-     * purifyHtml pass would collapse. Toc titles are produced at render time
-     * from an attribute, so Tighten's residual-text whitespace fold never
-     * reaches them.
-     */
-    public static function outputHasUnpurifiedTocTitleWhitespace($html)
-    {
-        if (strpos($html, 'id="toc"') === false) {
-            return false;
-        }
-        if (! preg_match_all('/<div id="toc"(?:\s[^>]*)?>\s*<div id="toc-action-bar">.*?<\/div>\s*<div class="title">(.*?)<\/div>/s', $html, $matches)) {
-            return false;
-        }
-        foreach ($matches[1] as $title) {
-            if (trim(preg_replace('/\s+/', ' ', $title)) !== $title) {
-                return true;
-            }
-        }
-        return false;
-    }
 
-    /**
-     * Single-pass HTML tag-stack and nesting detector (Variant B1).
-     *
-     * Skips <script>, <style>, and HTML comments, then validates tag balance
-     * and XHTML structural nesting in O(n). Triggers Stage 2 libtidy repair on:
-     *   - unbalanced tags (stray closer, crossed closer, stray void closer,
-     *     or unclosed tag at EOF)
-     *   - block-level element opened inside an inline element, <p>, or <dt>
-     *   - nested <a> inside <a>
-     *   - direct <li> inside <li>
-     */
-    public static function outputHasHtmlStructuralAnomaly($html)
-    {
-        if (strpos($html, '<') === false) {
-            return false;
-        }
-        $scan = $html;
-        if (strpos($html, '<!--') !== false
-            || stripos($html, '<script') !== false
-            || stripos($html, '<style') !== false) {
-            $stripped = preg_replace('/<!--.*?-->|<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html);
-            if ($stripped !== null) {
-                $scan = $stripped;
-            }
-        }
-        if (!preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_PATTERN_ORDER)) {
-            return false;
-        }
-        static $inline = null;
-        static $block = null;
-        static $void = null;
-        if ($inline === null) {
-            $inline = array_flip(array(
-                'a', 'abbr', 'acronym', 'b', 'bdo', 'big', 'cite', 'code',
-                'dfn', 'em', 'font', 'i', 'kbd', 'label', 'q', 's', 'samp',
-                'small', 'span', 'strike', 'strong', 'sub', 'sup', 'tt', 'u',
-                'var',
-            ));
-            $block = array_flip(array(
-                'address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div',
-                'dl', 'dt', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
-                'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main',
-                'nav', 'ol', 'p', 'pre', 'section', 'table', 'tbody', 'td', 'tfoot',
-                'th', 'thead', 'tr', 'ul',
-            ));
-            $void = array_flip(array(
-                'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-                'meta', 'param', 'source', 'track', 'wbr',
-            ));
-        }
-        $slashes = $matches[1];
-        $tags = $matches[2];
-        $attrsList = $matches[3];
-        $n = count($tags);
-        $stack = array();
-        $stackLen = 0;
-        $openInlineCount = 0;
-        $openACount = 0;
-        $openPCount = 0;
-        $openDtCount = 0;
-        for ($idx = 0; $idx < $n; $idx++) {
-            $tag = strtolower($tags[$idx]);
-            if ($slashes[$idx] !== '') {
-                if (isset($void[$tag])) {
-                    return true;
-                }
-                if ($stackLen === 0 || $stack[$stackLen - 1] !== $tag) {
-                    return true;
-                }
-                $stackLen--;
-                unset($stack[$stackLen]);
-                if (isset($inline[$tag])) {
-                    $openInlineCount--;
-                    if ($tag === 'a') {
-                        $openACount--;
-                    }
-                } elseif ($tag === 'p') {
-                    $openPCount--;
-                } elseif ($tag === 'dt') {
-                    $openDtCount--;
-                }
-                continue;
-            }
-            if ($tag === 'a' && $openACount > 0) {
-                return true;
-            }
-            if (isset($block[$tag]) && ($openInlineCount > 0 || $openPCount > 0 || $openDtCount > 0)) {
-                return true;
-            }
-            if ($tag === 'li' && $stackLen > 0 && $stack[$stackLen - 1] === 'li') {
-                return true;
-            }
-            if (isset($void[$tag])) {
-                continue;
-            }
-            $attrs = $attrsList[$idx];
-            if ($attrs !== '' && substr(rtrim($attrs), -1) === '/') {
-                continue;
-            }
-            $stack[$stackLen++] = $tag;
-            if (isset($inline[$tag])) {
-                $openInlineCount++;
-                if ($tag === 'a') {
-                    $openACount++;
-                }
-            } elseif ($tag === 'p') {
-                $openPCount++;
-            } elseif ($tag === 'dt') {
-                $openDtCount++;
-            }
-        }
-        return $stackLen > 0;
-    }
 
-    /**
-     * Backwards-compatible alias for REFCORR106 predicate verifier;
-     * superseded by outputHasHtmlStructuralAnomaly() (REFCORR107 Variant B1).
-     */
-    public static function outputHasListStructuralCrossing($html)
-    {
-        return self::outputHasHtmlStructuralAnomaly($html);
-    }
 
-    public static function outputHasAnchorModuleContinuation($html)
-    {
-        if (strpos($html, 'þmodule') === false) {
-            return false;
-        }
-        return preg_match('/<a\b[^>]*>þmodule.*?þ<\/a><p><a\b/s', $html) === 1;
-    }
 
-    public static function outputHasUnknownModuleError($html)
-    {
-        return strpos($html, '<div class="error-block">[[module <em>') !== false;
-    }
 
     public static function redistributedUnknownModuleErrorAnchor($atag, $content)
     {
@@ -406,84 +238,5 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             }, $html);
     }
 
-    /**
-     * Whether the Stage 1 fragment contains an empty inline formatting element
-     * without id/name that live Wikidot's libtidy purifyHtml pass trims:
-     *   - Empty <strong>, <em>, <tt>, <sup>, <sub> without id/name
-     *   - Empty <span style="text-decoration: line-through|underline;"></span>
-     *   - Empty <span style="color: ..."></span> (from ##color| ##)
-     *   - Empty <span> without id/name as sole content of <dt>, <li>, <td>,
-     *     or <blockquote><p>...</p></blockquote>
-     *
-     * Note: Bare <p></p> and general <span class/style/font-size/pre-wrap>
-     * in <p>/<div> remain scoped out because frozen Stage 1 historical
-     * verifiers (refcorr28/36/37/49/84/88/93/96/97/99) pin those Stage 1
-     * shapes directly.
-     */
-    public static function outputHasEmptyInlineElement($html)
-    {
-        if (strpos($html, '></') === false) {
-            return false;
-        }
-        $hasSpanClose = stripos($html, '</span') !== false;
-        $hasOtherClose = stripos($html, '</strong') !== false
-            || stripos($html, '</em') !== false
-            || stripos($html, '</tt') !== false
-            || stripos($html, '</sup') !== false
-            || stripos($html, '</sub') !== false;
-        if (!$hasSpanClose && !$hasOtherClose) {
-            return false;
-        }
-        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
-            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
-            : $html;
-        if ($hasOtherClose
-            && preg_match_all('/<(strong|em|tt|sup|sub)\b([^>]*)><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                if ($m[2] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[2])) {
-                    return true;
-                }
-            }
-        }
-        if (!$hasSpanClose || stripos($scan, '></span') === false) {
-            return false;
-        }
-        if (strpos($scan, '<span style="text-decoration: line-through;"></span>') !== false
-            || strpos($scan, '<span style="text-decoration: underline;"></span>') !== false) {
-            return true;
-        }
-        if (strpos($scan, '<span style="color: ') !== false
-            && preg_match('/<span style="color: [^"]+"><\/span>/', $scan) === 1) {
-            return true;
-        }
-        if (preg_match_all('/<(dt|li|td)\b[^>]*><span\b([^>]*)><\/span><\/\1>/i', $scan, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                if ($m[2] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[2])) {
-                    return true;
-                }
-            }
-        }
-        if (stripos($scan, '<blockquote') !== false
-            && preg_match_all('/<blockquote\b[^>]*>\s*<p\b[^>]*><span\b([^>]*)><\/span><\/p>\s*<\/blockquote>/i', $scan, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                if ($m[1] === '' || !preg_match('/\b(?:id|name)\s*=/i', $m[1])) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
 
-    /**
-     * Whether a blockquote shell has no rendered content. Quote parsing emits
-     * the shell before later block rules can vanish their empty contents;
-     * live's purifyHtml pass removes the resulting empty shell.
-     */
-    public static function outputHasEmptyBlockquote($html)
-    {
-        if (stripos($html, '<blockquote') === false) {
-            return false;
-        }
-        return preg_match('/<blockquote(?:\s[^>]*)?>\s*<\/blockquote>/i', $html) === 1;
-    }
 }
