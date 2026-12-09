@@ -189,14 +189,26 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         if (stripos($this->wiki->source, '[[span_') === false) {
             return;
         }
-        $delim = preg_quote($this->wiki->delim, '/');
-        $unit = '(?:[ \t\r\n]|' . $delim . '[0-9]+' . $delim . ')';
-        $pattern = '/(' . $unit . '*)\[\[span_((?:\s[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s[^\]]*)?\]\]).)*?)\[\[\/span\]\]('
-            . $unit . '*)/is';
+        // REFCORR102 (#122): match only literal whitespace/newlines around
+        // scored [[span_...]]...[[/span]] rather than crossing already-
+        // tokenized block boundaries (such as Blockquote/Anchor tokens), so
+        // `> [[span_]]quote[[/span]]\n\n: term : def` keeps the `\n\n` after
+        // the blockquote end token intact. Also preserve the trailing line
+        // break when the scored span ends a Deflist (`: ...`) or native List
+        // (`* ` / `# `) line so subsequent line-framed block rules still match.
+        $pattern = '/([ \t\r\n]*)\[\[span_((?:\s[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s[^\]]*)?\]\]).)*?)\[\[\/span\]\]([ \t\r\n]*)/is';
         do {
             $oldSource = $this->wiki->source;
             $this->wiki->source = preg_replace_callback(
-                $pattern, array(&$this, 'replaceScoredSpanEarly'), $oldSource);
+                $pattern,
+                function ($matches) use ($oldSource) {
+                    return $this->replaceScoredSpanEarly($matches, $oldSource);
+                },
+                $oldSource,
+                -1,
+                $count,
+                PREG_OFFSET_CAPTURE
+            );
         } while ($oldSource !== $this->wiki->source);
     }
 
@@ -204,69 +216,37 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         return (strpos($run, "\n") !== false || strpos($run, "\r") !== false);
     }
 
-    protected function earlyFilterBreakRun($run) {
-        $delim = preg_quote($this->wiki->delim, '/');
-        if (!preg_match_all('/(' . $delim . '([0-9]+)' . $delim . ')/',
-            $run, $ms, PREG_SET_ORDER)) {
-            return '';
-        }
-        $kept = '';
-        foreach ($ms as $m) {
-            $type = isset($this->wiki->tokens[$m[2]])
-                ? $this->wiki->tokens[$m[2]][0] : '';
-            if ($type !== 'Newline') {
-                $kept .= $m[1];
-            }
-        }
-        return $kept;
-    }
+    protected function replaceScoredSpanEarly($matches, $source) {
+        $full = $matches[0][0];
+        $fullOffset = $matches[0][1];
+        $leadRaw = $matches[1][0];
+        $attrRaw = $matches[2][0];
+        $bodyRaw = $matches[3][0];
+        $trailRaw = $matches[4][0];
 
-    protected function earlyFilterLeadRun($run) {
-        $delim = preg_quote($this->wiki->delim, '/');
-        if (preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $run, $ms, PREG_OFFSET_CAPTURE)) {
-            $lastStart = null;
-            foreach ($ms[0] as $i => $wholem) {
-                $id = (int)$ms[1][$i][0];
-                $tok = isset($this->wiki->tokens[$id]) ? $this->wiki->tokens[$id] : null;
-                if ($tok !== null && $tok[0] === 'Anchor' && isset($tok[1]['type']) && $tok[1]['type'] === 'start') {
-                    $lastStart = $wholem[1] + strlen($wholem[0]);
-                }
-            }
-            if ($lastStart !== null) {
-                return substr($run, 0, $lastStart) . $this->earlyFilterBreakRun(substr($run, $lastStart));
-            }
-        }
-        return $this->earlyFilterBreakRun($run);
-    }
-
-    protected function earlyFilterTrailRun($run) {
-        $delim = preg_quote($this->wiki->delim, '/');
-        if (preg_match_all('/' . $delim . '([0-9]+)' . $delim . '/', $run, $ms, PREG_OFFSET_CAPTURE)) {
-            foreach ($ms[0] as $i => $wholem) {
-                $id = (int)$ms[1][$i][0];
-                $tok = isset($this->wiki->tokens[$id]) ? $this->wiki->tokens[$id] : null;
-                if ($tok !== null && $tok[0] === 'Anchor' && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
-                    $split = $wholem[1] + strlen($wholem[0]);
-                    return $this->earlyFilterBreakRun(substr($run, 0, $split)) . substr($run, $split);
-                }
-            }
-        }
-        return $this->earlyFilterBreakRun($run);
-    }
-
-    protected function replaceScoredSpanEarly($matches) {
-        $lead = $this->earlyRunHasBreak($matches[1])
-            ? $this->earlyFilterLeadRun($matches[1]) : $matches[1];
+        $lead = $this->earlyRunHasBreak($leadRaw) ? '' : $leadRaw;
         // REFCORR97 (U1 p01a/b/c, p10): when horizontal whitespace follows
         // `[[/span]]` before the line break, live preserves the line break
         // (and paragraph/list terminator) rather than collapsing it.
-        $trailHasLeadSpace = (strlen($matches[4]) > 0 && ($matches[4][0] === ' ' || $matches[4][0] === "\t"));
-        $trail = (!$trailHasLeadSpace && $this->earlyRunHasBreak($matches[4]))
-            ? $this->earlyFilterTrailRun($matches[4]) : $matches[4];
-        $inner = trim($matches[3], "\r\n");
+        $trailHasLeadSpace = (strlen($trailRaw) > 0 && ($trailRaw[0] === ' ' || $trailRaw[0] === "\t"));
+        $onLineFramedBlock = false;
+        if (!$this->earlyRunHasBreak($leadRaw)) {
+            $lineStart = ($fullOffset > 0)
+                ? strrpos($source, "\n", $fullOffset - strlen($source) - 1)
+                : false;
+            $linePrefix = ($lineStart === false)
+                ? substr($source, 0, $fullOffset)
+                : substr($source, $lineStart + 1, $fullOffset - $lineStart - 1);
+            $lineBeforeSpan = $linePrefix . $leadRaw;
+            $onLineFramedBlock = (strpos($lineBeforeSpan, ': ') === 0
+                || preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1);
+        }
+        $trail = (!$trailHasLeadSpace && !$onLineFramedBlock && $this->earlyRunHasBreak($trailRaw))
+            ? '' : $trailRaw;
+        $inner = trim($bodyRaw, "\r\n");
         $span = $this->process(array(
-            $matches[0],
-            $matches[2],
+            $full,
+            $attrRaw,
             $inner
         ), true);
         return $lead . $span . $trail;
