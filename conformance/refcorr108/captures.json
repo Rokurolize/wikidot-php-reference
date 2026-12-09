@@ -1,0 +1,2942 @@
+{
+  "provenance": {
+    "round": "REFCORR108",
+    "date": "2026-12-09",
+    "lane": "AM1",
+    "site": "sandbox-for-codex",
+    "prefix": "ak-wave-master",
+    "fetch_mode": "amc_listpages_content",
+    "live_access_in_this_round": false,
+    "source_files": [
+      "/tmp/ak-wave/master-live-verify-results.json",
+      "/tmp/ak-wave/master-live-verify-batch.json",
+      "/tmp/ak-wave/master-3way-adjudication.json"
+    ],
+    "total_source_cases": 110,
+    "imported_cases": 93,
+    "tier_counts": {
+      "tier_1": 40,
+      "tier_2": 38,
+      "tier_3": 15
+    },
+    "excluded_cases": {
+      "transport_modified": [
+        "ak-030",
+        "ak-082",
+        "ak-083"
+      ],
+      "batch_page_contaminated": [
+        "ak-010",
+        "ak-012",
+        "ak-013",
+        "ak-020",
+        "ak-021",
+        "ak-031",
+        "ak-049"
+      ],
+      "standalone_page_content_div_absorption": [
+        "ak-018",
+        "ak-099",
+        "ak-100",
+        "ak-107",
+        "ak-108",
+        "ak-109",
+        "ak-110"
+      ]
+    }
+  },
+  "cases": {
+    "ak-001": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-001",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N18: empty-heading-with-underscore-break-vs-h1, tag-insert:php[∅]!=ftml[<h1>,<span>,</span>,...]",
+      "clusters": [
+        "N18: empty-heading-with-underscore-break-vs-h1",
+        "tag-insert:php[∅]!=ftml[<h1>,<span>,</span>,...]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k",
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "sources-25k:n18_empty_heading_with_underscore_break_vs_h1",
+        "grammar-fuzz-100k:disagree-09"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "+ \n _",
+      "source": "+ \n _",
+      "source_sha256": "bf001019845959f4bb3a8f4f65ff6e04cfd542c85b02e412a95625f62078206f",
+      "html": "<p><br /></p>",
+      "live_html": "<p><br /></p>",
+      "live_html_sha256": "23156b3c25a8a44538215710f1cb545ea094dde9f17565d2f8d9bf78b49377a2"
+    },
+    "ak-002": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-002",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N07: blockquote-explicit-list-or-anchor-p-wrap",
+      "clusters": [
+        "N07: blockquote-explicit-list-or-anchor-p-wrap"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n07_bq_anchor_before_explicit_ul"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> [[a href=\"#x\"]]\n> [[ul]][[li]]x[[/li]][[/ul]]\n> [[/a]]",
+      "source": "> [[a href=\"#x\"]]\n> [[ul]][[li]]x[[/li]][[/ul]]\n> [[/a]]",
+      "source_sha256": "ab71542bf737e996f8767d8734e46bfbf639995a99564d776f4478228c680c71",
+      "html": "<blockquote>\n<p><a href=\"#x\"><br /></a></p>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>",
+      "live_html": "<blockquote>\n<p><a href=\"#x\"><br /></a></p>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>",
+      "live_html_sha256": "187fc106468854326c458d9d06f75ef976aa45223a816ce0e9e61c24196da97d"
+    },
+    "ak-003": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-003",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N06: explicit-list-structural-br-or-nesting",
+      "clusters": [
+        "N06: explicit-list-structural-br-or-nesting"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n06_explicit_ul_ol_adjacent_br"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[ul]][[li]]a[[/li]][[/ul]]\n\n[[ol]][[li]]b[[/li]][[/ol]]",
+      "source": "[[ul]][[li]]a[[/li]][[/ul]]\n\n[[ol]][[li]]b[[/li]][[/ol]]",
+      "source_sha256": "21e4b00c1c062bc6d4074b00ac1c279d52e9e4988f0ef6f0aeb3db9cf1f765f6",
+      "html": "<ul>\n<li>a</li>\n</ul>\n<br />\n<ol>\n<li>b</li>\n</ol>",
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<br />\n<ol>\n<li>b</li>\n</ol>",
+      "live_html_sha256": "663fe993eaf2a2134f4c678de57c71fcdea9f675e0eb632b0ea69944cb58f568"
+    },
+    "ak-004": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-004",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N05: explicit-list-hoist-or-fused-opener-degrade",
+      "clusters": [
+        "N05: explicit-list-hoist-or-fused-opener-degrade"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n05_explicit_ul_hoisted_from_bullet"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "* [[ul]]\n[[li]]x[[/li]]\n[[/ul]]",
+      "source": "* [[ul]]\n[[li]]x[[/li]]\n[[/ul]]",
+      "source_sha256": "f8a30b393b8b857965913552e30df380a8704a45005ff2641e8b7d12761d7e9f",
+      "html": "<ul>\n<li>x</li>\n</ul>",
+      "live_html": "<ul>\n<li>x</li>\n</ul>",
+      "live_html_sha256": "d31fd4210228302bcccdb451d72be01aa9201be4a2d920f9809efd514ea09671"
+    },
+    "ak-005": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-005",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N10: explicit-table-cell-inline-or-attr-diff",
+      "clusters": [
+        "N10: explicit-table-cell-inline-or-attr-diff"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n10_explicit_table_cell_bold_list"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[table]][[row]][[cell]][[ul]][[li]]**\n* * x**\n[[/li]][[/ul]][[/cell]][[/row]][[/table]]",
+      "source": "[[table]][[row]][[cell]][[ul]][[li]]**\n* * x**\n[[/li]][[/ul]][[/cell]][[/row]][[/table]]",
+      "source_sha256": "82318942454b23190281928c82ca0071224673ecfc7ccad9b4fd0a07e276099a",
+      "html": "<table>\n<tr>\n<td>\n<ul>\n<li>**\n<ul>\n<li>* x**</li>\n</ul>\n</li>\n</ul>\n</td>\n</tr>\n</table>",
+      "live_html": "<table>\n<tr>\n<td>\n<ul>\n<li>**\n<ul>\n<li>* x**</li>\n</ul>\n</li>\n</ul>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "9aa9684a4554ba08228f8a4f8f11521363fe19801be13b30412a2e83c7b2a0a8"
+    },
+    "ak-006": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-006",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N03: span-crossing-list-break-and-tail-handling",
+      "clusters": [
+        "N03: span-crossing-list-break-and-tail-handling"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n03_span_crossing_blank_list_item"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[span]]a[[ul]][[li]]b\n\nc[[/li]][[/ul]]d[[/span]]",
+      "source": "[[span]]a[[ul]][[li]]b\n\nc[[/li]][[/ul]]d[[/span]]",
+      "source_sha256": "9f330b76b4433fed1165c51485a2e0550020a7d363c4fff95132df4975c1bbd0",
+      "html": "<p><span>a</span></p>\n<ul>\n<li><span>b<br />\n<br /></span>\n<p><span>c</span></p>\n</li>\n</ul>\n<span>d</span>",
+      "live_html": "<p><span>a</span></p>\n<ul>\n<li><span>b<br />\n<br /></span>\n<p><span>c</span></p>\n</li>\n</ul>\n<span>d</span>",
+      "live_html_sha256": "630564e7e95c9ea88c817456d5a7a854e99f18d17d67c9356feb497dfb9b73cb"
+    },
+    "ak-007": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-007",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N01: anchor-crossing-explicit-list-drops-link-in-li",
+      "clusters": [
+        "N01: anchor-crossing-explicit-list-drops-link-in-li"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n01_anchor_inline_crossing_explicit_ul"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[a href=\"#x\"]]__a\n[[ul]][[li]]b[[/li]][[/ul]]\nb__[[/a]]",
+      "source": "[[a href=\"#x\"]]__a\n[[ul]][[li]]b[[/li]][[/ul]]\nb__[[/a]]",
+      "source_sha256": "6d757c541044a2888e7528cde98a17090e50a142f301a0fce685b95bacebb3fd",
+      "html": "<p><a href=\"#x\"><span style=\"text-decoration: underline;\">a<br /></span></a></p>\n<ul>\n<li>b</li>\n</ul>\nb",
+      "live_html": "<p><a href=\"#x\"><span style=\"text-decoration: underline;\">a<br /></span></a></p>\n<ul>\n<li>b</li>\n</ul>\nb",
+      "live_html_sha256": "764bdccc74c846635c5d5c66d6b1e0c60a3d9807b6132815bc8fac7407cbd325"
+    },
+    "ak-008": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-008",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S10: explicit-ul-ol-li-br-and-nesting",
+      "clusters": [
+        "S10: explicit-ul-ol-li-br-and-nesting"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s10_nested_explicit_ol_br"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[ol]][[li]]a\n[[ol]][[li]]b[[/li]][[/ol]]\nc[[/li]][[/ol]]",
+      "source": "[[ol]][[li]]a\n[[ol]][[li]]b[[/li]][[/ol]]\nc[[/li]][[/ol]]",
+      "source_sha256": "08a4a4df368be758cddfdcebb6f916990ae10f46a4964e451e2fe80d83095270",
+      "html": "<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\nc</li>\n</ol>",
+      "live_html": "<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\nc</li>\n</ol>",
+      "live_html_sha256": "2ee57e593c72b722171a60d840ce73c3f2c9726031bf8aa1c435e1aaaf7a8148"
+    },
+    "ak-009": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-009",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N01: consecutive-underscore-breaks-collapsed",
+      "clusters": [
+        "N01: consecutive-underscore-breaks-collapsed"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n01_consecutive_underscore_breaks_collapsed"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "-----\n _\n _",
+      "source": "-----\n _\n _",
+      "source_sha256": "20370b5ffbc0450f0228ea87b3e3fa5e474030f0b92f4de13f891dc54337246c",
+      "html": "<hr />\n<p><br />\n<br /></p>",
+      "live_html": "<hr />\n<p><br />\n<br /></p>",
+      "live_html_sha256": "95ad4b7a716edd55dd444f4f5d10d2a0ee78f01e700b32074625ab03548a0847"
+    },
+    "ak-011": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-011",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N02: inline-crossing-list-blank-line-rejected",
+      "clusters": [
+        "N02: inline-crossing-list-blank-line-rejected"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n02_color_crossing_blank_list_item"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "##red|a[[ul]][[li]]b\n\n[[ul]][[li]]x[[/li]][[/ul]][[/li]][[/ul]]d##",
+      "source": "##red|a[[ul]][[li]]b\n\n[[ul]][[li]]x[[/li]][[/ul]][[/li]][[/ul]]d##",
+      "source_sha256": "a0a4e32fd7a2fae0828896619ce39e3708745ed9ce229f375ea1a7287428cf91",
+      "html": "<p>##red|a</p>\n<ul>\n<li>b\n<ul>\n<li>x</li>\n</ul>\n</li>\n</ul>\nd##",
+      "live_html": "<p>##red|a</p>\n<ul>\n<li>b\n<ul>\n<li>x</li>\n</ul>\n</li>\n</ul>\nd##",
+      "live_html_sha256": "e44d63f5a93a12f833beb6dd755c7d2078aee0c51feb4caa86c643d9ef02e5db"
+    },
+    "ak-014": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-014-20261209-032212-b748b3c1",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-014-20261209-032212-b748b3c1",
+      "revision_id": 1548889807,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-014",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N12: image-or-float-div-extra-p-wrap",
+      "clusters": [
+        "N12: image-or-float-div-extra-p-wrap"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n12_image_inside_align_block_p_wrap"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[=]]\n[[image https://example.com/a.png]]\n+ H[[/=]]",
+      "source": "[[=]]\n[[image https://example.com/a.png]]\n+ H[[/=]]",
+      "source_sha256": "b748b3c1d61983a1896fb19642cb0289022e5e34e8a510ce744177fbde1f4fda",
+      "html": "[[=]]<br />\n<img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" />\n<h1><span>H[[/=]]</span></h1>",
+      "live_html": "[[=]]<br />\n<img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" />\n<h1><span>H[[/=]]</span></h1>",
+      "live_html_sha256": "14ce9a1df76ee22294b3d575129ffadd63df0496254970398ac353df0ae75375"
+    },
+    "ak-015": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-015",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S01: list-item-with-underscore-span-or-a",
+      "clusters": [
+        "S01: list-item-with-underscore-span-or-a"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s01a_list_item_span_underscore"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "* y [[span_]]z[[/span]]",
+      "source": "* y [[span_]]z[[/span]]",
+      "source_sha256": "2076b0e8bc0162f97e2380418514144c3d1e494a50b328be2a434892ec66419b",
+      "html": "<ul>\n<li>y <span>z</span></li>\n</ul>",
+      "live_html": "<ul>\n<li>y <span>z</span></li>\n</ul>",
+      "live_html_sha256": "7c4999f58d58ee93720d827641018dd7cf5b6a5fdd9de586f1fd178748393c0a"
+    },
+    "ak-016": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-016",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S01: list-item-with-underscore-span-or-a",
+      "clusters": [
+        "S01: list-item-with-underscore-span-or-a"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s01b_list_item_span_underscore_next"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "* [[span_]]x[[/span]]\n* m",
+      "source": "* [[span_]]x[[/span]]\n* m",
+      "source_sha256": "fbed4fc5c3f3289b46e64d85428f661179ab44aa50a1a2a1365d29032385614c",
+      "html": "<ul>\n<li><span>x</span>* m</li>\n</ul>",
+      "live_html": "<ul>\n<li><span>x</span>* m</li>\n</ul>",
+      "live_html_sha256": "1a843d98a4a1f103f3c5f38bbadc07f663685ed5856f9db015c3bcb3b891c7fe"
+    },
+    "ak-017": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-017",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N04: trailing-double-hyphen-emdash-vs-strikethrough, N13: emdash-parsed-as-strikethrough-across-paragraphs",
+      "clusters": [
+        "N04: trailing-double-hyphen-emdash-vs-strikethrough",
+        "N13: emdash-parsed-as-strikethrough-across-paragraphs"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k",
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "sources-25k:n04_trailing_double_hyphen_emdash_vs_strike",
+        "fixtures-packed:n13_emdash_parsed_as_strike_across_bq_paras"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> a--\n> \n> b--",
+      "source": "> a--\n> \n> b--",
+      "source_sha256": "8474bcadf96f47b474cee104cde18bc6f153f9fd6f063fc5a818df04ed548a0a",
+      "html": "<blockquote>\n<p>a&#8212;</p>\n<p>b&#8212;</p>\n</blockquote>",
+      "live_html": "<blockquote>\n<p>a&#8212;</p>\n<p>b&#8212;</p>\n</blockquote>",
+      "live_html_sha256": "c97e7e560b19b8088aec0cedbd284cb29e5ab3bfbe2f70e068c17220690d5c66"
+    },
+    "ak-019": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-retry3-20261209-032005-325a2c2a",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-retry3-20261209-032005-325a2c2a",
+      "revision_id": 1548889782,
+      "revision_no": 0,
+      "capture_mode": "batch_retry3",
+      "css_class": "case-ak-019",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S03: comment-or-iftags-in-inline-emits-empty-p",
+      "clusters": [
+        "S03: comment-or-iftags-in-inline-emits-empty-p"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s03_bold_comment_empty_p"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "**[!-- c --]**",
+      "source": "**[!-- c --]**",
+      "source_sha256": "075df916896d1617b16ef8a926e39997922cc138454c78aa6b5dcd0d4ef73b32",
+      "html": "",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ak-022": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-022",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N08: explicit-table-bullet-closer-mismatch",
+      "clusters": [
+        "N08: explicit-table-bullet-closer-mismatch"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n08_explicit_table_bullet_cell_closer"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[table]][[row]][[cell]]\n* [[/cell]]\n[[/cell]][[/row]][[/table]]",
+      "source": "[[table]][[row]][[cell]]\n* [[/cell]]\n[[/cell]][[/row]][[/table]]",
+      "source_sha256": "ebf9cd0cbdbb398327ae028efddc36a4e5543fdaf5ca3f206cef00f580a8546e",
+      "html": "[[/cell]]\n<table>\n<tr>\n<td></td>\n</tr>\n</table>",
+      "live_html": "[[/cell]]\n<table>\n<tr>\n<td></td>\n</tr>\n</table>",
+      "live_html_sha256": "69e5a52eb7a74c2a7a36deb6b3e3d03514bba19762e38aa5f579fbe1d54328f6"
+    },
+    "ak-023": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-023",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N19: double-br-vs-paragraph-split",
+      "clusters": [
+        "N19: double-br-vs-paragraph-split"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n19_overlapping_bold_mono_across_bq_paras"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> **{{a:** b}}\n> \n> **{{c:** d}}",
+      "source": "> **{{a:** b}}\n> \n> **{{c:** d}}",
+      "source_sha256": "8c92c27e99820cb36d3f38a096902f33dad6b7f273527c62f4bf9c6533df0cab",
+      "html": "<blockquote>\n<p><strong><tt>a:</tt></strong> <tt>b</tt></p>\n<p><strong><tt>c:</tt></strong> <tt>d</tt></p>\n</blockquote>",
+      "live_html": "<blockquote>\n<p><strong><tt>a:</tt></strong> <tt>b</tt></p>\n<p><strong><tt>c:</tt></strong> <tt>d</tt></p>\n</blockquote>",
+      "live_html_sha256": "a9c351323c6476b250aaeb59f509386cad6b7e8681e0b60146a427f7f24fb9d9"
+    },
+    "ak-024": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-024",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N03: underscore-break-between-divs-dropped",
+      "clusters": [
+        "N03: underscore-break-between-divs-dropped"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n03_underscore_break_between_divs_dropped"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div]]\n _\n[[div]]\n[[/div]]\n[[/div]]",
+      "source": "[[div]]\n _\n[[div]]\n[[/div]]\n[[/div]]",
+      "source_sha256": "52a63a3c458a483ddbc0677d9baa0dddf6592a99fbf17dd3bbc0065a98d2c209",
+      "html": "<div><br /></div>",
+      "live_html": "<div><br /></div>",
+      "live_html_sha256": "3e4ee7699da90155764a5fa59e547c2d215be38ea9075d67fb81d1fdc9bdc2c6"
+    },
+    "ak-025": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-025",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N20: iftags-crossing-markdown-list-items",
+      "clusters": [
+        "N20: iftags-crossing-markdown-list-items"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n20_iftags_crossing_markdown_list_items"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "* [[iftags +x]] a\n* b [[/iftags]]\n* c",
+      "source": "* [[iftags +x]] a\n* b [[/iftags]]\n* c",
+      "source_sha256": "7fd97fd9f44de3512e43fecc11858a3c754952b02cf45b94838d60ac811d46d4",
+      "html": "<ul>\n<li>c</li>\n</ul>",
+      "live_html": "<ul>\n<li>c</li>\n</ul>",
+      "live_html_sha256": "de7b5fba0daf0d6e3209afd38491adb1902e0a41e69e08cfe888b74a90994d04"
+    },
+    "ak-026": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-026",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S15: embed-iframe-attr-and-url-validation",
+      "clusters": [
+        "S15: embed-iframe-attr-and-url-validation"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s15a_embed_iframe_playsinline"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[embed]]\n<iframe src=\"http://e.com\" playsinline></iframe>\n[[/embed]]",
+      "source": "[[embed]]\n<iframe src=\"http://e.com\" playsinline></iframe>\n[[/embed]]",
+      "source_sha256": "458b7b48430b306b9b5cb70ac4fc859ef9eb814d58f32fc02ed388a904963193",
+      "html": "<p><iframe src=\"http://e.com\" playsinline=\"\"></iframe></p>",
+      "live_html": "<p><iframe src=\"http://e.com\" playsinline=\"\"></iframe></p>",
+      "live_html_sha256": "ad1e82cc29b22ec3973d1a170339bc64025ec9e2c6c161aeb7adb162b9e5bf5f"
+    },
+    "ak-027": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-027",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S15: embed-iframe-attr-and-url-validation",
+      "clusters": [
+        "S15: embed-iframe-attr-and-url-validation"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s15b_embed_iframe_lt_in_src"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[embed]]\n<iframe src=\"http://e.com/a<b\"></iframe>\n[[/embed]]",
+      "source": "[[embed]]\n<iframe src=\"http://e.com/a<b\"></iframe>\n[[/embed]]",
+      "source_sha256": "a0f9b8a1028e3c36227f524bb3898f2125fd7b554feece46d677a4f6d73e8e3c",
+      "html": "<div class=\"error-block\">Sorry, no match for the embedded content.</div>",
+      "live_html": "<div class=\"error-block\">Sorry, no match for the embedded content.</div>",
+      "live_html_sha256": "0d94a629bbda9bb7b87fcaf86579d5195ffef1ffcfd644fd09babead0f4c04b0"
+    },
+    "ak-028": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-028",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N16: multi-blank-or-underscore-br-count-collapse",
+      "clusters": [
+        "N16: multi-blank-or-underscore-br-count-collapse"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n16_underscore_blank_line_before_bq"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": " _\n\n> x",
+      "source": " _\n\n> x",
+      "source_sha256": "f41d1855c3b3a67969dbe8fdb3e75a857ffc8b637a08f48494603175a83413b5",
+      "html": "<p><br /></p>\n<blockquote>\n<p>x</p>\n</blockquote>",
+      "live_html": "<p><br /></p>\n<blockquote>\n<p>x</p>\n</blockquote>",
+      "live_html_sha256": "2574500a3c77ab601494b11685ee3b3d3dd89ee7dd0595ba19fd1acb644859b3"
+    },
+    "ak-029": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-029",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S11: bold-strong-crossing-blocks-or-size",
+      "clusters": [
+        "S11: bold-strong-crossing-blocks-or-size"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s11_bold_inside_size_arg"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[size **a**]]x[[/size]]",
+      "source": "[[size **a**]]x[[/size]]",
+      "source_sha256": "e48ce9f92dddd8308cd14933e63e816cd0a21a80bf4be0fb418ac7fcf168f915",
+      "html": "<p>[[size <strong>a</strong>]]x[[/size]]</p>",
+      "live_html": "<p>[[size <strong>a</strong>]]x[[/size]]</p>",
+      "live_html_sha256": "b6523de70b08fa660fdaeb503d72ea8aa5e8786f92a92223f7ab4b95792c7a86"
+    },
+    "ak-032": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-032",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N06: div-close-followed-by-underscore-breaks-drops-p",
+      "clusters": [
+        "N06: div-close-followed-by-underscore-breaks-drops-p"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n06_div_close_underscore_breaks_drops_p"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div]]\n[[/div]]\n\n _\n**a**",
+      "source": "[[div]]\n[[/div]]\n\n _\n**a**",
+      "source_sha256": "634fdbcfd99f8348cb252aacdf7926f355b229e767bf742eb648b8be8e1205e5",
+      "html": "<p><br />\n<strong>a</strong></p>",
+      "live_html": "<p><br />\n<strong>a</strong></p>",
+      "live_html_sha256": "4c2235cfb831e5c0e030d115341c0eac7fdcf866e04ad9734f395251724feed3"
+    },
+    "ak-033": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-033",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N07: nested-list-in-blockquote-tabview-split-ul",
+      "clusters": [
+        "N07: nested-list-in-blockquote-tabview-split-ul"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n07_nested_list_in_bq_tabview_split_ul"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> [[tabview]]\n> [[tab t]]\n> * a\n>  * b\n> [[/tab]]\n> [[/tabview]]",
+      "source": "> [[tabview]]\n> [[tab t]]\n> * a\n>  * b\n> [[/tab]]\n> [[/tabview]]",
+      "source_sha256": "ed299cef307e2335bef86e8952d21e933bb07035dd07ae9e74f639a3f7513b35",
+      "html": "<blockquote>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-95ee3afca14fe586bda4ca45a8150b60\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>t</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView95ee3afca14fe586bda4ca45a8150b60 = new YAHOO.widget.TabView('wiki-tabview-95ee3afca14fe586bda4ca45a8150b60');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script></blockquote>",
+      "live_html": "<blockquote>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-95ee3afca14fe586bda4ca45a8150b60\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>t</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView95ee3afca14fe586bda4ca45a8150b60 = new YAHOO.widget.TabView('wiki-tabview-95ee3afca14fe586bda4ca45a8150b60');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script></blockquote>",
+      "live_html_sha256": "50789f4ee371b9c2454e4862bf78f90a114fa2735e3511750a568702dede5eff"
+    },
+    "ak-034": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-034",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N17: empty-heading-emitted-by-ftml",
+      "clusters": [
+        "N17: empty-heading-emitted-by-ftml"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n17_empty_heading_in_blockquote"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> + \n> ++ x",
+      "source": "> + \n> ++ x",
+      "source_sha256": "ddeac4e564b13e97664d9896da513831ed77cd7fa240e995ba9b90cd49cf22e8",
+      "html": "<blockquote>\n<h2><span>x</span></h2>\n</blockquote>",
+      "live_html": "<blockquote>\n<h2><span>x</span></h2>\n</blockquote>",
+      "live_html_sha256": "207c17f0dda0781af1c60cdd618a2985d41a00a2600e3a5a218d169ff6d28d37"
+    },
+    "ak-035": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-035",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S17: iftags-or-comment-in-blockquote-or-br",
+      "clusters": [
+        "S17: iftags-or-comment-in-blockquote-or-br"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s17_iftags_in_blockquote"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> [[iftags +x]]\ng\n[[/iftags]]",
+      "source": "> [[iftags +x]]\ng\n[[/iftags]]",
+      "source_sha256": "19ee1f6ec7dd2224ecc07d4d903b0dbbad50814e44378ab79e6673c15371efa0",
+      "html": "",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ak-036": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-036",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S19: underscore-span-div-p-wrap",
+      "clusters": [
+        "S19: underscore-span-div-p-wrap"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s19_bq_ol_span_underscore"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> # [[span_]]x[[/span]]",
+      "source": "> # [[span_]]x[[/span]]",
+      "source_sha256": "3baa6bd43568edc33f29e542e1e0a78b76ac60d35b30d37a59550abb01d88932",
+      "html": "<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>",
+      "live_html": "<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>",
+      "live_html_sha256": "512545e35abd0599024acad561666579210ea485976a44ff5ddd5ab7fc4dd970"
+    },
+    "ak-037": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-037",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S23: form-feed-in-block-attrs, U3: formfeed-attr-separator",
+      "clusters": [
+        "S23: form-feed-in-block-attrs",
+        "U3: formfeed-attr-separator"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool",
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "pool:s23_span_form_feed_attr",
+        "stress-unicode-pcre:u09_ff_span_attr_sep"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[span \fclass=\"a\"]]x[[/span]]",
+      "source": "[[span \fclass=\"a\"]]x[[/span]]",
+      "source_sha256": "47261caf3c044241d4e9211d6edebda1d0fb3fb724b45aa88e99ba83298d6aaf",
+      "html": "<p><span>x</span></p>",
+      "live_html": "<p><span>x</span></p>",
+      "live_html_sha256": "6f49fdb6ee5f13e3ecf24adac71a73743f335d9cf043093ebd2180c4de442dbb"
+    },
+    "ak-038": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-038",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N21: tabview-failed-tab-or-stray-text-p-wrap",
+      "clusters": [
+        "N21: tabview-failed-tab-or-stray-text-p-wrap"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n21_tabview_failed_tab_before_good"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[tabview]]\n[[tab ]] x [[/tab]][[tab G]] g [[/tab]]\n[[/tabview]]",
+      "source": "[[tabview]]\n[[tab ]] x [[/tab]][[tab G]] g [[/tab]]\n[[/tabview]]",
+      "source_sha256": "d88dfec4c7ccc926d65e9e500191fbeb5dc6cd97d680c0e20c892eee864f0aeb",
+      "html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-dca9db51686bff69bf07373a6a1775ea\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>G</em></a></li>\n</ul>\n<div class=\"yui-content\">[[tab ]] x [[/tab]]\n<div id=\"wiki-tab-0-0\">\n<p>g</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewdca9db51686bff69bf07373a6a1775ea = new YAHOO.widget.TabView('wiki-tabview-dca9db51686bff69bf07373a6a1775ea');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-dca9db51686bff69bf07373a6a1775ea\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>G</em></a></li>\n</ul>\n<div class=\"yui-content\">[[tab ]] x [[/tab]]\n<div id=\"wiki-tab-0-0\">\n<p>g</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewdca9db51686bff69bf07373a6a1775ea = new YAHOO.widget.TabView('wiki-tabview-dca9db51686bff69bf07373a6a1775ea');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "25bb48acca18ca428b117392c0e59837c8821c02998c6e061e0e09d9959b0660"
+    },
+    "ak-039": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-039",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N22: external-link-unparsed-in-blockquote-or-list",
+      "clusters": [
+        "N22: external-link-unparsed-in-blockquote-or-list"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "fixtures-packed"
+      ],
+      "orig_ids": [
+        "fixtures-packed:n22_external_link_in_bq_indented_bullet"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": ">  * [https://example.com a (b)]",
+      "source": ">  * [https://example.com a (b)]",
+      "source_sha256": "0b198067b45b4e9c26f34e7a95bb3f8fab688d91c3ff2b4c7f96e1dd0535256f",
+      "html": "<blockquote>\n<p>* <a href=\"https://example.com\">a (b)</a></p>\n</blockquote>",
+      "live_html": "<blockquote>\n<p>* <a href=\"https://example.com\">a (b)</a></p>\n</blockquote>",
+      "live_html_sha256": "dd957fea547d42999481f8ecfc4267aecf90b21694f6093080ee4bd858d34373"
+    },
+    "ak-040": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-040",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "S20: image-non-host-diff",
+      "clusters": [
+        "S20: image-non-host-diff"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "pool"
+      ],
+      "orig_ids": [
+        "pool:s20_image_srcset_no_positional"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[image srcset=\"https://example.test/a.png\"]]",
+      "source": "[[image srcset=\"https://example.test/a.png\"]]",
+      "source_sha256": "462bad04c9554caacc097ad70cc4c3414cee5a16adad3504d79a2c5068d0b7f5",
+      "html": "<img src=\"srcset=&quot;https://example.test/a.png&quot;\" alt=\"a.png&quot;\" class=\"image\" />",
+      "live_html": "<img src=\"srcset=&quot;https://example.test/a.png&quot;\" alt=\"a.png&quot;\" class=\"image\" />",
+      "live_html_sha256": "77f875bf4401d9eff051e4df57f777c5f0ceb80858f65ad94c0ec637e454d96f"
+    },
+    "ak-041": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-041-20261209-032250-91b3be20",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-041-20261209-032250-91b3be20",
+      "revision_id": 1548889815,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-041",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N10: unclosed-div-underscore-open-vs-literal",
+      "clusters": [
+        "N10: unclosed-div-underscore-open-vs-literal"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n10_unclosed_div_underscore_open_vs_literal"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div_]]\n[[div]][[/div]]",
+      "source": "[[div_]]\n[[div]][[/div]]",
+      "source_sha256": "91b3be208e1665a7cc2b799b63770a605f12e8c6ca0413d0714511e1f904ba10",
+      "html": "<div>[[div]]</div>",
+      "live_html": "<div>[[div]]</div>",
+      "live_html_sha256": "e475c40fdfc07adab1afb8e519e33e8e0fe181e17d255200a6e4e653856af6ab"
+    },
+    "ak-042": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-042",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N12: unclosed-image-spans-newline-into-img",
+      "clusters": [
+        "N12: unclosed-image-spans-newline-into-img"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n12_unclosed_image_spans_newline_into_img"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[collapsible]]\n[[image https://e.test/a\n[[/collapsible]]",
+      "source": "[[collapsible]]\n[[image https://e.test/a\n[[/collapsible]]",
+      "source_sha256": "f6a6da5555c8d45c86998aa8bae2754bf8fff52cfe2aa30bab06b26b0b622f6c",
+      "html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[image <a href=\"https://e.test/a\">https://e.test/a</a></p>\n</div>\n</div>\n</div>",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[image <a href=\"https://e.test/a\">https://e.test/a</a></p>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "9dabb60a194f9443ae230bcad5798e62f1d0517694e22017d37a923be8d7d082"
+    },
+    "ak-043": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-043",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N11: collapsible-attr-ellipsis-typography",
+      "clusters": [
+        "N11: collapsible-attr-ellipsis-typography"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n11_collapsible_attr_ellipsis_typography"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[collapsible show=\"a\" hide=\"\"b...\"\"]]\nc\n[[/collapsible]]",
+      "source": "[[collapsible show=\"a\" hide=\"\"b...\"\"]]\nc\n[[/collapsible]]",
+      "source_sha256": "6b2352343f4dd88add53e69a91ec0954abd0d82f01e7bae21be5a144d9339285",
+      "html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">a</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">&quot;b...&quot;</a></div>\n<div class=\"collapsible-block-content\">\n<p>c</p>\n</div>\n</div>\n</div>",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">a</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">&quot;b...&quot;</a></div>\n<div class=\"collapsible-block-content\">\n<p>c</p>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "497eb84b907c23f5c585124e5dcfc5aea4eac7aa3dd8e93d2a543062ec716d6f"
+    },
+    "ak-044": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-044",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N13: unclosed-underline-inside-color-span",
+      "clusters": [
+        "N13: unclosed-underline-inside-color-span"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n13_unclosed_underline_inside_color_span"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "##17e610|__/a##\n[[cell]]\n##17e610|__/b##",
+      "source": "##17e610|__/a##\n[[cell]]\n##17e610|__/b##",
+      "source_sha256": "a52605dbdd22a661a6263f3597d3a8d79762282ba798c532cd8d7a3219bb6e9b",
+      "html": "<p><span style=\"color: #17e610\"><span style=\"text-decoration: underline;\">/a</span><br />\n[[cell]]<br />\n/b</span></p>",
+      "live_html": "<p><span style=\"color: #17e610\"><span style=\"text-decoration: underline;\">/a</span><br />\n[[cell]]<br />\n/b</span></p>",
+      "live_html_sha256": "bdb720812349acf008761562d08525c4b268bbe9830f0ec41eef76886310c2c7"
+    },
+    "ak-045": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-045",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N14: overlapping-bold-color-breaks-subsequent-bold",
+      "clusters": [
+        "N14: overlapping-bold-color-breaks-subsequent-bold"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n14_overlapping_bold_color_breaks_bold"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> **##blue|a:**## x\n> \n> **b:** y\n> \n> ##blue|**c:**##",
+      "source": "> **##blue|a:**## x\n> \n> **b:** y\n> \n> ##blue|**c:**##",
+      "source_sha256": "657f0b22c099dd9fd74d0a80b710a7a8964d2af943677029d4ee5fc70f7a7e76",
+      "html": "<blockquote>\n<p><strong><span style=\"color: blue\">a:</span></strong> x</p>\n<p><strong>b:</strong> y</p>\n<p><span style=\"color: blue\"><strong>c:</strong></span></p>\n</blockquote>",
+      "live_html": "<blockquote>\n<p><strong><span style=\"color: blue\">a:</span></strong> x</p>\n<p><strong>b:</strong> y</p>\n<p><span style=\"color: blue\"><strong>c:</strong></span></p>\n</blockquote>",
+      "live_html_sha256": "79fc8468528471d8fefec5720b48469ee00c8bab94625a09601ff94dc86a5d46"
+    },
+    "ak-046": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-046",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N15: quoted-image-before-div-extra-br",
+      "clusters": [
+        "N15: quoted-image-before-div-extra-br"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n15_quoted_image_before_div_extra_br"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> [[div]]\n> [[image a.png link=\"x\"]]\n> [[div]]\n> c\n> [[/div]]\n> [[/div]]",
+      "source": "> [[div]]\n> [[image a.png link=\"x\"]]\n> [[div]]\n> c\n> [[/div]]\n> [[/div]]",
+      "source_sha256": "e93b0078444be6bbbc4ccfc7467995f4573a956fa38cae544a93e33a6e374fb3",
+      "html": "<blockquote>\n<div><a href=\"/x\"><img src=\"/local--files/ak-wave-master-clean-20261209-031720-3f42f440/a.png\" alt=\"a.png\" class=\"image\" /></a>\n<div>\n<p>c</p>\n</div>\n</div>\n</blockquote>",
+      "live_html": "<blockquote>\n<div><a href=\"/x\"><img src=\"/local--files/ak-wave-master-clean-20261209-031720-3f42f440/a.png\" alt=\"a.png\" class=\"image\" /></a>\n<div>\n<p>c</p>\n</div>\n</div>\n</blockquote>",
+      "live_html_sha256": "19bc78dfae581c995def65c2b492027a612eeab317efb2b171b117277ab8ad7f"
+    },
+    "ak-047": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-047",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N16: bare-link-in-div-underscore-before-heading-p-wrap",
+      "clusters": [
+        "N16: bare-link-in-div-underscore-before-heading-p-wrap"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n16_bare_link_in_div_underscore_p_wrap"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div_]]\n[[[a]]]\n+ h\n[[/div]]",
+      "source": "[[div_]]\n[[[a]]]\n+ h\n[[/div]]",
+      "source_sha256": "dba0b62a5a2efefdedecc1b14b6dc4b03f1146856c9d5f9ba9acb0fcd7ef75f0",
+      "html": "<div><a class=\"newpage\" href=\"/a\">a</a>\n<h1><span>h</span></h1>\n</div>",
+      "live_html": "<div><a class=\"newpage\" href=\"/a\">a</a>\n<h1><span>h</span></h1>\n</div>",
+      "live_html_sha256": "1ae92fc5f1d7bf8310e7af5150e81fd9b623a3ec9ea116e0efac9153b89ab918"
+    },
+    "ak-048": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-048",
+      "tier": 1,
+      "tier_label": "tier1_real_corpus_disagreements",
+      "cluster": "N17: leading-space-para-after-align-drops-p",
+      "clusters": [
+        "N17: leading-space-para-after-align-drops-p"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "sources-25k"
+      ],
+      "orig_ids": [
+        "sources-25k:n17_leading_space_para_after_align_drops_p"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[=]]\n+ h\n[[/=]]\n\n a",
+      "source": "[[=]]\n+ h\n[[/=]]\n\n a",
+      "source_sha256": "013a605201d18fb9cf48a77e0ad08953e72c2fe6a6282763eedb83a1f6ed8556",
+      "html": "<div style=\"text-align: center;\">\n<h1><span>h</span></h1>\n</div>\n<p>a</p>",
+      "live_html": "<div style=\"text-align: center;\">\n<h1><span>h</span></h1>\n</div>\n<p>a</p>",
+      "live_html_sha256": "07acd258ba13ff476d23197d60e945fb4a23334f4d6a5f2d283bd84089832156"
+    },
+    "ak-050": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-050",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<br>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<br>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-01"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> [!----] \n> **",
+      "source": "> [!----] \n> **",
+      "source_sha256": "053a904d5b920a9b36fbaed7ba4314b45d522bd9c8a0c94b868a405603385d4c",
+      "html": "<blockquote>\n<p><br />\n**</p>\n</blockquote>",
+      "live_html": "<blockquote>\n<p><br />\n**</p>\n</blockquote>",
+      "live_html_sha256": "7d64fa083ea8b5a3f72ace957c3b6864fb4c9f048702410bc306347837daf82b"
+    },
+    "ak-051": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-051-20261209-032304-f7dbf83e",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-051-20261209-032304-f7dbf83e",
+      "revision_id": 1548889819,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-051",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<br>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<br>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-02"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[code]]\n[!----]",
+      "source": "[[code]]\n[!----]",
+      "source_sha256": "f7dbf83e8b632add248bc14384d82980bfb800901ec037fd82b621bdecae13c7",
+      "html": "<p>[[code]]</p>",
+      "live_html": "<p>[[code]]</p>",
+      "live_html_sha256": "639e956eb03de0ca540643a3adcc16afc77ec86482d66e9e2d5ae2b717016635"
+    },
+    "ak-052": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-052",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<p>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<p>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-03"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[[page]]][[collapsible]][[/collapsible]]",
+      "source": "[[[page]]][[collapsible]][[/collapsible]]",
+      "source_sha256": "8d045c435a3271193cc8b23cc1a1430a05dd71a30ae3d05a8a79ad6afd1996f7",
+      "html": "<a class=\"newpage\" href=\"/page\">page</a>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\"></div>\n</div>\n</div>",
+      "live_html": "<a class=\"newpage\" href=\"/page\">page</a>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\"></div>\n</div>\n</div>",
+      "live_html_sha256": "f3a3ecaf516090a84b8ff879d32e159bf3b713e22829796c9ce1436c5547cc87"
+    },
+    "ak-053": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-053",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "text-or-entity-diff",
+      "clusters": [
+        "text-or-entity-diff"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-04"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[#ifepr 1 == 1 | [[[page|# ]]]",
+      "source": "[[#ifepr 1 == 1 | [[[page|# ]]]",
+      "source_sha256": "f18600d1385f8b2294ea66673ee777390227308643fb3ebe56f7ad124cd8cef0",
+      "html": "<p>[[#ifepr 1 == 1 | <a class=\"newpage\" href=\"/page\">#</a></p>",
+      "live_html": "<p>[[#ifepr 1 == 1 | <a class=\"newpage\" href=\"/page\">#</a></p>",
+      "live_html_sha256": "96538f2a56a95dc486f936097b5492cb104a04297410a961211da2734996a98e"
+    },
+    "ak-054": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-054-20261209-032318-77d92357",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-054-20261209-032318-77d92357",
+      "revision_id": 1548889823,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-054",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<p>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<p>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-07"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[span_]][[span]][[/div]][[/span]]",
+      "source": "[[span_]][[span]][[/div]][[/span]]",
+      "source_sha256": "77d923577b4174a76aad4215e073d691048045b0f793c23166eebca6de9ada5a",
+      "html": "<span>[[span]][[/div]]</span>",
+      "live_html": "<span>[[span]][[/div]]</span>",
+      "live_html_sha256": "f3276a2adfae6c079a07092a1a5a1769d7fcb8ef5028d63710e3fed667f8ce07"
+    },
+    "ak-055": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-055-20261209-032332-6821975e",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-055-20261209-032332-6821975e",
+      "revision_id": 1548889826,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-055",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "text-diff:ifexpr-eval",
+      "clusters": [
+        "text-diff:ifexpr-eval"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-08"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[#ifexpr 1 == 1 | @@@<[[/div]]@@",
+      "source": "[[#ifexpr 1 == 1 | @@@<[[/div]]@@",
+      "source_sha256": "6821975e778848069caee86c0c51a67673c5b8aa18199de640e542b504d35083",
+      "html": "<p>[[#ifexpr 1 == 1 | <span style=\"white-space: pre-wrap;\">@&lt;[[/div]]</span></p>",
+      "live_html": "<p>[[#ifexpr 1 == 1 | <span style=\"white-space: pre-wrap;\">@&lt;[[/div]]</span></p>",
+      "live_html_sha256": "899ce3d555ba0ed8f72ebcf07aba98d77dc6c1366a141f2f231e9ffc07898325"
+    },
+    "ak-056": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-056",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<a>,</a>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<a>,</a>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-10"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[/span_]] --]",
+      "source": "[[/span_]] --]",
+      "source_sha256": "7917dffae9f692790ca093992d0bcd9ab22244108c01d460c91fae88a4f81e0b",
+      "html": "<p>[<a href=\"/span_]]\">--</a></p>",
+      "live_html": "<p>[<a href=\"/span_]]\">--</a></p>",
+      "live_html_sha256": "3d9dae9da712ef948813293aaf39e58d1c15a84deb056d081663f0703e171df7"
+    },
+    "ak-057": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-057-20261209-032346-99f0b94f",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-057-20261209-032346-99f0b94f",
+      "revision_id": 1548889828,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-057",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<p>,</p>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<p>,</p>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-11"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[!--[[#ifexpr |b --]",
+      "source": "[!--[[#ifexpr |b --]",
+      "source_sha256": "99f0b94f1b5403624762d0fb256c0c7899f900c9091c1844533661b02a9bdfcf",
+      "html": "",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ak-058": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-retry3-20261209-032005-325a2c2a",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-retry3-20261209-032005-325a2c2a",
+      "revision_id": 1548889782,
+      "revision_no": 0,
+      "capture_mode": "batch_retry3",
+      "css_class": "case-ak-058",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<p>,<br>,</p>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<p>,<br>,</p>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-12"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[#IFEXPR 1 == 0 | no | @<[[[PAGE]]]>@\n]]",
+      "source": "[[#IFEXPR 1 == 0 | no | @<[[[PAGE]]]>@\n]]",
+      "source_sha256": "81d86387b516489d46573ba1cd49a02db152e7c3533d987b53b2487bd3176a25",
+      "html": "",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ak-059": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-059",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<span>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<span>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-13"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "##red|http://x.com**##",
+      "source": "##red|http://x.com**##",
+      "source_sha256": "ca3e92dcb7629896893224932d4543bca7b784379963230007cf1129e8a4de14",
+      "html": "<p><span style=\"color: red\"><a href=\"http://x.com\">http://x.com</a>**</span></p>",
+      "live_html": "<p><span style=\"color: red\"><a href=\"http://x.com\">http://x.com</a>**</span></p>",
+      "live_html_sha256": "b8d23236ccce4c21f52a5bd175aa7f3e378d76c8a900d1866573baa2ff5311d6"
+    },
+    "ak-060": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-060",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<p>,<br>,</p>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<p>,<br>,</p>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-14"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "^^^^\n[[iftags]][[/iftags]] ",
+      "source": "^^^^\n[[iftags]][[/iftags]] ",
+      "source_sha256": "91e21b206c5967c567452538849ac58be0549ce83f35c41417a2be7a4a79bc63",
+      "html": "<p><br /></p>",
+      "live_html": "<p><br /></p>",
+      "live_html_sha256": "23156b3c25a8a44538215710f1cb545ea094dde9f17565d2f8d9bf78b49377a2"
+    },
+    "ak-061": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-061-20261209-032400-60999a05",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-061-20261209-032400-60999a05",
+      "revision_id": 1548889830,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-061",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "text-diff:escape-body",
+      "clusters": [
+        "text-diff:escape-body"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-15"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "@<--http://x.com[[/SPAN_]]--",
+      "source": "@<--http://x.com[[/SPAN_]]--",
+      "source_sha256": "60999a05733077dadb083834bde890bae458d31416904b7c802f3534990953a5",
+      "html": "<p>@&lt;<span style=\"text-decoration: line-through;\"><a href=\"http://x.com[[/SPAN_\">http://x.com[[/SPAN_</a>]]</span></p>",
+      "live_html": "<p>@&lt;<span style=\"text-decoration: line-through;\"><a href=\"http://x.com[[/SPAN_\">http://x.com[[/SPAN_</a>]]</span></p>",
+      "live_html_sha256": "016eed54b3ff0d3202ffb60afd56b73f872f532dab2b42b73c942ea5254081a4"
+    },
+    "ak-062": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-062",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<a>,</a>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<a>,</a>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-16"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "--[[[page|@<1]]]-->@",
+      "source": "--[[[page|@<1]]]-->@",
+      "source_sha256": "4f5e85af862de6966a1dc053f3a8474e651be5fd4ba77f287c11021d4731a464",
+      "html": "<p>&#8212;[[[page|<span style=\"white-space: pre-wrap;\">1]]]--</span></p>",
+      "live_html": "<p>&#8212;[[[page|<span style=\"white-space: pre-wrap;\">1]]]--</span></p>",
+      "live_html_sha256": "cf4d68d18c1349dc831badd761e7833c775372d4817e4ac14d2b016491232a56"
+    },
+    "ak-063": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-063",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<br>,<br>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<br>,<br>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-17"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[[page|[[=]]\na\n]]]",
+      "source": "[[[page|[[=]]\na\n]]]",
+      "source_sha256": "ce0760ccf47edd9be84fea19faf3b7d6ca10c36aa5c117c830da96ae6661935b",
+      "html": "<p>[[[page|[[=]]<br />\na<br />\n]]]</p>",
+      "live_html": "<p>[[[page|[[=]]<br />\na<br />\n]]]</p>",
+      "live_html_sha256": "85e6a7cfdffb216b3be2acc34c79b74f286f38bfbb7bca216812717c4969310a"
+    },
+    "ak-064": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-064",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[</li>,</ul>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[</li>,</ul>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-18"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "* [[embed]]\n[[/embed]]",
+      "source": "* [[embed]]\n[[/embed]]",
+      "source_sha256": "1d6d0d15ea04c8dcefbc332c8f01264cfba2fa9798790feaee105d872fb66f8a",
+      "html": "<ul>\n<li>\n<div class=\"error-block\">Sorry, no match for the embedded content.</div>\n</li>\n</ul>",
+      "live_html": "<ul>\n<li>\n<div class=\"error-block\">Sorry, no match for the embedded content.</div>\n</li>\n</ul>",
+      "live_html_sha256": "3f422b132cdc7976b3dc5ebfff5148ce880a3959b0612670b67876d2bf96870b"
+    },
+    "ak-065": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-065",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-delete:php[<span>,</span>]!=ftml[∅]",
+      "clusters": [
+        "tag-delete:php[<span>,</span>]!=ftml[∅]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-19"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": ">  #  ##red|1##",
+      "source": ">  #  ##red|1##",
+      "source_sha256": "0d9edd35af54ebf8d1b19a6e7f4b77bcc3580211230d0d29d62d19f6d107469a",
+      "html": "<blockquote>\n<p># <span style=\"color: red\">1</span></p>\n</blockquote>",
+      "live_html": "<blockquote>\n<p># <span style=\"color: red\">1</span></p>\n</blockquote>",
+      "live_html_sha256": "abe3c197cb6b09030ab280584038d1c8c37515b9bbd03adb25b63322d67c2e3a"
+    },
+    "ak-066": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-066",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<br>,<br>]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<br>,<br>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-20"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[a]] \n---- \n[[/a]]",
+      "source": "[[a]] \n---- \n[[/a]]",
+      "source_sha256": "00ef6af0159eb1e4419745b2eed7327d48fdb8ca66aab097bc92b57a36fc17bb",
+      "html": "<p><a href=\"\"><br />\n&#8212;&#8212;<br /></a></p>",
+      "live_html": "<p><a href=\"\"><br />\n&#8212;&#8212;<br /></a></p>",
+      "live_html_sha256": "cbf8fccb66734315c974b5d2ee77c03f322f47f8bfa15879eaa26d61770370fa"
+    },
+    "ak-067": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-067",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "literal-tag-leak:ftml_has_brackets",
+      "clusters": [
+        "literal-tag-leak:ftml_has_brackets"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-21"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[iftags -missing]][// [[/iftags]]c]",
+      "source": "[[iftags -missing]][// [[/iftags]]c]",
+      "source_sha256": "a831770e5f8746ceb675087398e5ca3ec0f0b55ab8bd598ffe72aa6d27e5b684",
+      "html": "<p><a href=\"//\">c</a></p>",
+      "live_html": "<p><a href=\"//\">c</a></p>",
+      "live_html_sha256": "bc08b3ed6efb18a67927858faac37c24667097520abca5c38d8660ebb29fbcdf"
+    },
+    "ak-068": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-068-20261209-032414-8634b6a9",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-068-20261209-032414-8634b6a9",
+      "revision_id": 1548889836,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-068",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-replace:php[<br>]!=ftml[<p>,</p>]",
+      "clusters": [
+        "tag-replace:php[<br>]!=ftml[<p>,</p>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-22"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "||[[div]]\n[[/div]]\n[[/div]]",
+      "source": "||[[div]]\n[[/div]]\n[[/div]]",
+      "source_sha256": "8634b6a99ff84373cd6e07e910e65f6176931135c746c42dac1b460878e92a9d",
+      "html": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n</tr>\n</table>\n<br />\n[[/div]]",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n</tr>\n</table>\n<br />\n[[/div]]",
+      "live_html_sha256": "1daff23c28b4f41f951e77bf11c07ce2ccb510e839b95d5c9276fbdf92e20518"
+    },
+    "ak-069": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-069",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-replace:php[<p>,</p>]!=ftml[<br>]",
+      "clusters": [
+        "tag-replace:php[<p>,</p>]!=ftml[<br>]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-23"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "__[[ul]][[li]]////[[/li]][[/ul]]",
+      "source": "__[[ul]][[li]]////[[/li]][[/ul]]",
+      "source_sha256": "436725a68cea3e8ee9c4a02d0a57370cd70b7ba59906cfc166f001aab7a0bcee",
+      "html": "<p>__</p>",
+      "live_html": "<p>__</p>",
+      "live_html_sha256": "f1735529f06344af5538475cb490ab0f20073f69b3ea89d58ebdd8d09c80c825"
+    },
+    "ak-070": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-070",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "text-diff:math-equation-body",
+      "clusters": [
+        "text-diff:math-equation-body"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-24"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[math]]@@@@\n[[/math]]",
+      "source": "[[math]]@@@@\n[[/math]]",
+      "source_sha256": "977e4b0450f8fc3c51479cdc61ad8fc2b75804f981ade24412d7b81825af2c06",
+      "html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-481432-1\"></div>",
+      "live_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-481432-1\"></div>",
+      "live_html_sha256": "427f61bd31858a8d0429073198df40e1645f8feb28b77ace87a96cde3c0b6685"
+    },
+    "ak-071": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-071",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "tag-insert:php[∅]!=ftml[<a>,</a>,<br>,...]",
+      "clusters": [
+        "tag-insert:php[∅]!=ftml[<a>,</a>,<br>,...]"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:disagree-25"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[#ifexpr 1 == 1 | [[span]][[/span]] | [[ul]][[/ul]]]]",
+      "source": "[[#ifexpr 1 == 1 | [[span]][[/span]] | [[ul]][[/ul]]]]",
+      "source_sha256": "f8eb8555e34af8906483ea234a8873a8208ada2effe09f461c4b8369e0f4b9e2",
+      "html": "<p>[[span[[/span]] |</p>\n]]",
+      "live_html": "<p>[[span[[/span]] |</p>\n]]",
+      "live_html_sha256": "1c70f2a184611d20768e4fc065a0ced0a8e22e444c2ce1c7a3f68937cfaf17d8"
+    },
+    "ak-072": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-072",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U1: ufffd-preparse-strip-structural",
+      "clusters": [
+        "U1: ufffd-preparse-strip-structural"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u01_ufffd_before_heading"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "�+ Title",
+      "source": "�+ Title",
+      "source_sha256": "ea00550e0f8bd283fa3b88cad0ce18666fe7c6154a6deaebc2d29e5573e2359a",
+      "html": "<p>+ Title</p>",
+      "live_html": "<p>+ Title</p>",
+      "live_html_sha256": "b9f2a5e7c2ac875b661d2b20e7c8b8ce77200b69c62d766b235417c5e7c60b25"
+    },
+    "ak-073": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-073",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U1: ufffd-preparse-strip-structural",
+      "clusters": [
+        "U1: ufffd-preparse-strip-structural"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u02_ufffd_before_list"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "�* Item",
+      "source": "�* Item",
+      "source_sha256": "86a6bc56470513965330dd5a1bf1b213cc2a27964a963a289ebe49b8e96ae21c",
+      "html": "<p>* Item</p>",
+      "live_html": "<p>* Item</p>",
+      "live_html_sha256": "896091d87e2f6fa7c4354e1cd92896277c034fcafcd847f3cc731277ee615374"
+    },
+    "ak-074": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-074",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U1: ufffd-preparse-strip-structural",
+      "clusters": [
+        "U1: ufffd-preparse-strip-structural"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u03_ufffd_in_size_val"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[size 120�%]]x[[/size]]",
+      "source": "[[size 120�%]]x[[/size]]",
+      "source_sha256": "6c206857547980dfcc57adf0a182b3bec9f612f231419dc7ad457c733defd45f",
+      "html": "<p>[[size 120%]]x[[/size]]</p>",
+      "live_html": "<p>[[size 120%]]x[[/size]]</p>",
+      "live_html_sha256": "0769e442617f35e50e38a8fd6ffbe43aef75aaf6bb1e9dd06e8d6fd0727811e6"
+    },
+    "ak-075": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-075",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U1: ufffd-preparse-strip-structural",
+      "clusters": [
+        "U1: ufffd-preparse-strip-structural"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u04_ufffd_in_attr_name_lead"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div �class=\"a\"]]\nx\n[[/div]]",
+      "source": "[[div �class=\"a\"]]\nx\n[[/div]]",
+      "source_sha256": "863f8c9954ca89906c956a5d7fd634064775a5500e73cb7a1890a7665d084a03",
+      "html": "<div>\n<p>x</p>\n</div>",
+      "live_html": "<div>\n<p>x</p>\n</div>",
+      "live_html_sha256": "bfa8698bdcd18521566da568dc0a007ff940222ce98ecaf0c3e0b298bc1db810"
+    },
+    "ak-076": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-076",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U1: ufffd-preparse-strip-structural",
+      "clusters": [
+        "U1: ufffd-preparse-strip-structural"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u05_ufffd_in_attr_name_mid"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div cl�ass=\"a\"]]\nx\n[[/div]]",
+      "source": "[[div cl�ass=\"a\"]]\nx\n[[/div]]",
+      "source_sha256": "72fe86b4d3da8772b401c00c928a28f3e51d4c66a95e916fcdea8f1e85a38c01",
+      "html": "<div>\n<p>x</p>\n</div>",
+      "live_html": "<div>\n<p>x</p>\n</div>",
+      "live_html_sha256": "bfa8698bdcd18521566da568dc0a007ff940222ce98ecaf0c3e0b298bc1db810"
+    },
+    "ak-077": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-077",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U3: formfeed-attr-separator",
+      "clusters": [
+        "U3: formfeed-attr-separator"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u08_ff_div_attr_sep"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div \fclass=\"a\"]]\nx\n[[/div]]",
+      "source": "[[div \fclass=\"a\"]]\nx\n[[/div]]",
+      "source_sha256": "233bfa03909a5df8f0647460d2611654821dcca103499ac0ad9b978ac23ebad3",
+      "html": "<div>\n<p>x</p>\n</div>",
+      "live_html": "<div>\n<p>x</p>\n</div>",
+      "live_html_sha256": "bfa8698bdcd18521566da568dc0a007ff940222ce98ecaf0c3e0b298bc1db810"
+    },
+    "ak-078": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-078",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U4: unit-separator-breaks-raw-span",
+      "clusters": [
+        "U4: unit-separator-breaks-raw-span"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u10_us_raw_at"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "@@a\u001fb@@",
+      "source": "@@a\u001fb@@",
+      "source_sha256": "5c28c6fb3909a82da49af56b1ea407a5a38ddb953f884a7b116e56072c962ae9",
+      "html": "<p><span style=\"white-space: pre-wrap;\">ab</span></p>",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">ab</span></p>",
+      "live_html_sha256": "2e3d78b2dc98048161039d3c766873eceddca4009dbf5661af0038a7d93262e7"
+    },
+    "ak-079": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-079",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U4: unit-separator-breaks-raw-span",
+      "clusters": [
+        "U4: unit-separator-breaks-raw-span"
+      ],
+      "kind": "disagreement",
+      "severity": "structural",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u11_us_raw_angle"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "@<a\u001fb>@",
+      "source": "@<a\u001fb>@",
+      "source_sha256": "c3691209f8ab9641f5c860c04300e727467698697b0d33521a6d8daeb999234b",
+      "html": "<p><span style=\"white-space: pre-wrap;\">ab</span></p>",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">ab</span></p>",
+      "live_html_sha256": "2e3d78b2dc98048161039d3c766873eceddca4009dbf5661af0038a7d93262e7"
+    },
+    "ak-080": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-080",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U5: bare-url-esc-del-boundary",
+      "clusters": [
+        "U5: bare-url-esc-del-boundary"
+      ],
+      "kind": "disagreement",
+      "severity": "boundary",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u12_esc_bare_url"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "http://example.com/a\u001bb",
+      "source": "http://example.com/a\u001bb",
+      "source_sha256": "fd40c34fe76dc23de16f541cdcaa267643368e914a3891b04f577587e4d13726",
+      "html": "<p><a href=\"http://example.com/a%1Bb\">http://example.com/a\u001bb</a></p>",
+      "live_html": "<p><a href=\"http://example.com/a%1Bb\">http://example.com/a\u001bb</a></p>",
+      "live_html_sha256": "4524d84dd8637dff0c3048cb5db2136b8abdc4109df66883019354cc515feef5"
+    },
+    "ak-081": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-081",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U5: bare-url-esc-del-boundary",
+      "clusters": [
+        "U5: bare-url-esc-del-boundary"
+      ],
+      "kind": "disagreement",
+      "severity": "boundary",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u13_del_bare_url"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "http://example.com/ab",
+      "source": "http://example.com/ab",
+      "source_sha256": "e96365c43942972a4418cc05a548f96df7149198c377cf9e1d2c2182261e598d",
+      "html": "<p><a href=\"http://example.com/a%7Fb\">http://example.com/ab</a></p>",
+      "live_html": "<p><a href=\"http://example.com/a%7Fb\">http://example.com/ab</a></p>",
+      "live_html_sha256": "67ed908624664bcd49aa0e1d6e23478af5892f1f62931adbe1c759f58405bbe7"
+    },
+    "ak-084": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-084",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U7: c0-ctrl-raw-span-keep-vs-strip",
+      "clusters": [
+        "U7: c0-ctrl-raw-span-keep-vs-strip"
+      ],
+      "kind": "disagreement",
+      "severity": "value",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u16_ctrl_vt_raw_span"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "@@a\u000bb@@",
+      "source": "@@a\u000bb@@",
+      "source_sha256": "22a81ceae6f879c3b233f686686394507e3c4e1878de7049fccf333bd0b17b21",
+      "html": "<p><span style=\"white-space: pre-wrap;\">ab</span></p>",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">ab</span></p>",
+      "live_html_sha256": "2e3d78b2dc98048161039d3c766873eceddca4009dbf5661af0038a7d93262e7"
+    },
+    "ak-085": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-085",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U2: ufffd-value-strip",
+      "clusters": [
+        "U2: ufffd-value-strip"
+      ],
+      "kind": "disagreement",
+      "severity": "value",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u06_ufffd_in_attr_val"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div class=\"a�b\"]]\nx\n[[/div]]",
+      "source": "[[div class=\"a�b\"]]\nx\n[[/div]]",
+      "source_sha256": "6eb5abb7a8c0eb0d6ff75e3470f6fce5bff959b6c805c2d4cf42ae9418276e8e",
+      "html": "<div class=\"a�b\">\n<p>x</p>\n</div>",
+      "live_html": "<div class=\"a�b\">\n<p>x</p>\n</div>",
+      "live_html_sha256": "74d8c9040874475b90ab858950b1f834704318769a4dbf7fad64a65803d4891d"
+    },
+    "ak-086": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-086",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U2: ufffd-value-strip",
+      "clusters": [
+        "U2: ufffd-value-strip"
+      ],
+      "kind": "disagreement",
+      "severity": "value",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u07_ufffd_in_url"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[http://example.com/a�b Link]",
+      "source": "[http://example.com/a�b Link]",
+      "source_sha256": "457eb1c0eed821ac57c6998ac51ce566dcac2300b42c802383f7c8d4b0f82880",
+      "html": "<p><a href=\"http://example.com/a%EF%BF%BDb\">Link</a></p>",
+      "live_html": "<p><a href=\"http://example.com/a%EF%BF%BDb\">Link</a></p>",
+      "live_html_sha256": "feed5bd8da2059fead7414684055e02001eee0a60120c719144b4c283f401b89"
+    },
+    "ak-087": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-087",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U6: bracket-url-vt-strip",
+      "clusters": [
+        "U6: bracket-url-vt-strip"
+      ],
+      "kind": "disagreement",
+      "severity": "value",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u14_vt_bracket_url"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[http://example.com/a\u000bb Link]",
+      "source": "[http://example.com/a\u000bb Link]",
+      "source_sha256": "9dd832463163758279d3028275a4115f4723cb53b88f373df11fe5fc7b72ea75",
+      "html": "<p><a href=\"http://example.com/ab\">Link</a></p>",
+      "live_html": "<p><a href=\"http://example.com/ab\">Link</a></p>",
+      "live_html_sha256": "0bc812ae2f9c0ec31a7328170fcdfaecf81750b3cfb4c466dd54d917494bf1b0"
+    },
+    "ak-088": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-088",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U8: tab-literal-space-vs-nbsp",
+      "clusters": [
+        "U8: tab-literal-space-vs-nbsp"
+      ],
+      "kind": "disagreement",
+      "severity": "value",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u18_tab_literal_size"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[size 120\t%]]x[[/size]]",
+      "source": "[[size 120\t%]]x[[/size]]",
+      "source_sha256": "3456865343c0331857dd872a6f961612da214a5e9967ec0c46897476f4cd08cb",
+      "html": "<p>[[size 120 %]]x[[/size]]</p>",
+      "live_html": "<p>[[size 120 %]]x[[/size]]</p>",
+      "live_html_sha256": "957fa2fcf120f091031b810591ba3aaf88a072d71257da9c572fef4326f030e2"
+    },
+    "ak-089": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-ctrl-20261209-031848-e8b7e64c",
+      "revision_id": 1548889772,
+      "revision_no": 0,
+      "capture_mode": "batch_ctrl",
+      "css_class": "case-ak-089",
+      "tier": 2,
+      "tier_label": "tier2_fuzzer_and_unicode_disagreements",
+      "cluster": "U8: vt-literal-strip-vs-keep",
+      "clusters": [
+        "U8: vt-literal-strip-vs-keep"
+      ],
+      "kind": "disagreement",
+      "severity": "value",
+      "sources": [
+        "stress-unicode-pcre"
+      ],
+      "orig_ids": [
+        "stress-unicode-pcre:u19_vt_literal_size"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[size 120\u000b%]]x[[/size]]",
+      "source": "[[size 120\u000b%]]x[[/size]]",
+      "source_sha256": "dae4aadbbd6b1cf41c5dd7faedcd7659937a41d3c0bb95827973a687f56eba54",
+      "html": "<p>[[size 120%]]x[[/size]]</p>",
+      "live_html": "<p>[[size 120%]]x[[/size]]</p>",
+      "live_html_sha256": "0769e442617f35e50e38a8fd6ffbe43aef75aaf6bb1e9dd06e8d6fd0727811e6"
+    },
+    "ak-090": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-090",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:crossed_blocks",
+      "clusters": [
+        "shared_blindspot:crossed_blocks"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-01"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[iftags +missing]]a [[embed]]\nb[[/iftags]] c\n[[/embed]]",
+      "source": "[[iftags +missing]]a [[embed]]\nb[[/iftags]] c\n[[/embed]]",
+      "source_sha256": "a73edbcfab7f6a1c686159f9a73505e794a4728ef0d938600984cb5d2d389b49",
+      "html": "<p>c<br />\n[[/embed]]</p>",
+      "live_html": "<p>c<br />\n[[/embed]]</p>",
+      "live_html_sha256": "157c94e212d8a01292dc99467ede10a1af05c663009e4df35703e23fa0e44547"
+    },
+    "ak-091": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-091",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:nested_ifexpr",
+      "clusters": [
+        "shared_blindspot:nested_ifexpr"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-02"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[#ifexpr 1 == 1 | a[[#ifexpr 1 == 0 | no | b | no]]c]]",
+      "source": "[[#ifexpr 1 == 1 | a[[#ifexpr 1 == 0 | no | b | no]]c]]",
+      "source_sha256": "03f39301c70114d658b2ddf25ebccff399af058c073b8faa99aab5c0eebe4993",
+      "html": "<p>a[<a href=\"#ifexpr\">1 == 0c</a>]</p>",
+      "live_html": "<p>a[<a href=\"#ifexpr\">1 == 0c</a>]</p>",
+      "live_html_sha256": "563451ea5ac84f2cd32b2dfb0824be7d8fa51975752257111f2af3b7d013bf70"
+    },
+    "ak-092": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-092",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:unclosed_inline_block",
+      "clusters": [
+        "shared_blindspot:unclosed_inline_block"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-03"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[quote]]\n[[a_ href=\"http://example.com\"]]\nx\n[[/quote]]",
+      "source": "[[quote]]\n[[a_ href=\"http://example.com\"]]\nx\n[[/quote]]",
+      "source_sha256": "7dbd744c2279126f9d69be469071027011ffe062c0bb2194c266fe37ebf520bb",
+      "html": "<p>[[quote]]<br />\n[[a_ href=&quot;<a href=\"http://example.com\">http://example.com</a>&quot;]]<br />\nx<br />\n[[/quote]]</p>",
+      "live_html": "<p>[[quote]]<br />\n[[a_ href=&quot;<a href=\"http://example.com\">http://example.com</a>&quot;]]<br />\nx<br />\n[[/quote]]</p>",
+      "live_html_sha256": "c59304a2285338353a29e880271693ffcb809798f57c6b42383827810f84b71e"
+    },
+    "ak-093": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-093",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:inline_cross_block",
+      "clusters": [
+        "shared_blindspot:inline_cross_block"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-04"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[a_ href=\"http://example.com\"]]\n[[[page|a\n[[/a_]]\nb]]]",
+      "source": "[[a_ href=\"http://example.com\"]]\n[[[page|a\n[[/a_]]\nb]]]",
+      "source_sha256": "8d852236dd1355fa774aa95e0f703a84695c8f725035d85ba78e0253c5ac7d3e",
+      "html": "<p>[[a_ href=&quot;<a href=\"http://example.com\">http://example.com</a>&quot;]]<br />\n[[[page|a<br />\n[[/a_]]<br />\nb]]]</p>",
+      "live_html": "<p>[[a_ href=&quot;<a href=\"http://example.com\">http://example.com</a>&quot;]]<br />\n[[[page|a<br />\n[[/a_]]<br />\nb]]]</p>",
+      "live_html_sha256": "03a385bb221dc7cb3e872d29c5e40e380125c3a67945b3f61728cfb7b52a7724"
+    },
+    "ak-094": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-094",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:crossed_inline",
+      "clusters": [
+        "shared_blindspot:crossed_inline"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-05"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[http://example.com a[[iftags +missing]]b]c[[/iftags]]",
+      "source": "[http://example.com a[[iftags +missing]]b]c[[/iftags]]",
+      "source_sha256": "28110c38461d14c6bc4e3a63d90a417a29c395c93f97f039b6b3d54018a1e955",
+      "html": "<p>[<a href=\"http://example.com\">http://example.com</a> a</p>",
+      "live_html": "<p>[<a href=\"http://example.com\">http://example.com</a> a</p>",
+      "live_html_sha256": "9996b2c24b33aade015d8d248ef3fe59e88f6ff94df6b52c521f4a175b05caaf"
+    },
+    "ak-095": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-095",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:escape_boundary",
+      "clusters": [
+        "shared_blindspot:escape_boundary"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-06"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[footnote]]  \n\n||  || y ||  \n\n[!-- [[/footnote]] --]  ",
+      "source": "[[footnote]]  \n\n||  || y ||  \n\n[!-- [[/footnote]] --]  ",
+      "source_sha256": "2f77fa25f5adb8b3a53e63e29450fb509575a97d24067b4ca33ef8d2b9340d49",
+      "html": "<p>[[footnote]]</p>\n<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>y</td>\n</tr>\n</table>",
+      "live_html": "<p>[[footnote]]</p>\n<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>y</td>\n</tr>\n</table>",
+      "live_html_sha256": "54b2dad6c6ea7340311613699b58ba8bd2bfcde5d02ec1912d993adaf77e23ae"
+    },
+    "ak-096": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-096",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:iftags_nested_combo",
+      "clusters": [
+        "shared_blindspot:iftags_nested_combo"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-07"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[iftags -missing]]\n[[image http://example.com/a.png]]\n",
+      "source": "[[iftags -missing]]\n[[image http://example.com/a.png]]\n",
+      "source_sha256": "357ceec8eaeab55118cc76c85d65b030536e120bd8b742e1a4e09e7b942d2ec1",
+      "html": "[[iftags -missing]]<br />\n<img src=\"http://example.com/a.png\" alt=\"a.png\" class=\"image\" />",
+      "live_html": "[[iftags -missing]]<br />\n<img src=\"http://example.com/a.png\" alt=\"a.png\" class=\"image\" />",
+      "live_html_sha256": "abb6d0eb40bc4625cb67e3c038c3aad234dc0939b332094480ddc219287cd5c4"
+    },
+    "ak-097": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-097-20261209-032428-b270a1af",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-097-20261209-032428-b270a1af",
+      "revision_id": 1548889837,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-097",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "shared_blindspot:multi_struct_adversarial",
+      "clusters": [
+        "shared_blindspot:multi_struct_adversarial"
+      ],
+      "kind": "shared_blindspot_probe",
+      "severity": "structural",
+      "sources": [
+        "grammar-fuzz-100k"
+      ],
+      "orig_ids": [
+        "grammar-fuzz-100k:probe-08"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[footnote]]\n[[a_ href=\"http://example.com\"]]\nx\n[[/a_]]",
+      "source": "[[footnote]]\n[[a_ href=\"http://example.com\"]]\nx\n[[/a_]]",
+      "source_sha256": "b270a1af1845827b3c846782db71dbe750156f812d6b2b5111eef8744e0d8816",
+      "html": "<p>[[footnote]]<br />\n[[a_ href=&quot;<a href=\"http://example.com\">http://example.com</a>&quot;]]<br />\nx<br />\n[[/a_]]</p>",
+      "live_html": "<p>[[footnote]]<br />\n[[a_ href=&quot;<a href=\"http://example.com\">http://example.com</a>&quot;]]<br />\nx<br />\n[[/a_]]</p>",
+      "live_html_sha256": "c3317d6cc4a46a7264480100203dbe6ad34d79610ee2f23ac4d9e3df26d09551"
+    },
+    "ak-098": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-098",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: blockquote_ol_unquoted_close",
+      "clusters": [
+        "M: blockquote_ol_unquoted_close"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:blockquote_ol_unquoted_close"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "> [[ol]]\n[[/ol]]",
+      "source": "> [[ol]]\n[[/ol]]",
+      "source_sha256": "52123d66e0e46fa2237742ae9cff8e8db6afc30b2704302d91903342eac800e6",
+      "html": "",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ak-101": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-101-20261209-032510-4e6a6d0f",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-101-20261209-032510-4e6a6d0f",
+      "revision_id": 1548889849,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-101",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: div_ol_crossed_degrades_unclosed_ul",
+      "clusters": [
+        "M: div_ol_crossed_degrades_unclosed_ul"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:div_ol_crossed_degrades_unclosed_ul"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[div]]\n[[ol]]\n[[/div]]\n[[/ol]]",
+      "source": "[[div]]\n[[ol]]\n[[/div]]\n[[/ol]]",
+      "source_sha256": "4e6a6d0f5bd0ae97e724439afb78e201727d3e04519a462c0c3234aa71c6dacc",
+      "html": "<ul>\n<li style=\"list-style: none\"><br />",
+      "live_html": "<ul>\n<li style=\"list-style: none\"><br />",
+      "live_html_sha256": "9e8fe525e7f716144994413c2ef27555c17bc77c01051f5738fb89455957fdc9"
+    },
+    "ak-102": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-iso-ak-102-20261209-032524-f31e5dcc",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-iso-ak-102-20261209-032524-f31e5dcc",
+      "revision_id": 1548889855,
+      "revision_no": 0,
+      "capture_mode": "standalone",
+      "css_class": "case-ak-102",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: empty_p_center_b1_split_div",
+      "clusters": [
+        "M: empty_p_center_b1_split_div"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:empty_p_center_b1_split_div"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "= [[div class=\"c\"]]x[[/div]]\n@@@@\n@@@@\n[[/div]]",
+      "source": "= [[div class=\"c\"]]x[[/div]]\n@@@@\n@@@@\n[[/div]]",
+      "source_sha256": "f31e5dcc88f67d7ade4b5eb781b12de0560fff01ad2130f16ec695f6678a8a2a",
+      "html": "<p style=\"text-align: center;\"></p>\n<div class=\"c\">\n<p><br /></p>\n</div>",
+      "live_html": "<p style=\"text-align: center;\"></p>\n<div class=\"c\">\n<p><br /></p>\n</div>",
+      "live_html_sha256": "269dba4f8ce6c51a9947c42ea65800c610bc41c6792c183a8949b45a7342094c"
+    },
+    "ak-103": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-103",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: empty_p_center_inline_span",
+      "clusters": [
+        "M: empty_p_center_inline_span"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:empty_p_center_inline_span"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "= [[size 2em]]\n[[/size]]",
+      "source": "= [[size 2em]]\n[[/size]]",
+      "source_sha256": "e4729346e5d0bf9a2f503d4c0ed9825033de7a8428cd1dafb7dffd524df41f85",
+      "html": "<p style=\"text-align: center;\"></p>",
+      "live_html": "<p style=\"text-align: center;\"></p>",
+      "live_html_sha256": "186429558ca16ed1106df6d08a4b5b4e18a50089a1f9e007d7b825c9d6705ac4"
+    },
+    "ak-104": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-104",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: empty_p_unicode_whitespace",
+      "clusters": [
+        "M: empty_p_unicode_whitespace"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:empty_p_unicode_whitespace"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "　",
+      "source": "　",
+      "source_sha256": "4d76d53623bce61648f75eea1d3190e13bad4be01ffe064659b445e443fb1db4",
+      "html": "<p>　</p>",
+      "live_html": "<p>　</p>",
+      "live_html_sha256": "0a8bac3e60e8b91d4e48e88bfbe4ab11d69305fa4e79f885581df394262111d8"
+    },
+    "ak-105": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-105",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: ol_nested_ul_crossed_unclosed_ol",
+      "clusters": [
+        "M: ol_nested_ul_crossed_unclosed_ol"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:ol_nested_ul_crossed_unclosed_ol"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "[[ol]]\n# [[ul]]\n[[li]]u[[/li]]\n[[/ol]]\n* b\n[[/ol]]",
+      "source": "[[ol]]\n# [[ul]]\n[[li]]u[[/li]]\n[[/ol]]\n* b\n[[/ol]]",
+      "source_sha256": "ee4e1eab221a331031fba658becd8ec6842b992979add44e03aa6eabf82c7cc5",
+      "html": "<ol>\n<li>u\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ol>",
+      "live_html": "<ol>\n<li>u\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ol>",
+      "live_html_sha256": "ce8a4de1376091c8367f080db8ee74e87f483b947458101d032491f47a29255d"
+    },
+    "ak-106": {
+      "site": "sandbox-for-codex",
+      "page": "ak-wave-master-clean-20261209-031720-3f42f440",
+      "url": "https://sandbox-for-codex.wikidot.com/ak-wave-master-clean-20261209-031720-3f42f440",
+      "revision_id": 1548889764,
+      "revision_no": 0,
+      "capture_mode": "batch_clean",
+      "css_class": "case-ak-106",
+      "tier": 3,
+      "tier_label": "tier3_probes_and_metamorphic",
+      "cluster": "M: star_list_ol_closed_by_ul",
+      "clusters": [
+        "M: star_list_ol_closed_by_ul"
+      ],
+      "kind": "metamorphic_html",
+      "severity": "metamorphic",
+      "sources": [
+        "metamorphic-html"
+      ],
+      "orig_ids": [
+        "metamorphic-html:star_list_ol_closed_by_ul"
+      ],
+      "saved_source_matches": true,
+      "stable": true,
+      "wikitext": "* [[ol]]\n[[/ul]]",
+      "source": "* [[ol]]\n[[/ul]]",
+      "source_sha256": "87f0c834bd6ad6e41f9987b9e6496658075afbe21cae6b77530e876d1107f635",
+      "html": "",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
