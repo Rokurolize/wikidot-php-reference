@@ -234,7 +234,10 @@ class Text_Wiki_Parse {
 
     public static function getAttrs($text)
     {
-        $tmp = explode('="', trim((string) $text));
+        // REFCORR109 (ak-037, ak-077): Form Feed (0x0C) is not an attribute
+        // separator on live Wikidot; exclude it from trim().
+        $trimMask = " \t\n\r\0\x0B";
+        $tmp = explode('="', trim((string) $text, $trimMask));
 
         // basic setup
         $k = count($tmp) - 1;
@@ -246,7 +249,7 @@ class Text_Wiki_Parse {
 
             // first element is always the first key
             if ($i == 0) {
-                $key = trim($val);
+                $key = trim($val, $trimMask);
                 continue;
             }
 
@@ -255,7 +258,7 @@ class Text_Wiki_Parse {
             // the part to the right is the next key name
             $pos = strrpos($val, '"');
             $attrs[$key] = stripslashes(substr($val, 0, $pos));
-            $key = trim(substr($val, $pos+1));
+            $key = trim(substr($val, $pos+1), $trimMask);
 
         }
 

@@ -113,7 +113,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         $preservesBlockMarkerEdge = $edge['preserves_block_marker_edge'];
 
         $attrText = isset($matches[1]) ? $matches[1] : '';
-        $attr = $this->getAttrs(trim($attrText));
+        $attr = $this->getAttrs(trim($attrText, " \t\n\r\0\x0B"));
         $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
             $attr,
             array('keep_empty_data' => true)

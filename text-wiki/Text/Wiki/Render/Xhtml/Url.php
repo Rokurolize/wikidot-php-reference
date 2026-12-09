@@ -81,6 +81,10 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         // %C2%A0, exactly as ftml has it; the reference kept the raw byte).
         // Same bytewise encoding as the Image renderer's encodeNonAscii.
         $href = Text_Wiki_Internal_WikidotUri::encodeNonAscii($href);
+        // REFCORR109 (ak-080, ak-081): live's libtidy URI escaping percent-
+        // encodes ESC (0x1B -> %1B) and DEL (0x7F -> %7F) in href while
+        // preserving the raw bytes in the visible link text.
+        $href = str_replace(array("\x1B", "\x7F"), array('%1B', '%7F'), $href);
         $href = htmlspecialchars($href, ENT_COMPAT, 'UTF-8');
         if($href=="#"){
         	$href="javascript:;";
