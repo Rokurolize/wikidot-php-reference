@@ -1,0 +1,35 @@
+{
+ "provenance": {
+  "round": "REFCORR118",
+  "saved_source_matches": true,
+  "live_access": "none by this lane; correction case pinned to pre-existing live-backed ftml fixture test/table/newline-duplicate-openers-last-opens (wikidot.html) introduced by ftml commit ffe339198 stating live opens on last opener for single-newline gaps; controls pinned to live bank refcorr85::1902-double-open-double-close-literal and refcorr97::i2617-spaced-dup-table",
+  "lane": "L1c-php-falsify"
+ },
+ "cases": {
+  "newline-dup-pin": {
+   "classification": "correction",
+   "source": "[[table]]\n[[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n",
+   "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"
+  },
+  "adjacent-dup-control": {
+   "classification": "control",
+   "source": "[[table]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]\n",
+   "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"
+  },
+  "spaced-dup-control": {
+   "classification": "control",
+   "source": "[[table]] [[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]",
+   "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"
+  },
+  "two-newline-seam-control": {
+   "classification": "control",
+   "source": "[[table]]\n\n[[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]",
+   "expected_html": "<p>[[table]]</p>\n<p>[[table]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>"
+  },
+  "attributed-inner-control": {
+   "classification": "control",
+   "source": "[[table]] [[table class=\"i\"]][[row]][[cell]]A[[/cell]][[/row]][[/table]][[/table]]",
+   "expected_html": "<p>[[table]] [[table class=&quot;i&quot;]][[row]][[cell]]A[[/cell]][[/row]][[/table]][[/table]]</p>"
+  }
+ }
+}

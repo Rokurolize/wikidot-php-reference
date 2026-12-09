@@ -53,12 +53,14 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // plain [[table]] openers are not a nested
         // table. Live keeps the FIRST opener literal, opens the table on the
         // SECOND, parses its row/cell, closes on the first [[/table]] and
-        // leaves the second closer literal.
-        if ($head === '' && preg_match('/^[ \t]*\[\[table\]\]/i', $body)) {
+        // leaves the second closer literal. The seam may also contain a
+        // single newline (live ftml pin newline-duplicate-openers-last-opens:
+        // whitespace run with at most one LF); two-newline seams stay literal.
+        if ($head === '' && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body)) {
             $closerLen = strlen('[[/table]]');
             $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
             $closer = substr($matches[0], -$closerLen);
-            $trimmedBody = ltrim($body, " \t");
+            $trimmedBody = ltrim($body, " \t\n");
             $inner = $this->_scanTableadv($trimmedBody);
             if ($trimmedBody !== $body && $inner !== $trimmedBody) {
                 return $opener . "\n\n" . $inner . "\n\n" . $closer;

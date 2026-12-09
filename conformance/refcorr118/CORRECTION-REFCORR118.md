@@ -1,0 +1,7 @@
+# CORRECTION-REFCORR118: duplicate [[table]] opener with single-newline seam
+
+L1c-php-falsify adversarial campaign (offline, zero live HTTP by this lane). The correction case is pinned to the pre-existing live-backed ftml fixture `test/table/newline-duplicate-openers-last-opens` (wikidot.html), introduced by ftml commit ffe339198, whose message states live Wikidot leaves each earlier plain `[[table]]` opener literal and opens the table on the last opener in a whitespace-separated run, including single-newline gaps. Controls are pinned to live bank rows refcorr85::1902-double-open-double-close-literal (adjacent seam) and refcorr97::i2617-spaced-dup-table (space seam), both already matching php.
+
+Before REFCORR118, `Tableadv.php` demoted a duplicate plain opener only for adjacent or horizontally-spaced seams (`/^[ \t]*\[\[table\]\]/`), so a single-newline seam left the whole run literal. Live opens the table on the second opener and leaves the first opener and the second closer literal. The fix extends the seam to `[ \t]*(\n[ \t]*)?` (at most one LF), keeping the inner opener plain-only: two-newline seams and attributed-inner openers stay literal (no live evidence; recorded as controls, attributed-inner excluded pending a live recapture).
+
+Classification: `newline-dup-pin` = correction (live-backed pin); adjacent/spaced controls = nonregression against REFCORR85/97 live rows; two-newline and attributed-inner controls = behavior-boundary records with no live claim.
