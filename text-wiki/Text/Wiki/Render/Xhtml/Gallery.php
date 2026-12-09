@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Parse.php';
+
 /**
  * @category   Text
  * @package    Text_Wiki
@@ -122,7 +124,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
       			}else{
       				 // everything after the space is attribute arguments
       				 $src = substr($row, 0, $pos);
-      				 $attr = $this->getAttrs(substr($row, $pos+1));	
+      				 $attr = Text_Wiki_Parse::getAttrs(substr($row, $pos+1));	
       			}
       			
       			// REFCORR19 F8: resolve tokenized nested rules in the item source to
@@ -308,37 +310,6 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     		    . '</script>';
     			
     	 	return $out;
-
-    }
-    
-     function getAttrs($text)
-    {
-        $tmp = explode('="', trim($text));
-
-        // basic setup
-        $k = count($tmp) - 1;
-        $attrs = array();
-        $key = null;
-
-        // loop through the sections
-        foreach ($tmp as $i => $val) {
-
-            // first element is always the first key
-            if ($i == 0) {
-                $key = trim($val);
-                continue;
-            }
-
-            // find the last double-quote in the value.
-            // the part to the left is the value for the last key,
-            // the part to the right is the next key name
-            $pos = strrpos($val, '"');
-            $attrs[$key] = stripslashes(substr($val, 0, $pos));
-            $key = trim(substr($val, $pos+1));
-
-        }
-
-        return $attrs;
 
     }
 }

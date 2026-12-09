@@ -428,19 +428,3 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
         return $nl === false || $close < $nl;
     }
 }
-
-if (!function_exists('wikidotDecodeRawEntities')) {
-    /**
-     * Compatibility wrapper around Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntities().
-     */
-    function wikidotDecodeRawEntities($s) {
-        return Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntities($s);
-    }
-
-    /**
-     * Compatibility wrapper around Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntityBody().
-     */
-    function wikidotDecodeRawEntityBody($body) {
-        return Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntityBody($body);
-    }
-}

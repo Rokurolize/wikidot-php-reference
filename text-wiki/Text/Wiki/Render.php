@@ -183,4 +183,40 @@ class Text_Wiki_Render {
     		return '<div class="error-block">'.$message.'</div>';	
     }
 
+    /**
+     * REFCORR19 F1: resolve the current page's unix-name segment for local
+     * file, resized-image, and stored-HTML URLs. Production populates
+     * vars['pageName']; the offline harness supplies vars['page'] instead.
+     * Named resolvePageSegment() rather than pageSegment() so frozen
+     * before-overlay snapshots that declare private function pageSegment()
+     * remain valid under PHP 8 visibility checks.
+     */
+    protected function resolvePageSegment()
+    {
+        if (isset($this->wiki->vars['pageName']) && $this->wiki->vars['pageName'] !== '') {
+            return $this->wiki->vars['pageName'];
+        }
+        $page = isset($this->wiki->vars['page']) ? $this->wiki->vars['page'] : null;
+        if (is_object($page)) {
+            foreach (array('getName', 'getUnixName', 'getPageName') as $method) {
+                if (method_exists($page, $method)) {
+                    $name = $page->$method();
+                    if ($name !== null && $name !== '') {
+                        return $name;
+                    }
+                }
+            }
+            if (method_exists($page, 'getTitleOrUnixName')) {
+                $name = $page->getTitleOrUnixName();
+                if ($name !== null && $name !== '') {
+                    return $name;
+                }
+            }
+            if (isset($page->name) && $page->name !== '') {
+                return $page->name;
+            }
+        }
+        return '';
+    }
+
 }
