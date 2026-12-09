@@ -948,6 +948,7 @@ class Text_Wiki {
         $this->vars['inclusionsNotExist'] = array();
         unset(
             $this->vars['headline_id'],
+            $this->vars['gallery_id'],
             $this->vars['math_id'],
             $this->vars['prefilter_terminal_empty_center']
         );

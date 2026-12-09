@@ -31,10 +31,21 @@ def main():
     # REFCORR88 addendum: Rokurolize/ftml#2220 settled from saved live pages
     # that every tabview emits id="wiki-tab-0-<tabId>". Keep expected.json
     # untouched as historical provenance and reconcile the two tab matrices here.
+    # Tabview live-parity addendum: reconcile obsolete element-beta-min.js and IIFE wrapper.
+    def _reconcile_tabview(s):
+        s = re.sub(r'<script type="text/javascript" src="/common--javascript/yahooui/element-beta-min\.js"></script> ?\n', '', s)
+        return re.sub(
+            r'\(function\(\)\{\n(\t|        )var tabView(\w+) = new YAHOO\.widget\.TabView\(\'wiki-tabview-\2\'\);\n\}\)\(\);',
+            lambda m: (
+                f'OZONE.dom.onDomReady(function(){{\n{m.group(1)}var tabView{m.group(2)} = new YAHOO.widget.TabView(\'wiki-tabview-{m.group(2)}\');\n'
+                f'{m.group(1) * 2}}}, "dummy-ondomready-block");\n{m.group(1)}'
+            ),
+            s,
+        )
     SUPERSEDED_REFCORR88_TABS = {'tab-empty-fragment-matrix', 'tab-empty-fragment-matrix-round2'}
     for cid, want in expected.items():
         effective_want = (
-            re.sub(r'id="wiki-tab-\d+-(\d+)"', r'id="wiki-tab-0-\1"', want)
+            _reconcile_tabview(re.sub(r'id="wiki-tab-\d+-(\d+)"', r'id="wiki-tab-0-\1"', want))
             if cid in SUPERSEDED_REFCORR88_TABS else want
         )
         if got.get(cid) != effective_want:

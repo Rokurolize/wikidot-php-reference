@@ -73,10 +73,24 @@ def main():
     # (`+ `, `++ `, `++++++   `) emit nothing rather than empty <hN></hN>.
     # Keep expected.json and captures.json untouched as historical provenance
     # and reconcile PROBE-DEGENERATE here.
+    # Tabview live-parity addendum: Tabview.php no longer emits obsolete
+    # element-beta-min.js and wraps init in OZONE.dom.onDomReady(..., "dummy-ondomready-block").
+    def _reconcile_tabview(s):
+        s = re.sub(r'<script type="text/javascript" src="/common--javascript/yahooui/element-beta-min\.js"></script> ?\n', '', s)
+        s = re.sub(
+            r'\(function\(\)\{\n(\t|        )var tabView(\w+) = new YAHOO\.widget\.TabView\(\'wiki-tabview-\2\'\);\n\}\)\(\);',
+            lambda m: (
+                f'OZONE.dom.onDomReady(function(){{\n{m.group(1)}var tabView{m.group(2)} = new YAHOO.widget.TabView(\'wiki-tabview-{m.group(2)}\');\n'
+                f'{m.group(1) * 2}}}, "dummy-ondomready-block");\n{m.group(1)}'
+            ),
+            s,
+        )
+        return s
     for cid, want in expected.items():
         effective_want = want
         if cid == 'PROBE-LAYOUT':
             effective_want = re.sub(r'id="wiki-tab-\d+-(\d+)"', r'id="wiki-tab-0-\1"', effective_want)
+            effective_want = _reconcile_tabview(effective_want)
         elif cid == 'PROBE-DEGENERATE':
             effective_want = effective_want.replace('\n<h1 id="toc0"></h1>\n', '\n').replace('\n<h2 id="toc1"></h2>\n', '\n')
         if got.get(cid) != effective_want:

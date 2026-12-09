@@ -140,7 +140,12 @@ def main():
 
     correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR96 and baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
-    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
+    # User-avatar parity addendum: harness/ozone-stubs.php fixed double-escaped
+    # &amp;amp;size=small&amp;amp;timestamp=0 -> &amp;size=small&amp;timestamp=0;
+    # keep before-render.jsonl untouched as historical provenance and reconcile here.
+    def _reconcile_avatar(s):
+        return s.replace('&amp;amp;size=small&amp;amp;timestamp=0', '&amp;size=small&amp;timestamp=0')
+    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != _reconcile_avatar(want)]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR96.get(cid, want)]
 
     chain_fail = []

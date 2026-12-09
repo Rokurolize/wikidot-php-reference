@@ -84,6 +84,12 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 	    		$size = "thumbnail";
 	    }
         
+        if (!isset($this->wiki->vars['gallery_id'])) {
+            $this->wiki->vars['gallery_id'] = 0;
+        }
+        $galleryId = $this->wiki->vars['gallery_id'];
+        $this->wiki->vars['gallery_id']++;
+
         $sources = $options['sources'];
       
       	if($sources){
@@ -99,7 +105,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
       			return '<div class="error-block">'._('Sorry, no images found.').'</div>';
       		}
       		
-      		$out = '<div class="gallery-box">';
+      		$out = '<div class="gallery-box" id="gallery-box-' . $galleryId . '">';
       		
       		foreach($sources as $row){
       			// REFCORR5 Batch 8 (p20): the star target is per row; the original Wikidot
@@ -216,11 +222,12 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 	      	    strpos($lowerHref, 'data:') === 0) {
 	      		$href = '#';
 	      	}
+	      	$linkAttr = ($target !== '') ? $target : 'class="with-lb"';
 	      	$out .= '<div class="gallery-item '.$size.'">';	
     				$out .= '<table><tr><td>';
-    				$out .= '<a href="'.$href.'" '.$target.'>';
+    				$out .= '<a href="'.$href.'" '.$linkAttr.'>';
     				$alt = isset($attr['alt']) ? htmlspecialchars($attr['alt'], ENT_COMPAT, 'UTF-8') : '';
-    				$out .= '<img src="'.$src.'" alt="'.$alt.'"/>';
+    				$out .= '<img src="'.$src.'" alt="'.$alt.'" class="gallery-image-size-'.$size.'"/>';
     				$out .= '</a>';
     				$out .= '</td></tr></table>';
     				$out .= '</div>';
@@ -230,6 +237,13 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
       		}
             
         		$out .= '</div>';
+        		$out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
+        		    . '<script type="text/javascript">' . "\n"
+        		    . "\n"
+        		    . 'jQuery(function(){' . "\n"
+        		    . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
+        		    . '});         ' . "\n"
+        		    . '</script>';
 
       		return $out;
       	}
@@ -262,7 +276,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     		}
     		
     		// ok, we have images. now GOGOGO!!!
-    		$out = '<div class="gallery-box">';
+    		$out = '<div class="gallery-box" id="gallery-box-' . $galleryId . '">';
     		
     		foreach($files as $file){
     			
@@ -277,14 +291,21 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     			
     			$out .= '<div class="gallery-item '.$size.'">';	
     			$out .= '<table><tr><td>';
-    			$out .= '<a href="'.$href.'">';
-    			$out .= '<img src="'.$src.'" alt=""/>';
+    			$out .= '<a href="'.$href.'" class="with-lb">';
+    			$out .= '<img src="'.$src.'" alt="" class="gallery-image-size-'.$size.'"/>';
     			$out .= '</a>';
     			$out .= '</td></tr></table>';
     			$out .= '</div>';
     		}
 
     		$out .= '</div>';
+    		$out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
+    		    . '<script type="text/javascript">' . "\n"
+    		    . "\n"
+    		    . 'jQuery(function(){' . "\n"
+    		    . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
+    		    . '});         ' . "\n"
+    		    . '</script>';
     			
     	 	return $out;
 
