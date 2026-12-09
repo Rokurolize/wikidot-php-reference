@@ -9,7 +9,10 @@ whitespace. Found by seeded differential fuzzing (50k cases, seed
 absorbed degrades to bare prose in s129 — the opener (and the swallowed
 closer) are stripped, leaving the body text. The slim parser kept the
 opener literal (``[[UL]]A<br />``) because PR #162's EOF flush raw-emits
-no-item uppercase openers.
+no-item uppercase openers. Cross-type closers (``[[OL]]A[[/ul]]``) take
+the same degrade path in s129's synthetic handling: with no lowercase
+opener to pair, the bottom-most uppercase opener absorbs the closer
+(stripped when item-less; trailing break when items exist).
 
 Controls pin the neighbouring shapes that must not move: uppercase with
 no closer at all stays literal, uppercase with items stays a list.
@@ -28,7 +31,10 @@ CASES = {
     "deg-shielded-lower": "[[ul]]A[[UL]]B[[/ul]]",
     "deg-blockquote-ol": ">> [[OL]]AFTER[[/OL]]",
     "deg-absorbed-outer": "[[UL]]A[[ul]]B[[/ul]][[/UL]]",
+    "deg-cross-bq": "> [[OL]]`c`[[/ul]]tail",
+    "deg-cross-alone": "[[OL]]A[[/ul]]",
     # Controls (must not move).
+    "deg-cross-items": "[[OL]][[li]]a[[/li]][[/ul]]",
     "ctrl-upperalone": "[[UL]]A",
     "ctrl-upper-items": "[[UL]][[li]]a[[/li]][[/ul]]",
     "ctrl-two-items": "[[ul]][[li]]a[[/li]][[li]]b[[/li]][[/ul]]",
@@ -43,6 +49,9 @@ EXPECTED = {
     # its single "\n" between loose text A and the inner block (as in
     # verify_refcorr110_slim_s129_divergences.py absorbed-shield case).
     "deg-absorbed-outer": 'A\n<ul>\n<li style="list-style: none">B</li>\n</ul>\n<br />',
+    "deg-cross-bq": "<blockquote>\n<p>`c`tail</p>\n</blockquote>",
+    "deg-cross-alone": "A<br />",
+    "deg-cross-items": "<ul>\n<li>a<br />",
     "ctrl-upperalone": "<p>[[UL]]A</p>",
     "ctrl-upper-items": "<ul>\n<li>a<br />",
     "ctrl-two-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<br />",
@@ -80,7 +89,7 @@ def main() -> int:
             print("FAIL:", msg, file=sys.stderr)
         return 1
 
-    print(f"PASS: slim upper-degrade verified {len(EXPECTED)}/{len(EXPECTED)} cases (5 degrade + 3 controls).")
+    print(f"PASS: slim upper-degrade verified {len(EXPECTED)}/{len(EXPECTED)} cases (8 degrade + 3 controls).")
     return 0
 
 
