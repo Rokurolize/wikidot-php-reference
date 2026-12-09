@@ -22,12 +22,6 @@
  */
 class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
 
-    /**
-     * Indicates this render rule explicitly sets $this->wiki->requiresPurify
-     * when emitting content that needs Stage 2 Tidy purification.
-     */
-    public const SIGNALS_REQUIRES_PURIFY = true;
-    
     public $conf = array();
     
     /**
@@ -91,7 +85,6 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                     if (strpos($srcScheme, 'javascript:') === 0 || strpos($srcScheme, 'vbscript:') === 0) {
                         // REFCORR107 (S02): rejected javascript:/vbscript: embed leaves an
                         // empty <p></p> in Stage 1; live's purifyHtml strips it to "".
-                        $this->wiki->requiresPurify = true;
                         return '';
                     }
                 }
@@ -103,11 +96,8 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                 // verbatim; the real src check above remains the only
                 // scheme-specific suppression arm.
                 // REFCORR88 (#2216): generic <iframe> embeds are normalized by
-                // live's purifyHtml/libtidy pass (Wiki.php $requiresPurify)
-                // rather than pre-trimming quoted attribute edge whitespace.
-                if (stripos($content, '<iframe') === 0) {
-                    $this->wiki->requiresPurify = true;
-                }
+                // live's purifyHtml/libtidy pass rather than pre-trimming
+                // quoted attribute edge whitespace.
                 return $content;
             }
         }

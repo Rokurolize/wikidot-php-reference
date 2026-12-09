@@ -3,8 +3,8 @@
 
 Zero live Wikidot HTTP calls. All assertions are grounded in existing frozen
 saved-page captures and conformance pins:
-  - Cluster #6 (FIXED in text-wiki/Text/Wiki/Internal/Stage2Purifier.php):
-      Adds outputHasListStructuralCrossing() to needsStage2Purify() so Stage 2
+  - Cluster #6 (FIXED; predicate retired by Tier A once Stage 2 ran unconditionally):
+      Formerly outputHasListStructuralCrossing() gated Stage 2
       libtidy repair runs when <ul>/<ol>/<li> is unclosed at EOF, leaves an
       unclosed <li> before a sibling <li>, has a stray list closer, or crosses
       another container boundary (e.g. [[=]]/[[div]] or [[table]] crossing
@@ -112,39 +112,6 @@ CASES = [
 ]
 
 
-def verify_predicate() -> list[str]:
-    php_code = r"""
-require 'text-wiki/Text/Wiki/Internal/Stage2Purifier.php';
-$tests = [
-    ['unclosed_ul_eof', "<ul>\n<li>A</li>\n<li>B<br />\nAFTER", true],
-    ['unclosed_li_sibling', "<ol><li>a<ol><li style=\"list-style: none; display: inline\"><ol><li>b</li></ol><li>c</li></ol></li></ol>", true],
-    ['crossed_div_in_ul', "<div style=\"text-align: center;\"><ul><li style=\"list-style: none\">hello</div></li></ul>", true],
-    ['crossed_table_in_li', "<ul><li><table><tr><td>x</li></ul></td></tr></table>", true],
-    ['stray_ul_close', "<p>x</p></ul>", true],
-    ['wellformed_ul', "<ul>\n<li>a</li>\n</ul><br />", false],
-    ['wellformed_nested_ul', "<ul><li>a<ul><li>b</li></ul></li></ul>", false],
-];
-$fails = [];
-foreach ($tests as [$name, $html, $want]) {
-    $got = Text_Wiki_Internal_Stage2Purifier::outputHasListStructuralCrossing($html);
-    if ($got !== $want) {
-        $fails[] = "$name: expected " . ($want ? 'true' : 'false') . ", got " . ($got ? 'true' : 'false');
-    }
-}
-echo json_encode($fails);
-"""
-    proc = subprocess.run(
-        ['php', '-r', php_code],
-        cwd=ROOT,
-        text=True,
-        capture_output=True,
-        timeout=30,
-    )
-    if proc.returncode != 0:
-        return [f'php predicate check failed: {proc.stderr.strip()}']
-    return json.loads(proc.stdout)
-
-
 def main() -> int:
     payload = ''.join(
         json.dumps({'id': cid, 'source': src}, ensure_ascii=False) + '\n'
@@ -174,20 +141,14 @@ def main() -> int:
         if actual != want:
             failures.append((cid, want, actual))
 
-    pred_failures = verify_predicate()
-
     print(
-        f'REFCORR106 stage2-url-heading pins: {len(CASES) - len(failures)}/{len(CASES)} render, '
-        f'{7 - len(pred_failures)}/7 predicate'
+        f'REFCORR106 stage2-url-heading pins: {len(CASES) - len(failures)}/{len(CASES)} render'
     )
     for cid, want, actual in failures:
         print(f'  FAIL {cid}:')
         print(f'    want: {want!r}')
         print(f'    got : {actual!r}')
-    for pf in pred_failures:
-        print(f'  PRED FAIL: {pf}')
-
-    return 1 if (failures or pred_failures) else 0
+    return 1 if failures else 0
 
 
 if __name__ == '__main__':
