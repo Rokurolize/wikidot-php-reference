@@ -43,3 +43,10 @@ Zero live Wikidot network calls were made in this round (`live_access_in_this_ro
 - `php -l` passed with zero syntax errors on all 5 modified PHP files.
 - `python3 conformance/refcorr87/verify_refcorr87.py`: PASS (16 live-backed corrections, 2 mechanism variations, 8 nonregression controls, 5/5 `snapshot-109` before-copies).
 - Full verifier sweep (`python3 /home/roku/.local/state/wikijump/muse-bhl/php-refcorr85-prep/run_verifier_sweep.py /home/roku/src/Rokurolize/wikidot-php-reference /tmp/refcorr87-sweep 360`): 62/62 PASS (PHP 8.6.0, Python 3.15.2, libtidy 5.8.0).
+
+## Addendum (port of `54fa9c031c94`)
+
+Two refinements from unmerged commit `54fa9c031c94` (`origin/fix/refcorr87-live-audit`) were ported onto `snapshot-125` and pinned in `conformance/refcorr102/verify_refcorr102_port_refcorr87_54fa9c03.py`:
+
+1. **`#2184` two-run terminator.** The `2184-ul-noli-two-runs` snapshot-110 record pinned `<ul>\n<li style="list-style: none">firstsecond</li>\n</ul><br />`, one byte short of the frozen root capture `ftml-c-root-two-captures.json` (`<ul>\n<li style="list-style: none">firstsecond</li>\n</ul>\n<br />`, HTML SHA-256 `1b2fc2d3492bc8752ea65fe53dfb5c06e928b6d684d18a0e5a662fdc21daa0b8`). `text-wiki/Text/Wiki/Internal/ExplicitListParser.php` now sets `'trail' => $noLiMultiRun ? "\n" : ''` on `explicit_list_end`. Historical `captures.json`, `expected.json`, and `after-render.jsonl` remain untouched as snapshot-110 provenance; `verify_refcorr87.py` verifies the two superseded rows against the frozen root capture bytes.
+2. **`#2190` Image leading-whitespace boundary.** `text-wiki/Text/Wiki/Parse/Default/Image.php` restores the snapshot-109 rejection of `\t\v\f\r\n` at index 0 of non-external `link=` values while preserving the live-measured U+0020 (`link=" x"` -> `href="/%20x"`) and NBSP acceptance.

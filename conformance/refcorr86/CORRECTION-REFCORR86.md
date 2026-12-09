@@ -71,7 +71,7 @@ Expected-runtime notes: PHP 8 with CLI FFI and libtidy 5.8.0 (`libtidy.so.58`) a
 
 ## Addendum (REFCORR87)
 
-Nonregression control `control-text-only-no-li` (`[[ul]]\nfirst\n\nsecond\n[[/ul]]`) was subsequently superseded by root saved-page live evidence in `Rokurolize/ftml#2184` (`ftml-c-root-explicit-20261208a-plainul-two-paragraph-root`) and fixed in `conformance/refcorr87/`: the final blank-line-separated run in a no-`[[li]]` explicit list stays bare at page root (`<ul>\n<li style="list-style: none">firstsecond</li>\n</ul><br />`) rather than wrapping `second` in `<p>`. Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched as snapshot-109 provenance; `verify_refcorr86.py` verifies `control-text-only-no-li` against the REFCORR87 expectation.
+Nonregression control `control-text-only-no-li` (`[[ul]]\nfirst\n\nsecond\n[[/ul]]`) was subsequently superseded by root saved-page live evidence in `Rokurolize/ftml#2184` (`ftml-c-root-explicit-20261208a-plainul-two-paragraph-root`) and fixed in `conformance/refcorr87/`: the final blank-line-separated run in a no-`[[li]]` explicit list stays bare at page root (`<ul>\n<li style="list-style: none">firstsecond</li>\n</ul>\n<br />`, restored for the terminator newline by porting `54fa9c031c94`) rather than wrapping `second` in `<p>`. Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched as snapshot-109 provenance; `verify_refcorr86.py` verifies `control-text-only-no-li` against the REFCORR87 expectation.
 
 ## Addendum (REFCORR100)
 

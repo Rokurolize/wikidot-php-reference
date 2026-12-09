@@ -84,7 +84,14 @@ def main():
     # run in a no-[[li]] explicit list stays bare at page root rather than
     # wrapping in <p>). Keep expected.json and before/after-render.jsonl
     # untouched as historical snapshot-109 provenance.
+    # Port of 54fa9c031c94 (#2184) restores the list terminator newline on top
+    # of REFCORR87's Paragraph correction, so the superseded control has two
+    # pinned states: current output (`</ul>\n<br />`) and the REFCORR87-era
+    # hybrid output (`</ul><br />`) produced by this verifier's baseline tree.
     SUPERSEDED_REFCORR87 = {
+        'control-text-only-no-li': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul>\n<br />',
+    }
+    SUPERSEDED_BASELINE = {
         'control-text-only-no-li': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul><br />',
     }
     # REFCORR100 addendum: control-loose-after-last-item ([[ul]]\n[[li]]a[[/li]]\ntail\n[[/ul]])
@@ -132,9 +139,9 @@ def main():
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in CONTROLS
-                             if cid not in SUPERSEDED_REFCORR100 and baseline.get(cid) != got.get(cid)]
+                             if cid not in SUPERSEDED_CURRENT and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items()
-                          if baseline.get(cid) != SUPERSEDED_REFCORR87.get(cid, want)]
+                          if baseline.get(cid) != SUPERSEDED_BASELINE.get(cid, want)]
     after_record_fail = [cid for cid, want in after_rows.items()
                          if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
