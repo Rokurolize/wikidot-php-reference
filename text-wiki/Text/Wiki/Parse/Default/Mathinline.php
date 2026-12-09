@@ -203,11 +203,6 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
         if ($suppressed) {
             $this->collectFootnoteIds($matches[1]);
             $content = '';
-        } else {
-            // REFCORR99 (#2631): live Wikidot's purifyHtml collapses
-            // consecutive ASCII spaces/tabs inside inline math (e.g. after
-            // eliding a comment).
-            $content = preg_replace('/[ \t]+/', ' ', $content);
         }
 
         $options = array('content'=>$content);
