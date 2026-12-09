@@ -51,7 +51,8 @@ class Text_Wiki_Internal_Stage2Purifier
             || self::outputHasSpanParagraphCrossing($output)
             || self::outputHasCombinedStructuralCrossing($output)
             || self::outputHasListParagraphCrossing($output)
-            || self::outputHasDeflistTermBlock($output);
+            || self::outputHasDeflistTermBlock($output)
+            || self::outputHasListStructuralCrossing($output);
     }
 
     /**
@@ -482,6 +483,94 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
      * live Wikidot's libtidy purifyHtml pass repairs block-in-<dt> by moving
      * the block element into a <dd> (dropping the empty <dt>).
      */
+    /**
+     * Whether a list container (<ul>, <ol>, <li>) is unclosed at EOF, leaves
+     * an unclosed <li> before a sibling <li>, has a stray list closer, or
+     * crosses another container boundary (e.g. [[=]]/[[div]] or [[table]]
+     * crossing [[ul]]/[[ol]]/[[li]]). Live Wikidot's libtidy purifyHtml pass
+     * repairs these malformed list boundaries.
+     */
+    public static function outputHasListStructuralCrossing($html)
+    {
+        if (stripos($html, '<ul') === false
+            && stripos($html, '<ol') === false
+            && stripos($html, '<li') === false
+            && stripos($html, '</ul') === false
+            && stripos($html, '</ol') === false
+            && stripos($html, '</li') === false) {
+            return false;
+        }
+        $scan = (stripos($html, '<script') !== false || stripos($html, '<style') !== false)
+            ? preg_replace('/<(script|style)\b[^>]*>.*?<\/\1\s*>/is', '', $html)
+            : $html;
+        if (!preg_match_all('/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/i', $scan, $matches, PREG_SET_ORDER)) {
+            return false;
+        }
+        static $void = null;
+        if ($void === null) {
+            $void = array_flip(array(
+                'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
+                'meta', 'param', 'source', 'track', 'wbr'
+            ));
+        }
+        $stack = array();
+        foreach ($matches as $m) {
+            $closing = $m[1] === '/';
+            $tag = strtolower($m[2]);
+            if (isset($void[$tag])) {
+                continue;
+            }
+            $attrs = $m[3];
+            if ($attrs !== '' && substr(rtrim($attrs), -1) === '/') {
+                continue;
+            }
+            if (!$closing) {
+                if ($tag === 'li') {
+                    for ($i = count($stack) - 1; $i >= 0; $i--) {
+                        if ($stack[$i] === 'li') {
+                            return true;
+                        }
+                        if ($stack[$i] === 'ul' || $stack[$i] === 'ol') {
+                            break;
+                        }
+                    }
+                }
+                $stack[] = $tag;
+                continue;
+            }
+            $pos = -1;
+            for ($i = count($stack) - 1; $i >= 0; $i--) {
+                if ($stack[$i] === $tag) {
+                    $pos = $i;
+                    break;
+                }
+            }
+            if ($pos < 0) {
+                if ($tag === 'ul' || $tag === 'ol' || $tag === 'li') {
+                    return true;
+                }
+                continue;
+            }
+            if ($pos !== count($stack) - 1) {
+                if ($tag === 'ul' || $tag === 'ol' || $tag === 'li') {
+                    return true;
+                }
+                for ($i = count($stack) - 1; $i > $pos; $i--) {
+                    if ($stack[$i] === 'ul' || $stack[$i] === 'ol' || $stack[$i] === 'li') {
+                        return true;
+                    }
+                }
+            }
+            array_splice($stack, $pos);
+        }
+        foreach ($stack as $openTag) {
+            if ($openTag === 'ul' || $openTag === 'ol' || $openTag === 'li') {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static function outputHasDeflistTermBlock($html)
     {
         if (stripos($html, '<dt') === false) {
