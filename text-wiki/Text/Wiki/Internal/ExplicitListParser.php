@@ -17,10 +17,7 @@ class Text_Wiki_Internal_ExplicitListParser
     private $parseRule;
     private $rule;
     protected $explicitBlocks = array();
-    public function __construct($wiki, $parseRule, $rule)
-    {
-        $this->wiki = $wiki; $this->parseRule = $parseRule; $this->rule = $rule;
-    }
+    public function __construct($wiki, $parseRule, $rule) { $this->wiki = $wiki; $this->parseRule = $parseRule; $this->rule = $rule; }
     public function parse()
     {
         $this->explicitBlocks = array();
@@ -73,6 +70,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     if (substr($chunk, -1) === "\n") { $chunk = substr($chunk, 0, -1); }
                     $top = $stack[$depth - 1];
+                    if ($top['in_li']) { $out .= $chunk . $m[0][0]; continue; } // s129 stream: inner [[li]] stays literal in the open item body
                     if (!$top['has_li'] && !$top['in_li'] && trim($chunk) !== '' && strpos($chunk, $delim) === false) {
                         $out .= $this->addListTok('explicit_none_item_start') . $chunk . $this->addListTok('explicit_none_item_end');
                     } else { $out .= $chunk; }
@@ -177,10 +175,12 @@ class Text_Wiki_Internal_ExplicitListParser
         }
 
         for ($i = count($stack) - 1; $i >= 0; $i--) {
-            $st = $stack[$i]['is_upper'] ? $this->addListTok('explicit_list_start', array(
+            $st = ($stack[$i]['is_upper'] && $stack[$i]['has_li']) ? $this->addListTok('explicit_list_start', array(
                 'list_type' => $stack[$i]['emit_type'], 'attrs' => $stack[$i]['attrs'])) : $stack[$i]['raw'];
             $out = substr($out, 0, $stack[$i]['start_out']) . $st . substr($out, $stack[$i]['start_out']);
         }
+        $eofUpper = false; foreach ($stack as $stDead) { if ($stDead['is_upper'] && $stDead['has_li']) { $eofUpper = true; break; } }
+        if ($eofUpper && trim(substr($source, $pos)) === '' && !(preg_match('/' . $d . '(\d+)' . $d . '$/', $out, $em4) && $this->isTok($em4[1], 'Newline', ''))) { $out .= $this->wiki->addToken('Newline', array()); } // s129 unclosed uppercase EOF trailing break
         $out = $this->stripNativeListStartNewline($out . substr($source, $pos), $d);
         $this->wiki->source = $this->finalizeExplicitListBoundaries($out);
     }
