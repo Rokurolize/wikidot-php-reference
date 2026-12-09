@@ -92,13 +92,15 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
         
         $this->_tabviewCounter++;
         
-        // REFCORR98 (p08-view-class): separate echoed opener attributes from
-        // the Tabview start token with a space so libtidy emits the trailing
-        // space before `\n<script>` matching live Wikidot.
+        // REFCORR98 (p08-view-class) echoed the opener attributes twice.
+        // REFCORR120 correction: REFCORR98 also appended a space before the
+        // start token claiming live emits a trailing space before
+        // `\n<script>`; its own saved capture (probe-captures p08 and
+        // conformance/refcorr98/captures.json) shows
+        // `class=&quot;x&quot; class=&quot;x&quot;\n<script` with no space.
+        // The appended space was masked by the intertag-whitespace
+        // normalizer in the equivalence bank (4 tabview cases).
         $prefix = $matches[1] . $matches[1];
-        if ($prefix !== '') {
-            $prefix .= ' ';
-        }
         return $prefix . $start . "\n\n" . $content . "\n\n" . $end;
     
     }

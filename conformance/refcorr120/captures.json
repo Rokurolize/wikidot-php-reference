@@ -1,0 +1,23 @@
+{
+ "provenance": {
+  "round": "REFCORR120",
+  "saved_source_matches": true,
+  "note": "Offline round (zero live HTTP). Live capture for w9-68-tabview-p08-view-class is the frozen REFCORR98 saved-page capture (conformance/refcorr98/captures.json, pin muse-probe-r2contain-tab-p08-view-class); its live_html begins class=&quot;x&quot; class=&quot;x&quot;\\n<script with no space. Controls are harness-derived pins.",
+  "live_html_sha256_note": "see refcorr98 captures.json for the full live_html and its sha256"
+ },
+ "cases": {
+  "w9-68-tabview-p08-view-class": {
+   "source": "[[tabview class=\"x\"]]\n[[tab A]]\nx\n[[/tab]]\n[[/tabview]]",
+   "kind": "correction"
+  },
+  "tabview-noattrs": {
+   "source": "[[tabview]]\n[[tab A]]\nx\n[[/tab]]\n[[/tabview]]",
+   "kind": "control"
+  },
+  "tabview-text": {
+   "source": "before [[tabview]]\n[[tab A]]\ny\n[[/tab]]\n[[/tabview]] after",
+   "kind": "control"
+  }
+ },
+ "live_html_w9_68": "class=&quot;x&quot; class=&quot;x&quot;\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-d531bfda15ed42b508a2649bcb9daa20\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>x</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewd531bfda15ed42b508a2649bcb9daa20 = new YAHOO.widget.TabView('wiki-tabview-d531bfda15ed42b508a2649bcb9daa20');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+}
