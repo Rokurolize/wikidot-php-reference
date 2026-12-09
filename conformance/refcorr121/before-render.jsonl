@@ -1,0 +1,10 @@
+{"id": "gem-2406-div-two-ml-raw", "source": "[[div]]\n@@\n@@\n@@\n@@\n[[/div]]", "output": "<p><br /></p>"}
+{"id": "div-two-raw-lines", "source": "[[div]]\n@@\n@@\n[[/div]]", "output": ""}
+{"id": "div-single-raw", "source": "[[div]]\n@@\n[[/div]]", "output": "<div>\n<p>@@</p>\n</div>"}
+{"id": "div-raw-text", "source": "[[div]]\n@@x@@\n[[/div]]", "output": "<div>\n<p><span style=\"white-space: pre-wrap;\">x</span></p>\n</div>"}
+{"id": "div-truly-empty", "source": "[[div]]\n[[/div]]", "output": ""}
+{"id": "div-whitespace-only", "source": "[[div]]\n  \n[[/div]]", "output": ""}
+{"id": "div-plain-text", "source": "[[div]]\nhi\n[[/div]]", "output": "<div>\n<p>hi</p>\n</div>"}
+{"id": "div-at-at-at-at", "source": "[[div]]\n@@@@\n[[/div]]", "output": ""}
+{"id": "div-blank-separated-runs", "source": "[[div]]\n@@\n@@\n\n@@\n@@\n[[/div]]", "output": ""}
+{"id": "image-crossline-raw", "source": "[[image http://e/\n@@\n@@]]", "output": "<img src=\"http://e/\" alt=\" \" class=\"image\" />"}

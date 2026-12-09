@@ -1,0 +1,12 @@
+{
+ "gem-2406-div-two-ml-raw": "<div>\n<p><br /></p>\n</div>",
+ "div-two-raw-lines": "",
+ "div-single-raw": "<div>\n<p>@@</p>\n</div>",
+ "div-raw-text": "<div>\n<p><span style=\"white-space: pre-wrap;\">x</span></p>\n</div>",
+ "div-truly-empty": "",
+ "div-whitespace-only": "",
+ "div-plain-text": "<div>\n<p>hi</p>\n</div>",
+ "div-at-at-at-at": "",
+ "div-blank-separated-runs": "",
+ "image-crossline-raw": "<img src=\"http://e/\" alt=\" \" class=\"image\" />"
+}

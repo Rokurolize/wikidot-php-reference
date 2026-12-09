@@ -74,6 +74,32 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
      */
     function parse()
     {
+        // REFCORR121: flatten the Raw empty-cross-line sentinel to
+        // a single space immediately before Paragraph runs. Size no
+        // longer flattens it (Div must still see it), so capturers that
+        // ran between Size and here may have baked the sentinel into
+        // token string values; flatten those too (pre-REFCORR121 Size
+        // flattening made both forms spaces).
+        $this->wiki->source = str_replace("\xFE\xFE", ' ', $this->wiki->source);
+        if (!empty($this->wiki->tokens)) {
+            $flattenSentinel = function (&$value) use (&$flattenSentinel) {
+                if (is_string($value)) {
+                    if (strpos($value, "\xFE\xFE") !== false) {
+                        $value = str_replace("\xFE\xFE", ' ', $value);
+                    }
+                } elseif (is_array($value)) {
+                    foreach ($value as &$item) {
+                        $flattenSentinel($item);
+                    }
+                    unset($item);
+                }
+            };
+            foreach ($this->wiki->tokens as &$tokenValue) {
+                $flattenSentinel($tokenValue);
+            }
+            unset($tokenValue);
+        }
+
         $src = $this->wiki->source;
         $hasNewline = (strpos($src, "\n") !== false);
         $hasDelim = (strpos($src, $this->wiki->delim) !== false);
