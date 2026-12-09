@@ -45,6 +45,9 @@ def token_rows(raw):
 def main():
     cases = load_jsonl(HERE / 'cases.jsonl')
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     renders = {cid: value.rstrip('\n') for cid, value in run_batch('render', cases).items()}
     tokens = run_batch('tokens', cases)

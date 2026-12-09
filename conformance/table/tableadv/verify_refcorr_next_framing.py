@@ -37,6 +37,9 @@ def canon(s):
 def main():
     cases = [json.loads(l) for l in CASES.read_text(encoding="utf-8").splitlines() if l.strip()]
     expected = json.loads(EXPECTED.read_text(encoding="utf-8"))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
     captures = json.loads(CAPTURES.read_text(encoding="utf-8"))
     framing = json.loads(FRAMING.read_text(encoding="utf-8"))
     stdin = "".join(json.dumps(c, separators=(",", ":")) + "\n" for c in cases)

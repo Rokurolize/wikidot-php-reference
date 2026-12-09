@@ -35,18 +35,7 @@ RENDER_CASES = [
         'ak052_freelink_collapsible',
         '[[[page]]][[collapsible]][[/collapsible]]',
         (
-            '<a class="newpage" href="/page">page</a>'
-            '<div class="collapsible-block">'
-            '<div class="collapsible-block-folded">'
-            '<a class="collapsible-block-link" href="javascript:;">+&nbsp;show&nbsp;block</a>'
-            '</div>'
-            '<div class="collapsible-block-unfolded" style="display:none">'
-            '<div class="collapsible-block-unfolded-link">'
-            '<a class="collapsible-block-link" href="javascript:;">–&nbsp;hide&nbsp;block</a>'
-            '</div>'
-            '<div class="collapsible-block-content"></div>'
-            '</div>'
-            '</div>'
+            '<a class="newpage" href="/page">page</a>\n<div class="collapsible-block">\n<div class="collapsible-block-folded"><a class="collapsible-block-link" href="javascript:;">+&nbsp;show&nbsp;block</a></div>\n<div class="collapsible-block-unfolded" style="display:none">\n<div class="collapsible-block-unfolded-link"><a class="collapsible-block-link" href="javascript:;">–&nbsp;hide&nbsp;block</a></div>\n<div class="collapsible-block-content"></div>\n</div>\n</div>'
         ),
     ),
     (
@@ -58,7 +47,7 @@ RENDER_CASES = [
     (
         'ak066_anchor_dashes_trailing_space',
         '[[a]] \n---- \n[[/a]]',
-        '<p><a href=""><br />\n&#8212;&#8212;<br />\n</a></p>',
+        '<p><a href=""><br />\n&#8212;&#8212;<br /></a></p>',
     ),
     (
         'ak066_anchor_horiz_control',
@@ -70,21 +59,7 @@ RENDER_CASES = [
         'ak038_tabview_failed_tab_lead',
         '[[tabview]]\n[[tab ]] x [[/tab]][[tab G]] g [[/tab]]\n[[/tabview]]',
         (
-            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>'
-            '<div id="wiki-tabview-0" class="yui-navset">'
-            '<ul class="yui-nav">'
-            '<li class="selected"><a href="javascript:;"><em>G</em></a></li>'
-            '</ul>'
-            '<div class="yui-content">[[tab ]] x [[/tab]]'
-            '<div id="wiki-tab-0-0"><p>g</p>\n\n</div>'
-            '</div>'
-            '</div>'
-            '<script type="text/javascript">\n'
-            'OZONE.dom.onDomReady(function(){\n'
-            '\tvar tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n'
-            '\t\t}, "dummy-ondomready-block");\n'
-            '\t\n'
-            '</script>'
+            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>\n<div id="wiki-tabview-0" class="yui-navset">\n<ul class="yui-nav">\n<li class="selected"><a href="javascript:;"><em>G</em></a></li>\n</ul>\n<div class="yui-content">[[tab ]] x [[/tab]]\n<div id="wiki-tab-0-0">\n<p>g</p>\n</div>\n</div>\n</div>\n<script type="text/javascript">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n                }, "dummy-ondomready-block");\n        \n//]]>\n</script>'
         ),
     ),
     # ak-071: Inline empty [[ul]][[/ul]] preserves trailing ]] and splits <p>
@@ -107,12 +82,12 @@ RENDER_CASES = [
     (
         'ak001_divwrap_control',
         '[[div class="case-ak-001"]]\n+ \n _\n[[/div]]',
-        '<div class="case-ak-001"><p><br />\n</p>\n\n</div>',
+        '<div class="case-ak-001">\n<p><br /></p>\n</div>',
     ),
     (
         'ak009_divwrap_control',
         '[[div class="case-ak-009"]]\n-----\n _\n _\n[[/div]]',
-        '<div class="case-ak-009"><hr />\n<p><br />\n<br />\n</p>\n\n</div>',
+        '<div class="case-ak-009">\n<hr />\n<p><br />\n<br /></p>\n</div>',
     ),
 ]
 

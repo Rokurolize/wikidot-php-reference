@@ -51,17 +51,7 @@ CASES = [
         'gallery_local_basic',
         '[[gallery]]\n: a.jpg c\n[[/gallery]]',
         (
-            '<div class="gallery-box" id="gallery-box-0">'
-            '<div class="gallery-item thumbnail"><table><tr><td>'
-            '<a href="/local--files//a.jpg" class="with-lb">'
-            '<img src="/local--resized-images//a.jpg/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail"/>'
-            '</a></td></tr></table></div></div>'
-            '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n'
-            '<script type="text/javascript">\n\n'
-            'jQuery(function(){\n'
-            "jQuery('#gallery-box-0 a.with-lb').lightBox();    \n"
-            '});         \n'
-            '</script>'
+            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item thumbnail">\n<table>\n<tr>\n<td><a href="/local--files//a.jpg" class="with-lb"><img src="/local--resized-images//a.jpg/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
         ),
     ),
     (
@@ -75,100 +65,28 @@ CASES = [
             '[[/gallery]]'
         ),
         (
-            '<div class="gallery-box" id="gallery-box-0">'
-            '<div class="gallery-item medium"><table><tr><td>'
-            '<a href="https://example.com/1.png" target="_blank">'
-            '<img src="https://example.com/1.png" alt="one" class="gallery-image-size-medium"/>'
-            '</a></td></tr></table></div>'
-            '<div class="gallery-item medium"><table><tr><td>'
-            '<a href="https://example.com/2.png" class="with-lb">'
-            '<img src="https://example.com/2.png" alt="two" class="gallery-image-size-medium"/>'
-            '</a></td></tr></table></div>'
-            '<div class="gallery-item medium"><table><tr><td>'
-            '<a href="some-page" class="with-lb">'
-            '<img src="/local--resized-images//a.png/medium.jpg" alt="" class="gallery-image-size-medium"/>'
-            '</a></td></tr></table></div>'
-            '<div class="gallery-item medium"><table><tr><td>'
-            '<a href="https://example.com" target="_blank">'
-            '<img src="/local--resized-images//b.png/medium.jpg" alt="" class="gallery-image-size-medium"/>'
-            '</a></td></tr></table></div>'
-            '</div>'
-            '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n'
-            '<script type="text/javascript">\n\n'
-            'jQuery(function(){\n'
-            "jQuery('#gallery-box-0 a.with-lb').lightBox();    \n"
-            '});         \n'
-            '</script>'
+            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com/1.png" target="_blank"><img src="https://example.com/1.png" alt="one" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com/2.png" class="with-lb"><img src="https://example.com/2.png" alt="two" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="some-page" class="with-lb"><img src="/local--resized-images//a.png/medium.jpg" alt="" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com" target="_blank"><img src="/local--resized-images//b.png/medium.jpg" alt="" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
         ),
     ),
     (
         'gallery_two_boxes_deterministic_ids',
         '[[gallery]]\n: a.png\n[[/gallery]]\n\n[[gallery size="small"]]\n: b.png\n[[/gallery]]',
         (
-            '<div class="gallery-box" id="gallery-box-0">'
-            '<div class="gallery-item thumbnail"><table><tr><td>'
-            '<a href="/local--files//a.png" class="with-lb">'
-            '<img src="/local--resized-images//a.png/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail"/>'
-            '</a></td></tr></table></div></div>'
-            '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n'
-            '<script type="text/javascript">\n\n'
-            'jQuery(function(){\n'
-            "jQuery('#gallery-box-0 a.with-lb').lightBox();    \n"
-            '});         \n'
-            '</script>'
-            '<div class="gallery-box" id="gallery-box-1">'
-            '<div class="gallery-item small"><table><tr><td>'
-            '<a href="/local--files//b.png" class="with-lb">'
-            '<img src="/local--resized-images//b.png/small.jpg" alt="" class="gallery-image-size-small"/>'
-            '</a></td></tr></table></div></div>'
-            '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n'
-            '<script type="text/javascript">\n\n'
-            'jQuery(function(){\n'
-            "jQuery('#gallery-box-1 a.with-lb').lightBox();    \n"
-            '});         \n'
-            '</script>'
+            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item thumbnail">\n<table>\n<tr>\n<td><a href="/local--files//a.png" class="with-lb"><img src="/local--resized-images//a.png/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>\n<div class="gallery-box" id="gallery-box-1">\n<div class="gallery-item small">\n<table>\n<tr>\n<td><a href="/local--files//b.png" class="with-lb"><img src="/local--resized-images//b.png/small.jpg" alt="" class="gallery-image-size-small" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-1 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
         ),
     ),
     (
         'tabview_basic_ondomready',
         '[[tabview]]\n[[tab A]]\n[[/tab]]\n[[/tabview]]',
         (
-            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>'
-            '<div id="wiki-tabview-0" class="yui-navset">'
-            '<ul class="yui-nav"><li class="selected"><a href="javascript:;"><em>A</em></a></li></ul>'
-            '<div class="yui-content"><div id="wiki-tab-0-0"></div></div></div>'
-            '<script type="text/javascript">\n'
-            'OZONE.dom.onDomReady(function(){\n'
-            "\tvar tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n"
-            '\t\t}, "dummy-ondomready-block");\n'
-            '\t\n'
-            '</script>'
+            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>\n<div id="wiki-tabview-0" class="yui-navset">\n<ul class="yui-nav">\n<li class="selected"><a href="javascript:;"><em>A</em></a></li>\n</ul>\n<div class="yui-content">\n<div id="wiki-tab-0-0"></div>\n</div>\n</div>\n<script type="text/javascript">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n                }, "dummy-ondomready-block");\n        \n//]]>\n</script>'
         ),
     ),
     (
         'tabview_two_instances',
         '[[tabview]]\n[[tab A]]\none\n[[/tab]]\n[[/tabview]]\n\n[[tabview]]\n[[tab B]]\ntwo\n[[/tab]]\n[[/tabview]]',
         (
-            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>'
-            '<div id="wiki-tabview-0" class="yui-navset">'
-            '<ul class="yui-nav"><li class="selected"><a href="javascript:;"><em>A</em></a></li></ul>'
-            '<div class="yui-content"><div id="wiki-tab-0-0"><p>one</p>\n\n</div></div></div>'
-            '<script type="text/javascript">\n'
-            'OZONE.dom.onDomReady(function(){\n'
-            "\tvar tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n"
-            '\t\t}, "dummy-ondomready-block");\n'
-            '\t\n'
-            '</script>'
-            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>'
-            '<div id="wiki-tabview-1" class="yui-navset">'
-            '<ul class="yui-nav"><li class="selected"><a href="javascript:;"><em>B</em></a></li></ul>'
-            '<div class="yui-content"><div id="wiki-tab-0-0"><p>two</p>\n\n</div></div></div>'
-            '<script type="text/javascript">\n'
-            'OZONE.dom.onDomReady(function(){\n'
-            "\tvar tabView1 = new YAHOO.widget.TabView('wiki-tabview-1');\n"
-            '\t\t}, "dummy-ondomready-block");\n'
-            '\t\n'
-            '</script>'
+            '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>\n<div id="wiki-tabview-0" class="yui-navset">\n<ul class="yui-nav">\n<li class="selected"><a href="javascript:;"><em>A</em></a></li>\n</ul>\n<div class="yui-content">\n<div id="wiki-tab-0-0">\n<p>one</p>\n</div>\n</div>\n</div>\n<script type="text/javascript">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView(\'wiki-tabview-0\');\n                }, "dummy-ondomready-block");\n        \n//]]>\n</script>\n<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>\n<div id="wiki-tabview-1" class="yui-navset">\n<ul class="yui-nav">\n<li class="selected"><a href="javascript:;"><em>B</em></a></li>\n</ul>\n<div class="yui-content">\n<div id="wiki-tab-0-0">\n<p>two</p>\n</div>\n</div>\n</div>\n<script type="text/javascript">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView1 = new YAHOO.widget.TabView(\'wiki-tabview-1\');\n                }, "dummy-ondomready-block");\n        \n//]]>\n</script>'
         ),
     ),
 ]

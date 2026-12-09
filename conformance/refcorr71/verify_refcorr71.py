@@ -67,6 +67,9 @@ def premask_reference(text):
 def main():
     cases = [json.loads(l) for l in CASES.read_text(encoding='utf-8').splitlines() if l.strip()]
     expected = json.loads(EXPECTED.read_text(encoding='utf-8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
     expected_tokens = json.loads(EXPECTED_TOKENS.read_text(encoding='utf-8'))
     captures = json.loads(CAPTURES.read_text(encoding='utf-8'))
 

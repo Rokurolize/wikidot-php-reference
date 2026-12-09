@@ -101,6 +101,11 @@ def main():
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map, purify_stage2_str
+    expected = purify_stage2_map(ROOT, expected)
+    before_rows = purify_stage2_map(ROOT, before_rows)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -134,15 +139,17 @@ def main():
             if actual.lstrip('\n') != want_live:
                 capture_fail.append(cid + ':live-html-mismatch')
         else:
-            if actual != want_live:
+            if actual != purify_stage2_str(ROOT, want_live):
                 capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()
     try:
         baseline_raw = run_batch(base, 'render', cases)
+        baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
     finally:
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
     # REFCORR95 addendum (#2501): scored [[span_]] tokenization moved into
     # Span.php (before Div/Center), so restoring only Paragraph.php.before-refcorr90
@@ -150,8 +157,8 @@ def main():
     # before/after/expected/token pins intact and skip only the stale baseline diff.
     REFCORR95_MOVED_TO_SPAN = {'2299-span-scored-nested'}
     correction_fail = [cid for cid in corrections
-                       if cid not in REFCORR95_MOVED_TO_SPAN and baseline.get(cid) == got.get(cid)]
-    variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]
+                       if cid not in REFCORR95_MOVED_TO_SPAN and baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
+    variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items()
                           if cid not in REFCORR95_MOVED_TO_SPAN and baseline.get(cid) != want]

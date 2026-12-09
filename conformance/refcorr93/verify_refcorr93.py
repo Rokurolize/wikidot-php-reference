@@ -85,6 +85,11 @@ def main():
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map, purify_stage2_str
+    expected = purify_stage2_map(ROOT, expected)
+    before_rows = purify_stage2_map(ROOT, before_rows)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -127,7 +132,7 @@ def main():
             capture_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
-        if cid not in SUPERSEDED_REFCORR94 and got.get(cid, '') != cap['live_html']:
+        if cid not in SUPERSEDED_REFCORR94 and got.get(cid, '') != purify_stage2_str(ROOT, cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()

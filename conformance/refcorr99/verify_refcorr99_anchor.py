@@ -32,12 +32,12 @@ CASES = [
     (
         'i2626-p07-post-block-three-close',
         '[[div class="prev"]]\nhi\n[[/div]]\n[[div class="case-p07"]]\n[[a href="/1"]]a [[a href="/2"]]b [[a href="/3"]]c[[/a]] d[[/a]] e[[/a]]\n[[/div]]',
-        '<div class="prev"><p>hi</p>\n\n</div><div class="case-p07"><p><a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>\n\n</div>',
+        '<div class="prev">\n<p>hi</p>\n</div>\n<div class="case-p07">\n<p><a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>\n</div>',
     ),
     (
         'i2626-p08-post-block-inner-scored',
         '[[div class="prev"]]\nhi\n[[/div]]\n[[div class="case-p08"]]\n[[a href="/1"]]a [[a_ href="/2"]]b[[/a]] c[[/a]]\n[[/div]]',
-        '<div class="prev"><p>hi</p>\n\n</div><div class="case-p08"><p><a href="/1">a</a> <a href="/2">b</a> c</p>\n\n</div>',
+        '<div class="prev">\n<p>hi</p>\n</div>\n<div class="case-p08">\n<p><a href="/1">a</a> <a href="/2">b</a> c</p>\n</div>',
     ),
     (
         'ctrl-p06-standalone-scored',

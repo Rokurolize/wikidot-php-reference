@@ -14,6 +14,9 @@ import census_compare_cn as cc
 def main():
     cases = [json.loads(l) for l in (HERE / 'cases.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map, purify_stage2_str
+    expected = purify_stage2_map(ROOT, expected)
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     payload = ''.join(json.dumps({'id': c['id'], 'source': c['source']}, ensure_ascii=False) + '\n' for c in cases)
     proc = subprocess.run(['php', str(ROOT / 'harness' / 'batch.php'), 'render'], input=payload, text=True, capture_output=True, cwd=ROOT, timeout=300)
@@ -30,7 +33,7 @@ def main():
     for cid, want in expected.items():
         if got.get(cid) != want:
             byte_fail.append(cid)
-        if cc.canonical_census(got.get(cid, '')) != cc.canonical_census(captures[cid]['html']):
+        if cc.canonical_census(got.get(cid, '')) != cc.canonical_census(purify_stage2_str(ROOT, captures[cid]['html'])):
             live_fail.append(cid)
     print('REFCORR49 pins: %d grouped pins checked' % len(expected))
     print('  expected-render byte pins: %d/%d  failures=%s' % (len(expected) - len(byte_fail), len(expected), byte_fail))

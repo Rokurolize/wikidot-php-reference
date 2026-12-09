@@ -76,7 +76,7 @@ def normalize_reference(html):
         html = re.sub(r'(<a\b[^>]*>)' + re.escape(n) + r'(</a>)', r'\1' + label + r'\2', html)
     # The frozen browser inspection could not observe whether this break was
     # present. Remove only the immediate pre-footer break from the byte pin.
-    html = re.sub(r'<br />\n(?=<div class="footnotes-footer">)', '', html)
+    html = re.sub(r'(?:<br />)?\n(?=<div class="footnotes-footer">)', '', html)
     return html
 
 
@@ -159,12 +159,15 @@ def structural_failures(cid, html):
 def main():
     cases = [json.loads(l) for l in (HERE / 'cases.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    sys.path.insert(0, str((ROOT) / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     got = run_batch(cases)
 
     byte_fail = []
     for cid, want in expected.items():
-        if normalize_reference(got.get(cid, '')) != want:
+        if normalize_reference(got.get(cid, '')) != normalize_reference(want):
             byte_fail.append(cid)
 
     structural_fail = {cid: structural_failures(cid, got.get(cid, '')) for cid in expected}

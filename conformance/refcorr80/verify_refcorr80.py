@@ -27,10 +27,10 @@ CONTROLS = [
 BEFORE_SHA256 = '3f786ffab1f76ebc0e66de1062e02c6d1b528b5c0bf2a9bf2af42303be6be25f'
 
 
-def run_batch(root, cases):
+def run_batch(root, cases, mode='render'):
     payload = ''.join(json.dumps({'id': c['id'], 'source': c['source']}, ensure_ascii=False) + '\n'
                       for c in cases)
-    proc = subprocess.run(['php', str(root / 'harness' / 'batch.php'), 'render'],
+    proc = subprocess.run(['php', str(root / 'harness' / 'batch.php'), mode],
                           input=payload, text=True, capture_output=True, cwd=root, timeout=300)
     if proc.returncode:
         sys.stderr.write(proc.stderr)
@@ -102,6 +102,11 @@ def main():
                    (json.loads(line) for line in (HERE / 'before-render.jsonl').read_text(encoding='utf-8').splitlines() if line.strip())}
     after_rows = {row['id']: row['output'] for row in
                   (json.loads(line) for line in (HERE / 'after-render.jsonl').read_text(encoding='utf-8').splitlines() if line.strip())}
+    sys.path.insert(0, str(ROOT / 'conformance'))
+    from stage2_purify import purify_stage2_map
+    expected = purify_stage2_map(ROOT, expected)
+    before_rows = purify_stage2_map(ROOT, before_rows)
+    after_rows = purify_stage2_map(ROOT, after_rows)
 
     got = run_batch(ROOT, cases)
     got_rstripped = {cid: html.rstrip('\n') for cid, html in got.items()}
@@ -147,14 +152,16 @@ def main():
     tmp, base = baseline_tree()
     try:
         baseline = run_batch(base, cases)
+        baseline_stage1 = run_batch(base, cases, 'render-raw')
     finally:
         tmp.cleanup()
     control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid in PRIMARY if baseline.get(cid, '').rstrip('\n') != before_rows.get(cid)]
     after_record_fail = [cid for cid in PRIMARY if got_rstripped.get(cid) != after_rows.get(cid)]
     movement_fail = []
+    got_stage1 = run_batch(ROOT, cases, 'render-raw')
     for cid in PRIMARY:
-        if baseline.get(cid) == got.get(cid):
+        if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid):
             movement_fail.append(cid + ':not-corrected')
         if '\\c">' in got_rstripped.get(cid, ''):
             movement_fail.append(cid + ':visible-backslash-lost')

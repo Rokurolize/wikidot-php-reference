@@ -46,12 +46,12 @@ CASES = [
     (
         'ak_003_div_wrapped',
         '[[div class="case-ak-003"]]\n[[ul]][[li]]a[[/li]][[/ul]]\n\n[[ol]][[li]]b[[/li]][[/ol]]\n[[/div]]',
-        '<div class="case-ak-003"><ul>\n<li>a</li>\n</ul>\n<br />\n<ol>\n<li>b</li>\n</ol></div>',
+        '<div class="case-ak-003">\n<ul>\n<li>a</li>\n</ul>\n<br />\n<ol>\n<li>b</li>\n</ol>\n</div>',
     ),
     (
         'ak_003_standalone',
         '[[ul]][[li]]a[[/li]][[/ul]]\n\n[[ol]][[li]]b[[/li]][[/ol]]',
-        '<ul>\n<li>a</li>\n</ul>\n<br />\n<ol>\n<li>b</li>\n</ol><br />',
+        '<ul>\n<li>a</li>\n</ul>\n<br />\n<ol>\n<li>b</li>\n</ol>\n<br />',
     ),
     # ak-004: native bullet followed by explicit [[ul]]
     (
@@ -68,12 +68,12 @@ CASES = [
     (
         'ak_008_div_wrapped',
         '[[div class="case-ak-008"]]\n[[ol]][[li]]a\n[[ol]][[li]]b[[/li]][[/ol]]\nc[[/li]][[/ol]]\n[[/div]]',
-        '<div class="case-ak-008"><ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\nc</li>\n</ol></div>',
+        '<div class="case-ak-008">\n<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\nc</li>\n</ol>\n</div>',
     ),
     (
         'ak_008_standalone',
         '[[ol]][[li]]a\n[[ol]][[li]]b[[/li]][[/ol]]\nc[[/li]][[/ol]]',
-        '<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\nc</li>\n</ol><br />',
+        '<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\nc</li>\n</ol>\n<br />',
     ),
     # ak-002: blockquote anchor wrapping explicit list
     (
@@ -90,12 +90,12 @@ CASES = [
     (
         'ctrl_single_nl_adjacent_lists',
         '[[ul]][[li]]a[[/li]][[/ul]]\n[[ol]][[li]]b[[/li]][[/ol]]',
-        '<ul>\n<li>a</li>\n</ul><ol>\n<li>b</li>\n</ol><br />',
+        '<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\n<br />',
     ),
     (
         'ctrl_nested_explist_at_li_end',
         '[[ol]][[li]]a\n[[ol]][[li]]b[[/li]][[/ol]][[/li]][[/ol]]',
-        '<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\n</li>\n</ol><br />',
+        '<ol>\n<li>a<br />\n<ol>\n<li>b</li>\n</ol>\n</li>\n</ol>\n<br />',
     ),
 ]
 

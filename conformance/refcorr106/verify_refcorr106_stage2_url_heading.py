@@ -91,7 +91,7 @@ CASES = [
     (
         'c06_ctrl_wellformed_explicit_ul',
         '[[ul]]\n[[li]]a[[/li]]\n[[/ul]]',
-        '<ul>\n<li>a</li>\n</ul><br />',
+        '<ul>\n<li>a</li>\n</ul>\n<br />',
     ),
     # Audited / deferred sub-cluster guards (0 fail-flips, 0 Tier 4 violations)
     (
@@ -102,7 +102,7 @@ CASES = [
     (
         'c08_guard_cluster8_empty_heading',
         'before\n+ \nafter',
-        '<p>before</p>\n\n<p>after</p>',
+        '<p>before</p>\n<p>after</p>',
     ),
     (
         'c09_guard_raw_vs_comment',

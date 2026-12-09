@@ -94,7 +94,7 @@ RENDER_CASES = [
     (
         's03b_tt_between_paras',
         'before\n\n{{}}\n\nafter',
-        '<p>before</p>\n\n<p>after</p>',
+        '<p>before</p>\n<p>after</p>',
     ),
     (
         's03b_tt_inline_control',
@@ -109,7 +109,7 @@ RENDER_CASES = [
     (
         's03b_raw_empty_control',
         '@@@@',
-        '<p></p>',
+        '',
     ),
 ]
 

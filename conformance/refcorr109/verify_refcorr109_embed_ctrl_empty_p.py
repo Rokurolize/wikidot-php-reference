@@ -47,7 +47,7 @@ RENDER_CASES = [
     (
         'ak-019_ctrl_empty_raw_preserved',
         '@@@@',
-        '<p></p>',
+        '',
     ),
     # ak-026: valueless playsinline on <iframe> renders playsinline=""
     (
@@ -95,12 +95,12 @@ RENDER_CASES = [
     (
         'ak-077_div_ff_attr_dropped',
         '[[div \x0cclass="a"]]\nx\n[[/div]]',
-        '<div><p>x</p>\n\n</div>',
+        '<div>\n<p>x</p>\n</div>',
     ),
     (
         'ak-077_ctrl_div_normal_attr',
         '[[div class="a"]]\nx\n[[/div]]',
-        '<div class="a"><p>x</p>\n\n</div>',
+        '<div class="a">\n<p>x</p>\n</div>',
     ),
     # ak-078, ak-079, ak-084: discarded C0 controls stripped inside raw spans
     (

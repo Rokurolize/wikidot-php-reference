@@ -43,7 +43,7 @@ CASES = [
     (
         '2184-single-run',
         '[[ul]]\nonly\n[[/ul]]',
-        '<ul>\n<li style="list-style: none">only</li>\n</ul><br />',
+        '<ul>\n<li style="list-style: none">only</li>\n</ul>\n<br />',
     ),
     # #2190 Image link leading-whitespace boundary + controls
     (

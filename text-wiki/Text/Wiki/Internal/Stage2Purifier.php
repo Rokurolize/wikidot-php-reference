@@ -19,34 +19,10 @@ class Text_Wiki_Internal_Stage2Purifier
      */
     public static function needsStage2Purify($output, array $stage1Signals = array(), $requiresPurify = false)
     {
-        $sawTableadvFoster = !empty($stage1Signals['sawTableadvFoster']);
-        $sawBareInlineBeforeDiv = !empty($stage1Signals['sawBareInlineBeforeDiv']);
-        $sawFootnoteBlock = !empty($stage1Signals['sawFootnoteBlock']);
-
-        // REFCORR30: live passes every rendered fragment through
-        // WikiTransformation::purifyHtml. The reference models the common
-        // whitespace consequences in Tighten, but some render-time surfaces
-        // still need the real repair pass: whitespace inside a TOC title
-        // (generated from an attribute after Tighten has run), any span
-        // scope left open across a paragraph boundary, a collapsible
-        // caught in a centered or list-item boundary, a blockquote caught in
-        // a div/alignment crossing, an empty quote shell left after vanished
-        // content, or bare inline text directly joining a Div-rule block.
-        // Apply the existing tidy-backed purifier only when one of those
-        // unrepaired shapes is present, so other well-formed documents keep
-        // their established frame.
-        return $sawTableadvFoster
-            || $sawBareInlineBeforeDiv
-            || $sawFootnoteBlock
-            || $requiresPurify
-            || self::outputHasUnknownModuleError($output)
-            || self::outputHasEmptyInlineElement($output)
-            || self::outputHasEmptyBlockquote($output)
-            || self::outputHasAnchorModuleContinuation($output)
-            || self::outputHasUnpurifiedTocTitleWhitespace($output)
-            || (strpos($output, '<li style="list-style: none">') !== false
-                && preg_match('/<li style="list-style: none">[^<]*<p>/', $output) === 1)
-            || self::outputHasHtmlStructuralAnomaly($output);
+        // Live Wikidot passes every rendered fragment through
+        // WikiTransformation::purifyHtml (libtidy). Run Stage 2
+        // unconditionally (uncond_prewrap_only profile).
+        return true;
     }
 
     /**
@@ -120,9 +96,26 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             );
         }
 
+        // Preserve empty <span style="white-space: pre-wrap;"></span> emitted
+        // by Raw (REFCORR96/99): live Wikidot's older libtidy retains it,
+        // whereas stock libtidy.so.58 prunes empty inline spans.
+        $codeForTidy = $code;
+        $emptyToken = null;
+        if (strpos($codeForTidy, '<span style="white-space: pre-wrap;"></span>') !== false) {
+            $emptyToken = "\xEE\x80\x81";
+            while (strpos($codeForTidy, $emptyToken) !== false) {
+                $emptyToken .= "\xEE\x80\x81";
+            }
+            $codeForTidy = str_replace(
+                '<span style="white-space: pre-wrap;"></span>',
+                '<span style="white-space: pre-wrap;">' . $emptyToken . '</span>',
+                $codeForTidy
+            );
+        }
+
         $head = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
         $tail = ' </body><!--wrapdelimiter--></html>';
-        $wrapped = $head . $code . $tail;
+        $wrapped = $head . $codeForTidy . $tail;
         $len = strlen($wrapped);
 
         $doc = null;
@@ -200,6 +193,9 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             $out = preg_replace_callback('/<iframe\b[^>]*>/i', function ($m) {
                 return str_replace('playsinline="playsinline"', 'playsinline=""', $m[0]);
             }, $out);
+        }
+        if ($emptyToken !== null) {
+            $out = str_replace($emptyToken, '', $out);
         }
         return $out;
     }
