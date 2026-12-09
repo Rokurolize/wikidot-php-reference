@@ -18,6 +18,9 @@ the pin; controls pin current behaviour that must not move:
 - absorbed shield: ``[[UL]]A[[ul]]B[[/ul]]`` keeps ``[[UL]]A`` literal
   before the inner lowercase list (s129), instead of wrapping it as an
   outer none-item.
+- shielded lower: ``[[ul]]A[[UL]]B[[/ul]]`` — the uppercase opener absorbs
+  the closer and, having no item, degrades away entirely (s129 synthetic
+  degrade, folded in from the upper-degrade fix): ``[[ul]]AB<br />``.
 - cross-type closer: already norm-equal; pinned here as a control.
 """
 import json
@@ -33,6 +36,7 @@ CASES = {
     "upperalone-no-item": "[[UL]]A",
     "upperli-eof-trailing-br": "[[UL]][[li]]a[[/li]]",
     "absorbed-upper-shield": "[[UL]]A[[ul]]B[[/ul]]",
+    "shielded-lower": "[[ul]]A[[UL]]B[[/ul]]",
     # Controls (must not move).
     "ctrl-two-items": "[[ul]][[li]]a[[/li]][[li]]b[[/li]][[/ul]]",
     "ctrl-upper-live": "[[UL]]\n[[LI]]A[[/LI]]\n[[LI]]B[[/LI]]\n[[/UL]]\n\nAFTER",
@@ -49,6 +53,7 @@ EXPECTED = {
     # inner list token, but the Paragraph rule inserts one "\n" between the
     # loose literal text and the block (same whitespace class as #155).
     "absorbed-upper-shield": '[[UL]]A\n<ul>\n<li style="list-style: none">B</li>\n</ul>\n<br />',
+    "shielded-lower": "[[ul]]AB<br />",
     "ctrl-two-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<br />",
     "ctrl-upper-live": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER",
     "ctrl-uc-absorbed": "<ul>\n<li>a<br />",
@@ -88,7 +93,7 @@ def main() -> int:
             print("FAIL:", msg, file=sys.stderr)
         return 1
 
-    print(f"PASS: slim/s129 divergences verified {len(EXPECTED)}/{len(EXPECTED)} cases (4 divergence + 5 controls).")
+    print(f"PASS: slim/s129 divergences verified {len(EXPECTED)}/{len(EXPECTED)} cases (5 divergence + 5 controls).")
     return 0
 
 
