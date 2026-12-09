@@ -194,8 +194,11 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // tokenized block boundaries (such as Blockquote/Anchor tokens), so
         // `> [[span_]]quote[[/span]]\n\n: term : def` keeps the `\n\n` after
         // the blockquote end token intact. Also preserve the trailing line
-        // break when the scored span ends a Deflist (`: ...`) or native List
-        // (`* ` / `# `) line so subsequent line-framed block rules still match.
+        // break when the scored span ends a Deflist (`: ...`) line so
+        // subsequent Deflist lines still match (REFCORR114 / refcorr108::ak-016
+        // proves native List `* ` / `# ` lines do NOT preserve the trailing
+        // line break — scored `[[span_]]` joins the following line into the
+        // same `<li>`).
         $pattern = '/([ \t\r\n]*)\[\[span_((?:\s[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s[^\]]*)?\]\]).)*?)\[\[\/span\]\]([ \t\r\n]*)/is';
         do {
             $oldSource = $this->wiki->source;
@@ -229,6 +232,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // `[[/span]]` before the line break, live preserves the line break
         // (and paragraph/list terminator) rather than collapsing it.
         $trailHasLeadSpace = (strlen($trailRaw) > 0 && ($trailRaw[0] === ' ' || $trailRaw[0] === "\t"));
+        $afterOffset = $fullOffset + strlen($full);
+        $listLineBoundary = ($afterOffset === strlen($source)
+            || $source[$afterOffset] === $this->wiki->delim);
         $onLineFramedBlock = false;
         if (!$this->earlyRunHasBreak($leadRaw)) {
             $lineStart = ($fullOffset > 0)
@@ -238,8 +244,14 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 ? substr($source, 0, $fullOffset)
                 : substr($source, $lineStart + 1, $fullOffset - $lineStart - 1);
             $lineBeforeSpan = $linePrefix . $leadRaw;
+            // REFCORR114 (refcorr108::ak-016): preserve trailing newline on
+            // Deflist (`: `) lines always, and on native List (`* ` / `# `)
+            // lines at EOF or immediately before an already-tokenized block
+            // boundary (e.g. `> # [[span_]]x[[/span]]` / ak-036). When another
+            // text line follows, live Wikidot consumes the trailing newline
+            // after `[[span_]]` and joins it into the `<li>`.
             $onLineFramedBlock = (strpos($lineBeforeSpan, ': ') === 0
-                || preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1);
+                || ($listLineBoundary && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
         $trail = (!$trailHasLeadSpace && !$onLineFramedBlock && $this->earlyRunHasBreak($trailRaw))
             ? '' : $trailRaw;
