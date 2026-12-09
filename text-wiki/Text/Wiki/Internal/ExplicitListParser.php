@@ -344,7 +344,14 @@ class Text_Wiki_Internal_ExplicitListParser
                 && $this->isTok($abm[2], 'Blockquote', 'start') && $this->isTok($abm[4], 'Anchor', 'start')
                 && $this->isTok($aam[2], 'Anchor', 'end') && $this->isTok($aam[4], 'Blockquote', 'end')) {
                 $this->wiki->tokens[$endKey][1]['trail'] = "\n";
-                $source = substr($source, 0, ($sPos - 1) - strlen($abm[3]))
+                // REFCORR119: the anchor-start placeholder does not
+                // necessarily end at $sPos - 1 (PCRE `$` also matches
+                // just before one trailing newline), so locate it
+                // instead of subtracting its length.
+                $head = substr($source, 0, $sPos - 1);
+                $anchorAt = strrpos($head, $abm[3]);
+                if ($anchorAt === false) { $anchorAt = ($sPos - 1) - strlen($abm[3]); }
+                $source = substr($source, 0, $anchorAt)
                     . $this->wiki->addToken('Paragraph', array('type' => 'start'))
                     . $abm[3] . "\n" . substr($source, $sPos, $afterEnd - $sPos) . $aam[1]
                     . $this->wiki->addToken('Paragraph', array('type' => 'end'))

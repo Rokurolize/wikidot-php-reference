@@ -1,0 +1,5 @@
+{"id": "leak-minimal", "source": "> [[a]]\n> \n> [[ul]]\n> [[/ul]]\n> [[/a]]", "output": "<blockquote>71956284"}
+{"id": "corpus-quote-row-anchor", "source": "> [[a href=\"#x\"]]\n> \n> [[ul]]\n> [[li]]x[[/li]]\n> [[/ul]]\n> [[/a]]", "output": "<blockquote>911175682104"}
+{"id": "ak002-shape", "source": "> [[a href=\"#x\"]]\n> [[ul]]\n> [[li]]i[[/li]]\n> [[/ul]]\n> [[/a]]", "output": "<blockquote>\n<p><a href=\"#x\"><br /></a></p>\n<ul>\n<li>i</li>\n</ul>\n</blockquote>"}
+{"id": "plain-blockquote-list", "source": "> quote\n> [[ul]]\n> [[li]]i[[/li]]\n> [[/ul]]", "output": "<blockquote>quote<br />\n<ul>\n<li>i</li>\n</ul>\n<br /></blockquote>"}
+{"id": "plain-bold", "source": "Hello **bold** world.", "output": "<p>Hello <strong>bold</strong> world.</p>"}

@@ -1,0 +1,5 @@
+{"id": "leak-minimal", "source": "> [[a]]\n> \n> [[ul]]\n> [[/ul]]\n> [[/a]]", "kind": "correction"}
+{"id": "corpus-quote-row-anchor", "source": "> [[a href=\"#x\"]]\n> \n> [[ul]]\n> [[li]]x[[/li]]\n> [[/ul]]\n> [[/a]]", "kind": "correction"}
+{"id": "ak002-shape", "source": "> [[a href=\"#x\"]]\n> [[ul]]\n> [[li]]i[[/li]]\n> [[/ul]]\n> [[/a]]", "kind": "control"}
+{"id": "plain-blockquote-list", "source": "> quote\n> [[ul]]\n> [[li]]i[[/li]]\n> [[/ul]]", "kind": "control"}
+{"id": "plain-bold", "source": "Hello **bold** world.", "kind": "control"}
