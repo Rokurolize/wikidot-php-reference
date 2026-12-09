@@ -8,6 +8,11 @@ Grounded in cached offline live Wikidot captures (zero live HTTP requests):
     r2/live-batch::r2-28-gal-items-star-local-ext, gallery/captures::p03..p18
     (gallery-box-<id>, class="with-lb" iff no target="_blank",
     class="gallery-image-size-<size>", and lightbox-jquery.js init script).
+  - REFCORR106b supersedes the gallery script separator pins below: the
+    space after the lightbox loader </script> was libtidy.so.58 output,
+    never live bytes (6 bank gallery captures, live always unspaced).
+    Frozen capture evidence in this round is untouched; only the expected
+    strings are reconciled, as in the #155 Stage2 reconciliation.
   - [[tabview]]: blindspot-h10-live::blk-tabview-empty-tab,
     blindspot-d9-live::tab-class-attr, ad6_27_math_block_p02748
     (no element-beta-min.js; OZONE.dom.onDomReady(..., "dummy-ondomready-block")).
@@ -51,7 +56,7 @@ CASES = [
         'gallery_local_basic',
         '[[gallery]]\n: a.jpg c\n[[/gallery]]',
         (
-            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item thumbnail">\n<table>\n<tr>\n<td><a href="/local--files//a.jpg" class="with-lb"><img src="/local--resized-images//a.jpg/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
+            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item thumbnail">\n<table>\n<tr>\n<td><a href="/local--files//a.jpg" class="with-lb"><img src="/local--resized-images//a.jpg/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
         ),
     ),
     (
@@ -65,14 +70,14 @@ CASES = [
             '[[/gallery]]'
         ),
         (
-            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com/1.png" target="_blank"><img src="https://example.com/1.png" alt="one" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com/2.png" class="with-lb"><img src="https://example.com/2.png" alt="two" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="some-page" class="with-lb"><img src="/local--resized-images//a.png/medium.jpg" alt="" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com" target="_blank"><img src="/local--resized-images//b.png/medium.jpg" alt="" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
+            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com/1.png" target="_blank"><img src="https://example.com/1.png" alt="one" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com/2.png" class="with-lb"><img src="https://example.com/2.png" alt="two" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="some-page" class="with-lb"><img src="/local--resized-images//a.png/medium.jpg" alt="" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n<div class="gallery-item medium">\n<table>\n<tr>\n<td><a href="https://example.com" target="_blank"><img src="/local--resized-images//b.png/medium.jpg" alt="" class="gallery-image-size-medium" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
         ),
     ),
     (
         'gallery_two_boxes_deterministic_ids',
         '[[gallery]]\n: a.png\n[[/gallery]]\n\n[[gallery size="small"]]\n: b.png\n[[/gallery]]',
         (
-            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item thumbnail">\n<table>\n<tr>\n<td><a href="/local--files//a.png" class="with-lb"><img src="/local--resized-images//a.png/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>\n<div class="gallery-box" id="gallery-box-1">\n<div class="gallery-item small">\n<table>\n<tr>\n<td><a href="/local--files//b.png" class="with-lb"><img src="/local--resized-images//b.png/small.jpg" alt="" class="gallery-image-size-small" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script> \n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-1 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
+            '<div class="gallery-box" id="gallery-box-0">\n<div class="gallery-item thumbnail">\n<table>\n<tr>\n<td><a href="/local--files//a.png" class="with-lb"><img src="/local--resized-images//a.png/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-0 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>\n<div class="gallery-box" id="gallery-box-1">\n<div class="gallery-item small">\n<table>\n<tr>\n<td><a href="/local--files//b.png" class="with-lb"><img src="/local--resized-images//b.png/small.jpg" alt="" class="gallery-image-size-small" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n<script type="text/javascript">\n//<![CDATA[\n\n\njQuery(function(){\njQuery(\'#gallery-box-1 a.with-lb\').lightBox();    \n});         \n//]]>\n</script>'
         ),
     ),
     (

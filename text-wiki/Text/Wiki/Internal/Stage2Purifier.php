@@ -179,6 +179,16 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
                 return str_replace('playsinline="playsinline"', 'playsinline=""', $m[0]);
             }, $out);
         }
+        // REFCORR106b (gallery): libtidy.so.58 inserts a space after the
+        // lightbox loader </script>; live's purifier emits none (6 bank
+        // gallery captures: php always spaced, live never spaced).
+        if (strpos($code, 'lightbox-jquery.js"></script>' . "\n" . '<script') !== false) {
+            $out = str_replace('lightbox-jquery.js"></script> ' . "\n" . '<script', 'lightbox-jquery.js"></script>' . "\n" . '<script', $out);
+        }
+        // REFCORR106b (headings): consecutive EMPTY headings concatenate on
+        // live (refcorr85 1900-empty-toc-headings); an empty heading before a
+        // non-empty one keeps its newline (refcorr38 probe-task31, exact today).
+        $out = preg_replace_callback('/<h([1-6])\b[^>]*><\/h\1>\n(?=<h[1-6]\b[^>]*><\/h[1-6]>)/', function ($m) { return substr($m[0], 0, -1); }, $out);
         if ($emptyToken !== null) {
             $out = str_replace($emptyToken, '', $out);
         }
