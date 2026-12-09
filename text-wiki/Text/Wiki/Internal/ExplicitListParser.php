@@ -851,6 +851,13 @@ $2$3[[/li]]
         }
 
         $restoredBody = $this->restorePlaceholders($trimmedBody, $nestedMap, $nativeMap);
+        // Port of 54fa9c031c94 (#2184): a no-[[li]] body with two or more
+        // blank-separated runs ends on live with the list terminator newline
+        // before the root <br /> (`</ul>\n<br />`). REFCORR87's Paragraph-only
+        // correction dropped that byte for the two-run shape; the frozen root
+        // capture ftml-c-root-explicit-20261208a-plainul-two-paragraph-root
+        // (revision id 1548868322) carries it.
+        $noLiMultiRun = count(preg_split('/\n[ \t]*\n/', $restoredBody)) > 1;
         $noneStart = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_start'));
         $noneEnd = $this->wiki->addToken($this->rule, array('type' => 'explicit_none_item_end'));
 
@@ -863,7 +870,7 @@ $2$3[[/li]]
         $endTok = $this->wiki->addToken($this->rule, array(
             'type'      => 'explicit_list_end',
             'list_type' => $tag,
-            'trail'     => '',
+            'trail'     => $noLiMultiRun ? "\n" : '',
             'scored'    => $scored,
         ));
         $endKey = Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $this->wiki->delim);

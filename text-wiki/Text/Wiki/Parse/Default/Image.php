@@ -205,6 +205,15 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // link values containing "://" with leading whitespace (space,
             // tab, CR/LF) are still rejected by the anchored $this->url check
             // immediately below.
+            // Port of 54fa9c031c94 (#2190): the frozen #2190 page measures only
+            // the U+0020 byte. Tab/VT/FF/CR/LF-leading values were not
+            // re-measured, and the snapshot-109 tree rejected them, so keep
+            // that pre-existing boundary instead of widening acceptance for
+            // unmeasured bytes.
+            if (isset($options['attr']['link']) && $options['attr']['link'] !== ''
+                && strpos("\t\v\f\r\n", $options['attr']['link'][0]) !== false) {
+                return $matches[0];
+            }
 
             // check the scheme case of external link
             if (array_key_exists('link', $options['attr'])) {

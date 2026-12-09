@@ -84,7 +84,16 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    # Port of 54fa9c031c94 (#2184): snapshot-110's expected.json/captures.json/after-render.jsonl
+    # omitted the terminator newline before <br /> on the two-run no-[[li]] explicit list.
+    # Keep historical snapshot-110 files untouched as provenance and verify current output
+    # against the frozen root capture (ftml-c-root-two-captures.json, html_sha256 1b2fc2d3...).
+    SUPERSEDED_54FA9C03 = {
+        '2184-ul-noli-two-runs': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul>\n<br />',
+        'variation-ol-noli-two-runs': '<ol>\n<li style="list-style: none">firstsecond</li>\n</ol>\n<br />',
+    }
+    byte_fail = [cid for cid, want in expected.items()
+                 if got.get(cid) != SUPERSEDED_54FA9C03.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -100,7 +109,7 @@ def main():
             capture_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
-        if got.get(cid) != cap['live_html']:
+        if got.get(cid) != SUPERSEDED_54FA9C03.get(cid, cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()
@@ -114,7 +123,8 @@ def main():
     variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
+    after_record_fail = [cid for cid, want in after_rows.items()
+                         if got.get(cid) != SUPERSEDED_54FA9C03.get(cid, want)]
 
     mechanism_fail = []
     # Mathinline suppression token check
