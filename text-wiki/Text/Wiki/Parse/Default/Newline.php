@@ -843,14 +843,17 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
 
     private function _blockSkipList()
     {
-        static $skip = null;
-        if ($skip === null) {
-            $this->wiki->loadParseObj('Paragraph');
-            $skip = array();
-            if (isset($this->wiki->parseObj['Paragraph'])
-                && is_object($this->wiki->parseObj['Paragraph'])) {
-                $skip = $this->wiki->parseObj['Paragraph']->getConf('skip', array());
-            }
+        // L1e: this was a function-static cache, so the first Text_Wiki
+        // instance in a process dictated the result for every later
+        // instance with a different Paragraph 'skip' conf (proven by
+        // conformance/l1e-untested-surfaces/blockskiplist_driver.php).
+        // loadParseObj early-returns once loaded, so resolving per call
+        // is cheap and always reflects this instance's conf.
+        $this->wiki->loadParseObj('Paragraph');
+        $skip = array();
+        if (isset($this->wiki->parseObj['Paragraph'])
+            && is_object($this->wiki->parseObj['Paragraph'])) {
+            $skip = $this->wiki->parseObj['Paragraph']->getConf('skip', array());
         }
         return $skip;
     }

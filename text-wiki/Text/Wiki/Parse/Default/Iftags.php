@@ -209,9 +209,9 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
 
     function process($matches)
     {
-    	$page = $this->wiki->vars['page'];
+    	$page = $this->wiki->vars['page'] ?? null;
     	if(!$page){
-    		$pageName = $this->wiki->vars['pageName'];
+    		$pageName = $this->wiki->vars['pageName'] ?? '';
 	    	$site = $GLOBALS['site'];
 	    	$page = DB_PagePeer::instance()->selectByName($site->getSiteId(), $pageName);
     	}

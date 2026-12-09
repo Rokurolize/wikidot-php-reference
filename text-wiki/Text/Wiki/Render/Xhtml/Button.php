@@ -119,7 +119,9 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     	}
     	
     	if(!$text){
-    		$text = $defaultText[$type];
+    		// L1e: 'set-tags' is an allowed type with no $defaultText entry;
+    		// the empty-label path above relies on this falling back to ''.
+    		$text = $defaultText[$type] ?? '';
     	}
 
     	$out = '<a class="'.htmlspecialchars($class, ENT_COMPAT, 'UTF-8').'" ';

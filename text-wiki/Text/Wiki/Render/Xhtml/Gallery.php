@@ -78,7 +78,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     function token($options)
     {
     
-    	$pageName = $this->wiki->vars['pageName'];	
+    	$pageName = $this->wiki->vars['pageName'] ?? '';	
     		
     	$size = $options['size'] ?? null;
     			
@@ -92,7 +92,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
         $galleryId = $this->wiki->vars['gallery_id'];
         $this->wiki->vars['gallery_id']++;
 
-        $sources = $options['sources'];
+        $sources = $options['sources'] ?? null;
       
       	if($sources){
       		
@@ -140,8 +140,8 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 		      	// see if is a flickr image
 		        if (strpos($src, 'flickr:') !== false) {
 		        		preg_match("/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i", $src, $mat2);
-		        		$photoId = $mat2[1];
-		        		$secret = $mat2[2];
+		        		$photoId = $mat2[1] ?? '';
+		        		$secret = $mat2[2] ?? null;
 
 		        		$flickr = FlickrHandler::instance();
 					$photo = $flickr->photos_getInfo($photoId, $secret);
@@ -175,9 +175,9 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 						    				'Sorry, can not load files attached to this page in this mode. ' .
 						    				'You should specify source page for each local image.</div>';	
 						    	}
-		            		$osrc = "/local--files/".$this->wiki->vars['pageName'] .'/'. $src;
+		            		$osrc = "/local--files/".$pageName .'/'. $src;
 		            		$src = "/local--resized-images/".
-								$this->wiki->vars['pageName'].'/'.$src.'/'.$size.'.jpg';	
+								$pageName.'/'.$src.'/'.$size.'.jpg';
 		            }
 		            if($size == "original"){
 		            	$src = $osrc;	
@@ -190,7 +190,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 		        
 		       if (isset($attr['link'])) {
 		       		$link = $attr['link'];
-		       		if($link[0] == '*'){
+		       		if($link !== '' && $link[0] == '*'){
 	        				$link = substr($link, 1);
 	        				$target  = 'target="_blank"';
 	        				$attr['link'] = $link;
