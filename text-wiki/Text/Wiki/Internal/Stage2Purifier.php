@@ -188,7 +188,20 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         $parts = explode('<!--wrapdelimiter-->', $cleaned);
         $out = $parts[1];
         $out = str_replace(array('<body>', '</body>'), '', $out);
-        return trim($out);
+        $out = trim($out);
+        // REFCORR109 (ak-026): libtidy.so.58 expands HTML5 valueless
+        // `playsinline` on <iframe> to `playsinline="playsinline"`, whereas
+        // live Wikidot's older libtidy emits `playsinline=""`.
+        if (stripos($code, '<iframe') !== false
+            && stripos($code, 'playsinline') !== false
+            && strpos($out, 'playsinline="playsinline"') !== false
+            && preg_match('/<iframe\b[^>]*\bplaysinline(?:\s*=\s*(?:""|\'\'))?(?=[\s>])/i', $code) === 1
+            && preg_match('/<iframe\b[^>]*\bplaysinline\s*=\s*(?:"playsinline"|\'playsinline\')/i', $code) !== 1) {
+            $out = preg_replace_callback('/<iframe\b[^>]*>/i', function ($m) {
+                return str_replace('playsinline="playsinline"', 'playsinline=""', $m[0]);
+            }, $out);
+        }
+        return $out;
     }
 
     /**

@@ -162,6 +162,11 @@ class Text_Wiki_Internal_WikidotEntityCodec {
             $table["\u{00A0}"] = '&nbsp;';
         }
         $escaped = strtr($s, $table);
+        // REFCORR109 (ak-078, ak-079, ak-084): live's purifyHtml strips
+        // discarded C0 control bytes (0x01-0x08, 0x0B VT, 0x0C FF, 0x0E-0x1A,
+        // 0x1C-0x1F US) inside raw spans while keeping NUL->space above,
+        // HT/LF/CR, ESC (0x1B), and DEL (0x7F).
+        $escaped = preg_replace('/[\x01-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $escaped);
         if ($angle) {
             // REFCORR99 (#2630): live Wikidot's post-Tidy collapses embedded
             // decoded HT/LF/CR runs inside @<...>@ to a literal ASCII space

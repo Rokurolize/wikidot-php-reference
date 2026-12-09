@@ -89,7 +89,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         $score = isset($matches[2]) ? $matches[2] : '';
         $content = $matches[4];
         $attrText = isset($matches[3]) ? $matches[3] : '';
-        $attr = $this->getAttrs(trim($attrText));
+        $attr = $this->getAttrs(trim($attrText, " \t\n\r\0\x0B"));
 
         // Wikidot's div head keeps only class, id, style, role, type and
         // data-* attributes (case-sensitive names, data-* lowercased). The
