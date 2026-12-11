@@ -1,0 +1,12 @@
+{"id": "i289-live-witness-trailing-scored-row", "output": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n</table>"}
+{"id": "i289-trailing-scored-row-with-attrs", "output": "[[row_ class=&quot;bad&quot;]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table class=\"t1\">\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i289-two-trailing-scored-rows", "output": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]d[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i290-live-witness-cross-row-hcell-pairing", "output": "<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n<th>theta</th>\n</tr>\n</table>"}
+{"id": "i290-cross-row-cell-closer-td", "output": "<table>\n<tr>\n<td>z[[/row]]<br />\n[[row]]<br />\n[[cell_]]eps</td>\n<td>theta</td>\n</tr>\n</table>"}
+{"id": "i290-cross-row-followed-by-valid-row", "output": "<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n</tr>\n<tr>\n<td>after</td>\n</tr>\n</table>"}
+{"id": "i289-i290-combined", "output": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n</tr>\n</table>"}
+{"id": "ctrl-i289-only-scored-row-stays-literal", "output": "<p>[[table]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i289-trailing-plain-text-stays-literal", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\ntail<br />\n[[/table]]</p>"}
+{"id": "ctrl-i289-trailing-valid-row-with-scored-cell-stays-literal", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i290-unclosed-cell-no-closer-stays-literal", "output": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i290-normal-two-row-table", "output": "<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>"}

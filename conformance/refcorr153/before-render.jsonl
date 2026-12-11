@@ -1,0 +1,12 @@
+{"id": "i289-live-witness-trailing-scored-row", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[hcell]]b[[/hcell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i289-trailing-scored-row-with-attrs", "output": "<p>[[table class=&quot;t1&quot;]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row_ class=&quot;bad&quot;]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i289-two-trailing-scored-rows", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]d[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i290-live-witness-cross-row-hcell-pairing", "output": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps[[/hcell]]<br />\n[[hcell]]theta[[/hcell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i290-cross-row-cell-closer-td", "output": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[row]]<br />\n[[cell_]]eps[[/cell]]<br />\n[[cell]]theta[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i290-cross-row-followed-by-valid-row", "output": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps[[/hcell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]after[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i289-i290-combined", "output": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps[[/hcell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i289-only-scored-row-stays-literal", "output": "<p>[[table]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i289-trailing-plain-text-stays-literal", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\ntail<br />\n[[/table]]</p>"}
+{"id": "ctrl-i289-trailing-valid-row-with-scored-cell-stays-literal", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i290-unclosed-cell-no-closer-stays-literal", "output": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i290-normal-two-row-table", "output": "<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>"}

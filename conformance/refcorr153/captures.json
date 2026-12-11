@@ -1,0 +1,115 @@
+{
+  "provenance": {
+    "round": "REFCORR153",
+    "mission": "Wave 48 Slot 3 — live-parity fixes for issues #289, #290 (Tableadv trailing invalid [[row_]] hoisting and cross-row [[hcell_]] pairing; offline replay of sandbox-for-codex.wikidot.com captures w47-s8-min-04, w47-s8-min-05)",
+    "base_commit": "55fd4eeb62",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i289-live-witness-trailing-scored-row": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#289",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[hcell]]b[[/hcell]]\n[[/row]]\n[[row_]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "72d22b573ef3d34ce89c6576da54875129357788375197154a3fdabf2dc712c1",
+      "expected_html": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n</table>",
+      "expected_html_sha256": "43b6bd409926c275b2bef9f0adc8ae4d93a92e75a365ed0ff73d62b2214d8bb5",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-04"
+    },
+    "i289-trailing-scored-row-with-attrs": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#289",
+      "source": "[[table class=\"t1\"]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[row_ class=\"bad\"]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "88ad0b7370dd0b99242858be3fd0840de63c5920f1db7c1f66548aa7e2eb643d",
+      "expected_html": "[[row_ class=&quot;bad&quot;]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table class=\"t1\">\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "e6881c81b0225e29dea8cbe44c24ce1580501dd2fbcd3abaff3c49679c7f4321",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-04"
+    },
+    "i289-two-trailing-scored-rows": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#289",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[row_]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[row_]]\n[[cell]]d[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "caad80c3a785584160fedf5ff87fee40cf6e16fb781eb1e6ea01ac4fac6cc45f",
+      "expected_html": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]d[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "6dc138a76d0d16a1242af1e1223c4c4675020d6d1e4f194625b8d38e8d40ff53",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-04"
+    },
+    "i290-live-witness-cross-row-hcell-pairing": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#290",
+      "source": "[[table]]\n[[row]][[cell]]z[[/row]]\n[[row]]\n[[hcell_]]eps[[/hcell]]\n[[hcell]]theta[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "a21ec6c4ef112feba43614888f749af04ca5a6882e05aaab2ec220e57cad988c",
+      "expected_html": "<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n<th>theta</th>\n</tr>\n</table>",
+      "expected_html_sha256": "4fccfd6807c02783b3cbc9095cc360f81ba2272995c9560efeb0c7d552eb0814",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-05"
+    },
+    "i290-cross-row-cell-closer-td": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#290",
+      "source": "[[table]]\n[[row]][[cell]]z[[/row]]\n[[row]]\n[[cell_]]eps[[/cell]]\n[[cell]]theta[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "917ebcb8d16f85513e348b5c74d8faec34159e3d66957e0d64ea7c7d99da3019",
+      "expected_html": "<table>\n<tr>\n<td>z[[/row]]<br />\n[[row]]<br />\n[[cell_]]eps</td>\n<td>theta</td>\n</tr>\n</table>",
+      "expected_html_sha256": "0a045f74bef33dd1b9313c13bd7e967ceaf87661f2b166561dcd88ea5c387ad3",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-05"
+    },
+    "i290-cross-row-followed-by-valid-row": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#290",
+      "source": "[[table]]\n[[row]][[cell]]z[[/row]]\n[[row]]\n[[hcell_]]eps[[/hcell]]\n[[/row]]\n[[row]]\n[[cell]]after[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "906b40c10707943d40014d17e014067b2d728895f4d0377af9615894ce16b45e",
+      "expected_html": "<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n</tr>\n<tr>\n<td>after</td>\n</tr>\n</table>",
+      "expected_html_sha256": "8d7af34aac65613669bbec2e0bff53a05b3e3e6ff17b50c9b5f6437ed8af39f7",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-05"
+    },
+    "i289-i290-combined": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#289,#290",
+      "source": "[[table]]\n[[row]][[cell]]z[[/row]]\n[[row]]\n[[hcell_]]eps[[/hcell]]\n[[/row]]\n[[row_]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "3fdc9961e4e623f6554bf0eb6b3700a96518737d6a1d824168eac78eb70c03fe",
+      "expected_html": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n</tr>\n</table>",
+      "expected_html_sha256": "4854506f54409de719c6550e3dbd70b99756c497b36fdf4be0416bb0633ce10b",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w47-s8-min-04"
+    },
+    "ctrl-i289-only-scored-row-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#289",
+      "source": "[[table]]\n[[row_]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "5d9209ddb10438706eb57414478168d7b829b7ea8d19b6351aaf53a290bc0dbd",
+      "expected_html": "<p>[[table]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "01e86dc46ef7c1d84313b15228ee3f89eba04134828484facf7d240bf82d6f59"
+    },
+    "ctrl-i289-trailing-plain-text-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#289",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\ntail\n[[/table]]",
+      "source_sha256": "685f4132fbd2d5ed0e32af5f43f9b9e98b5fc7c41b533defc6e380595834c62f",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\ntail<br />\n[[/table]]</p>",
+      "expected_html_sha256": "aa65d58c9e031d9eedbf5934bb01db6b4c7e7b8b19dad0f3cd3bdcb461cf5dd7"
+    },
+    "ctrl-i289-trailing-valid-row-with-scored-cell-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#289",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[row]]\n[[cell_]]c[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "e3549514d908848735105bb43faaa9be5e041a68c6e739b1ec3907bf9ec4167a",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "2ceed362c70d8667f49a85ff9a2931547a1f04b73be6702df990cfbe1cb2722e"
+    },
+    "ctrl-i290-unclosed-cell-no-closer-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#290",
+      "source": "[[table]]\n[[row]][[cell]]z[[/row]]\n[[/table]]",
+      "source_sha256": "0bc415c558bbad4894edc7f27582955f0daf7f511cf2227d42f670d72545b829",
+      "expected_html": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "b1e1af71c20147b606d2ff88bf68b400aea0ca6fc828e5ba937f0dcc45f347dc"
+    },
+    "ctrl-i290-normal-two-row-table": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#290",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[hcell]]b[[/hcell]]\n[[/row]]\n[[row]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "879f7ffb5096eed83b750e3eb7751721441fa110419dd857ea453c6e0a9dfeb2",
+      "expected_html": "<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>",
+      "expected_html_sha256": "76473512c296c313bf521c3d1f6b7e9f89b33203ddbc34c917a42f78a3fdf399"
+    }
+  }
+}

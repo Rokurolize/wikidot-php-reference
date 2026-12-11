@@ -105,6 +105,44 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
 
         $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
+        // REFCORR153 (#290): an unclosed [[cell]]/[[hcell]] before [[/row]] can
+        // pair across row boundaries with a later [[/cell]]/[[/hcell]] (e.g.
+        // inside a following [[row]] containing [[hcell_]]...[[/hcell]]),
+        // consuming the intermediate [[/row]]/[[row]] into the cell body and
+        // merging those rows into one <tr>.
+        $mergedRows = array();
+        $rowCount = count($rows);
+        for ($i = 0; $i < $rowCount; ) {
+            if ($this->isValidRowBody($rows[$i][2][0], $cellRe)) {
+                $mergedRows[] = $rows[$i];
+                $i++;
+                continue;
+            }
+            $merged = false;
+            $startPos = $rows[$i][0][1];
+            $bodyStart = $rows[$i][2][1];
+            for ($j = $i + 1; $j < $rowCount; $j++) {
+                $endPos = $rows[$j][0][1] + strlen($rows[$j][0][0]);
+                $bodyEnd = $rows[$j][2][1] + strlen($rows[$j][2][0]);
+                $candidateBody = substr($body, $bodyStart, $bodyEnd - $bodyStart);
+                if ($this->isValidRowBody($candidateBody, $cellRe)) {
+                    $mergedRows[] = array(
+                        0 => array(substr($body, $startPos, $endPos - $startPos), $startPos),
+                        1 => $rows[$i][1],
+                        2 => array($candidateBody, $bodyStart),
+                    );
+                    $i = $j + 1;
+                    $merged = true;
+                    break;
+                }
+            }
+            if (!$merged) {
+                $mergedRows[] = $rows[$i];
+                $i++;
+            }
+        }
+        $rows = $mergedRows;
+
         // REFCORR148 (#271): live's `[[table(\s.*?)?]]` head grammar can
         // backtrack across `]]` through one or more invalid leading `[[row]]`
         // blocks (e.g. scored `[[cell_ ...]]` with no valid `[[cell]]`/`[[hcell]]`)
@@ -115,18 +153,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // on `<table>`), while keeping attributeless `[[table]]` literal.
         $lastInvalidRow = -1;
         foreach ($rows as $rowIdx => $row) {
-            $rowBody = $row[2][0];
-            preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
-            if (count($cells) === 0 || trim(substr($rowBody, 0, $cells[0][0][1])) !== '') {
-                $lastInvalidRow = $rowIdx;
-                continue;
-            }
-            $lastCell = $cells[count($cells) - 1];
-            $trailingCells = trim(substr($rowBody, $lastCell[0][1] + strlen($lastCell[0][0])));
-            if ($trailingCells !== ''
-                && !(Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
-                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki))
-                && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null) {
+            if (!$this->isValidRowBody($row[2][0], $cellRe)) {
                 $lastInvalidRow = $rowIdx;
             }
         }
@@ -227,7 +254,20 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $gap = substr($body, $rowCursor);
         if (trim($gap) !== '') {
-            return $matches[0];
+            // REFCORR153 (#289): when trailing non-row content after the final
+            // valid [[row]]...[[/row]] still ends with [[/row]] (e.g. a scored
+            // [[row_]]...[[/row]] block), live's outer [[table]]...[[/row]]\s*[[/table]]
+            // grammar still accepts the table and lets Stage 2 Tidy foster-parent
+            // the trailing raw text before <table>.
+            if (preg_match('~^\s*\[\[row[^\s\]][^\]]*\]\].*\[\[/row\]\]\s*$~si', $gap) === 1) {
+                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+                if (trim($gap) !== '') {
+                    $rowsOut .= $gap;
+                    $hasInterRowContent = true;
+                }
+            } else {
+                return $matches[0];
+            }
         }
 
         $tableAttrs = $this->buildAttrs($head, 'table');
@@ -323,6 +363,22 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             array($this, 'process'),
             $insideTable
         );
+    }
+
+    private function isValidRowBody($rowBody, $cellRe) {
+        preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+        if (count($cells) === 0 || trim(substr($rowBody, 0, $cells[0][0][1])) !== '') {
+            return false;
+        }
+        $lastCell = $cells[count($cells) - 1];
+        $trailingCells = trim(substr($rowBody, $lastCell[0][1] + strlen($lastCell[0][0])));
+        if ($trailingCells !== ''
+            && !(Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
+                && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki))
+            && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null) {
+            return false;
+        }
+        return true;
     }
 
     private function buildAttrs($text, $owner) {
