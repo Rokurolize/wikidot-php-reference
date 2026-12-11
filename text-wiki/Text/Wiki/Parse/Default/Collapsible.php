@@ -179,6 +179,12 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
                     $beforeEnd = substr($content, 0, $endPos);
                     if (preg_match('/\S/', $beforeEnd, $first, PREG_OFFSET_CAPTURE)) {
                         $insertAt = $first[0][1];
+                        // REFCORR172 (#367): when [[collapsible ...]] has trailing
+                        // horizontal whitespace before \n, keep the resulting <br />
+                        // inside the rescoped Size span.
+                        if (preg_match('/\A[ \t]+\r?\n/', $beforeEnd)) {
+                            $insertAt = 0;
+                        }
                         $innerStart = $this->wiki->addToken('Size', array(
                             'size' => $labelSize,
                             'type' => 'start'
@@ -194,6 +200,12 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
                     ));
                     $innerEnd = $this->wiki->addToken('Size', array('type' => 'end'));
                     $insertStart = $first[0][1];
+                    // REFCORR172 (#367): when [[collapsible ...]] has trailing
+                    // horizontal whitespace before \n, keep the resulting <br />
+                    // inside the rescoped Size span.
+                    if (preg_match('/\A[ \t]+\r?\n/', $content)) {
+                        $insertStart = 0;
+                    }
                     $lastPos = null;
                     if (preg_match_all('/\S/', $content, $visible, PREG_OFFSET_CAPTURE)) {
                         $lastPos = $visible[0][count($visible[0]) - 1][1] + 1;
