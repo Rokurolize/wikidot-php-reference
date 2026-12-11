@@ -74,21 +74,37 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
             return;
         }
         $edgeCells = array();
+        $trailEdgeCells = array();
         foreach ($this->wiki->tokens as $tid => $tok) {
-            if (is_array($tok) && $tok[0] === 'Table'
-                && isset($tok[1]['type']) && $tok[1]['type'] === 'cell_start'
-                && ! empty($tok[1]['edge_lead'])) {
-                $edgeCells[(int)$tid] = true;
+            if (is_array($tok) && $tok[0] === 'Table' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'cell_start' && ! empty($tok[1]['edge_lead'])) {
+                    $edgeCells[(int)$tid] = true;
+                } elseif ($tok[1]['type'] === 'cell_end' && ! empty($tok[1]['edge_trail'])) {
+                    $trailEdgeCells[(int)$tid] = true;
+                }
             }
         }
+        $delim = $this->wiki->delim;
+        $dq = preg_quote($delim, '/');
         if (!empty($edgeCells)) {
-            $delim = $this->wiki->delim;
-            $dq = preg_quote($delim, '/');
             $this->wiki->source = preg_replace_callback(
                 '/' . $dq . '(\d+)' . $dq . '--/',
                 function ($m) use ($edgeCells, $delim) {
                     return isset($edgeCells[(int)$m[1]])
                         ? ($delim . $m[1] . $delim . "\x0B\x0B--")
+                        : $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+        // REFCORR131 (#220): guard -- immediately before a trailing-whitespace
+        // simple-table cell edge (edge_trail) so it cannot open a cross-cell span.
+        if (!empty($trailEdgeCells)) {
+            $this->wiki->source = preg_replace_callback(
+                '/--' . $dq . '(\d+)' . $dq . '/',
+                function ($m) use ($trailEdgeCells, $delim) {
+                    return isset($trailEdgeCells[(int)$m[1]])
+                        ? ("--\x0B\x0B" . $delim . $m[1] . $delim)
                         : $m[0];
                 },
                 $this->wiki->source

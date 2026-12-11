@@ -1,0 +1,21 @@
+{"id": "i220-dash-3", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>&#8212;</td>\n<td>&#8212;-</td>\n</tr>\n</table>"}
+{"id": "i220-dash-4", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>&#8212;</td>\n<td>&#8212;&#8212;</td>\n</tr>\n</table>"}
+{"id": "i220-sub-3", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>,,</td>\n<td>,,,</td>\n</tr>\n</table>"}
+{"id": "i220-sub-4", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>,,</td>\n<td></td>\n</tr>\n</table>"}
+{"id": "i220-dash-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>&#8212;</td>\n<td>a&#8212;</td>\n</tr>\n</table>"}
+{"id": "i220-sub-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>,,</td>\n<td>a,,</td>\n</tr>\n</table>"}
+{"id": "i220-strong-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>**</td>\n<td>a**</td>\n</tr>\n</table>"}
+{"id": "i220-em-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>//</td>\n<td>a//</td>\n</tr>\n</table>"}
+{"id": "i220-ul-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>__</td>\n<td>a__</td>\n</tr>\n</table>"}
+{"id": "i220-sup-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>^^</td>\n<td>a^^</td>\n</tr>\n</table>"}
+{"id": "i221-table-mid-li", "output": "<ul>\n<li>|| a || b ||</li>\n<li>lead<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>"}
+{"id": "i220-ctrl-notrail-dash-3", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>-</td>\n</tr>\n</table>"}
+{"id": "i220-ctrl-notrail-dash-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i220-ctrl-notrail-sub-3", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>,</td>\n</tr>\n</table>"}
+{"id": "i220-ctrl-notrail-sub-a", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i220-ctrl-local-strike", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td><span style=\"text-decoration: line-through;\">a</span></td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i221-ctrl-p13-end-li", "output": "<div class=\"case-p13\">\n<ul>\n<li>|| A || B ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n</li>\n</ul>\n</div>"}
+{"id": "i222-ctrl-size-div", "output": "<div class=\"d\">\n<p><span style=\"font-size:120%;\">in div</span></p>\n</div>"}
+{"id": "i222-ctrl-size-collapsible-multiline", "output": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">m1</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">line1<br />\nline2</span></p>\n</div>\n</div>\n</div>"}
+{"id": "i222-ctrl-size-collapsible-list", "output": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">m4</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li><span style=\"font-size:120%;\">item1</span></li>\n<li><span style=\"font-size:120%;\">item2</span></li>\n</ul>\n</div>\n</div>\n</div>"}
+{"id": "i223-ctrl-scored-span-heading", "output": "<span class=\"a\">lead</span>\n<h1 id=\"toc0\"><span>Heading</span></h1>"}
