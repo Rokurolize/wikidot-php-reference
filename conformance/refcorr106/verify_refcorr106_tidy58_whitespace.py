@@ -35,7 +35,7 @@ GALLERY_FIXED = (
     '<img src="/local--resized-images//a.jpg/thumbnail.jpg" alt="" class="gallery-image-size-thumbnail" /></a></td>\n'
     '</tr>\n</table>\n</div>\n</div>\n'
     '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>\n'
-    '<script type="text/javascript">\n//<![CDATA[\n\n\n'
+    '<script type="text/javascript">\n//<![CDATA[\n\n'
     "jQuery(function(){\n"
     "jQuery('#gallery-box-0 a.with-lb').lightBox();    \n"
     '});         \n//]]>\n</script>\n<p>x</p>'
@@ -51,7 +51,7 @@ CASES = {
 
 EXPECTED = {
     "gallery-script-sep": GALLERY_FIXED,
-    "empty-headings-concat": '<h1 id="toc0"></h1><h1 id="toc1"></h1><h1 id="toc2"></h1><h1 id="toc3"></h1>',
+    "empty-headings-concat": '<h1 id="toc1"></h1><h1 id="toc2"></h1><h1 id="toc3"></h1><h1 id="toc4"></h1>',
     "ctrl-empty-then-content": '<h1 id="toc0"></h1>\n<h1 id="toc1"><span>x</span></h1>',
     "ctrl-two-content-headings": '<h1 id="toc0"><span>A</span></h1>\n<h1 id="toc1"><span>B</span></h1>',
 }

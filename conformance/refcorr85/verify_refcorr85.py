@@ -155,12 +155,20 @@ def main():
         '1951-anchor-nested-unclosed-inner-opener': '<p><a href="/A">x[[a href=&quot;/B&quot;]]y</a></p>',
         '1951-anchor-scored-two-openers-two-closers': '<p><a href="/1">a</a> <a href="/2">b</a> c</p>',
     }
+    # REFCORR128 addendum: Rokurolize/wikidot-php-reference#207 proves on live
+    # Wikidot (`w39-s8-22`) that whitespace-only `+ ` still allocates a `tocN`
+    # anchor (toc0 here) for `[[toc]]` while omitting the empty `<h1>` from the
+    # body, so the four subsequent empty-inline headings receive toc1..toc4.
+    SUPERSEDED_REFCORR128 = {
+        '1900-empty-toc-headings': '\n<h1 id="toc1"></h1>\n\n<h1 id="toc2"></h1>\n\n<h1 id="toc3"></h1>\n\n<h1 id="toc4"></h1>',
+    }
     SUPERSEDED = {
         **SUPERSEDED_REFCORR87,
         **SUPERSEDED_REFCORR88,
         **SUPERSEDED_REFCORR93,
         **SUPERSEDED_REFCORR94,
         **SUPERSEDED_REFCORR96,
+        **SUPERSEDED_REFCORR128,
     }
     SUPERSEDED = purify_stage2_map(ROOT, SUPERSEDED)
     byte_fail = [cid for cid, want in expected.items()

@@ -1,0 +1,119 @@
+{
+  "provenance": {
+    "round": "REFCORR128",
+    "mission": "Wave 40 Slot 5 — live-parity fixes for issues #204-#207 (offline replay of Wave 39 sandbox-for-codex.wikidot.com saved-page captures)",
+    "base_commit": "a72fe10905",
+    "saved_source_matches": true,
+    "offline_mode": true
+  },
+  "cases": {
+    "i204-gallery-viewer-false": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#204",
+      "source": "[[gallery viewer=\"false\"]]\n: https://example.com/a.png alt=\"NoViewer\"\n[[/gallery]]",
+      "source_sha256": "ddb056f92554eb0750cce97310489cdb3f1340c8da2d86b773f45e5f2701dd86",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.png\" class=\"with-lb\"><img src=\"https://example.com/a.png\" alt=\"NoViewer\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>",
+      "expected_html_sha256": "e8dda39f0e49f41eece0e4ed2a00d8e86de214eb15f13cb21e9e73aff5f91aa8",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s9-18"
+    },
+    "i205-gallery-single-blankline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#205",
+      "source": "[[gallery size=\"small\"]]\n: https://example.com/a.png alt=\"Alt A\"\n[[/gallery]]",
+      "source_sha256": "1ba2606a5570fd0827f0c43c92171001d83d8b998009ba009e24ea3e1a3d4b1c",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.png\" class=\"with-lb\"><img src=\"https://example.com/a.png\" alt=\"Alt A\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "6389e4124dc36b971f03c4aeb8128171b30b73d0799e3eb555973e991d0c789d",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s9-17"
+    },
+    "i205-gallery-viewer-zero-single-blankline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#204",
+      "source": "[[gallery viewer=\"0\"]]\n: https://example.com/a.png alt=\"ZeroViewer\"\n[[/gallery]]",
+      "source_sha256": "a2cb70dcbbfa85b99865179a7f0e7ac206886a2652647a268b75b7058d5e02bf",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.png\" class=\"with-lb\"><img src=\"https://example.com/a.png\" alt=\"ZeroViewer\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "1b3dc4764dce06d2eac4ff0e9281d1d6fa630240262ffc78c150071af97dd434",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s9-18"
+    },
+    "i205-gallery-order-single-blankline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#204",
+      "source": "[[gallery order=\"nameDesc\"]]\n: https://example.com/a.png alt=\"Ordered\"\n[[/gallery]]",
+      "source_sha256": "7150fd6430aab304b9ca6a5f2bee778220f048a95677820c194eadba5aa9fb78",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.png\" class=\"with-lb\"><img src=\"https://example.com/a.png\" alt=\"Ordered\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "b0d2847dce3fdb0bb2a35deacbc57f7bc208e2438a465f58de4fd5040b46d018",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s9-18"
+    },
+    "i206-math-in-footnote-after-lead": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#206",
+      "source": "|| [[$ x^2 $]] || [[eref e1]] ||\n\nText[[footnote]]Inline [[$ y^2 $]] and block:\n[[math e1]]\nz = 1\n[[/math]]\n[[/footnote]]",
+      "source_sha256": "bfa0e6d113b2f027607f78a0d1c37dc235e47694128b0e701d087c9c6173eced",
+      "expected_html": "<table class=\"wiki-content-table\">\n<tr>\n<td><span class=\"math-inline\">$x^2$</span></td>\n<td><a class=\"eref\" href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('equation-1')\">1</a></td>\n</tr>\n</table>\n<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. Inline <span class=\"math-inline\">$y^2$</span> and block:<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} z = 1 \\end{equation}</div>\n</div>\n</div>",
+      "expected_html_sha256": "22cc6c61e676d31e1381551ea35256fbf94da2d8f04e243bd3d65ca13760681f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s8-11"
+    },
+    "i206-math-in-footnote-blankline-before": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#206",
+      "source": "Text[[footnote]]Lead:\n\n[[math]]\nz = 1\n[[/math]]\n[[/footnote]]",
+      "source_sha256": "0c07a97a1576c4be23eb6d0a661eee23c627712fe40fe78ee6732db4db1cc327",
+      "expected_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. Lead:<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} z = 1 \\end{equation}</div>\n</div>\n</div>",
+      "expected_html_sha256": "ddc56247b434de2ddea60521f63f652c481d35b8caf5dfdd041343a9d3c97c35",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s8-11"
+    },
+    "i207-empty-heading-toc": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#207",
+      "source": "[[toc title=\"\"]]\n\n[[f>toc title=\"Right & 'TOC'\"]]\n\n[[f<toc]]\n\n+ H1\n+* Unnumbered\n+ \n++ H2\n++++++ H6",
+      "source_sha256": "b3aee8169d06fa094d6227c6422081c4f1ce2d123e47cd03a3ff10c9931c2e72",
+      "expected_html": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\"></div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc2\">H2</a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc3\">H6</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<div id=\"toc\" class=\"floatright\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Right &amp; 'TOC'</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc2\">H2</a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc3\">H6</a></div>\n</div>\n</div>\n<div id=\"toc\" class=\"floatleft\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc2\">H2</a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc3\">H6</a></div>\n</div>\n</div>\n<h1 id=\"toc0\"><span>H1</span></h1>\n<h1><span>Unnumbered</span></h1>\n<h2 id=\"toc2\"><span>H2</span></h2>\n<h6 id=\"toc3\"><span>H6</span></h6>",
+      "expected_html_sha256": "e9945912717a4715d0ad3b17f8bb4879e83b83c43b1bb6db923aab018655864f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s8-22"
+    },
+    "i207-empty-h2-shifts-toc": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#207",
+      "source": "[[toc]]\n\n++ \n+++ H3",
+      "source_sha256": "e572f14f662ca99c15c472cb13063125fd36ea444da8609f7c78ab6022679e0e",
+      "expected_html": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 2em;\"><a href=\"#toc0\"></a></div>\n<div style=\"margin-left: 3em;\"><a href=\"#toc1\">H3</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<h3 id=\"toc1\"><span>H3</span></h3>",
+      "expected_html_sha256": "0cc6bdca98eef381f1c7b82e77009a56638fca8f0ef7e16dfb0ff5565c53b450",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w39-s8-22"
+    },
+    "i206-ctrl-footnote-two-paras": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#206",
+      "source": "Text[[footnote]]first para\n\nsecond para[[/footnote]]",
+      "source_sha256": "960dee4b7c5b1b6fb964d69296f8bc18c3c2c647a5763f17c1ef23e14f98cd61",
+      "expected_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. first para\n<p>second para</p>\n</div>\n</div>",
+      "expected_html_sha256": "4e2712ab4e3f925e884412be3bdfd1688e9bb41b9bbcf4ca50ce38c2564f26c6",
+      "live_page": "offline-control"
+    },
+    "i206-ctrl-footnote-mathinline-second-para": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#206",
+      "source": "Text[[footnote]]first para\n\n[[$ y^2 $]][[/footnote]]",
+      "source_sha256": "e983d44b9e5e6fcb342fd6712e3b01c60845f28f653d6d65552b4b3fb1842f23",
+      "expected_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. first para\n<p><span class=\"math-inline\">$y^2$</span></p>\n</div>\n</div>",
+      "expected_html_sha256": "e8598253997783c5ea98f9d54938d8235547b4d04d5d6d176f04a965a8601da9",
+      "live_page": "offline-control"
+    },
+    "i207-ctrl-empty-h2-alone": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#207",
+      "source": "++ ",
+      "source_sha256": "e072236b75b0adada49a7dd15220c53b24367b847e5688be00807008acb35f03",
+      "expected_html": "",
+      "expected_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "live_page": "offline-control"
+    },
+    "i207-ctrl-empty-notoc-heading": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#207",
+      "source": "[[toc]]\n\n+ H1\n+* \n++ H2",
+      "source_sha256": "de6e7a439325bd9bc3ad271e9d69b293a34d0111e055033465171d4e2a1cf971",
+      "expected_html": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc1\">H2</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<h1 id=\"toc0\"><span>H1</span></h1>\n<h2 id=\"toc1\"><span>H2</span></h2>",
+      "expected_html_sha256": "8139a6d4ec7720c1099ed89f997c7346f56a066ae7b202321cbd5712076d9646",
+      "live_page": "offline-control"
+    }
+  }
+}

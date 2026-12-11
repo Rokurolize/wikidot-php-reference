@@ -96,11 +96,6 @@ class Text_Wiki_Parse_Heading extends Text_Wiki_Parse {
         $hasToc = ($matches[2] === '');
         $prefix = htmlspecialchars($this->getConf('id_prefix'));
         $text = rtrim($matches[3], " \t");
-        // REFCORR93 (#2396): live Wikidot emits nothing for whitespace-only
-        // heading lines (`+ `, `++ `, `++++++   `) and does not consume a toc ID.
-        if ($text === '') {
-            return '';
-        }
 
         if ($hasToc) {
             $id = $prefix . $this->wiki->vars['headline_id'];
@@ -109,6 +104,25 @@ class Text_Wiki_Parse_Heading extends Text_Wiki_Parse {
         } else {
             $id = null;
             $startType = 'start-notoc';
+        }
+
+        // REFCORR93 (#2396) + REFCORR128 (#207): live Wikidot omits empty
+        // `<hN id="tocN"><span></span></hN>` from the body, while still
+        // allocating `tocN` and emitting an empty `<a href="#tocN"></a>` entry
+        // in `[[toc]]` for numbered whitespace-only heading lines (`+ `).
+        if ($text === '') {
+            if ($hasToc) {
+                $this->wiki->addToken(
+                    $this->rule,
+                    array(
+                        'type' => $startType,
+                        'level' => $level,
+                        'text' => $text,
+                        'id' => $id
+                    )
+                );
+            }
+            return '';
         }
 
         $start = $this->wiki->addToken(
