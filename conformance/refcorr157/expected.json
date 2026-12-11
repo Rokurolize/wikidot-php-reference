@@ -1,0 +1,22 @@
+{
+  "i300-live-witness-crossed-div-ol_-li-nl": "<div>\n<ol>\n<li>x</li>\n</ol>\n</div>\n<br />\n<ul>",
+  "i300-live-var-crossed-div-ol_-li-no-nl": "<div>\n<ol>\n<li>x</li>\n</ol>\n</div>\n<ul>",
+  "i300-live-ctrl-crossed-div-unscored-ul": "<div>\n<ul>\n<li>x</li>\n</ul>\n</div>\n<br />\n<br />",
+  "i304-live-witness-ul-literal-li_-blank-li": "<ul>\n<li style=\"list-style: none\">[[li_]]<br />\na[[/li]]</li>\n<li>b</li>\n</ul>\n<br />",
+  "i305-live-witness-ol_-pipe-table-blank-unclosed-li": "<ol>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n<td>c</td>\n</tr>\n</table>\n[[li]]<br />\nd</li>\n</ol>",
+  "i305-live-witness-ul_-pipe-table-li_-tail": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n<td>c</td>\n</tr>\n</table>\n<p>[[li_]] x</p>\n</li>\n</ul>\ntail",
+  "i305-live-var-ol_-pipe-table-single-nl-unclosed-li": "<ol>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n<td>c</td>\n</tr>\n</table>\n[[li]]<br />\nd</li>\n</ol>",
+  "i305-live-var-ul_-pipe-table-blank-li_-tail": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n<td>c</td>\n</tr>\n</table>\n<p>[[li_]] x</p>\n</li>\n</ul>\ntail",
+  "i305-live-var-ul_-pipe-table-li_-eof": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n<td>c</td>\n</tr>\n</table>\n[[li_]] x</li>\n</ul>",
+  "i310-live-witness-nested-unscored-ul-literal-li_": "<ul>\n<li>\n<ul>\n<li style=\"list-style: none\">[[li_]]b</li>\n</ul>\n[[/li]]</li>\n</ul>\n<br />",
+  "i312-live-witness-ol-literal-li_-blank-unclosed-li": "<ol>\n<li>a[[li_]]b[[/li]][[li]]<br />\nx</li>\n</ol>\n<br />",
+  "i312-live-var-ol-literal-li_-blank-closed-li": "<ol>\n<li>a[[li_]]b[[/li]]</li>\n<li>c</li>\n</ol>\n<br />",
+  "i313-live-witness-ul-blank-empty-footnoteblock": "<ul>\n<li>a</li>\n</ul>",
+  "i313-live-witness-ul-nl-empty-footnoteblock": "<ul>\n<li>a</li>\n</ul>",
+  "i313-live-witness-ol-nl-empty-footnoteblock": "<ol>\n<li>a</li>\n</ol>",
+  "i313-live-witness-ul-nl-nonempty-footnoteblock": "<ul>\n<li>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<br />\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div>\n</div>",
+  "i313-live-ctrl-ul-blank-nonempty-footnoteblock": "<ul>\n<li>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div>\n</div>",
+  "i313-live-ctrl-ul_-nl-nonempty-footnoteblock": "<ul>\n<li>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div>\n</div>",
+  "ctrl-i305-pipe-table-in-li-clean-close": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n<td>c</td>\n</tr>\n</table>\n</li>\n</ul>\n<br />",
+  "ctrl-i313-ul-eof-no-footnoteblock": "<ul>\n<li>a</li>\n</ul>\n<br />"
+}
