@@ -1,0 +1,16 @@
+{"id": "i254-w43-s8-01-strong-anchor-trail", "output": "<p><strong><a href=\"\">x</a></strong>b</p>"}
+{"id": "i254-w43-s8-02-em-anchor-trail", "output": "<p><em><a href=\"\">x</a></em>b</p>"}
+{"id": "i254-w43-s8-06-strong-href-anchor-trail", "output": "<p><strong><a href=\"http://example.com\">x</a></strong>b</p>"}
+{"id": "i254-w43-s8-31-all-inline-delims-trail", "output": "<p><span style=\"text-decoration: underline;\"><a href=\"\">x</a></span>b <span style=\"text-decoration: line-through;\"><a href=\"\">x</a></span>b <sup><a href=\"\">x</a></sup>b <sub><a href=\"\">x</a></sub>b</p>"}
+{"id": "i254-w43-s8-32-earlier-strong-then-anchor", "output": "<p><strong>a</strong> <a href=\"\">x</a><strong>b</strong></p>"}
+{"id": "i254-w43-s8-33-earlier-em-then-anchor", "output": "<p><em>a</em> <a href=\"\">x</a><em>b</em></p>"}
+{"id": "i254-w43-s8-40-anchor-trail-before-punct", "output": "<p><strong><a href=\"\">x</a></strong>, <em><a href=\"\">x</a></em>.</p>"}
+{"id": "i257-w43-s6-14-scored-anchor-in-bq", "output": "<blockquote>\n<p><a href=\"#q\">in-bq</a>&gt; next</p>\n</blockquote>"}
+{"id": "i257-w43-s6-17-scored-anchor-before-hr-bq", "output": "<p><a href=\"#hr\">before-hr</a>&#8212;&#8212;<a href=\"#ul\">before-ul</a>* item<a href=\"#tb\">before-tb</a>|| a || b ||<a href=\"#bq\">before-bq</a>&gt; quote</p>"}
+{"id": "i257-scored-anchor-before-hr-only", "output": "<p><a href=\"#hr\">before-hr</a>&#8212;&#8212;</p>\n<p>after</p>"}
+{"id": "i257-scored-anchor-before-bq-only", "output": "<p><a href=\"#bq\">before-bq</a>&gt; quote</p>"}
+{"id": "ctrl-i254-w43-s8-03-tt-anchor-trail", "output": "<p>a<tt><a href=\"\">x</a></tt> b</p>"}
+{"id": "ctrl-i254-w43-s8-04-colortext-anchor-trail", "output": "<p>a<span style=\"color: red\"><a href=\"\">x</a></span> b</p>"}
+{"id": "ctrl-i254-strong-anchor-trail-eol", "output": "<p><strong><a href=\"\">x</a></strong></p>"}
+{"id": "ctrl-i257-scored-anchor-standalone-bq", "output": "<blockquote><a href=\"#q\">in-bq</a></blockquote>"}
+{"id": "ctrl-i257-scored-anchor-joins-plain-next", "output": "<p><a href=\"#p\">top</a>next</p>"}

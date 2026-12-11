@@ -1,0 +1,18 @@
+{
+  "i254-w43-s8-01-strong-anchor-trail": "<p><strong><a href=\"\">x</a></strong> b</p>",
+  "i254-w43-s8-02-em-anchor-trail": "<p><em><a href=\"\">x</a></em> b</p>",
+  "i254-w43-s8-06-strong-href-anchor-trail": "<p><strong><a href=\"http://example.com\">x</a></strong> b</p>",
+  "i254-w43-s8-31-all-inline-delims-trail": "<p><span style=\"text-decoration: underline;\"><a href=\"\">x</a></span> b <span style=\"text-decoration: line-through;\"><a href=\"\">x</a></span> b <sup><a href=\"\">x</a></sup> b <sub><a href=\"\">x</a></sub> b</p>",
+  "i254-w43-s8-32-earlier-strong-then-anchor": "<p><strong>a</strong> <a href=\"\">x</a> <strong>b</strong></p>",
+  "i254-w43-s8-33-earlier-em-then-anchor": "<p><em>a</em> <a href=\"\">x</a> <em>b</em></p>",
+  "i254-w43-s8-40-anchor-trail-before-punct": "<p><strong><a href=\"\">x</a></strong> , <em><a href=\"\">x</a></em> .</p>",
+  "i257-w43-s6-14-scored-anchor-in-bq": "<blockquote><a href=\"#q\">in-bq</a>next</blockquote>",
+  "i257-w43-s6-17-scored-anchor-before-hr-bq": "<a href=\"#hr\">before-hr</a>\n<hr />\n<a href=\"#ul\">before-ul</a>* item<a href=\"#tb\">before-tb</a>|| a || b ||<a href=\"#bq\">before-bq</a>\n<blockquote>\n<p>quote</p>\n</blockquote>",
+  "i257-scored-anchor-before-hr-only": "<a href=\"#hr\">before-hr</a>\n<hr />\n<p>after</p>",
+  "i257-scored-anchor-before-bq-only": "<a href=\"#bq\">before-bq</a>\n<blockquote>\n<p>quote</p>\n</blockquote>",
+  "ctrl-i254-w43-s8-03-tt-anchor-trail": "<p>a<tt><a href=\"\">x</a></tt> b</p>",
+  "ctrl-i254-w43-s8-04-colortext-anchor-trail": "<p>a<span style=\"color: red\"><a href=\"\">x</a></span> b</p>",
+  "ctrl-i254-strong-anchor-trail-eol": "<p><strong><a href=\"\">x</a></strong></p>",
+  "ctrl-i257-scored-anchor-standalone-bq": "<blockquote><a href=\"#q\">in-bq</a></blockquote>",
+  "ctrl-i257-scored-anchor-joins-plain-next": "<p><a href=\"#p\">top</a>next</p>"
+}

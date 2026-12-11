@@ -363,7 +363,7 @@ class Text_Wiki_Internal_TokenTraits
             return false;
         }
         return self::tokenType($tok) === 'end'
-            && $tok[0] !== 'Anchor'
+            && ($tok[0] !== 'Anchor' || !empty($tok[1]['edge_trail']))
             && empty($tok[1]['preserve_trailing_edge']);
     }
 

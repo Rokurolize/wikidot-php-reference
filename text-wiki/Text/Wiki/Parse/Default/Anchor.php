@@ -279,8 +279,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
                     // still apply scored preceding/following newline stripping.
                     if ($scored) {
-                        $prevIsHeading = (preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+[^\n]*\n{1,2}$/', $out) === 1);
-                        if (!$prevIsHeading && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                        $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|>+ [^\n]*)\n{1,2}$/', $out) === 1);
+                        if (!$prevIsBlock && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                             $out = substr($out, 0, -strlen($pm[2]));
                         }
                     }
@@ -338,7 +338,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $nextPos = $fullEnd + $consumedLen;
                     if ($scored) {
                         $afterScored = substr($source, $nextPos);
-                        $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)/i', $afterScored) === 1);
+                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
                         if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         }
@@ -350,9 +350,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
             if ($scored) {
                 // If preceded by non-newline content across 1-2 newlines, join onto previous line,
-                // EXCEPT do not pull a scored [[a_]] onto a preceding heading line (REFCORR94 #2461)
-                // or a blank-line-split [[a]]\n\n[[/a]] anchor across a blank line (REFCORR125 #195).
-                $prevIsHeading = (preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+[^\n]*\n{1,2}$/', $out) === 1);
+                // EXCEPT do not pull a scored [[a_]] onto a preceding heading, horizontal rule (----),
+                // or blockquote (> ) line (REFCORR94 #2461, REFCORR141 #257), or a blank-line-split
+                // [[a]]\n\n[[/a]] anchor across a blank line (REFCORR125 #195).
+                $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|>+ [^\n]*)\n{1,2}$/', $out) === 1);
                 $prevIsBlankSplitAnchor = false;
                 $delimQ = preg_quote($this->wiki->delim, '/');
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{2}$/', $out, $am)) {
@@ -361,7 +362,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $prevIsBlankSplitAnchor = true;
                     }
                 }
-                if (!$prevIsHeading && !$prevIsBlankSplitAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                if (!$prevIsBlock && !$prevIsBlankSplitAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
                 }
                 // Strip a single leading and trailing newline inside the scored anchor body.
@@ -391,15 +392,23 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $body = $edge['body'];
 
             $nextPos = $fullEnd;
+            $bqScoredJoin = false;
             if ($scored) {
                 // If followed by 1-2 newlines and then non-newline content, join the following line,
-                // EXCEPT do not pull a following block directive (e.g. [[div_]]) or heading onto
-                // the scored anchor line (REFCORR94 #2461); closing directives such as
-                // [[/div]] are NOT excluded so scored [[a_]] joins them (REFCORR137 #243).
+                // EXCEPT do not pull a following block directive (e.g. [[div_]]), heading,
+                // horizontal rule (----), or blockquote (> ) onto the scored anchor line
+                // (REFCORR94 #2461, REFCORR141 #257); closing directives such as [[/div]]
+                // are NOT excluded so scored [[a_]] joins them (REFCORR137 #243).
                 $afterScored = substr($source, $fullEnd);
-                $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
                 if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
+                } elseif ($nextIsBlock
+                    && preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1
+                    && preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    // REFCORR141 (#257): defer line joining inside > blockquotes until
+                    // after Blockquote strips the continuation "> " prefix.
+                    $bqScoredJoin = true;
                 }
             }
 
@@ -415,17 +424,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             if ($trailSpace) {
                 $nextChar = ($nextPos < $srcLen) ? $source[$nextPos] : '';
                 if ($nextChar !== '' && $nextChar !== "\n" && $nextChar !== ' ' && $nextChar !== "\t") {
-                    // REFCORR93 (#2400) + REFCORR125 (#196): do not hoist a trailing space outside [[/a]]
-                    // immediately before a closing inline delimiter (** // __ -- ^^ ,,),
-                    // which would break the enclosing inline formatting on live.
-                    $nextTwo = substr($source, $nextPos, 2);
-                    $lineBreak = strrpos($out, "\n");
-                    $linePrefix = ($lineBreak === false) ? $out : substr($out, $lineBreak + 1);
-                    $closesInline = in_array($nextTwo, array('**', '//', '__', '--', '^^', ',,'), true)
-                        && strpos($linePrefix, $nextTwo) !== false;
-                    if (!$closesInline) {
-                        $suffix = ' ';
-                    }
+                    // REFCORR141 (#254): emit the hoisted trailing space with edge_trail on
+                    // $endOpts so Colortext::parse() restores it inside <Anchor_end> before
+                    // paired inline delimiters run and Tighten ejects it cleanly afterwards.
+                    $suffix = ' ';
                 }
             }
 
@@ -452,12 +454,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // Paragraph split inside plain [[a ...]]...[[/a]]: wrap each paragraph run.
                 $parts = preg_split('/(\n{2,})/', $body, -1, PREG_SPLIT_DELIM_CAPTURE);
                 $rebuilt = '';
+                $lastIdx = count($parts) - 1;
                 foreach ($parts as $idx => $part) {
                     if ($idx % 2 === 1) {
                         $rebuilt .= $part;
                     } else {
                         $startTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs));
-                        $endTok = $this->wiki->addToken($this->rule, array('type' => 'end', 'blank_line_split' => true));
+                        $segEndOpts = array('type' => 'end', 'blank_line_split' => true);
+                        if ($idx === $lastIdx && $suffix !== '') {
+                            $segEndOpts['edge_trail'] = $suffix;
+                        }
+                        $endTok = $this->wiki->addToken($this->rule, $segEndOpts);
                         $rebuilt .= $startTok . $part . $endTok;
                     }
                 }
@@ -468,9 +475,15 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $startOpts['edge_lead'] = $prefix;
                 }
                 $endOpts = array('type' => 'end');
+                if ($suffix !== '') {
+                    $endOpts['edge_trail'] = $suffix;
+                }
                 if ($scored) {
                     $startOpts['scored'] = true;
                     $endOpts['scored'] = true;
+                    if ($bqScoredJoin) {
+                        $endOpts['bq_scored_join'] = true;
+                    }
                 }
                 $startTok = $this->wiki->addToken($this->rule, $startOpts);
                 $endTok = $this->wiki->addToken($this->rule, $endOpts);
