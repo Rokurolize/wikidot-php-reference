@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "round": "REFCORR171",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account B (new controls/variations w58-s3-*); Account A (existing issue witnesses w57-s1-min-*)",
+    "saved_source_matches": true,
+    "issues": [
+      "#363",
+      "#364"
+    ],
+    "deferred_issues": {
+      "#369": "Strictly requires Anchor.php:499 ($nextIsBlock missing pipe table ||), owned by Wave 58 Slot 4.",
+      "#370": "Strictly requires ExplicitListParser.php:688 (isOnlyBlockquoteEnds gating scored [[ul_]]/[[ol_]]), owned by Wave 58 Slot 2."
+    }
+  },
+  "cases": {
+    "i363-w57-s1-min-04c-dup-footnoteblock-tab-blank": {
+      "slug": "w57-s1-min-04c",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#363",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]\t\n\nAfter\n[[footnoteblock]]",
+      "source_sha256": "df94b3fd74828ff1eea026fcec605aff19a9add1b2aee8215047201caaf0ef1b"
+    },
+    "i363-w58-s3-var-dup-footnoteblock-spaces-eof-tab": {
+      "slug": "w58-s3-363-var-spaces",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#363",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]   \n\nAfter\n[[footnoteblock]]\t",
+      "source_sha256": "62f4ea0c32a6c8b3cf967a3fd65019913f63142b7b9198b80be32d97205c31df"
+    },
+    "i364-w57-s1-min-05-footnoteblock-tab-blank-scored-anchor": {
+      "slug": "w57-s1-min-05",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#364",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]\t\n\n[[a_ href=\"#top\"]]top[[/a]]",
+      "source_sha256": "99f7546833f3a3d124908d06628200d0d50db3f283c9461a184d46d41dbde0aa"
+    },
+    "i364-w58-s3-var-footnoteblock-tab-singlenl-scored-anchor": {
+      "slug": "w58-s3-364-var-singlenl",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#364",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]\t\n[[a_ href=\"#top\"]]top[[/a]]",
+      "source_sha256": "9bb69319c63eee3aa7b3b9d41ec3af4bd10883df6ad40054bf94dfae07d20825"
+    },
+    "ctrl-i363-footnoteblock-eof-tab": {
+      "slug": null,
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#363",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]\t",
+      "source_sha256": "3b8f97dc6651fe252a3533108881854440843233974b3b0c2f561980357c3949"
+    },
+    "ctrl-i364-footnoteblock-tab-blank-unscored-anchor": {
+      "slug": "w58-s3-364-ctrl-unscored",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#364",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]\t\n\n[[a href=\"#top\"]]top[[/a]]",
+      "source_sha256": "196c34faf21e647e9a49a8b3a41b829dc2def1dac24b6cf62ad8465cbe541d37"
+    },
+    "ctrl-i364-footnoteblock-notab-blank-scored-anchor": {
+      "slug": null,
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#364",
+      "source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]\n\n[[a_ href=\"#top\"]]top[[/a]]",
+      "source_sha256": "bcb68ec0ada6d35be0f4b812ca25345c326321ab8beaa1925530e4aaa2bab3a0"
+    }
+  }
+}
