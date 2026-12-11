@@ -1,0 +1,15 @@
+{"id": "i360-live-witness-midline-ul_-eof", "output": "pre\n<ul>\n<li>a</li>\n</ul>"}
+{"id": "i361-live-witness-ul_-li_-bq-pipe-table", "output": "<ul>\n<li style=\"list-style: none\">[[li_]]a\n<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n</blockquote>\n[[/li]]</li>\n</ul>"}
+{"id": "i362-live-witness-ul_-li-nested-ol-li_-blank", "output": "<ul>\n<li>a\n<ol>\n<li>sub1[[li_]]sub2after</li>\n</ol>\n[[/li]]</li>\n</ul>"}
+{"id": "i366-live-witness-table-ul-span-boundaries", "output": "<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<ul>\n<li>b</li>\n</ul>\n<span>c</span>"}
+{"id": "i368-live-witness-ul-li-native-list-li_-collapsible", "output": "<ul>\n<li>\n<ul>\n<li>a</li>\n</ul>\n<p>[[li_]]second</p>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">x</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">y</a></div>\n<div class=\"collapsible-block-content\">\n<p>col</p>\n</div>\n</div>\n</div>\n<br />\n[[/li]]</li>\n</ul>\n<br />"}
+{"id": "i371-live-witness-ul_-li-blank-li_-tab-blank", "output": "<ul>\n<li><strong>b</strong>\n<p><em>i</em>[[li_]]l2[[/li]]</p>\n</li>\n</ul>\n<p>x</p>"}
+{"id": "i372-live-witness-ul_-unmatched-close-cell", "output": "<ul>\n<li style=\"list-style: none\">item</li>\n</ul>\n[[/cell]]"}
+{"id": "i372-live-witness-ul-unmatched-close-cell", "output": "<ul>\n<li>item</li>\n</ul>\n[[/cell]]"}
+{"id": "i372-live-witness-ul_-unmatched-close-div", "output": "<ul>\n<li style=\"list-style: none\">item</li>\n</ul>\n[[/div]]"}
+{"id": "i372-live-witness-ol_-unmatched-close-table", "output": "<ol>\n<li style=\"list-style: none\">item</li>\n</ol>\n[[/table]]"}
+{"id": "ctrl-i360-midline-unscored-ul-eof", "output": "<p>before</p>\n<ul>\n<li>a</li>\n</ul>"}
+{"id": "ctrl-i361-bq-pipe-table-standalone", "output": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n</blockquote>"}
+{"id": "ctrl-i366-rejected-table-blank-ul_", "output": "[[table]]<br />\n[[row]][[cell]]lead[[/row]]<br />\n[[/table]]\n<ul>\n<li>x</li>\n</ul>"}
+{"id": "ctrl-i371-scored-ul_-li-blank-eof", "output": "<ul>\n<li>p1p2<br /></li>\n</ul>"}
+{"id": "ctrl-i372-matched-cell-ul-close", "output": "<table>\n<tr>\n<td>\n<ul>\n<li>item</li>\n</ul>\n</td>\n</tr>\n</table>"}
