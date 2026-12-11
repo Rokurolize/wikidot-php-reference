@@ -86,7 +86,8 @@ if ($mode === 'target4') {
     $checks['wd_null'] = (WDStringUtils::toUnixName(null) === '');
     $checks['wd_empty'] = (WDStringUtils::toUnixName('') === '');
     $checks['wd_basic'] = (WDStringUtils::toUnixName("O5\xe2\x80\x99s \xc3\x84pfel \xc5\x81ukasz \xc5\x9blimak") === 'o5s-aepfel-lukasz-slimak');
-    $checks['wd_convert_count'] = (count(WDStringUtils::$CONVERT_ARRAY) === 193);
+    // REFCORR133 (#233): superseded L1g 193-key count (+8 missing live keys -> 201).
+    $checks['wd_convert_count'] = (count(WDStringUtils::$CONVERT_ARRAY) === 201);
 
     // 2. mkdirfull null/empty guard
     mkdirfull(null);

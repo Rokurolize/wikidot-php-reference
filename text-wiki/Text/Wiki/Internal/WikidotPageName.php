@@ -114,7 +114,7 @@ class Text_Wiki_Internal_WikidotPageName
         $isAbsPath = self::isAbsPath($trimmed);
         if (! $leadingSpace && self::isUrl($trimmed)) {
             $url = $trimmed;
-        } elseif ($isAbsPath) {
+        } elseif (! $leadingSpace && $isAbsPath) {
             // REFCORR85: preserve case on leading-slash absolute targets even
             // when colon-bearing; REFCORR94 (#2450): collapse runs of spaces to %20.
             $url = (strpos($trimmed, ' ') !== false)
@@ -241,6 +241,7 @@ class Text_Wiki_Internal_WikidotPageName
             'Ä' => 'ae',
             'Å' => 'a',
             'Æ' => 'ae',
+            'Ç' => 'c',
             'È' => 'e',
             'É' => 'e',
             'Ê' => 'e',

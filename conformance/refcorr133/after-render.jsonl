@@ -1,0 +1,28 @@
+{"id": "i231-calisma", "output": "<p><a class=\"newpage\" href=\"/calisma\">Çalışma</a></p>"}
+{"id": "i231-single-upper-c", "output": "<p><a class=\"newpage\" href=\"/c\">Ç</a></p>"}
+{"id": "i231-ctrl-lower-c", "output": "<p><a class=\"newpage\" href=\"/calisma\">çalışma</a></p>"}
+{"id": "i231-ctrl-ascii", "output": "<p><a class=\"newpage\" href=\"/calisma\">Calisma</a></p>"}
+{"id": "i232-space-some-path", "output": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"}
+{"id": "i232-space-case", "output": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"}
+{"id": "i232-space-inner", "output": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"}
+{"id": "i232-tab-path", "output": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"}
+{"id": "i232-space-unlabeled", "output": "<p><a class=\"newpage\" href=\"/some-path\">/some-path</a></p>"}
+{"id": "i232-ctrl-space-star", "output": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"}
+{"id": "i232-ctrl-abspath", "output": "<p><a href=\"/Some_Path\">label</a></p>"}
+{"id": "i232-ctrl-abspath-space", "output": "<p><a href=\"/some%20path\">label</a></p>"}
+{"id": "i232-ctrl-star-abspath", "output": "<p><a target=\"_blank\" href=\"/some-path\">label</a></p>"}
+{"id": "i233-l-caron", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(4496200); return false;\">lubomir</a></span></p>"}
+{"id": "i233-l-acute", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(4496200); return false;\">lubomir</a></span></p>"}
+{"id": "i233-l-cedilla", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(4496200); return false;\">lubomir</a></span></p>"}
+{"id": "i233-l-mid", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(4496200); return false;\">lubomir</a></span></p>"}
+{"id": "i233-s-cedilla", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/sahin\" onclick=\"WIKIDOT.page.listeners.userInfo(6233517); return false;\">sahin</a></span></p>"}
+{"id": "i233-var-s-circ", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/sahin\" onclick=\"WIKIDOT.page.listeners.userInfo(6233517); return false;\">sahin</a></span></p>"}
+{"id": "i233-var-s-comma", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/sahin\" onclick=\"WIKIDOT.page.listeners.userInfo(6233517); return false;\">sahin</a></span></p>"}
+{"id": "i233-var-t-cedilla", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/test\" onclick=\"WIKIDOT.page.listeners.userInfo(8850348); return false;\">test</a></span></p>"}
+{"id": "i233-var-t-caron", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/test\" onclick=\"WIKIDOT.page.listeners.userInfo(8850348); return false;\">test</a></span></p>"}
+{"id": "i233-var-t-stroke", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/test\" onclick=\"WIKIDOT.page.listeners.userInfo(8850348); return false;\">test</a></span></p>"}
+{"id": "i233-var-t-comma", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/test\" onclick=\"WIKIDOT.page.listeners.userInfo(8850348); return false;\">test</a></span></p>"}
+{"id": "i233-var-f-hook", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/foo\" onclick=\"WIKIDOT.page.listeners.userInfo(1989121); return false;\">foo</a></span></p>"}
+{"id": "i233-ctrl-l-stroke", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lukasz\" onclick=\"WIKIDOT.page.listeners.userInfo(4157855); return false;\">lukasz</a></span></p>"}
+{"id": "i233-ctrl-upper-s-cedilla", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/sahin\" onclick=\"WIKIDOT.page.listeners.userInfo(6233517); return false;\">sahin</a></span></p>"}
+{"id": "i233-ctrl-lower-f-hook", "output": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/foo\" onclick=\"WIKIDOT.page.listeners.userInfo(1989121); return false;\">foo</a></span></p>"}
