@@ -1,0 +1,16 @@
+{
+  "i321-live-witness-ul-li_-text-blank-li": "<ul>\n<li style=\"list-style: none\">[[li_]]ab</li>\n<li>c</li>\n</ul>\n<br />",
+  "i321-live-witness-ul-li_-pipe-table-li": "<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "i322-live-witness-ul_-space-li_": "<ul>\n<li style=\"list-style: none\">[[li_]]<br />\nx<br />\n[[/li]]</li>\n</ul>",
+  "i323-live-witness-ol-li_-closeli-space-blank-li": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na[[/li]]</li>\n<li>b</li>\n</ol>\n<br />",
+  "i324-live-witness-ul_-li_-multiline-pipe-closeli": "<ul>\n<li>a<br />\n[[li_]] ||x||y||<br />\n||a||b||<br />\n||c|| [[/li]]</li>\n<li>d</li>\n</ul>",
+  "i325-live-witness-ol-li-broken-pipe-table-tail": "<ol>\n<li><br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\ny&gt;@ @@||</li>\n</ol>\n<br />",
+  "i324-live-var-ul_-li_-pipe-no-closeli": "<ul>\n<li>a<br />\n[[li_]] ||x||y||<br />\n||a||b||<br />\n||c||</li>\n<li>d</li>\n</ul>",
+  "i324-live-var-ul_-li_-pipe-no-next-li": "<ul>\n<li>a<br />\n[[li_]]<br />\n||a||b||</li>\n</ul>",
+  "i325-live-var-ol-li-plain-pipe-table-tail": "<ol>\n<li><br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\ny<br /></li>\n</ol>\n<br />",
+  "i325-live-var-ol-li-textlead-pipe-table-tail": "<ol>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\ny<br /></li>\n</ol>\n<br />",
+  "ctrl-i322-live-unscored-ul-space-li_": "<ul>\n<li style=\"list-style: none\"><br />\n[[li_]]<br />\nx<br />\n[[/li]]</li>\n</ul>\n<br />",
+  "ctrl-i324-live-unscored-ul-li_-multiline-pipe": "<ul>\n<li>a<br />\n[[li_]] ||x||y||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>",
+  "ctrl-i325-root-pipe-table-followed-by-text": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>y</p>",
+  "ctrl-i321-ul-nested-ul-before-li": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ul>\n<li>a</li>\n</ul>\n</li>\n<li>b</li>\n</ul>\n<br />"
+}

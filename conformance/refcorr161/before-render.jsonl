@@ -1,0 +1,14 @@
+{"id": "i321-live-witness-ul-li_-text-blank-li", "output": "<ul>\n<li style=\"list-style: none\">[[li_]]</li>\n<li style=\"list-style: none\">ab</li>\n<li>c</li>\n</ul>\n<br />"}
+{"id": "i321-live-witness-ul-li_-pipe-table-li", "output": "<ul>\n<li style=\"list-style: none\">[[li_]]</li>\n<li style=\"list-style: none\"><br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i322-live-witness-ul_-space-li_", "output": "<ul>\n<li style=\"list-style: none\"><br />\n[[li_]]<br />\nx<br />\n[[/li]]</li>\n</ul>"}
+{"id": "i323-live-witness-ol-li_-closeli-space-blank-li", "output": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na[[/li]]<br /></li>\n<li>b</li>\n</ol>\n<br />"}
+{"id": "i324-live-witness-ul_-li_-multiline-pipe-closeli", "output": "<ul>\n<li>a<br />\n[[li_]] ||x||y||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>"}
+{"id": "i325-live-witness-ol-li-broken-pipe-table-tail", "output": "<ol>\n<li><br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>y&gt;@ @@||</p>\n</li>\n</ol>\n<br />"}
+{"id": "i324-live-var-ul_-li_-pipe-no-closeli", "output": "<ul>\n<li>a<br />\n[[li_]] ||x||y||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>\n</li>\n<li>d</li>\n</ul>"}
+{"id": "i324-live-var-ul_-li_-pipe-no-next-li", "output": "<ul>\n<li>a<br />\n[[li_]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</li>\n</ul>"}
+{"id": "i325-live-var-ol-li-plain-pipe-table-tail", "output": "<ol>\n<li><br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>y<br /></p>\n</li>\n</ol>\n<br />"}
+{"id": "i325-live-var-ol-li-textlead-pipe-table-tail", "output": "<ol>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>y<br /></p>\n</li>\n</ol>\n<br />"}
+{"id": "ctrl-i322-live-unscored-ul-space-li_", "output": "<ul>\n<li style=\"list-style: none\"><br />\n[[li_]]<br />\nx<br />\n[[/li]]</li>\n</ul>\n<br />"}
+{"id": "ctrl-i324-live-unscored-ul-li_-multiline-pipe", "output": "<ul>\n<li>a<br />\n[[li_]] ||x||y||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>"}
+{"id": "ctrl-i325-root-pipe-table-followed-by-text", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>y</p>"}
+{"id": "ctrl-i321-ul-nested-ul-before-li", "output": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ul>\n<li>a</li>\n</ul>\n</li>\n<li>b</li>\n</ul>\n<br />"}

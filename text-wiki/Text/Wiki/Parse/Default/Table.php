@@ -51,6 +51,69 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
     
     public $regex = '/\n((\|\|).*)(\n)(?!(\|\|))/Us';
 
+    protected $insideExplicitLi = false;
+
+    /**
+     * Track whether each matched pipe table sits inside an open explicit [[li]]
+     * so trailing text on the next line inside the same [[li]] is not split into
+     * a separate <p> by a synthetic blank line (REFCORR161 #325).
+     */
+    function parse()
+    {
+        $source = $this->wiki->source;
+        if (strpos($source, '||') === false) {
+            return;
+        }
+        $delim = $this->wiki->delim;
+        $d = preg_quote($delim, '/');
+        $offset = 0;
+        $out = '';
+        $liDepth = 0;
+        while (preg_match($this->regex, $source, $matches, PREG_OFFSET_CAPTURE, $offset)) {
+            $matchPos = $matches[0][1];
+            $matchStr = $matches[0][0];
+            $gap = substr($source, $offset, $matchPos - $offset);
+            if (strpos($gap, $delim) !== false && preg_match_all('/' . $d . '(\d+)' . $d . '/', $gap, $tm)) {
+                foreach ($tm[1] as $tid) {
+                    $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                    if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])) {
+                        if ($tok[1]['type'] === 'explicit_item_start') {
+                            $liDepth++;
+                        } elseif ($tok[1]['type'] === 'explicit_item_end' && $liDepth > 0) {
+                            $liDepth--;
+                        }
+                    }
+                }
+            }
+            $liDepthBefore = $liDepth;
+            $matchClosesLi = false;
+            if (strpos($matchStr, $delim) !== false && preg_match_all('/' . $d . '(\d+)' . $d . '/', $matchStr, $tm2)) {
+                foreach ($tm2[1] as $tid) {
+                    $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                    if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])) {
+                        if ($tok[1]['type'] === 'explicit_item_start') {
+                            $liDepth++;
+                        } elseif ($tok[1]['type'] === 'explicit_item_end') {
+                            $matchClosesLi = true;
+                            if ($liDepth > 0) {
+                                $liDepth--;
+                            }
+                        }
+                    }
+                }
+            }
+            $this->insideExplicitLi = ($liDepthBefore > 0 && !$matchClosesLi);
+            $plainMatches = array();
+            foreach ($matches as $k => $v) {
+                $plainMatches[$k] = $v[0];
+            }
+            $out .= $gap . $this->process($plainMatches);
+            $offset = $matchPos + strlen($matchStr);
+        }
+        $this->insideExplicitLi = false;
+        $this->wiki->source = $out . substr($source, $offset);
+    }
+
     /**
     * 
     * Generates a replacement for the matched text.
@@ -277,6 +340,9 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         // we're done!
         if ($trailingClosers !== '') {
             return "\n$return" . $trailingClosers . "\n";
+        }
+        if ($this->insideExplicitLi) {
+            return "\n$return";
         }
         return "\n$return\n\n";
     }
