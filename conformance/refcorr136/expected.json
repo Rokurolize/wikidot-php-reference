@@ -1,0 +1,15 @@
+{
+  "i234-w41-s9-37-combined": "<p>a b a b a b</p>\n<p><strong>a b</strong></p>\n<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</table>\n<p><span style=\"white-space: pre-wrap;\">a b</span> <span style=\"white-space: pre-wrap;\">a b</span> <span style=\"white-space: pre-wrap;\">a b</span> <span style=\"white-space: pre-wrap;\">&#32;</span></p>",
+  "i234-standalone-ht": "",
+  "i234-standalone-lf": "",
+  "i234-standalone-cr": "",
+  "i234-inline-between-text": "<p>a b a b a b</p>",
+  "i234-inside-strong": "<p><strong>a b</strong></p>",
+  "i234-inside-table-cells": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</table>",
+  "i234-multi-ws-entities-only": "",
+  "i234-spaced-siblings": "<p></p>",
+  "ctrl-mixed-text-and-space-entity": "<p><span style=\"white-space: pre-wrap;\">a b</span> <span style=\"white-space: pre-wrap;\">a b</span> <span style=\"white-space: pre-wrap;\">a b</span> <span style=\"white-space: pre-wrap;\">&#32;</span></p>",
+  "ctrl-plain-raw-entities-literal": "<p><span style=\"white-space: pre-wrap;\">&amp;#9;</span> <span style=\"white-space: pre-wrap;\">&amp;#10;</span> <span style=\"white-space: pre-wrap;\">&amp;#13;</span></p>",
+  "ctrl-angle-raw-space-and-nbsp": "<p><span style=\"white-space: pre-wrap;\">&#32;</span> <span style=\"white-space: pre-wrap;\">&nbsp;</span> <span style=\"white-space: pre-wrap;\">&nbsp;</span></p>",
+  "ctrl-angle-raw-empty-and-c0-literal": "<p><span style=\"white-space: pre-wrap;\">&amp;#1;</span> <span style=\"white-space: pre-wrap;\">&amp;#0;</span></p>"
+}

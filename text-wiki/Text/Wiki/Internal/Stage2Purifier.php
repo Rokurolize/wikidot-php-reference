@@ -81,26 +81,9 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             );
         }
 
-        // Preserve empty <span style="white-space: pre-wrap;"></span> emitted
-        // by Raw (REFCORR96/99): live Wikidot's older libtidy retains it,
-        // whereas stock libtidy.so.58 prunes empty inline spans.
-        $codeForTidy = $code;
-        $emptyToken = null;
-        if (strpos($codeForTidy, '<span style="white-space: pre-wrap;"></span>') !== false) {
-            $emptyToken = "\xEE\x80\x81";
-            while (strpos($codeForTidy, $emptyToken) !== false) {
-                $emptyToken .= "\xEE\x80\x81";
-            }
-            $codeForTidy = str_replace(
-                '<span style="white-space: pre-wrap;"></span>',
-                '<span style="white-space: pre-wrap;">' . $emptyToken . '</span>',
-                $codeForTidy
-            );
-        }
-
         $head = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
         $tail = ' </body><!--wrapdelimiter--></html>';
-        $wrapped = $head . $codeForTidy . $tail;
+        $wrapped = $head . $code . $tail;
         $len = strlen($wrapped);
 
         $doc = null;
@@ -192,9 +175,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         // live (refcorr85 1900-empty-toc-headings); an empty heading before a
         // non-empty one keeps its newline (refcorr38 probe-task31, exact today).
         $out = preg_replace_callback('/<h([1-6])\b[^>]*><\/h\1>\n(?=<h[1-6]\b[^>]*><\/h[1-6]>)/', function ($m) { return substr($m[0], 0, -1); }, $out);
-        if ($emptyToken !== null) {
-            $out = str_replace($emptyToken, '', $out);
-        }
         if ($emptyPSentinel !== null) {
             $out = str_replace($emptyPSentinel, '', $out);
         }
