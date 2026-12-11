@@ -92,7 +92,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * run consisting only of a scored span keeps its bare-element shape.
      */
     protected $scoredSpans = array();
-    protected $tabScoredAnchors = array();
+    protected $scopedScoredAnchors = array();
 
     protected $skipMap = null;
     protected $blockLeadSkipMap = null;
@@ -123,12 +123,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     function parse() {
         $this->scoredSpans = array();
-        $this->tabScoredAnchors = array();
+        $this->scopedScoredAnchors = array();
         $this->initSkipMaps();
         $hasHoriz = false;
         $hasTableadv = false;
         $hasInlineListLead = false;
-        $hasTabview = false;
+        $hasScopedAnchorContainer = false;
         foreach ($this->wiki->tokens as $tok) {
             $r = isset($tok[0]) ? $tok[0] : '';
             if ($r === 'Horiz') {
@@ -137,8 +137,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $hasTableadv = true;
             } elseif ($r === 'List' && !empty($tok[1]['inline_list_lead'])) {
                 $hasInlineListLead = true;
-            } elseif ($r === 'Tabview') {
-                $hasTabview = true;
+            } elseif ($r === 'Tabview' || $r === 'Collapsible') {
+                $hasScopedAnchorContainer = true;
             }
         }
         if ($hasHoriz) {
@@ -150,9 +150,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if (stripos($this->wiki->source, '[[span_') !== false) {
             $this->tokenizeScoredSpans();
         }
-        if ($hasTabview && !empty($this->wiki->vars['scored_anchors'])
+        if ($hasScopedAnchorContainer && !empty($this->wiki->vars['scored_anchors'])
             && is_array($this->wiki->vars['scored_anchors'])) {
-            $this->collectTabScoredAnchors();
+            $this->collectScopedScoredAnchors();
         }
         parent::parse();
         if ($hasInlineListLead) {
@@ -161,19 +161,21 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     }
 
     /**
-     * REFCORR138 (#246): Tabview::_handleTab() wraps each tab body in fresh
-     * `\n\n` delimiters after Anchor has already run, so live Wikidot wraps
-     * standalone scored `[[a_ ...]]...[[/a]]` inside `[[tab]]` in `<p>...</p>`.
-     * Record scored-anchor end tokens that sit inside a tab body so process()
-     * does not suppress their paragraph wrapper.
+     * REFCORR138 (#246) + REFCORR142 (#256): Tabview::_handleTab() and
+     * Collapsible::process() wrap their bodies in fresh `\n\n` delimiters
+     * after Anchor has already run, so live Wikidot wraps scored
+     * `[[a_ ...]]...[[/a]]` inside `[[tab]]` and `[[collapsible]]` in `<p>...</p>`.
+     * Record scored-anchor end tokens inside those bodies so process() does not
+     * suppress their paragraph wrapper.
      */
-    protected function collectTabScoredAnchors() {
+    protected function collectScopedScoredAnchors() {
         $delim = $this->wiki->delim;
         $scoredAnchors = $this->wiki->vars['scored_anchors'];
         if (!preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $this->wiki->source, $matches)) {
             return;
         }
         $tabDepth = 0;
+        $collapsibleDepth = 0;
         foreach ($matches[1] as $tidStr) {
             $tid = (int)$tidStr;
             if (!isset($this->wiki->tokens[$tid])) {
@@ -186,13 +188,70 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 } elseif ($tok[1]['type'] === 'tabEnd' && $tabDepth > 0) {
                     $tabDepth--;
                 }
-            } elseif ($tabDepth > 0) {
+            } elseif ($tok[0] === 'Collapsible' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'start') {
+                    $collapsibleDepth++;
+                } elseif ($tok[1]['type'] === 'end' && $collapsibleDepth > 0) {
+                    $collapsibleDepth--;
+                }
+            } elseif ($tabDepth > 0 || $collapsibleDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
-                    $this->tabScoredAnchors[$lit] = true;
+                    $this->scopedScoredAnchors[$lit] = true;
                 }
             }
         }
+    }
+
+    /**
+     * REFCORR142 (#255): whether $rtrimmedRun (the paragraph run with only
+     * trailing CR/LF stripped, preserving any trailing horizontal whitespace)
+     * consists solely of a single balanced early-tokenized scored Span pair.
+     */
+    protected function runIsStandaloneScoredSpan($rtrimmedRun, $delim) {
+        $len = strlen($rtrimmedRun);
+        if ($len === 0 || $rtrimmedRun[0] !== $delim || $rtrimmedRun[$len - 1] !== $delim) {
+            return false;
+        }
+        $segs = $this->splitRunSegments($rtrimmedRun, $delim);
+        $lastIdx = count($segs) - 1;
+        $depth = 0;
+        foreach ($segs as $i => $seg) {
+            if (isset($seg['token'])) {
+                $tok = isset($this->wiki->tokens[$seg['token']])
+                    ? $this->wiki->tokens[$seg['token']] : null;
+                if ($tok !== null && $tok[0] === 'Span' && isset($tok[1]['type'])) {
+                    $t = $tok[1]['type'];
+                    if ($t === 'start') {
+                        if ($i === 0) {
+                            if (empty($tok[1]['scored'])) {
+                                return false;
+                            }
+                            $depth = 1;
+                        } else {
+                            if ($depth === 0) {
+                                return false;
+                            }
+                            $depth++;
+                        }
+                        continue;
+                    } elseif ($t === 'end') {
+                        $depth--;
+                        if ($depth < 0) {
+                            return false;
+                        }
+                        if ($depth === 0) {
+                            return ($i === $lastIdx && !empty($tok[1]['scored']));
+                        }
+                        continue;
+                    }
+                }
+            }
+            if ($depth === 0) {
+                return false;
+            }
+        }
+        return false;
     }
 
     /**
@@ -1188,13 +1247,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // Scored anchor ([[a_ ...]]...[[/a]]) paragraph-wrapper suppression (PG-F1):
         // when a run ends with a scored anchor closing token (either standalone
         // [[a_]]X[[/a]] or a line ending with a scored anchor), keep it bare.
+        // REFCORR142 (#256): preserve trailing horizontal whitespace via
+        // rtrim($run, "\r\n") so `[[a_]]x[[/a]] \n\n` still wraps in <p>,
+        // and skip suppression inside [[tab]] / [[collapsible]] bodies.
+        $rtrimmedRun = rtrim($run, "\r\n");
         if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
             foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
-                if (!empty($this->tabScoredAnchors[$endTok])) {
+                if (!empty($this->scopedScoredAnchors[$endTok])) {
                     continue;
                 }
                 $endLen = strlen($endTok);
-                if ($endLen > 0 && substr($trimmedRun, -$endLen) === $endTok && strpos($trimmedRun, $startTok) !== false) {
+                if ($endLen > 0 && substr($rtrimmedRun, -$endLen) === $endTok && strpos($trimmedRun, $startTok) !== false) {
                     return $run;
                 }
             }
@@ -1232,6 +1295,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // excepted here.
         if (isset($this->scoredSpans[$key])
             && $trimmedRun === trim($this->scoredSpans[$key])) {
+            return $run;
+        }
+        if ($this->wiki->tokens[$key][0] === 'Span'
+            && !empty($this->wiki->tokens[$key][1]['scored'])
+            && $this->runIsStandaloneScoredSpan($rtrimmedRun, $delim)) {
             return $run;
         }
 

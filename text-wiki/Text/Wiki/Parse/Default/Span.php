@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
+require_once __DIR__ . '/../../Internal/TokenStream.php';
 
 /**
  *
@@ -332,7 +333,24 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $onLineFramedBlock = (strpos($lineBeforeSpan, ': ') === 0
                 || ($listLineBoundary && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
-        $trail = (!$trailHasLeadSpace && !$onLineFramedBlock && $this->earlyRunHasBreak($trailRaw))
+        // REFCORR142 (#255): do not collapse a trailing line break before an
+        // already-tokenized Heading or Horiz block token, so a leading scored
+        // [[span_]] stays in its own paragraph run instead of fusing across
+        // Heading/Horiz into later prose runs.
+        $beforeHeadingOrHoriz = false;
+        if ($afterOffset < strlen($source) && $source[$afterOffset] === $this->wiki->delim) {
+            $parsedAfter = Text_Wiki_Internal_TokenStream::placeholderAt(
+                $source, $afterOffset, $this->wiki->delim
+            );
+            if ($parsedAfter !== null && isset($this->wiki->tokens[$parsedAfter[0]])) {
+                $afterRule = $this->wiki->tokens[$parsedAfter[0]][0];
+                if ($afterRule === 'Heading' || $afterRule === 'Horiz') {
+                    $beforeHeadingOrHoriz = true;
+                }
+            }
+        }
+        $trail = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeadingOrHoriz
+            && $this->earlyRunHasBreak($trailRaw))
             ? '' : $trailRaw;
         $inner = trim($bodyRaw, "\r\n");
         $span = $this->process(array(
