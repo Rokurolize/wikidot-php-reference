@@ -1,0 +1,271 @@
+<?php
+
+/**
+* 
+* Parses for table markup.
+* 
+* @category Text
+* 
+* @package Text_Wiki
+* 
+* @author Paul M. Jones <pmjones@php.net>
+* 
+* @license LGPL
+* 
+* @version $Id$
+* 
+*/
+
+/**
+* 
+* Parses for table markup.
+* 
+* This class implements a Text_Wiki_Parse to find source text marked as a
+* set of table rows, where a line start and ends with double-pipes (||)
+* and uses double-pipes to separate table cells.  The rows must be on
+* sequential lines (no blank lines between them) -- a blank line
+* indicates the beginning of a new table.
+*
+* @category Text
+* 
+* @package Text_Wiki
+* 
+* @author Paul M. Jones <pmjones@php.net>
+* 
+*/
+
+class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
+
+    /**
+    * 
+    * The regular expression used to parse the source text and find
+    * matches conforming to this rule.  Used by the parse() method.
+    * 
+    * @access public
+    * 
+    * @var string
+    * 
+    * @see parse()
+    * 
+    */
+    
+    public $regex = '/\n((\|\|).*)(\n)(?!(\|\|))/Us';
+
+    /**
+    * 
+    * Generates a replacement for the matched text.
+    * 
+    * Token options are:
+    * 
+    * 'type' =>
+    *     'table_start' : the start of a bullet list
+    *     'table_end'   : the end of a bullet list
+    *     'row_start' : the start of a number list
+    *     'row_end'   : the end of a number list
+    *     'cell_start'   : the start of item text (bullet or number)
+    *     'cell_end'     : the end of item text (bullet or number)
+    * 
+    * 'cols' => the number of columns in the table (for 'table_start')
+    * 
+    * 'rows' => the number of rows in the table (for 'table_start')
+    * 
+    * 'span' => column span (for 'cell_start')
+    * 
+    * 'attr' => column attribute flag (for 'cell_start')
+    * 
+    * @access public
+    *
+    * @param array &$matches The array of matches from parse().
+    *
+    * @return A series of text and delimited tokens marking the different
+    * table elements and cell text.
+    *
+    */
+    
+    function process($matches)
+    {
+        // our eventual return value
+        $return = '';
+        
+        // the number of columns in the table
+        $num_cols = 0;
+        
+        // the number of rows in the table
+        $num_rows = 0;
+
+        // R2-Table correction C2: a row that produces no content cell still
+        // owns one empty cell. Live probe p03 shows that this empty cell has
+        // span one even when the row is made of several bare pipe pairs, so
+        // the span accumulated from those pairs is deliberately not carried
+        // into the empty cell. Spans from empty cells are still carried into
+        // a following content cell, which pins such as simple and
+        // simple-aligned-colspan require.
+        
+        // rows are separated by newlines in the matched text
+        $rows = explode("\n", $matches[1]);
+        $trailingClosers = '';
+        
+        // loop through each row
+        foreach ($rows as $rowIdx => $row) {
+            
+            // increase the row count
+            $num_rows ++;
+            
+            // start a new row
+            $return .= $this->wiki->addToken(
+                $this->rule,
+                array('type' => 'row_start')
+            );
+            
+            // cells are separated by double-pipes
+            $cell = explode("||", $row);
+            
+            // get the number of cells (columns) in this row
+            $last = count($cell) - 1;
+            // REFCORR95 (#2500 p13) / REFCORR131 (#221): when a simple table ends
+            // an explicit [[li]], List has already placed explicit_item_end /
+            // explicit_list_end tokens after the final `||` on the last row.
+            // Preserve them after </table> only when the tail contains exclusively
+            // those list closers (and optional whitespace); when a following
+            // [[li]]...[[/li]] is swallowed into $cell[$last], live Wikidot drops
+            // the entire tail including the trailing closers.
+            if ($rowIdx === count($rows) - 1 && $last >= 1 && $cell[$last] !== ''
+                && strpos($cell[$last], $this->wiki->delim) !== false) {
+                $d = preg_quote($this->wiki->delim, '/');
+                $candidateClosers = '';
+                $remainder = preg_replace_callback(
+                    '/' . $d . '(\d+)' . $d . '/',
+                    function ($m) use (&$candidateClosers) {
+                        $tid = $m[1];
+                        $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                        if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])
+                            && ($tok[1]['type'] === 'explicit_item_end' || $tok[1]['type'] === 'explicit_list_end')) {
+                            $candidateClosers .= $this->wiki->delim . $tid . $this->wiki->delim;
+                            return '';
+                        }
+                        return $m[0];
+                    },
+                    $cell[$last]
+                );
+                if ($candidateClosers !== '' && trim($remainder) === '') {
+                    $trailingClosers .= $candidateClosers;
+                }
+            }
+            
+            // is this more than the current column count?
+            // (we decrease by 1 because we never use cell zero)
+            if ($last - 1 > $num_cols) {
+                // increase the column count
+                $num_cols = $last - 1;
+            }
+            
+            // by default, cells span only one column (their own)
+            $span = 1;
+
+            // ignore cell zero, and ignore the "last" cell; cell zero
+            // is before the first double-pipe, and the "last" cell is
+            // after the last double-pipe. both are always empty.
+            for ($i = 1; $i < $last; $i ++) {
+                
+                // if there is no content at all, then it's an instance
+                // of two sets of || next to each other, indicating a
+                // span.
+                if ($cell[$i] == '') {
+                    
+                    // add to the span and loop to the next cell
+                    $span += 1;
+                    continue;
+                    
+                } else {
+                    
+                    // this cell has content.
+
+                    // find any special "attr"ibute cell markers
+                    if (substr($cell[$i], 0, 2) == '> ') {
+                        // right-align
+                        $attr = 'right';
+                        $cell[$i] = substr($cell[$i], 2);
+                    } elseif (substr($cell[$i], 0, 2) == '= ') {
+                        // center-align
+                        $attr = 'center';
+                        $cell[$i] = substr($cell[$i], 2);
+                    } elseif (substr($cell[$i], 0, 2) == '< ') {
+                        // left-align
+                        $attr = 'left';
+                        $cell[$i] = substr($cell[$i], 2);
+                    } elseif (substr($cell[$i], 0, 2) == '~ ') {
+                        $attr = 'header';
+                        $cell[$i] = substr($cell[$i], 2);
+                    } else {
+                        $attr = null;
+                    }
+                    
+                    $edgeLead = preg_match('/^[ \t]/', $cell[$i]) === 1;
+                    $edgeTrail = preg_match('/[ \t]$/', $cell[$i]) === 1;
+
+                    // start a new cell...
+                    $return .= $this->wiki->addToken(
+                        $this->rule, 
+                        array (
+                            'type' => 'cell_start',
+                            'attr' => $attr,
+                            'span' => $span,
+                            'edge_lead' => $edgeLead,
+                            'edge_trail' => $edgeTrail
+                        )
+                    );
+                    
+                    // ...add the content.
+                    $return .= trim($cell[$i]);
+                    
+                    // ...and end the cell.
+                    $return .= $this->wiki->addToken(
+                        $this->rule, 
+                        array (
+                            'type' => 'cell_end',
+                            'attr' => $attr,
+                            'span' => $span,
+                            'edge_trail' => $edgeTrail
+                        )
+                    );
+                    
+                    // reset the span.
+                    $span = 1;
+                }
+                    
+            }
+
+            
+            // end the row
+            $return .= $this->wiki->addToken(
+                $this->rule,
+                array('type' => 'row_end')
+            );
+            
+        }
+        
+        // wrap the return value in start and end tokens 
+        $return =
+            $this->wiki->addToken(
+                $this->rule,
+                array(
+                    'type' => 'table_start',
+                    'rows' => $num_rows,
+                    'cols' => $num_cols
+                )
+            )
+            . $return .
+            $this->wiki->addToken(
+                $this->rule,
+                array(
+                    'type' => 'table_end'
+                )
+            );
+        
+        // we're done!
+        if ($trailingClosers !== '') {
+            return "\n$return" . $trailingClosers . "\n";
+        }
+        return "\n$return\n\n";
+    }
+}
