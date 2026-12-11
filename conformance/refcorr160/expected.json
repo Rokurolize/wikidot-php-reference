@@ -1,0 +1,15 @@
+{
+  "i317-w51-s2-min-01-footnoteblock-eof-spaces": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Notes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>",
+  "i319-w51-s2-min-04-raw-angle-quad-at": "<p>@@a &amp; b &lt; cunclosed</p>",
+  "i319-w51-s2-min-05-raw-angle-triple-at-angle": "<p><span style=\"white-space: pre-wrap;\">&#32;&#32;spaced&#32;&#32;</span></p>",
+  "i320-w51-s2-min-07-tableadv-trailing-invalid-row": "[[row]]<br />\n[[hcell_]]c[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<p>a</p>\n<p>b</p>\n</td>\n</tr>\n</table>",
+  "i326-w51-s2-min-14-tableadv-trailing-scored-cell-and-row": "[[cell_]]b[[/cell]][[row]]<br />\n[[hcell_]]c[[/hcell]]<br />\n[[hcell]]d[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "i320-w52-s2-ctrl-01-trailing-row-scored-cell": "[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "i326-w52-s2-ctrl-02-single-row-trailing-scored-cell": "[[cell_]]b[[/cell]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "i320-w52-s2-ctrl-03-attributed-table-trailing-row-scored-cell": "[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]\n<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+  "ctrl-i317-footnoteblock-inline-text": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<br />\ntail",
+  "ctrl-i317-footnoteblock-empty-plain": "<p>hello</p>",
+  "ctrl-i319-raw-angle-plain-close": "<p>after</p>",
+  "ctrl-i326-normal-two-row-table": "<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<th>d</th>\n</tr>\n</table>",
+  "ctrl-i326-trailing-row-unclosed-cell-stays-literal": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[hcell_]]c<br />\n[[/row]]<br />\n[[/table]]</p>"
+}
