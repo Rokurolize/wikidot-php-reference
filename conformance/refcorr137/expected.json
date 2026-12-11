@@ -1,0 +1,12 @@
+{
+  "i243-w42-s7-25-anchor-before-close-div": "<p>[[div class=&quot;d1&quot;]]<a href=\"/foo\">link1</a>[<a href=\"/div]][[div_\">class=&quot;d2&quot;</a>]<a href=\"/bar\">link2</a>[[/div]]</p>",
+  "i243-single-div-anchor-close": "<p>[[div class=&quot;d1&quot;]]<a href=\"/foo\">link1</a>[[/div]]</p>",
+  "i244-w42-s7-30-div-dotall-span-anchor": "<div class=\"a\">[[div class=&quot;b&quot;]]<span class=\"s\">x</span><a href=\"/y\">y</a></div>\n<br />\n[[/div]]",
+  "i244-div-dotall-span-only": "<div class=\"a\">[[div class=&quot;b&quot;]]<span class=\"s\">x</span></div>\n<br />\n[[/div]]",
+  "i244-div-dotall-same-line-text": "<div class=\"a\">[[div class=&quot;b&quot;]]inline text</div>\n<br />\n[[/div]]",
+  "ctrl-i243-anchor-before-open-div": "<a href=\"/foo\">link1</a>\n<div class=\"d2\">body</div>",
+  "ctrl-i243-anchor-before-heading": "<a href=\"/foo\">link1</a>\n<h1 id=\"toc0\"><span>Heading</span></h1>",
+  "ctrl-i243-refcorr99-scored-nested-in-div": "<p>[[div class=&quot;case-p06&quot;]]<a href=\"/1\">a</a> <a href=\"/2\">b</a> c<br />\n[[/div]]</p>",
+  "ctrl-i244-refcorr123-adjacent-close-div": "<div class=\"a\">\n<div class=\"b\"></div>\n</div>",
+  "ctrl-i244-normal-nested-divs": "<div class=\"a\">\n<div class=\"b\">\n<p>hi</p>\n</div>\n</div>"
+}

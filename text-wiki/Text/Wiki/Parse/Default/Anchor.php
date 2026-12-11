@@ -394,9 +394,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             if ($scored) {
                 // If followed by 1-2 newlines and then non-newline content, join the following line,
                 // EXCEPT do not pull a following block directive (e.g. [[div_]]) or heading onto
-                // the scored anchor line (REFCORR94 #2461).
+                // the scored anchor line (REFCORR94 #2461); closing directives such as
+                // [[/div]] are NOT excluded so scored [[a_]] joins them (REFCORR137 #243).
                 $afterScored = substr($source, $fullEnd);
-                $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)/i', $afterScored) === 1);
                 if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                 }
