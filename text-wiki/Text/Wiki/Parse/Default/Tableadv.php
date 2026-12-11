@@ -279,6 +279,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $rowCursor = $row[0][1] + strlen($row[0][0]);
         }
         $gap = substr($body, $rowCursor);
+        $innerCloseTail = null;
         if (trim($gap) !== '') {
             // REFCORR153 (#289) + REFCORR156 (#301): when trailing non-row
             // content after the final valid [[row]]...[[/row]] consists of one
@@ -310,6 +311,13 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $rowsOut .= $gap;
                     $hasInterRowContent = true;
                 }
+            } elseif (preg_match('~^\s*\[\[/table\]\](.*)$~si', $gap, $innerCloseMatch)) {
+                // REFCORR167 (#350): when an inner [[table]]...[[/table]] inside
+                // a cell failed to parse and stayed literal, live closes the outer
+                // table at that inner [[/table]] and leaves the remaining suffix
+                // plus the outer [[/table]] literal after the table.
+                $outerCloser = substr($matches[0], -strlen('[[/table]]'));
+                $innerCloseTail = $innerCloseMatch[1] . $outerCloser;
             } else {
                 return $matches[0];
             }
@@ -321,6 +329,12 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
         if ($unprefixedBqTail !== null) {
             return $start . $rowsOut . $end . $unprefixedBqTail . "\n\n[[/row]]\n[[/table]]";
+        }
+        if ($innerCloseTail !== null) {
+            if ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") {
+                return $start . $rowsOut . $end . "\n" . $innerCloseTail;
+            }
+            return $start . $rowsOut . $end . $innerCloseTail;
         }
         return $start . $rowsOut . $end;
     }

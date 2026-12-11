@@ -404,7 +404,8 @@ class Text_Wiki_Internal_TableadvHelper
             $replacement = "\n" . $replacement;
         }
         $end = $offset + strlen($full);
-        if ($end < $n && $src[$end] === "\n") {
+        if ($end < $n && $src[$end] === "\n"
+            && strcasecmp(substr($replacement, -10), '[[/table]]') !== 0) {
             $replacement .= "\n";
         }
         return $replacement;

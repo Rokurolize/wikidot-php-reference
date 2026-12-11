@@ -127,9 +127,10 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                         }
                         $end = $afterClose + 2;
                         $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
+                        $beforeLine = ($end + 1 < $n && $src[$end] === "\n" && $src[$end + 1] !== "\n");
                         $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
                             || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
-                        if ($afterLine || $inPipeCell) {
+                        if ($afterLine || $beforeLine || $inPipeCell) {
                             $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
                         }
                         if ($k - $afterClose > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
@@ -233,7 +234,10 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             if (substr($body, -1) === "\n" && substr_count($body, "\n") === 1
                 && $closeRun >= 2) {
                 $trimmed = substr($body, 0, -1);
-                if ($trimmed === '') {
+                // REFCORR167 (#347): only a 2-@ opener with empty trimmed body
+                // (`@@\n@@`) is a pure cross-line space; a 3-@ opener (`@@@\n@@`)
+                // carries its extra `@` as the raw body (`@`) before the space.
+                if ($trimmed === '' && $run === 2) {
                     $out .= "\xFE\xFE";
                 } elseif (($run === 2 || $run === 3) && preg_match('/@<[^\n]*?>@/', $trimmed)) {
                     // REFCORR152 (#288): cross-line @@...\n@@ whose body
@@ -282,9 +286,10 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // that opens a complete same-line `@<...>@` (angle raw runs first).
                 $end = $close + 2;
                 $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
+                $beforeLine = ($end + 1 < $n && $src[$end] === "\n" && $src[$end + 1] !== "\n");
                 $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
                     || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
-                if ($afterLine || $inPipeCell) {
+                if ($afterLine || $beforeLine || $inPipeCell) {
                     $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
                 }
                 if ($closeRun > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
