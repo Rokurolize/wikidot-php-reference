@@ -116,39 +116,35 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $rowsOut .= $gap;
                 $hasInterRowContent = true;
             }
-            preg_match_all($cellRe, $row[2][0], $cells, PREG_SET_ORDER);
+            $rowBody = $row[2][0];
+            preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             if (count($cells) === 0) {
                 return $matches[0];
             }
-            $residual = trim(preg_replace($cellRe, '', $row[2][0]));
-            $rowTrailingResidual = '';
-            if ($residual !== '') {
-                // REFCORR95 (#2493): `> [[table]] / > [[row]] / > [[cell]]A[[/cell]]`
-                // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
-                // end token inside the row body. Live still opens `<table><tr><td>A</td>`
-                // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
-                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($residual, $this->wiki)
-                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki)) {
-                    $unprefixedBqTail = $residual;
-                } else {
-                    $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($residual, $this->wiki);
-                    if ($listCellTail === null) {
-                        return $matches[0];
-                    }
-                    $rowTrailingResidual = $listCellTail;
-                    $hasInterRowContent = true;
-                }
+            $leadingCells = substr($rowBody, 0, $cells[0][0][1]);
+            if (trim($leadingCells) !== '') {
+                return $matches[0];
             }
             $cellsOut = '';
+            $cellCursor = $cells[0][0][1];
             foreach ($cells as $cell) {
+                // REFCORR127 (#203): preserve inter-cell text between [[/cell]]
+                // and [[cell]] inside <tr> so Stage 2 Tidy foster-parents it
+                // before <table> (matching inter-row gap handling).
+                $cellGap = substr($rowBody, $cellCursor, $cell[0][1] - $cellCursor);
+                $cellGap = Text_Wiki_Internal_TableadvHelper::interRowContent($cellGap);
+                if (trim($cellGap) !== '') {
+                    $cellsOut .= $cellGap;
+                    $hasInterRowContent = true;
+                }
                 // REFCORR3 C-SUSPECT-LISTTABLE-2: the opener grammar stays
                 // case-insensitive, but header-ness comes only from the exact
                 // lower-case closer. An upper-case [[/HCELL]] is a plain cell.
-                $isHeader = ($cell[4] === 'hcell');
-                $attrs = $this->buildAttrs($cell[2], 'cell');
+                $isHeader = ($cell[4][0] === 'hcell');
+                $attrs = $this->buildAttrs($cell[2][0], 'cell');
                 // REFCORR95 (#2500 p26): balance crossed [[div]] tokens across cells.
                 $content = Text_Wiki_Internal_TableadvHelper::balanceCrossedDivsInCell(
-                    $cell[3],
+                    $cell[3][0],
                     $this->wiki
                 );
                 // Keep paragraph boundaries when the authored body carries
@@ -163,6 +159,26 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     . $content
                     . $this->wiki->addToken($this->rule, array(
                         'type' => 'cellEnd', 'header' => $isHeader));
+                $cellCursor = $cell[0][1] + strlen($cell[0][0]);
+            }
+            $trailingCells = trim(substr($rowBody, $cellCursor));
+            $rowTrailingResidual = '';
+            if ($trailingCells !== '') {
+                // REFCORR95 (#2493): `> [[table]] / > [[row]] / > [[cell]]A[[/cell]]`
+                // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
+                // end token inside the row body. Live still opens `<table><tr><td>A</td>`
+                // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
+                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
+                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki)) {
+                    $unprefixedBqTail = $trailingCells;
+                } else {
+                    $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
+                    if ($listCellTail === null) {
+                        return $matches[0];
+                    }
+                    $rowTrailingResidual = $listCellTail;
+                    $hasInterRowContent = true;
+                }
             }
             $rowAttrs = $this->buildAttrs($row[1][0], 'row');
             $rowsOut .= $this->wiki->addToken($this->rule, array(

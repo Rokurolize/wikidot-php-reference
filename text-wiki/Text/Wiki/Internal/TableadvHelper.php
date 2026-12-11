@@ -21,23 +21,16 @@ class Text_Wiki_Internal_TableadvHelper
      * only at this block level; data-* names are allowed separately).
      * aria-* names and align are dropped on live (REFCORR3 C-R45-2, C-R45-3).
      * REFCORR89 (#2297): live strips `headers` and `scope` on [[hcell]]/cells.
+     * REFCORR127 (#202): live strips legacy/global HTML attributes (`border`,
+     * `bgcolor`, `width`, `height`, `dir`, `lang`, `tabindex`, `name`, `span`,
+     * `alt`, `href`, `src`, `value`, etc.), retaining only standard Wikidot
+     * attributes (`id`, `class`, `style`, `role`, `type`), `data-*`, and
+     * (on cells only) `colspan`/`rowspan`.
      *
      * @var array
      */
     public static $safeAttrs = array(
-        'accept', 'alt', 'autocapitalize', 'autoplay', 'background',
-        'bgcolor', 'border', 'buffered', 'checked', 'cite', 'class', 'cols',
-        'colspan', 'contenteditable', 'controls', 'coords', 'datetime',
-        'decoding', 'default', 'dir', 'dirname', 'disabled', 'download',
-        'draggable', 'for', 'form', 'frameborder', 'height',
-        'hidden', 'high', 'href', 'hreflang', 'id', 'inputmode', 'ismap',
-        'itemprop', 'kind', 'label', 'lang', 'list', 'loop', 'low', 'max',
-        'maxlength', 'min', 'minlength', 'multiple', 'muted', 'name',
-        'optimum', 'pattern', 'placeholder', 'poster', 'preload', 'readonly',
-        'required', 'reversed', 'role', 'rows', 'rowspan', 'selected',
-        'shape', 'size', 'sizes', 'span', 'spellcheck', 'src', 'srclang',
-        'start', 'step', 'style', 'tabindex', 'target', 'title', 'translate',
-        'type', 'usemap', 'value', 'width', 'wrap'
+        'class', 'colspan', 'id', 'role', 'rowspan', 'style', 'type',
     );
 
     /**
@@ -185,7 +178,8 @@ class Text_Wiki_Internal_TableadvHelper
     {
         $depth = 0;
         foreach ($cells as $cell) {
-            $ids = Text_Wiki_Internal_TokenStream::findAllIds($cell[3], $wiki->delim);
+            $cellBody = is_array($cell[3]) ? $cell[3][0] : $cell[3];
+            $ids = Text_Wiki_Internal_TokenStream::findAllIds($cellBody, $wiki->delim);
             foreach ($ids as $tid) {
                 $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
                 if ($tok !== null && $tok[0] === 'Blockquote' && isset($tok[1]['type'])) {

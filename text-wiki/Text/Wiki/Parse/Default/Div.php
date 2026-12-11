@@ -95,9 +95,11 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // data-* attributes (case-sensitive names, data-* lowercased). The
         // original Wikidot kept only class and style and stripped hidden styles, both
         // of which live contradicts.
+        // REFCORR127 (#212): live preserves authored-empty data-*="" attributes
+        // unconditionally (matching Span, Anchor, and Tableadv after #121).
         $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
             $attr,
-            array('keep_empty_data' => false)
+            array('keep_empty_data' => true)
         );
 
         $nestedEmptyOuterEndId = null;

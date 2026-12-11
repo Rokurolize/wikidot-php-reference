@@ -1,0 +1,14 @@
+{"id": "i202-tableadv-strip-legacy-attrs", "output": "<table id=\"u-t1\" class=\"c1\" style=\"color:red\" role=\"grid\" type=\"t\" data-a=\"1\">\n<tr id=\"u-r1\" class=\"c2\" style=\"color:blue\" role=\"row\" data-b=\"2\">\n<th id=\"u-h1\" class=\"c3\" style=\"color:green\" role=\"columnheader\" data-c=\"3\" colspan=\"2\" rowspan=\"2\">H</th>\n<td id=\"u-d1\" class=\"c4\" style=\"color:black\" role=\"cell\" data-d=\"4\" colspan=\"2\" rowspan=\"2\">C</td>\n</tr>\n</table>"}
+{"id": "i202-tableadv-strip-cellpadding-align", "output": "<table style=\"color:red\">\n<tr>\n<th colspan=\"2\" rowspan=\"2\">H</th>\n</tr>\n</table>"}
+{"id": "i203-inter-cell-text", "output": "inter-cell\n<table>\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>"}
+{"id": "i203-inter-cell-mid", "output": "mid-cell\n<table>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i203-inter-cell-bold", "output": "<strong>bold</strong>\n<table>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i212-div-empty-data-attrs", "output": "<div data-ok=\"\">\n<p>text1</p>\n</div>\n<div data-ok=\"\"></div>\n<div>\n<p>text2</p>\n</div>\n<div data-a=\"\" data-b=\"1\">\n<p>text3</p>\n</div>"}
+{"id": "i212-div-scored-empty-data", "output": "<div data-ok=\"\"></div>"}
+{"id": "i212-div-mixed-attrs-empty-data", "output": "<div id=\"u-my id\" class=\"c1\" style=\"margin:0\" role=\"note\" type=\"t\" data-=\"empty\" data-ok=\"\">\n<p>text</p>\n</div>"}
+{"id": "i202-ctrl-standard-and-span-attrs", "output": "<table id=\"u-t\" class=\"c\" style=\"color:red\" role=\"grid\" type=\"x\" data-k=\"v\">\n<tr>\n<td colspan=\"2\" rowspan=\"3\">A</td>\n</tr>\n</table>"}
+{"id": "i203-ctrl-lead-cell-rejects", "output": "<p>[[table]]<br />\n[[row]]lead-cell[[cell]]a[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "i203-ctrl-trailing-cell-rejects", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]]trail-cell[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i210-ctrl-unclosed-li-newline-br", "output": "<ul>\n<li>a<br />\n[[li]]b</li>\n</ul>\n<br />\n[[ul]]<br />\n[[li]]unclosed"}
+{"id": "i211-ctrl-loose-before-and-after", "output": "<ul>\n<li style=\"list-style: none\">loose before</li>\n<li>outer<br />\n<ol>\n<li>inner1</li>\n</ol>\nloose after</li>\n</ul>\n<br />"}
+{"id": "i212-ctrl-empty-standard-div-vanishes", "output": ""}
