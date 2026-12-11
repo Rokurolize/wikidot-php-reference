@@ -263,13 +263,24 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // Table::process() keeps the empty `<td></td>` instead of
                 // collapsing `||||` into a colspan marker, while standalone
                 // spans still emit 0 Raw tokens (preserving refcorr81).
+                // REFCORR160 (#319): live's `@@...@@` closer consumes only 2
+                // `@` bytes (`$close + 2`), not the whole `$closeRun`. Surplus
+                // `@` bytes stay literal (failing `(?<!@)`), except a final `@`
+                // that opens a complete same-line `@<...>@` (angle raw runs first).
+                $end = $close + 2;
                 $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
                 $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
-                    || ($k + 1 < $n && $src[$k] === '|' && $src[$k + 1] === '|');
+                    || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
                 if ($afterLine || $inPipeCell) {
-                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
+                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
                 }
-                $i = $k;
+                if ($closeRun > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
+                    $out .= str_repeat('@', $k - 1 - $end);
+                    $i = $k - 1;
+                    $atRawBoundary = true;
+                } else {
+                    $i = $end;
+                }
                 continue;
             }
             $lead = $run - 2;

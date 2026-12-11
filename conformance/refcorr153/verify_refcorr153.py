@@ -80,15 +80,28 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
+    # REFCORR160 (#320/#326) addendum: live saved-page verification on
+    # sandbox-for-codex.wikidot.com (w52-s2-ctrl-01) confirmed that a trailing
+    # invalid [[row]] ending in [[/cell]] renders <table> and foster-parents
+    # the trailing row, superseding REFCORR153's offline-guessed control. Keep
+    # historical JSON/JSONL untouched.
+    REFCORR160_SUPERSEDED = {
+        "ctrl-i289-trailing-valid-row-with-scored-cell-stays-literal": (
+            '[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n'
+            '[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>'
+        ),
+    }
+
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
+        want_now = REFCORR160_SUPERSEDED.get(cid, expected[cid])
+        if got != want_now:
             failures.append(
-                f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}"
+                f"{cid}: current render mismatch\n  want: {want_now!r}\n  got:  {got!r}"
             )
-        if got != after_rec.get(cid):
+        if cid not in REFCORR160_SUPERSEDED and got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:

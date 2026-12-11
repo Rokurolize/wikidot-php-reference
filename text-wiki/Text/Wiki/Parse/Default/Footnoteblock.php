@@ -44,7 +44,10 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     
     function parse(){
     		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
-    		$regex = '/(\[\[footnoteblock(\s+[^\]]+)?\]\])|($)/s';
+    		// REFCORR160 (#317): consume trailing horizontal whitespace on the
+		// [[footnoteblock]] line when followed by EOL or EOF so Newline
+		// does not emit a spurious <br /> or <p><br /></p>.
+		$regex = '/(\[\[footnoteblock(\s+[^\]]+)?\]\])(?:[ \t]*(?=\n|\z))?|($)/s';
     		$this->wiki->source = preg_replace_callback($regex, array($this,"process"),	$this->wiki->source, 1);
     }
     

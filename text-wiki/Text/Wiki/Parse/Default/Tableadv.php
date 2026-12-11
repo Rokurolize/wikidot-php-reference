@@ -159,6 +159,16 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // closing `]]` into $head so getAttrs()/buildAttrs() reproduces live's
         // attribute hoisting (e.g. `[[cell_ rowspan="1" class="r1"]]` -> `class="r1"`
         // on `<table>`), while keeping attributeless `[[table]]` literal.
+        // REFCORR160 (#320, #326): trailing invalid [[row]] blocks after at
+        // least one valid row (e.g. `[[row]][[hcell_]]c[[/hcell]][[/row]]`)
+        // still satisfy live's outer table grammar when the final row body ends
+        // with `[[/cell]]` or `[[/hcell]]`; peel them off so they stay literal
+        // in the trailing gap and get foster-parented before `<table>`.
+        while (count($rows) > 1
+            && !$this->isValidRowBody($rows[count($rows) - 1][2][0], $cellRe)
+            && preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $rows[count($rows) - 1][2][0]) === 1) {
+            array_pop($rows);
+        }
         $lastInvalidRow = -1;
         foreach ($rows as $rowIdx => $row) {
             if (!$this->isValidRowBody($row[2][0], $cellRe)) {
@@ -245,11 +255,19 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $unprefixedBqTail = $trailingCells;
                 } else {
                     $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
-                    if ($listCellTail === null) {
+                    if ($listCellTail !== null) {
+                        $rowTrailingResidual = $listCellTail;
+                        $hasInterRowContent = true;
+                    } elseif (preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1) {
+                        // REFCORR160 (#326): live's `_handleRow` backtracks to
+                        // a trailing `[[/cell]]`/`[[/hcell]]` (e.g. literal
+                        // `[[cell_]]b[[/cell]]`), leaving it inside `<tr>` to
+                        // be foster-parented before `<table>` by Stage 2 Tidy.
+                        $rowTrailingResidual = Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
+                        $hasInterRowContent = true;
+                    } else {
                         return $matches[0];
                     }
-                    $rowTrailingResidual = $listCellTail;
-                    $hasInterRowContent = true;
                 }
             }
             $rowAttrs = $this->buildAttrs($row[1][0], 'row');
@@ -270,13 +288,17 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             // foster-parent the trailing raw text before <table>. If any
             // trailing [[row_]] block has an invalid or unclosed cell body
             // (#301), reject the whole table.
-            $trailingRowRe = '~\[\[row[^\s\]][^\]]*\]\](.*?)\[\[/row\]\]~si';
+            $trailingRowRe = '~\[\[row((?:\s[^\]]*)?|[^\s\]][^\]]*)\]\](.*?)\[\[/row\]\]~si';
             preg_match_all($trailingRowRe, $gap, $trailingRows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             $validTrailingRows = (count($trailingRows) > 0);
             $trCursor = 0;
             foreach ($trailingRows as $tr) {
+                $isScoredRow = ($tr[1][0] !== '' && !preg_match('/^\s/', $tr[1][0]));
+                $rowBodyOk = $isScoredRow
+                    ? $this->isValidRowBody($tr[2][0], $cellRe)
+                    : (preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $tr[2][0]) === 1);
                 if (trim(substr($gap, $trCursor, $tr[0][1] - $trCursor)) !== ''
-                    || !$this->isValidRowBody($tr[1][0], $cellRe)) {
+                    || !$rowBodyOk) {
                     $validTrailingRows = false;
                     break;
                 }
@@ -398,7 +420,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($trailingCells !== ''
             && !(Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
                 && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki))
-            && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null) {
+            && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null
+            && !(preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1)) {
             return false;
         }
         return true;
