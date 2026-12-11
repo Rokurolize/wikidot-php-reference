@@ -66,13 +66,25 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			// newline itself. Later paragraphs already separate through
     			// the paragraph-end renderer, so only the first break is marked.
     			$marked = false;
+    			$delim = preg_quote($this->wiki->delim, '/');
     			$content = preg_replace_callback(
-    				'/\n[ ]*\n/',
+    				'/\n[ ]*\n(?=\s*' . $delim . '(\d+)' . $delim . ')?/',
     				function ($m) use ($fni, &$marked) {
     					if ($marked) {
     						return $m[0];
     					}
     					$marked = true;
+    					// REFCORR128 (#206): Math::process() wraps [[math]] in
+    					// leading \n\n and renders starting with an inline
+    					// <span class="equation-number">; inserting a parabreak
+    					// newline before a Math token folds into a spurious space
+    					// in Stage 2 libtidy.
+    					if (isset($m[1]) && $m[1] !== '') {
+    						$tok = $this->wiki->tokens[(int) $m[1]] ?? null;
+    						if ($tok !== null && $tok[0] === 'Math') {
+    							return $m[0];
+    						}
+    					}
     					return $this->wiki->addToken(
     						$fni->rule, array('type' => 'parabreak')) . $m[0];
     				},

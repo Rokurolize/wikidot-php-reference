@@ -239,13 +239,15 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
       		}
             
         		$out .= '</div>';
-        		$out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
-        		    . '<script type="text/javascript">' . "\n"
-        		    . "\n"
-        		    . 'jQuery(function(){' . "\n"
-        		    . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
-        		    . '});         ' . "\n"
-        		    . '</script>';
+        		$viewer = $options['viewer'] ?? null;
+        		if ($viewer !== 'false') {
+        		    $out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
+        		        . '<script type="text/javascript">' . "\n"
+        		        . 'jQuery(function(){' . "\n"
+        		        . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
+        		        . '});         ' . "\n"
+        		        . '</script>';
+        		}
 
       		return $out;
       	}
@@ -301,13 +303,15 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     		}
 
     		$out .= '</div>';
-    		$out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
-    		    . '<script type="text/javascript">' . "\n"
-    		    . "\n"
-    		    . 'jQuery(function(){' . "\n"
-    		    . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
-    		    . '});         ' . "\n"
-    		    . '</script>';
+    		$viewer = $options['viewer'] ?? null;
+    		if ($viewer !== 'false') {
+    		    $out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
+    		        . '<script type="text/javascript">' . "\n"
+    		        . 'jQuery(function(){' . "\n"
+    		        . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
+    		        . '});         ' . "\n"
+    		        . '</script>';
+    		}
     			
     	 	return $out;
 

@@ -65,6 +65,9 @@ class Text_Wiki_Parse_Gallery extends Text_Wiki_Parse {
         if (!empty($attr['size'])) {
             $options['size'] = $attr['size'];
         }
+        if (isset($attr['viewer'])) {
+            $options['viewer'] = $attr['viewer'];
+        }
         $options['sources'] = $sources;
         $token = $this->wiki->addToken($this->rule, $options);
 
