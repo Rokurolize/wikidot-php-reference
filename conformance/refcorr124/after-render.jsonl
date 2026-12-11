@@ -1,0 +1,12 @@
+{"id": "i189-set-tags-text", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>"}
+{"id": "i189-set-tags-empty-text", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>"}
+{"id": "i190-cell-multiline-bq", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i190-cell-text-then-bq", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n<blockquote>\n<p>b[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i190-hcell-multiline-bq", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/hcell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i192-size-ul", "output": "<p><span style=\"font-size:20px;\"><br /></span></p>\n<ul>\n<li><span style=\"font-size:20px;\">x</span></li>\n</ul>"}
+{"id": "i189-ctrl-set-tags-missing-text", "output": "<div class=\"error-block\">You need to set text for set-tags button.</div>"}
+{"id": "i189-ctrl-set-tags-attr-ignored", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '')\">T</a></p>"}
+{"id": "i190-ctrl-bq-outer-unprefixed-close", "output": "<blockquote>\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i191-ctrl-size-table-newline-close", "output": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i191-ctrl-size-table-inline-close", "output": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i192-ctrl-size-div", "output": "<div>\n<p><span style=\"font-size:20px;\">d</span></p>\n</div>"}

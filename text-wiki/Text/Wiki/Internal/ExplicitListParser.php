@@ -449,6 +449,13 @@ class Text_Wiki_Internal_ExplicitListParser
                     . substr($source, $afterEnd + 1 + strlen($aam[1]));
                 continue;
             }
+            // REFCORR124 (#192): consume single newline between [[/ul]]/[[/ol]]
+            // and a closing [[/size]] so Newline does not emit a spurious trailing <br />.
+            if (preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', $rest, $sm)
+                && $this->isTok($sm[2], 'Size', 'end')) {
+                $source = substr($source, 0, $afterEnd) . substr($rest, 1);
+                continue;
+            }
             // Adjacent explicit lists: 1 \n eaten, 2+ \n emit <br /> (REFCORR110 ak-003)
             if (preg_match('/^(\n+)(' . $d . '\d+' . $d . ')/', $rest, $rm) && isset($this->explicitBlocks[$rm[2]])) {
                 if (strlen($rm[1]) === 1) {

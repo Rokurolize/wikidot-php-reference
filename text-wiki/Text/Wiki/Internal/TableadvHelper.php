@@ -172,6 +172,35 @@ class Text_Wiki_Internal_TableadvHelper
     }
 
     /**
+     * REFCORR124 (#190): checks whether any cell body in the row leaves a
+     * Blockquote start token unclosed, meaning a trailing Blockquote end
+     * token in the row residual closes an inner blockquote rather than an
+     * outer blockquote started before [[table]].
+     *
+     * @param array     $cells
+     * @param Text_Wiki $wiki
+     * @return bool
+     */
+    public static function hasUnclosedBlockquoteInCells($cells, $wiki)
+    {
+        $depth = 0;
+        foreach ($cells as $cell) {
+            $ids = Text_Wiki_Internal_TokenStream::findAllIds($cell[3], $wiki->delim);
+            foreach ($ids as $tid) {
+                $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
+                if ($tok !== null && $tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
+                    if ($tok[1]['type'] === 'start') {
+                        $depth++;
+                    } elseif ($tok[1]['type'] === 'end' && $depth > 0) {
+                        $depth--;
+                    }
+                }
+            }
+        }
+        return $depth > 0;
+    }
+
+    /**
      * REFCORR111 (ak-022): when a native list inside a [[cell]] consumes a
      * `[[/cell]]` closer inside a list item, the cell regex closes at that
      * inner closer and leaves the list's closing tokens followed by the outer
