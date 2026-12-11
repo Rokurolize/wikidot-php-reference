@@ -129,6 +129,19 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
     }
 
     function process($matches) {
+        // REFCORR125 (#194): reject matches spanning a List explicit_raw_nl token.
+        $body = isset($matches[1]) ? $matches[1] : '';
+        $delim = preg_quote($this->wiki->delim, '/');
+        if ($body !== '' && strpos($body, $this->wiki->delim) !== false
+            && preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $body, $tm)) {
+            foreach ($tm[1] as $tid) {
+                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                if ($tok !== null && $tok[0] === 'List'
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
+                    return $matches[0] . (isset($matches[2]) ? $matches[2] : '');
+                }
+            }
+        }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start'));
         $end = $this->wiki->addToken($this->rule, array(

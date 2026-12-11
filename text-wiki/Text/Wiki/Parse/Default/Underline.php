@@ -74,10 +74,60 @@ class Text_Wiki_Parse_Underline extends Text_Wiki_Parse {
      *
      */
     
+    function parse() {
+        // REFCORR125 (#197): guard __ immediately after a leading-whitespace
+        // simple-table cell edge (edge_lead) so it cannot close a span opened
+        // in an earlier cell.
+        if (strpos($this->wiki->source, '__') === false) {
+            return;
+        }
+        $edgeCells = array();
+        foreach ($this->wiki->tokens as $tid => $tok) {
+            if (is_array($tok) && $tok[0] === 'Table'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'cell_start'
+                && !empty($tok[1]['edge_lead'])) {
+                $edgeCells[(int)$tid] = true;
+            }
+        }
+        $guarded = false;
+        if (!empty($edgeCells)) {
+            $delim = $this->wiki->delim;
+            $dq = preg_quote($delim, '/');
+            $this->wiki->source = preg_replace_callback(
+                '/' . $dq . '(\d+)' . $dq . '__/',
+                function ($m) use ($edgeCells, $delim, &$guarded) {
+                    if (isset($edgeCells[(int)$m[1]])) {
+                        $guarded = true;
+                        return $delim . $m[1] . $delim . "\x0B__";
+                    }
+                    return $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+        parent::parse();
+        if ($guarded) {
+            $this->wiki->source = str_replace("\x0B", '', $this->wiki->source);
+        }
+    }
+
     function process($matches) {
         // Empty adjacent __ pairs carry no capture group and render to nothing.
         if (!isset($matches[1]) || $matches[1] === '') {
             return '';
+        }
+        // REFCORR125 (#194): reject matches spanning a List explicit_raw_nl token.
+        $body = $matches[1];
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (strpos($body, $this->wiki->delim) !== false
+            && preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $body, $tm)) {
+            foreach ($tm[1] as $tid) {
+                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                if ($tok !== null && $tok[0] === 'List'
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
+                    return $matches[0];
+                }
+            }
         }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start'));

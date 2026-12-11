@@ -270,7 +270,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 $atBlockStart = (trim($out, "\n") === ''
                     || substr($out, -2) === "\n\n"
                     || preg_match('/(?:^|\n|\[\[\/[a-z_]+\]\])\[\[(?:div_?|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
-                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false || ($numInner === 1 && $closeCount === 1)) ? $closeCount : 0;
+                // REFCORR125 (#198): also split matched mid-line nested anchors
+                // with adjacent closers ($consumedText === ''), while preserving
+                // refcorr94's frozen 3-deep mid-line text-between-closers pin.
+                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false || ($numInner === 1 && $closeCount === 1) || ($closeCount === $numInner && $consumedText === '')) ? $closeCount : 0;
 
                 if ($splitCount > 0 || $closeCount > 0) {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
@@ -347,9 +350,18 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
             if ($scored) {
                 // If preceded by non-newline content across 1-2 newlines, join onto previous line,
-                // EXCEPT do not pull a scored [[a_]] onto a preceding heading line (REFCORR94 #2461).
+                // EXCEPT do not pull a scored [[a_]] onto a preceding heading line (REFCORR94 #2461)
+                // or a blank-line-split [[a]]\n\n[[/a]] anchor across a blank line (REFCORR125 #195).
                 $prevIsHeading = (preg_match('/(?:^|\n)[ \t]*\+{1,6}\*?[ \t]+[^\n]*\n{1,2}$/', $out) === 1);
-                if (!$prevIsHeading && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                $prevIsBlankSplitAnchor = false;
+                $delimQ = preg_quote($this->wiki->delim, '/');
+                if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{2}$/', $out, $am)) {
+                    $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
+                    if ($atok !== null && $atok[0] === 'Anchor' && !empty($atok[1]['blank_line_split'])) {
+                        $prevIsBlankSplitAnchor = true;
+                    }
+                }
+                if (!$prevIsHeading && !$prevIsBlankSplitAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
                 }
                 // Strip a single leading and trailing newline inside the scored anchor body.
@@ -402,13 +414,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             if ($trailSpace) {
                 $nextChar = ($nextPos < $srcLen) ? $source[$nextPos] : '';
                 if ($nextChar !== '' && $nextChar !== "\n" && $nextChar !== ' ' && $nextChar !== "\t") {
-                    // REFCORR93 (#2400): do not hoist a trailing space outside [[/a]]
-                    // immediately before a closing inline delimiter (** // __ --),
-                    // which would break the enclosing inline emphasis on live.
+                    // REFCORR93 (#2400) + REFCORR125 (#196): do not hoist a trailing space outside [[/a]]
+                    // immediately before a closing inline delimiter (** // __ -- ^^ ,,),
+                    // which would break the enclosing inline formatting on live.
                     $nextTwo = substr($source, $nextPos, 2);
                     $lineBreak = strrpos($out, "\n");
                     $linePrefix = ($lineBreak === false) ? $out : substr($out, $lineBreak + 1);
-                    $closesInline = in_array($nextTwo, array('**', '//', '__', '--'), true)
+                    $closesInline = in_array($nextTwo, array('**', '//', '__', '--', '^^', ',,'), true)
                         && strpos($linePrefix, $nextTwo) !== false;
                     if (!$closesInline) {
                         $suffix = ' ';
@@ -444,7 +456,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $rebuilt .= $part;
                     } else {
                         $startTok = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs));
-                        $endTok = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                        $endTok = $this->wiki->addToken($this->rule, array('type' => 'end', 'blank_line_split' => true));
                         $rebuilt .= $startTok . $part . $endTok;
                     }
                 }
