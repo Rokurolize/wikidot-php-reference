@@ -1,0 +1,363 @@
+<?php
+require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
+require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+
+/**
+ *
+ * Parses divs.
+ *
+ * @category Text
+ *
+ * @package Text_Wiki
+ *
+ * @author Michal Frackowiak
+ *
+ * @license LGPL
+ *
+ * @version $Id$
+ *
+ */
+
+/**
+ *
+ * Parses divs.
+ *
+ * @category Text
+ *
+ * @package Text_Wiki
+ *
+ * @author Michal Frackowiak
+ *
+ * @license LGPL
+ *
+ */
+
+class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
+
+    /**
+     *
+     * The regular expression used to find source text matching this
+     * rule. Group 2 is the scored alias marker ("_" for [[div_]]):
+     * live and ftml recognize the standalone scored opener and render a
+     * paragraph-stripped div, which the original Wikidot skeleton missed (the
+     * Concatlines N1 residual). Group 3 is the attribute tail and group 4
+     * the body; the recursive body match keeps first-closer discipline.
+     *
+     * @access public
+     *
+     * @var string
+     *
+     */
+    public $regex = '/(\n)?\[\[div(_?)(\s.*?)?\]\] *\n((?:(?R)|.)*?)\[\[\/div\]\] */msi';
+
+    /**
+     * Wikidot normalizes every HTML attribute value by dropping control
+     * characters and collapsing runs of whitespace to one space, with any
+     * leading whitespace removed. This mirrors ftml's
+     * normalize_wikidot_html_attribute_value.
+     */
+    function normalizeValue($value) {
+        return Text_Wiki_Internal_WikidotAttrNormalizer::normalizeValue($value);
+    }
+
+    /**
+     * Live user-id isolation collapses ASCII whitespace and prefixes "u-"
+     * unless the value already begins with it; Unicode separator characters
+     * are literal id characters, not whitespace; VT and FF are discarded
+     * control bytes rather than whitespace.
+     */
+    function isolateId($value) {
+        return Text_Wiki_Internal_WikidotAttrNormalizer::isolateId($value);
+    }
+
+    /**
+     *
+     * Generates a token entry for the matched text.  Token options are:
+     *
+     * 'text' => The full matched text, not including the <code></code> tags.
+     *
+     * @access public
+     *
+     * @param array &$matches The array of matches from parse().
+     *
+     * @return A delimited token number to be used as a placeholder in
+     * the source text.
+     *
+     */
+
+    function process($matches) {
+        $score = isset($matches[2]) ? $matches[2] : '';
+        $content = $matches[4];
+        $attrText = isset($matches[3]) ? $matches[3] : '';
+        $attr = $this->getAttrs(trim($attrText, " \t\n\r\0\x0B"));
+
+        // Wikidot's div head keeps only class, id, style, role, type and
+        // data-* attributes (case-sensitive names, data-* lowercased). The
+        // original Wikidot kept only class and style and stripped hidden styles, both
+        // of which live contradicts.
+        // REFCORR127 (#212): live preserves authored-empty data-*="" attributes
+        // unconditionally (matching Span, Anchor, and Tableadv after #121).
+        $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
+            $attr,
+            array('keep_empty_data' => true)
+        );
+
+        $nestedEmptyOuterEndId = null;
+        $nestedEmptyOuterStartId = null;
+        if ($args === array()) {
+            $delim = preg_quote($this->wiki->delim, '/');
+            if (preg_match('/^' . $delim . '(\d+)' . $delim . '$/', trim($content), $pm)) {
+                $endId = intval($pm[1]);
+                $startId = $endId - 1;
+                if (isset($this->wiki->tokens[$endId], $this->wiki->tokens[$startId])
+                    && $this->wiki->tokens[$endId][0] === 'Div'
+                    && $this->wiki->tokens[$startId][0] === 'Div'
+                    && isset($this->wiki->tokens[$endId][1]['type'])
+                    && $this->wiki->tokens[$endId][1]['type'] === 'end'
+                    && isset($this->wiki->tokens[$startId][1]['type'])
+                    && $this->wiki->tokens[$startId][1]['type'] === 'start'
+                    && isset($this->wiki->tokens[$startId][1]['args'])
+                    && $this->wiki->tokens[$startId][1]['args'] === array()
+                    && isset($matches[6])) {
+                    $openStart = intval($matches[6]);
+                    $startPlaceholder = $this->wiki->delim . $startId . $this->wiki->delim;
+                    $phLen = strlen($startPlaceholder);
+                    $srcLen = strlen($this->wiki->source);
+                    $outerStartPos = ($openStart >= $phLen)
+                        ? strrpos($this->wiki->source, $startPlaceholder, $openStart - $phLen - $srcLen)
+                        : false;
+                    if ($outerStartPos !== false) {
+                        $insideBefore = substr(
+                            $this->wiki->source,
+                            $outerStartPos + strlen($startPlaceholder),
+                            $openStart - ($outerStartPos + strlen($startPlaceholder))
+                        );
+                        if (trim($insideBefore) === '') {
+                            $nestedEmptyOuterEndId = $endId;
+                            $nestedEmptyOuterStartId = $startId;
+                        }
+                    }
+                }
+            }
+        }
+
+        // REFCORR2 correction C-STAGE2-2: an empty div whose head
+        // carries no effective attribute is suppressed on live, but
+        // the suppressed pair still counts as a block boundary for
+        // what follows: the text after it is not paragraph-wrapped
+        // and a leading newline becomes a break (probes
+        // muse-probe-refcorr2-divn-s5, s10, s11 and the R2
+        // empty-plain and score-empty captures). The earlier
+        // reference returned only the doubled leading newline and
+        // claimed no tokens, which made the following text a fresh
+        // paragraph. The pair is now claimed with a 'vanished' flag
+        // and the renderer suppresses the tags instead. Record:
+        // conformance-refphp/contain/CORRECTION-CSTAGE2-2.md.
+        // REFCORR121: an attributeless div is suppressed on live
+        // only when its body renders nothing. A paragraph run of >= 2 lines
+        // that each hold an empty cross-line raw (sentinel byte) keeps the
+        // wrapper: live renders <div><p><br /></p></div> (bank
+        // gem-m4-live-results::2406_div_two_ml_raw; ftml 1.42.1 agrees).
+        $rawLineRun = 0;
+        if ($args === array() && trim(str_replace("\xFE\xFE", ' ', $content)) === '') {
+            $run = 0;
+            $max = 0;
+            $lineRaw = false;
+            $lineOther = false;
+            $len = strlen($content);
+            for ($i = 0; $i <= $len; $i++) {
+                $ch = ($i < $len) ? $content[$i] : "\n";
+                if ($ch === "\n") {
+                    if ($lineOther) {
+                        $run = 0;
+                    } elseif ($lineRaw) {
+                        $run++;
+                        if ($run > $max) {
+                            $max = $run;
+                        }
+                    } else {
+                        $run = 0;
+                    }
+                    $lineRaw = false;
+                    $lineOther = false;
+                    continue;
+                }
+                if ($ch === "\xFE" && $i > 0 && $content[$i - 1] === "\xFE") {
+                    $lineRaw = true;
+                } elseif ($ch === "\xFE") {
+                    // first byte of a sentinel pair (counted on the second)
+                } elseif ($ch !== ' ' && $ch !== "\t" && $ch !== "\r") {
+                    $lineOther = true;
+                }
+            }
+            $rawLineRun = $max;
+        }
+        $vanished = (($args === array()) && trim(str_replace("\xFE\xFE", ' ', $content)) === '' && $rawLineRun < 2)
+            || $nestedEmptyOuterEndId !== null;
+
+        $startOpts = array('args' => $args, 'type' => 'start');
+        $endOpts = array('type' => 'end');
+        if ($vanished) {
+            $startOpts['vanished'] = true;
+            $endOpts['vanished'] = true;
+        }
+        if ($score !== '') {
+            $startOpts['scored'] = true;
+            $endOpts['scored'] = true;
+        }
+
+        $start = $this->wiki->addToken($this->rule, $startOpts);
+        $end = $this->wiki->addToken($this->rule, $endOpts);
+
+        if ($nestedEmptyOuterEndId !== null) {
+            $this->wiki->tokens[$nestedEmptyOuterStartId][1]['vanished'] = true;
+            $this->wiki->tokens[$nestedEmptyOuterEndId][1]['vanished'] = true;
+        }
+
+        if ($score !== '') {
+            $body = ltrim($content, "\r\n");
+            if (preg_match('/[\r\n]+$/', $body)) {
+                // #2625: a scored [[div_]] inline inside a `||` simple table row
+                // must not retain a trailing newline before the Div end token, or
+                // Table.php splits the row and drops the cell while leaking </div>||.
+                $inlineTableCell = false;
+                if ($matches[1] === '' && isset($matches[6])) {
+                    $openStart = intval($matches[6]);
+                    $srcLen = strlen($this->wiki->source);
+                    $lineStart = ($openStart > 0)
+                        ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
+                        : false;
+                    $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
+                    if ($openStart - $lineStartPos >= 2
+                        && substr($this->wiki->source, $lineStartPos, 2) === '||') {
+                        $inlineTableCell = true;
+                    }
+                }
+                $body = rtrim($body, "\r\n") . ($inlineTableCell ? '' : "\n");
+            }
+            return $matches[1] . $matches[1] . $start . $body . $end;
+        }
+
+        if (!empty($matches[5])) {
+            $leadBreak = $this->wiki->addToken('Newline', array(), false, "\n");
+            return $leadBreak . $start . "
+
+" . $content . "
+
+" . $end;
+        }
+        return $matches[1] . $matches[1] . $start . "
+
+" . $content . "
+
+" . $end;
+
+    }
+
+    function parse() {
+        do {
+            $oldSource = $this->wiki->source;
+            $this->wiki->source = $this->_parseOnce($oldSource);
+        } while ($oldSource != $this->wiki->source);
+    }
+
+    /**
+     * Linear-time single pass matching the exact outermost (?R) pairs of
+     * $this->regex without PCRE recursive backtracking wipes on long or
+     * unbalanced [[div]] blocks (REFCORR15).
+     */
+    private function _parseOnce($src) {
+        if (stripos($src, '[[div') === false || stripos($src, '[[/div]]') === false) {
+            return $src;
+        }
+        $n = strlen($src);
+        $events = array();
+        $cursor = 0;
+        $noMoreOpenerEnd = false;
+        while ($cursor < $n) {
+            $opPos = $noMoreOpenerEnd ? false : stripos($src, '[[div', $cursor);
+            $clPos = stripos($src, '[[/div]]', $cursor);
+            if ($opPos === false && $clPos === false) {
+                break;
+            }
+            if ($clPos !== false && ($opPos === false || $clPos < $opPos)) {
+                if (preg_match('/\G\[\[\/div\]\] */i', $src, $cm, 0, $clPos)) {
+                    $end = $clPos + strlen($cm[0]);
+                    $events[] = array('type' => 'C', 'start' => $clPos, 'end' => $end);
+                    $cursor = $end;
+                } else {
+                    $cursor = $clPos + 8;
+                }
+            } else {
+                // REFCORR123 (#184): if a same-line `[[div class="b"]][[/div]]\n`
+                // only matched by swallowing `[[/div]]` at the end of its opener tail,
+                // do not consume `[[/div]]` as an opener so the enclosing `[[div]]`
+                // pairs with it and the second pass parses `[[div class="b"]]`.
+                if (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos)
+                    && !(isset($om[2]) && preg_match('/\]\]\[\[\/div$/i', $om[2]) === 1)) {
+                    $leadNl = ($opPos > $cursor && $src[$opPos - 1] === "\n") ? "\n" : '';
+                    $evStart = ($leadNl !== '') ? $opPos - 1 : $opPos;
+                    $evEnd = $opPos + strlen($om[0]);
+                    $events[] = array(
+                        'type' => 'O',
+                        'start' => $evStart,
+                        'end' => $evEnd,
+                        'leadNl' => $leadNl,
+                        'underscore' => $om[1],
+                        'attrs' => isset($om[2]) ? $om[2] : '',
+                    );
+                    $cursor = $evEnd;
+                } else {
+                    if (preg_match('/\G\[\[div_?\s/i', $src, $_wsCheck, 0, $opPos)
+                        && !(isset($om[2]) && preg_match('/\]\]\[\[\/div$/i', $om[2]) === 1)) {
+                        $noMoreOpenerEnd = true;
+                    }
+                    $cursor = $opPos + 5;
+                }
+            }
+        }
+        $pairs = Text_Wiki_Internal_WikidotRecursiveScanner::pairEvents($events);
+        if (empty($pairs)) {
+            return $src;
+        }
+        $out = '';
+        $lastCopied = 0;
+        foreach ($pairs as $pair) {
+            $openEv = $pair[0];
+            $closeEv = $pair[1];
+            $matches = array(
+                substr($src, $openEv['start'], $closeEv['end'] - $openEv['start']),
+                $openEv['leadNl'],
+                $openEv['underscore'],
+                $openEv['attrs'],
+                substr($src, $openEv['end'], $closeEv['start'] - $openEv['end']),
+            );
+            if ($openEv['leadNl'] !== '') {
+                $p = $openEv['start'];
+                while ($p > 0) {
+                    $ch = $src[$p - 1];
+                    if ($ch === ' ' || $ch === "\t" || $ch === "\n" || $ch === "\r" || $ch === "\f") {
+                        $p--;
+                    } else {
+                        break;
+                    }
+                }
+                if ($p >= 7) {
+                    $tail7 = strtolower(substr($src, $p - 7, 7));
+                    if ($tail7 === '[[/ul]]' || $tail7 === '[[/ol]]') {
+                        $matches[5] = true;
+                    }
+                }
+            }
+            $matches[6] = $openEv['start'];
+            $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);
+            $out .= $this->process($matches);
+            $lastCopied = $closeEv['end'];
+        }
+        if ($lastCopied === 0) {
+            return $src;
+        }
+        return $out . substr($src, $lastCopied);
+    }
+
+}
