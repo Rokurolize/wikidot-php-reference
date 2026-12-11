@@ -456,6 +456,17 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = substr($source, 0, $afterEnd) . substr($rest, 1);
                 continue;
             }
+            // REFCORR130 (#225): Div::process() injects a leading Newline token when
+            // [[div]] follows [[/ul]]/[[/ol]] across any whitespace, which is only
+            // needed for a single newline (REFCORR55 R1). Across a blank line, at
+            // least one raw \n remains before that Newline token; drop both so no
+            // spurious <br /> tags appear before <div>.
+            if (preg_match('/^\n+(' . $d . '(\d+)' . $d . ')(' . $d . '(\d+)' . $d . ')/', $rest, $dm)
+                && isset($this->wiki->tokens[(int)$dm[2]]) && $this->wiki->tokens[(int)$dm[2]][0] === 'Newline'
+                && $this->isTok($dm[4], 'Div', 'start')) {
+                $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, strlen($dm[0]) - strlen($dm[3]));
+                continue;
+            }
             // Adjacent explicit lists: 1 \n eaten, 2+ \n emit <br /> (REFCORR110 ak-003)
             if (preg_match('/^(\n+)(' . $d . '\d+' . $d . ')/', $rest, $rm) && isset($this->explicitBlocks[$rm[2]])) {
                 if (strlen($rm[1]) === 1) {
@@ -505,10 +516,18 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = substr($source, 0, $afterEnd) . $tail;
                 continue;
             }
-            // Blank line + prose (REFCORR3 C-SUSPECT-G15-1)
+            // Blank line + prose / Tabview (REFCORR3 C-SUSPECT-G15-1; REFCORR130 #218, #224)
             if (preg_match('/^\n{2,}/', $rest, $nm)) {
                 $nlLen = strlen($nm[0]);
-                if (isset($rest[$nlLen]) && $rest[$nlLen] !== $delim && substr($rest, $nlLen, 3) !== '[[/' && substr($rest, $nlLen, 2) !== '= ') {
+                if (!$scored && preg_match('/^' . $d . '(\d+)' . $d . '/', substr($rest, $nlLen), $tvm)
+                    && $this->isTok($tvm[1], 'Tabview', 'start')) {
+                    $source = substr($source, 0, $afterEnd) . $this->wiki->addToken('Newline', array()) . $rest;
+                    continue;
+                }
+                if (isset($rest[$nlLen]) && $rest[$nlLen] !== $delim
+                    && substr($rest, $nlLen, 3) !== '[[/' && substr($rest, $nlLen, 2) !== '= '
+                    && !(preg_match('/^\[\[table(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i', substr($rest, $nlLen)) === 1
+                        && stripos($rest, '[[/table]]', $nlLen) !== false)) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                     $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
                         . $this->addListTok('explicit_raw_nl') . substr($rest, $nlLen);
