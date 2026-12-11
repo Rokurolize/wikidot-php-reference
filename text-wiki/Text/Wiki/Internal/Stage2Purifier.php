@@ -17,10 +17,10 @@ class Text_Wiki_Internal_Stage2Purifier
      * @param string $html Stage 1 raw XHTML fragment.
      * @return string The Stage 2 purified XHTML.
      */
-    public static function purifyStage2($html)
+    public static function purifyStage2($html, $emptyPSentinel = null)
     {
         $html = self::redistributeAnchorAcrossOpaqueConstructs($html);
-        return self::purifyRecoveredHtml($html);
+        return self::purifyRecoveredHtml($html, $emptyPSentinel);
     }
 
     /**
@@ -31,7 +31,7 @@ class Text_Wiki_Internal_Stage2Purifier
      * @param string $code The unrepaired fragment.
      * @return string
      */
-    public static function purifyRecoveredHtml($code)
+    public static function purifyRecoveredHtml($code, $emptyPSentinel = null)
     {
         if (!class_exists('FFI')) {
             return $code;
@@ -194,6 +194,9 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         $out = preg_replace_callback('/<h([1-6])\b[^>]*><\/h\1>\n(?=<h[1-6]\b[^>]*><\/h[1-6]>)/', function ($m) { return substr($m[0], 0, -1); }, $out);
         if ($emptyToken !== null) {
             $out = str_replace($emptyToken, '', $out);
+        }
+        if ($emptyPSentinel !== null) {
+            $out = str_replace($emptyPSentinel, '', $out);
         }
         return $out;
     }

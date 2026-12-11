@@ -67,24 +67,22 @@ class Text_Wiki_Internal_WikidotPageName
     /**
      * Returns true when $s starts with a live-recognized external URL scheme.
      *
-     * REFCORR90 (#2269): `://` schemes match case-insensitively while non-`://`
-     * opaque schemes (`mailto:`, `tel:`, `news:`, `sms:`, etc.) match lowercase only.
+     * REFCORR126 (#199): live Wikidot matches all 13 external URL schemes
+     * (matching Text_Wiki_Parse_Url::$conf['schemes']) case-sensitively
+     * (lowercase only).
      *
      * @param string $s
      * @return bool
      */
     public static function isUrl($s)
     {
-        $schemes = array('http://', 'https://', 'ftp://', 'file://', 'feed:',
-            'git://', 'gopher://', 'irc://', 'irc6://', 'ircs://', 'sftp://',
-            'ssh://', 'telnet://', 'rtmp://', 'resource://', 'chrome://',
-            'chrome-extension://', 'content://', 'cvs://', 'blob:', 'dns:',
-            'mailto:', 'mms:', 'news:', 'nntp:', 'tel:', 'sms:', 'skype:', 'xmpp:');
+        $schemes = array(
+            'http://', 'https://', 'ftp://', 'gopher://', 'news://',
+            'mailto:', 'mms://', 'ssh://', 'git://', 'sftp://',
+            'svn://', 'telnet://', 'cvs://',
+        );
         foreach ($schemes as $scheme) {
-            $matched = (strpos($scheme, '://') !== false)
-                ? (stripos($s, $scheme) === 0)
-                : (strpos($s, $scheme) === 0);
-            if ($matched) {
+            if (strpos($s, $scheme) === 0) {
                 return true;
             }
         }

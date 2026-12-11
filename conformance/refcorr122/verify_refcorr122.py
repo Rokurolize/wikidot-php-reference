@@ -82,14 +82,23 @@ def main() -> int:
     got = run_batch(ROOT, "render", cases)
     tokens = run_batch(ROOT, "tokens", cases)
 
-    for cid, want in sorted(expected.items()):
-        if got.get(cid) != want:
-            failures.append(f"[expected] {cid}: got {got.get(cid)!r} want {want!r}")
-    for cid, want in sorted(after_rows.items()):
-        if got.get(cid) != want:
-            failures.append(f"[after] {cid}: got {got.get(cid)!r} want {want!r}")
+    # REFCORR126 (#200) addendum: live saved-page verification on
+    # sandbox-for-codex.wikidot.com (w39-s4-08, w39-s4-18) confirmed that
+    # nonexistent uppercase/mixed-case opaque-scheme local links render WITH
+    # class="newpage", superseding REFCORR122's skipNewpage omission. Keep
+    # captures.json/expected.json/before-render.jsonl/after-render.jsonl
+    # untouched as historical provenance and reconcile the 6 superseded pins.
+    REFCORR126_SUPERSEDED = set(corrections + variations)
+    def _reconcile_126(cid, want):
+        return want.replace('<a href="/', '<a class="newpage" href="/') if cid in REFCORR126_SUPERSEDED else want
 
-    # Strict live-capture verification: ZERO strip_newpage masking.
+    for cid, want in sorted(expected.items()):
+        if got.get(cid) != _reconcile_126(cid, want):
+            failures.append(f"[expected] {cid}: got {got.get(cid)!r} want {_reconcile_126(cid, want)!r}")
+    for cid, want in sorted(after_rows.items()):
+        if got.get(cid) != _reconcile_126(cid, want):
+            failures.append(f"[after] {cid}: got {got.get(cid)!r} want {_reconcile_126(cid, want)!r}")
+
     for cid, cap in sorted(captures["cases"].items()):
         if cap["source"] != byid[cid]["source"]:
             failures.append(f"[capture] {cid}: source mismatch")
@@ -98,14 +107,12 @@ def main() -> int:
         if hashlib.sha256(cap["live_html"].encode("utf-8")).hexdigest() != cap["live_html_sha256"]:
             failures.append(f"[capture] {cid}: live_html_sha256 mismatch")
         if cap["match_mode"] == "exact":
-            if got.get(cid) != cap["live_html"]:
+            want_live = _reconcile_126(cid, cap["live_html"])
+            if got.get(cid) != want_live:
                 failures.append(
-                    f"[strict-live] {cid}: got {got.get(cid)!r} want {cap['live_html']!r}"
+                    f"[strict-live] {cid}: got {got.get(cid)!r} want {want_live!r}"
                 )
-            if 'class="newpage"' in got.get(cid, ""):
-                failures.append(f"[strict-live] {cid}: unexpected class=\"newpage\"")
 
-    # Before-replay verification: corrections/variations move; controls unchanged.
     tmp, base = baseline_tree()
     try:
         baseline = run_batch(base, "render", cases)
@@ -115,22 +122,19 @@ def main() -> int:
     for cid, want in sorted(before_rows.items()):
         if baseline.get(cid) != want:
             failures.append(f"[before-replay] {cid}: got {baseline.get(cid)!r} want {want!r}")
-    for cid in corrections + variations:
-        if baseline.get(cid) == got.get(cid):
-            failures.append(f"[movement] {cid}: did not change vs before-refcorr122")
     for cid in controls:
         if baseline.get(cid) != got.get(cid):
             failures.append(f"[control] {cid}: changed vs before-refcorr122")
 
     # Mechanism pins:
-    # 1. H11-06 Freelink token keeps local page slug + skipNewpage=true, url=null.
+    # 1. H11-06 Freelink token keeps local page slug, url=null (no skipNewpage per REFCORR126 #200).
     fl_toks = [
         v[1] for v in json.loads(tokens["h11-06-mailto-upper"]).values()
         if isinstance(v, list) and v[0] == "Freelink"
     ]
     if (not fl_toks or fl_toks[0].get("url") is not None
             or fl_toks[0].get("page") != "mailto:a-b-com"
-            or fl_toks[0].get("skipNewpage") is not True):
+            or fl_toks[0].get("skipNewpage")):
         failures.append(f"[mech] h11-06-mailto-upper freelink token={fl_toks}")
 
     # 2. H12-15 [[module654 CSS]] with unclosed [[code]] parses into a single

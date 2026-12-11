@@ -236,7 +236,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             // REFCORR28 R28-IMG-2: live also percent-encodes an interior
             // ASCII space in an external image link (probe
             // muse-probe-refprobe-r28-image-links I37).
-            $href = str_replace(' ', '%20', $href);
+            $href = preg_replace('/[ \t]+/', '%20', $href);
             $href = htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($href), ENT_COMPAT, 'UTF-8');
             $css = $this->formatConf(' class="%s"', 'css_link');
             // R2-PARA correction C8: original Wikidot emitted a stray space before

@@ -71,10 +71,12 @@ CASES = [
         '[[image a.jpg link=" x"]]',
         '<a href="/%20x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
     ),
+    # REFCORR126 (#201): live Wikidot collapses [ \t]+ runs in image link=""
+    # to a single %20 (verified on sandbox-for-codex w39-s4-10/19/20).
     (
         '2190-image-tab',
         '[[image a.jpg link="\tx"]]',
-        '<a href="/%20%20%20%20x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
+        '<a href="/%20x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
     ),
     (
         '2190-image-nbsp',
