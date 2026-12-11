@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "round": "REFCORR139",
+    "mission": "Wave 43 Slot 4 — live-parity fix for issue #249 (Button set-tags char rejection & backslash escaping; offline replay of Wave 42 Slot 6 sandbox-for-codex.wikidot.com saved-page capture w42-s6-27)",
+    "base_commit": "225c4e5de3",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i249-lt": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a<b text=\"T-lt\"]]",
+      "source_sha256": "1447ea4188ed83ed598e0937c81a1ef671003ac20a621755aaeee14685304249",
+      "expected_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "expected_html_sha256": "cf54d3adc0a69b87a57db9058822e63e841b7362f9d68c677dafe10c6977588a",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w42-s6-27"
+    },
+    "i249-gt": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a>b text=\"T-gt\"]]",
+      "source_sha256": "6acd699ab22a38968c424847695f7f556d8d839d457d429acf4fd02fe33c50b5",
+      "expected_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "expected_html_sha256": "cf54d3adc0a69b87a57db9058822e63e841b7362f9d68c677dafe10c6977588a",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w42-s6-27"
+    },
+    "i249-amp": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a&b text=\"T-amp\"]]",
+      "source_sha256": "93137629b37ce9ba14a3c893c50025c46fe1777f60767dd62ba347ca615c6792",
+      "expected_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "expected_html_sha256": "cf54d3adc0a69b87a57db9058822e63e841b7362f9d68c677dafe10c6977588a",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w42-s6-27"
+    },
+    "i249-squote": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a'b text=\"T-squote\"]]",
+      "source_sha256": "5f86e6984f3bc031034f7657a7aff83d13646f033ae8c9a6a06ba7360308ee6e",
+      "expected_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "expected_html_sha256": "cf54d3adc0a69b87a57db9058822e63e841b7362f9d68c677dafe10c6977588a",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w42-s6-27"
+    },
+    "i249-partial-amp-class": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +good +bad&tag class=\"c1\" text=\"PartialAmpWithClass\"]]",
+      "source_sha256": "618bda254e75a3273cb22917cf52ef19e92e21421911b84e6aba508ddb4e63bb",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+good')\">PartialAmpWithClass</a></p>",
+      "expected_html_sha256": "1b7a875d2bfe63b1f0bfd52b19460eb74aea6f1912fbc2b8e4db1ffc4e5245c4",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w42-s6-27"
+    },
+    "i249-bslash": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a\\b text=\"T-bslash\"]]",
+      "source_sha256": "db8a693acfcbdbf407d02312dcf61ddcd7e2b7ffce0e6896ab9581d2da862bf9",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a\\b')\">T-bslash</a></p>",
+      "expected_html_sha256": "17831bc68455664f5b0854cd644b69dd86bc79dc7e782318f794c12f83eb9006",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w42-s6-27"
+    },
+    "ctrl-set-tags-basic": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a -b text=\"Click me\"]]",
+      "source_sha256": "caf1b0abd9c8cc7a6bd8e25a94e58d73b10efb3d12957729da61cecf6381527a",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>",
+      "expected_html_sha256": "29be975d4df80393aa04cbd05ba3ded3994d20f43a623039912446f2cbd8ce85"
+    },
+    "ctrl-set-tags-accepted-punct-unicode": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a;b,c(d)!@#$%^~`|?{}:./+*_ -日本語 text=\"Punct\"]]",
+      "source_sha256": "4143d1664c5dffa033e57d2ef56a8beef7f402682055feb386161ab23f914b95",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a;b,c(d)!@#$%^~`|?{}:./+*_ -日本語')\">Punct</a></p>",
+      "expected_html_sha256": "36c6d3a70786418bd46258773d2ab737e4db1f4fe057a9462e69d9c8c5dd9f55"
+    },
+    "ctrl-set-tags-missing-text": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a -b]]",
+      "source_sha256": "dbf3c409a2338b4a6f9f3ce8be1a4ead6fe29509f2bcb7e4ecfcd478a0e29abb",
+      "expected_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "expected_html_sha256": "cf54d3adc0a69b87a57db9058822e63e841b7362f9d68c677dafe10c6977588a"
+    },
+    "ctrl-set-tags-empty-text": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#249",
+      "source": "[[button set-tags +a text=\"\"]]",
+      "source_sha256": "945b182006fc7e79bcc9dc76f582178204b491807450818f16f1a0bdd60cc9e8",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>",
+      "expected_html_sha256": "00394b902e29356959dfcd98f8fe01d6db737f8ce92f2f1c7305b1fdbfe102a2"
+    }
+  }
+}
