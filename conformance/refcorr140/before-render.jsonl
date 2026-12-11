@@ -1,0 +1,16 @@
+{"id": "i250-min-span-raw", "output": "<p><span style=\"white-space: pre-wrap;\">&lt;span&gt;x&lt;/span&gt;</span></p>"}
+{"id": "i250-case-a-span", "output": "<p>A: <span style=\"white-space: pre-wrap;\">&lt;span&gt;x&lt;/span&gt;</span></p>"}
+{"id": "i250-case-b-anchor", "output": "<p>B: <span style=\"white-space: pre-wrap;\">&lt;a&gt;</span></p>"}
+{"id": "i250-case-c-run3-discard", "output": "<p>C: <span style=\"white-space: pre-wrap;\">@&lt;a&gt;</span>@</p>"}
+{"id": "i250-case-e-trailing-double-at", "output": "<p>E: <span style=\"white-space: pre-wrap;\">&lt;a&gt;@&#32;b</span></p>"}
+{"id": "i250-case-g-entity-decode", "output": "<p>G: <span style=\"white-space: pre-wrap;\">&lt;a&amp;amp;b&gt;</span></p>"}
+{"id": "i250-run3-no-closer-after", "output": "<p><span style=\"white-space: pre-wrap;\">@&lt;a&gt;</span></p>"}
+{"id": "i250-run3-discard-with-body", "output": "<p><span style=\"white-space: pre-wrap;\">@&lt;a&gt;@&#32;b</span></p>"}
+{"id": "i250-run3-discard-after-line", "output": "<p>line1<br />\n<span style=\"white-space: pre-wrap;\">@&lt;a&gt;</span>@<br />\nline2</p>"}
+{"id": "i250-run4-discard-with-closer", "output": "<p>@@@<span style=\"white-space: pre-wrap;\">a</span>@@</p>"}
+{"id": "ctrl-case-d-unclosed-angle", "output": "<p>D: <span style=\"white-space: pre-wrap;\">&lt;a&gt;b</span></p>"}
+{"id": "ctrl-case-f-interior-angle-discard", "output": "<p>F:</p>"}
+{"id": "ctrl-run4-residue-no-closer", "output": "<p>@@@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span>@</p>"}
+{"id": "ctrl-run5-empty-raw-plus-angle", "output": "<p><span style=\"white-space: pre-wrap;\">a</span>@</p>"}
+{"id": "ctrl-plain-double-at", "output": "<p><span style=\"white-space: pre-wrap;\">hello</span></p>"}
+{"id": "ctrl-plain-angle-raw", "output": "<p><span style=\"white-space: pre-wrap;\">a&amp;b</span></p>"}

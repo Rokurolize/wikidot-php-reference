@@ -1,0 +1,18 @@
+{
+  "i250-min-span-raw": "<p>@<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+  "i250-case-a-span": "<p>A: @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+  "i250-case-b-anchor": "<p>B: @<span style=\"white-space: pre-wrap;\">a</span>@</p>",
+  "i250-case-c-run3-discard": "<p>C:</p>",
+  "i250-case-e-trailing-double-at": "<p>E: @<span style=\"white-space: pre-wrap;\">a</span> b@@</p>",
+  "i250-case-g-entity-decode": "<p>G: @<span style=\"white-space: pre-wrap;\">a&amp;b</span>@</p>",
+  "i250-run3-no-closer-after": "<p>@@<span style=\"white-space: pre-wrap;\">a</span>@</p>",
+  "i250-run3-discard-with-body": "",
+  "i250-run3-discard-after-line": "<p>line1<br />\n<br />\nline2</p>",
+  "i250-run4-discard-with-closer": "",
+  "ctrl-case-d-unclosed-angle": "<p>D: <span style=\"white-space: pre-wrap;\">&lt;a&gt;b</span></p>",
+  "ctrl-case-f-interior-angle-discard": "<p>F:</p>",
+  "ctrl-run4-residue-no-closer": "<p>@@@<span style=\"white-space: pre-wrap;\">&lt;&gt;</span>@</p>",
+  "ctrl-run5-empty-raw-plus-angle": "<p><span style=\"white-space: pre-wrap;\">a</span>@</p>",
+  "ctrl-plain-double-at": "<p><span style=\"white-space: pre-wrap;\">hello</span></p>",
+  "ctrl-plain-angle-raw": "<p><span style=\"white-space: pre-wrap;\">a&amp;b</span></p>"
+}

@@ -90,16 +90,17 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             $j = $i;
             while ($j < $n && $src[$j] === '@') $j++;
             $run = $j - $i;
-            // REFCORR81: when a completable angle raw is glued to the end of
-            // an unowned @ run, live pairs the run's final @ with the angle
-            // opener before applying double-@@ run arithmetic. Runs of four or
-            // more are cancellation residue rather than ordinary @@ openers;
-            // shorter runs are unowned here only when no syntactically valid
-            // @@ closer owns them.
-            // The preceding bytes are ordinary literal @ residue (@@@@<<>>@@
-            // renders three literal @ before the angle Raw span). This is an
-            // overlap rule only: an earlier @@ opener still owns an angle
-            // opener inside its body.
+            // REFCORR81 / REFCORR140 (#250): when a completable angle raw is
+            // glued to the end of an @ run, live resolves @<...>@ before
+            // @@...@@ for all run lengths (including $run === 2 and $run === 3
+            // even when a later @@ exists on the same line, e.g. @@<span>x</span>@@).
+            // For $run >= 5, the leading 4 bytes form an empty Raw token and
+            // $run - 5 stay literal. For $run === 3 or $run === 4, the $run - 1
+            // preceding @ bytes (@@ or @@@) form a double-at opener; if a
+            // closing @@ follows the angle raw on the same line (e.g. @@@<a>@@@),
+            // the enclosing double-at span containing the angle raw is discarded
+            // just like REFCORR85/90/97/98. Otherwise the preceding $run - 1
+            // bytes remain literal @ residue before the angle Raw span.
             if ($this->completeAngleRawAt($src, $n, $j - 1)) {
                 if ($run >= 5) {
                     $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, str_repeat('@', 4));
@@ -108,12 +109,28 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                     $atRawBoundary = true;
                     continue;
                 }
-                if ($run >= 4 || !$this->ordinaryDoubleRawCloserExists($src, $n, $j)) {
-                    $out .= str_repeat('@', $run - 1);
-                    $i = $j - 1;
-                    $atRawBoundary = true;
-                    continue;
+                if ($run === 3 || $run === 4) {
+                    $angleClose = strpos($src, '>@', $j + 1);
+                    $afterAngle = $angleClose + 2;
+                    $afterClose = strpos($src, '@@', $afterAngle);
+                    $nl = strpos($src, "\n", $afterAngle);
+                    if ($afterClose !== false && ($nl === false || $afterClose < $nl)) {
+                        $k = $afterClose;
+                        while ($k < $n && $src[$k] === '@') {
+                            $k++;
+                        }
+                        $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
+                        if ($afterLine) {
+                            $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
+                        }
+                        $i = $k;
+                        continue;
+                    }
                 }
+                $out .= str_repeat('@', $run - 1);
+                $i = $j - 1;
+                $atRawBoundary = true;
+                continue;
             }
             if ($run > 2) {
                 // A run of four or more @ with no closer on its own line is
@@ -393,24 +410,6 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     private function surplusCloser($closeRun) {
         $c = $closeRun;
         return $c <= 3 ? $c : max(0, $c - 4);
-    }
-
-    // REFCORR81: whether an opener run starting before offset $bodyStart is
-    // owned as an ordinary double-@@ raw by its first later @@. This mirrors
-    // the scanner's same-line body rule and its one-trailing-newline cross-line
-    // close; it is used only to decide whether the overlapped final @ is still
-    // unowned residue when an angle opener follows the run.
-    private function ordinaryDoubleRawCloserExists($src, $n, $bodyStart) {
-        $close = strpos($src, '@@', $bodyStart);
-        if ($close === false) {
-            return false;
-        }
-        $nl = strpos($src, "\n", $bodyStart);
-        if ($nl === false || $close < $nl) {
-            return true;
-        }
-        $body = substr($src, $bodyStart, $close - $bodyStart);
-        return substr($body, -1) === "\n" && substr_count($body, "\n") === 1;
     }
 
     // REFCORR81: whether position $at is the opening @ of an angle raw whose
