@@ -351,12 +351,31 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             }
                             $out .= $sTok . $segBody . $eTok . $segTrail;
                         }
-                        $out .= $consumedText;
+                        // REFCORR158 (#307): strip trailing \n from $consumedText before
+                        // an outer scored [[/a]] closer (matching the single-anchor path).
+                        $emitConsumed = $consumedText;
+                        if ($scored && substr($emitConsumed, -1) === "\n") {
+                            $emitConsumed = substr($emitConsumed, 0, -1);
+                        }
+                        // REFCORR158 (#306): when an unscored nested anchor's $consumedText
+                        // ends with a single newline immediately followed by a newline after
+                        // the outer [[/a]], emit a Newline token so the two newlines do not
+                        // fuse into a synthetic blank line (\n\n) that splits into a new <p>.
+                        $nextPos = $fullEnd + $consumedLen;
+                        if (!$scored && substr($emitConsumed, -1) === "\n"
+                            && substr($emitConsumed, -2) !== "\n\n"
+                            && $nextPos < $srcLen && $source[$nextPos] === "\n"
+                            && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
+                            && !preg_match('/^\[\[\/(?:li|ul|ol|div|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1))) {
+                            $emitConsumed = substr($emitConsumed, 0, -1)
+                                . $this->wiki->addToken('Newline', array());
+                        }
+                        $out .= $emitConsumed;
                         // REFCORR150 (#281): when an outer scored [[a_]] wraps a block
                         // construct (e.g. [[table]]) via a nested anchor and has trailing
                         // text before its outer [[/a]], emit the outer scored closer after
                         // $consumedText so Paragraph keeps that trailing run bare.
-                        if ($scored && $consumedText !== '' && $firstStartTok !== null
+                        if ($scored && $emitConsumed !== '' && $firstStartTok !== null
                             && preg_match('/\[\[(?:table|div_?|ul_?|ol_?|collapsible|note|tabview)\b/i', $body) === 1) {
                             $outerEndTok = $this->wiki->addToken($this->rule, array('type' => 'end', 'scored' => true));
                             $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
@@ -378,7 +397,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     }
 
                     $nextPos = $fullEnd + $consumedLen;
-                    if ($scored) {
+                    $lastSegScored = ($splitCount > 0) ? !empty($segScoredFlags[$splitCount]) : $scored;
+                    if ($scored && $lastSegScored) {
                         $afterScored = substr($source, $nextPos);
                         $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
                         if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
@@ -397,21 +417,21 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // or blockquote (> ) line (REFCORR94 #2461, REFCORR141 #257), or a blank-line-split
                 // [[a]]\n\n[[/a]] anchor across a blank line (REFCORR125 #195).
                 $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|>+ [^\n]*)\n{1,2}$/', $out) === 1);
-                $prevIsBlankSplitAnchor = false;
+                $prevIsAnchor = false;
                 $delimQ = preg_quote($this->wiki->delim, '/');
-                if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{2}$/', $out, $am)) {
+                if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{1,2}$/', $out, $am)) {
                     $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
-                    if ($atok !== null && $atok[0] === 'Anchor' && !empty($atok[1]['blank_line_split'])) {
-                        $prevIsBlankSplitAnchor = true;
+                    if ($atok !== null && $atok[0] === 'Anchor') {
+                        $prevIsAnchor = true;
                     }
                 }
-                if (!$prevIsBlock && !$prevIsBlankSplitAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                if (!$prevIsBlock && !$prevIsAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
                     $scoredJoinedPrev = true;
                 }
-                // Strip a single leading ([ \t]*\n, REFCORR147 #269) and trailing newline
-                // inside the scored anchor body.
-                if (preg_match('/^[ \t]*\n/', $body, $lm)) {
+                // Strip leading blank lines ([ \t]*\n+, REFCORR147 #269 / REFCORR158 #309)
+                // and a single trailing newline inside the scored anchor body.
+                if (preg_match('/^(?:[ \t]*\n)+/', $body, $lm)) {
                     $body = substr($body, strlen($lm[0]));
                     $bodyStartIsSourceLineStart = true;
                 }
