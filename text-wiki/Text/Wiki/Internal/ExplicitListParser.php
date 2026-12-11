@@ -55,6 +55,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     $depth = count($stack);
                     if ($depth > 0) {
+                        if (!empty($stack[$depth - 1]['in_li']) && !empty($stack[$depth - 1]['li_has_nested_li'])) {
+                            $liBodyStart = $stack[$depth - 1]['li_body_start'];
+                            $chunk = substr($out, $liBodyStart) . $chunk;
+                            $out = substr($out, 0, $liBodyStart);
+                            $stack[$depth - 1]['li_has_nested_li'] = false;
+                        }
                         $chunk = $this->processBeforeNestedList(
                             $chunk,
                             !empty($stack[$depth - 1]['in_li']),
@@ -72,7 +78,8 @@ class Text_Wiki_Internal_ExplicitListParser
                         'scored' => $scored, 'attrs' => $this->buildListAttrs($attrStr),
                         'start_tok' => null, 'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false, 'li_depth' => 0,
-                        'in_span' => ($this->openTokenDepth($out, 'Span') > 0),
+                        'li_body_start' => 0, 'li_has_nested_li' => false,
+                        'in_span' => ($this->openTokenDepth($out, 'Span') > 0 || $this->openTokenDepth($out, 'Size') > 0),
                         'in_div' => ($this->openTokenDepth($out, 'Div') > 0),
                         'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0),
                     );
@@ -89,6 +96,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     // from $chunk, and track nested [[li]] depth when matching [[/li]] exists.
                     if ($top['in_li']) {
                         $out .= $chunk . $m[0][0];
+                        $stack[$depth - 1]['li_has_nested_li'] = true;
                         if ($this->countLiClosersInScope($matches, $mIdx + 1) >= $top['li_depth'] + 1) {
                             $stack[$depth - 1]['li_depth']++;
                         }
@@ -128,6 +136,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     $stack[$depth - 1]['in_li'] = true;
                     $stack[$depth - 1]['has_li'] = true;
                     $stack[$depth - 1]['li_depth'] = 1;
+                    $stack[$depth - 1]['li_body_start'] = strlen($out);
+                    $stack[$depth - 1]['li_has_nested_li'] = false;
                     // REFCORR93 (#2399) + REFCORR155 (#292): strip leading blank lines inside [[li]]
                     // only when [[li]] is immediately followed by \n (preserve `[[li]] \n` as <br />).
                     if ($pos < $srcLen && preg_match('/^\n(?:[ \t]*\n)*/', substr($source, $pos), $lm)) {
@@ -179,6 +189,11 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     $opener = $stack[$foundIdx];
                     if ($opener['in_li']) {
+                        if (!empty($opener['li_has_nested_li']) && !$override) {
+                            $liBodyStart = $opener['li_body_start'];
+                            $chunk = substr($out, $liBodyStart) . $chunk;
+                            $out = substr($out, 0, $liBodyStart);
+                        }
                         $chunk = $this->formatLiChunk($chunk, $opener['in_span'], !empty($opener['scored']) && empty($opener['in_container']));
                     }
                     $chunk = $this->trimBeforeListClose($chunk, $d);
@@ -223,11 +238,17 @@ class Text_Wiki_Internal_ExplicitListParser
                             'scored' => $opener['scored'],
                             'pipe_row_literal_tail' => !empty($opener['pipe_row_literal_tail']),
                         );
-                    } elseif ($pos < $srcLen && $source[$pos] === "\n") {
-                        if ($opener['scored']) {
-                            while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
-                        } else {
-                            $pos++;
+                    } else {
+                        if (!empty($stack[count($stack) - 1]['in_li'])) {
+                            $stack[count($stack) - 1]['li_body_start'] = strlen($out);
+                            $stack[count($stack) - 1]['li_has_nested_li'] = false;
+                        }
+                        if ($pos < $srcLen && $source[$pos] === "\n") {
+                            if ($opener['scored']) {
+                                while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
+                            } else {
+                                $pos++;
+                            }
                         }
                     }
                 } else {
@@ -260,7 +281,14 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($stack[$liFrameIdx]['li_depth'] > 1) {
                         $stack[$liFrameIdx]['li_depth']--;
                         $out .= $chunk . $m[0][0];
+                        $stack[$liFrameIdx]['li_has_nested_li'] = true;
                         continue;
+                    }
+                    if ($liFrameIdx === $depth - 1 && !empty($stack[$liFrameIdx]['li_has_nested_li'])) {
+                        $liBodyStart = $stack[$liFrameIdx]['li_body_start'];
+                        $chunk = substr($out, $liBodyStart) . $chunk;
+                        $out = substr($out, 0, $liBodyStart);
+                        $stack[$liFrameIdx]['li_has_nested_li'] = false;
                     }
                     $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1);
                     $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], !empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container']));
@@ -402,7 +430,7 @@ class Text_Wiki_Internal_ExplicitListParser
     protected function processBeforeNestedList($chunk, $inLi, $outSoFar, $parentScored = false, $childScored = false)
     {
         if (!$inLi) { return (substr($chunk, -1) === "\n") ? substr($chunk, 0, -1) : $chunk; }
-        $inSpan = ($this->openTokenDepth($outSoFar, 'Span') > 0);
+        $inSpan = ($this->openTokenDepth($outSoFar, 'Span') > 0 || $this->openTokenDepth($outSoFar, 'Size') > 0);
         if (preg_match('/^(.*?)(\n[ \t]*\n+)$/s', $chunk, $bm)) {
             return $this->formatLiChunk($bm[1], $inSpan, $parentScored) . $this->addListTok('explicit_raw_nl');
         }
@@ -432,7 +460,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     : $this->addListTok('explicit_raw_nl') . $seg;
                 continue;
             }
-            if ($scored) {
+            if ($scored && !$insideSpan) {
                 $rebuilt .= $seg;
                 continue;
             }
@@ -517,8 +545,15 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
                 $insideCell = (preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
                     > preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2));
+                // REFCORR159 (#303): scored root [[ul_]]/[[ol_]] joins a preceding line ending
+                // in an inline Size/Span/Anchor closing token just like plain prose.
+                $prevLineEndsInline = ($scored && substr($prevLine, -1) === $delim
+                    && preg_match('/' . $d . '(\d+)' . $d . '$/', $prevLine, $plm)
+                    && isset($this->wiki->tokens[(int)$plm[1]])
+                    && in_array($this->wiki->tokens[(int)$plm[1]][0], array('Size', 'Span', 'Anchor'), true)
+                    && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$plm[1]]) === 'end');
                 if ($prevLine !== '' && $prevLine !== '--' && strpos($prevLine, '||') === false
-                    && substr($prevLine, -1) !== $delim && !$insideCell
+                    && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && !$insideCell
                     && !$this->isOnlyBlockquoteEnds(substr($source, $afterEnd), $delim, $d)) {
                     if ($scored) {
                         $inContainer = ($this->openTokenDepth($beforeSpan, 'Note') > 0

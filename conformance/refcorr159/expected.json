@@ -1,0 +1,16 @@
+{
+  "i303-live-witness-raw-size-span-scored-ol": "<span style=\"font-size:1.2em;\"><span>b</span></span>\n<ol>\n<li>a</li>\n</ol>",
+  "i303-probe-size-span-scored-ol-no-lead": "<span style=\"font-size:1.2em;\"><span>b</span></span>\n<ol>\n<li>a</li>\n</ol>",
+  "i303-probe-raw-simple-size-scored-ol": "<span style=\"font-size:1.2em;\">b</span>\n<ol>\n<li>a</li>\n</ol>",
+  "i303-probe-span-scored-ol": "<span>b</span>\n<ol>\n<li>a</li>\n</ol>",
+  "i303-probe-anchor-scored-ol": "<a href=\"#x\">b</a>\n<ol>\n<li>a</li>\n</ol>",
+  "i311-live-witness-size-ol-nested-li": "<ol>\n<li><span style=\"font-size:120%;\"><br />\ny<br />\n<br /></span>\n<p><span style=\"font-size:120%;\">[[li]]a</span></p>\n</li>\n</ol>",
+  "i311-probe-size-scored-ol-nested-li": "<ol>\n<li><span style=\"font-size:120%;\"><br />\ny<br />\n<br /></span>\n<p><span style=\"font-size:120%;\">[[li]]a</span></p>\n</li>\n</ol>",
+  "i311-probe-span-ol-nested-li": "<ol>\n<li><span><br />\ny<br />\n<br /></span>\n<p><span>[[li]]a</span></p>\n</li>\n</ol>",
+  "i311-probe-size-scored-ol-no-nested-li": "<ol>\n<li><span style=\"font-size:120%;\"><br />\ny<br />\n<br /></span>\n<p><span style=\"font-size:120%;\">a</span></p>\n</li>\n</ol>",
+  "i311-probe-size-ol-no-nested-li": "<ol>\n<li><span style=\"font-size:120%;\"><br />\ny<br />\n<br /></span>\n<p><span style=\"font-size:120%;\">a</span></p>\n</li>\n</ol>",
+  "i311-probe-plain-scored-ol-nested-li": "<ol>\n<li><br />\ny[[li]]a</li>\n</ol>",
+  "ctrl-i303-probe-raw-size-span-no-list": "<p><span style=\"font-size:1.2em;\"><span>b</span></span></p>",
+  "ctrl-i303-probe-size-unscored-ol": "<span style=\"font-size:1.2em;\">b</span><br />\n<ol>\n<li>a</li>\n</ol>\n<br />",
+  "ctrl-i303-div-block-scored-ol": "<div>\n<p>b</p>\n</div>\n<ol>\n<li>a</li>\n</ol>"
+}
