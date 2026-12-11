@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Parse.php';
+require_once __DIR__ . '/../../Internal/WikidotUri.php';
 
 /**
  * @category   Text
@@ -73,6 +74,18 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
             }
             return '';
         }, $value);
+    }
+
+    /**
+     * REFCORR132 (#217): Normalize ASCII whitespace runs to %20,
+     * percent-encode non-ASCII bytes as uppercase %XX, and HTML-escape
+     * (ENT_COMPAT, UTF-8) before interpolating into href/src attributes.
+     */
+    private function escapeUriAttr($uri)
+    {
+        $uri = preg_replace('/[ \t]+/', '%20', (string)$uri);
+        $uri = Text_Wiki_Internal_WikidotUri::encodeNonAscii($uri);
+        return htmlspecialchars($uri, ENT_COMPAT, 'UTF-8');
     }
 
     function token($options)
@@ -227,9 +240,9 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 	      	$linkAttr = ($target !== '') ? $target : 'class="with-lb"';
 	      	$out .= '<div class="gallery-item '.$size.'">';	
     				$out .= '<table><tr><td>';
-    				$out .= '<a href="'.$href.'" '.$linkAttr.'>';
+    				$out .= '<a href="'.$this->escapeUriAttr($href).'" '.$linkAttr.'>';
     				$alt = isset($attr['alt']) ? htmlspecialchars($attr['alt'], ENT_COMPAT, 'UTF-8') : '';
-    				$out .= '<img src="'.$src.'" alt="'.$alt.'" class="gallery-image-size-'.$size.'"/>';
+    				$out .= '<img src="'.$this->escapeUriAttr($src).'" alt="'.$alt.'" class="gallery-image-size-'.$size.'"/>';
     				$out .= '</a>';
     				$out .= '</td></tr></table>';
     				$out .= '</div>';
@@ -295,8 +308,8 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     			
     			$out .= '<div class="gallery-item '.$size.'">';	
     			$out .= '<table><tr><td>';
-    			$out .= '<a href="'.$href.'" class="with-lb">';
-    			$out .= '<img src="'.$src.'" alt="" class="gallery-image-size-'.$size.'"/>';
+    			$out .= '<a href="'.$this->escapeUriAttr($href).'" class="with-lb">';
+    			$out .= '<img src="'.$this->escapeUriAttr($src).'" alt="" class="gallery-image-size-'.$size.'"/>';
     			$out .= '</a>';
     			$out .= '</td></tr></table>';
     			$out .= '</div>';

@@ -1,0 +1,111 @@
+{
+  "provenance": {
+    "round": "REFCORR132",
+    "mission": "Wave 41 Slot 5 — live-parity fix for issue #217 (Gallery URI/HTML escaping; offline replay of Wave 40 sandbox-for-codex.wikidot.com saved-page captures)",
+    "base_commit": "408468f46f",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i217-gallery-w40-s7-28-combined": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: p/a.png link=\"https://example.com/?a=1&b=2\"\n: p/b.png link=\"https://example.com/日本語?q=1&r=2\"\n: p/d.png link=\"java\tscript:alert(1)\"\n: p/f.png link=\"a&b\\\"c<d>\"\n: p/g&h.png alt=\"g\"\n[[/gallery]]",
+      "source_sha256": "198726dbc318b7a6ecf68098a3589cf43da96698ebbfedaad84b7b5ff10de0f5",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/?a=1&amp;b=2\" class=\"with-lb\"><img src=\"/local--resized-images/p/a.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/%E6%97%A5%E6%9C%AC%E8%AA%9E?q=1&amp;r=2\" class=\"with-lb\"><img src=\"/local--resized-images/p/b.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"java%20script:alert(1)\" class=\"with-lb\"><img src=\"/local--resized-images/p/d.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"a&amp;b&quot;c&lt;d&gt;\" class=\"with-lb\"><img src=\"/local--resized-images/p/f.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"/local--files/p/g&amp;h.png\" class=\"with-lb\"><img src=\"/local--resized-images/p/g&amp;h.png/thumbnail.jpg\" alt=\"g\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "c9fb1823a77f56cec1d49644f273722c33c5f009c28880ef26029cb57829064e",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "i217-gallery-link-amp": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: p/a.png link=\"https://example.com/?a=1&b=2\"\n[[/gallery]]",
+      "source_sha256": "2d76561be92583cbc012cab1811f452e608654829a4615061e44952f3ea25eb3",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/?a=1&amp;b=2\" class=\"with-lb\"><img src=\"/local--resized-images/p/a.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "025151cf40fc067843a4ff89c88c4220e4bb52f56558b386aed47be2ed138b1b",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "i217-gallery-link-nonascii-amp": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: p/b.png link=\"https://example.com/日本語?q=1&r=2\"\n[[/gallery]]",
+      "source_sha256": "81e50423e139f1567fd7aa5d33955703ad42d45dce0fd3bdb12e5f3a61c6e5df",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/%E6%97%A5%E6%9C%AC%E8%AA%9E?q=1&amp;r=2\" class=\"with-lb\"><img src=\"/local--resized-images/p/b.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "461f892abd20c6349050d5edf6c7527cb12fa923b732225e366cc49a45b2437f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "i217-gallery-link-attr-breakout": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: p/f.png link=\"a&b\\\"c<d>\"\n[[/gallery]]",
+      "source_sha256": "9e3a71c5000ece24cd877a52482d13873dab5be3e981b1ad83e52bff42e3996f",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"a&amp;b&quot;c&lt;d&gt;\" class=\"with-lb\"><img src=\"/local--resized-images/p/f.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "4f641b3b6807588986206d3f82f51ebf6acb0ceb82863ee38d12e3e6f5c1d2fe",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "i217-gallery-local-src-amp": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: p/g&h.png alt=\"g\"\n[[/gallery]]",
+      "source_sha256": "b5df04a80a7d15b4d0e2565faf56a5575c558e524aef6aa8468043fefedb0491",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"/local--files/p/g&amp;h.png\" class=\"with-lb\"><img src=\"/local--resized-images/p/g&amp;h.png/thumbnail.jpg\" alt=\"g\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "bb73cd36785013eb60a68e9a5946a1e757001a3cef79bff0c52629eaa9716de2",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "i217-gallery-w40-s7-19-external-src-amp": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: https://example.com/a.png?x=1&y=2 alt=\"A & B \\\"C\\\" 'D' <E>\"\n[[/gallery]]",
+      "source_sha256": "bd063f3033920d70f1cdfe63deed62f6b446bca107daeec1d3d1079f47ecd025",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.png?x=1&amp;y=2\" class=\"with-lb\"><img src=\"https://example.com/a.png?x=1&amp;y=2\" alt=\"A &amp; B &quot;C&quot; 'D' &lt;E&gt;\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "a58720d50936048e4aa9502cfd0aee40482db3f7dd5a9ac3697a43301efc59cf",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-19"
+    },
+    "i217-gallery-link-tab-with-breakout": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\" viewer=\"false\"]]\n: p/d.png link=\"java\tscript:alert(1)\"\n: p/f.png link=\"a&b\\\"c<d>\"\n[[/gallery]]",
+      "source_sha256": "a714cac4b6a5b5749cc6aaeac8e78b620e936903ac36a1a86dfdaf60934319b5",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"java%20script:alert(1)\" class=\"with-lb\"><img src=\"/local--resized-images/p/d.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"a&amp;b&quot;c&lt;d&gt;\" class=\"with-lb\"><img src=\"/local--resized-images/p/f.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>",
+      "expected_html_sha256": "67ebf78f0b5df3c94ec410701764e3ba87c41878c9a537e74a80ad59580afd88",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "ctrl-gallery-basic-external": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery size=\"thumbnail\"]]\n: https://example.com/a.png alt=\"Clean\"\n[[/gallery]]",
+      "source_sha256": "dde5d10cc602f9d7b3e8ad2583db9ae0e127c81520fdaad0c723373e8c0bcf86",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.png\" class=\"with-lb\"><img src=\"https://example.com/a.png\" alt=\"Clean\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-0 a.with-lb').lightBox();    \n});         \n//]]>\n</script>",
+      "expected_html_sha256": "8cb85be8af8ade8fe1658f9cd6c51a4d4d09114b7823b23ff58280c7466e4717",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-19"
+    },
+    "ctrl-gallery-local-viewer-false": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery viewer=\"false\"]]\n: p/photo.png alt=\"Local\"\n[[/gallery]]",
+      "source_sha256": "e65c95fc98b3795c18b7c7e30f698b6bc5f02976b415e653c2f4dfd4d76f8aeb",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"/local--files/p/photo.png\" class=\"with-lb\"><img src=\"/local--resized-images/p/photo.png/thumbnail.jpg\" alt=\"Local\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>",
+      "expected_html_sha256": "02567045330f6011f0a563e4ac9e0b671815db6822edec957c1687b0183bcb71",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "ctrl-gallery-script-scheme-blocked": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery viewer=\"false\"]]\n: p/x.png link=\"javascript:alert(1)\"\n[[/gallery]]",
+      "source_sha256": "2af7b24f20bd257896e11361be6f42259ec44f36166b9d0dfbd9bf2c86f4a161",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"#\" class=\"with-lb\"><img src=\"/local--resized-images/p/x.png/thumbnail.jpg\" alt=\"\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>",
+      "expected_html_sha256": "c54a8b754351c9b8a6ec11471fb244ddb646a777c1bb7b51a531addb376709e6",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    },
+    "ctrl-gallery-star-target-blank": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#217",
+      "source": "[[gallery viewer=\"false\"]]\n: *p/a.png alt=\"NewTab\"\n: p/b.png alt=\"SameTab\"\n[[/gallery]]",
+      "source_sha256": "a5fec621259b28b5637f017bee4529b0d599a09f5a89ba05066e1dfa05e7897e",
+      "expected_html": "<div class=\"gallery-box\" id=\"gallery-box-0\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"/local--files/p/a.png\" target=\"_blank\"><img src=\"/local--resized-images/p/a.png/thumbnail.jpg\" alt=\"NewTab\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"/local--files/p/b.png\" class=\"with-lb\"><img src=\"/local--resized-images/p/b.png/thumbnail.jpg\" alt=\"SameTab\" class=\"gallery-image-size-thumbnail\" /></a></td>\n</tr>\n</table>\n</div>\n</div>",
+      "expected_html_sha256": "b801b3fda64584b039ac458f4ba9b7e1dfb52aaf81ecbf7410a6aa7f36051bae",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w40-s7-28"
+    }
+  }
+}
