@@ -1,0 +1,10 @@
+{"id": "i249-lt", "output": "<div class=\"error-block\">You need to set text for set-tags button.</div>"}
+{"id": "i249-gt", "output": "<div class=\"error-block\">You need to set text for set-tags button.</div>"}
+{"id": "i249-amp", "output": "<div class=\"error-block\">You need to set text for set-tags button.</div>"}
+{"id": "i249-squote", "output": "<div class=\"error-block\">You need to set text for set-tags button.</div>"}
+{"id": "i249-partial-amp-class", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+good')\">PartialAmpWithClass</a></p>"}
+{"id": "i249-bslash", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a\\b')\">T-bslash</a></p>"}
+{"id": "ctrl-set-tags-basic", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>"}
+{"id": "ctrl-set-tags-accepted-punct-unicode", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a;b,c(d)!@#$%^~`|?{}:./+*_ -日本語')\">Punct</a></p>"}
+{"id": "ctrl-set-tags-missing-text", "output": "<div class=\"error-block\">You need to set text for set-tags button.</div>"}
+{"id": "ctrl-set-tags-empty-text", "output": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>"}

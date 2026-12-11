@@ -1,0 +1,8 @@
+# CORRECTION-REFCORR139: Wave 43 Slot 4 live-parity fix (#249)
+
+REFCORR139 resolves the two coupled live-verified `[[button set-tags ...]]` divergences filed from Wave 42 Slot 6 parity probing against `sandbox-for-codex.wikidot.com/w42-s6-27` (`Rokurolize/wikidot-php-reference#249`, follow-up to REFCORR124 `#189`) and pins offline regression coverage for all six live witnesses plus four nonregression controls. All verification ran 100% offline (`OFFLINE_LOCK=1 WIKIDOT_LIVE_DISABLED=1`) using the saved-page live HTML recorded in issue `#249`.
+
+## Summary of fix
+
+- `#249` (`text-wiki/Text/Wiki/Parse/Default/Button.php`): Tighten the positional `set-tags` modifier regex in `Text_Wiki_Parse_Button::process()` from `/^((?:[+-][^\s="]+(?:\s+|$))+)(.*)$/s` to `/^((?:[+-][^\s="\'&<>]+(?:\s+|$))+)(.*)$/s` so tag modifiers reject `<`, `>`, `&`, and `'` while continuing to accept other punctuation and non-ASCII Unicode. Stopping tag consumption at the first rejected token leaves that token at the start of `$attrString`, matching live Wikidot's `getAttrs()` merging behavior (leaving `text` unset or swallowing an intervening attribute such as `class="c1"`).
+- `#249` (`text-wiki/Text/Wiki/Render/Xhtml/Button.php`): Interpolate `$setTags` directly into the `set-tags` `onclick` handler (`"WIKIDOT.page.listeners.updateTagsByButton(event, '" . $setTags . "')"`) instead of running `str_replace(array("\\", "'"), array("\\\\", "\\'"), $setTags)` and `htmlspecialchars(...)`. Because the parser already excludes `'`, `"`, `&`, `<`, and `>`, this preserves backslashes verbatim (`+a\b` renders as `updateTagsByButton(event, '+a\b')`) to match live Wikidot byte-for-byte.

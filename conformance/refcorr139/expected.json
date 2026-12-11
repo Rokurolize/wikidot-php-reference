@@ -1,0 +1,12 @@
+{
+  "i249-lt": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "i249-gt": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "i249-amp": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "i249-squote": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "i249-partial-amp-class": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+good')\">PartialAmpWithClass</a></p>",
+  "i249-bslash": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a\\b')\">T-bslash</a></p>",
+  "ctrl-set-tags-basic": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>",
+  "ctrl-set-tags-accepted-punct-unicode": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a;b,c(d)!@#$%^~`|?{}:./+*_ -日本語')\">Punct</a></p>",
+  "ctrl-set-tags-missing-text": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "ctrl-set-tags-empty-text": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>"
+}

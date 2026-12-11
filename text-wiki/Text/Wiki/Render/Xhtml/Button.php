@@ -91,7 +91,9 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     		'watchers' => 'WIKIDOT.page.listeners.watchersClick(event)',
     		'site-tools' => 'WIKIDOT.page.listeners.siteTools(event)',
     		'lock-page' => 'WIKIDOT.page.listeners.blockClick(event)',
-    		'set-tags' => "WIKIDOT.page.listeners.updateTagsByButton(event, '" . htmlspecialchars(str_replace(array("\\", "'"), array("\\\\", "\\'"), $setTags), ENT_COMPAT, 'UTF-8') . "')"
+    		// REFCORR139 (#249): Live does not double backslashes in set-tags onclick;
+    		// the parser already rejects ', ", &, <, and > in tag modifiers.
+    		'set-tags' => "WIKIDOT.page.listeners.updateTagsByButton(event, '" . $setTags . "')"
 
     	);
     	
