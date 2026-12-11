@@ -1,0 +1,79 @@
+{
+  "provenance": {
+    "round": "REFCORR149",
+    "mission": "Wave 45 Slot 6 — live-parity fix for issue #272 (ExplicitListParser crossed [[note]] + scored [[ul_]]/[[ol_]] with literal [[li_]] tail space; offline replay of sandbox-for-codex.wikidot.com capture w44-s6-min-06)",
+    "base_commit": "b2ab3e2165",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i272-live-witness-crossed-note-scored-ul-li": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[note]]\n[[ul_]]\n[[li_]]\n[[note]]x[[/note]]\n[[/li]]\n[[/ul]]\n[[/note]]",
+      "source_sha256": "387b7c1bd73c93656f0167f6d3126512b4357dbd623398262f770e94224bbcea",
+      "expected_html": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/li]][[/note]]",
+      "expected_html_sha256": "2b18c0e272a8de7fd5d5dea8f413833e5e847640156d7c7a4633cc6f86b4425b",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w44-s6-min-06"
+    },
+    "i272-crossed-note-scored-ol-li": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[note]]\n[[ol_]]\n[[li_]]\n[[note]]x[[/note]]\n[[/li]]\n[[/ol]]\n[[/note]]",
+      "source_sha256": "3722e98e2738c9193a62a2e18a1d71e45ce8d8cb38fc5cdde33be30833a93503",
+      "expected_html": "<div class=\"wiki-note\">\n<ol>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ol>\n</div>\n<br />\n[[/li]][[/note]]",
+      "expected_html_sha256": "bee781072ade7967181c32915105c7f4df3038ebc5cce8196c4e502ade670b6b",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w44-s6-min-06"
+    },
+    "i272-crossed-note-scored-ul-prose-tail": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[note]]\n[[ul_]]\n[[li_]]\n[[note]]x[[/note]]\n[[/li]]\n[[/ul]]\ntail",
+      "source_sha256": "03556560ae79dc7cee3fbd729f28480bc25ed84eab2bc0256f9017797fa0761a",
+      "expected_html": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/li]]tail",
+      "expected_html_sha256": "2897e718847784d3d5f6c64018fd8b16e3b16bd1c542dddfdf9f4d1a5f407438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w44-s6-min-06"
+    },
+    "ctrl-scored-ul-valid-li-crossed-note": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[note]]\n[[ul_]]\n[[li]]\n[[note]]x[[/note]]\n[[/li]]\n[[/ul]]\n[[/note]]",
+      "source_sha256": "e471122b95903d7e6d4126ce6a34cc92cb3a9fd469bacbbed0e57bf82a0586c6",
+      "expected_html": "<div class=\"wiki-note\">\n<ul>\n<li>[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/note]]",
+      "expected_html_sha256": "e8688adc264338e93edb21ed5f0a10756dcdc4ed2418b6edfda3ed836ada41e3"
+    },
+    "ctrl-scored-ul-single-nl-prose": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\ntail",
+      "source_sha256": "afe7edf9027b0ecfee96b3ea0696b3b318c36be81be26a5634fccc7df381c666",
+      "expected_html": "<ul>\n<li>a</li>\n</ul>\ntail",
+      "expected_html_sha256": "3c00f7ccdee5d0d17af6fc7fe0f5527c4feade8436b3d18868dbda0ae2ceffe7"
+    },
+    "ctrl-unscored-ul-crossed-note-li": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[note]]\n[[ul]]\n[[li_]]\n[[note]]x[[/note]]\n[[/li]]\n[[/ul]]\n[[/note]]",
+      "source_sha256": "c14c0a002b2a097f2426d3524997f5158d36dfc31c39c24d09e26cdab742bc07",
+      "expected_html": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/li]] [[/note]]",
+      "expected_html_sha256": "729678b95235f17f198547c7af662d3ce52b303c89a376e33aa40acfcd84dbb1"
+    },
+    "ctrl-unscored-ul-single-nl-prose": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\ntail",
+      "source_sha256": "19c7453524d2bf2db2c657dfbbea887e196fc886c1be5b6002eef2a3b5a2e01e",
+      "expected_html": "<ul>\n<li>a</li>\n</ul>\ntail",
+      "expected_html_sha256": "3c00f7ccdee5d0d17af6fc7fe0f5527c4feade8436b3d18868dbda0ae2ceffe7"
+    },
+    "ctrl-scored-ul-inside-note-uncrossed": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#272",
+      "source": "[[note]]\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n[[/note]]",
+      "source_sha256": "1919dd91fe41eb240f6603d50fb39fcfd8dbd310c83ed38399709efebdecf3bc",
+      "expected_html": "<div class=\"wiki-note\">\n<ul>\n<li>a</li>\n</ul>\n</div>",
+      "expected_html_sha256": "416186634b26ae1ab22db969fd09b4e440ae2a8acade9359a37c52644758177f"
+    }
+  }
+}

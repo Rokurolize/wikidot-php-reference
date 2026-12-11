@@ -1,0 +1,8 @@
+{"id": "i272-live-witness-crossed-note-scored-ul-li", "output": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/li]] [[/note]]"}
+{"id": "i272-crossed-note-scored-ol-li", "output": "<div class=\"wiki-note\">\n<ol>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ol>\n</div>\n<br />\n[[/li]] [[/note]]"}
+{"id": "i272-crossed-note-scored-ul-prose-tail", "output": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/li]] tail"}
+{"id": "ctrl-scored-ul-valid-li-crossed-note", "output": "<div class=\"wiki-note\">\n<ul>\n<li>[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/note]]"}
+{"id": "ctrl-scored-ul-single-nl-prose", "output": "<ul>\n<li>a</li>\n</ul>\ntail"}
+{"id": "ctrl-unscored-ul-crossed-note-li", "output": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]x</li>\n</ul>\n</div>\n<br />\n[[/li]] [[/note]]"}
+{"id": "ctrl-unscored-ul-single-nl-prose", "output": "<ul>\n<li>a</li>\n</ul>\ntail"}
+{"id": "ctrl-scored-ul-inside-note-uncrossed", "output": "<div class=\"wiki-note\">\n<ul>\n<li>a</li>\n</ul>\n</div>"}

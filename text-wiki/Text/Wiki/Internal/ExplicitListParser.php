@@ -189,7 +189,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->openTokenDepth(substr($out, $opener['start_out']), 'Collapsible') === 0
                         && preg_match('/\n[ \t]*\n/', substr($out, $opener['start_out'])) === 1) {
                         $endOpts['no_li_root'] = true;
-                        $endOpts['trail'] = "\n";
+                        if (!$opener['scored']) {
+                            $endOpts['trail'] = "\n";
+                        }
                     }
                     // ak-101: empty list with a stray block closer gets a none-item wrap.
                     $akNone = !$opener['has_li'] && ($override || Text_Wiki_Internal_TokenStream::anyToken($chunk, $this->wiki->tokens,
@@ -532,7 +534,9 @@ class Text_Wiki_Internal_ExplicitListParser
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n"
                 && isset($rest[1]) && $rest[1] !== $delim
                 && !preg_match('/^\[\[\/(?:h?cell|row|table|div|collapsible|tab|tabview)\]/i', substr($rest, 1))) {
-                $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                if (!$scored) {
+                    $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                }
                 $tail = substr($rest, 1);
                 if (preg_match('/^[^\n]+\n(?=\n)/', $tail, $pm)) {
                     $ins = strlen($pm[0]) - 1;
