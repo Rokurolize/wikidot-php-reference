@@ -1,0 +1,11 @@
+{
+  "i286-live-witness-scored-a-after-ol-blank-nested": "<ol>\n<li>a</li>\n</ol>\n<a href=\"#k\">gamma<br />\n<br /></a>\n<p><a href=\"#y\">eta</a></p>",
+  "i286-scored-a-after-ul-blank-nested": "<ul>\n<li>a</li>\n</ul>\n<a href=\"#k\">gamma<br />\n<br /></a>\n<p><a href=\"#y\">eta</a></p>",
+  "i291-live-witness-size-note-trailing-space": "<p><span style=\"font-size:80%;\">[[note]]<br />\nlead<br />\n[[/note]]</span></p>",
+  "i291-size-note-trailing-tab-upper": "<p><span style=\"font-size:120%;\">[[NOTE]]<br />\nlead<br />\n[[/NOTE]]</span></p>",
+  "ctrl-i286-refcorr150-nested-scored-anchor-table": "<p><a href=\"/start\"></a><a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ny",
+  "ctrl-i286-scored-a-after-ol-single-nl-nested": "<ol>\n<li>a</li>\n</ol>\n<a href=\"#k\">gamma<br /></a> <a href=\"#y\">eta</a>",
+  "ctrl-i291-size-note-no-trailing-space": "<div class=\"wiki-note\">\n<p><span style=\"font-size:80%;\">lead</span></p>\n</div>",
+  "ctrl-i291-plain-note-trailing-space": "<p>[[note]]<br />\nlead<br />\n[[/note]]</p>",
+  "ctrl-i291-size-internal-trailing-space": "<p><span style=\"font-size:120%;\">x<br />\ny</span></p>"
+}

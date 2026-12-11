@@ -284,6 +284,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $out = substr($out, 0, -strlen($pm[2]));
                         }
                     }
+                    $afterExplicitListClose = ($scored && preg_match('/\[\[\/(?:ol|ul)\]\]$/i', $out) === 1);
 
                     if ($splitCount > 0) {
                         $segments = array();
@@ -306,8 +307,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // REFCORR150 (#281): strip leading [ \t]*\n after a scored
                             // [[a_]] opener and trailing \n before the closing [[/a]]
                             // in split nested anchors, matching the single-anchor path.
+                            // REFCORR154 (#286): strip all leading blank lines ([ \t]*\n+)
+                            // after a scored [[a_]] opener in split nested anchors.
                             $segIsScored = !empty($segScoredFlags[$idx]);
-                            if ($segIsScored && preg_match('/^[ \t]*\n/', $segBody, $lm)) {
+                            if ($segIsScored && preg_match('/^[ \t]*\n+/', $segBody, $lm)) {
                                 $segBody = substr($segBody, strlen($lm[0]));
                             }
                             if ($idx === $splitCount && ($scored || $segIsScored) && substr($segBody, -1) === "\n") {
@@ -317,6 +320,21 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                                 $segTrail = $tm[0];
                                 $segBody = substr($segBody, 0, -strlen($segTrail));
+                            } elseif ($idx === 0 && $idx < $splitCount && $afterExplicitListClose
+                                && preg_match('/([^\n])(\n{2,})$/', $segBody, $bnm)) {
+                                // REFCORR154 (#286): when a scored [[a_]] immediately follows
+                                // [[/ol]]/[[/ul]] and splits across a blank line before a
+                                // nested [[a]], preserve the blank-line breaks inside the
+                                // bare outer anchor and keep the blank line outside so
+                                // Paragraph still wraps the nested anchor in <p>.
+                                $nlRun = $bnm[2];
+                                $breakCount = min(strlen($nlRun), 2);
+                                $breaks = '';
+                                for ($bi = 0; $bi < $breakCount; $bi++) {
+                                    $breaks .= $this->wiki->addToken('Newline', array());
+                                }
+                                $segBody = substr($segBody, 0, -strlen($nlRun)) . $breaks;
+                                $segTrail = $nlRun;
                             }
                             $segScored = ($idx === 0 && $scored);
                             $sOpts = array('type' => 'start', 'attrs' => $segAttrs[$idx]);
