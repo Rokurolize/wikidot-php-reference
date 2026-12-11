@@ -55,7 +55,13 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     $depth = count($stack);
                     if ($depth > 0) {
-                        $chunk = $this->processBeforeNestedList($chunk, !empty($stack[$depth - 1]['in_li']), $out);
+                        $chunk = $this->processBeforeNestedList(
+                            $chunk,
+                            !empty($stack[$depth - 1]['in_li']),
+                            $out,
+                            !empty($stack[$depth - 1]['scored']),
+                            $scored
+                        );
                     }
                     // Stage-1 uppercase quirk: raw-case [[UL]]/[[OL]] enters <ul> unclosed.
                     $emitType = $isUpper ? 'ul' : $tag;
@@ -172,7 +178,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     $opener = $stack[$foundIdx];
                     if ($opener['in_li']) {
-                        $chunk = $this->formatLiChunk($chunk, $opener['in_span']);
+                        $chunk = $this->formatLiChunk($chunk, $opener['in_span'], !empty($opener['scored']));
                     }
                     $chunk = $this->trimBeforeListClose($chunk, $d);
                     $out .= $chunk;
@@ -224,7 +230,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         $out .= $chunk . $m[0][0];
                         continue;
                     }
-                    $chunk = $this->formatLiChunk($chunk, $stack[$depth - 1]['in_span']);
+                    $chunk = $this->formatLiChunk($chunk, $stack[$depth - 1]['in_span'], !empty($stack[$depth - 1]['scored']));
                     $out .= $chunk . $this->addListTok('explicit_item_end', array('omit_close' => empty($stack[$depth - 1]['loose_wrapped']))) . $residual; // crossed loose-wrap lists need a real </li> for tidy repair
                     $stack[$depth - 1]['in_li'] = false;
                     $stack[$depth - 1]['li_depth'] = 0;
@@ -314,16 +320,20 @@ class Text_Wiki_Internal_ExplicitListParser
             $out
         );
     }
-    protected function processBeforeNestedList($chunk, $inLi, $outSoFar)
+    protected function processBeforeNestedList($chunk, $inLi, $outSoFar, $parentScored = false, $childScored = false)
     {
         if (!$inLi) { return (substr($chunk, -1) === "\n") ? substr($chunk, 0, -1) : $chunk; }
         $inSpan = ($this->openTokenDepth($outSoFar, 'Span') > 0);
         if (preg_match('/^(.*?)(\n[ \t]*\n+)$/s', $chunk, $bm)) {
-            return $this->formatLiChunk($bm[1], $inSpan) . $this->addListTok('explicit_raw_nl');
+            return $this->formatLiChunk($bm[1], $inSpan, $parentScored) . $this->addListTok('explicit_raw_nl');
         }
-        return $this->formatLiChunk($chunk, $inSpan);
+        $formatted = $this->formatLiChunk($chunk, $inSpan, $parentScored);
+        if ($childScored && substr($formatted, -1) === "\n") {
+            $formatted = substr($formatted, 0, -1);
+        }
+        return $formatted;
     }
-    protected function formatLiChunk($chunk, $insideSpan)
+    protected function formatLiChunk($chunk, $insideSpan, $scored = false)
     {
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
         if (preg_match('/\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
@@ -340,6 +350,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     && in_array($this->wiki->tokens[(int)$sm[1]][0], array('Math', 'Tabview'), true);
                 $rebuilt .= $inline ? "\n\n" . $seg
                     : $this->addListTok('explicit_raw_nl') . $seg;
+                continue;
+            }
+            if ($scored) {
+                $rebuilt .= $seg;
                 continue;
             }
             if ($insideSpan) {
@@ -402,7 +416,7 @@ class Text_Wiki_Internal_ExplicitListParser
             if ($sPos === false || ($ePos = strpos($source, $eTok, $sPos + strlen($sTok))) === false) { continue; }
             $afterEnd = $ePos + strlen($eTok);
             $beforeSpan = substr($source, 0, $sPos);
-            // Preceding prose line before root explicit list -> \n\n paragraph signal
+            // Preceding prose line before root explicit list -> \n\n paragraph signal (REFCORR143 #259: bare lead without <p>/<br /> when scored)
             if ($sPos >= 2 && $source[$sPos - 1] === "\n" && $source[$sPos - 2] !== "\n") {
                 $ls = strrpos(substr($source, 0, $sPos - 1), "\n");
                 $prevLine = substr($source, ($ls === false) ? 0 : $ls + 1, ($sPos - 1) - (($ls === false) ? 0 : $ls + 1));
@@ -411,18 +425,26 @@ class Text_Wiki_Internal_ExplicitListParser
                 if ($prevLine !== '' && $prevLine !== '--' && strpos($prevLine, '||') === false
                     && substr($prevLine, -1) !== $delim && !$insideCell
                     && !$this->isOnlyBlockquoteEnds(substr($source, $afterEnd), $delim, $d)) {
-                    $hasQuote = Text_Wiki_Internal_TokenStream::anyToken(
-                        substr($source, $sPos, $ePos - $sPos), $this->wiki->tokens,
-                        function ($tk) { return $tk[0] === 'Blockquote' && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'start'; },
-                        $delim
-                    );
-                    $brTok = $this->addListTok('explicit_br_no_nl', $hasQuote
-                        ? array('inline_list_lead' => true, 'quote_list_lead' => true)
-                        : array('inline_list_lead' => true));
-                    $sep = ($this->openTokenDepth($beforeSpan, 'Anchor') > 0) ? '' : "\n\n";
-                    $source = substr($source, 0, $sPos - 1) . $brTok . $sep . substr($source, $sPos);
-                    $delta = strlen($brTok) + strlen($sep) - 1;
-                    $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                    if ($scored) {
+                        $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
+                        $rawNl = $this->addListTok('explicit_raw_nl');
+                        $source = substr($source, 0, $sPos - 1) . $rawNl . substr($source, $sPos);
+                        $delta = strlen($rawNl) - 1;
+                        $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                    } else {
+                        $hasQuote = Text_Wiki_Internal_TokenStream::anyToken(
+                            substr($source, $sPos, $ePos - $sPos), $this->wiki->tokens,
+                            function ($tk) { return $tk[0] === 'Blockquote' && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'start'; },
+                            $delim
+                        );
+                        $brTok = $this->addListTok('explicit_br_no_nl', $hasQuote
+                            ? array('inline_list_lead' => true, 'quote_list_lead' => true)
+                            : array('inline_list_lead' => true));
+                        $sep = ($this->openTokenDepth($beforeSpan, 'Anchor') > 0) ? '' : "\n\n";
+                        $source = substr($source, 0, $sPos - 1) . $brTok . $sep . substr($source, $sPos);
+                        $delta = strlen($brTok) + strlen($sep) - 1;
+                        $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                    }
                 }
             }
 
@@ -471,10 +493,13 @@ class Text_Wiki_Internal_ExplicitListParser
             if (preg_match('/^(\n+)(' . $d . '\d+' . $d . ')/', $rest, $rm) && isset($this->explicitBlocks[$rm[2]])) {
                 if (strlen($rm[1]) === 1) {
                     $source = substr($source, 0, $afterEnd) . substr($rest, 1);
-                } else {
+                } elseif (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                     $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
                         . $this->addListTok('explicit_raw_nl') . substr($rest, strlen($rm[1]));
+                } else {
+                    $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                    $source = substr($source, 0, $afterEnd) . substr($rest, strlen($rm[1]));
                 }
                 continue;
             }
@@ -532,10 +557,13 @@ class Text_Wiki_Internal_ExplicitListParser
                     // Deflist (`: `) and Table (`||`) so they still match and Newline emits <br />.
                     if (substr($rest, $nlLen, 2) === ': ' || substr($rest, $nlLen, 2) === '||') {
                         $source = substr($source, 0, $afterEnd) . "\n" . substr($rest, $nlLen);
-                    } else {
+                    } elseif (!$scored) {
                         $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                         $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
                             . $this->addListTok('explicit_raw_nl') . substr($rest, $nlLen);
+                    } else {
+                        $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                        $source = substr($source, 0, $afterEnd) . substr($rest, $nlLen);
                     }
                 }
             }
