@@ -28,6 +28,7 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     	$text = $options['text'] ?? null;
     	$style = $options['style'] ?? null;
     	$class = $options['class'] ?? null;
+    	$setTags = $options['set_tags'] ?? '';
 
     	$allowedTypes = array(
     		'edit',
@@ -90,7 +91,7 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     		'watchers' => 'WIKIDOT.page.listeners.watchersClick(event)',
     		'site-tools' => 'WIKIDOT.page.listeners.siteTools(event)',
     		'lock-page' => 'WIKIDOT.page.listeners.blockClick(event)',
-    		'set-tags' => "WIKIDOT.page.listeners.updateTagsByButton(event, '')"
+    		'set-tags' => "WIKIDOT.page.listeners.updateTagsByButton(event, '" . htmlspecialchars(str_replace(array("\\", "'"), array("\\\\", "\\'"), $setTags), ENT_COMPAT, 'UTF-8') . "')"
 
     	);
     	

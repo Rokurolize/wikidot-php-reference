@@ -32,19 +32,25 @@ class Text_Wiki_Parse_Button extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        $type = $matches[1];
-        $attrString = $matches[2] ?? '';
-        $attr = $this->getAttrs(trim($attrString));
+        $type = str_replace("_", "-", $matches[1]);
+        $attrString = trim($matches[2] ?? '');
+        $options = array();
+        // REFCORR124 (#189): `[[button set-tags +a -b text="..."]]` carries
+        // positional +/- tag modifiers before standard key="value" attributes.
+        if (strtolower($type) === 'set-tags' && $attrString !== '') {
+            if (preg_match('/^((?:[+-][^\s="]+(?:\s+|$))+)(.*)$/s', $attrString, $tagMatch)) {
+                $options['set_tags'] = trim($tagMatch[1]);
+                $attrString = trim($tagMatch[2]);
+            }
+        }
+        $attr = $this->getAttrs($attrString);
         
         $allowedAttrs = array('text', 'class', 'style');
-        $options = array();
         foreach($allowedAttrs as $aa){
         	if(isset($attr[$aa])){
         		$options[$aa] = $attr[$aa];
         	}
         }
-        
-        $type = str_replace("_", "-", $type);
         
         $options['type'] = $type;
         

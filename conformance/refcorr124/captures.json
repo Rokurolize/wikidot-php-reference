@@ -1,0 +1,128 @@
+{
+  "provenance": {
+    "round": "REFCORR124",
+    "mission": "Wave 39 Slot 1 — live-parity fixes for issues #189-#192 (offline replay of Wave 38 sandbox-for-codex.wikidot.com saved-page captures)",
+    "base_commit": "c3162ccb29",
+    "saved_source_matches": true,
+    "offline_mode": true
+  },
+  "cases": {
+    "i189-set-tags-text": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#189",
+      "source": "[[button set-tags +a -b text=\"Click me\"]]",
+      "source_sha256": "caf1b0abd9c8cc7a6bd8e25a94e58d73b10efb3d12957729da61cecf6381527a",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>",
+      "expected_html_sha256": "29be975d4df80393aa04cbd05ba3ded3994d20f43a623039912446f2cbd8ce85",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-01",
+      "live_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>",
+      "live_html_sha256": "29be975d4df80393aa04cbd05ba3ded3994d20f43a623039912446f2cbd8ce85"
+    },
+    "i189-set-tags-empty-text": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#189",
+      "source": "[[button set-tags +a text=\"\"]]",
+      "source_sha256": "945b182006fc7e79bcc9dc76f582178204b491807450818f16f1a0bdd60cc9e8",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>",
+      "expected_html_sha256": "00394b902e29356959dfcd98f8fe01d6db737f8ce92f2f1c7305b1fdbfe102a2",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-02",
+      "live_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>",
+      "live_html_sha256": "00394b902e29356959dfcd98f8fe01d6db737f8ce92f2f1c7305b1fdbfe102a2"
+    },
+    "i190-cell-multiline-bq": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#190",
+      "source": "[[table]]\n[[row]]\n[[cell]]> q1\n> q2[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "cde6ee115f2429a84f50057a9d447d50f3f76abd7e1661b711400285c8e58ce0",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "d7befa40cf1768c5566451f34bf764d1ba9773124411bec90925736b71373c3e",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-08",
+      "live_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "d7befa40cf1768c5566451f34bf764d1ba9773124411bec90925736b71373c3e"
+    },
+    "i190-cell-text-then-bq": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#190",
+      "source": "[[table]]\n[[row]]\n[[cell]]a\n> b[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "a71bc5d84b07233981d5c7c1ff23096926866c1e1fb68305675ae55dce4e9e5d",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n<blockquote>\n<p>b[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "972cac77322dc94c905a79deda9fffd84900e4aee00919635cac2c9614c978e1"
+    },
+    "i190-hcell-multiline-bq": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#190",
+      "source": "[[table]]\n[[row]]\n[[hcell]]> q1\n> q2[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "8a96a145c881ed801d7529d56a89f6483c0fa790b588b4d5db55d5ccd28a519e",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/hcell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "747f8fe4fdf772cd0a6b32acca0231503213ab710c94765b6b1639fc532f4788"
+    },
+    "i192-size-ul": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#192",
+      "source": "[[size 20px]]\n[[ul]]\n[[li]]x[[/li]]\n[[/ul]]\n[[/size]]",
+      "source_sha256": "e2df2c501664f0a8a7be58ad1da99abcaf90fe263e1babe0e2f3c59e9c48a0bc",
+      "expected_html": "<p><span style=\"font-size:20px;\"><br /></span></p>\n<ul>\n<li><span style=\"font-size:20px;\">x</span></li>\n</ul>",
+      "expected_html_sha256": "39b52428fa9a68c2e9c5ccefa5f22961cea15ef14bad9e0174bd6e7bfcf46fc4",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-13",
+      "live_html": "<p><span style=\"font-size:20px;\"><br /></span></p>\n<ul>\n<li><span style=\"font-size:20px;\">x</span></li>\n</ul>",
+      "live_html_sha256": "39b52428fa9a68c2e9c5ccefa5f22961cea15ef14bad9e0174bd6e7bfcf46fc4"
+    },
+    "i189-ctrl-set-tags-missing-text": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#189",
+      "source": "[[button set-tags +a -b]]",
+      "source_sha256": "dbf3c409a2338b4a6f9f3ce8be1a4ead6fe29509f2bcb7e4ecfcd478a0e29abb",
+      "expected_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "expected_html_sha256": "cf54d3adc0a69b87a57db9058822e63e841b7362f9d68c677dafe10c6977588a"
+    },
+    "i189-ctrl-set-tags-attr-ignored": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#189",
+      "source": "[[button set-tags text=\"T\" tags=\"+a -b\"]]",
+      "source_sha256": "bb77020c3aee44433a391475fd328400403cfba42f7847840031a010647863be",
+      "expected_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '')\">T</a></p>",
+      "expected_html_sha256": "909fc61f3476535057a696c412780b57e30772e63891e6f337b58e3a0f64e724"
+    },
+    "i190-ctrl-bq-outer-unprefixed-close": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#190",
+      "source": "> [[table]]\n> [[row]]\n> [[cell]]A[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "0609cbbb6abe96789e3f916b2e2c8060619a5376db94b02473dddfabc2a689af",
+      "expected_html": "<blockquote>\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "6045c61366902c6592271a2995fb5a1e07807e6f90505c31fc9c8ff548a1c30c"
+    },
+    "i191-ctrl-size-table-newline-close": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#191",
+      "source": "[[size 20px]]\n|| a || b ||\n[[/size]]",
+      "source_sha256": "7991f47d22a4f0b1adcd4fde2784e6223774c2072fdcf6495e8ab494d9207918",
+      "expected_html": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "expected_html_sha256": "eaab8c0fc75eb6f7f5dc2433fab87bd331cd019ee37e2f86187a20ba010ca8e1",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-10",
+      "live_html": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "live_html_sha256": "eaab8c0fc75eb6f7f5dc2433fab87bd331cd019ee37e2f86187a20ba010ca8e1"
+    },
+    "i191-ctrl-size-table-inline-close": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#191",
+      "source": "[[size 20px]]\n|| a || b ||[[/size]]",
+      "source_sha256": "a00da6449a0619b568c9d5588c6c6bf2ead124bf376fc77d322736e5e8196afe",
+      "expected_html": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "expected_html_sha256": "eaab8c0fc75eb6f7f5dc2433fab87bd331cd019ee37e2f86187a20ba010ca8e1",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-11",
+      "live_html": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "live_html_sha256": "eaab8c0fc75eb6f7f5dc2433fab87bd331cd019ee37e2f86187a20ba010ca8e1"
+    },
+    "i192-ctrl-size-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#192",
+      "source": "[[size 20px]][[div]]\nd\n[[/div]][[/size]]",
+      "source_sha256": "02d58e625fbb55b9f9729906b05985b8393880e59411cfc801172e7aaa49f8d4",
+      "expected_html": "<div>\n<p><span style=\"font-size:20px;\">d</span></p>\n</div>",
+      "expected_html_sha256": "0451797c21e26f7203e6c20dbafc44eec36cedf32add2f4b39dca69aa6716d7f",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w38-s9-12",
+      "live_html": "<div>\n<p><span style=\"font-size:20px;\">d</span></p>\n</div>",
+      "live_html_sha256": "0451797c21e26f7203e6c20dbafc44eec36cedf32add2f4b39dca69aa6716d7f"
+    }
+  }
+}

@@ -127,7 +127,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
                 // end token inside the row body. Live still opens `<table><tr><td>A</td>`
                 // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
-                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($residual, $this->wiki)) {
+                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($residual, $this->wiki)
+                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki)) {
                     $unprefixedBqTail = $residual;
                 } else {
                     $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($residual, $this->wiki);

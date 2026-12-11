@@ -769,7 +769,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $skipMap = $this->blockLeadSkipMap;
         $excludedMap = $this->emptyLeadExcludedMap;
         $seenBlockStart = false;
-        $seenAnchorStart = false;
+        $seenAnchorOrSizeStart = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -806,17 +806,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     // stays bare rather than wrapping a stray <p> around the lead.
                     if (($rule === 'anchor' || $rule === 'span' || $rule === 'size')
                         && ($sub === 'start' || $sub === 'end')) {
-                        if ($rule === 'anchor' && $sub === 'start') {
-                            $seenAnchorStart = true;
+                        if (($rule === 'anchor' || $rule === 'size') && $sub === 'start') {
+                            $seenAnchorOrSizeStart = true;
                         }
                         continue;
                     }
                     if (isset($skipMap[$rule])
                         && !isset($excludedMap[$rule])
                         && Text_Wiki_Internal_TokenTraits::isStandaloneOrStartType($sub)) {
-                        // REFCORR123 (#181): [[a href="/x"]][[ul]]...[[/ul]][[/a]]
-                        // wraps <a href="/x"></a> in <p> on live Wikidot.
-                        if ($seenAnchorStart && $rule === 'list' && $sub === 'explicit_list_start') {
+                        // REFCORR123 (#181) / REFCORR124 (#192): [[a]] or [[size]]
+                        // leading into [[ul]]/[[ol]] wraps its lead in <p> on live Wikidot.
+                        if ($seenAnchorOrSizeStart && $rule === 'list' && $sub === 'explicit_list_start') {
                             return false;
                         }
                         // A start-typed token opens a span (depth 1); a

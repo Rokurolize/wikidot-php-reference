@@ -1,0 +1,14 @@
+{
+  "i189-set-tags-text": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a -b')\">Click me</a></p>",
+  "i189-set-tags-empty-text": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+a')\"></a></p>",
+  "i190-cell-multiline-bq": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "i190-cell-text-then-bq": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n<blockquote>\n<p>b[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "i190-hcell-multiline-bq": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]&gt; q1</p>\n<blockquote>\n<p>q2[[/hcell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "i192-size-ul": "<p><span style=\"font-size:20px;\"><br /></span></p>\n<ul>\n<li><span style=\"font-size:20px;\">x</span></li>\n</ul>",
+  "i189-ctrl-set-tags-missing-text": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "i189-ctrl-set-tags-attr-ignored": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '')\">T</a></p>",
+  "i190-ctrl-bq-outer-unprefixed-close": "<blockquote>\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "i191-ctrl-size-table-newline-close": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "i191-ctrl-size-table-inline-close": "<span style=\"font-size:20px;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "i192-ctrl-size-div": "<div>\n<p><span style=\"font-size:20px;\">d</span></p>\n</div>"
+}
