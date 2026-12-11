@@ -93,8 +93,18 @@ def main():
     # superseded by 1901-double-at-containing-complete-angle-raw (live discards
     # a double-at raw containing a complete angle raw, emitting "" and 0 tokens).
     SUPERSEDED_REFCORR85 = {'control-doubleat-outside': ''}
+    # REFCORR140 (#250) addendum: synthetic scope controls
+    # control-valid-run2-overlap (`@@<<>>@@`) and control-valid-run3-overlap
+    # (`@@@<<>>@@`) were superseded by live-verified issue #250 (`@<...>@`
+    # takes precedence over `@@...@@` even when $run is 2 or 3 and a later
+    # `@@` exists on the line).
+    SUPERSEDED_REFCORR140 = {
+        'control-valid-run2-overlap': '<p>@<span style="white-space: pre-wrap;">&lt;&gt;</span>@</p>',
+        'control-valid-run3-overlap': '<p>@@<span style="white-space: pre-wrap;">&lt;&gt;</span>@</p>',
+    }
+    SUPERSEDED = {**SUPERSEDED_REFCORR85, **SUPERSEDED_REFCORR140}
     byte_fail = [cid for cid, want in expected.items()
-                 if got.get(cid) != SUPERSEDED_REFCORR85.get(cid, want)]
+                 if got.get(cid) != SUPERSEDED.get(cid, want)]
 
     capture_fail = []
     for cid, cap in captures.items():
@@ -136,7 +146,7 @@ def main():
 
     unchanged_ids = G2_CONTROLS + SCOPE_CONTROLS
     control_identity_fail = [cid for cid in unchanged_ids
-                             if cid != 'control-doubleat-outside' and baseline.get(cid) != got.get(cid)]
+                             if cid not in SUPERSEDED and baseline.get(cid) != got.get(cid)]
     variation_movement_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got_raw.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
@@ -152,8 +162,10 @@ def main():
         mechanism_fail.append('1098:empty-owner-leak')
     if len(raw_tokens(tokens['control-doubleat-outside'])) != 0:
         mechanism_fail.append('control:doubleat-ownership')
+    # REFCORR140 (#250) addendum: control-valid-run2-overlap (`@@<<>>@@`) now
+    # resolves the glued `@<<>>@` angle raw (`<>`, angle=True) between literal `@`.
     rt = raw_tokens(tokens['control-valid-run2-overlap'])
-    if len(rt) != 1 or rt[0][1].get('text') != '<<>>' or rt[0][1].get('angle'):
+    if len(rt) != 1 or rt[0][1].get('text') != '<>' or rt[0][1].get('angle') is not True:
         mechanism_fail.append('control:valid-run2-double-raw')
     vt = raw_tokens(tokens['variation-close4-angle'])
     if len(vt) != 2 or vt[0][1].get('text') != 'x' or vt[1][1].get('text') != 'z' or vt[1][1].get('angle') is not True:
