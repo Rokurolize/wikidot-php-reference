@@ -1,0 +1,16 @@
+{
+  "i301-live-witness-trailing-scored-row-unclosed-cell": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]b<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "i301-trailing-scored-row-plain-text": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\nplain<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "i301-trailing-scored-row-closed-then-unclosed-cell": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]b[[/cell]]<br />\n[[cell]]c<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "i302-live-witness-leading-scored-row-table-spaces": "<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p><br />\n[[table_]]<br />\n[[/table]]</p>",
+  "i302-leading-scored-row-attributed-table-standalone": "<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "i308-live-witness-scored-div-pipe-table-tab-spaces": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>tail</p>",
+  "i308-scored-div-pipe-table-plain-closer": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>tail</p>",
+  "i308-scored-div-pipe-table-spaces-closer": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>tail</p>",
+  "i308-scored-div-pipe-table-eof-attributed": "<div class=\"d1\">||A||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>B</td>\n</tr>\n</table>",
+  "i308-scored-div-pipe-table-eof-bare": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "ctrl-i301-valid-trailing-scored-row-still-hoists": "[[row_]]<br />\n[[cell]]b[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "ctrl-i302-attributeless-table-leading-scored-row-stays-literal": "<p>[[table]]<br />\n[[row_]]<br />\nlead<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "ctrl-i308-unscored-div-pipe-table-tab-spaces-closes": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n<p>tail</p>",
+  "ctrl-i308-scored-div-plain-text-tab-spaces-closes": "<div>x</div>\n<p>tail</p>"
+}

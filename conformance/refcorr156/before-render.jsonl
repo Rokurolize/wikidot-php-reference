@@ -1,0 +1,14 @@
+{"id": "i301-live-witness-trailing-scored-row-unclosed-cell", "output": "[[row_]]<br />\n[[cell]]b<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i301-trailing-scored-row-plain-text", "output": "[[row_]]<br />\nplain<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i301-trailing-scored-row-closed-then-unclosed-cell", "output": "[[row_]]<br />\n[[cell]]b[[/cell]]<br />\n[[cell]]c<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i302-live-witness-leading-scored-row-table-spaces", "output": "<p>[[table class=&quot;t&quot;]]<br />\n[[row_]]<br />\nlead<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/table]]<br />\n[[table_]]<br />\n[[/table]]</p>"}
+{"id": "i302-leading-scored-row-attributed-table-standalone", "output": "<p>[[table class=&quot;t&quot;]]<br />\n[[row_]]<br />\nlead<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i308-live-witness-scored-div-pipe-table-tab-spaces", "output": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n<p>tail</p>"}
+{"id": "i308-scored-div-pipe-table-plain-closer", "output": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n<p>tail</p>"}
+{"id": "i308-scored-div-pipe-table-spaces-closer", "output": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n<p>tail</p>"}
+{"id": "i308-scored-div-pipe-table-eof-attributed", "output": "<div class=\"d1\">||A||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>B</td>\n</tr>\n</table>\n</div>"}
+{"id": "i308-scored-div-pipe-table-eof-bare", "output": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>"}
+{"id": "ctrl-i301-valid-trailing-scored-row-still-hoists", "output": "[[row_]]<br />\n[[cell]]b[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "ctrl-i302-attributeless-table-leading-scored-row-stays-literal", "output": "<p>[[table]]<br />\n[[row_]]<br />\nlead<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i308-unscored-div-pipe-table-tab-spaces-closes", "output": "<div>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n<p>tail</p>"}
+{"id": "ctrl-i308-scored-div-plain-text-tab-spaces-closes", "output": "<div>x</div>\n<p>tail</p>"}

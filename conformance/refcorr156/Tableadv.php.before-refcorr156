@@ -1,0 +1,390 @@
+<?php
+require_once __DIR__ . '/../../Internal/TableadvHelper.php';
+/**
+ *
+ * Parses for advanced table.
+ *
+ * @category Text
+ * @package Text_Wiki
+ * @author Paul M. Jones <pmjones@php.net>
+ * @author Michal Frackowiak
+ * @license LGPL
+ *
+ */
+
+/**
+ * Advanced table block rule, corrected against live Wikidot behavior.
+ *
+ * An advanced table is a [[table ...]] block whose body is a run of
+ * [[row ...]] blocks and each row's body is a run of [[cell ...]] or
+ * [[hcell ...]] blocks. Whitespace between the blocks is discarded. A table
+ * with no row, a row with no cell, or any non-row or non-cell text in those
+ * bodies is not a table at all and stays literal. The closer name decides
+ * whether a cell renders as a header cell, but only the exact lower-case
+ * [[/hcell]] does: [[cell]]X[[/HCELL]] is a plain cell on live (REFCORR3
+ * C-SUSPECT-LISTTABLE-2). Attribute heads tolerate a quoted ]] on a
+ * table, while row and cell heads use the plain token grammar. Nested tables
+ * are handled recursively before the enclosing rows and cells are split.
+ *
+ * REFCORR35: a terminal doubled quote in a table head (`style="a;""`) is
+ * salvaged on live as a quoted value plus one literal quote inside that
+ * value; it is not an unbalanced opener that may consume a quote from a
+ * later block. The doubled-quote alternative is tried first so the head
+ * ends at the real `]]`. REFCORR35 also keeps line breaks inside attribute
+ * values as whitespace for normalizeValue() instead of deleting them as
+ * control bytes: live serializes a newline in a style value as one space.
+ */
+class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
+
+    public $regex = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]((?:(?R)|.)*?)\[\[/table\]\]~si';
+
+    function process($matches) {
+        $head = $matches[1];
+        $body = $matches[2];
+        // REFCORR90 (#2296): live requires either an empty head or leading
+        // ASCII whitespace after `[[table`; non-space and Unicode suffixes
+        // (U+200B, U+3000, U+FEFF, U+200E, U+00A0, `tablefoo`) reject the
+        // table and stay literal. Checking in process() keeps the recursive
+        // (?R) head grammar intact for REFCORR24 nested quoted-head tables.
+        if ($head !== '' && !preg_match('/^\s/', $head)) {
+            return $matches[0];
+        }
+        // REFCORR85 / REFCORR97 (#2617): two adjacent or horizontally-spaced
+        // plain [[table]] openers are not a nested
+        // table. Live keeps the FIRST opener literal, opens the table on the
+        // SECOND, parses its row/cell, closes on the first [[/table]] and
+        // leaves the second closer literal. The seam may also contain a
+        // single newline (live ftml pin newline-duplicate-openers-last-opens:
+        // whitespace run with at most one LF); two-newline seams stay literal.
+        if ($head === '' && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body)) {
+            $closerLen = strlen('[[/table]]');
+            $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
+            $closer = substr($matches[0], -$closerLen);
+            $trimmedBody = ltrim($body, " \t\n");
+            $inner = $this->_scanTableadv($trimmedBody);
+            if ($trimmedBody !== $body && $inner !== $trimmedBody) {
+                return $opener . "\n\n" . $inner . "\n\n" . $closer;
+            }
+            return $opener . $inner . $closer;
+        }
+        // REFCORR27 C1: comments are invisible to the advanced-table grammar.
+        $body = Text_Wiki_Internal_TableadvHelper::stripCommentTokens($body, $this->wiki);
+
+        // REFCORR95 (#2498): when a [[cell]] contains a Blockquote followed by
+        // a nested [[table]]...[[/table]] and a trailing native List, live leaves
+        // the inner [[table]]/[[row]] literal in cell 1, promotes the inner
+        // [[cell]] to a sibling <td> in the outer row, closes the outer table at
+        // the inner [[/row]][[/table]], and ejects the trailing List outside.
+        $promoted = Text_Wiki_Internal_TableadvHelper::tryPromoteNestedTableAfterBlockquote(
+            $head,
+            $body,
+            $this->wiki,
+            $this->rule,
+            function ($text, $owner) {
+                return $this->buildAttrs($text, $owner);
+            }
+        );
+        if ($promoted !== null) {
+            return $promoted;
+        }
+
+        // Nested tables are converted to opaque tokens before the enclosing
+        // body is split into rows, so inner [[row]] and [[cell]] never leak
+        // into the outer row or cell grammar.
+        $body = $this->_scanTableadv($body, true);
+
+        $rowRe = '~\[\[row((?:\s[^\]]*)?)\]\](.*?)\[\[/row\]\]~si';
+        preg_match_all($rowRe, $body, $rows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+        if (count($rows) === 0) {
+            return $matches[0];
+        }
+        $leadingRows = substr($body, 0, $rows[0][0][1]);
+        $leadingRows = preg_replace('~\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\]~si', '', $leadingRows);
+        if (trim($leadingRows) !== '') {
+            return $matches[0];
+        }
+
+        $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
+        // REFCORR153 (#290): an unclosed [[cell]]/[[hcell]] before [[/row]] can
+        // pair across row boundaries with a later [[/cell]]/[[/hcell]] (e.g.
+        // inside a following [[row]] containing [[hcell_]]...[[/hcell]]),
+        // consuming the intermediate [[/row]]/[[row]] into the cell body and
+        // merging those rows into one <tr>.
+        $mergedRows = array();
+        $rowCount = count($rows);
+        for ($i = 0; $i < $rowCount; ) {
+            if ($this->isValidRowBody($rows[$i][2][0], $cellRe)) {
+                $mergedRows[] = $rows[$i];
+                $i++;
+                continue;
+            }
+            $merged = false;
+            $startPos = $rows[$i][0][1];
+            $bodyStart = $rows[$i][2][1];
+            for ($j = $i + 1; $j < $rowCount; $j++) {
+                $endPos = $rows[$j][0][1] + strlen($rows[$j][0][0]);
+                $bodyEnd = $rows[$j][2][1] + strlen($rows[$j][2][0]);
+                $candidateBody = substr($body, $bodyStart, $bodyEnd - $bodyStart);
+                if ($this->isValidRowBody($candidateBody, $cellRe)) {
+                    $mergedRows[] = array(
+                        0 => array(substr($body, $startPos, $endPos - $startPos), $startPos),
+                        1 => $rows[$i][1],
+                        2 => array($candidateBody, $bodyStart),
+                    );
+                    $i = $j + 1;
+                    $merged = true;
+                    break;
+                }
+            }
+            if (!$merged) {
+                $mergedRows[] = $rows[$i];
+                $i++;
+            }
+        }
+        $rows = $mergedRows;
+
+        // REFCORR148 (#271): live's `[[table(\s.*?)?]]` head grammar can
+        // backtrack across `]]` through one or more invalid leading `[[row]]`
+        // blocks (e.g. scored `[[cell_ ...]]` with no valid `[[cell]]`/`[[hcell]]`)
+        // to reach a subsequent valid `[[row]]` when the opener carries leading
+        // ASCII whitespace ($head !== ''). Fold the skipped prefix up to its
+        // closing `]]` into $head so getAttrs()/buildAttrs() reproduces live's
+        // attribute hoisting (e.g. `[[cell_ rowspan="1" class="r1"]]` -> `class="r1"`
+        // on `<table>`), while keeping attributeless `[[table]]` literal.
+        $lastInvalidRow = -1;
+        foreach ($rows as $rowIdx => $row) {
+            if (!$this->isValidRowBody($row[2][0], $cellRe)) {
+                $lastInvalidRow = $rowIdx;
+            }
+        }
+        if ($lastInvalidRow >= 0) {
+            $startRowIdx = $lastInvalidRow + 1;
+            if ($head === '' || $startRowIdx >= count($rows)) {
+                return $matches[0];
+            }
+            $skippedPrefix = rtrim(substr($body, 0, $rows[$startRowIdx][0][1]));
+            if (substr($skippedPrefix, -2) !== ']]') {
+                return $matches[0];
+            }
+            $head = $head . ']]' . substr($skippedPrefix, 0, -2);
+            $rows = array_slice($rows, $startRowIdx);
+        }
+        $rowsOut = '';
+        $rowCursor = $rows[0][0][1];
+        $hasInterRowContent = false;
+        $unprefixedBqTail = null;
+        foreach ($rows as $row) {
+            $gap = substr($body, $rowCursor, $row[0][1] - $rowCursor);
+            $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+            if (trim($gap) !== '') {
+                $rowsOut .= $gap;
+                $hasInterRowContent = true;
+            }
+            $rowBody = $row[2][0];
+            preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            if (count($cells) === 0) {
+                return $matches[0];
+            }
+            $leadingCells = substr($rowBody, 0, $cells[0][0][1]);
+            if (trim($leadingCells) !== '') {
+                return $matches[0];
+            }
+            $cellsOut = '';
+            $cellCursor = $cells[0][0][1];
+            foreach ($cells as $cell) {
+                // REFCORR127 (#203): preserve inter-cell text between [[/cell]]
+                // and [[cell]] inside <tr> so Stage 2 Tidy foster-parents it
+                // before <table> (matching inter-row gap handling).
+                $cellGap = substr($rowBody, $cellCursor, $cell[0][1] - $cellCursor);
+                $cellGap = Text_Wiki_Internal_TableadvHelper::interRowContent($cellGap);
+                if (trim($cellGap) !== '') {
+                    $cellsOut .= $cellGap;
+                    $hasInterRowContent = true;
+                }
+                // REFCORR3 C-SUSPECT-LISTTABLE-2: the opener grammar stays
+                // case-insensitive, but header-ness comes only from the exact
+                // lower-case closer. An upper-case [[/HCELL]] is a plain cell.
+                $isHeader = ($cell[4][0] === 'hcell');
+                $attrs = $this->buildAttrs($cell[2][0], 'cell');
+                // REFCORR95 (#2500 p26): balance crossed [[div]] tokens across cells.
+                $content = Text_Wiki_Internal_TableadvHelper::balanceCrossedDivsInCell(
+                    $cell[3][0],
+                    $this->wiki
+                );
+                // Keep paragraph boundaries when the authored body carries
+                // a blank line, otherwise trim the cell body to its text.
+                if (strpos($content, "\n\n") === false) {
+                    $content = trim($content);
+                } else {
+                    $content = "\n\n" . trim($content) . "\n\n";
+                }
+                $cellsOut .= $this->wiki->addToken($this->rule, array(
+                    'type' => 'cellStart', 'header' => $isHeader, 'attrs' => $attrs))
+                    . $content
+                    . $this->wiki->addToken($this->rule, array(
+                        'type' => 'cellEnd', 'header' => $isHeader));
+                $cellCursor = $cell[0][1] + strlen($cell[0][0]);
+            }
+            $trailingCells = trim(substr($rowBody, $cellCursor));
+            $rowTrailingResidual = '';
+            if ($trailingCells !== '') {
+                // REFCORR95 (#2493): `> [[table]] / > [[row]] / > [[cell]]A[[/cell]]`
+                // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
+                // end token inside the row body. Live still opens `<table><tr><td>A</td>`
+                // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
+                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
+                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki)) {
+                    $unprefixedBqTail = $trailingCells;
+                } else {
+                    $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
+                    if ($listCellTail === null) {
+                        return $matches[0];
+                    }
+                    $rowTrailingResidual = $listCellTail;
+                    $hasInterRowContent = true;
+                }
+            }
+            $rowAttrs = $this->buildAttrs($row[1][0], 'row');
+            $rowsOut .= $this->wiki->addToken($this->rule, array(
+                'type' => 'rowStart', 'attrs' => $rowAttrs))
+                . $cellsOut
+                . $rowTrailingResidual
+                . $this->wiki->addToken($this->rule, array('type' => 'rowEnd'));
+            $rowCursor = $row[0][1] + strlen($row[0][0]);
+        }
+        $gap = substr($body, $rowCursor);
+        if (trim($gap) !== '') {
+            // REFCORR153 (#289): when trailing non-row content after the final
+            // valid [[row]]...[[/row]] still ends with [[/row]] (e.g. a scored
+            // [[row_]]...[[/row]] block), live's outer [[table]]...[[/row]]\s*[[/table]]
+            // grammar still accepts the table and lets Stage 2 Tidy foster-parent
+            // the trailing raw text before <table>.
+            if (preg_match('~^\s*\[\[row[^\s\]][^\]]*\]\].*\[\[/row\]\]\s*$~si', $gap) === 1) {
+                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+                if (trim($gap) !== '') {
+                    $rowsOut .= $gap;
+                    $hasInterRowContent = true;
+                }
+            } else {
+                return $matches[0];
+            }
+        }
+
+        $tableAttrs = $this->buildAttrs($head, 'table');
+        $startOpts = array('type' => 'start', 'attrs' => $tableAttrs);
+        $start = $this->wiki->addToken($this->rule, $startOpts);
+        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+        if ($unprefixedBqTail !== null) {
+            return $start . $rowsOut . $end . $unprefixedBqTail . "\n\n[[/row]]\n[[/table]]";
+        }
+        return $start . $rowsOut . $end;
+    }
+
+    function parse() {
+        // REFCORR22 R2 established the recursive expression as the behavioral
+        // grammar: it backtracks inside ambiguous quoted table heads, pairing
+        // the nested opener with the close inside the quoted text and leaving
+        // the trailing quote/brackets in the outer cell. REFCORR24 removes the
+        // 8192-byte split that sent larger inputs to the linear scanner, whose
+        // first-nested-match head approximation left those same quoted-head
+        // tables literal. Fresh live evidence (the muse-probe-tadv-thr-*
+        // witnesses, stage sizes 8100..16000) shows Wikidot parses them at
+        // every size, so the grammar must run at every size too.
+        //
+        // The only reason the grammar was withheld from large inputs was
+        // PCRE JIT stack exhaustion (PREG_JIT_STACKLIMIT_ERROR), not a grammar
+        // mismatch. The JIT compiler's fixed stack is the limiting resource;
+        // the interpreted PCRE path honors the much larger
+        // pcre.backtrack_limit / pcre.recursion_limit and completes the same
+        // match. Disable JIT only for this call and restore it immediately, so
+        // the grammar runs at corpus scale without changing global PCRE state.
+        $oldJit = ini_get('pcre.jit');
+        ini_set('pcre.jit', '0');
+        // REFCORR-next framing: PREG_OFFSET_CAPTURE lets the callback see
+        // where the match sits in the source, so processPreserveBoundary()
+        // can reproduce the scanner's boundary-newline treatment. Without
+        // the offset the callback only sees $matches[0] (which starts at
+        // `[[table` and ends at `]]`), never the adjoining source newlines,
+        // so the guard in processPreserveBoundary() was dead code and the
+        // regex path dropped the scanner's blank line around a tokenized
+        // table. That blank line is what makes the following spacer line a
+        // new paragraph on live, rather than a <br /> inside the table's
+        // paragraph. The grammar itself is unchanged.
+        $replaced = preg_replace_callback(
+            $this->regex,
+            array($this, 'processPreserveBoundary'),
+            $this->wiki->source,
+            -1,
+            $matchCount,
+            PREG_OFFSET_CAPTURE
+        );
+        if ($oldJit !== false) {
+            ini_set('pcre.jit', $oldJit);
+        }
+        if ($replaced !== null) {
+            $this->wiki->source = $replaced;
+            return;
+        }
+        // Retain the linear scanner solely as a last-resort fallback if PCRE
+        // itself reports an error even on the interpreted path.
+        $this->wiki->source = $this->_scanTableadv($this->wiki->source);
+    }
+
+    /**
+     * Keep the direct regex path byte-compatible with the scanner's
+     * boundary-newline treatment. The scanner (_scanTableadv) adds one "\n"
+     * before and after a replaced table when the source has one there;
+     * that blank line is what lets the Paragraph rule close the paragraph
+     * around a table and start a fresh one for an adjacent spacer line,
+     * matching live. With PREG_OFFSET_CAPTURE the callback can see the
+     * match offset in $this->wiki->source and reproduce exactly that, while
+     * leaving the regex, process() and path selection untouched.
+     */
+    function processPreserveBoundary($matches)
+    {
+        $full = $matches[0][0];
+        $offset = $matches[0][1];
+        $plain = array();
+        foreach ($matches as $k => $m) {
+            $plain[$k] = $m[0];
+        }
+        return Text_Wiki_Internal_TableadvHelper::applyOuterBoundary(
+            $this->process($plain),
+            $full,
+            $this->wiki->source,
+            $offset
+        );
+    }
+
+    private function _scanTableadv($src, $insideTable = false) {
+        return Text_Wiki_Internal_TableadvHelper::scanTableadv(
+            $src,
+            $this->wiki,
+            array($this, 'process'),
+            $insideTable
+        );
+    }
+
+    private function isValidRowBody($rowBody, $cellRe) {
+        preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+        if (count($cells) === 0 || trim(substr($rowBody, 0, $cells[0][0][1])) !== '') {
+            return false;
+        }
+        $lastCell = $cells[count($cells) - 1];
+        $trailingCells = trim(substr($rowBody, $lastCell[0][1] + strlen($lastCell[0][0])));
+        if ($trailingCells !== ''
+            && !(Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
+                && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki))
+            && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null) {
+            return false;
+        }
+        return true;
+    }
+
+    private function buildAttrs($text, $owner) {
+        return Text_Wiki_Internal_TableadvHelper::buildAttrs(
+            $this->getAttrs(trim($text)),
+            $owner
+        );
+    }
+}
