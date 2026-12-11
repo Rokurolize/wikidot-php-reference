@@ -1,0 +1,8 @@
+# CORRECTION-REFCORR129: Wave 41 Slot 2 live-parity fixes (#216, #226)
+
+REFCORR129 resolves two live-verified divergences filed from the Wave 40 parity sweep against `sandbox-for-codex.wikidot.com` (`Rokurolize/wikidot-php-reference#216` and `#226`) and pins offline regression coverage for both issues. All verification ran 100% offline (`OFFLINE_LOCK=1 WIKIDOT_LIVE_DISABLED=1`) using the saved-page live HTML recorded in issues `#216` (`w40-s7-21`, `w40-s7-26`, `w40-s7-27`) and `#226` (`w40-s9-32`).
+
+## Summary of fixes
+
+- `#216` (`Internal/WikidotAttrNormalizer.php`, `Parse/Default/Anchor.php`, `Internal/TableadvHelper.php`): Drop falsy `"0"` values alongside `""` for standard HTML attributes (`id`, `class`, `style`, `role`, `type`, `target`) across `[[div]]`, `[[span]]`, `[[a]]`, `[[ul]]`/`[[ol]]`/`[[li]]`, and `[[table]]`/`[[row]]`/`[[cell]]`/`[[hcell]]`, while preserving `data-*="0"` and `[[a href="0"]]`. Dropping `id="0"` also allows an empty `[[div id="0"]]` to vanish as an attributeless empty div, matching live Wikidot.
+- `#226` (`Internal/TableadvHelper.php`): In `TableadvHelper::balanceCrossedDivsInCell()`, track cell-local open `Div` `start` token IDs and mark auto-closed `Div` `start` tokens (`tableadv_autoclosed = true`). Only drop an unmatched `Div` `end` token when its paired `Div` `start` (`$tid - 1`) was auto-closed in an earlier cell (preserving `REFCORR95 #2500 p26`). When `[[/div]]` inside `[[cell]]` closes an outer `[[div]]` opened before `[[table]]`, retain the `Div` `end` token so Stage 2 `libtidy.so.58` foster-parents trailing cell content into the outer `<div>`.

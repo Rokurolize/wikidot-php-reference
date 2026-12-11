@@ -87,14 +87,11 @@ class Text_Wiki_Internal_TableadvHelper
             if ($owner !== 'cell' && ($key === 'colspan' || $key === 'rowspan')) {
                 continue;
             }
-            // REFCORR102 (#121): live preserves explicitly authored empty
-            // data-*="" attributes while dropping empty standard attributes.
-            if ($value === '' && !$isData) {
-                continue;
-            }
-            if ($owner === 'cell'
-                && ($key === 'colspan' || $key === 'rowspan')
-                && $value === '0') {
+            // REFCORR102 (#121) + REFCORR129 (#216): live preserves explicitly
+            // authored empty/zero data-* attributes while dropping falsy ('', '0')
+            // standard attributes (including id, class, style, role, type,
+            // colspan, rowspan).
+            if (($value === '' || $value === '0') && !$isData) {
                 continue;
             }
             $normalized = $key === 'id'
@@ -253,21 +250,32 @@ class Text_Wiki_Internal_TableadvHelper
         if (strpos($content, $wiki->delim) === false) {
             return $content;
         }
-        $divDepth = 0;
+        $openStarts = array();
         $content = preg_replace_callback(
             Text_Wiki_Internal_TokenStream::pattern($wiki->delim),
-            function ($m) use ($wiki, &$divDepth) {
+            function ($m) use ($wiki, &$openStarts) {
                 $tid = (int)$m[1];
                 $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
                 if ($tok !== null && $tok[0] === 'Div') {
                     $t = isset($tok[1]['type']) ? $tok[1]['type'] : '';
                     if ($t === 'start') {
-                        $divDepth++;
+                        $openStarts[] = $tid;
                     } elseif ($t === 'end') {
-                        if ($divDepth > 0) {
-                            $divDepth--;
+                        if (count($openStarts) > 0) {
+                            array_pop($openStarts);
                         } else {
-                            return '';
+                            // REFCORR129 (#226): only drop a Div end token when
+                            // its matching Div start was auto-closed in an earlier
+                            // cell (REFCORR95 #2500 p26). A Div end closing an
+                            // outer [[div]] opened before [[table]] must stay so
+                            // Stage 2 libtidy foster-parents trailing cell text.
+                            $startTid = $tid - 1;
+                            if ($startTid >= 0
+                                && isset($wiki->tokens[$startTid])
+                                && $wiki->tokens[$startTid][0] === 'Div'
+                                && !empty($wiki->tokens[$startTid][1]['tableadv_autoclosed'])) {
+                                return '';
+                            }
                         }
                     }
                 }
@@ -275,9 +283,12 @@ class Text_Wiki_Internal_TableadvHelper
             },
             $content
         );
-        while ($divDepth > 0) {
+        while (count($openStarts) > 0) {
+            $startTid = array_pop($openStarts);
+            if (isset($wiki->tokens[$startTid])) {
+                $wiki->tokens[$startTid][1]['tableadv_autoclosed'] = true;
+            }
             $content .= "\n\n" . $wiki->addToken('Div', array('type' => 'end'));
-            $divDepth--;
         }
         return $content;
     }
