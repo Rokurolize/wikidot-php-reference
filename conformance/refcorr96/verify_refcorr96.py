@@ -103,9 +103,18 @@ def main():
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
 
+    # REFCORR136 (#234, live w41-s9-37) superseded i2595-raw-ht-lf-cr: live
+    # Wikidot lets libtidy hoist decoded HT/LF/CR out of <span style="white-space: pre-wrap;">
+    # and prune the resulting empty inline spans instead of preserving empty
+    # pre-wrap spans. Keep captures.json, expected.json, before-render.jsonl,
+    # and after-render.jsonl untouched as historical snapshot-118 provenance.
+    SUPERSEDED_REFCORR136 = {
+        'i2595-raw-ht-lf-cr': '<p></p>',
+    }
+
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_REFCORR136.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -121,7 +130,7 @@ def main():
             capture_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
-        if norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
+        if cid not in SUPERSEDED_REFCORR136 and norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()
@@ -131,10 +140,10 @@ def main():
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
-    correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
+    correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR136 and baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid, '') != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR136.get(cid, want)]
 
     chain_fail = []
     for snap, (rel, want_sha) in RESTORE_MAP.items():

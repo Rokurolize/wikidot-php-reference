@@ -79,10 +79,12 @@ CASES = [
         "@@&amp; &lt; &apos; &nbsp; &#65; &#x42; &mdash;@@ | @<&amp; &lt; &apos; &nbsp; &#65; &#x42; &mdash;>@",
         '<p><span style="white-space: pre-wrap;">&amp;amp;&#32;&amp;lt;&#32;&amp;apos;&#32;&amp;nbsp;&#32;&amp;#65;&#32;&amp;#x42;&#32;&amp;mdash;</span> | <span style="white-space: pre-wrap;">&amp;&#32;&lt;&#32;&amp;apos;&#32;&nbsp;&#32;A&#32;B&#32;\u2014</span></p>',
     ),
+    # Reconciled by REFCORR136 (#234, live w41-s9-37): libtidy hoists decoded
+    # HT/LF/CR out of pre-wrap spans and prunes the resulting empty spans.
     (
         "ctrl-2595-control-only",
         "@<&#9;>@ @<&#10;>@ @<&#13;>@",
-        '<p><span style="white-space: pre-wrap;"></span> <span style="white-space: pre-wrap;"></span> <span style="white-space: pre-wrap;"></span></p>',
+        '<p></p>',
     ),
     (
         "ctrl-authored-space-preserved",

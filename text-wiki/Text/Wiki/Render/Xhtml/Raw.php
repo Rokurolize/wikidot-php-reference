@@ -25,12 +25,6 @@ class Text_Wiki_Render_Xhtml_Raw extends Text_Wiki_Render {
     {
         // REFCORR5 Batch 6: the composite empty Raw token renders as nothing.
         if ($options['text'] === '') return '';
-        // REFCORR96 (#2595): decoded HT/LF/CR-only angle-raw bodies (e.g.
-        // @<&#9;>@, @<&#10;>@, @<&#13;>@) render as an empty pre-wrap span
-        // on saved live Wikidot rather than emitting raw control bytes.
-        if (!empty($options['angle']) && preg_match('/\A[\t\n\r]+\z/', $options['text']) === 1) {
-            return '<span style="white-space: pre-wrap;"></span>';
-        }
         return '<span style="white-space: pre-wrap;">'
             . Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($options['text'], !empty($options['angle']))
             . '</span>';
