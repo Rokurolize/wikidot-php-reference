@@ -1250,6 +1250,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // REFCORR142 (#256): preserve trailing horizontal whitespace via
         // rtrim($run, "\r\n") so `[[a_]]x[[/a]] \n\n` still wraps in <p>,
         // and skip suppression inside [[tab]] / [[collapsible]] bodies.
+        // REFCORR147 (#270): also keep the closing paragraph segment of a
+        // multi-paragraph scored [[a_]] bare when $startTok was in an earlier run.
         $rtrimmedRun = rtrim($run, "\r\n");
         if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
             foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
@@ -1257,7 +1259,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     continue;
                 }
                 $endLen = strlen($endTok);
-                if ($endLen > 0 && substr($rtrimmedRun, -$endLen) === $endTok && strpos($trimmedRun, $startTok) !== false) {
+                if ($endLen > 0 && substr($rtrimmedRun, -$endLen) === $endTok) {
                     return $run;
                 }
             }
