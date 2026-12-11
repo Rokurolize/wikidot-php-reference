@@ -118,6 +118,18 @@ class Text_Wiki_Parse_Subscript extends Text_Wiki_Parse {
         if ($body === '') {
             return '';
         }
+        // REFCORR125 (#194): reject matches spanning a List explicit_raw_nl token.
+        $delim = preg_quote($this->wiki->delim, '/');
+        if (strpos($body, $this->wiki->delim) !== false
+            && preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $body, $tm)) {
+            foreach ($tm[1] as $tid) {
+                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                if ($tok !== null && $tok[0] === 'List'
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
+                    return $matches[0];
+                }
+            }
+        }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start'));
         

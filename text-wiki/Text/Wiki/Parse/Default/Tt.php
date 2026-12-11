@@ -127,6 +127,18 @@ class Text_Wiki_Parse_Tt extends Text_Wiki_Parse {
     function process($matches, $index = 0, $before = '', $after = '', $tail = '')
     {
         $body = $matches[1][$index][0];
+        // REFCORR125 (#194): reject matches spanning a List explicit_raw_nl token.
+        $delim = preg_quote($this->wiki->delim, '/');
+        if ($body !== '' && strpos($body, $this->wiki->delim) !== false
+            && preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $body, $tm)) {
+            foreach ($tm[1] as $tid) {
+                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
+                if ($tok !== null && $tok[0] === 'List'
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
+                    return $matches[0][$index][0];
+                }
+            }
+        }
         // REFCORR39: the live-discarded C0 class is removed before the
         // teletype padding classifier runs. A lone VT/FF body therefore
         // behaves as an empty pair, and a control beside edge spaces joins

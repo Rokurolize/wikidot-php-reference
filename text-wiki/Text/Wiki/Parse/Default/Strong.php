@@ -81,6 +81,37 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
     
     function parse()
     {
+        // REFCORR125 (#197): guard ** immediately after a leading-whitespace
+        // simple-table cell edge (edge_lead) so it cannot close a span opened
+        // in an earlier cell, matching Subscript (REFCORR44) / Strikethrough (REFCORR54).
+        if (strpos($this->wiki->source, '**') === false) {
+            return;
+        }
+        $edgeCells = array();
+        foreach ($this->wiki->tokens as $tid => $tok) {
+            if (is_array($tok) && $tok[0] === 'Table'
+                && isset($tok[1]['type']) && $tok[1]['type'] === 'cell_start'
+                && !empty($tok[1]['edge_lead'])) {
+                $edgeCells[(int)$tid] = true;
+            }
+        }
+        $guarded = false;
+        if (!empty($edgeCells)) {
+            $rawDelim = $this->wiki->delim;
+            $dq = preg_quote($rawDelim, '/');
+            $this->wiki->source = preg_replace_callback(
+                '/' . $dq . '(\d+)' . $dq . '\*\*/',
+                function ($m) use ($edgeCells, $rawDelim, &$guarded) {
+                    if (isset($edgeCells[(int)$m[1]])) {
+                        $guarded = true;
+                        return $rawDelim . $m[1] . $rawDelim . "\x0B**";
+                    }
+                    return $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+
         parent::parse();
 
         $delim = preg_quote($this->wiki->delim, '/');
@@ -91,6 +122,10 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
             array(&$this, 'processLeadingTokenBody'),
             $this->wiki->source
         );
+
+        if ($guarded) {
+            $this->wiki->source = str_replace("\x0B", '', $this->wiki->source);
+        }
     }
 
     function processLeadingTokenBody($matches)
