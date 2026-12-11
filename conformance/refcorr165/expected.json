@@ -1,0 +1,15 @@
+{
+  "i337-live-witness-ul-blank-raw": "<ul>\n<li>a</li>\n</ul>\n<br />\n<span style=\"white-space: pre-wrap;\">raw</span>",
+  "i337-variation-ul-blank-rawold": "<ul>\n<li>a</li>\n</ul>\n<br />\n<span style=\"white-space: pre-wrap;\">raw</span>",
+  "i337-variation-scored-ul-blank-raw": "<ul>\n<li>a</li>\n</ul>\n<span style=\"white-space: pre-wrap;\">raw</span>",
+  "i337-variation-ol-blank-raw": "<ol>\n<li>a</li>\n</ol>\n<br />\n<span style=\"white-space: pre-wrap;\">raw</span>",
+  "i337-variation-ul-blank-span": "<ul>\n<li>a</li>\n</ul>\n<br />\n<span>s</span>",
+  "i337-variation-ul-blank-anchor": "<ul>\n<li>a</li>\n</ul>\n<br />\n<a href=\"#x\">lnk</a>",
+  "i337-control-ul-single-nl-raw": "<ul>\n<li>a</li>\n</ul>\n<span style=\"white-space: pre-wrap;\">raw</span>",
+  "i338-live-witness-li-bold-blank-beta": "<ul>\n<li><strong>b</strong>beta<br /></li>\n</ul>\n<br />",
+  "i338-variation-li-plain-blank-beta": "<ul>\n<li>abeta<br /></li>\n</ul>\n<br />",
+  "i338-variation-li-three-segments": "<ul>\n<li>a\n<p>beta</p>\ngamma<br /></li>\n</ul>\n<br />",
+  "i338-variation-li-bold-no-trailing-nl": "<ul>\n<li><strong>b</strong>beta</li>\n</ul>\n<br />",
+  "i338-control-li-bold-inside-div": "<div>\n<ul>\n<li><strong>b</strong>\n<p>beta<br /></p>\n</li>\n</ul>\n</div>",
+  "i338-control-scored-ul-li-blank": "<ul>\n<li><strong>b</strong>beta<br /></li>\n</ul>"
+}
