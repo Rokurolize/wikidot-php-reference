@@ -1,0 +1,23 @@
+{
+  "i220-dash-3": "<table class=\"wiki-content-table\">\n<tr>\n<td>&#8212;</td>\n<td>&#8212;-</td>\n</tr>\n</table>",
+  "i220-dash-4": "<table class=\"wiki-content-table\">\n<tr>\n<td>&#8212;</td>\n<td>&#8212;&#8212;</td>\n</tr>\n</table>",
+  "i220-sub-3": "<table class=\"wiki-content-table\">\n<tr>\n<td>,,</td>\n<td>,,,</td>\n</tr>\n</table>",
+  "i220-sub-4": "<table class=\"wiki-content-table\">\n<tr>\n<td>,,</td>\n<td></td>\n</tr>\n</table>",
+  "i220-dash-a": "<table class=\"wiki-content-table\">\n<tr>\n<td>&#8212;</td>\n<td>a&#8212;</td>\n</tr>\n</table>",
+  "i220-sub-a": "<table class=\"wiki-content-table\">\n<tr>\n<td>,,</td>\n<td>a,,</td>\n</tr>\n</table>",
+  "i220-strong-a": "<table class=\"wiki-content-table\">\n<tr>\n<td>**</td>\n<td>a**</td>\n</tr>\n</table>",
+  "i220-em-a": "<table class=\"wiki-content-table\">\n<tr>\n<td>//</td>\n<td>a//</td>\n</tr>\n</table>",
+  "i220-ul-a": "<table class=\"wiki-content-table\">\n<tr>\n<td>__</td>\n<td>a__</td>\n</tr>\n</table>",
+  "i220-sup-a": "<table class=\"wiki-content-table\">\n<tr>\n<td>^^</td>\n<td>a^^</td>\n</tr>\n</table>",
+  "i221-table-mid-li": "<ul>\n<li>|| a || b ||</li>\n<li>lead<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>",
+  "i220-ctrl-notrail-dash-3": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>-</td>\n</tr>\n</table>",
+  "i220-ctrl-notrail-dash-a": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>a</td>\n</tr>\n</table>",
+  "i220-ctrl-notrail-sub-3": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>,</td>\n</tr>\n</table>",
+  "i220-ctrl-notrail-sub-a": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n<td>a</td>\n</tr>\n</table>",
+  "i220-ctrl-local-strike": "<table class=\"wiki-content-table\">\n<tr>\n<td><span style=\"text-decoration: line-through;\">a</span></td>\n<td>b</td>\n</tr>\n</table>",
+  "i221-ctrl-p13-end-li": "<div class=\"case-p13\">\n<ul>\n<li>|| A || B ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table>\n</li>\n</ul>\n</div>",
+  "i222-ctrl-size-div": "<div class=\"d\">\n<p><span style=\"font-size:120%;\">in div</span></p>\n</div>",
+  "i222-ctrl-size-collapsible-multiline": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">m1</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">line1<br />\nline2</span></p>\n</div>\n</div>\n</div>",
+  "i222-ctrl-size-collapsible-list": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">m4</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li><span style=\"font-size:120%;\">item1</span></li>\n<li><span style=\"font-size:120%;\">item2</span></li>\n</ul>\n</div>\n</div>\n</div>",
+  "i223-ctrl-scored-span-heading": "<span class=\"a\">lead</span>\n<h1 id=\"toc0\"><span>Heading</span></h1>"
+}

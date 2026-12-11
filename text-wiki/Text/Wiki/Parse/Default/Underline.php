@@ -82,23 +82,41 @@ class Text_Wiki_Parse_Underline extends Text_Wiki_Parse {
             return;
         }
         $edgeCells = array();
+        $trailEdgeCells = array();
         foreach ($this->wiki->tokens as $tid => $tok) {
-            if (is_array($tok) && $tok[0] === 'Table'
-                && isset($tok[1]['type']) && $tok[1]['type'] === 'cell_start'
-                && !empty($tok[1]['edge_lead'])) {
-                $edgeCells[(int)$tid] = true;
+            if (is_array($tok) && $tok[0] === 'Table' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'cell_start' && !empty($tok[1]['edge_lead'])) {
+                    $edgeCells[(int)$tid] = true;
+                } elseif ($tok[1]['type'] === 'cell_end' && !empty($tok[1]['edge_trail'])) {
+                    $trailEdgeCells[(int)$tid] = true;
+                }
             }
         }
         $guarded = false;
+        $delim = $this->wiki->delim;
+        $dq = preg_quote($delim, '/');
         if (!empty($edgeCells)) {
-            $delim = $this->wiki->delim;
-            $dq = preg_quote($delim, '/');
             $this->wiki->source = preg_replace_callback(
                 '/' . $dq . '(\d+)' . $dq . '__/',
                 function ($m) use ($edgeCells, $delim, &$guarded) {
                     if (isset($edgeCells[(int)$m[1]])) {
                         $guarded = true;
                         return $delim . $m[1] . $delim . "\x0B__";
+                    }
+                    return $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+        // REFCORR131 (#220): guard __ immediately before a trailing-whitespace
+        // simple-table cell edge (edge_trail) so it cannot open a cross-cell span.
+        if (!empty($trailEdgeCells)) {
+            $this->wiki->source = preg_replace_callback(
+                '/__' . $dq . '(\d+)' . $dq . '/',
+                function ($m) use ($trailEdgeCells, $delim, &$guarded) {
+                    if (isset($trailEdgeCells[(int)$m[1]])) {
+                        $guarded = true;
+                        return "__\x0B" . $delim . $m[1] . $delim;
                     }
                     return $m[0];
                 },

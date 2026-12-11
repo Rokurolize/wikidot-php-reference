@@ -122,20 +122,33 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             
             // get the number of cells (columns) in this row
             $last = count($cell) - 1;
-            // REFCORR95 (#2500 p13): when a simple table ends an explicit [[li]],
-            // List has already placed explicit_item_end / explicit_list_end tokens
-            // after the final `||` on the last row. Preserve them after </table>.
+            // REFCORR95 (#2500 p13) / REFCORR131 (#221): when a simple table ends
+            // an explicit [[li]], List has already placed explicit_item_end /
+            // explicit_list_end tokens after the final `||` on the last row.
+            // Preserve them after </table> only when the tail contains exclusively
+            // those list closers (and optional whitespace); when a following
+            // [[li]]...[[/li]] is swallowed into $cell[$last], live Wikidot drops
+            // the entire tail including the trailing closers.
             if ($rowIdx === count($rows) - 1 && $last >= 1 && $cell[$last] !== ''
                 && strpos($cell[$last], $this->wiki->delim) !== false) {
                 $d = preg_quote($this->wiki->delim, '/');
-                if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $cell[$last], $tcm)) {
-                    foreach ($tcm[1] as $tid) {
+                $candidateClosers = '';
+                $remainder = preg_replace_callback(
+                    '/' . $d . '(\d+)' . $d . '/',
+                    function ($m) use (&$candidateClosers) {
+                        $tid = $m[1];
                         $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
                         if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])
                             && ($tok[1]['type'] === 'explicit_item_end' || $tok[1]['type'] === 'explicit_list_end')) {
-                            $trailingClosers .= $this->wiki->delim . $tid . $this->wiki->delim;
+                            $candidateClosers .= $this->wiki->delim . $tid . $this->wiki->delim;
+                            return '';
                         }
-                    }
+                        return $m[0];
+                    },
+                    $cell[$last]
+                );
+                if ($candidateClosers !== '' && trim($remainder) === '') {
+                    $trailingClosers .= $candidateClosers;
                 }
             }
             
@@ -211,7 +224,8 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                         array (
                             'type' => 'cell_end',
                             'attr' => $attr,
-                            'span' => $span
+                            'span' => $span,
+                            'edge_trail' => $edgeTrail
                         )
                     );
                     
