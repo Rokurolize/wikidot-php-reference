@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "round": "REFCORR134",
+    "mission": "Wave 42 Slot 3 — live-parity fixes for issues #235 and #236 (Math OpaqueBodyInspector MATH_SUPPRESS_RULES & Mathinline footnote preservation; offline replay of Wave 41 sandbox-for-codex.wikidot.com saved-page captures)",
+    "base_commit": "ea429b9a15",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i235-math-date": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\nx + [[date 0]]\n[[/math]]",
+      "source_sha256": "1847869a893e3ef16c47c02110355e8b0aa260cacd80e8bda8d42791a1f9be6b",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>",
+      "expected_html_sha256": "bab986d77a9d2350ae43b39decdf8d3922a4a7e1ccbb4099fb8e53819cf9355f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-36"
+    },
+    "i235-math-code-html-iframe-combined": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\n[[code]]\nx\n[[/code]]\n[[/math]]\n\n[[math]]\n[[html]]\n<b>x</b>\n[[/html]]\n[[/math]]\n\n[[math]]\nx + [[iframe http://example.com width=\"100\"]]\n[[/math]]",
+      "source_sha256": "bd2990c75735d5d95fcd7f38c7fe51090ddbcbcb421ba9e7e1c913d48b8592cc",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>\n<span class=\"equation-number\">(2)</span>\n<div class=\"math-equation\" id=\"equation-2\"></div>\n<span class=\"equation-number\">(3)</span>\n<div class=\"math-equation\" id=\"equation-3\"></div>",
+      "expected_html_sha256": "ff957b417a4d80a2ec1c2773f6d5cf10c122df6f31fd0e52d4c6f54fb4146960",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-37"
+    },
+    "i235-math-code": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\n[[code]]\nx\n[[/code]]\n[[/math]]",
+      "source_sha256": "d53c085fe25847d735673b15ae167b9b6fd43cea27ff54740f2796419c98396a",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>",
+      "expected_html_sha256": "bab986d77a9d2350ae43b39decdf8d3922a4a7e1ccbb4099fb8e53819cf9355f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-37"
+    },
+    "i235-math-html": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\n[[html]]\n<b>x</b>\n[[/html]]\n[[/math]]",
+      "source_sha256": "fdc92e5268f7fe095895a2bb3cc87a9761851714a018c10ae437990ad398f49c",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>",
+      "expected_html_sha256": "bab986d77a9d2350ae43b39decdf8d3922a4a7e1ccbb4099fb8e53819cf9355f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-37"
+    },
+    "i235-math-iframe": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\nx + [[iframe http://example.com width=\"100\"]]\n[[/math]]",
+      "source_sha256": "17a20eb068231ad34fc4bc7489194fd825278a2df0e1f61a69257d4a803032ac",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>",
+      "expected_html_sha256": "bab986d77a9d2350ae43b39decdf8d3922a4a7e1ccbb4099fb8e53819cf9355f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-37"
+    },
+    "i236-mathinline-sole-footnote": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "[[$ [[footnote]]only fn[[/footnote]] $]]",
+      "source_sha256": "3fe5b8cb02f4c084aa65a6c59ff166665d99989534297a71e1aa80007176fe1b",
+      "expected_html": "<p><span class=\"math-inline\">$$</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. only fn</div>\n</div>",
+      "expected_html_sha256": "465534b61bc14c83025bd8fc44a890e4afd4719488259c2b694142493ca1ea24",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-38"
+    },
+    "i236-mathinline-real-and-swallowed-footnote": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "Real[[footnote]]a[[/footnote]] [[$ [[footnote]]b[[/footnote]] $]]",
+      "source_sha256": "ed33d13a6dce69a5d69df6b9984af448d78f603c0054684ff44e676ce085338b",
+      "expected_html": "<p>Real<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> <span class=\"math-inline\">$$</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a</div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>. b</div>\n</div>",
+      "expected_html_sha256": "d6c7ce19cd188fc4af903124d7577c580589e4c74e4e55ecfd0ee28eb651e97f",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-39"
+    },
+    "i236-mathinline-span-footnote": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "[[$ [[span]] [[footnote]]span only[[/footnote]] [[/span]] $]]",
+      "source_sha256": "53eef462ad27170e2d059a5b9b88f3077f15f753ed7ed0920eb6a6a3c4c6a6ba",
+      "expected_html": "<p><span class=\"math-inline\">$$</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. span only</div>\n</div>",
+      "expected_html_sha256": "aa2da4427e26a23d627acf7e70d69699ec04c93c1631fa5e8c7f2010ed1bfaaa",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-40"
+    },
+    "i236-mathinline-url-footnote": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "[[$ [http://example.com text [[footnote]]url only[[/footnote]]] $]]",
+      "source_sha256": "138b1b51de0a9d1fd7d0f9a744de46efd0191d3346d37c93fe3acea9b8919d34",
+      "expected_html": "<p><span class=\"math-inline\">$$</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. url only</div>\n</div>",
+      "expected_html_sha256": "df9a528bf77453c7cd84ac520641a9b885a5d24a6e3c44ceded568ef8ce43411",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w41-s6-41"
+    },
+    "control-math-plain": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\nx^2 + y^2 = z^2\n[[/math]]",
+      "source_sha256": "5c9324f9b3232aa4d1803b8f4c52826b5b339362bfbc7efa96eb8bb93b21f236",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} x^2 + y^2 = z^2 \\end{equation}</div>",
+      "expected_html_sha256": "c5992ffba4d6c97d82967afd00197ebc34b9610ecc6ae7bcb3452e10197fb0e0"
+    },
+    "control-math-raw-suppressed": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\nx + @@raw@@\n[[/math]]",
+      "source_sha256": "1798682d002e577642bc041c86c4871443608f0d2fae90335e0c81fa9d40f98f",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>",
+      "expected_html_sha256": "bab986d77a9d2350ae43b39decdf8d3922a4a7e1ccbb4099fb8e53819cf9355f"
+    },
+    "control-math-rawold-suppressed": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#235",
+      "source": "[[math]]\nx + ``rawold``\n[[/math]]",
+      "source_sha256": "158064ade245d39cc5b9a1e9b000aa7afd1d1663b980d5b468d3289e3195537b",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\"></div>",
+      "expected_html_sha256": "bab986d77a9d2350ae43b39decdf8d3922a4a7e1ccbb4099fb8e53819cf9355f"
+    },
+    "control-mathinline-plain": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "[[$ a + b = c $]]",
+      "source_sha256": "36515e9682aa218bcae2a1b3e7068d1ae8486540300dfca6517e11b14d239fe7",
+      "expected_html": "<p><span class=\"math-inline\">$a + b = c$</span></p>",
+      "expected_html_sha256": "d6e0f42b1a369147375fb460b58e3e67b25ac8a3410f6b11ee0cf8c806d4abae"
+    },
+    "control-mathinline-footnote-outside": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "Real[[footnote]]a[[/footnote]] [[$ x + 1 $]]",
+      "source_sha256": "ab2ba4e992c2d6c69f7f72aaecb9a21dfd0b9b741dfbf3c95dd3b878ecc77993",
+      "expected_html": "<p>Real<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> <span class=\"math-inline\">$x + 1$</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a</div>\n</div>",
+      "expected_html_sha256": "bf3d39ccdc5a54b3e8423bc32ea53c25cead59cb000eb1577f53549f47239409"
+    },
+    "control-mathinline-span-no-footnote": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#236",
+      "source": "[[$ [[span]]x[[/span]] $]]",
+      "source_sha256": "fef75ff0db04e63a29db0b7a18d69d697f008721babe13fb88a0245f84b77fca",
+      "expected_html": "<p><span class=\"math-inline\">$$</span></p>",
+      "expected_html_sha256": "8119dd8e254d13e759b9ee65895322c26e3e6e9fd2c600c47fb9e0ed1270506a"
+    }
+  }
+}

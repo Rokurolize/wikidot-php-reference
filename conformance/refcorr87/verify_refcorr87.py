@@ -96,8 +96,27 @@ def main():
         '2184-ul-noli-two-runs': '<ul>\n<li style="list-style: none">firstsecond</li>\n</ul>\n<br />',
         'variation-ol-noli-two-runs': '<ol>\n<li style="list-style: none">firstsecond</li>\n</ol>\n<br />',
     }
+    # REFCORR134 addendum: Rokurolize/wikidot-php-reference#236 proves on live
+    # Wikidot (`w41-s6-38`..`w41-s6-41`, `w41-s6-28`) that a [[footnote]]
+    # swallowed inside suppressed `[[$ ... $]]` keeps its already-emitted
+    # `<div class="footnotes-footer">` entry (Footnote/Footnoteblock run before
+    # Mathinline). Keep historical snapshot-110 files untouched as provenance.
+    SUPERSEDED_REFCORR134 = {
+        '2162-math-footnote-no-footer': (
+            '<p><span class="math-inline">$$</span></p>\n'
+            '<div class="footnotes-footer">\n'
+            '<div class="title">Footnotes</div>\n'
+            '<div class="footnote-footer" id="footnote-1">'
+            '<a href="javascript:;" onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-1\')">1</a>. f'
+            '</div>\n</div>'
+        ),
+    }
+    SUPERSEDED = {
+        **SUPERSEDED_54FA9C03,
+        **SUPERSEDED_REFCORR134,
+    }
     byte_fail = [cid for cid, want in expected.items()
-                 if got.get(cid) != SUPERSEDED_54FA9C03.get(cid, want)]
+                 if got.get(cid) != SUPERSEDED.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -113,7 +132,7 @@ def main():
             capture_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
-        if got.get(cid) != SUPERSEDED_54FA9C03.get(cid, cap['live_html']):
+        if got.get(cid) != SUPERSEDED.get(cid, cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()
@@ -129,7 +148,7 @@ def main():
     control_identity_fail = [cid for cid in controls if baseline_p.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items()
-                         if got.get(cid) != SUPERSEDED_54FA9C03.get(cid, want)]
+                         if got.get(cid) != SUPERSEDED.get(cid, want)]
 
     mechanism_fail = []
     # Mathinline suppression token check
@@ -139,9 +158,10 @@ def main():
         math_toks = [v[1] for v in toks.values() if isinstance(v, list) and v[0] == 'Mathinline']
         if math_toks != [{'content': ''}]:
             mechanism_fail.append(f'{cid}:math-tokens={math_toks}')
-    # Footnote inside math leaves no Footnotes footer in output
-    if 'footnotes-footer' in got['2162-math-footnote-no-footer']:
-        mechanism_fail.append('2162-math-footnote-footer-leaked')
+    # REFCORR134 (#236): Footnote swallowed inside suppressed inline math
+    # preserves its already-emitted Footnotes footer on live Wikidot.
+    if 'footnotes-footer' not in got['2162-math-footnote-no-footer']:
+        mechanism_fail.append('2162-math-footnote-footer-missing')
     if 'footnotes-footer' not in got['control-footnote-outside-math']:
         mechanism_fail.append('control-footnote-footer-lost')
     # Image internal leading-space token check

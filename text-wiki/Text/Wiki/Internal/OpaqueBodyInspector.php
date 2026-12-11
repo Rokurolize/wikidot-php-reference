@@ -18,9 +18,9 @@ class Text_Wiki_Internal_OpaqueBodyInspector {
     /**
      * Rules whose placeholders inside [[math]] suppress the equation body to
      * an empty <div class="math-equation"></div> while still advancing the
-     * equation counter (REFCORR95 #2516).
+     * equation counter (REFCORR95 #2516, REFCORR134 #235).
      */
-    const MATH_SUPPRESS_RULES = array('Raw', 'Rawold');
+    const MATH_SUPPRESS_RULES = array('Raw', 'Rawold', 'Code', 'Html', 'Iframe', 'Date');
 
     /**
      * Rules whose placeholders at any depth inside [[$ ... $]] suppress the

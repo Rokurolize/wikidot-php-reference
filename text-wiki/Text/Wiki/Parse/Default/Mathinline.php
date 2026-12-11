@@ -44,12 +44,12 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     // unchanged, as is the recursive source-span expansion itself.
     // REFCORR87 (#2162): saved live pages confirm Span, Size, Iframe, File,
     // Embed, and Table tokens inside [[$ ... $]] suppress the whole formula to
-    // "$$" just like the existing suppressRules set, and a Footnote token
-    // swallowed by a suppressed formula leaves no footnote footer behind.
+    // "$$" just like the existing suppressRules set.
     // REFCORR95 (#2520): Rawold (``...``) also suppresses inline math to "$$".
+    // REFCORR134 (#236): Footnote tokens swallowed inside suppressed [[$ ... $]]
+    // do NOT retroactively prune already-emitted Footnoteblock/Footnoteitem
+    // footers (Footnote and Footnoteblock run earlier in Text_Wiki::$rules).
     public static $suppressRules = Text_Wiki_Internal_OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES;
-
-    protected $swallowedFootnotes = array();
 
     /**
     * REFCORR6: the one-level option-value replacement retained as a
@@ -109,84 +109,6 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     *
     */
     
-    function parse()
-    {
-        $this->swallowedFootnotes = array();
-        parent::parse();
-        if (!empty($this->swallowedFootnotes)) {
-            $this->pruneSwallowedFootnotes();
-        }
-    }
-
-    protected function collectFootnoteIds($bytes)
-    {
-        $tokens = Text_Wiki_Internal_OpaqueBodyInspector::collectTokensByRule($this->wiki, $bytes, 'Footnote');
-        foreach ($tokens as $tok) {
-            if (isset($tok[1]['id'])) {
-                $this->swallowedFootnotes[(int) $tok[1]['id']] = true;
-            }
-        }
-    }
-
-    protected function pruneSwallowedFootnotes()
-    {
-        $delim = preg_quote($this->wiki->delim, '/');
-        $src = $this->wiki->source;
-        // Remove Footnoteitem spans whose Footnote reference was swallowed by
-        // a suppressed inline math formula.
-        foreach (array_keys($this->swallowedFootnotes) as $fid) {
-            $startId = null;
-            $endId = null;
-            foreach ($this->wiki->tokens as $tid => $tok) {
-                if (is_array($tok) && isset($tok[0]) && $tok[0] === 'Footnoteitem'
-                    && isset($tok[1]['id']) && (int) $tok[1]['id'] === $fid) {
-                    if (isset($tok[1]['type']) && $tok[1]['type'] === 'start') {
-                        $startId = $tid;
-                    } elseif (isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
-                        $endId = $tid;
-                    }
-                }
-            }
-            if ($startId !== null && $endId !== null) {
-                $pat = '/' . $delim . $startId . $delim . '.*?' . $delim . $endId . $delim . '/s';
-                $src = preg_replace($pat, '', $src);
-            }
-        }
-        // If a Footnoteblock now holds no remaining Footnoteitem tokens, strip
-        // the empty block so no orphaned Footnotes footer is emitted.
-        $fbStarts = array();
-        $fbEnds = array();
-        foreach ($this->wiki->tokens as $tid => $tok) {
-            if (is_array($tok) && isset($tok[0]) && $tok[0] === 'Footnoteblock'
-                && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $fbStarts[] = $tid;
-                } elseif ($tok[1]['type'] === 'end') {
-                    $fbEnds[] = $tid;
-                }
-            }
-        }
-        foreach ($fbStarts as $idx => $sTid) {
-            if (!isset($fbEnds[$idx])) {
-                continue;
-            }
-            $eTid = $fbEnds[$idx];
-            $pat = '/\n?' . $delim . $sTid . $delim . '(.*?)' . $delim . $eTid . $delim . '\n?/s';
-            $src = preg_replace_callback($pat, function ($m) use ($delim) {
-                if (preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $m[1], $inner)) {
-                    foreach ($inner[1] as $itid) {
-                        $itok = isset($this->wiki->tokens[(int) $itid]) ? $this->wiki->tokens[(int) $itid] : null;
-                        if ($itok !== null && isset($itok[0]) && $itok[0] === 'Footnoteitem') {
-                            return $m[0];
-                        }
-                    }
-                }
-                return '';
-            }, $src);
-        }
-        $this->wiki->source = $src;
-    }
-
     function process($matches)
     {
     	$content = trim($matches[1]);
@@ -201,7 +123,6 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
         // so they do not suppress.
         list($suppressed, $content) = $this->expandSource($content, array(), 0);
         if ($suppressed) {
-            $this->collectFootnoteIds($matches[1]);
             $content = '';
         }
 
