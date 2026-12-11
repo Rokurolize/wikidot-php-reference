@@ -1,0 +1,9 @@
+{"id": "i347-live-witness-quad-closer-trailing-at-raw", "output": "<p>@<span style=\"white-space: pre-wrap;\">c</span> open x@@</p>"}
+{"id": "i347-variation-standalone-triple-at-crossline-empty", "output": "<p>tail</p>"}
+{"id": "i347-control-double-at-crossline-empty", "output": "<p>tail</p>"}
+{"id": "i350-live-witness-nested-invalid-inner-table-closes-outer", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell_]]a[[/cell]]<br />\n[[hcell]]b[[/hcell]]<br />\n[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i350-variation-nested-invalid-inner-table-trailing-line", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell_]]a[[/cell]]<br />\n[[hcell]]b[[/hcell]]<br />\n[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]<br />\nafter</p>"}
+{"id": "i350-control-valid-nested-table-still-nests", "output": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n</table>\n</td>\n</tr>\n</table>"}
+{"id": "i352-live-witness-discarded-raw-after-blockquote-blank-line", "output": "<blockquote>\n<p>q</p>\n</blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell_]]x[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i352-variation-discarded-raw-at-start-before-line", "output": "<p>next line</p>"}
+{"id": "i352-control-standalone-discarded-raw", "output": ""}
