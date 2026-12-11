@@ -1,0 +1,96 @@
+{
+  "provenance": {
+    "round": "REFCORR150",
+    "mission": "Wave 46 Slot 2 — live-parity fixes for issues #280 (Div DOTALL opener tail closer-budget check) and #281 (Anchor nested scored [[a_]] leading/trailing newline strip and trailing outer scored closer after block-wrapping nested anchor); offline replay of sandbox-for-codex.wikidot.com captures w45-s7-min-09/04/20 and w45-s7-min-06/21",
+    "base_commit": "b07b97830c",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i280-live-witness-scored-div-anchor-double-close": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#280",
+      "source": "[[div_ id=\"u-x1\"]]\n\n[[a_ href=\"http://example.com\"]]c\n[[/a]]\n[[/div]][[/div]]\nd\n[[/div]]",
+      "source_sha256": "d14cdc2b7ee49fd10ed389b68c34cfcbfbd4cb3bacacf60a13f380197978d85f",
+      "expected_html": "<div id=\"u-x1\">d</div>",
+      "expected_html_sha256": "bda37b53346935cdbd2fe46c3669436e4e03c90f47536e9684bb66b470d74281",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w45-s7-min-09"
+    },
+    "i280-scored-div-anchor-single-close-before-body": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#280",
+      "source": "[[div_ class=\"box\"]]\n[[a_ href=\"http://example.com\"]]c[[/a]]\n[[/div]]\nbody\n[[/div]]",
+      "source_sha256": "a4df5255024e96f35a5f4b61495fc13734a0bb1b9e95fcca38658b29564fe1d4",
+      "expected_html": "<div class=\"box\">body</div>",
+      "expected_html_sha256": "143f91f9617f363ae7c8b5d81dbb000bbd2fcd54e4acf5f185b5b1ef2e6ae7fe",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w45-s7-min-09"
+    },
+    "i281-live-witness-nested-scored-anchor-table": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#281",
+      "source": "[[a_ href=\"/start\"]]\n[[a_ href=\"/start\"]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]]\n[[/a]] y[[/a]]",
+      "source_sha256": "51579970daec555ff147e7d53a83f86680f36019697edff8f112774b04371df8",
+      "expected_html": "<p><a href=\"/start\"></a><a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ny",
+      "expected_html_sha256": "09fadaf8e86269beb5bebeb73c291fdd0503fee427c3138fed6aaa05f548889d",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w45-s7-min-06"
+    },
+    "i281-nested-scored-anchor-leading-spaces-nl-table": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#281",
+      "source": "[[a_ href=\"/start\"]]  \n[[a_ href=\"/start\"]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]]\n[[/a]] z[[/a]]",
+      "source_sha256": "7c79e317b5a372c25d563143f54856bdecd3dd001f29b83d0da56c034b5c9cb5",
+      "expected_html": "<p><a href=\"/start\"></a><a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\nz",
+      "expected_html_sha256": "9ef29d4abe79321af87bc880c7e604e197ada51e1562b5b5d448d81bd18bd6b7",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w45-s7-min-06"
+    },
+    "ctrl-i280-refcorr123-nested-empty-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#280",
+      "source": "[[div class=\"a\"]]\n[[div class=\"b\"]][[/div]]\n[[/div]]",
+      "source_sha256": "d7ae0bc2c4178dff05393be9ccdd704c074656d7049e7e6b34e48c2f37a39669",
+      "expected_html": "<div class=\"a\">\n<div class=\"b\"></div>\n</div>",
+      "expected_html_sha256": "5e0185efaf7af86f5ab3f32f10875f244edf0de2a5f5e53cbd20a082fdcf473b"
+    },
+    "ctrl-i280-refcorr137-nested-div-dotall-span-anchor": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#280",
+      "source": "[[div_ class=\"a\"]]\n[[div class=\"b\"]]\n[[span_ class=\"s\"]]x[[/span]]\n[[a_ href=\"/y\"]]y[[/a]]\n[[/div]]\n[[/div]]",
+      "source_sha256": "865eb2892741ccaffb4218b4b834cdd8d717c780eb46d366305fc06c85201353",
+      "expected_html": "<div class=\"a\">[[div class=&quot;b&quot;]]<span class=\"s\">x</span><a href=\"/y\">y</a></div>\n<br />\n[[/div]]",
+      "expected_html_sha256": "eba163a7703b4cd2505160ae601d01b62405bc14ae7a9ac167522a5312b51f3d"
+    },
+    "ctrl-i280-no-trailing-close-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#280",
+      "source": "[[div_ id=\"u-x1\"]]\n\n[[a_ href=\"http://example.com\"]]c\n[[/a]]\n[[/div]][[/div]]\nd",
+      "source_sha256": "106ea388eb860ce3cda931b7c453f476e63e6be44b071cdd793ef056ce551bd9",
+      "expected_html": "<p>[[div_ id=&quot;u-x1&quot;]]<a href=\"http://example.com\">c</a>[[/div]][[/div]]<br />\nd</p>",
+      "expected_html_sha256": "4bc5da4ffec1c960b77f7b579b74868b0d44d2169b7d2d5f59c25480e8275f51"
+    },
+    "ctrl-i281-refcorr99-scored-nested-in-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#281",
+      "source": "[[div class=\"case-p06\"]]\n[[a_ href=\"/1\"]]a [[a href=\"/2\"]]b[[/a]] c[[/a]]\n[[/div]]",
+      "source_sha256": "887c66a9ca8165d09561f1c65976cecc45ba27af1ac5c4103102475003767baa",
+      "expected_html": "<p>[[div class=&quot;case-p06&quot;]]<a href=\"/1\">a</a> <a href=\"/2\">b</a> c<br />\n[[/div]]</p>",
+      "expected_html_sha256": "387b85aae5f169c81722e1f2d00aecf219c676ebbfbadaada7b866d138911fe8"
+    },
+    "ctrl-i281-refcorr99-standalone-scored-nested": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#281",
+      "source": "[[a_ href=\"/1\"]]a [[a href=\"/2\"]]b[[/a]] c[[/a]]",
+      "source_sha256": "5166492c053fe9bcbc524c3183feac1f115b0d80cc6f944d462460bdc9e75eae",
+      "expected_html": "<p><a href=\"/1\">a</a> <a href=\"/2\">b</a> c</p>",
+      "expected_html_sha256": "0a0251dea5dfb3efa3c5295e73cf1bbad768a893ada9412ff5079c2bb292867a"
+    },
+    "ctrl-i281-unscored-nested-anchor-table": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#281",
+      "source": "[[a href=\"/start\"]]\n[[a href=\"/start\"]][[table]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]]\n[[/a]] y[[/a]]",
+      "source_sha256": "2d34200c17d863cab465da7cb6f50401902272629e0db7432e390fa65907f381",
+      "expected_html": "<p><a href=\"/start\"><br /></a> <a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p><a href=\"/start\"></a> y</p>",
+      "expected_html_sha256": "2187db31d558034976512401de64774c160bd63268cd04f418b0987c9ac856f4"
+    }
+  }
+}
