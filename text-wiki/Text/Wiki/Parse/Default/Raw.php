@@ -115,17 +115,30 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                     $afterClose = $this->findDoubleAtClose($src, $n, $afterAngle);
                     $nl = strpos($src, "\n", $afterAngle);
                     if ($afterClose !== false && ($nl === false || $afterClose < $nl)) {
+                        // REFCORR164 (#336): like REFCORR160 (#319), live's
+                        // `@@...@@` closer consumes only 2 `@` bytes
+                        // (`$afterClose + 2`), not the whole trailing `@`-run.
+                        // Surplus `@` bytes stay literal (failing `(?<!@)`),
+                        // except a final `@` opening a complete same-line
+                        // `@<...>@`.
                         $k = $afterClose;
                         while ($k < $n && $src[$k] === '@') {
                             $k++;
                         }
+                        $end = $afterClose + 2;
                         $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
                         $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
-                            || ($k + 1 < $n && $src[$k] === '|' && $src[$k + 1] === '|');
+                            || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
                         if ($afterLine || $inPipeCell) {
-                            $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
+                            $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
                         }
-                        $i = $k;
+                        if ($k - $afterClose > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
+                            $out .= str_repeat('@', $k - 1 - $end);
+                            $i = $k - 1;
+                            $atRawBoundary = true;
+                        } else {
+                            $i = $end;
+                        }
                         continue;
                     }
                 }
@@ -439,12 +452,27 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
         return $c <= 3 ? $c : max(0, $c - 4);
     }
 
-    // REFCORR145 (#267): find the next @@ closer starting at $from, skipping
-    // any 2-@ run whose second @ is claimed by a complete same-line @<...>@
-    // (which live resolves before @@...@@, leaving only a single literal @).
+    // REFCORR145 (#267) / REFCORR164 (#335): find the next @@ closer starting
+    // at $from, skipping any complete same-line @<...>@ (which live resolves
+    // before @@...@@) so @@ bytes inside @<...>@, overlapping its closing >@,
+    // or glued as a 2-@ opener (@@<...>@) cannot close an earlier @@.
     private function findDoubleAtClose($src, $n, $from) {
         $pos = $from;
         while (($close = strpos($src, '@@', $pos)) !== false) {
+            $angle = strpos($src, '@<', $pos);
+            while ($angle !== false && $angle < $close) {
+                if ($this->completeAngleRawAt($src, $n, $angle)) {
+                    $angleClose = strpos($src, '>@', $angle + 2);
+                    $angleEnd = $angleClose + 2;
+                    if ($close < $angleEnd) {
+                        $pos = $angleEnd;
+                        continue 2;
+                    }
+                    $angle = strpos($src, '@<', $angleEnd);
+                    continue;
+                }
+                $angle = strpos($src, '@<', $angle + 2);
+            }
             $k = $close;
             while ($k < $n && $src[$k] === '@') {
                 $k++;
