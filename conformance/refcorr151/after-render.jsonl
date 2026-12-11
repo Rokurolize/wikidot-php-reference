@@ -1,0 +1,14 @@
+{"id": "i278-live-witness-scored-ul-blank-size-scored-a", "output": "<ul>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ul>\n<span style=\"font-size:120%;\"><a href=\"#x\">b</a></span>"}
+{"id": "i278-scored-ol-blank-size-scored-a", "output": "<ol>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ol>\n<span style=\"font-size:120%;\"><a href=\"#x\">b</a></span>"}
+{"id": "i279-live-witness-note-lead-scored-ol-blank-li", "output": "<div class=\"wiki-note\">\n<p>[[&lt;]]</p>\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n[[/&lt;]]</div>"}
+{"id": "i279-collapsible-lead-scored-ol-blank-li", "output": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>gamma212</p>\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n</div>\n</div>\n</div>"}
+{"id": "i282-live-witness-ul-li-nested-scored-ul-literal-li-bq", "output": "<ul>\n<li>\n<ul>\n<li style=\"list-style: none\">[[li_]]a[[li_]]b[[/li]]</li>\n</ul>\n<blockquote>q[[/li]]</blockquote>\n</li>\n</ul>\n<br />"}
+{"id": "i282-ol-li-nested-scored-ol-literal-li-bq", "output": "<ol>\n<li>\n<ol>\n<li style=\"list-style: none\">[[li_]]a[[li_]]b[[/li]]</li>\n</ol>\n<blockquote>q[[/li]]</blockquote>\n</li>\n</ol>\n<br />"}
+{"id": "i283-live-witness-ul-blank-size-leading-blank", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\n<span style=\"font-size:14px;\"><br />\n<br /></span>\n<p><span style=\"font-size:14px;\">b<br /></span></p>"}
+{"id": "i283-ol-blank-size-leading-blank", "output": "<ol>\n<li>a</li>\n</ol>\n<br />\n<span style=\"font-size:14px;\"><br />\n<br /></span>\n<p><span style=\"font-size:14px;\">b<br /></span></p>"}
+{"id": "ctrl-i278-standalone-size-scored-a", "output": "<p><span style=\"font-size:120%;\"><a href=\"#x\">x</a></span></p>"}
+{"id": "ctrl-i279-root-lead-scored-ol", "output": "lead\n<ol>\n<li>a</li>\n</ol>"}
+{"id": "ctrl-i279-root-scored-ul-li-blank", "output": "<ul>\n<li>p1p2<br /></li>\n</ul>"}
+{"id": "ctrl-i282-nested-scored-ol-valid-li", "output": "<ul>\n<li>outer\n<ol>\n<li>inner</li>\n</ol>\n</li>\n</ul>"}
+{"id": "ctrl-i283-standalone-size-leading-blank", "output": "<p><span style=\"font-size:14px;\">b<br /></span></p>"}
+{"id": "ctrl-i283-ul-blank-prose", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\nafter"}

@@ -1,0 +1,16 @@
+{
+  "i278-live-witness-scored-ul-blank-size-scored-a": "<ul>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ul>\n<span style=\"font-size:120%;\"><a href=\"#x\">b</a></span>",
+  "i278-scored-ol-blank-size-scored-a": "<ol>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ol>\n<span style=\"font-size:120%;\"><a href=\"#x\">b</a></span>",
+  "i279-live-witness-note-lead-scored-ol-blank-li": "<div class=\"wiki-note\">\n<p>[[&lt;]]</p>\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n[[/&lt;]]</div>",
+  "i279-collapsible-lead-scored-ol-blank-li": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>gamma212</p>\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n</div>\n</div>\n</div>",
+  "i282-live-witness-ul-li-nested-scored-ul-literal-li-bq": "<ul>\n<li>\n<ul>\n<li style=\"list-style: none\">[[li_]]a[[li_]]b[[/li]]</li>\n</ul>\n<blockquote>q[[/li]]</blockquote>\n</li>\n</ul>\n<br />",
+  "i282-ol-li-nested-scored-ol-literal-li-bq": "<ol>\n<li>\n<ol>\n<li style=\"list-style: none\">[[li_]]a[[li_]]b[[/li]]</li>\n</ol>\n<blockquote>q[[/li]]</blockquote>\n</li>\n</ol>\n<br />",
+  "i283-live-witness-ul-blank-size-leading-blank": "<ul>\n<li>a</li>\n</ul>\n<br />\n<span style=\"font-size:14px;\"><br />\n<br /></span>\n<p><span style=\"font-size:14px;\">b<br /></span></p>",
+  "i283-ol-blank-size-leading-blank": "<ol>\n<li>a</li>\n</ol>\n<br />\n<span style=\"font-size:14px;\"><br />\n<br /></span>\n<p><span style=\"font-size:14px;\">b<br /></span></p>",
+  "ctrl-i278-standalone-size-scored-a": "<p><span style=\"font-size:120%;\"><a href=\"#x\">x</a></span></p>",
+  "ctrl-i279-root-lead-scored-ol": "lead\n<ol>\n<li>a</li>\n</ol>",
+  "ctrl-i279-root-scored-ul-li-blank": "<ul>\n<li>p1p2<br /></li>\n</ul>",
+  "ctrl-i282-nested-scored-ol-valid-li": "<ul>\n<li>outer\n<ol>\n<li>inner</li>\n</ol>\n</li>\n</ul>",
+  "ctrl-i283-standalone-size-leading-blank": "<p><span style=\"font-size:14px;\">b<br /></span></p>",
+  "ctrl-i283-ul-blank-prose": "<ul>\n<li>a</li>\n</ul>\n<br />\nafter"
+}
