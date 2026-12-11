@@ -738,7 +738,13 @@ class Text_Wiki_Internal_ExplicitListParser
                 if ($prevLine !== '' && $prevLine !== '--' && strpos($prevLine, '||') === false
                     && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && !$insideCell
                     && !$prevLineEndsTableClose
-                    && !$this->isOnlyBlockquoteEnds(substr($source, $afterEnd), $delim, $d)) {
+                    // REFCORR173 (#370): scored [[ul_]]/[[ol_]] inside a blockquote still
+                    // joins a preceding prose line with explicit_raw_nl (no <br />), and
+                    // unscored lists followed by a step-down/blank-line Blockquote:end
+                    // (\n{3,}) still wrap the preceding prose line in <p>a<br /></p>.
+                    && ($scored
+                        || !$this->isOnlyBlockquoteEnds(substr($source, $afterEnd), $delim, $d)
+                        || preg_match('/^\n{3,}' . $d . '\d+' . $d . '/', substr($source, $afterEnd)) === 1)) {
                     if ($scored) {
                         $inContainer = ($this->openTokenDepth($beforeSpan, 'Note') > 0
                             || $this->openTokenDepth($beforeSpan, 'Collapsible') > 0);

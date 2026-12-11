@@ -495,13 +495,24 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // horizontal rule (----), or blockquote (> ) onto the scored anchor line
                 // (REFCORR94 #2461, REFCORR141 #257); closing directives such as [[/div]]
                 // are NOT excluded so scored [[a_]] joins them (REFCORR137 #243).
+                // REFCORR173 (#369): when on a > blockquote line, do not pull a non-blockquote
+                // pipe table (|| ...) into the blockquote; conversely, when the next line is a
+                // same-depth blockquote pipe-table line (> || ...), splice it onto the scored
+                // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
+                $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
                 $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
+                    $nextIsBlock = true;
+                }
                 if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                 } elseif ($nextIsBlock
-                    && preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1
+                    && $inBqLine
                     && preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    if (preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
+                        $nextPos += strlen($bqpm[0]);
+                    }
                     // REFCORR141 (#257): defer line joining inside > blockquotes until
                     // after Blockquote strips the continuation "> " prefix.
                     $bqScoredJoin = true;
