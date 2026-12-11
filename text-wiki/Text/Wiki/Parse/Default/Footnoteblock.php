@@ -43,6 +43,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 	public $regex = null;
     
     function parse(){
+    		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
     		$regex = '/(\[\[footnoteblock(\s+[^\]]+)?\]\])|($)/s';
     		$this->wiki->source = preg_replace_callback($regex, array($this,"process"),	$this->wiki->source, 1);
     }
@@ -50,7 +51,14 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     function process($matches)
     {
     		$footnotes = $this->wiki->vars['footnotes'] ?? array();
-    		if(count($footnotes) == 0){return '';} // render nothing if no footnotes.
+    		if(count($footnotes) == 0){
+    			// REFCORR157 (#313): explicit empty [[footnoteblock]] at EOF suppresses
+    			// ExplicitListParser's trailing EOF <br /> after [[/ul]]/[[/ol]].
+    			if (!empty($matches[1]) && preg_match('/\[\[footnoteblock(?:\s+[^\]]+)?\]\][ \t\r\n]*\z/s', $this->wiki->source) === 1) {
+    				$this->wiki->vars['empty_footnoteblock_at_eof'] = true;
+    			}
+    			return '';
+    		} // render nothing if no footnotes.
     		$inside = '';
     		$fni = $this->wiki->parseObj['Footnoteitem'];
 
