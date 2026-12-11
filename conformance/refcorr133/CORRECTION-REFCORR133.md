@@ -1,0 +1,9 @@
+# CORRECTION-REFCORR133: Wave 42 Slot 2 live-parity fixes (#231, #232, #233)
+
+REFCORR133 resolves three live-verified transliteration and leading-space absolute-path freelink divergences filed from the Wave 41 parity sweep against `sandbox-for-codex.wikidot.com` (`Rokurolize/wikidot-php-reference#231`, `#232`, `#233`, witnesses `w41-s7-10`, `w41-s7-11`, `w41-s7-26`, `w41-s9-32`, `w41-s9-36`) and pins offline regression coverage for all affected paths, variations, and controls. All verification ran 100% offline (`OFFLINE_LOCK=1 WIKIDOT_LIVE_DISABLED=1`) using the saved-page live HTML recorded in issues `#231`–`#233`.
+
+## Summary of fixes
+
+- `#231` (`text-wiki/Text/Wiki/Internal/WikidotPageName.php`): Add `'Ç' => 'c'` to `Text_Wiki_Internal_WikidotPageName::transliterate()` so uppercase `Ç` (U+00C7) in triple-bracket freelinks transliterates to `c` (`[[[Çalışma]]]` -> `/calisma`, `[[[Ç]]]` -> `/c`) instead of falling through to the unmapped-character space replacement.
+- `#232` (`text-wiki/Text/Wiki/Internal/WikidotPageName.php`): Guard the absolute-path branch in `Text_Wiki_Internal_WikidotPageName::resolveExternalUrl()` with `! $leadingSpace` (`elseif (! $leadingSpace && $isAbsPath)`), matching the external URL scheme branch so leading-whitespace `/path` freelinks (`[[[  /Some_Path | label]]]`, `[[[	/some-path | label]]]`, `[[[  /some-path]]]`) normalize as local page slugs with `class="newpage"`.
+- `#233` (`wikidot-root/lib/WDStringUtils.php`): Fix `'Ľ'`, `'Ĺ'`, `'Ļ'`, `'Ŀ'` in `WDStringUtils::$CONVERT_ARRAY` from `'K'` to `'L'` and add missing entries `'Ƒ'=>'F'`, `'ş'=>'s'`, `'ŝ'=>'s'`, `'ș'=>'s'`, `'ť'=>'t'`, `'ţ'=>'t'`, `'ŧ'=>'t'`, `'ț'=>'t'` so direct `WDStringUtils::toUnixName()` callers such as `[[user ...]]` match live Wikidot slugification (`lubomir`, `sahin`, etc.).

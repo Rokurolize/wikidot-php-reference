@@ -1,0 +1,203 @@
+{
+  "provenance": {
+    "round": "REFCORR133",
+    "site": "sandbox-for-codex.wikidot.com",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "issues": [
+      "#231",
+      "#232",
+      "#233"
+    ],
+    "slugs": [
+      "w41-s7-10",
+      "w41-s7-11",
+      "w41-s7-26",
+      "w41-s9-32",
+      "w41-s9-36"
+    ]
+  },
+  "cases": {
+    "i231-calisma": {
+      "issue": "#231",
+      "slug": "w41-s7-10",
+      "role": "correction",
+      "source": "[[[Çalışma]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/calisma\">Çalışma</a></p>"
+    },
+    "i231-single-upper-c": {
+      "issue": "#231",
+      "slug": "w41-s7-10",
+      "role": "correction",
+      "source": "[[[Ç]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/c\">Ç</a></p>"
+    },
+    "i231-ctrl-lower-c": {
+      "issue": "#231",
+      "slug": null,
+      "role": "control",
+      "source": "[[[çalışma]]]"
+    },
+    "i231-ctrl-ascii": {
+      "issue": "#231",
+      "slug": null,
+      "role": "control",
+      "source": "[[[Calisma]]]"
+    },
+    "i232-space-some-path": {
+      "issue": "#232",
+      "slug": "w41-s7-11",
+      "role": "correction",
+      "source": "[[[  /some-path | label]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"
+    },
+    "i232-space-case": {
+      "issue": "#232",
+      "slug": "w41-s7-26",
+      "role": "correction",
+      "source": "[[[  /Some_Path | label]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"
+    },
+    "i232-space-inner": {
+      "issue": "#232",
+      "slug": "w41-s7-26",
+      "role": "correction",
+      "source": "[[[  /some path | label]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"
+    },
+    "i232-tab-path": {
+      "issue": "#232",
+      "slug": "w41-s7-26",
+      "role": "correction",
+      "source": "[[[\t/some-path | label]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"
+    },
+    "i232-space-unlabeled": {
+      "issue": "#232",
+      "slug": "w41-s7-26",
+      "role": "correction",
+      "source": "[[[  /some-path]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/some-path\">/some-path</a></p>"
+    },
+    "i232-ctrl-space-star": {
+      "issue": "#232",
+      "slug": "w41-s7-26",
+      "role": "control",
+      "source": "[[[ */some-path | label]]]",
+      "live_html": "<p><a class=\"newpage\" href=\"/some-path\">label</a></p>"
+    },
+    "i232-ctrl-abspath": {
+      "issue": "#232",
+      "slug": null,
+      "role": "control",
+      "source": "[[[/Some_Path | label]]]"
+    },
+    "i232-ctrl-abspath-space": {
+      "issue": "#232",
+      "slug": null,
+      "role": "control",
+      "source": "[[[/some path | label]]]"
+    },
+    "i232-ctrl-star-abspath": {
+      "issue": "#232",
+      "slug": null,
+      "role": "control",
+      "source": "[[[*/some-path | label]]]"
+    },
+    "i233-l-caron": {
+      "issue": "#233",
+      "slug": "w41-s9-36",
+      "role": "correction",
+      "source": "[[user Ľubomír]]",
+      "live_html": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(1427779); return false;\">Lubomir</a></span></p>"
+    },
+    "i233-l-acute": {
+      "issue": "#233",
+      "slug": "w41-s9-36",
+      "role": "correction",
+      "source": "[[user Ĺubomír]]",
+      "live_html": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(1427779); return false;\">Lubomir</a></span></p>"
+    },
+    "i233-l-cedilla": {
+      "issue": "#233",
+      "slug": "w41-s9-36",
+      "role": "correction",
+      "source": "[[user Ļubomír]]",
+      "live_html": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(1427779); return false;\">Lubomir</a></span></p>"
+    },
+    "i233-l-mid": {
+      "issue": "#233",
+      "slug": "w41-s9-36",
+      "role": "correction",
+      "source": "[[user Ŀubomír]]",
+      "live_html": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/lubomir\" onclick=\"WIKIDOT.page.listeners.userInfo(1427779); return false;\">Lubomir</a></span></p>"
+    },
+    "i233-s-cedilla": {
+      "issue": "#233",
+      "slug": "w41-s9-36",
+      "role": "correction",
+      "source": "[[user şahin]]",
+      "live_html": "<p><span class=\"printuser\"><a href=\"https://www.wikidot.com/user:info/sahin\" onclick=\"WIKIDOT.page.listeners.userInfo(299371); return false;\">sahin</a></span></p>"
+    },
+    "i233-var-s-circ": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user ŝahin]]"
+    },
+    "i233-var-s-comma": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user șahin]]"
+    },
+    "i233-var-t-cedilla": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user ţest]]"
+    },
+    "i233-var-t-caron": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user ťest]]"
+    },
+    "i233-var-t-stroke": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user ŧest]]"
+    },
+    "i233-var-t-comma": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user țest]]"
+    },
+    "i233-var-f-hook": {
+      "issue": "#233",
+      "slug": null,
+      "role": "variation",
+      "source": "[[user Ƒoo]]"
+    },
+    "i233-ctrl-l-stroke": {
+      "issue": "#233",
+      "slug": null,
+      "role": "control",
+      "source": "[[user Łukasz]]"
+    },
+    "i233-ctrl-upper-s-cedilla": {
+      "issue": "#233",
+      "slug": null,
+      "role": "control",
+      "source": "[[user Şahin]]"
+    },
+    "i233-ctrl-lower-f-hook": {
+      "issue": "#233",
+      "slug": null,
+      "role": "control",
+      "source": "[[user ƒoo]]"
+    }
+  }
+}

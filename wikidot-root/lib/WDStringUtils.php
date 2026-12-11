@@ -49,6 +49,7 @@ class WDStringUtils {
 			'Ď'=>'D','Đ'=>'D','Ð'=>'D',
 			'È'=>'E','É'=>'E','Ê'=>'E','Ë'=>'E',
 			'Ē'=>'E','Ę'=>'E','Ě'=>'E','Ĕ'=>'E','Ė'=>'E',
+			'Ƒ'=>'F',
 			'Ĝ'=>'G','Ğ'=>'G','Ġ'=>'G','Ģ'=>'G',
 			'Ĥ'=>'H','Ħ'=>'H',
 			'Ì'=>'I','Í'=>'I','Î'=>'I','Ï'=>'I',
@@ -59,7 +60,7 @@ class WDStringUtils {
 			// REFCORR13 R13-AGY2 D12: the original Wikidot typo mapped `Ł` to `K`;
 			// live resolves `Łukasz` to the user `lukasz`, i.e. `Ł -> l`.
 			// strtolower() below folds this `L` to `l`.
-			'Ł'=>'L','Ľ'=>'K','Ĺ'=>'K','Ļ'=>'K','Ŀ'=>'K',
+			'Ł'=>'L','Ľ'=>'L','Ĺ'=>'L','Ļ'=>'L','Ŀ'=>'L',
 			'Ñ'=>'N','Ń'=>'N','Ň'=>'N','Ņ'=>'N','Ŋ'=>'N',
 			'Ò'=>'O','Ó'=>'O','Ô'=>'O','Õ'=>'O',
 			'Ö'=>'Oe',
@@ -100,7 +101,8 @@ class WDStringUtils {
 			// REFCORR13 R13-AGY2 D12: the lowercase `ś` entry was missing
 			// (only `š` was present), so `ślimak` slugified to `limak`.
 			// Live resolves the user `slimak`, i.e. `ś -> s`.
-			'ś'=>'s','š'=>'s',
+			'ś'=>'s','š'=>'s','ş'=>'s','ŝ'=>'s','ș'=>'s',
+			'ť'=>'t','ţ'=>'t','ŧ'=>'t','ț'=>'t',
 			'ù'=>'u','ú'=>'u','û'=>'u','ü'=>'ue','ū'=>'u',
 			'ů'=>'u','ű'=>'u','ŭ'=>'u','ũ'=>'u','ų'=>'u',
 			'ŵ'=>'w',
