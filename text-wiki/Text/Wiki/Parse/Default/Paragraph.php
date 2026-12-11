@@ -769,6 +769,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $skipMap = $this->blockLeadSkipMap;
         $excludedMap = $this->emptyLeadExcludedMap;
         $seenBlockStart = false;
+        $seenAnchorStart = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -800,13 +801,24 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         continue;
                     }
                     $sub = Text_Wiki_Internal_TokenTraits::tokenType($tok);
-                    if (($rule === 'anchor' || $rule === 'span')
+                    // REFCORR123 (#182, #187): include Size start/end alongside
+                    // Anchor/Span so [[size]] wrapping [[div]] or native table
+                    // stays bare rather than wrapping a stray <p> around the lead.
+                    if (($rule === 'anchor' || $rule === 'span' || $rule === 'size')
                         && ($sub === 'start' || $sub === 'end')) {
+                        if ($rule === 'anchor' && $sub === 'start') {
+                            $seenAnchorStart = true;
+                        }
                         continue;
                     }
                     if (isset($skipMap[$rule])
                         && !isset($excludedMap[$rule])
                         && Text_Wiki_Internal_TokenTraits::isStandaloneOrStartType($sub)) {
+                        // REFCORR123 (#181): [[a href="/x"]][[ul]]...[[/ul]][[/a]]
+                        // wraps <a href="/x"></a> in <p> on live Wikidot.
+                        if ($seenAnchorStart && $rule === 'list' && $sub === 'explicit_list_start') {
+                            return false;
+                        }
                         // A start-typed token opens a span (depth 1); a
                         // standalone block token (a horizontal rule, a
                         // module) opens none but still ends the lead:

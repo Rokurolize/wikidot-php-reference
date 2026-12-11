@@ -185,6 +185,12 @@ class Text_Wiki_Internal_TableadvHelper
      */
     public static function extractTrailingListEndAndCellCloser($residual, $wiki)
     {
+        // REFCORR123 (#179): stray extra [[/cell]] or [[/hcell]] closers inside
+        // a [[row]] stay in the row so Stage 2 libtidy hoists them before <table>
+        // instead of collapsing the entire table to literal wikitext.
+        if (preg_match('/^(?:\[\[\/(?:h)?cell\]\]\s*)+$/i', $residual) === 1) {
+            return trim($residual);
+        }
         $delim = preg_quote($wiki->delim, '/');
         if (!preg_match('/^((?:' . $delim . '[0-9]+' . $delim . '\s*)+)(\[\[\/(?:h)?cell\]\])$/i', $residual, $m)) {
             return null;

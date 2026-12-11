@@ -43,7 +43,9 @@ CASES = {
 EXPECTED = {
     "deg-upper-alone": "A<br />",
     "deg-after-native": "<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\nc<br />",
-    "deg-shielded-lower": "[[ul]]AB<br />",
+    # SUPERSEDED by REFCORR123 (#176): live saved-page verification
+    # (w34-s4-a4 on sandbox-for-codex.wikidot.com) disproved s129's "[[ul]]AB<br />".
+    "deg-shielded-lower": '<ul>\n<li style="list-style: none">A[[UL]]B</li>\n</ul>\n<br />',
     "deg-blockquote-ol": "<blockquote>\n<blockquote>AFTER<br /></blockquote>\n</blockquote>",
     # s129 strips the outer [[UL]]/[[/UL]] pair; the Paragraph rule keeps
     # its single "\n" between loose text A and the inner block (as in

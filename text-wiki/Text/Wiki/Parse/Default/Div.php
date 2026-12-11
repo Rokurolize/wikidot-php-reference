@@ -287,7 +287,12 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                     $cursor = $clPos + 8;
                 }
             } else {
-                if (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos)) {
+                // REFCORR123 (#184): if a same-line `[[div class="b"]][[/div]]\n`
+                // only matched by swallowing `[[/div]]` at the end of its opener tail,
+                // do not consume `[[/div]]` as an opener so the enclosing `[[div]]`
+                // pairs with it and the second pass parses `[[div class="b"]]`.
+                if (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos)
+                    && !(isset($om[2]) && preg_match('/\]\]\[\[\/div$/i', $om[2]) === 1)) {
                     $leadNl = ($opPos > $cursor && $src[$opPos - 1] === "\n") ? "\n" : '';
                     $evStart = ($leadNl !== '') ? $opPos - 1 : $opPos;
                     $evEnd = $opPos + strlen($om[0]);
@@ -301,7 +306,8 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                     );
                     $cursor = $evEnd;
                 } else {
-                    if (preg_match('/\G\[\[div_?\s/i', $src, $_wsCheck, 0, $opPos)) {
+                    if (preg_match('/\G\[\[div_?\s/i', $src, $_wsCheck, 0, $opPos)
+                        && !(isset($om[2]) && preg_match('/\]\]\[\[\/div$/i', $om[2]) === 1)) {
                         $noMoreOpenerEnd = true;
                     }
                     $cursor = $opPos + 5;
