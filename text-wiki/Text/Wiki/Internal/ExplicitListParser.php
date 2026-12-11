@@ -78,7 +78,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         'scored' => $scored, 'attrs' => $this->buildListAttrs($attrStr),
                         'start_tok' => null, 'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false, 'li_depth' => 0,
-                        'li_body_start' => 0, 'li_has_nested_li' => false,
+                        'li_body_start' => 0, 'li_has_nested_li' => false, 'li_leading_nl' => false,
                         'in_span' => ($this->openTokenDepth($out, 'Span') > 0 || $this->openTokenDepth($out, 'Size') > 0),
                         'in_div' => ($this->openTokenDepth($out, 'Div') > 0),
                         'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0),
@@ -173,10 +173,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     $stack[$depth - 1]['li_depth'] = 1;
                     $stack[$depth - 1]['li_body_start'] = strlen($out);
                     $stack[$depth - 1]['li_has_nested_li'] = false;
+                    $stack[$depth - 1]['li_leading_nl'] = false;
                     // REFCORR93 (#2399) + REFCORR155 (#292): strip leading blank lines inside [[li]]
                     // only when [[li]] is immediately followed by \n (preserve `[[li]] \n` as <br />).
                     if ($pos < $srcLen && preg_match('/^\n(?:[ \t]*\n)*/', substr($source, $pos), $lm)) {
                         $pos += strlen($lm[0]);
+                        $stack[$depth - 1]['li_leading_nl'] = true;
                     }
                 }
             } else {
@@ -229,7 +231,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             $chunk = substr($out, $liBodyStart) . $chunk;
                             $out = substr($out, 0, $liBodyStart);
                         }
-                        $chunk = $this->formatLiChunk($chunk, $opener['in_span'], !empty($opener['scored']) && empty($opener['in_container']));
+                        $chunk = $this->formatLiChunk($chunk, $opener['in_span'], !empty($opener['scored']) && empty($opener['in_container']), !empty($opener['li_leading_nl']) || !empty($opener['in_div']) || !empty($opener['in_container']) || !empty($opener['in_span']) || $this->hasTrailingBlankLineAfterListClose($source, $pos));
                     }
                     $chunk = $this->trimBeforeListClose($chunk, $d);
                     if (!empty($opener['scored']) && !$opener['in_li']) {
@@ -335,7 +337,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         $stack[$liFrameIdx]['li_has_nested_li'] = false;
                     }
                     $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1);
-                    $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], !empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container']));
+                    $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], !empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container']), !empty($stack[$liFrameIdx]['li_leading_nl']) || !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || !empty($stack[$liFrameIdx]['in_span']) || $this->hasTrailingBlankLineAfterLiClose($source, $pos));
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
                     // inside the item), emit a real </li> and preserve any newline right after
                     // Div:end so Stage 2 libtidy reproduces the crossed trailing <ul>.
@@ -484,7 +486,19 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         return $formatted;
     }
-    protected function formatLiChunk($chunk, $insideSpan, $scored = false)
+    // REFCORR165 (#338): whether real content follows a blank line after [[/ul]]/[[/ol]] or [[/li]].
+    protected function hasTrailingBlankLineAfterListClose($source, $pos)
+    {
+        return preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', substr($source, $pos)) === 1;
+    }
+    protected function hasTrailingBlankLineAfterLiClose($source, $pos)
+    {
+        $tail = substr($source, $pos);
+        if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', $tail) === 1) { return true; }
+        if (preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*\S/i', $tail) === 1) { return true; }
+        return false;
+    }
+    protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true)
     {
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
         // REFCORR155 (#294): only strip trailing \n after a line-anchored pipe-table row, not inline literal `||...||`.
@@ -493,8 +507,12 @@ class Text_Wiki_Internal_ExplicitListParser
         $segments = $this->splitExplicitItemSegments($chunk);
         if (count($segments) <= 1) { return $chunk; }
         $rebuilt = array_shift($segments);
+        $nonEmpty = array();
         foreach ($segments as $seg) {
-            if (trim($seg) === '') { continue; }
+            if (trim($seg) !== '') { $nonEmpty[] = $seg; }
+        }
+        $lastIdx = count($nonEmpty) - 1;
+        foreach ($nonEmpty as $idx => $seg) {
             if ($this->explicitSegmentStartsWithBlock($seg)) {
                 $d = preg_quote($this->wiki->delim, '/');
                 $inline = preg_match('/^\s*' . $d . '(\d+)' . $d . '/', $seg, $sm)
@@ -505,6 +523,10 @@ class Text_Wiki_Internal_ExplicitListParser
                 continue;
             }
             if ($scored && !$insideSpan) {
+                $rebuilt .= $seg;
+                continue;
+            }
+            if ($idx === $lastIdx && !$wrapLastSeg) {
                 $rebuilt .= $seg;
                 continue;
             }
@@ -769,7 +791,16 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     continue;
                 }
-                if (isset($rest[$nlLen]) && $rest[$nlLen] !== $delim
+                // REFCORR165 (#337): allow inline Raw/Rawold/Span:start/Anchor:start after blank line.
+                $blankNlNextTok = (isset($rest[$nlLen]) && $rest[$nlLen] === $delim)
+                    ? Text_Wiki_Internal_TokenStream::leadingPlaceholderId($afterNl, $delim)
+                    : null;
+                $blankNlInlineTok = ($blankNlNextTok !== null
+                    && isset($this->wiki->tokens[$blankNlNextTok])
+                    && (in_array($this->wiki->tokens[$blankNlNextTok][0], array('Raw', 'Rawold'), true)
+                        || (in_array($this->wiki->tokens[$blankNlNextTok][0], array('Span', 'Anchor'), true)
+                            && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$blankNlNextTok]) === 'start')));
+                if (isset($rest[$nlLen]) && ($rest[$nlLen] !== $delim || $blankNlInlineTok)
                     && substr($rest, $nlLen, 3) !== '[[/' && substr($rest, $nlLen, 2) !== '= '
                     && !(preg_match('/^\[\[table(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i', substr($rest, $nlLen)) === 1
                         && stripos($rest, '[[/table]]', $nlLen) !== false)) {

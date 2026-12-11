@@ -1,0 +1,13 @@
+{"id": "i337-live-witness-ul-blank-raw", "output": "<ul>\n<li>a</li>\n</ul>\n<p><span style=\"white-space: pre-wrap;\">raw</span></p>"}
+{"id": "i337-variation-ul-blank-rawold", "output": "<ul>\n<li>a</li>\n</ul>\n<p><span style=\"white-space: pre-wrap;\">raw</span></p>"}
+{"id": "i337-variation-scored-ul-blank-raw", "output": "<ul>\n<li>a</li>\n</ul>\n<p><span style=\"white-space: pre-wrap;\">raw</span></p>"}
+{"id": "i337-variation-ol-blank-raw", "output": "<ol>\n<li>a</li>\n</ol>\n<p><span style=\"white-space: pre-wrap;\">raw</span></p>"}
+{"id": "i337-variation-ul-blank-span", "output": "<ul>\n<li>a</li>\n</ul>\n<p><span>s</span></p>"}
+{"id": "i337-variation-ul-blank-anchor", "output": "<ul>\n<li>a</li>\n</ul>\n<p><a href=\"#x\">lnk</a></p>"}
+{"id": "i337-control-ul-single-nl-raw", "output": "<ul>\n<li>a</li>\n</ul>\n<span style=\"white-space: pre-wrap;\">raw</span>"}
+{"id": "i338-live-witness-li-bold-blank-beta", "output": "<ul>\n<li><strong>b</strong>\n<p>beta<br /></p>\n</li>\n</ul>\n<br />"}
+{"id": "i338-variation-li-plain-blank-beta", "output": "<ul>\n<li>a\n<p>beta<br /></p>\n</li>\n</ul>\n<br />"}
+{"id": "i338-variation-li-three-segments", "output": "<ul>\n<li>a\n<p>beta</p>\n<p>gamma<br /></p>\n</li>\n</ul>\n<br />"}
+{"id": "i338-variation-li-bold-no-trailing-nl", "output": "<ul>\n<li><strong>b</strong>\n<p>beta</p>\n</li>\n</ul>\n<br />"}
+{"id": "i338-control-li-bold-inside-div", "output": "<div>\n<ul>\n<li><strong>b</strong>\n<p>beta<br /></p>\n</li>\n</ul>\n</div>"}
+{"id": "i338-control-scored-ul-li-blank", "output": "<ul>\n<li><strong>b</strong>beta<br /></li>\n</ul>"}
