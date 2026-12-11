@@ -1,0 +1,15 @@
+{"id": "i269-w44-s6-min-02-opener-trail-space", "output": "<a href=\"#top\"><br />\na<br />\nb</a>"}
+{"id": "i269-opener-trail-tab", "output": "<a href=\"#top\"><br />\na<br />\nb</a>"}
+{"id": "i269-opener-trail-multi-space", "output": "<a href=\"#top\"><br />\na<br />\nb</a>"}
+{"id": "i269-w44-s6-min-07-ws-only-after-blank", "output": "foo <a href=\"#x\"></a>"}
+{"id": "i269-ws-only-tabs-after-blank", "output": "foo <a href=\"#x\"></a>"}
+{"id": "i269-ws-only-after-single-nl", "output": "foo <a href=\"#x\"></a>"}
+{"id": "i270-w44-s6-min-03-multipara-closing", "output": "<p><a href=\"#top\">a</a></p>\n<p><a href=\"#top\">b</a></p>"}
+{"id": "i270-multipara-three-segments", "output": "<p><a href=\"#top\">a</a></p>\n<p><a href=\"#top\">b</a></p>\n<p><a href=\"#top\">c</a></p>"}
+{"id": "i270-i269-combined-opener-space-multipara", "output": "<p><a href=\"#top\"><br />\na</a></p>\n<p><a href=\"#top\">b</a></p>"}
+{"id": "ctrl-i269-opener-bare-nl", "output": "<a href=\"#top\">a<br />\nb</a>"}
+{"id": "ctrl-i269-ws-only-same-line-plain-bold", "output": "<p><strong><a href=\"\"></a>y</strong></p>"}
+{"id": "ctrl-i269-nonempty-scored-lead-space-after-blank", "output": "foo <a href=\"#x\">bar</a>"}
+{"id": "ctrl-i270-scored-anchor-trail-space-before-blank", "output": "<p><a href=\"#sp\">trail-sp</a></p>\n<p>after</p>"}
+{"id": "ctrl-i270-collapsible-multipara-scored-anchor", "output": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"#c\">a</a></p>\n<p><a href=\"#c\">b</a></p>\n</div>\n</div>\n</div>"}
+{"id": "ctrl-i270-plain-anchor-multipara", "output": "<p><a href=\"#top\"><br />\na</a></p>\n<p><a href=\"#top\">b<br /></a></p>"}

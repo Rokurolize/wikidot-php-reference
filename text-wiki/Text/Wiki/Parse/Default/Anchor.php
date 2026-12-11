@@ -348,6 +348,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 }
             }
 
+            $scoredJoinedPrev = false;
             if ($scored) {
                 // If preceded by non-newline content across 1-2 newlines, join onto previous line,
                 // EXCEPT do not pull a scored [[a_]] onto a preceding heading, horizontal rule (----),
@@ -364,10 +365,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 }
                 if (!$prevIsBlock && !$prevIsBlankSplitAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
+                    $scoredJoinedPrev = true;
                 }
-                // Strip a single leading and trailing newline inside the scored anchor body.
-                if (substr($body, 0, 1) === "\n") {
-                    $body = substr($body, 1);
+                // Strip a single leading ([ \t]*\n, REFCORR147 #269) and trailing newline
+                // inside the scored anchor body.
+                if (preg_match('/^[ \t]*\n/', $body, $lm)) {
+                    $body = substr($body, strlen($lm[0]));
                     $bodyStartIsSourceLineStart = true;
                 }
                 if (substr($body, -1) === "\n") {
@@ -413,7 +416,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $prefix = '';
-            if ($leadSpace) {
+            // REFCORR147 (#269): do not hoist a spurious leading space from a
+            // whitespace-only scored [[a_]] after it joined onto a preceding line.
+            if ($leadSpace && !($scoredJoinedPrev && $body === '')) {
                 $prevChar = ($out !== '') ? substr($out, -1) : '';
                 if ($prevChar !== '' && $prevChar !== "\n" && $prevChar !== ' ' && $prevChar !== "\t") {
                     $prefix = ' ';
