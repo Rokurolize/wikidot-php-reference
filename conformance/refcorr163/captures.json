@@ -1,0 +1,99 @@
+{
+  "provenance": {
+    "round": "REFCORR163",
+    "mission": "Wave 53 Slot 1 — live-parity fixes in ExplicitListParser.php closing final open issues #317, #318, and #320",
+    "base_commit": "eee1a65040",
+    "saved_source_matches": true,
+    "live_access_in_this_round": true,
+    "live_probe_slugs": [
+      "w53-s1-318-ol",
+      "w53-s1-318-ul-scored",
+      "w53-s1-320-ol-sp",
+      "w53-s1-320-real-li"
+    ],
+    "offline_mode": true
+  },
+  "cases": {
+    "i318-live-witness-footnote-ul-trailing-br": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#318",
+      "source": "a[[footnote]]\n[[ul]]\n[[li]]fi[[/li]]\n[[/ul]]\n[[/footnote]]",
+      "source_sha256": "de4d9937fd7c90079b78517c42bacbdff47694e86f490cb3c9f291fdee134c13",
+      "expected_html": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>fi</li>\n</ul>\n<br /></div>\n</div>",
+      "expected_html_sha256": "3e8a17732a6bbf65e084462b9910abb3b3e23d9095c735f6ecc5b472a4a243b3",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w51-s2-min-03"
+    },
+    "i318-variation-footnote-ol-trailing-br": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#318",
+      "source": "a[[footnote]]\n[[ol]]\n[[li]]fi[[/li]]\n[[/ol]]\n[[/footnote]]",
+      "source_sha256": "5514d8a7e48dd4c201d2c1007e7e3b1e5d565899a2b0736ef1c79760e3292984",
+      "expected_html": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ol>\n<li>fi</li>\n</ol>\n<br /></div>\n</div>",
+      "expected_html_sha256": "dd26faff44b10b78a8756fb75e8b1cb27799b6441231ac1df0bd6c484220a8a7",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s1-318-ol"
+    },
+    "i318-control-footnote-ul-scored-no-br": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#318",
+      "source": "a[[footnote]]\n[[ul_]]\n[[li]]fi[[/li]]\n[[/ul]]\n[[/footnote]]",
+      "source_sha256": "8fd7b0ed93f40874121c2ed9e028e37386b4c70dff685aabce6955434f3a2abe",
+      "expected_html": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>fi</li>\n</ul>\n</div>\n</div>",
+      "expected_html_sha256": "682e8c10ff7288597386f11a7bbccd1cf77c08a93ffeb3ad955ffe3ceec47e4b",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s1-318-ul-scored"
+    },
+    "i320-live-witness-ul-li_-closeli-blank-li_": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#320",
+      "source": "[[ul]]\n[[li_ class=\"i\"]]a\n[[/li]]\n\n[[li_ class=\"i\"]]b\n[[/li]]\n[[/ul]]",
+      "source_sha256": "a06b53b3a90952172033f927e41651bc1ad9dbf71c21aca649c47c2c3e7ae25f",
+      "expected_html": "<ul>\n<li style=\"list-style: none\">[[li_ class=&quot;i&quot;]]a<br />\n[[/li]][[li_ class=&quot;i&quot;]]b<br />\n[[/li]]</li>\n</ul>\n<br />",
+      "expected_html_sha256": "d599a8d381a70edb272ea5fdfeec366edb23e7454232d0ad819410a1ec76b7ac",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w51-s2-min-06"
+    },
+    "i320-variation-ol-li_-closeli-spaces-blank-li_": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#320",
+      "source": "[[ol]]\n[[li_ class=\"i\"]]a\n[[/li]]  \n\n[[li_ class=\"i\"]]b\n[[/li]]\n[[/ol]]",
+      "source_sha256": "d6933284c09c369bbde4fad1bbe0859709259850268373e03fab8c0762e6cc4b",
+      "expected_html": "<ol>\n<li style=\"list-style: none\">[[li_ class=&quot;i&quot;]]a<br />\n[[/li]][[li_ class=&quot;i&quot;]]b<br />\n[[/li]]</li>\n</ol>\n<br />",
+      "expected_html_sha256": "81bc177ce8eb920ed474fd7012d1d6b6c85e9f7c96c685693e10ec0f678bc8ee",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s1-320-ol-sp"
+    },
+    "i320-control-ul-li_-closeli-blank-real-li": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#320",
+      "source": "[[ul]]\n[[li_ class=\"i\"]]a\n[[/li]]\n\n[[li]]b[[/li]]\n[[/ul]]",
+      "source_sha256": "579eae63f85437f15ad2fd6c96145862a8c5b9bacd443f0cfe4b89a4fd7604c1",
+      "expected_html": "<ul>\n<li style=\"list-style: none\">[[li_ class=&quot;i&quot;]]a<br />\n[[/li]]</li>\n<li>b</li>\n</ul>\n<br />",
+      "expected_html_sha256": "fc744dfc12df607895a53d4ddfb93800c8a1eae298a4b41d496745e3b67e513c",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s1-320-real-li"
+    },
+    "i320-control-table-cell-spaces-row": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#320",
+      "source": "[[table]]\n[[row]]\n[[cell]]a\n\nb\n[[/cell]]  [[/row]]\n[[row]]\n[[hcell_]]c[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "d20c07dd351427cf5bb24d2dcd59a1327c8b1951705690334c362d7becf104fa",
+      "expected_html": "[[row]]<br />\n[[hcell_]]c[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<p>a</p>\n<p>b</p>\n</td>\n</tr>\n</table>",
+      "expected_html_sha256": "df79c3a2b2841d2e5d84c12931bb41f88d1f767e1b9be5f75ef9b862df3fb94f",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w51-s2-min-07"
+    },
+    "i317-control-footnoteblock-trailing-spaces-eof": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#317",
+      "source": "a[[footnote]]fn[[/footnote]]\n\n[[footnoteblock title=\"Notes\"]]  ",
+      "source_sha256": "d9415e176e71a1de286a9c040162aa50060f8a7eba41688ef756389d439b01c6",
+      "expected_html": "<p>a<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Notes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>",
+      "expected_html_sha256": "5daab54964b8b67deeec84511090307e0e6a40b615050871536c6ffe01f81342",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w51-s2-min-01"
+    },
+    "i317-control-footnoteblock-space-ul_-space-li_": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#317",
+      "source": "[[footnoteblock]] \n[[ul_]] \n[[li_]]\nx\n[[/li]]\n[[/ul]]\n[[footnoteblock]]",
+      "source_sha256": "d52bd4572a7a6c9d254248d6b7e528a56cfaae9fe8ef5f1b6d07c1c5aecf4843",
+      "expected_html": "<ul>\n<li style=\"list-style: none\">[[li_]]<br />\nx<br />\n[[/li]]</li>\n</ul>\n[[footnoteblock]]",
+      "expected_html_sha256": "60fa359e9ba7516a48e6011710b55bea79be15a22f9a8fca524cfe41439af525",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w51-s2-min-02"
+    }
+  }
+}

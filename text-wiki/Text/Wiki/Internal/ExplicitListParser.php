@@ -134,7 +134,10 @@ class Text_Wiki_Internal_ExplicitListParser
                         $preOut = substr($out, $top['start_out']);
                         $hasNestedList = Text_Wiki_Internal_TokenStream::anyToken(
                             $preOut, $this->wiki->tokens,
-                            function ($tk) { return $tk[0] === $this->rule; },
+                            function ($tk) {
+                                return $tk[0] === $this->rule
+                                    && Text_Wiki_Internal_TokenTraits::tokenType($tk) !== 'explicit_empty';
+                            },
                             $delim
                         );
                         if (!$hasNestedList) {
@@ -308,11 +311,14 @@ class Text_Wiki_Internal_ExplicitListParser
                             $chunk = $this->neutralizeScoredLoosePipes($chunk);
                         }
                         $out .= $chunk . $m[0][0];
-                        // REFCORR157 (#304, #312) + REFCORR161 (#323): literal [[/li]] inside an open
-                        // list followed by optional horizontal space and blank line(s) consumes them
-                        // so neither a spurious <br /> nor a <p> wrapper is emitted.
+                        // REFCORR157 (#304, #312) + REFCORR161 (#323) + REFCORR163 (#320): literal
+                        // [[/li]] inside an open list followed by optional horizontal space and blank
+                        // line(s) consumes them so neither a spurious <br /> nor a <p> wrapper is
+                        // emitted, while emitting a zero-width boundary token so downstream Url does
+                        // not fuse `[[/li]]` with a following `[[li_ ...]]` into a `[url text]` link.
                         if ($depth > 0 && $pos < $srcLen && preg_match('/^[ \t]*\n[ \t]*\n(?:[ \t]*\n)*/', substr($source, $pos), $nlm)) {
                             $pos += strlen($nlm[0]);
+                            $out .= $this->addListTok('explicit_empty');
                         }
                         continue;
                     }
@@ -699,13 +705,15 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
                 continue;
             }
-            // Before Blockquote end(s) (REFCORR85/95; REFCORR135 #237) or Heading/Horiz/Blockquote/Footnoteblock start (REFCORR93 / REFCORR123 #178.3 / REFCORR157 #313)
+            // Before Blockquote end(s) (REFCORR85/95; REFCORR135 #237), Heading/Horiz/Blockquote/Footnoteblock start (REFCORR93 / REFCORR123 #178.3 / REFCORR157 #313), or Footnoteitem end (REFCORR163 #318)
             if (!$scored && ($this->isOnlyBlockquoteEnds($rest, $delim, $d)
                 || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $rest, $hm)
                     && isset($this->wiki->tokens[(int)$hm[2]])
                     && (in_array($this->wiki->tokens[(int)$hm[2]][0], array('Heading', 'Horiz'), true)
                         || (in_array($this->wiki->tokens[(int)$hm[2]][0], array('Blockquote', 'Footnoteblock'), true)
-                            && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$hm[2]]) === 'start'))))) {
+                            && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$hm[2]]) === 'start')
+                        || ($this->wiki->tokens[(int)$hm[2]][0] === 'Footnoteitem'
+                            && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$hm[2]]) === 'end'))))) {
                 $source = substr($source, 0, $afterEnd) . $this->wiki->addToken('Newline', array()) . $rest;
                 continue;
             }
