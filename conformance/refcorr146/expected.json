@@ -1,0 +1,14 @@
+{
+  "i268-scored-span-opener-trail-space-witness": "<span class=\"sp\">a<br />\nb</span>",
+  "i268-scored-span-opener-trail-tab-and-spaces": "<span class=\"sp\">a<br />\nb</span>",
+  "i268-scored-span-opener-trail-space-unattributed": "<span>a<br />\nb</span>",
+  "i268-scored-span-prev-line-trail-space-witness": "foo <span class=\"sc\">bar</span>",
+  "i268-scored-span-prev-line-trail-space-with-indent": "foo <span class=\"sc\">bar</span>",
+  "i268-scored-span-prev-line-trail-space-and-opener-space": "foo <span class=\"sp\">a<br />\nb</span>",
+  "i268-ctrl-scored-span-opener-no-space": "<span class=\"sp\">a<br />\nb</span>",
+  "i268-ctrl-scored-span-prev-line-no-space": "foo<span class=\"sc\">bar</span>",
+  "i268-ctrl-scored-span-prev-line-indent-only": "foo<span class=\"sc\">bar</span>",
+  "i268-ctrl-scored-span-inline-space": "foo <span class=\"sc\">bar</span>",
+  "i268-ctrl-scored-span-body-leading-space-same-line": "x <span class=\"sp\">a<br />\nb</span>",
+  "i268-ctrl-scored-span-ws-only-body": "<p>a b</p>"
+}

@@ -307,7 +307,15 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         $bodyRaw = $matches[3][0];
         $trailRaw = $matches[4][0];
 
-        $lead = $this->earlyRunHasBreak($leadRaw) ? '' : $leadRaw;
+        // REFCORR146 (#268): preserve trailing horizontal whitespace from the
+        // preceding line before the collapsed line break, while still
+        // discarding the break and any indentation on the [[span_]] line.
+        if ($this->earlyRunHasBreak($leadRaw)) {
+            $firstBreak = strcspn($leadRaw, "\r\n");
+            $lead = ($firstBreak > 0) ? substr($leadRaw, 0, $firstBreak) : '';
+        } else {
+            $lead = $leadRaw;
+        }
         // REFCORR97 (U1 p01a/b/c, p10): when horizontal whitespace follows
         // `[[/span]]` before the line break, live preserves the line break
         // (and paragraph/list terminator) rather than collapsing it.
@@ -352,7 +360,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         $trail = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeadingOrHoriz
             && $this->earlyRunHasBreak($trailRaw))
             ? '' : $trailRaw;
-        $inner = trim($bodyRaw, "\r\n");
+        // REFCORR146 (#268): strip trailing horizontal whitespace between the
+        // scored opener and its immediate line break so `[[span_ ...]] \n...`
+        // does not leave a leading newline that Newline renders as `<br />`.
+        $inner = trim(preg_replace('/\A[ \t]*(?=\r|\n)/', '', $bodyRaw), "\r\n");
         $span = $this->process(array(
             $full,
             $attrRaw,
