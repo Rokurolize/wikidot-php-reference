@@ -1,0 +1,14 @@
+{"id": "i292-live-witness-ol_-li-space-nl-em", "output": "<ol>\n<li><br />\n<em>x</em></li>\n</ol>"}
+{"id": "i292-ul-li-space-nl-em", "output": "<ul>\n<li><br />\n<em>x</em></li>\n</ul>\n<br />"}
+{"id": "i293-live-witness-crossed-note-ul_-li_-raw-tail", "output": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]y[[/li]]</li>\n</ul>\n</div>\n<span style=\"white-space: pre-wrap;\">alpha</span>"}
+{"id": "i293-crossed-note-ol_-li_-raw-tail", "output": "<div class=\"wiki-note\">\n<ol>\n<li style=\"list-style: none\">[[li_]]y[[/li]]</li>\n</ol>\n</div>\n<ul>\n<li style=\"list-style: none\"><span style=\"white-space: pre-wrap;\">alpha</span>"}
+{"id": "i294-live-witness-ol-li-scored-a-literal-pipes", "output": "<ol>\n<li><a href=\"#x\">theta</a>||a||b||<br /></li>\n</ol>\n<br />"}
+{"id": "i294-ul-li-scored-a-literal-pipes", "output": "<ul>\n<li><a href=\"#x\">theta</a>||a||b||<br /></li>\n</ul>\n<br />"}
+{"id": "i295-live-witness-rejected-table-spaces-blank-ul_", "output": "[[table]]<br />\n[[row]][[cell]]lead[[/row]]<br />\n[[/table]]\n<ul>\n<li>x</li>\n</ul>"}
+{"id": "i295-rejected-table-spaces-blank-ol_", "output": "[[table]]<br />\n[[row]][[cell]]lead[[/row]]<br />\n[[/table]]\n<ol>\n<li>x</li>\n</ol>"}
+{"id": "ctrl-i292-ol_-li-direct-nl-em", "output": "<ol>\n<li><em>x</em></li>\n</ol>"}
+{"id": "ctrl-i292-li-leading-blank-lines", "output": "<div>\n<ul>\n<li>x</li>\n</ul>\n</div>"}
+{"id": "ctrl-i293-crossed-note-ul_-plain-tail", "output": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]y[[/li]]</li>\n</ul>\n</div>\nalpha"}
+{"id": "ctrl-i294-ol-li-real-pipe-table", "output": "<ol>\n<li>||a||b||</li>\n</ol>\n<br />"}
+{"id": "ctrl-i295-rejected-table-blank-unscored-ul", "output": "<p>[[table]]<br />\n[[row]][[cell]]lead[[/row]]<br />\n[[/table]]</p>\n<ul>\n<li>x</li>\n</ul>\n<br />"}
+{"id": "ctrl-i295-valid-table-cell-scored-ul_", "output": "<table>\n<tr>\n<td>lead<br />\n<ul>\n<li>x</li>\n</ul>\n</td>\n</tr>\n</table>"}
