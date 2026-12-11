@@ -66,10 +66,15 @@ CASES = [
         '|| A || [[div_ class="x"]]\nB\n[[/div]] ||',
         '<table class="wiki-content-table">\n<tr>\n<td>A</td>\n<td>\n<div class="x">B</div>\n</td>\n</tr>\n</table>',
     ),
+    # SUPERSEDED by REFCORR156 (#308): live saved-page verification
+    # (w50-s2-09 on sandbox-for-codex.wikidot.com) disproved this unverified
+    # control's trailing `\n</div>`; scored [[div_]] ending on a `||` simple
+    # table row drops its closing </div> on live Wikidot.
+    #   prior refcorr99 pin: '<div class="d1">||A||<br />\n<table class="wiki-content-table">\n<tr>\n<td>B</td>\n</tr>\n</table>\n</div>'
     (
         "2625_ctrl_divscore_table",
         '[[div_ class="d1"]]\n||A||\n||B||\n[[/div]]',
-        '<div class="d1">||A||<br />\n<table class="wiki-content-table">\n<tr>\n<td>B</td>\n</tr>\n</table>\n</div>',
+        '<div class="d1">||A||<br />\n<table class="wiki-content-table">\n<tr>\n<td>B</td>\n</tr>\n</table>',
     ),
 ]
 

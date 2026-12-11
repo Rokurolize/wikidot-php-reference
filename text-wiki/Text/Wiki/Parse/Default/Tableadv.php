@@ -100,8 +100,16 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $leadingRows = substr($body, 0, $rows[0][0][1]);
         $leadingRows = preg_replace('~\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\]~si', '', $leadingRows);
+        $hasLeadingBacktrack = false;
         if (trim($leadingRows) !== '') {
-            return $matches[0];
+            // REFCORR156 (#302): like REFCORR148 (#271), an attributed table
+            // opener ($head !== '') can backtrack across `]]` through leading
+            // non-matching row blocks (e.g. `[[row_]]...[[/row]]`) when the
+            // skipped prefix terminates in `]]`.
+            if ($head === '' || substr(rtrim($leadingRows), -2) !== ']]') {
+                return $matches[0];
+            }
+            $hasLeadingBacktrack = true;
         }
 
         $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
@@ -157,8 +165,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $lastInvalidRow = $rowIdx;
             }
         }
-        if ($lastInvalidRow >= 0) {
-            $startRowIdx = $lastInvalidRow + 1;
+        if ($lastInvalidRow >= 0 || $hasLeadingBacktrack) {
+            $startRowIdx = ($lastInvalidRow >= 0) ? ($lastInvalidRow + 1) : 0;
             if ($head === '' || $startRowIdx >= count($rows)) {
                 return $matches[0];
             }
@@ -254,12 +262,27 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $gap = substr($body, $rowCursor);
         if (trim($gap) !== '') {
-            // REFCORR153 (#289): when trailing non-row content after the final
-            // valid [[row]]...[[/row]] still ends with [[/row]] (e.g. a scored
-            // [[row_]]...[[/row]] block), live's outer [[table]]...[[/row]]\s*[[/table]]
-            // grammar still accepts the table and lets Stage 2 Tidy foster-parent
-            // the trailing raw text before <table>.
-            if (preg_match('~^\s*\[\[row[^\s\]][^\]]*\]\].*\[\[/row\]\]\s*$~si', $gap) === 1) {
+            // REFCORR153 (#289) + REFCORR156 (#301): when trailing non-row
+            // content after the final valid [[row]]...[[/row]] consists of one
+            // or more invalid-head row blocks (e.g. scored [[row_]]...[[/row]])
+            // whose inner bodies each satisfy isValidRowBody(), live's outer
+            // table grammar still accepts the table and lets Stage 2 Tidy
+            // foster-parent the trailing raw text before <table>. If any
+            // trailing [[row_]] block has an invalid or unclosed cell body
+            // (#301), reject the whole table.
+            $trailingRowRe = '~\[\[row[^\s\]][^\]]*\]\](.*?)\[\[/row\]\]~si';
+            preg_match_all($trailingRowRe, $gap, $trailingRows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            $validTrailingRows = (count($trailingRows) > 0);
+            $trCursor = 0;
+            foreach ($trailingRows as $tr) {
+                if (trim(substr($gap, $trCursor, $tr[0][1] - $trCursor)) !== ''
+                    || !$this->isValidRowBody($tr[1][0], $cellRe)) {
+                    $validTrailingRows = false;
+                    break;
+                }
+                $trCursor = $tr[0][1] + strlen($tr[0][0]);
+            }
+            if ($validTrailingRows && trim(substr($gap, $trCursor)) === '') {
                 $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
                 if (trim($gap) !== '') {
                     $rowsOut .= $gap;

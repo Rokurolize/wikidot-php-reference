@@ -233,7 +233,13 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                         $inlineTableCell = true;
                     }
                 }
-                $body = rtrim($body, "\r\n") . ($inlineTableCell ? '' : "\n");
+                // REFCORR156 (#308): a scored [[div_]] whose final line before
+                // [[/div]] is a `||` simple table row does not emit a trailing
+                // newline before the Div end token on live Wikidot, so Table.php
+                // consumes the end token in the trailing cell and leaves <div>
+                // unclosed.
+                $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\r?\n$/', $body) === 1);
+                $body = rtrim($body, "\r\n") . (($inlineTableCell || $endsWithPipeRow) ? '' : "\n");
             }
             return $matches[1] . $matches[1] . $start . $body . $end;
         }
