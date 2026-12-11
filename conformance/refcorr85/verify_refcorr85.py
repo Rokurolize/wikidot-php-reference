@@ -162,6 +162,15 @@ def main():
     SUPERSEDED_REFCORR128 = {
         '1900-empty-toc-headings': '\n<h1 id="toc1"></h1>\n\n<h1 id="toc2"></h1>\n\n<h1 id="toc3"></h1>\n\n<h1 id="toc4"></h1>',
     }
+    # REFCORR134 addendum: Rokurolize/wikidot-php-reference#236 proves on live
+    # Wikidot (`w41-s6-38`..`w41-s6-41`, `w41-s6-28`) that a [[footnote]]
+    # swallowed inside suppressed `[[$ ... $]]` keeps its already-emitted
+    # `<div class="footnotes-footer">` entry (Footnote/Footnoteblock run before
+    # Mathinline), restoring 1966-fn-01-footnote-in-math back to refcorr85's
+    # original expected.json. Keep historical snapshot-108 files untouched.
+    SUPERSEDED_REFCORR134 = {
+        '1966-fn-01-footnote-in-math': '<p><span class="math-inline">$$</span></p>\n\n<div class="footnotes-footer"><div class="title">Footnotes</div><div class="footnote-footer" id="footnote-1"><a href="javascript:;" onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-1\')">1</a>. fn</div></div>',
+    }
     SUPERSEDED = {
         **SUPERSEDED_REFCORR87,
         **SUPERSEDED_REFCORR88,
@@ -169,6 +178,7 @@ def main():
         **SUPERSEDED_REFCORR94,
         **SUPERSEDED_REFCORR96,
         **SUPERSEDED_REFCORR128,
+        **SUPERSEDED_REFCORR134,
     }
     SUPERSEDED = purify_stage2_map(ROOT, SUPERSEDED)
     byte_fail = [cid for cid, want in expected.items()
