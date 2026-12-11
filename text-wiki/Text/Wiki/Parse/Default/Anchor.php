@@ -417,8 +417,25 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $blockLedBare = preg_match('/\[\[\/(?:div|divalign|=|>|collapsible)\]\]\n$/i', $out) === 1;
-            if (!$scored && !$blockLedBare && strpos($body, "\n\n") !== false && strpos($body, '[[') === false
-                && preg_match('/^\s*\|\|/m', $body) !== 1) {
+            $hasMathBlock = false;
+            if (strpos($body, $this->wiki->delim) !== false) {
+                $delimQ = preg_quote($this->wiki->delim, '/');
+                if (preg_match_all('/' . $delimQ . '([0-9]+)' . $delimQ . '/', $body, $btms)) {
+                    foreach ($btms[1] as $btid) {
+                        $btok = isset($this->wiki->tokens[(int)$btid]) ? $this->wiki->tokens[(int)$btid] : null;
+                        if ($btok !== null && $btok[0] === 'Math') {
+                            $hasMathBlock = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            // REFCORR123 (#185, #186): do not pre-split [[a]] at blank lines when
+            // the body holds native list items or a [[math]] block token; let
+            // Stage 2 libtidy redistribute <a> cleanly across blocks.
+            if (!$scored && !$blockLedBare && !$hasMathBlock && strpos($body, "\n\n") !== false && strpos($body, '[[') === false
+                && preg_match('/^\s*\|\|/m', $body) !== 1
+                && preg_match('/^[ \t]*[*#][ \t]/m', $body) !== 1) {
                 // Paragraph split inside plain [[a ...]]...[[/a]]: wrap each paragraph run.
                 $parts = preg_split('/(\n{2,})/', $body, -1, PREG_SPLIT_DELIM_CAPTURE);
                 $rebuilt = '';

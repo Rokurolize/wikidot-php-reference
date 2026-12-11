@@ -48,12 +48,15 @@ CASES = {
 EXPECTED = {
     "stream-inner-li": "<ul>\n<li>a[[li]]b</li>\n</ul>\n<br />",
     "upperalone-no-item": "<p>[[UL]]A</p>",
-    "upperli-eof-trailing-br": "<ul>\n<li>a<br />",
-    # s129 emits `[[UL]]A<ul>`; slim stage-1 source is identical up to the
-    # inner list token, but the Paragraph rule inserts one "\n" between the
-    # loose literal text and the block (same whitespace class as #155).
-    "absorbed-upper-shield": '[[UL]]A\n<ul>\n<li style="list-style: none">B</li>\n</ul>\n<br />',
-    "shielded-lower": "[[ul]]AB<br />",
+    # SUPERSEDED by REFCORR123 (#176): live saved-page verification
+    # (w34-s4-a5, w34-s4-a2, w34-s4-a4 on sandbox-for-codex.wikidot.com)
+    # disproved these three s129-only offline pins:
+    #   prior s129 upperli-eof-trailing-br: "<ul>\n<li>a<br />"
+    #   prior s129 absorbed-upper-shield: '[[UL]]A\n<ul>\n<li style="list-style: none">B</li>\n</ul>\n<br />'
+    #   prior s129 shielded-lower: "[[ul]]AB<br />"
+    "upperli-eof-trailing-br": "<p>[[UL]][[li]]a[[/li]]</p>",
+    "absorbed-upper-shield": "A[[ul]]B<br />",
+    "shielded-lower": '<ul>\n<li style="list-style: none">A[[UL]]B</li>\n</ul>\n<br />',
     "ctrl-two-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<br />",
     "ctrl-upper-live": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER",
     "ctrl-uc-absorbed": "<ul>\n<li>a<br />",

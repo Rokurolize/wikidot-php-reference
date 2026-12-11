@@ -1,0 +1,35 @@
+{"id": "i176-absorbed-upper-shield", "output": "A[[ul]]B<br />"}
+{"id": "i176-lower-outer-upper-inner", "output": "<ul>\n<li style=\"list-style: none\">A[[UL]]B</li>\n</ul>\n<br />"}
+{"id": "i176-unclosed-upper-li-closed", "output": "<p>[[UL]][[li]]a[[/li]]</p>"}
+{"id": "i176-unclosed-upper-li-open", "output": "<p>[[UL]][[li]]a</p>"}
+{"id": "i176-unclosed-upper-in-collapsible", "output": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[UL]][[li]]a[[/li]]</p>\n</div>\n</div>\n</div>"}
+{"id": "i176-nested-double-ul-single-close", "output": "<ul>\n<li style=\"list-style: none\">[[ul]]</li>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "i176-crossed-nested-ul-ol", "output": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li style=\"list-style: none\">A</li>\n</ol>\n</li>\n</ul>\n<br />"}
+{"id": "i177-inner-li-two-closers", "output": "<ul>\n<li>A[[li]]B[[/li]]C</li>\n</ul>\n<br />"}
+{"id": "i177-inner-li-after-newline", "output": "<ul>\n<li>A<br />\n[[li]]B</li>\n</ul>\n<br />"}
+{"id": "i177-unclosed-li-single", "output": "<ul>\n<li style=\"list-style: none\">[[li]]a</li>\n</ul>\n<br />"}
+{"id": "i177-unclosed-li-double", "output": "<ul>\n<li style=\"list-style: none\">[[li]]A[[li]]B</li>\n</ul>\n<br />"}
+{"id": "i177-unclosed-li-in-span", "output": "<ul>\n<li style=\"list-style: none\"><span>[[li]]a<br />\nb</span></li>\n</ul>"}
+{"id": "i177-scored-li-literal", "output": "<ul>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ul>\n<br />"}
+{"id": "i177-empty-ul-br", "output": "<br />"}
+{"id": "i178-native-star-wrapping-ul", "output": "<ul>\n<li>a</li>\n</ul>"}
+{"id": "i178-blockquote-li-inside-ul", "output": "<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<ul>\n<li>a</li>\n</ul>\n</blockquote>\n</li>\n</ul>\n<br />"}
+{"id": "i178-ul-before-blockquote", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\n<blockquote>\n<p>quoted</p>\n</blockquote>"}
+{"id": "i178-div-wrapping-two-li-in-ul", "output": "<ul>\n<li style=\"list-style: none\">[[div]]</li>\n<li>a</li>\n<li>b[[/div]]</li>\n</ul>\n<br />"}
+{"id": "i178-crossed-div-ul-trailing-br", "output": "<p>[[div]]</p>\n<ul>\n<li>a[[/div]]</li>\n</ul>\n<br />"}
+{"id": "i178-crossed-ul-collapsible-li", "output": "<ul>\n<li style=\"list-style: none; display: inline\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[li]]a</p>\n</div>\n</div>\n</div>\n</li>\n</ul>\n[[/li]]"}
+{"id": "i178-leading-text-before-ul", "output": "<p>lead</p>\n<ul>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "i179-extra-close-cell", "output": "[[/cell]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>"}
+{"id": "i179-extra-close-hcell", "output": "[[/hcell]]\n<table>\n<tr>\n<th>H</th>\n</tr>\n</table>"}
+{"id": "i179-nested-cell", "output": "[[/cell]]\n<table>\n<tr>\n<td>A[[cell]]B</td>\n</tr>\n</table>"}
+{"id": "i180-divalign-in-scored-div", "output": "<div>a<br />\n[[=]]<br />\nm<br />\n[[/=]]</div>"}
+{"id": "i181-anchor-wrapping-ul", "output": "<p><a href=\"/x\"></a></p>\n<ul>\n<li>u</li>\n</ul>"}
+{"id": "i182-size-wrapping-div", "output": "<div>\n<p><span style=\"font-size:50%;\">d</span></p>\n</div>"}
+{"id": "i183-embed-iframe-open-attr", "output": "<p><iframe src=\"http://e.com\" open=\"\"></iframe></p>"}
+{"id": "i184-nested-empty-attributed-div", "output": "<div class=\"a\">\n<div class=\"b\"></div>\n</div>"}
+{"id": "i185-anchor-wrapping-p-and-list", "output": "<p><a href=\"http://example.com\">intro</a></p>\n<ul>\n<li><a href=\"http://example.com\">one</a></li>\n<li><a href=\"http://example.com\">two</a></li>\n</ul>\n<p><a href=\"http://example.com\">outro</a></p>"}
+{"id": "i186-anchor-wrapping-math", "output": "<p><a href=\"http://example.com\"></a></p>\n<a href=\"http://example.com\"><span class=\"equation-number\">(1)</span></a>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} x^2 \\end{equation}</div>"}
+{"id": "i187-size-wrapping-native-table", "output": "<span style=\"font-size:120%;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "ctrl-ul-ol-mismatched-closer", "output": "<ul>\n<li style=\"list-style: none\">A</li>\n</ul>\n<br />"}
+{"id": "ctrl-tableadv-stray-text-rejects", "output": "<p>[[table]][[row]][[cell]]a[[/cell]]stray[[/row]][[/table]]</p>"}
+{"id": "ctrl-divalign-in-plain-div", "output": "<div>\n<p>a<br /></p>\n<div style=\"text-align: center;\">\n<p>m</p>\n</div>\n</div>"}

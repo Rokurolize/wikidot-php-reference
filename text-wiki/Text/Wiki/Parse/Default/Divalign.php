@@ -155,7 +155,31 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
             && substr_compare($src, $closer, $pos, $clen) === 0) {
             $after = $pos + $clen;
             if ($after === strlen($src) || $src[$after] === "\n") {
-                return $memo[$sk] = array($pos, $after);
+                // REFCORR123 (#180): scored [[div_]] retains a synthetic trailing
+                // newline before its Div end token; on live Wikidot [[/=]] before
+                // [[/div]] is not line-terminated and stays literal.
+                $beforeScoredDivEnd = false;
+                if ($after < strlen($src) && $src[$after] === "\n") {
+                    $delim = $this->wiki->delim;
+                    $dPos = $after + 1;
+                    if ($dPos < strlen($src) && $src[$dPos] === $delim) {
+                        $dEnd = strpos($src, $delim, $dPos + 1);
+                        if ($dEnd !== false) {
+                            $tid = substr($src, $dPos + 1, $dEnd - $dPos - 1);
+                            if (ctype_digit($tid) && isset($this->wiki->tokens[(int)$tid])) {
+                                $tok = $this->wiki->tokens[(int)$tid];
+                                if ($tok[0] === 'Div'
+                                    && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
+                                    && !empty($tok[1]['scored'])) {
+                                    $beforeScoredDivEnd = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!$beforeScoredDivEnd) {
+                    return $memo[$sk] = array($pos, $after);
+                }
             }
         }
         if ($pos === 0 || $src[$pos - 1] === "\n") {
