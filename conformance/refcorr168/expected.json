@@ -1,0 +1,17 @@
+{
+  "i343-live-witness-ul_-code-li_-nested-ol": "<ul>\n<li>a\n<div class=\"code\">\n<pre><code>x</code></pre></div>\nb[[li_]]c<br />\n<ol>\n<li>d</li>\n</ol>\n[[/li]]</li>\n</ul>",
+  "i345-live-witness-ol_-li_-multiline-raw-pipe-table": "<ol>\n<li>a[[li_]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n</tr>\n</table>\nz&gt;@ ||<br />\n[[/li]]</li>\n</ol>",
+  "i346-live-witness-ul-close-collapsible": "<ul>\n<li>a</li>\n</ul>\n<br />\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;M</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>b</p>\n</div>\n</div>\n</div>",
+  "i349-live-witness-ul-li-blank-li_-blank": "<ul>\n<li><strong>bold</strong>\n<p><em>italic</em>[[li_]]x</p>\ny[[/li]]</li>\n</ul>\n<br />",
+  "i354-live-witness-midline-ol-before-ol": "x\n<ol>\n<li style=\"list-style: none\">y<br />\n[[ol]]</li>\n<li>a</li>\n</ol>\n<br />",
+  "i355-live-witness-outer-li-midline-nested-ol": "<ul>\n<li>x\n<ol>\n<li style=\"list-style: none\">y<br />\n[[ol]]</li>\n<li>a</li>\n</ol>\n</li>\n</ul>\n<br />",
+  "i356-live-witness-li-blockquote-literal-li": "<ul>\n<li>\n<blockquote>\n<p>a [[li]] b</p>\n</blockquote>\n[[/li]]<br />\n[[li]]c</li>\n</ul>\n<br />",
+  "i345-variation-ul_-li_-multiline-raw-pipe-table": "<ul>\n<li>a[[li_]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n</tr>\n</table>\nz&gt;@ ||<br />\n[[/li]]</li>\n</ul>",
+  "i345-variation-ol_-li_-clean-pipe-table-closeli": "<ol>\n<li>a[[li_]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n[[/li]]</li>\n</ol>",
+  "i345-variation-ul_-li_-clean-pipe-table-tail-closeli": "<ul>\n<li>a[[li_]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\nz<br />\n[[/li]]</li>\n</ul>",
+  "i354-variation-midline-ol-simple": "x\n<ol>\n<li>a</li>\n</ol>\n<br />",
+  "ctrl-i346-ul-blank-line-collapsible": "<ul>\n<li>a</li>\n</ul>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;M</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>b</p>\n</div>\n</div>\n</div>",
+  "ctrl-i346-scored-ul_-collapsible": "<ul>\n<li>a</li>\n</ul>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;M</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>b</p>\n</div>\n</div>\n</div>",
+  "ctrl-i354-midline-ul-prose-eof": "<p>before</p>\n<ul>\n<li>a</li>\n</ul>",
+  "ctrl-i356-li-leading-nl-two-prose-paragraphs": "<ul>\n<li>a\n<p>b<br /></p>\n</li>\n</ul>\n<br />"
+}

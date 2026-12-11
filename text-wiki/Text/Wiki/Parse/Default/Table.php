@@ -69,6 +69,7 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         $offset = 0;
         $out = '';
         $liDepth = 0;
+        $listDepth = 0;
         while (preg_match($this->regex, $source, $matches, PREG_OFFSET_CAPTURE, $offset)) {
             $matchPos = $matches[0][1];
             $matchStr = $matches[0][0];
@@ -81,12 +82,18 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                             $liDepth++;
                         } elseif ($tok[1]['type'] === 'explicit_item_end' && $liDepth > 0) {
                             $liDepth--;
+                        } elseif ($tok[1]['type'] === 'explicit_list_start') {
+                            $listDepth++;
+                        } elseif ($tok[1]['type'] === 'explicit_list_end' && $listDepth > 0) {
+                            $listDepth--;
                         }
                     }
                 }
             }
             $liDepthBefore = $liDepth;
+            $listDepthBefore = $listDepth;
             $matchClosesLi = false;
+            $matchClosesList = false;
             if (strpos($matchStr, $delim) !== false && preg_match_all('/' . $d . '(\d+)' . $d . '/', $matchStr, $tm2)) {
                 foreach ($tm2[1] as $tid) {
                     $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
@@ -98,11 +105,19 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                             if ($liDepth > 0) {
                                 $liDepth--;
                             }
+                        } elseif ($tok[1]['type'] === 'explicit_list_start') {
+                            $listDepth++;
+                        } elseif ($tok[1]['type'] === 'explicit_list_end') {
+                            $matchClosesList = true;
+                            if ($listDepth > 0) {
+                                $listDepth--;
+                            }
                         }
                     }
                 }
             }
-            $this->insideExplicitLi = ($liDepthBefore > 0 && !$matchClosesLi);
+            $this->insideExplicitLi = (!$matchClosesLi && !$matchClosesList
+                && ($liDepthBefore > 0 || $listDepthBefore > 0));
             $plainMatches = array();
             foreach ($matches as $k => $v) {
                 $plainMatches[$k] = $v[0];
