@@ -80,6 +80,32 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
         // ran between Size and here may have baked the sentinel into
         // token string values; flatten those too (pre-REFCORR121 Size
         // flattening made both forms spaces).
+        // REFCORR169 (#344): Blockquote emits \n\n before Blockquote:end when stepping
+        // down from a deeper nesting level (yielding \n{3,} after [[/ul]]\n), whereas
+        // closing at the end of a blockquote emits only \n (\n\n after [[/ul]]\n).
+        // Strip the spurious Newline token emitted by ExplicitListParser before a
+        // step-down Blockquote:end preceded by 3+ newlines.
+        if (strpos($this->wiki->source, $this->wiki->delim) !== false) {
+            $dQ = preg_quote($this->wiki->delim, '/');
+            $this->wiki->source = preg_replace_callback(
+                '/(' . $dQ . '(\d+)' . $dQ . ')' . $dQ . '(\d+)' . $dQ . '(\n{3,}' . $dQ . '(\d+)' . $dQ . ')/',
+                function ($m) {
+                    $prev = $this->wiki->tokens[(int)$m[2]] ?? null;
+                    $mid = $this->wiki->tokens[(int)$m[3]] ?? null;
+                    $next = $this->wiki->tokens[(int)$m[5]] ?? null;
+                    if ($prev !== null && $prev[0] === 'List'
+                        && isset($prev[1]['type']) && $prev[1]['type'] === 'explicit_list_end'
+                        && $mid !== null && $mid[0] === 'Newline'
+                        && $next !== null && $next[0] === 'Blockquote'
+                        && isset($next[1]['type']) && $next[1]['type'] === 'end') {
+                        return $m[1] . $m[4];
+                    }
+                    return $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+
         $this->wiki->source = str_replace("\xFE\xFE", ' ', $this->wiki->source);
         if (!empty($this->wiki->tokens)) {
             $flattenSentinel = function (&$value) use (&$flattenSentinel) {

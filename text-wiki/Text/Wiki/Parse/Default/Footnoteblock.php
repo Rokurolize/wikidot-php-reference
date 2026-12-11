@@ -47,7 +47,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     		// REFCORR160 (#317): consume trailing horizontal whitespace on the
 		// [[footnoteblock]] line when followed by EOL or EOF so Newline
 		// does not emit a spurious <br /> or <p><br /></p>.
-		$regex = '/(\[\[footnoteblock(\s+[^\]]+)?\]\])(?:[ \t]*(?=\n|\z))?|($)/s';
+		$regex = '/(\[\[footnoteblock(\s+[^\]]+)?\]\])([ \t]*(?=\n|\z))?|($)/s';
     		$this->wiki->source = preg_replace_callback($regex, array($this,"process"),	$this->wiki->source, 1);
     }
     
@@ -108,8 +108,16 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     	
     	$args = $this->getAttrs($matches[2] ?? '');
     	$title = $args['title'] ?? null;
+    	// REFCORR169 (#353): preserve trailing horizontal whitespace on a
+    	// mid-document non-empty [[footnoteblock]] line so Newline emits <br />;
+    	// keep EOF trailing whitespace consumed (REFCORR160 #317).
+    	$trailWs = '';
+    	if (!empty($matches[3])
+    		&& preg_match('/\[\[footnoteblock(?:\s+[^\]]+)?\]\][ \t\r\n]*\z/s', $this->wiki->source) !== 1) {
+    		$trailWs = $matches[3];
+    	}
         return "\n".$this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title))
         		.$inside
-        		.$this->wiki->addToken($this->rule, array('type'=>'end'))."\n";
+        		.$this->wiki->addToken($this->rule, array('type'=>'end'))."\n".$trailWs;
     }
 }

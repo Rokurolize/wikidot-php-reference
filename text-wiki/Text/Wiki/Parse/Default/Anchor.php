@@ -280,7 +280,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // still apply scored preceding/following newline stripping.
                     if ($scored) {
                         $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|>+ [^\n]*)\n{1,2}$/', $out) === 1);
-                        if (!$prevIsBlock && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                        $delimQ = preg_quote($this->wiki->delim, '/');
+                        if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,3})\z/', $out, $fbm)
+                            && isset($this->wiki->tokens[(int)$fbm[1]])
+                            && $this->wiki->tokens[(int)$fbm[1]][0] === 'Footnoteblock'
+                            && isset($this->wiki->tokens[(int)$fbm[1]][1]['type'])
+                            && $this->wiki->tokens[(int)$fbm[1]][1]['type'] === 'end') {
+                            // REFCORR169 (#351): Footnoteblock::process() appends a synthetic
+                            // trailing \n, so a blank line after [[footnoteblock]] leaves \n\n\n;
+                            // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
+                            $out = substr($out, 0, -strlen($fbm[2]));
+                        } elseif (!$prevIsBlock && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                             $out = substr($out, 0, -strlen($pm[2]));
                         }
                     }
@@ -336,7 +346,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 $segBody = substr($segBody, 0, -strlen($nlRun)) . $breaks;
                                 $segTrail = $nlRun;
                             }
-                            $segScored = ($idx === 0 && $scored);
+                            // REFCORR169 (#348): mark any inner scored [[a_]] segment as scored
+                            // and register it in scored_anchors so Paragraph keeps a run ending
+                            // with a nested scored anchor bare (no <p> wrapper).
+                            $segScored = $segIsScored;
                             $sOpts = array('type' => 'start', 'attrs' => $segAttrs[$idx]);
                             $eOpts = array('type' => 'end');
                             if ($segScored) {
@@ -347,7 +360,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $eTok = $this->wiki->addToken($this->rule, $eOpts);
                             if ($segScored) {
                                 $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
-                                $firstStartTok = $sTok;
+                                if ($idx === 0) {
+                                    $firstStartTok = $sTok;
+                                }
                             }
                             $out .= $sTok . $segBody . $eTok . $segTrail;
                         }
@@ -431,7 +446,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $prevIsAnchor = true;
                     }
                 }
-                if (!$prevIsBlock && !$prevIsAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
+                if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,3})\z/', $out, $fbm)
+                    && isset($this->wiki->tokens[(int)$fbm[1]])
+                    && $this->wiki->tokens[(int)$fbm[1]][0] === 'Footnoteblock'
+                    && isset($this->wiki->tokens[(int)$fbm[1]][1]['type'])
+                    && $this->wiki->tokens[(int)$fbm[1]][1]['type'] === 'end') {
+                    // REFCORR169 (#351): Footnoteblock::process() appends a synthetic
+                    // trailing \n, so a blank line after [[footnoteblock]] leaves \n\n\n;
+                    // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
+                    $out = substr($out, 0, -strlen($fbm[2]));
+                    $scoredJoinedPrev = true;
+                } elseif (!$prevIsBlock && !$prevIsAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
                     $scoredJoinedPrev = true;
                 }
