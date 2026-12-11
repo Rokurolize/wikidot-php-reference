@@ -1,0 +1,94 @@
+{
+  "provenance": {
+    "round": "REFCORR148",
+    "mission": "Wave 45 Slot 5 — live-parity fix for issue #271 (Tableadv invalid leading [[row]] recovery and table-head backtracking across ]]; offline replay of Wave 44 sandbox-for-codex.wikidot.com captures w44-s6-min-05 and w44-s6-19)",
+    "base_commit": "b2ab3e2165",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i271-min-05-scored-cell": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell_ class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "b17c17761db7c977da284d402f06f806462b3821d18f3ababfa9c89bfadcbc1e",
+      "expected_html": "<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "3da89e638850fc99c7d609c7ed951fd97b1c535f4a138c1ad2c0b853569d589c",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w44-s6-min-05"
+    },
+    "i271-w44-s6-19-hoist-class": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell_ rowspan=\"1\" class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "91ad84a3611db7c67fa7e172d5a746fb7fa1bf1140519523093cc3c4c1544e1f",
+      "expected_html": "<table class=\"r1\" style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "6b2eb5112f7b2b1aea7da2a1c4eb4e9bec2993842032278d3c1a74e58561190d",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w44-s6-19"
+    },
+    "i271-var-two-invalid-leading-rows": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell_ class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell_ id=\"r2\" class=\"r2\"]]z[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "f3629ba5b59ae933a3fcbb932f503e858f3046d8614df4c4dc7eaf294c3c50fb",
+      "expected_html": "<table class=\"r2\" style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "c78f9abd7e8a0f9fc6dbdcd78f5d91b509c6d233111b5d8bd8c4d71f4caf7969"
+    },
+    "i271-var-space-only-table-head": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table ]]\n[[row]]\n[[cell_ rowspan=\"1\" class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "7b61f083393717137497c0c1d4dfcdf9aa3b350ecf08dbe2e7eb6e21133de954",
+      "expected_html": "<table class=\"r1\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "e5ff6cbf50c375eb8d8a72676d4ac256462af663492a055b3355a7f411787982"
+    },
+    "i271-var-valid-then-invalid-then-valid": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[row]]\n[[cell_ class=\"r2\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "928a6f60207857a78d227aad2b008712ff7626dab74fa8368147290ea87932d0",
+      "expected_html": "<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "3da89e638850fc99c7d609c7ed951fd97b1c535f4a138c1ad2c0b853569d589c"
+    },
+    "i271-var-leading-junk-in-first-row": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\nstray\n[[cell]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "57021998c14415e06f89d99daa8cda5dfca55e32b5016b4fb20b3a81b3bcb7e5",
+      "expected_html": "<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "3da89e638850fc99c7d609c7ed951fd97b1c535f4a138c1ad2c0b853569d589c"
+    },
+    "ctrl-attributeless-table-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table]]\n[[row]]\n[[cell_ class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2d4f5841bfd39f1e43e6450c702cb0d73ecf1d5a7d38e2b288d26ad525d70be9",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]y[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "9aba363c4c1410fbf7832f10359e4163df0ca55714c4936e73ed551c6857da6f"
+    },
+    "ctrl-only-invalid-row-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell_ class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "92f070bafcd2e7d56833c6459e42a9756801296235bc9d02f2a056006e0a0680",
+      "expected_html": "<p>[[table style=&quot;width:100%&quot;]]<br />\n[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "3440f0d90e31820469a7def0b7395bdd80d289671759d8e2d80ee39625843893"
+    },
+    "ctrl-invalid-trailing-row-stays-literal": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[row]]\n[[cell_ class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "3d98ff1530c9f39935a4a28265a05b7773c78ebc8cb1bf80e631e7d6bb743996",
+      "expected_html": "<p>[[table style=&quot;width:100%&quot;]]<br />\n[[row]]<br />\n[[cell]]y[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "fd26af35cefa3c7f5b4d9b6e3cd0874ba35547958b128c759af9467799f7f7ac"
+    },
+    "ctrl-valid-two-row-table": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#271",
+      "source": "[[table style=\"width:100%\"]]\n[[row]]\n[[cell class=\"r1\"]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]y[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "6cf84b0476abcb1c454ee17ef9516cc949eaf11ab0377d3a9eace1c991a662a4",
+      "expected_html": "<table style=\"width:100%\">\n<tr>\n<td class=\"r1\">x</td>\n</tr>\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "expected_html_sha256": "e9ba9f2f836c7010e29160cba3dd07d8bedc9fbd27991d4b3de2ea8d2e7715c7"
+    }
+  }
+}

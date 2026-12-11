@@ -1,0 +1,10 @@
+{"id": "i271-min-05-scored-cell", "output": "<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>"}
+{"id": "i271-w44-s6-19-hoist-class", "output": "<table class=\"r1\" style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>"}
+{"id": "i271-var-two-invalid-leading-rows", "output": "<table class=\"r2\" style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>"}
+{"id": "i271-var-space-only-table-head", "output": "<table class=\"r1\">\n<tr>\n<td>y</td>\n</tr>\n</table>"}
+{"id": "i271-var-valid-then-invalid-then-valid", "output": "<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>"}
+{"id": "i271-var-leading-junk-in-first-row", "output": "<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>"}
+{"id": "ctrl-attributeless-table-stays-literal", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]y[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-only-invalid-row-stays-literal", "output": "<p>[[table style=&quot;width:100%&quot;]]<br />\n[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-invalid-trailing-row-stays-literal", "output": "<p>[[table style=&quot;width:100%&quot;]]<br />\n[[row]]<br />\n[[cell]]y[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-valid-two-row-table", "output": "<table style=\"width:100%\">\n<tr>\n<td class=\"r1\">x</td>\n</tr>\n<tr>\n<td>y</td>\n</tr>\n</table>"}
