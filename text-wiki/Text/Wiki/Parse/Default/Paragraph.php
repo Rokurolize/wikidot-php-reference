@@ -916,6 +916,14 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     // REFCORR123 (#182, #187): include Size start/end alongside
                     // Anchor/Span so [[size]] wrapping [[div]] or native table
                     // stays bare rather than wrapping a stray <p> around the lead.
+                    // REFCORR172 (#365): also allow named [[# anchor]] ($sub === '')
+                    // ahead of a block start (e.g. [[# mark1]]\n[[size]]\n[[tabview]])
+                    // while still marking $seenAnchorOrSizeStart so [[# mark1]]\n[[ul]]
+                    // keeps its <p> wrapper.
+                    if ($rule === 'anchor' && $sub === '') {
+                        $seenAnchorOrSizeStart = true;
+                        continue;
+                    }
                     if (($rule === 'anchor' || $rule === 'span' || $rule === 'size')
                         && ($sub === 'start' || $sub === 'end')) {
                         if (($rule === 'anchor' || $rule === 'size') && $sub === 'start') {
