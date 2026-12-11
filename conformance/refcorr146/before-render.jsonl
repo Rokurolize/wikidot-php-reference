@@ -1,0 +1,12 @@
+{"id": "i268-scored-span-opener-trail-space-witness", "output": "<span class=\"sp\"><br />\na<br />\nb</span>"}
+{"id": "i268-scored-span-opener-trail-tab-and-spaces", "output": "<span class=\"sp\"><br />\na<br />\nb</span>"}
+{"id": "i268-scored-span-opener-trail-space-unattributed", "output": "<span><br />\na<br />\nb</span>"}
+{"id": "i268-scored-span-prev-line-trail-space-witness", "output": "foo<span class=\"sc\">bar</span>"}
+{"id": "i268-scored-span-prev-line-trail-space-with-indent", "output": "foo<span class=\"sc\">bar</span>"}
+{"id": "i268-scored-span-prev-line-trail-space-and-opener-space", "output": "foo <span class=\"sp\"><br />\na<br />\nb</span>"}
+{"id": "i268-ctrl-scored-span-opener-no-space", "output": "<span class=\"sp\">a<br />\nb</span>"}
+{"id": "i268-ctrl-scored-span-prev-line-no-space", "output": "foo<span class=\"sc\">bar</span>"}
+{"id": "i268-ctrl-scored-span-prev-line-indent-only", "output": "foo<span class=\"sc\">bar</span>"}
+{"id": "i268-ctrl-scored-span-inline-space", "output": "foo <span class=\"sc\">bar</span>"}
+{"id": "i268-ctrl-scored-span-body-leading-space-same-line", "output": "x <span class=\"sp\">a<br />\nb</span>"}
+{"id": "i268-ctrl-scored-span-ws-only-body", "output": "<p>a b</p>"}
