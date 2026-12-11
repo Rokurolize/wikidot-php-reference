@@ -1,0 +1,12 @@
+{"id": "i267-min-repro", "output": "<p>a@@ @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>"}
+{"id": "i267-case-a-space-span", "output": "<p>A: a@@ @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>"}
+{"id": "i267-case-b-text-span", "output": "<p>B: a@@ b @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>"}
+{"id": "i267-case-c-aborted-multiline", "output": "<p>C: @@line1<br />\nline2@@ @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>"}
+{"id": "i267-case-d-short-angle", "output": "<p>D: a@@ @<span style=\"white-space: pre-wrap;\">a</span>@</p>"}
+{"id": "var-run3-opener-before-glued-angle", "output": "<p>a@@@ @<span style=\"white-space: pre-wrap;\">a</span>@</p>"}
+{"id": "var-later-closer-after-glued-angle", "output": "<p>a</p>"}
+{"id": "ctrl-case-e-enclosed-angle", "output": "<p>E: a</p>"}
+{"id": "ctrl-case-f-incomplete-angle", "output": "<p>F: a<span style=\"white-space: pre-wrap;\">&#32;</span>&lt;a&gt;b@@</p>"}
+{"id": "ctrl-i250-direct-glued-span", "output": "<p>@<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>"}
+{"id": "ctrl-refcorr37-run3-closer-glued-angle", "output": "<p><span style=\"white-space: pre-wrap;\">x</span><span style=\"white-space: pre-wrap;\">a</span></p>"}
+{"id": "ctrl-plain-double-at", "output": "<p>a<span style=\"white-space: pre-wrap;\">&#32;b&#32;</span>c</p>"}
