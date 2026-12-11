@@ -120,7 +120,9 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                             $k++;
                         }
                         $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
-                        if ($afterLine) {
+                        $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
+                            || ($k + 1 < $n && $src[$k] === '|' && $src[$k + 1] === '|');
+                        if ($afterLine || $inPipeCell) {
                             $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
                         }
                         $i = $k;
@@ -220,6 +222,13 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 $trimmed = substr($body, 0, -1);
                 if ($trimmed === '') {
                     $out .= "\xFE\xFE";
+                } elseif (($run === 2 || $run === 3) && preg_match('/@<[^\n]*?>@/', $trimmed)) {
+                    // REFCORR152 (#288): cross-line @@...\n@@ whose body
+                    // contains a complete @<...>@ discards the raw payload just
+                    // like same-line REFCORR85/90 while still consuming to the
+                    // next-line closer and emitting the cross-line space.
+                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
+                    $out .= "\xFE\xFE";
                 } else {
                     // $lead is assigned below the cross-line branch in the
                     // original scanner; recompute the opener's extra @ here.
@@ -249,8 +258,15 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             // (trailing `<br />`) preserve the line break, while standalone
             // spans emit no Raw token (preserving refcorr81/85/90 pins).
             if (($run === 2 || $run === 3) && preg_match('/@<[^\n]*?>@/', $body)) {
+                // REFCORR152 (#287): also emit an empty Raw token when the
+                // discarded span sits inside a native `||` table cell so
+                // Table::process() keeps the empty `<td></td>` instead of
+                // collapsing `||||` into a colspan marker, while standalone
+                // spans still emit 0 Raw tokens (preserving refcorr81).
                 $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
-                if ($afterLine) {
+                $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
+                    || ($k + 1 < $n && $src[$k] === '|' && $src[$k + 1] === '|');
+                if ($afterLine || $inPipeCell) {
                     $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
                 }
                 $i = $k;
