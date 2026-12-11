@@ -105,6 +105,43 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
 
         $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
+        // REFCORR148 (#271): live's `[[table(\s.*?)?]]` head grammar can
+        // backtrack across `]]` through one or more invalid leading `[[row]]`
+        // blocks (e.g. scored `[[cell_ ...]]` with no valid `[[cell]]`/`[[hcell]]`)
+        // to reach a subsequent valid `[[row]]` when the opener carries leading
+        // ASCII whitespace ($head !== ''). Fold the skipped prefix up to its
+        // closing `]]` into $head so getAttrs()/buildAttrs() reproduces live's
+        // attribute hoisting (e.g. `[[cell_ rowspan="1" class="r1"]]` -> `class="r1"`
+        // on `<table>`), while keeping attributeless `[[table]]` literal.
+        $lastInvalidRow = -1;
+        foreach ($rows as $rowIdx => $row) {
+            $rowBody = $row[2][0];
+            preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            if (count($cells) === 0 || trim(substr($rowBody, 0, $cells[0][0][1])) !== '') {
+                $lastInvalidRow = $rowIdx;
+                continue;
+            }
+            $lastCell = $cells[count($cells) - 1];
+            $trailingCells = trim(substr($rowBody, $lastCell[0][1] + strlen($lastCell[0][0])));
+            if ($trailingCells !== ''
+                && !(Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
+                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki))
+                && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null) {
+                $lastInvalidRow = $rowIdx;
+            }
+        }
+        if ($lastInvalidRow >= 0) {
+            $startRowIdx = $lastInvalidRow + 1;
+            if ($head === '' || $startRowIdx >= count($rows)) {
+                return $matches[0];
+            }
+            $skippedPrefix = rtrim(substr($body, 0, $rows[$startRowIdx][0][1]));
+            if (substr($skippedPrefix, -2) !== ']]') {
+                return $matches[0];
+            }
+            $head = $head . ']]' . substr($skippedPrefix, 0, -2);
+            $rows = array_slice($rows, $startRowIdx);
+        }
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
         $hasInterRowContent = false;
