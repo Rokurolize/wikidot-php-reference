@@ -1,0 +1,120 @@
+{
+  "provenance": {
+    "round": "REFCORR162",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "capture_method": "AMC list/ListPagesModule %%content%% (Account C, saved pages)",
+    "saved_source_matches": true,
+    "issues": [
+      "Rokurolize/wikidot-php-reference#327",
+      "Rokurolize/wikidot-php-reference#328",
+      "Rokurolize/wikidot-php-reference#329"
+    ]
+  },
+  "cases": {
+    "i327-live-witness-nested-a-scored-inner": {
+      "slug": "w51-s3-min-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w51-s3-min-01",
+      "source": "[[a]]one[[a_]]two[[/a]]\n[[/a]]\nthree",
+      "source_sha256": "d960978e9054348a6da4efbf1ec0340b98aa1bef22cb7a16f75cd3b7b5796ca8",
+      "live_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>",
+      "normalized_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>"
+    },
+    "i327-live-witness-nested-a-scored-inner-trail-ws": {
+      "slug": "w51-s3-min-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w51-s3-min-02",
+      "source": "[[a]]one[[a_]]two[[/a]]\t \n[[/a]]\nthree",
+      "source_sha256": "e02f1ae9927e19b54abd6bd77f3ae0cd2cffbabfb334b26400aeac67b1f02f75",
+      "live_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>",
+      "normalized_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>"
+    },
+    "i327-probe-nested-a-scored-inner-blank-before-close": {
+      "slug": "w52-s4-327-a",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-327-a",
+      "source": "[[a]]one[[a_]]two[[/a]]\n\n[[/a]]\nthree",
+      "source_sha256": "a3a28dc22df3812dfdaa8af9d92e3be7216d0e60776239412ac234998e21ce36",
+      "live_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>",
+      "normalized_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>"
+    },
+    "i327-probe-nested-a-scored-inner-blank-after-close": {
+      "slug": "w52-s4-327-b",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-327-b",
+      "source": "[[a]]one[[a_]]two[[/a]]\n[[/a]]\n\nthree",
+      "source_sha256": "8f0c0c58fa773ced1d20be5f51d60236f5c485037fe13c3460275dad2b720308",
+      "live_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>",
+      "normalized_html": "<p><a href=\"\">one</a><a href=\"\">two</a>three</p>"
+    },
+    "i327-probe-nested-a-scored-inner-mid-text": {
+      "slug": "w52-s4-327-d",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-327-d",
+      "source": "[[a]]one[[a_]]two[[/a]]mid\n[[/a]]\nthree",
+      "source_sha256": "839d23178b485abdc5868eef9063fbc8f9bd55b75073dd8c4281f9d1ebd92c21",
+      "live_html": "<p><a href=\"\">one</a><a href=\"\">two</a>midthree</p>",
+      "normalized_html": "<p><a href=\"\">one</a><a href=\"\">two</a>midthree</p>"
+    },
+    "i328-live-witness-tab-scored-span-blank-lines": {
+      "slug": "w51-s3-min-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w51-s3-min-04",
+      "source": "[[tabview]]\n[[tab T1]]\n\n[[span_ style=\"color:red\"]]alpha[[/span]]\n\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "0b9b7f40cbe473f64623cb0fa60f6d7a3be4d783a4dfa3c14325746b9963c93c",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-1a9b83e0a65f8db28b1a3a6253228241\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"color:red\">alpha</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView1a9b83e0a65f8db28b1a3a6253228241 = new YAHOO.widget.TabView('wiki-tabview-1a9b83e0a65f8db28b1a3a6253228241');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "normalized_html": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"color:red\">alpha</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    "i328-probe-tab-scored-span-tight": {
+      "slug": "w52-s4-328-a",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-328-a",
+      "source": "[[tabview]]\n[[tab T1]]\n[[span_ style=\"color:red\"]]alpha[[/span]]\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "1c18de9a42f4acd86183c38641ad8698a99fe86ca23c839c9a56a6aedd5f6db6",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-a26d2b57f3d97d20bed068321ff02c57\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"color:red\">alpha</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewa26d2b57f3d97d20bed068321ff02c57 = new YAHOO.widget.TabView('wiki-tabview-a26d2b57f3d97d20bed068321ff02c57');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "normalized_html": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"color:red\">alpha</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    "i328-probe-collapsible-scored-span": {
+      "slug": "w52-s4-328-b",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-328-b",
+      "source": "[[collapsible]]\n[[span_ style=\"color:red\"]]alpha[[/span]]\n[[/collapsible]]",
+      "source_sha256": "a56ccfdba15d7c7cca3d9721d22c377f4692d5a309704023647e643ad0512f2b",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"color:red\">alpha</span></p>\n</div>\n</div>\n</div>",
+      "normalized_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"color:red\">alpha</span></p>\n</div>\n</div>\n</div>"
+    },
+    "i329-live-witness-size-spanning-tab-closers-ws": {
+      "slug": "w51-s3-min-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w51-s3-min-06",
+      "source": "[[tabview]]\n[[tab A]]\n[[size 80%]]\na\n[[/tab]] \t\n[[tab B]] \t\n[[size 1.2em]]b[[/size]]\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "ea18fc09cec42b5edb5dd4c91aa737afc5fe61d786a188aa4b684d553f23de36",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-04abff97969f629c885580f5085a90b7\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n<li><a href=\"javascript:;\"><em>B</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:80%;\"><br />\na</span></p>\n</div>\n<span style=\"font-size:80%;\"><br /></span>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p><span style=\"font-size:80%;\"><br />\n[[size 1.2em]]b</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView04abff97969f629c885580f5085a90b7 = new YAHOO.widget.TabView('wiki-tabview-04abff97969f629c885580f5085a90b7');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "normalized_html": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n<li><a href=\"javascript:;\"><em>B</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:80%;\"><br />\na</span></p>\n</div>\n<span style=\"font-size:80%;\"><br /></span>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p><span style=\"font-size:80%;\"><br />\n[[size 1.2em]]b</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    "i329-live-witness-size-wrapping-tabview-tab-ws": {
+      "slug": "w51-s3-min-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w51-s3-min-03",
+      "source": "[[size 120%]]\n[[tabview]]\n[[tab T1]]  \n[[size smaller]]sm[[/size]]\n[[/tab]]\n[[/tabview]]\n[[/size]]",
+      "source_sha256": "52ea08d92510b80b1dc8f3587c9687e64c15d0551cd297834250387c7ac839f4",
+      "live_html": "<span style=\"font-size:120%;\"><br />\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script></span>\n<div id=\"wiki-tabview-26c0689f6752e2294ae2ef8ba1433144\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><span style=\"font-size:120%;\"><a href=\"javascript:;\"><em>T1</em></a></span></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:120%;\"><br />\n<span style=\"font-size:smaller;\">sm</span></span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView26c0689f6752e2294ae2ef8ba1433144 = new YAHOO.widget.TabView('wiki-tabview-26c0689f6752e2294ae2ef8ba1433144');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><br />",
+      "normalized_html": "<span style=\"font-size:120%;\"><br />\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script></span>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><span style=\"font-size:120%;\"><a href=\"javascript:;\"><em>T1</em></a></span></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:120%;\"><br />\n<span style=\"font-size:smaller;\">sm</span></span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><br />"
+    },
+    "ctrl-i327-nested-a-both-unscored": {
+      "slug": "w52-s4-327-c",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-327-c",
+      "source": "[[a]]one[[a]]two[[/a]]\n[[/a]]\nthree",
+      "source_sha256": "e9320ea5b8b63f6fbaea387b32746e3d43a2d91b234f5b3f07306bfdc4e87424",
+      "live_html": "<p><a href=\"\">one</a><a href=\"\">two</a><br />\n<br />\nthree</p>",
+      "normalized_html": "<p><a href=\"\">one</a><a href=\"\">two</a><br />\n<br />\nthree</p>"
+    },
+    "ctrl-i329-size-spanning-tab-closers-no-ws": {
+      "slug": "w52-s4-329-a",
+      "url": "http://sandbox-for-codex.wikidot.com/w52-s4-329-a",
+      "source": "[[tabview]]\n[[tab A]]\n[[size 80%]]\na\n[[/tab]]\n[[tab B]]\n[[size 1.2em]]b[[/size]]\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "18da83a0b683af3c1acc3ea79e886e272f4eabd3c3241673afba37526516bd13",
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-8bf836c6432f9d6a481fb0ef4fc922ff\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n<li><a href=\"javascript:;\"><em>B</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:80%;\"><br />\na</span></p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p><span style=\"font-size:80%;\">[[size 1.2em]]b</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView8bf836c6432f9d6a481fb0ef4fc922ff = new YAHOO.widget.TabView('wiki-tabview-8bf836c6432f9d6a481fb0ef4fc922ff');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "normalized_html": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n<li><a href=\"javascript:;\"><em>B</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:80%;\"><br />\na</span></p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p><span style=\"font-size:80%;\">[[size 1.2em]]b</span></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    "ctrl-i328-root-standalone-scored-span": {
+      "slug": null,
+      "url": null,
+      "source": "[[span_ style=\"color:red\"]]alpha[[/span]]",
+      "source_sha256": "aa047beb4603678b0a5f451f8e4a1e1378df7fde6503b480c6de1bdd4e2e23bc",
+      "live_html": "<span style=\"color:red\">alpha</span>",
+      "normalized_html": "<span style=\"color:red\">alpha</span>"
+    }
+  }
+}
