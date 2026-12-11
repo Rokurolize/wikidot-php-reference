@@ -1,0 +1,16 @@
+{
+  "i258-live-witness-scored-boundaries": "<ul>\n<li>a</li>\n</ul>\nafter-ul\n<ol>\n<li>1</li>\n</ol>\n<ol>\n<li>2</li>\n</ol>",
+  "i258-scored-ul-blankline-prose": "<ul>\n<li>a</li>\n</ul>\nafter-ul",
+  "i258-scored-ol-adjacent": "<ol>\n<li>1</li>\n</ol>\n<ol>\n<li>2</li>\n</ol>",
+  "i259-live-witness-scored-lead-and-div": "lead\n<ul>\n<li>a</li>\n</ul>\n<div>\n<ul>\n<li>b</li>\n</ul>\n</div>",
+  "i259-scored-ol-lead-bare": "lead\n<ol>\n<li>a</li>\n</ol>",
+  "i260-live-witness-scored-interior-and-nested": "<ul>\n<li>p1p2<br /></li>\n<li>outer\n<ol>\n<li>inner</li>\n</ol>\n</li>\n</ul>",
+  "i260-scored-li-blankline-join": "<ul>\n<li>p1p2<br /></li>\n</ul>",
+  "i260-scored-nested-ol-no-br": "<ul>\n<li>outer\n<ol>\n<li>inner</li>\n</ol>\n</li>\n</ul>",
+  "ctrl-unscored-ul-blankline-prose": "<ul>\n<li>a</li>\n</ul>\n<br />\nafter-ul",
+  "ctrl-unscored-ol-adjacent": "<ol>\n<li>1</li>\n</ol>\n<br />\n<ol>\n<li>2</li>\n</ol>\n<br />",
+  "ctrl-unscored-ul-lead-p-br": "<p>lead<br /></p>\n<ul>\n<li>a</li>\n</ul>\n<br />",
+  "ctrl-scored-ul-inside-div": "<div>\n<ul>\n<li>b</li>\n</ul>\n</div>",
+  "ctrl-unscored-li-blankline-p": "<ul>\n<li>p1\n<p>p2<br /></p>\n</li>\n</ul>\n<br />",
+  "ctrl-unscored-nested-ol-keeps-br": "<ul>\n<li>outer<br />\n<ol>\n<li>inner</li>\n</ol>\n</li>\n</ul>\n<br />"
+}
