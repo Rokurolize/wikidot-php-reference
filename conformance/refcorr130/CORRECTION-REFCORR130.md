@@ -1,0 +1,9 @@
+# CORRECTION-REFCORR130: Wave 41 Batch B — `ExplicitListParser` Post-`[[/ul]]` Separator Parity (#218, #224, #225)
+
+REFCORR130 resolves three live-verified parity divergences in `ExplicitListParser::finalizeExplicitListBoundaries()` filed from the Wave 40 parity sweeps against `sandbox-for-codex.wikidot.com` (`Rokurolize/wikidot-php-reference#218`, `#224`, `#225`). All verification ran 100% offline (`OFFLINE_LOCK=1 WIKIDOT_LIVE_DISABLED=1`) using the saved-page live HTML recorded in those issues.
+
+## Summary of fixes
+
+- `#218` (`Internal/ExplicitListParser.php`): Exclude closed `[[table ...]]...[[/table]]` blocks from the blank-line-plus-prose `<br />` injection (`explicit_br_no_nl` + `explicit_raw_nl`) in `finalizeExplicitListBoundaries()`, since `Tableadv` runs after `List` and `[[table ...]]` is still literal text when `ExplicitListParser` inspects `$rest`. Eliminates the spurious `<br />` between `</ul>`/`</ol>` and `<table>` (`w40-s7-26`).
+- `#224` (`Internal/ExplicitListParser.php`): Emit a `Newline` token after non-scored `[[/ul]]`/`[[/ol]]` when followed by a blank line (`\n{2,}`) and a tokenized `Tabview` `start` token, matching live Wikidot's `<br />` before `<script ... tabview-min.js></script>` (`w40-s9-06`, `w40-s9-26`, `w40-s9-27`) without doubling `<br />` on a single newline or emitting `<br />` before `[[collapsible]]`/`[[code]]`.
+- `#225` (`Internal/ExplicitListParser.php`): When `Div` (which runs before `List`) injected a leading `Newline` token ahead of `Div` `start` after `[[/ul]]`/`[[/ol]]`, strip the remaining blank-line `\n+` plus that `Newline` token (restoring `\n\n` before `Div` `start`), eliminating the two spurious `<br />` tags before `<div>` across a blank line (`w40-s9-27`) while preserving the single-newline `<br />` (REFCORR55 R1) and scored `[[div_]]` controls.
