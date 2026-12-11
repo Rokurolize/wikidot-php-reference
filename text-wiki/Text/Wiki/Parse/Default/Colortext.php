@@ -88,6 +88,33 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
                     $this->wiki->source
                 );
             }
+            if ($tok[0] === 'Anchor' && $type === 'end' && !empty($tok[1]['bq_scored_join'])) {
+                // REFCORR141 (#257): after Blockquote strips "> " from continuation lines,
+                // join the scored [[a_]] with its following line and suppress the outer <p>.
+                $delimQ = preg_quote($this->wiki->delim, '/');
+                $litQ = preg_quote($literal, '/');
+                if (preg_match('/' . $litQ . '(' . $delimQ . '(\d+)' . $delimQ . ')/', $this->wiki->source, $nlm)) {
+                    $nlTid = (int)$nlm[2];
+                    if (isset($this->wiki->tokens[$nlTid]) && $this->wiki->tokens[$nlTid][0] === 'Newline') {
+                        $this->wiki->source = str_replace($literal . $nlm[1], $literal, $this->wiki->source);
+                    }
+                }
+                $startLit = isset($this->wiki->vars['scored_anchors'][$literal])
+                    ? $this->wiki->vars['scored_anchors'][$literal]
+                    : '';
+                if ($startLit !== '') {
+                    $startQ = preg_quote($startLit, '/');
+                    $paraPattern = '/(' . $delimQ . '(\d+)' . $delimQ . ')(' . $startQ . '[^\n]*?' . $litQ . '[^\n]*?)(' . $delimQ . '(\d+)' . $delimQ . ')/';
+                    if (preg_match($paraPattern, $this->wiki->source, $pm)) {
+                        $psTok = isset($this->wiki->tokens[(int)$pm[2]]) ? $this->wiki->tokens[(int)$pm[2]] : null;
+                        $peTok = isset($this->wiki->tokens[(int)$pm[5]]) ? $this->wiki->tokens[(int)$pm[5]] : null;
+                        if ($psTok !== null && $psTok[0] === 'Paragraph' && isset($psTok[1]['type']) && $psTok[1]['type'] === 'start'
+                            && $peTok !== null && $peTok[0] === 'Paragraph' && isset($peTok[1]['type']) && $peTok[1]['type'] === 'end') {
+                            $this->wiki->source = str_replace($pm[0], $pm[3], $this->wiki->source);
+                        }
+                    }
+                }
+            }
         }
         parent::parse();
     }
