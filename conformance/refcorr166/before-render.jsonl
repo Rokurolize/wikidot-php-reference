@@ -1,0 +1,11 @@
+{"id": "i339-live-witness-hcell-hoist-blank", "output": "[[hcell_]]x\n<p>y[[/hcell]]</p>\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>"}
+{"id": "i339-variation-hcell-hoist-three-segments", "output": "[[hcell_]]x\n<p>y</p>\n<p>z[[/hcell]]</p>\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>"}
+{"id": "i339-variation-cell-hoist-blank", "output": "[[cell_]]x\n<p>y[[/cell]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i339-variation-cell-hoist-three-segments", "output": "[[cell_]]x\n<p>y</p>\n<p>z[[/cell]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i339-variation-mid-cell-hoist-blank", "output": "[[cell_]]x\n<p>y[[/cell]]</p>\n<table>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i339-variation-inter-row-blank", "output": "x\n<p>y</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i339-variation-trailing-invalid-row-blank", "output": "[[row]]<br />\n[[hcell_]]x\n<p>y[[/hcell]]<br />\n[[/row]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "i339-variation-hcell-hoist-trailing-para", "output": "[[hcell_]]x\n<p>y[[/hcell]]</p>\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>\n<p>after</p>"}
+{"id": "i339-control-normal-cell-blank-line", "output": "<table>\n<tr>\n<td>\n<p>x</p>\n<p>y</p>\n</td>\n</tr>\n</table>"}
+{"id": "i339-control-normal-cell-inline-blank", "output": "<table>\n<tr>\n<td>\n<p>x</p>\n<p>y</p>\n</td>\n</tr>\n</table>"}
+{"id": "i339-control-hcell-hoist-single-line", "output": "[[hcell_]]x[[/hcell]]\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>"}

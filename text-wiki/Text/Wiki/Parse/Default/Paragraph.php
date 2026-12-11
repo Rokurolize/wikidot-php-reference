@@ -1188,6 +1188,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if ($type === 'explicit_list_start') {
                     $hasExplicitListStart = true;
                 }
+            } elseif ($rule === 'Tableadv'
+                && ($type === 'rowStart' || $type === 'rowEnd'
+                    || $type === 'cellStart' || $type === 'cellEnd'
+                    || $type === 'end')) {
+                // REFCORR166 (#339): a blank-line-split run inside an advanced
+                // table (e.g. hoisted [[hcell_]]/[[cell_]] text, inter-cell or
+                // inter-row text, or a trailing invalid [[row]]) that reaches a
+                // Tableadv structural token (rowStart/rowEnd/cellStart/cellEnd/end)
+                // stays bare on live Wikidot so Tighten collapses the blank line
+                // instead of wrapping the tail in <p>.
+                return $run;
             } elseif ($ruleLower === 'image' && empty($tok[1]['align'])) {
                 return $run;
             } elseif ($rule === 'Span' && $type === 'end') {
