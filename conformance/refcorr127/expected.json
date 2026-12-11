@@ -1,0 +1,16 @@
+{
+  "i202-tableadv-strip-legacy-attrs": "<table id=\"u-t1\" class=\"c1\" style=\"color:red\" role=\"grid\" type=\"t\" data-a=\"1\">\n<tr id=\"u-r1\" class=\"c2\" style=\"color:blue\" role=\"row\" data-b=\"2\">\n<th id=\"u-h1\" class=\"c3\" style=\"color:green\" role=\"columnheader\" data-c=\"3\" colspan=\"2\" rowspan=\"2\">H</th>\n<td id=\"u-d1\" class=\"c4\" style=\"color:black\" role=\"cell\" data-d=\"4\" colspan=\"2\" rowspan=\"2\">C</td>\n</tr>\n</table>",
+  "i202-tableadv-strip-cellpadding-align": "<table style=\"color:red\">\n<tr>\n<th colspan=\"2\" rowspan=\"2\">H</th>\n</tr>\n</table>",
+  "i203-inter-cell-text": "inter-cell\n<table>\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>",
+  "i203-inter-cell-mid": "mid-cell\n<table>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "i203-inter-cell-bold": "<strong>bold</strong>\n<table>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "i212-div-empty-data-attrs": "<div data-ok=\"\">\n<p>text1</p>\n</div>\n<div data-ok=\"\"></div>\n<div>\n<p>text2</p>\n</div>\n<div data-a=\"\" data-b=\"1\">\n<p>text3</p>\n</div>",
+  "i212-div-scored-empty-data": "<div data-ok=\"\"></div>",
+  "i212-div-mixed-attrs-empty-data": "<div id=\"u-my id\" class=\"c1\" style=\"margin:0\" role=\"note\" type=\"t\" data-=\"empty\" data-ok=\"\">\n<p>text</p>\n</div>",
+  "i202-ctrl-standard-and-span-attrs": "<table id=\"u-t\" class=\"c\" style=\"color:red\" role=\"grid\" type=\"x\" data-k=\"v\">\n<tr>\n<td colspan=\"2\" rowspan=\"3\">A</td>\n</tr>\n</table>",
+  "i203-ctrl-lead-cell-rejects": "<p>[[table]]<br />\n[[row]]lead-cell[[cell]]a[[/cell]][[/row]]<br />\n[[/table]]</p>",
+  "i203-ctrl-trailing-cell-rejects": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]]trail-cell[[/row]]<br />\n[[/table]]</p>",
+  "i210-ctrl-unclosed-li-newline-br": "<ul>\n<li>a<br />\n[[li]]b</li>\n</ul>\n<br />\n[[ul]]<br />\n[[li]]unclosed",
+  "i211-ctrl-loose-before-and-after": "<ul>\n<li style=\"list-style: none\">loose before</li>\n<li>outer<br />\n<ol>\n<li>inner1</li>\n</ol>\nloose after</li>\n</ul>\n<br />",
+  "i212-ctrl-empty-standard-div-vanishes": ""
+}
