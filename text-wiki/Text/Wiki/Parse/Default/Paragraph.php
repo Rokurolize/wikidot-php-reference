@@ -93,6 +93,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     protected $scoredSpans = array();
     protected $scopedScoredAnchors = array();
+    protected $scopedScoredSpans = array();
 
     protected $skipMap = null;
     protected $blockLeadSkipMap = null;
@@ -124,6 +125,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     function parse() {
         $this->scoredSpans = array();
         $this->scopedScoredAnchors = array();
+        $this->scopedScoredSpans = array();
         $this->initSkipMaps();
         $hasHoriz = false;
         $hasTableadv = false;
@@ -150,8 +152,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if (stripos($this->wiki->source, '[[span_') !== false) {
             $this->tokenizeScoredSpans();
         }
-        if ($hasScopedAnchorContainer && !empty($this->wiki->vars['scored_anchors'])
-            && is_array($this->wiki->vars['scored_anchors'])) {
+        if ($hasScopedAnchorContainer) {
             $this->collectScopedScoredAnchors();
         }
         parent::parse();
@@ -170,7 +171,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     protected function collectScopedScoredAnchors() {
         $delim = $this->wiki->delim;
-        $scoredAnchors = $this->wiki->vars['scored_anchors'];
+        $scoredAnchors = (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors']))
+            ? $this->wiki->vars['scored_anchors'] : array();
         if (!preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $this->wiki->source, $matches)) {
             return;
         }
@@ -198,6 +200,13 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
                     $this->scopedScoredAnchors[$lit] = true;
+                } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'start') {
+                    // REFCORR162 (#328): Tabview::_handleTab() and Collapsible::process()
+                    // wrap their bodies in fresh \n\n delimiters after Span has run, so
+                    // standalone scored [[span_ ...]] inside [[tab]]/[[collapsible]] keeps
+                    // its <p>...</p> wrapper on live Wikidot.
+                    $this->scopedScoredSpans[$tid] = true;
                 }
             }
         }
@@ -1301,6 +1310,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         }
         if ($this->wiki->tokens[$key][0] === 'Span'
             && !empty($this->wiki->tokens[$key][1]['scored'])
+            && empty($this->scopedScoredSpans[$key])
             && $this->runIsStandaloneScoredSpan($rtrimmedRun, $delim)) {
             return $run;
         }

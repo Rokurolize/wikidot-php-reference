@@ -351,10 +351,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             }
                             $out .= $sTok . $segBody . $eTok . $segTrail;
                         }
+                        $lastSegScored = !empty($segScoredFlags[$splitCount]);
                         // REFCORR158 (#307): strip trailing \n from $consumedText before
                         // an outer scored [[/a]] closer (matching the single-anchor path).
+                        // REFCORR162 (#327): when the innermost split segment is a scored
+                        // [[a_]], strip trailing horizontal whitespace + newlines from
+                        // $consumedText before the outer [[/a]] closer.
                         $emitConsumed = $consumedText;
-                        if ($scored && substr($emitConsumed, -1) === "\n") {
+                        if ($lastSegScored) {
+                            $emitConsumed = preg_replace('/[ \t]*\n+\z/', '', $emitConsumed);
+                        } elseif ($scored && substr($emitConsumed, -1) === "\n") {
                             $emitConsumed = substr($emitConsumed, 0, -1);
                         }
                         // REFCORR158 (#306): when an unscored nested anchor's $consumedText
@@ -362,7 +368,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         // the outer [[/a]], emit a Newline token so the two newlines do not
                         // fuse into a synthetic blank line (\n\n) that splits into a new <p>.
                         $nextPos = $fullEnd + $consumedLen;
-                        if (!$scored && substr($emitConsumed, -1) === "\n"
+                        if (!$scored && !$lastSegScored && substr($emitConsumed, -1) === "\n"
                             && substr($emitConsumed, -2) !== "\n\n"
                             && $nextPos < $srcLen && $source[$nextPos] === "\n"
                             && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
@@ -398,7 +404,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
                     $nextPos = $fullEnd + $consumedLen;
                     $lastSegScored = ($splitCount > 0) ? !empty($segScoredFlags[$splitCount]) : $scored;
-                    if ($scored && $lastSegScored) {
+                    if ($lastSegScored) {
                         $afterScored = substr($source, $nextPos);
                         $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
                         if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
