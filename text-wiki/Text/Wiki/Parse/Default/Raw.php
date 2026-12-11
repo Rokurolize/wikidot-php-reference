@@ -112,7 +112,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 if ($run === 3 || $run === 4) {
                     $angleClose = strpos($src, '>@', $j + 1);
                     $afterAngle = $angleClose + 2;
-                    $afterClose = strpos($src, '@@', $afterAngle);
+                    $afterClose = $this->findDoubleAtClose($src, $n, $afterAngle);
                     $nl = strpos($src, "\n", $afterAngle);
                     if ($afterClose !== false && ($nl === false || $afterClose < $nl)) {
                         $k = $afterClose;
@@ -141,7 +141,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // (xline-open3, xline-open3b). Only run>=4 keeps the
                 // line-confined early exit. The kept count is $run for a bare
                 // three-run and $run-4 otherwise (bare-at5/6/7).
-                $close = strpos($src, '@@', $j);
+                $close = $this->findDoubleAtClose($src, $n, $j);
                 $nl = strpos($src, "\n", $j);
                 $lineEnd = $nl === false ? $n : $nl;
                 // REFCORR5 Batch 6, threshold corrected by REFCORR14: a 4+
@@ -170,7 +170,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 $laterQuad = false;
                 if ($close !== false && $closeRun <= 3) {
                     $scan = $close + $closeRun;
-                    while (($p = strpos($src, '@@', $scan)) !== false && $p < $lineEnd) {
+                    while (($p = $this->findDoubleAtClose($src, $n, $scan)) !== false && $p < $lineEnd) {
                         $q = $p;
                         while ($q < $n && $src[$q] === '@') $q++;
                         if ($q - $p >= 2) { $laterQuad = true; break; }
@@ -196,7 +196,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             }
             // Find the closer: next @@ after the opener run. It may be on the
             // following line only if the body is empty (cross-line close).
-            $close = strpos($src, '@@', $j);
+            $close = $this->findDoubleAtClose($src, $n, $j);
             $k = $close === false ? $n : $close;
             while ($k < $n && $src[$k] === '@') $k++;
             $closeRun = $k - $close;
@@ -410,6 +410,26 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     private function surplusCloser($closeRun) {
         $c = $closeRun;
         return $c <= 3 ? $c : max(0, $c - 4);
+    }
+
+    // REFCORR145 (#267): find the next @@ closer starting at $from, skipping
+    // any 2-@ run whose second @ is claimed by a complete same-line @<...>@
+    // (which live resolves before @@...@@, leaving only a single literal @).
+    private function findDoubleAtClose($src, $n, $from) {
+        $pos = $from;
+        while (($close = strpos($src, '@@', $pos)) !== false) {
+            $k = $close;
+            while ($k < $n && $src[$k] === '@') {
+                $k++;
+            }
+            if ($k - $close === 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
+                $angleClose = strpos($src, '>@', $k + 1);
+                $pos = $angleClose + 2;
+                continue;
+            }
+            return $close;
+        }
+        return false;
     }
 
     // REFCORR81: whether position $at is the opening @ of an angle raw whose

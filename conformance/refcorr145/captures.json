@@ -1,0 +1,115 @@
+{
+  "provenance": {
+    "round": "REFCORR145",
+    "mission": "Wave 45 Slot 2 — live-parity fix for issue #267 (Raw glued @<...>@ vs earlier @@ precedence; offline replay of Wave 44 sandbox-for-codex.wikidot.com capture w44-s7-min-raw)",
+    "base_commit": "b2ab3e2165",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "offline_mode": true
+  },
+  "cases": {
+    "i267-min-repro": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "a@@ @@<span>x</span>@@",
+      "source_sha256": "2530d0a1811054b827dc466605e1a84b56fddbef190879022e1d7f49e9463fdd",
+      "expected_html": "<p>a@@ @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+      "expected_html_sha256": "8c9ba1d520ec93a887a6d88403cc4f32125bcbe558a5951060e3702fcf219e28",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "i267-case-a-space-span": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "A: a@@ @@<span>x</span>@@",
+      "source_sha256": "16f3ddec11f85f0d1cab634f3d56b96448b670e39b8aff540f011cabfd0b83e9",
+      "expected_html": "<p>A: a@@ @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+      "expected_html_sha256": "0c9d820eab596a27f44aee5b8c93c4945fbd42173ae5aee316e0847e07e8e81b",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "i267-case-b-text-span": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "B: a@@ b @@<span>x</span>@@",
+      "source_sha256": "92a731ba017d098a6880810b040f37fdc17aa005e64f6e8ea799da614cb33935",
+      "expected_html": "<p>B: a@@ b @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+      "expected_html_sha256": "bb237cc39b4caa6e2da2586305e58ef2d72eda4a1e5042e469c581c4c4c7f4a0",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "i267-case-c-aborted-multiline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "C: @@line1\nline2@@ @@<span>x</span>@@",
+      "source_sha256": "5810bdc1f8edb32f7b51d28f45acfe32a1e56c6689b6ef24d74ac7cce154a560",
+      "expected_html": "<p>C: @@line1<br />\nline2@@ @<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+      "expected_html_sha256": "760891d2879e6fa9ba367e1c590e1d7ac75cc9fae1d2d874380ddd9184b2c69a",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "i267-case-d-short-angle": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "D: a@@ @@<a>@@",
+      "source_sha256": "57ac9ee453a68aacb33802010bc3fbcf24695ee2daa23fda11920aa077742b42",
+      "expected_html": "<p>D: a@@ @<span style=\"white-space: pre-wrap;\">a</span>@</p>",
+      "expected_html_sha256": "296a5b588e9ff51da9ee96a0e76fc5e26d47090ed999d42683d07808e9119c5b",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "var-run3-opener-before-glued-angle": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "a@@@ @@<a>@@",
+      "source_sha256": "97403d3a91fd915e3c5d292a14de5b4b44bb4a64039bedb7cd9ecf197205d5e5",
+      "expected_html": "<p>a@@@ @<span style=\"white-space: pre-wrap;\">a</span>@</p>",
+      "expected_html_sha256": "8f5e23e38d0e9911a2cec0dba7ac72ea984aa37b6b81362943270272ba5544d1"
+    },
+    "var-later-closer-after-glued-angle": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "a@@ @@<a>@@ @@",
+      "source_sha256": "3a27ff2033968bb8e8b5096dab81a15c63a802a89d4666811104a7d336cb00b7",
+      "expected_html": "<p>a</p>",
+      "expected_html_sha256": "df5ddd75e1e0e3fee2eb4c4d7a160f2673560df8afb145ba651b43f100c0dc57"
+    },
+    "ctrl-case-e-enclosed-angle": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "E: a@@ @<a>@ @@",
+      "source_sha256": "36cfb6f9f6c43c1026bc037629206563a4437971f111a5a689154a8e729474de",
+      "expected_html": "<p>E: a</p>",
+      "expected_html_sha256": "e3921a8ddc7acded3c3647dc40dad5ab2d288c71d2e1191df318d491880f47f4",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "ctrl-case-f-incomplete-angle": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "F: a@@ @@<a>b@@",
+      "source_sha256": "196e0a2a02264eb235940c516818c74da09927c8c57418c9d66d277b8058cd4e",
+      "expected_html": "<p>F: a<span style=\"white-space: pre-wrap;\">&#32;</span>&lt;a&gt;b@@</p>",
+      "expected_html_sha256": "64edd2f9a3575289f1208583dcff2c912e05a074e05081f7e7cf24336c32d0a7",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w44-s7-min-raw"
+    },
+    "ctrl-i250-direct-glued-span": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#250",
+      "source": "@@<span>x</span>@@",
+      "source_sha256": "caaf8ae171ecbe78febd65bb0b563ad8cd2a0cd80301e862390ba5598cc39bb0",
+      "expected_html": "<p>@<span style=\"white-space: pre-wrap;\">span&gt;x&lt;/span</span>@</p>",
+      "expected_html_sha256": "477996fd1a840f1cfe7e48146fb67019f096665dbb535f273ea7588cdf923ecc"
+    },
+    "ctrl-refcorr37-run3-closer-glued-angle": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "@@x@@@<a>@",
+      "source_sha256": "07ef1241eea9709693fec8e5c78c87053ed6b0340c93d8c87b342fc4ce0a14fc",
+      "expected_html": "<p><span style=\"white-space: pre-wrap;\">x</span><span style=\"white-space: pre-wrap;\">a</span></p>",
+      "expected_html_sha256": "e9e69025eaf2ae6b1ac5ad09b5a4bb77fc825c3443ebf9c15fb02a77c350b3b8"
+    },
+    "ctrl-plain-double-at": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#267",
+      "source": "a@@ b @@c",
+      "source_sha256": "eb180bece2bf8175efaa0b90dc9aba3385e360a5bc301734ca17e7f2834a328e",
+      "expected_html": "<p>a<span style=\"white-space: pre-wrap;\">&#32;b&#32;</span>c</p>",
+      "expected_html_sha256": "050b908f41402d5bb4db06b8a9ab3e9058e8a15970c8f171241ef62d210f46dc"
+    }
+  }
+}
