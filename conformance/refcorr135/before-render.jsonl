@@ -1,0 +1,14 @@
+{"id": "i237-bq-ul-non-eof", "output": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n</blockquote>\n<p>para</p>"}
+{"id": "i237-bq-ol-non-eof", "output": "<blockquote>\n<ol>\n<li>a</li>\n</ol>\n</blockquote>\n<p>para</p>"}
+{"id": "i237-bq-lead-ul-non-eof", "output": "<blockquote>\n<p>lead<br /></p>\n<ul>\n<li>a</li>\n</ul>\n</blockquote>\n<p>para</p>"}
+{"id": "i237-bq-lead-ol-non-eof", "output": "<blockquote>\n<p>lead<br /></p>\n<ol>\n<li>a</li>\n</ol>\n</blockquote>\n<p>para</p>"}
+{"id": "i238-ul-blank-deflist-and-table", "output": "<ul>\n<li>b</li>\n</ul>\n<br />\n: term : def\n<ul>\n<li>c</li>\n</ul>\n<br />\n|| cell ||"}
+{"id": "i238-ul-blank-deflist", "output": "<ul>\n<li>b</li>\n</ul>\n<br />\n: term : def"}
+{"id": "i238-ul-blank-table", "output": "<ul>\n<li>c</li>\n</ul>\n<br />\n|| cell ||"}
+{"id": "i238-ol-blank-deflist-and-table", "output": "<ol>\n<li>b</li>\n</ol>\n<br />\n: term : def\n<ol>\n<li>c</li>\n</ol>\n<br />\n|| cell ||"}
+{"id": "i237-ctrl-bq-ul-eof", "output": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>"}
+{"id": "i237-ctrl-bq-lead-ul-eof", "output": "<blockquote>lead<br />\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>"}
+{"id": "i237-ctrl-bq-ul-inline-cont", "output": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\nafter</blockquote>"}
+{"id": "i238-ctrl-ul-single-nl-deflist", "output": "<ul>\n<li>b</li>\n</ul>\n: term : def"}
+{"id": "i238-ctrl-ul-single-nl-table", "output": "<ul>\n<li>c</li>\n</ul>\n|| cell ||"}
+{"id": "i238-ctrl-ul-blank-prose", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\npara"}
