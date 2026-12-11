@@ -1,0 +1,10 @@
+# CORRECTION-REFCORR155: Wave 48 Slot 5 live-parity fixes (#292, #293, #294, #295)
+
+REFCORR155 resolves four live-verified `ExplicitListParser` divergences filed from the Wave 47 Slot 8 differential fuzzer (`seed=4708`) against `sandbox-for-codex.wikidot.com` (`#292` witness `w47-s8-min-07`, `#293` witness `w47-s8-min-09`, `#294` witness `w47-s8-min-10`, `#295` witness `w47-s8-min-11`) and pins offline regression coverage across 8 corrections and 6 controls. All verification ran 100% offline (`OFFLINE_LOCK=1 WIKIDOT_LIVE_DISABLED=1`) using the saved-page live HTML recorded in the issues.
+
+## Summary of fixes (`text-wiki/Text/Wiki/Internal/ExplicitListParser.php`)
+
+- `#292`: Require an immediate `\n` after `[[li]]` (`/^\n(?:[ \t]*\n)*/`) before stripping leading blank lines inside an explicit list item, so `[[li]] \n` (trailing horizontal space before newline) preserves its `<br />` inside `<li>` while direct `[[li]]\n` and `[[li]]\n\n` continue to strip leading blank lines.
+- `#293`: In `finalizeExplicitListBoundaries()`'s single-newline-plus-prose branch, recognize early-tokenized inline `Raw`/`Rawold` tokens (such as `@@alpha@@`) alongside plain text so a single `\n` between `[[/ul]]`/`[[/ol]]` and `@@...@@` is consumed instead of emitting a spurious `<br />` after a crossed `[[note]]` `</div>`.
+- `#294`: In `formatLiChunk()`, tighten the trailing-newline strip before `[[/li]]` from `/\|\|[ \t]*\n$/` to `/(?:^|\n)\|\|[^\n]*\|\|[ \t]*\n$/` so only a line-anchored pipe-table row drops its trailing `\n`, preserving `<br />` after inline literal `||a||b||` glued onto a scored `[[a_]]` line.
+- `#295`: In `finalizeExplicitListBoundaries()`, allow scored root `[[ul_]]`/`[[ol_]]` lists to join preceding prose across trailing horizontal spaces and blank lines (`/[ \t]*\n(?:[ \t]*\n)*$/`, keeping `Note`/`Collapsible` container `<p>` wrapping intact), and scope `$insideCell` detection after the last `[[/row]]` or `[[/table]]` so an unclosed `[[cell]]` inside a rejected `[[table]]...[[/table]]` does not suppress the bare-lead join.

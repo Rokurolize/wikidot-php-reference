@@ -128,9 +128,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     $stack[$depth - 1]['in_li'] = true;
                     $stack[$depth - 1]['has_li'] = true;
                     $stack[$depth - 1]['li_depth'] = 1;
-                    // REFCORR93 (#2399): strip leading blank lines inside [[li]] (keep REFCORR85 center-line guard).
-                    if ($pos < $srcLen && preg_match('/^(?:[ \t]*\n)+/', substr($source, $pos), $lm)
-                        && !($lm[0][0] === ' ' && substr($source, $pos + strlen($lm[0]), 2) === '= ')) {
+                    // REFCORR93 (#2399) + REFCORR155 (#292): strip leading blank lines inside [[li]]
+                    // only when [[li]] is immediately followed by \n (preserve `[[li]] \n` as <br />).
+                    if ($pos < $srcLen && preg_match('/^\n(?:[ \t]*\n)*/', substr($source, $pos), $lm)) {
                         $pos += strlen($lm[0]);
                     }
                 }
@@ -363,7 +363,8 @@ class Text_Wiki_Internal_ExplicitListParser
     protected function formatLiChunk($chunk, $insideSpan, $scored = false)
     {
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
-        if (preg_match('/\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
+        // REFCORR155 (#294): only strip trailing \n after a line-anchored pipe-table row, not inline literal `||...||`.
+        if (preg_match('/(?:^|\n)\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
         if (preg_match('/\n[ \t]*\n/', $chunk) !== 1) { return $chunk; }
         $segments = $this->splitExplicitItemSegments($chunk);
         if (count($segments) <= 1) { return $chunk; }
@@ -443,12 +444,27 @@ class Text_Wiki_Internal_ExplicitListParser
             if ($sPos === false || ($ePos = strpos($source, $eTok, $sPos + strlen($sTok))) === false) { continue; }
             $afterEnd = $ePos + strlen($eTok);
             $beforeSpan = substr($source, 0, $sPos);
-            // Preceding prose line before root explicit list -> \n\n paragraph signal (REFCORR143 #259: bare lead without <p>/<br /> when scored)
-            if ($sPos >= 2 && $source[$sPos - 1] === "\n" && $source[$sPos - 2] !== "\n") {
-                $ls = strrpos(substr($source, 0, $sPos - 1), "\n");
-                $prevLine = substr($source, ($ls === false) ? 0 : $ls + 1, ($sPos - 1) - (($ls === false) ? 0 : $ls + 1));
-                $insideCell = (preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $beforeSpan, $_m1)
-                    > preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $beforeSpan, $_m2));
+            // Preceding prose line before root explicit list -> \n\n paragraph signal
+            // (REFCORR143 #259 + REFCORR155 #295: bare lead without <p>/<br /> when scored,
+            // including across trailing horizontal spaces + blank lines).
+            $leadSepLen = 0;
+            $leadSingleNl = ($sPos >= 2 && $source[$sPos - 1] === "\n" && $source[$sPos - 2] !== "\n");
+            if ($scored && $sPos >= 2 && preg_match('/[ \t]*\n(?:[ \t]*\n)*$/', $beforeSpan, $leadNl)) {
+                $leadSepLen = strlen($leadNl[0]);
+            } elseif (!$scored && $leadSingleNl) {
+                $leadSepLen = 1;
+            }
+            if ($leadSepLen > 0 && $sPos > $leadSepLen) {
+                $prevEnd = $sPos - $leadSepLen;
+                $ls = strrpos(substr($source, 0, $prevEnd), "\n");
+                $prevLine = substr($source, ($ls === false) ? 0 : $ls + 1, $prevEnd - (($ls === false) ? 0 : $ls + 1));
+                $cellScope = $beforeSpan;
+                if (preg_match_all('/\[\[\/(?:row|table)\]\]/i', $beforeSpan, $_cm, PREG_OFFSET_CAPTURE)) {
+                    $lastClose = end($_cm[0]);
+                    $cellScope = substr($beforeSpan, $lastClose[1] + strlen($lastClose[0]));
+                }
+                $insideCell = (preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
+                    > preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2));
                 if ($prevLine !== '' && $prevLine !== '--' && strpos($prevLine, '||') === false
                     && substr($prevLine, -1) !== $delim && !$insideCell
                     && !$this->isOnlyBlockquoteEnds(substr($source, $afterEnd), $delim, $d)) {
@@ -456,14 +472,16 @@ class Text_Wiki_Internal_ExplicitListParser
                         $inContainer = ($this->openTokenDepth($beforeSpan, 'Note') > 0
                             || $this->openTokenDepth($beforeSpan, 'Collapsible') > 0);
                         if ($inContainer) {
-                            $source = substr($source, 0, $sPos - 1) . "\n\n" . substr($source, $sPos);
-                            $delta = 1;
-                            $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                            if ($leadSingleNl) {
+                                $source = substr($source, 0, $sPos - 1) . "\n\n" . substr($source, $sPos);
+                                $delta = 1;
+                                $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                            }
                         } else {
                             $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
                             $rawNl = $this->addListTok('explicit_raw_nl');
-                            $source = substr($source, 0, $sPos - 1) . $rawNl . substr($source, $sPos);
-                            $delta = strlen($rawNl) - 1;
+                            $source = substr($source, 0, $prevEnd) . $rawNl . substr($source, $sPos);
+                            $delta = strlen($rawNl) - $leadSepLen;
                             $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
                         }
                     } else {
@@ -563,9 +581,15 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = substr($source, 0, $afterEnd) . $this->wiki->addToken('Newline', array()) . $rest;
                 continue;
             }
-            // Single newline + prose
+            // Single newline + prose (REFCORR155 #293: also allow inline Raw/Rawold tokens such as @@...@@)
+            $singleNlNextTok = (substr($rest, 0, 1) === "\n" && isset($rest[1]) && $rest[1] === $delim)
+                ? Text_Wiki_Internal_TokenStream::leadingPlaceholderId(substr($rest, 1), $delim)
+                : null;
+            $singleNlInlineTok = ($singleNlNextTok !== null
+                && isset($this->wiki->tokens[$singleNlNextTok])
+                && in_array($this->wiki->tokens[$singleNlNextTok][0], array('Raw', 'Rawold'), true));
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n"
-                && isset($rest[1]) && $rest[1] !== $delim
+                && isset($rest[1]) && ($rest[1] !== $delim || $singleNlInlineTok)
                 && !preg_match('/^\[\[\/(?:h?cell|row|table|div|collapsible|tab|tabview)\]/i', substr($rest, 1))) {
                 if (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
