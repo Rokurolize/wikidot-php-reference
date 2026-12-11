@@ -68,7 +68,8 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
      */
     public static function isolateId($value, $options = array())
     {
-        if ($value === '') {
+        // REFCORR129 (#216): live uses PHP empty() / falsy check, dropping "0".
+        if ($value === '' || $value === '0') {
             return '';
         }
         $delim = isset($options['delim']) ? $options['delim'] : "\xFF";
@@ -172,7 +173,8 @@ class Text_Wiki_Internal_WikidotAttrNormalizer
                 continue;
             }
             if ($key === 'class' || $key === 'style' || $key === 'role' || $key === 'type') {
-                if ($value === '') {
+                // REFCORR129 (#216): live drops falsy "0" on standard attributes.
+                if ($value === '' || $value === '0') {
                     unset($fixed[$key]);
                 } elseif ($delim !== null && strpos($value, $delim) !== false) {
                     $fixed[$key] = '';

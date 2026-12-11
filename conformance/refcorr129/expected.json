@@ -1,0 +1,15 @@
+{
+  "i216-div-zero-attrs": "<div data-x=\"0\">\n<p>d0</p>\n</div>",
+  "i216-span-zero-attrs": "<p><span data-x=\"0\">s0</span></p>",
+  "i216-anchor-zero-attrs": "<p><a data-x=\"0\" href=\"0\">a0</a></p>",
+  "i216-ul-li-zero-attrs": "<ul data-x=\"0\">\n<li data-x=\"0\">l0</li>\n</ul>\n<br />",
+  "i216-table-zero-attrs": "<table data-x=\"0\">\n<tr data-x=\"0\">\n<td data-x=\"0\">c0</td>\n</tr>\n</table>",
+  "i216-empty-div-id-zero": "",
+  "i216-anchor-star-href-target-zero": "<p><a href=\"https://example.com\" target=\"_blank\">x</a></p>",
+  "i226-outer-div-closed-in-cell": "<div class=\"a\">bar\n<table>\n<tr>\n<td>\n<p>foo</p>\n</td>\n</tr>\n</table>",
+  "ctrl-div-nonzero-attrs": "<div id=\"u-00\" class=\"1\" style=\"color:red\" role=\"note\" type=\"a\" data-x=\"0\">\n<p>ok</p>\n</div>",
+  "ctrl-anchor-href-zero-only": "<p><a data-x=\"0\" href=\"0\">a0</a></p>",
+  "ctrl-table-colspan-rowspan-zero": "<table>\n<tr>\n<td data-x=\"0\">c0</td>\n</tr>\n</table>",
+  "ctrl-refcorr95-crossed-div-across-cells": "<table>\n<tr>\n<td>\n<div class=\"x\">\n<p>A</p>\n</div>\n</td>\n<td>\n<p>B</p>\n</td>\n</tr>\n</table>",
+  "ctrl-div-inside-single-cell": "<table>\n<tr>\n<td>\n<div class=\"x\">\n<p>A</p>\n</div>\n</td>\n</tr>\n</table>"
+}

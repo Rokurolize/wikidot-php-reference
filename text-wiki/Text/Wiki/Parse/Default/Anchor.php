@@ -587,7 +587,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             if ($key === 'href') {
                 $rawHref = $rawVal;
             } elseif ($key === 'target') {
-                if ($rawVal === '') {
+                // REFCORR129 (#216): live drops falsy "0" on target attribute.
+                if ($rawVal === '' || $rawVal === '0') {
                     $target = null;
                 } elseif (strpos($rawVal, $delim) !== false) {
                     $target = '';

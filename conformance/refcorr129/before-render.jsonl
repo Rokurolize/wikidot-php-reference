@@ -1,0 +1,13 @@
+{"id": "i216-div-zero-attrs", "output": "<div id=\"u-0\" class=\"0\" style=\"0\" role=\"0\" type=\"0\" data-x=\"0\">\n<p>d0</p>\n</div>"}
+{"id": "i216-span-zero-attrs", "output": "<p><span id=\"u-0\" class=\"0\" style=\"0\" role=\"0\" type=\"0\" data-x=\"0\">s0</span></p>"}
+{"id": "i216-anchor-zero-attrs", "output": "<p><a id=\"u-0\" class=\"0\" style=\"0\" role=\"0\" type=\"0\" data-x=\"0\" href=\"0\" target=\"0\">a0</a></p>"}
+{"id": "i216-ul-li-zero-attrs", "output": "<ul id=\"u-0\" class=\"0\" style=\"0\" role=\"0\" type=\"0\" data-x=\"0\">\n<li id=\"u-0\" class=\"0\" style=\"0\" role=\"0\" type=\"0\" data-x=\"0\">l0</li>\n</ul>\n<br />"}
+{"id": "i216-table-zero-attrs", "output": "<table id=\"u-0\" class=\"0\" style=\"0\" role=\"0\" type=\"0\" data-x=\"0\">\n<tr id=\"u-0\" class=\"0\" style=\"0\" data-x=\"0\">\n<td id=\"u-0\" class=\"0\" style=\"0\" data-x=\"0\">c0</td>\n</tr>\n</table>"}
+{"id": "i216-empty-div-id-zero", "output": "<div id=\"u-0\"></div>"}
+{"id": "i216-anchor-star-href-target-zero", "output": "<p><a href=\"https://example.com\" target=\"0\">x</a></p>"}
+{"id": "i226-outer-div-closed-in-cell", "output": "<div class=\"a\">\n<table>\n<tr>\n<td>\n<p>foo</p>\n<p>bar</p>\n</td>\n</tr>\n</table>"}
+{"id": "ctrl-div-nonzero-attrs", "output": "<div id=\"u-00\" class=\"1\" style=\"color:red\" role=\"note\" type=\"a\" data-x=\"0\">\n<p>ok</p>\n</div>"}
+{"id": "ctrl-anchor-href-zero-only", "output": "<p><a data-x=\"0\" href=\"0\">a0</a></p>"}
+{"id": "ctrl-table-colspan-rowspan-zero", "output": "<table>\n<tr>\n<td data-x=\"0\">c0</td>\n</tr>\n</table>"}
+{"id": "ctrl-refcorr95-crossed-div-across-cells", "output": "<table>\n<tr>\n<td>\n<div class=\"x\">\n<p>A</p>\n</div>\n</td>\n<td>\n<p>B</p>\n</td>\n</tr>\n</table>"}
+{"id": "ctrl-div-inside-single-cell", "output": "<table>\n<tr>\n<td>\n<div class=\"x\">\n<p>A</p>\n</div>\n</td>\n</tr>\n</table>"}
