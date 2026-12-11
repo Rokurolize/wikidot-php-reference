@@ -1060,6 +1060,17 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             && isset($prevFull[1]['type']) && $prevFull[1]['type'] === 'explicit_list_end') {
             return true;
         }
+        // REFCORR171 (#364): non-empty [[footnoteblock]] with trailing horizontal
+        // whitespace before a scored [[a_]] leaves <Footnoteblock:end>\n<ws><Anchor:start,scored>
+        // after Anchor strips the blank line; suppress the synthetic <br />.
+        if ($nextFull !== null && $prevFull !== null
+            && strtolower($prevFull[0]) === 'footnoteblock'
+            && isset($prevFull[1]['type']) && $prevFull[1]['type'] === 'end'
+            && strtolower($nextFull[0]) === 'anchor'
+            && isset($nextFull[1]['type']) && $nextFull[1]['type'] === 'start'
+            && !empty($nextFull[1]['scored'])) {
+            return true;
+        }
         $next = $this->_tokenRuleAt($src, $off + $len, true);
         if ($next !== 'tableadv') {
             return false;

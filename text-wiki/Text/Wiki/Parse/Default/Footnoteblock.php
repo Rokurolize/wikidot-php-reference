@@ -41,14 +41,30 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     */
 
 	public $regex = null;
+    protected $matchedAtEof = false;
     
     function parse(){
     		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
-    		// REFCORR160 (#317): consume trailing horizontal whitespace on the
-		// [[footnoteblock]] line when followed by EOL or EOF so Newline
-		// does not emit a spurious <br /> or <p><br /></p>.
+    		$this->matchedAtEof = false;
+    		// REFCORR160 (#317) / REFCORR171 (#363): consume trailing horizontal
+		// whitespace on the [[footnoteblock]] line when followed by EOL or EOF,
+		// and track whether *this* matched [[footnoteblock]] sits at EOF (so a
+		// later duplicate [[footnoteblock]] at EOF does not suppress mid-doc ws).
 		$regex = '/(\[\[footnoteblock(\s+[^\]]+)?\]\])([ \t]*(?=\n|\z))?|($)/s';
-    		$this->wiki->source = preg_replace_callback($regex, array($this,"process"),	$this->wiki->source, 1);
+    		if (preg_match($regex, $this->wiki->source, $m, PREG_OFFSET_CAPTURE)) {
+    			$matchStart = $m[0][1];
+    			$matchEnd = $matchStart + strlen($m[0][0]);
+    			$afterMatch = substr($this->wiki->source, $matchEnd);
+    			$this->matchedAtEof = (isset($m[1][0]) && $m[1][0] !== '' && trim($afterMatch, " \t\r\n") === '');
+    			$plain = array();
+    			foreach ($m as $k => $v) {
+    				$plain[$k] = $v[0];
+    			}
+    			$replacement = $this->process($plain);
+    			$this->wiki->source = substr($this->wiki->source, 0, $matchStart)
+    				. $replacement
+    				. $afterMatch;
+    		}
     }
     
     function process($matches)
@@ -57,7 +73,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     		if(count($footnotes) == 0){
     			// REFCORR157 (#313): explicit empty [[footnoteblock]] at EOF suppresses
     			// ExplicitListParser's trailing EOF <br /> after [[/ul]]/[[/ol]].
-    			if (!empty($matches[1]) && preg_match('/\[\[footnoteblock(?:\s+[^\]]+)?\]\][ \t\r\n]*\z/s', $this->wiki->source) === 1) {
+    			if (!empty($matches[1]) && $this->matchedAtEof) {
     				$this->wiki->vars['empty_footnoteblock_at_eof'] = true;
     			}
     			return '';
@@ -112,8 +128,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     	// mid-document non-empty [[footnoteblock]] line so Newline emits <br />;
     	// keep EOF trailing whitespace consumed (REFCORR160 #317).
     	$trailWs = '';
-    	if (!empty($matches[3])
-    		&& preg_match('/\[\[footnoteblock(?:\s+[^\]]+)?\]\][ \t\r\n]*\z/s', $this->wiki->source) !== 1) {
+    	if (!empty($matches[3]) && !$this->matchedAtEof) {
     		$trailWs = $matches[3];
     	}
         return "\n".$this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title))
