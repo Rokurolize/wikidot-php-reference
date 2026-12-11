@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 /**
  *
@@ -162,7 +163,8 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
             'type' => 'start'));
         $end = $this->wiki->addToken($this->rule, array(
             'type' => 'end'));
-        return $start . $matches[1] . (isset($matches[2]) ? $matches[2] : '') . $end;
+        $body = Text_Wiki_Internal_WikidotInlineEdgeHelper::preserveTrailingEmptyAtomSpace($this->wiki, $body);
+        return $start . $body . (isset($matches[2]) ? $matches[2] : '') . $end;
     }
 
     function emptyRawBefore($src, $pos) {

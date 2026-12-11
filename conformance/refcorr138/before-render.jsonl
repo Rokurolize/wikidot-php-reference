@@ -1,0 +1,26 @@
+{"id": "i245-scored-span-nested-plain", "output": "<p><span class=\"o\">outer <span class=\"i\">inner</span> tail</span></p>"}
+{"id": "i245-ctrl-scored-span-flat", "output": "<span class=\"o\">outer tail</span>"}
+{"id": "i245-ctrl-plain-span-nested", "output": "<p><span class=\"o\">outer <span class=\"i\">inner</span> tail</span></p>"}
+{"id": "i246-tab-scored-anchor", "output": "<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\"><a href=\"/t\">tab-a</a></div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"}
+{"id": "i246-ctrl-root-scored-anchor", "output": "<a href=\"/t\">root-a</a>"}
+{"id": "i247-strong-lead-space-empty-a", "output": "<p><strong><a href=\"\"></a> text</strong></p>"}
+{"id": "i247-strong-lead-space-href-a", "output": "<p><strong><a href=\"http://example.com\"></a> text</strong></p>"}
+{"id": "i247-ctrl-strong-hoisted-a-space", "output": "<p><strong><a href=\"\"></a> text</strong></p>"}
+{"id": "i247-ctrl-em-lead-space-href-a", "output": "<p>// <a href=\"http://example.com\"></a> text//</p>"}
+{"id": "i248-strong-ws-span", "output": "<p>** **</p>"}
+{"id": "i248-em-ws-span", "output": "<p>// //</p>"}
+{"id": "i248-underline-ws-span", "output": "<p>__ __</p>"}
+{"id": "i248-strike-ws-span", "output": "<p>&#8212; &#8212;</p>"}
+{"id": "i248-sup-ws-span", "output": "<p>^^ ^^</p>"}
+{"id": "i248-sub-ws-span", "output": "<p>,, ,,</p>"}
+{"id": "i248-strong-ws-size", "output": "<p>** **</p>"}
+{"id": "i248-strong-ws-attr-span", "output": "<p>** **</p>"}
+{"id": "i248-inline-strong-ws-span", "output": "<p>a ** ** b</p>"}
+{"id": "i248-inline-strong-ws-size", "output": "<p>a ** ** b</p>"}
+{"id": "i248-strong-prefix-ws-span", "output": "<p>**a **</p>"}
+{"id": "i248-strong-prefix-ws-attr-span", "output": "<p>**a **</p>"}
+{"id": "i248-ctrl-strong-empty-span", "output": ""}
+{"id": "i248-ctrl-strong-empty-size", "output": ""}
+{"id": "i248-ctrl-tt-ws-span", "output": ""}
+{"id": "i248-ctrl-color-ws-span", "output": ""}
+{"id": "i248-ctrl-strong-ws-span-suffix", "output": "<p><strong>a</strong></p>"}

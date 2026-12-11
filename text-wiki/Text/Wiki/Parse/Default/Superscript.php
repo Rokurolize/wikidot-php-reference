@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 /**
 * 
@@ -173,6 +174,7 @@ class Text_Wiki_Parse_Superscript extends Text_Wiki_Parse {
             $this->rule, array('type' => 'end')
         );
         
+        $body = Text_Wiki_Internal_WikidotInlineEdgeHelper::preserveTrailingEmptyAtomSpace($this->wiki, $body);
         return $start . $body . $end;
     }
 }

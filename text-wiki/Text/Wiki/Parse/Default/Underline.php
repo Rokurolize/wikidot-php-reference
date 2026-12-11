@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 /**
  * 
@@ -151,6 +152,7 @@ class Text_Wiki_Parse_Underline extends Text_Wiki_Parse {
             'type' => 'start'));
         $end = $this->wiki->addToken($this->rule, array(
             'type' => 'end'));
-        return $start . $matches[1] . $end;
+        $body = Text_Wiki_Internal_WikidotInlineEdgeHelper::preserveTrailingEmptyAtomSpace($this->wiki, $body);
+        return $start . $body . $end;
     }
 }

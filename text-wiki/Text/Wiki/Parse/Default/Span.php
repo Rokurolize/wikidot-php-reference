@@ -199,19 +199,98 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // proves native List `* ` / `# ` lines do NOT preserve the trailing
         // line break — scored `[[span_]]` joins the following line into the
         // same `<li>`).
-        $pattern = '/([ \t\r\n]*)\[\[span_((?:\s[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s[^\]]*)?\]\]).)*?)\[\[\/span\]\]([ \t\r\n]*)/is';
+        // REFCORR138 (#245): balance nested plain `[[span]]...[[/span]]` as
+        // well as nested scored `[[span_]]...[[/span]]` so a scored opener
+        // wrapping a plain `[[span]]` pairs with its matching outer closer
+        // rather than emitting crossed tokens.
+        $tagPattern = '/\[\[span_((?:\s[^\]]*)?)\]\]|\[\[span(?:\s.[^\]]*)?\]\]|\[\[\/span\]\]/is';
         do {
             $oldSource = $this->wiki->source;
-            $this->wiki->source = preg_replace_callback(
-                $pattern,
-                function ($matches) use ($oldSource) {
-                    return $this->replaceScoredSpanEarly($matches, $oldSource);
-                },
-                $oldSource,
-                -1,
-                $count,
-                PREG_OFFSET_CAPTURE
-            );
+            if (stripos($oldSource, '[[span_') === false) {
+                break;
+            }
+            if (!preg_match_all($tagPattern, $oldSource, $events, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
+                break;
+            }
+            $stack = array();
+            $innermost = array();
+            foreach ($events as $ev) {
+                $tag = $ev[0][0];
+                $off = $ev[0][1];
+                $len = strlen($tag);
+                if (strncasecmp($tag, '[[/span]]', 9) === 0) {
+                    if (empty($stack)) {
+                        continue;
+                    }
+                    $open = array_pop($stack);
+                    if ($open['scored']) {
+                        if (!$open['has_inner_scored']) {
+                            $innermost[] = array(
+                                'open_start' => $open['start'],
+                                'body_start' => $open['end'],
+                                'attr' => $open['attr'],
+                                'close_start' => $off,
+                                'close_end' => $off + $len,
+                            );
+                        }
+                        if (!empty($stack)) {
+                            $stack[count($stack) - 1]['has_inner_scored'] = true;
+                        }
+                    } elseif ($open['has_inner_scored'] && !empty($stack)) {
+                        $stack[count($stack) - 1]['has_inner_scored'] = true;
+                    }
+                } else {
+                    $isScored = (strncasecmp($tag, '[[span_', 7) === 0);
+                    $stack[] = array(
+                        'scored' => $isScored,
+                        'start' => $off,
+                        'end' => $off + $len,
+                        'attr' => ($isScored && isset($ev[1][0])) ? $ev[1][0] : '',
+                        'has_inner_scored' => false,
+                    );
+                }
+            }
+            if (empty($innermost)) {
+                break;
+            }
+            $out = '';
+            $cursor = 0;
+            $srcLen = strlen($oldSource);
+            foreach ($innermost as $pair) {
+                $leadStart = $pair['open_start'];
+                while ($leadStart > $cursor) {
+                    $ch = $oldSource[$leadStart - 1];
+                    if ($ch === ' ' || $ch === "\t" || $ch === "\r" || $ch === "\n") {
+                        $leadStart--;
+                    } else {
+                        break;
+                    }
+                }
+                $trailEnd = $pair['close_end'];
+                while ($trailEnd < $srcLen) {
+                    $ch = $oldSource[$trailEnd];
+                    if ($ch === ' ' || $ch === "\t" || $ch === "\r" || $ch === "\n") {
+                        $trailEnd++;
+                    } else {
+                        break;
+                    }
+                }
+                $full = substr($oldSource, $leadStart, $trailEnd - $leadStart);
+                $leadRaw = substr($oldSource, $leadStart, $pair['open_start'] - $leadStart);
+                $bodyRaw = substr($oldSource, $pair['body_start'], $pair['close_start'] - $pair['body_start']);
+                $trailRaw = substr($oldSource, $pair['close_end'], $trailEnd - $pair['close_end']);
+                $out .= substr($oldSource, $cursor, $leadStart - $cursor);
+                $out .= $this->replaceScoredSpanEarly(array(
+                    array($full, $leadStart),
+                    array($leadRaw, $leadStart),
+                    array($pair['attr'], $pair['open_start'] + 7),
+                    array($bodyRaw, $pair['body_start']),
+                    array($trailRaw, $pair['close_end']),
+                ), $oldSource);
+                $cursor = $trailEnd;
+            }
+            $out .= substr($oldSource, $cursor);
+            $this->wiki->source = $out;
         } while ($oldSource !== $this->wiki->source);
     }
 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 /**
  * 
@@ -62,6 +63,7 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
     // the pair match; process() emits no tokens for it, so nothing renders and
     // the surrounding line structure is untouched.
     public $regex = "/\*\*\*\*|\*\*([^\s\n](?:.*[^\s\n])?)\*\*/U";
+    protected static $anchorSupportsEdgeLead = null;
 
     /**
      * 
@@ -132,15 +134,27 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
 
         parent::parse();
 
-        $delim = preg_quote($this->wiki->delim, '/');
-        $placeholder = $delim . '\d+' . $delim;
-        $regex = '/\*\*([ \t]+((?:' . $placeholder . ')+)[ \t]*[^\s\n](?:.*[^\s\n])?)\*\*/U';
-        $this->wiki->source = preg_replace_callback(
-            $regex,
-            array(&$this, 'processLeadingTokenBody'),
-            $this->wiki->source
-        );
-
+        // REFCORR138 (#247): Colortext::parse() already restores Anchor
+        // edge_lead inside `<Anchor_start> <Anchor_end>` before Strong runs,
+        // so parent::parse() handles `**[[a]] [[/a]]y**` without a second pass
+        // that falsely wraps authored `** [[a]][[/a]] text**`. Retain the
+        // legacy pass only when a historical before-replay overlays an older
+        // Anchor.php that lacks edge_lead support.
+        if (self::$anchorSupportsEdgeLead === null) {
+            $anchorPath = __DIR__ . '/Anchor.php';
+            self::$anchorSupportsEdgeLead = is_file($anchorPath)
+                && strpos((string)@file_get_contents($anchorPath), "'edge_lead'") !== false;
+        }
+        if (!self::$anchorSupportsEdgeLead) {
+            $delim = preg_quote($this->wiki->delim, '/');
+            $placeholder = $delim . '\d+' . $delim;
+            $regex = '/\*\*([ \t]+((?:' . $placeholder . ')+)[ \t]*[^\s\n](?:.*[^\s\n])?)\*\*/U';
+            $this->wiki->source = preg_replace_callback(
+                $regex,
+                array(&$this, 'processLeadingTokenBody'),
+                $this->wiki->source
+            );
+        }
         if ($guarded) {
             $this->wiki->source = str_replace("\x0B", '', $this->wiki->source);
         }
@@ -205,6 +219,7 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
         if ($body === '') {
             return '';
         }
+        $body = Text_Wiki_Internal_WikidotInlineEdgeHelper::preserveTrailingEmptyAtomSpace($this->wiki, $body);
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start'));
         

@@ -92,6 +92,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * run consisting only of a scored span keeps its bare-element shape.
      */
     protected $scoredSpans = array();
+    protected $tabScoredAnchors = array();
 
     protected $skipMap = null;
     protected $blockLeadSkipMap = null;
@@ -122,10 +123,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     function parse() {
         $this->scoredSpans = array();
+        $this->tabScoredAnchors = array();
         $this->initSkipMaps();
         $hasHoriz = false;
         $hasTableadv = false;
         $hasInlineListLead = false;
+        $hasTabview = false;
         foreach ($this->wiki->tokens as $tok) {
             $r = isset($tok[0]) ? $tok[0] : '';
             if ($r === 'Horiz') {
@@ -134,6 +137,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $hasTableadv = true;
             } elseif ($r === 'List' && !empty($tok[1]['inline_list_lead'])) {
                 $hasInlineListLead = true;
+            } elseif ($r === 'Tabview') {
+                $hasTabview = true;
             }
         }
         if ($hasHoriz) {
@@ -145,9 +150,48 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if (stripos($this->wiki->source, '[[span_') !== false) {
             $this->tokenizeScoredSpans();
         }
+        if ($hasTabview && !empty($this->wiki->vars['scored_anchors'])
+            && is_array($this->wiki->vars['scored_anchors'])) {
+            $this->collectTabScoredAnchors();
+        }
         parent::parse();
         if ($hasInlineListLead) {
             $this->collapseInlineListLeadSeparators();
+        }
+    }
+
+    /**
+     * REFCORR138 (#246): Tabview::_handleTab() wraps each tab body in fresh
+     * `\n\n` delimiters after Anchor has already run, so live Wikidot wraps
+     * standalone scored `[[a_ ...]]...[[/a]]` inside `[[tab]]` in `<p>...</p>`.
+     * Record scored-anchor end tokens that sit inside a tab body so process()
+     * does not suppress their paragraph wrapper.
+     */
+    protected function collectTabScoredAnchors() {
+        $delim = $this->wiki->delim;
+        $scoredAnchors = $this->wiki->vars['scored_anchors'];
+        if (!preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $this->wiki->source, $matches)) {
+            return;
+        }
+        $tabDepth = 0;
+        foreach ($matches[1] as $tidStr) {
+            $tid = (int)$tidStr;
+            if (!isset($this->wiki->tokens[$tid])) {
+                continue;
+            }
+            $tok = $this->wiki->tokens[$tid];
+            if ($tok[0] === 'Tabview' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'tabStart') {
+                    $tabDepth++;
+                } elseif ($tok[1]['type'] === 'tabEnd' && $tabDepth > 0) {
+                    $tabDepth--;
+                }
+            } elseif ($tabDepth > 0) {
+                $lit = $delim . $tidStr . $delim;
+                if (isset($scoredAnchors[$lit])) {
+                    $this->tabScoredAnchors[$lit] = true;
+                }
+            }
         }
     }
 
@@ -1146,6 +1190,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // [[a_]]X[[/a]] or a line ending with a scored anchor), keep it bare.
         if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
             foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
+                if (!empty($this->tabScoredAnchors[$endTok])) {
+                    continue;
+                }
                 $endLen = strlen($endTok);
                 if ($endLen > 0 && substr($trimmedRun, -$endLen) === $endTok && strpos($trimmedRun, $startTok) !== false) {
                     return $run;
