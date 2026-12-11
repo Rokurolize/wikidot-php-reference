@@ -1,0 +1,10 @@
+{
+  "i335-live-witness-angle-precedence-over-earlier-double-at": "<p>@@a <span style=\"white-space: pre-wrap;\">x@@</span></p>",
+  "i335-live-witness-angle-precedence-with-footnote": "<p>@@<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> <span style=\"white-space: pre-wrap;\">x@@</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. nf</div>\n</div>",
+  "i335-variation-angle-with-inner-double-at-and-later-closer": "",
+  "i335-control-double-at-with-unclosed-angle-still-closes": "<p><span style=\"white-space: pre-wrap;\">a&#32;@&lt;x</span></p>",
+  "i335-control-double-at-closed-before-glued-triple-at-angle": "<p><span style=\"white-space: pre-wrap;\">a&#32;</span><span style=\"white-space: pre-wrap;\">x</span></p>",
+  "i336-live-witness-glued-3-4-at-angle-discard-trailing-run": "<p>@@z@@</p>\n<table class=\"wiki-content-table\">\n<tr>\n<td colspan=\"2\">@</td>\n</tr>\n</table>",
+  "i336-variation-glued-3-at-angle-discard-trailing-glued-angle": "<p><span style=\"white-space: pre-wrap;\">b&#32;</span></p>",
+  "i336-control-glued-3-at-angle-exact-2-at-closer": ""
+}

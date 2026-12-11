@@ -1,0 +1,90 @@
+{
+  "provenance": {
+    "round": "REFCORR164",
+    "mission": "Wave 54 Slot 2 — live-parity fixes in Raw.php closing #335 and #336 (#339 deferred to Slot 3 Paragraph.php)",
+    "base_commit": "27bbc030a0",
+    "saved_source_matches": true,
+    "live_access_in_this_round": true,
+    "live_probe_slugs": [
+      "w54-s2-diag-01",
+      "w54-s2-diag-02",
+      "w54-s2-diag-03",
+      "w54-s2-diag-04"
+    ],
+    "offline_mode": true
+  },
+  "cases": {
+    "i335-live-witness-angle-precedence-over-earlier-double-at": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#335",
+      "source": "@@a @<x@@>@",
+      "source_sha256": "e293e24bb827079f04bbeaf79d85dbea96c42f65a7b1aacd95719680f55929c5",
+      "expected_html": "<p>@@a <span style=\"white-space: pre-wrap;\">x@@</span></p>",
+      "expected_html_sha256": "be7d3488c9ac7a9e35e89a68bd674a2a3bbdd18bd51e5ac397ede7245c6e2323",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s2-min-01"
+    },
+    "i335-live-witness-angle-precedence-with-footnote": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#335",
+      "source": "@@[[footnote]]nf[[/footnote]] @<x@@>@",
+      "source_sha256": "1d3b15e5b7f3f3e1ba6fa9370498c192f95a353462ea23044bd0694c935c3a80",
+      "expected_html": "<p>@@<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> <span style=\"white-space: pre-wrap;\">x@@</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. nf</div>\n</div>",
+      "expected_html_sha256": "5a2598783adba1ea4d9e4434030a873b5a6c03234c98219eb6f553b2ab326ee3",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s2-min-02"
+    },
+    "i335-variation-angle-with-inner-double-at-and-later-closer": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#335",
+      "source": "@@a @<x@@>@ b@@",
+      "source_sha256": "e2e55b7e14b262978236a8fca7c40ce476df0493849e3e80335cd3e75b3697bb",
+      "expected_html": "",
+      "expected_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w54-s2-diag-03"
+    },
+    "i335-control-double-at-with-unclosed-angle-still-closes": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#335",
+      "source": "@@a @<x@@",
+      "source_sha256": "bd0ee1fe7d734376581aef0a5ba06eed439a47ae00533d56af19bcf13c1b5532",
+      "expected_html": "<p><span style=\"white-space: pre-wrap;\">a&#32;@&lt;x</span></p>",
+      "expected_html_sha256": "cdf9c36c5203105364694cbf31d5901ee7d90d3a3006c5d77c552a6dfc65021c",
+      "live_page": null
+    },
+    "i335-control-double-at-closed-before-glued-triple-at-angle": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#335",
+      "source": "@@a @@@<x>@",
+      "source_sha256": "7d22ecec3c0a2c7a62ea0704715179b82f317198adb0aca8732d57e0082e6a1f",
+      "expected_html": "<p><span style=\"white-space: pre-wrap;\">a&#32;</span><span style=\"white-space: pre-wrap;\">x</span></p>",
+      "expected_html_sha256": "94855182bdc5982343492a73129e0569430644eedf7943f2ec019735e176ea61",
+      "live_page": null
+    },
+    "i336-live-witness-glued-3-4-at-angle-discard-trailing-run": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#336",
+      "source": "@@@<angle>@@@@@z@@\n\n||||@@@@<angle>@@@@ ||",
+      "source_sha256": "f8d146643c0abaff0dfa7b25d422cbaf91126b4af111fb8448ae6a75282d9e84",
+      "expected_html": "<p>@@z@@</p>\n<table class=\"wiki-content-table\">\n<tr>\n<td colspan=\"2\">@</td>\n</tr>\n</table>",
+      "expected_html_sha256": "6684ddfd729789fb4b78368a7b265dd04c71ed5e89040c5ad7b67a1459c4f843",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s2-min-03"
+    },
+    "i336-variation-glued-3-at-angle-discard-trailing-glued-angle": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#336",
+      "source": "@@@<a>@@@@<b >@",
+      "source_sha256": "ef45e901665c2866265682aadd671dabfc60a046f8b13360dbfa25517295f2ef",
+      "expected_html": "<p><span style=\"white-space: pre-wrap;\">b&#32;</span></p>",
+      "expected_html_sha256": "31db7f34c0e5a36aa86ba2e29c06ddcf3b9022213772b889e9ae7ab1a681d2cd",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w54-s2-diag-04"
+    },
+    "i336-control-glued-3-at-angle-exact-2-at-closer": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#336",
+      "source": "@@@<a>@@@",
+      "source_sha256": "b705e014465718c59e1f530cc044c8d6d34d314e1b4494fe099e149c56aba67d",
+      "expected_html": "",
+      "expected_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "live_page": null
+    }
+  }
+}
