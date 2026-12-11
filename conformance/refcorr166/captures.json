@@ -1,0 +1,123 @@
+{
+  "provenance": {
+    "round": "REFCORR166",
+    "mission": "Wave 55 Slot 2 — live-parity fix in Paragraph.php for issue #339",
+    "base_commit": "8256c4e8f1",
+    "saved_source_matches": true,
+    "live_access_in_this_round": true,
+    "live_probe_slugs": [
+      "w55-s2-339-cell",
+      "w55-s2-339-cell-3p",
+      "w55-s2-339-mid-cell",
+      "w55-s2-339-interrow",
+      "w55-s2-339-trailrow",
+      "w55-s2-339-after"
+    ],
+    "reused_live_witness_slugs": [
+      "w53-s2-min-11",
+      "w54-s2-diag-01"
+    ],
+    "offline_mode": true
+  },
+  "cases": {
+    "i339-live-witness-hcell-hoist-blank": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[hcell]]a[[/hcell]]\n[[hcell_]]x\n\ny[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "fd679334962db0f5566217a250ba0f5618fdc0151d1f6da220365b54fc438b88",
+      "expected_html": "[[hcell_]]xy[[/hcell]]\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>",
+      "expected_html_sha256": "f689217296f0fa4180851ae0f4191f775d76b6fcdcc7d3c4f4eda8f9e6fd2fb7",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w53-s2-min-11"
+    },
+    "i339-variation-hcell-hoist-three-segments": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[hcell]]a[[/hcell]]\n[[hcell_]]x\n\ny\n\nz[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "27db87d0ce20bb015470abdbcfd765ec851c98839e8ebdfc712fb9823d1b2da8",
+      "expected_html": "[[hcell_]]x\n<p>y</p>\nz[[/hcell]]\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>",
+      "expected_html_sha256": "a3cf3ce5f696f4ddb922febeb06384f2c65a0499f26f73bd24e7a9fbf5d3a2cb",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w54-s2-diag-01"
+    },
+    "i339-variation-cell-hoist-blank": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[cell_]]x\n\ny[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2b2e824dcf364db82df6eb2c5f171a33eebc16c93dc016cb96edaec1f53cce2c",
+      "expected_html": "[[cell_]]xy[[/cell]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "53c1c33d2dad40f06eb99263e98d8fd21df35f0c97a4b8b9094732d0a604be01",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w55-s2-339-cell"
+    },
+    "i339-variation-cell-hoist-three-segments": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[cell_]]x\n\ny\n\nz[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "290c932a14185b796f6d9f49fcb58dfa8f22a77beccc331e7ea8a7a8177aac29",
+      "expected_html": "[[cell_]]x\n<p>y</p>\nz[[/cell]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "44abe2b4e636a8a93bad421de83105353652e0b1f92b89778588266f0b025157",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w55-s2-339-cell-3p"
+    },
+    "i339-variation-mid-cell-hoist-blank": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[cell_]]x\n\ny[[/cell]]\n[[cell]]b[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "cc188a04b2d7139bc032ce6aa5b422f800a642256cb4f403b1708178ebd05e19",
+      "expected_html": "[[cell_]]xy[[/cell]]\n<table>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "expected_html_sha256": "ffbf04eb9f3222d5694ff2acd59e5e2c2b52eb9b99d557d58319c621f9d5574a",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w55-s2-339-mid-cell"
+    },
+    "i339-variation-inter-row-blank": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\nx\n\ny\n[[row]]\n[[cell]]b[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "eddefbc4fa98c0aa227fcfba538d503fa3339952a8fe6c5bf8d756725f6b28dd",
+      "expected_html": "xy\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "expected_html_sha256": "9d4190336b237b687d619455eb23ac65dd3a8998469c424284fcad0d175cbd12",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w55-s2-339-interrow"
+    },
+    "i339-variation-trailing-invalid-row-blank": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[row]]\n[[hcell_]]x\n\ny[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "11e5f18c5ae62a15d78001b17a154fd27012337b3b85b2826f23b9f682964a3f",
+      "expected_html": "[[row]]<br />\n[[hcell_]]xy[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "cfcd388faae1759af9e2dfe61631655d23233c85e06b18c01b727f5e5c3477d9",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w55-s2-339-trailrow"
+    },
+    "i339-variation-hcell-hoist-trailing-para": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[hcell]]a[[/hcell]]\n[[hcell_]]x\n\ny[[/hcell]]\n[[/row]]\n[[/table]]\n\nafter",
+      "source_sha256": "e357b34a761de4ad7cdbf760fbf04ce079d2304c9ff055a8b5f21812ec59573f",
+      "expected_html": "[[hcell_]]xy[[/hcell]]\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>\n<p>after</p>",
+      "expected_html_sha256": "210ea4f611fc26b0c106152fd2bdf9b6d2899c59606383dc4b5a295df00f07f2",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w55-s2-339-after"
+    },
+    "i339-control-normal-cell-blank-line": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nx\n\ny\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "e0fe8975be9cbf2d922d80ccdaae47af6c2b0e4d8e994edceca4935d5a8ffee1",
+      "expected_html": "<table>\n<tr>\n<td>\n<p>x</p>\n<p>y</p>\n</td>\n</tr>\n</table>",
+      "expected_html_sha256": "d14217aed871ec750f2a46f1ad455070425c76c6b3043b4b9b22db93a726a7b0",
+      "provenance": "offline-control"
+    },
+    "i339-control-normal-cell-inline-blank": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[cell]]x\n\ny[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "aee1260cc066b416c7cf5bf255031edf2bd639c6ada02198e13e36e745588269",
+      "expected_html": "<table>\n<tr>\n<td>\n<p>x</p>\n<p>y</p>\n</td>\n</tr>\n</table>",
+      "expected_html_sha256": "d14217aed871ec750f2a46f1ad455070425c76c6b3043b4b9b22db93a726a7b0",
+      "provenance": "offline-control"
+    },
+    "i339-control-hcell-hoist-single-line": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#339",
+      "source": "[[table]]\n[[row]]\n[[hcell]]a[[/hcell]]\n[[hcell_]]x[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "1bf04baa4b51dce8cc5c922ca186497c512fec2cfd39a2ff9cb529a56d0c260a",
+      "expected_html": "[[hcell_]]x[[/hcell]]\n<table>\n<tr>\n<th>a</th>\n</tr>\n</table>",
+      "expected_html_sha256": "61d7eb0162ba23cc6fa7789c1fe2cba13545c296313f5f9eadc081fcb73e5615",
+      "provenance": "offline-control"
+    }
+  }
+}
