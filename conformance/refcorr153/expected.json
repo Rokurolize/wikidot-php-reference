@@ -1,0 +1,14 @@
+{
+  "i289-live-witness-trailing-scored-row": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n</table>",
+  "i289-trailing-scored-row-with-attrs": "[[row_ class=&quot;bad&quot;]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table class=\"t1\">\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "i289-two-trailing-scored-rows": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell]]d[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "i290-live-witness-cross-row-hcell-pairing": "<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n<th>theta</th>\n</tr>\n</table>",
+  "i290-cross-row-cell-closer-td": "<table>\n<tr>\n<td>z[[/row]]<br />\n[[row]]<br />\n[[cell_]]eps</td>\n<td>theta</td>\n</tr>\n</table>",
+  "i290-cross-row-followed-by-valid-row": "<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n</tr>\n<tr>\n<td>after</td>\n</tr>\n</table>",
+  "i289-i290-combined": "[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>z[[/row]]<br />\n[[row]]<br />\n[[hcell_]]eps</th>\n</tr>\n</table>",
+  "ctrl-i289-only-scored-row-stays-literal": "<p>[[table]]<br />\n[[row_]]<br />\n[[cell]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "ctrl-i289-trailing-plain-text-stays-literal": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\ntail<br />\n[[/table]]</p>",
+  "ctrl-i289-trailing-valid-row-with-scored-cell-stays-literal": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "ctrl-i290-unclosed-cell-no-closer-stays-literal": "<p>[[table]]<br />\n[[row]][[cell]]z[[/row]]<br />\n[[/table]]</p>",
+  "ctrl-i290-normal-two-row-table": "<table>\n<tr>\n<td>a</td>\n<th>b</th>\n</tr>\n<tr>\n<td>c</td>\n</tr>\n</table>"
+}
