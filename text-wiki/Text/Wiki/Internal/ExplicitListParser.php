@@ -493,7 +493,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
                 continue;
             }
-            // Before Blockquote end(s) at EOF (REFCORR85/95) or Heading/Horiz/Blockquote start (REFCORR93 / REFCORR123 #178.3)
+            // Before Blockquote end(s) (REFCORR85/95; REFCORR135 #237) or Heading/Horiz/Blockquote start (REFCORR93 / REFCORR123 #178.3)
             if (!$scored && ($this->isOnlyBlockquoteEnds($rest, $delim, $d)
                 || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $rest, $hm)
                     && isset($this->wiki->tokens[(int)$hm[2]])
@@ -516,7 +516,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = substr($source, 0, $afterEnd) . $tail;
                 continue;
             }
-            // Blank line + prose / Tabview (REFCORR3 C-SUSPECT-G15-1; REFCORR130 #218, #224)
+            // Blank line + prose / Tabview / Deflist / Table (REFCORR3 C-SUSPECT-G15-1; REFCORR130 #218, #224; REFCORR135 #238)
             if (preg_match('/^\n{2,}/', $rest, $nm)) {
                 $nlLen = strlen($nm[0]);
                 if (!$scored && preg_match('/^' . $d . '(\d+)' . $d . '/', substr($rest, $nlLen), $tvm)
@@ -528,9 +528,15 @@ class Text_Wiki_Internal_ExplicitListParser
                     && substr($rest, $nlLen, 3) !== '[[/' && substr($rest, $nlLen, 2) !== '= '
                     && !(preg_match('/^\[\[table(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i', substr($rest, $nlLen)) === 1
                         && stripos($rest, '[[/table]]', $nlLen) !== false)) {
-                    $this->wiki->tokens[$endKey][1]['trail'] = "\n";
-                    $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
-                        . $this->addListTok('explicit_raw_nl') . substr($rest, $nlLen);
+                    // REFCORR135 (#238): preserve a literal \n before downstream line-anchored
+                    // Deflist (`: `) and Table (`||`) so they still match and Newline emits <br />.
+                    if (substr($rest, $nlLen, 2) === ': ' || substr($rest, $nlLen, 2) === '||') {
+                        $source = substr($source, 0, $afterEnd) . "\n" . substr($rest, $nlLen);
+                    } else {
+                        $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                        $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
+                            . $this->addListTok('explicit_raw_nl') . substr($rest, $nlLen);
+                    }
                 }
             }
         }
@@ -542,13 +548,12 @@ class Text_Wiki_Internal_ExplicitListParser
         $tk = isset($this->wiki->tokens[(int)$id]) ? $this->wiki->tokens[(int)$id] : null;
         return ($tk !== null && $tk[0] === $rule && Text_Wiki_Internal_TokenTraits::tokenType($tk) === $type);
     }
+    // REFCORR135 (#237): match leading \n* + Blockquote:end without EOF anchor
+    // so non-EOF blockquotes containing explicit lists keep <br /> and bare lead text.
     protected function isOnlyBlockquoteEnds($rest, $delim, $d)
     {
-        if (!preg_match('/^\n*((?:' . $d . '\d+' . $d . '\s*)+)\n*$/', $rest, $bqm)) { return false; }
-        $ids = Text_Wiki_Internal_TokenStream::findAllIds($bqm[1], $delim);
-        if (empty($ids)) { return false; }
-        foreach ($ids as $id) { if (!$this->isTok($id, 'Blockquote', 'end')) { return false; } }
-        return true;
+        if (!preg_match('/^\n*' . $d . '(\d+)' . $d . '/', $rest, $bqm)) { return false; }
+        return $this->isTok($bqm[1], 'Blockquote', 'end');
     }
     protected function openTokenDepth($prefix, $ruleName)
     {
