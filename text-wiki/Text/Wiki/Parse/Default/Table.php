@@ -122,33 +122,45 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             
             // get the number of cells (columns) in this row
             $last = count($cell) - 1;
-            // REFCORR95 (#2500 p13) / REFCORR131 (#221): when a simple table ends
-            // an explicit [[li]], List has already placed explicit_item_end /
-            // explicit_list_end tokens after the final `||` on the last row.
-            // Preserve them after </table> only when the tail contains exclusively
-            // those list closers (and optional whitespace); when a following
-            // [[li]]...[[/li]] is swallowed into $cell[$last], live Wikidot drops
-            // the entire tail including the trailing closers.
+            // REFCORR95 (#2500 p13) / REFCORR131 (#221) / REFCORR144 (#261):
+            // when a simple table ends an explicit [[li]], List has already placed
+            // explicit_item_end / explicit_list_end tokens after the final `||` on
+            // the last row. ExplicitListParser may also append post-list tokens
+            // (Newline, explicit_br_no_nl, explicit_raw_nl) or spliced following
+            // prose directly after explicit_list_end on that same line. Preserve
+            // the leading list closers when nothing non-whitespace follows, and
+            // preserve both the closers and the post-list tail when the leading
+            // closer run terminates with explicit_list_end; when a following
+            // [[li]]...[[/li]] is swallowed after explicit_item_end (#221), live
+            // Wikidot drops the entire tail including the trailing closers.
             if ($rowIdx === count($rows) - 1 && $last >= 1 && $cell[$last] !== ''
                 && strpos($cell[$last], $this->wiki->delim) !== false) {
                 $d = preg_quote($this->wiki->delim, '/');
                 $candidateClosers = '';
-                $remainder = preg_replace_callback(
-                    '/' . $d . '(\d+)' . $d . '/',
-                    function ($m) use (&$candidateClosers) {
+                $lastCloserType = null;
+                $pos = 0;
+                $len = strlen($cell[$last]);
+                while ($pos < $len) {
+                    if (preg_match('/\G[ \t]*' . $d . '(\d+)' . $d . '/', $cell[$last], $m, 0, $pos)) {
                         $tid = $m[1];
                         $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
                         if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])
                             && ($tok[1]['type'] === 'explicit_item_end' || $tok[1]['type'] === 'explicit_list_end')) {
                             $candidateClosers .= $this->wiki->delim . $tid . $this->wiki->delim;
-                            return '';
+                            $lastCloserType = $tok[1]['type'];
+                            $pos += strlen($m[0]);
+                            continue;
                         }
-                        return $m[0];
-                    },
-                    $cell[$last]
-                );
-                if ($candidateClosers !== '' && trim($remainder) === '') {
-                    $trailingClosers .= $candidateClosers;
+                    }
+                    break;
+                }
+                $remainder = substr($cell[$last], $pos);
+                if ($candidateClosers !== '') {
+                    if (trim($remainder) === '') {
+                        $trailingClosers .= $candidateClosers;
+                    } elseif ($lastCloserType === 'explicit_list_end') {
+                        $trailingClosers .= $candidateClosers . $remainder;
+                    }
                 }
             }
             

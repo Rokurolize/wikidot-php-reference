@@ -1,0 +1,12 @@
+{"id": "i261-min-1-ul-2row-eof", "output": "<ul>\n<li>||~ x ||~ y ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "i261-min-2-ul-1row-eof", "output": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "i261-min-3-ol-1row-eof", "output": "<ol>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "i261-min-4-ul-single-nl-prose", "output": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "i261-min-5-ul-blank-nl-prose", "output": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "i261-min-6-ul-horiz", "output": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n<hr />"}
+{"id": "i261-ul-heading", "output": "<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n<h1 id=\"toc0\"><span>Head</span></h1>"}
+{"id": "i261-nested-ul-eof", "output": "<ul>\n<li>outer<br />\n<ul>\n<li>inner<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "ctrl-min-7-div-ul", "output": "<div>\n<ul>\n<li>a<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n</li>\n</ul>\n</div>"}
+{"id": "ctrl-i221-mid-li", "output": "<ul>\n<li>|| a || b ||</li>\n<li>lead<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>"}
+{"id": "ctrl-nested-outer-mid-li", "output": "<ul>\n<li>outer1<br />\n<ul>\n<li>inner<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
+{"id": "ctrl-plain-table-trailing-junk", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>"}
