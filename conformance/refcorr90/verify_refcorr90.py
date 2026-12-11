@@ -113,18 +113,10 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    # REFCORR122 addendum: the 5 uppercase/mixed-case opaque-scheme freelink
-    # cases (#2269) omit class="newpage" on live Wikidot (confirmed by this
-    # round's own frozen captures.json, previously masked via strip_newpage).
-    # Keep expected.json and after-render.jsonl untouched as historical
-    # provenance and reconcile those 5 pins here.
-    REFCORR122_OMITS_NEWPAGE = {
-        '2269-mailto-upper', '2269-tel-mixed', '2269-news-upper',
-        '2269-mailto-label', '2269-sms-upper',
-    }
-    def _reconcile_122(cid, want):
-        return want.replace(' class="newpage"', '') if cid in REFCORR122_OMITS_NEWPAGE else want
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != _reconcile_122(cid, want)]
+    # REFCORR126 (#200) supersedes REFCORR122: live saved pages emit
+    # class="newpage" on nonexistent uppercase/mixed-case opaque-scheme local
+    # links, matching this round's original expected.json and after-render.jsonl.
+    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -173,7 +165,7 @@ def main():
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items()
                           if cid not in REFCORR95_MOVED_TO_SPAN and baseline.get(cid) != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != _reconcile_122(cid, want)]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
 
     mechanism_fail = []
     # #2269: uppercase MAILTO: slugifies to local page token (no external url)

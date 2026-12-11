@@ -1,0 +1,33 @@
+{"id": "199-http-upper", "output": "<p><a href=\"HTTP://example.com\">HTTP://example.com</a></p>"}
+{"id": "199-https-upper", "output": "<p><a href=\"HTTPS://example.com\">HTTPS://example.com</a></p>"}
+{"id": "199-svn-lower", "output": "<p><a class=\"newpage\" href=\"/svn:example-com\">//example.com</a></p>"}
+{"id": "199-file-lower", "output": "<p><a href=\"file://foo\">file://foo</a></p>"}
+{"id": "199-irc-lower", "output": "<p><a href=\"irc://example.com\">irc://example.com</a></p>"}
+{"id": "199-tel-lower", "output": "<p><a href=\"tel:123\">tel:123</a></p>"}
+{"id": "199-mms-bare", "output": "<p><a href=\"mms:foo\">mms:foo</a></p>"}
+{"id": "199-news-bare", "output": "<p><a href=\"news:comp.test\">news:comp.test</a></p>"}
+{"id": "199-ctrl-http-lower", "output": "<p><a href=\"http://example.com\">http://example.com</a></p>"}
+{"id": "199-ctrl-mailto-lower", "output": "<p><a href=\"mailto:a@b.com\">mailto:a@b.com</a></p>"}
+{"id": "199-ctrl-mms-slashes", "output": "<p><a href=\"mms://example.com\">mms://example.com</a></p>"}
+{"id": "199-ctrl-news-slashes", "output": "<p><a href=\"news://example.com\">news://example.com</a></p>"}
+{"id": "200-feed-upper", "output": "<p><a href=\"/feed:http:example-com\">http://example.com</a></p>"}
+{"id": "200-mailto-upper", "output": "<p><a href=\"/mailto:a-b-com\">a@b.com</a></p>"}
+{"id": "200-tel-upper", "output": "<p><a href=\"/tel:123\">123</a></p>"}
+{"id": "200-tel-mixed", "output": "<p><a href=\"/tel:123\">123</a></p>"}
+{"id": "200-news-upper", "output": "<p><a href=\"/news:comp-test\">comp.test</a></p>"}
+{"id": "200-sms-upper", "output": "<p><a href=\"/sms:123\">123</a></p>"}
+{"id": "200-ctrl-normal-cat", "output": "<p><a class=\"newpage\" href=\"/foo:bar\">bar</a></p>"}
+{"id": "201-lead-spaces", "output": "<a href=\"/%20%20foo\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "201-interior-spaces", "output": "<a href=\"/foo%20%20bar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "201-url-spaces", "output": "<a href=\"https://example.com/a%20%20b\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "201-frag-spaces", "output": "<a href=\"#a%20%20b\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "201-tab", "output": "<a href=\"/foo%20%20%20%20bar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "201-ctrl-single-space", "output": "<a href=\"/foo%20bar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "201-ctrl-newline", "output": "<a href=\"/foobar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>"}
+{"id": "208-ufffd-bracket", "output": "<p>a <strong>b</strong></p>\n<p><span style=\"white-space: pre-wrap;\">c&#32;&#32;d</span></p>\n<p><span style=\"white-space: pre-wrap;\">e&#32;&#32;f</span></p>\n<p>110</p>"}
+{"id": "208-ctrl-ufffd-unknown", "output": "<p><span style=\"white-space: pre-wrap;\">c&#32;&#32;d</span></p>\n<p>9995</p>"}
+{"id": "209-rawpair-hello", "output": "<p>hello</p>"}
+{"id": "209-rawpair-between-divs", "output": "<div class=\"probe-a\">\n<p>X</p>\n</div>\n<div class=\"probe-b\">\n<p>Y</p>\n</div>"}
+{"id": "209-ctrl-single-raw", "output": ""}
+{"id": "209-ctrl-empty-tt", "output": ""}
+{"id": "209-ctrl-empty-span", "output": ""}

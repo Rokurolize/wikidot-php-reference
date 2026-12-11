@@ -189,7 +189,18 @@ def main():
         'control-tt-empty-paragraph-root': '',
         'control-970-attributed-div': '<div class="x"></div>',
     }
-    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101, **SUPERSEDED_REFCORR107}
+    # REFCORR126 (#209) addendum: live Wikidot retains <p></p> for `@@@@ @@@@`
+    # across Stage 2 tidy, so control-rawpair-attributed-div renders
+    # `<div class="x">\n<p></p>\n</div>` (matching expected.json before bare
+    # libtidy.so.58 erasure).
+    SUPERSEDED_REFCORR126 = {
+        'control-rawpair-attributed-div': '<div class="x">\n<p></p>\n</div>',
+    }
+    SUPERSEDED_BEFORE_REFCORR126 = {
+        'variation-rawpair-unattributed-div': '<div>\n<p></p>\n</div>',
+        'control-rawpair-attributed-div': '<div class="x">\n<p></p>\n</div>',
+    }
+    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101, **SUPERSEDED_REFCORR107, **SUPERSEDED_REFCORR126}
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
@@ -275,7 +286,8 @@ def main():
     variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
     control_identity_fail = [cid for cid in CONTROLS
                              if cid not in SUPERSEDED_CURRENT and baseline.get(cid) != got.get(cid)]
-    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
+    before_replay_fail = [cid for cid, want in before_rows.items()
+                          if baseline.get(cid) != SUPERSEDED_BEFORE_REFCORR126.get(cid, want)]
     after_record_fail = [cid for cid, want in after_rows.items()
                          if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 

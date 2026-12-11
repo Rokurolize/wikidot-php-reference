@@ -53,7 +53,6 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         $starLocal = !empty($options['star']);
         // REFCORR122 (H11-06 / H08-14): uppercase/mixed-case opaque-scheme
         // local slugs omit class="newpage" on live Wikidot.
-        $skipNewpage = !empty($options['skipNewpage']);
 
         // A bare external URL target is an external link, not a local slug.
         if ($url) {
@@ -162,7 +161,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         } else {
             $href = sprintf($href, $page . $suffix);
         }
-        $css = $skipNewpage ? '' : $this->formatConf(' class="%s"', 'css_new');
+        $css = $this->formatConf(' class="%s"', 'css_new');
         if ($starLocal && trim($css) === '') {
             // REFCORR19 F7: a starred local triple link to a page that does
             // not exist must still carry class="newpage" on live. The

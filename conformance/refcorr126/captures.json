@@ -1,0 +1,294 @@
+{
+  "provenance": {
+    "round": "REFCORR126",
+    "site": "sandbox-for-codex.wikidot.com",
+    "saved_source_matches": true,
+    "live_access_in_this_round": false,
+    "issues": [
+      "#199",
+      "#200",
+      "#201",
+      "#208",
+      "#209"
+    ],
+    "slugs": [
+      "w39-s4-08",
+      "w39-s4-10",
+      "w39-s4-16",
+      "w39-s4-17",
+      "w39-s4-18",
+      "w39-s4-19",
+      "w39-s4-20",
+      "w39-s4-21",
+      "w39-s2-05",
+      "w39-s2-22",
+      "w39-s2-25"
+    ]
+  },
+  "cases": {
+    "199-http-upper": {
+      "issue": "#199",
+      "live_slug": "w39-s4-16",
+      "source": "[[[HTTP://example.com]]]",
+      "source_sha256": "002ce9cc78542b9a2470b93e96027337ab6c52b4eee56e4657307609ef294eaa",
+      "live_html": "<p><a class=\"newpage\" href=\"/http:example-com\">//example.com</a></p>",
+      "live_html_sha256": "c98bb7d5353ce7cd9896e57ddc857c6a768e36ebb0ea62eb4a26b567a1661f90"
+    },
+    "199-https-upper": {
+      "issue": "#199",
+      "live_slug": "w39-s4-16",
+      "source": "[[[HTTPS://example.com]]]",
+      "source_sha256": "199f69ec56b62304378a544f1579cd5607339f0b63a37a9552f2a21fbe65c7b7",
+      "live_html": "<p><a class=\"newpage\" href=\"/https:example-com\">//example.com</a></p>",
+      "live_html_sha256": "5970d3385bba3bbd4f4db7dd6f06ba7c4e6ea3036c765fc90430a688994fc65a"
+    },
+    "199-svn-lower": {
+      "issue": "#199",
+      "live_slug": "w39-s4-17",
+      "source": "[[[svn://example.com]]]",
+      "source_sha256": "0a5bb6591bc67f6052805865f5d3e1105c7755325dff4a2e4c75ce4983528676",
+      "live_html": "<p><a href=\"svn://example.com\">svn://example.com</a></p>",
+      "live_html_sha256": "73dcdebbb59fd1888ba3862abd76d9e227ae41f5f8e8536f6f4cc46be5e1e3c5"
+    },
+    "199-file-lower": {
+      "issue": "#199",
+      "live_slug": "w39-s4-17",
+      "source": "[[[file://foo]]]",
+      "source_sha256": "e2d2be5ddd8b4eb1680565d2a917b14ebed80890d7d8791e2753138ecc4422a0",
+      "live_html": "<p><a class=\"newpage\" href=\"/file:foo\">//foo</a></p>",
+      "live_html_sha256": "e7f5291c14b9b550ec21d693838a38c8d5947e04a2eccadae6c45b5002635204"
+    },
+    "199-irc-lower": {
+      "issue": "#199",
+      "live_slug": "w39-s4-17",
+      "source": "[[[irc://example.com]]]",
+      "source_sha256": "facc38244fca9e8c827e5deaf532a7c4841acf89f502ff2450040cf82e68573d",
+      "live_html": "<p><a class=\"newpage\" href=\"/irc:example-com\">//example.com</a></p>",
+      "live_html_sha256": "7811c3bd202a1bee6df808a84f6c58141978322fd047241b3b6a5326afccb700"
+    },
+    "199-tel-lower": {
+      "issue": "#199",
+      "live_slug": "w39-s4-21",
+      "source": "[[[tel:123]]]",
+      "source_sha256": "f5ade64137f8df05a9f1619402e4a7eccde4b1ca5536e61acc0d0bff67b20bd8",
+      "live_html": "<p><a class=\"newpage\" href=\"/tel:123\">123</a></p>",
+      "live_html_sha256": "74ae2f9bc7b5767f79634f0c28b628c4298c95fa0931625fbe229b045d24c32d"
+    },
+    "199-mms-bare": {
+      "issue": "#199",
+      "live_slug": "w39-s4-21",
+      "source": "[[[mms:foo]]]",
+      "source_sha256": "94838e7259b948139590ed33fe151d9b78a94accca6a1a94b046bb85297c93ca",
+      "live_html": "<p><a class=\"newpage\" href=\"/mms:foo\">foo</a></p>",
+      "live_html_sha256": "a941a4ed43f2e8c652fd6323f8e8102f5d59a204617da1264c24a818c906432f"
+    },
+    "199-news-bare": {
+      "issue": "#199",
+      "live_slug": "w39-s4-21",
+      "source": "[[[news:comp.test]]]",
+      "source_sha256": "59346819dcfd53cbda384e11b597396f337739d6ad3ba8788df3d2668faa14ca",
+      "live_html": "<p><a class=\"newpage\" href=\"/news:comp-test\">comp.test</a></p>",
+      "live_html_sha256": "6cd2976f9e7cc843c39b6dd9aa31be066e843db80ef5ce213f300c3586f744d1"
+    },
+    "199-ctrl-http-lower": {
+      "issue": "#199",
+      "live_slug": "w39-s4-16",
+      "source": "[[[http://example.com]]]",
+      "source_sha256": "f73944ed9a4fcf7feb3e98b1768a271213acee90351d666ee577f8b43ceedbd6",
+      "live_html": "<p><a href=\"http://example.com\">http://example.com</a></p>",
+      "live_html_sha256": "6e424370fafc3bdbad0cb5b54ca32a6d9c8c37619950835747a785fd42caf4d4"
+    },
+    "199-ctrl-mailto-lower": {
+      "issue": "#199",
+      "live_slug": "w39-s4-16",
+      "source": "[[[mailto:a@b.com]]]",
+      "source_sha256": "145cd5442cf3ae2de7af5ae75514c726ed25fcd11dbe29d7ec7817da4c959e45",
+      "live_html": "<p><a href=\"mailto:a@b.com\">mailto:a@b.com</a></p>",
+      "live_html_sha256": "ec897653adf6ed285b5360b6375006d913d8fa97b05044585f2dabc5850d6463"
+    },
+    "199-ctrl-mms-slashes": {
+      "issue": "#199",
+      "live_slug": "w39-s4-21",
+      "source": "[[[mms://example.com]]]",
+      "source_sha256": "ad0bc1b532f470ae2209d6816463460dd376f2502be92ec983280d340cea9c79",
+      "live_html": "<p><a href=\"mms://example.com\">mms://example.com</a></p>",
+      "live_html_sha256": "9bd5310366faf8c3626fdba18ce1cac23cb12e717843fd87edafdb6ec75035d6"
+    },
+    "199-ctrl-news-slashes": {
+      "issue": "#199",
+      "live_slug": "w39-s4-21",
+      "source": "[[[news://example.com]]]",
+      "source_sha256": "fb4fb3010d2e37cd40cdba15682924a0cb13cb1a6f0a284222e22825930bd087",
+      "live_html": "<p><a href=\"news://example.com\">news://example.com</a></p>",
+      "live_html_sha256": "3d4dad00c7aaf1764f58657e1a0fe3a6d029109937ac0b6e96e015d7e0a9e0b2"
+    },
+    "200-feed-upper": {
+      "issue": "#200",
+      "live_slug": "w39-s4-08",
+      "source": "[[[FEED:http://example.com]]]",
+      "source_sha256": "d20866f339d9574d58b3cbd7d009fe05388c0af0bf7ba1a8dc248dedc49f1020",
+      "live_html": "<p><a class=\"newpage\" href=\"/feed:http:example-com\">http://example.com</a></p>",
+      "live_html_sha256": "7e37cfd253e7e296d75022aeb36f0b1d246b79fcf8ac9f75ecc7e1c1ccdedafc"
+    },
+    "200-mailto-upper": {
+      "issue": "#200",
+      "live_slug": "w39-s4-08",
+      "source": "[[[MAILTO:a@b.com]]]",
+      "source_sha256": "487f68326dbbefd0ac18ba61ef87c72ab4ef416975c2ce47e791685a2af007bd",
+      "live_html": "<p><a class=\"newpage\" href=\"/mailto:a-b-com\">a@b.com</a></p>",
+      "live_html_sha256": "25d7920442a5a9b60f3dba00fdbfe01a951a837e14691f4ae0a07f1a31890c00"
+    },
+    "200-tel-upper": {
+      "issue": "#200",
+      "live_slug": "w39-s4-18",
+      "source": "[[[TEL:123]]]",
+      "source_sha256": "6025f9350b04ceabf827c37449dc3971fe801cfb815348b8fe34248a7a790268",
+      "live_html": "<p><a class=\"newpage\" href=\"/tel:123\">123</a></p>",
+      "live_html_sha256": "74ae2f9bc7b5767f79634f0c28b628c4298c95fa0931625fbe229b045d24c32d"
+    },
+    "200-tel-mixed": {
+      "issue": "#200",
+      "live_slug": "w39-s4-18",
+      "source": "[[[Tel:123]]]",
+      "source_sha256": "d854be4ad69fabbac8d685ed281bf5940992c421de2bf26abe61288a81f36651",
+      "live_html": "<p><a class=\"newpage\" href=\"/tel:123\">123</a></p>",
+      "live_html_sha256": "74ae2f9bc7b5767f79634f0c28b628c4298c95fa0931625fbe229b045d24c32d"
+    },
+    "200-news-upper": {
+      "issue": "#200",
+      "live_slug": "w39-s4-18",
+      "source": "[[[NEWS:comp.test]]]",
+      "source_sha256": "b90d0628fe805999a4a9fe48a5b86e90a6062ff9f19b0e56e959524dd51fdbc7",
+      "live_html": "<p><a class=\"newpage\" href=\"/news:comp-test\">comp.test</a></p>",
+      "live_html_sha256": "6cd2976f9e7cc843c39b6dd9aa31be066e843db80ef5ce213f300c3586f744d1"
+    },
+    "200-sms-upper": {
+      "issue": "#200",
+      "live_slug": "w39-s4-18",
+      "source": "[[[SMS:123]]]",
+      "source_sha256": "d13ae2842255dcdd3aef66f54b2040635fafe3d3edd7381e7b93d62d124088e4",
+      "live_html": "<p><a class=\"newpage\" href=\"/sms:123\">123</a></p>",
+      "live_html_sha256": "f23ba92c7c567837fc2afe50d2fdb40397877bbb0504a7f52f79dc3bd403365c"
+    },
+    "200-ctrl-normal-cat": {
+      "issue": "#200",
+      "live_slug": "w39-s4-08",
+      "source": "[[[foo:bar]]]",
+      "source_sha256": "18f23948bfc7296091074799b5f21bc8054d13009961e1e7d5059cf90ef5b461",
+      "live_html": "<p><a class=\"newpage\" href=\"/foo:bar\">bar</a></p>",
+      "live_html_sha256": "1e7e2e0f802e676d20fc80ff4937efe94890400c7960841f970d9da6089701d9"
+    },
+    "201-lead-spaces": {
+      "issue": "#201",
+      "live_slug": "w39-s4-10",
+      "source": "[[image https://example.com/a.png link=\"  foo\"]]",
+      "source_sha256": "18813c5f107b32eaf104891a7c6d0995479791a58eaeae1133b0a27a5af06c8e",
+      "live_html": "<a href=\"/%20foo\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "e0f0b937d7adcdf2c3bd93ab83ef61b2013f6f15d8ec2773d9443428dc99053d"
+    },
+    "201-interior-spaces": {
+      "issue": "#201",
+      "live_slug": "w39-s4-19",
+      "source": "[[image https://example.com/a.png link=\"foo  bar\"]]",
+      "source_sha256": "fbef217ac51cc2bd2dbae0d6ee36274d55530c0233e966cc819be46c4ee73d05",
+      "live_html": "<a href=\"/foo%20bar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "35dfd6e66cc0ee67d5f683591f1f2d36b6b0e19ce354e14f03f0775d72f8e461"
+    },
+    "201-url-spaces": {
+      "issue": "#201",
+      "live_slug": "w39-s4-19",
+      "source": "[[image https://example.com/a.png link=\"https://example.com/a  b\"]]",
+      "source_sha256": "b5122a0070ac044ed5753212f9cb10b240d6c816bb5e03761844dcab1747264d",
+      "live_html": "<a href=\"https://example.com/a%20b\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "6bcfb4ef584ac54b030fa7fad923983fc558ad665eec9955cd3c249c78593801"
+    },
+    "201-frag-spaces": {
+      "issue": "#201",
+      "live_slug": "w39-s4-20",
+      "source": "[[image https://example.com/a.png link=\"#a  b\"]]",
+      "source_sha256": "cdf0c73b2c33214c688fe52539a8cb3531554d19ae1b80c31f7be17f2495b5ec",
+      "live_html": "<a href=\"#a%20b\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "12bc81fcfa14ca85fa283e07a261e7c14d10589fdb31fed5423600af7d37860f"
+    },
+    "201-tab": {
+      "issue": "#201",
+      "live_slug": "w39-s4-20",
+      "source": "[[image https://example.com/a.png link=\"foo\tbar\"]]",
+      "source_sha256": "a260bd162a0743659ed9cf672a950e96c6a599d48b952561495ba1b08a64090c",
+      "live_html": "<a href=\"/foo%20bar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "35dfd6e66cc0ee67d5f683591f1f2d36b6b0e19ce354e14f03f0775d72f8e461"
+    },
+    "201-ctrl-single-space": {
+      "issue": "#201",
+      "live_slug": "w39-s4-19",
+      "source": "[[image https://example.com/a.png link=\"foo bar\"]]",
+      "source_sha256": "27df283966e8b76d9ffe4205c894077bb3b98850424e85ade13361647d1ebed0",
+      "live_html": "<a href=\"/foo%20bar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "35dfd6e66cc0ee67d5f683591f1f2d36b6b0e19ce354e14f03f0775d72f8e461"
+    },
+    "201-ctrl-newline": {
+      "issue": "#201",
+      "live_slug": "w39-s4-19",
+      "source": "[[image https://example.com/a.png link=\"foo\nbar\"]]",
+      "source_sha256": "3093bdc2f4a27d9fafb488f981a8838cd1b57ec4b8834ce4079b9c11a69b31c2",
+      "live_html": "<a href=\"/foobar\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>",
+      "live_html_sha256": "e817a452b32811b86118cf5d357b66f380d24b9b3a13f96f3ef4bb786a3603f6"
+    },
+    "208-ufffd-bracket": {
+      "issue": "#208",
+      "live_slug": "w39-s2-05",
+      "source": "a  **b**\n\n@@c  d@@\n\n@<e  f>@\n\n�1�",
+      "source_sha256": "dbb8ede9e035d59fa195c69bb28e6ceb22666f3142ad786e46dc3727c87b3596",
+      "live_html": "<p>a <strong>b</strong></p>\n<p><span style=\"white-space: pre-wrap;\">c&#32;&#32;d</span></p>\n<p><span style=\"white-space: pre-wrap;\">e&#32;&#32;f</span></p>\n<p><span style=\"white-space: pre-wrap;\">e&#32;&#32;f</span></p>",
+      "live_html_sha256": "44cc75768201aedc1fe8a382e4f2cdc11ea622090986594d362781a2a6c3f916"
+    },
+    "208-ctrl-ufffd-unknown": {
+      "issue": "#208",
+      "live_slug": "w39-s2-05",
+      "source": "@@c  d@@\n\n�999�",
+      "source_sha256": "e084bd485572ff8295723ecdad5342191f2fa7cad5c34746fa268768f8672a16",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">c&#32;&#32;d</span></p>\n<p>9995</p>",
+      "live_html_sha256": "f3a10e011e6df5e49534dc0a39fcec1cdd79e4054c116ca744f8e2d5bdfa2b9c"
+    },
+    "209-rawpair-hello": {
+      "issue": "#209",
+      "live_slug": "w39-s2-25",
+      "source": "@@@@ @@@@\n\nhello",
+      "source_sha256": "260c10136cc6ce960ae52add5d7f7bae6b3238e8fbe6c4c21fe599e22bc3ed06",
+      "live_html": "<p></p>\n<p>hello</p>",
+      "live_html_sha256": "0b95fb53b7587628718e9392ee9989781aa0c5be75e2aa8516b8d53b72353eb8"
+    },
+    "209-rawpair-between-divs": {
+      "issue": "#209",
+      "live_slug": "refcorr49:L-B7-RAWPAIRLINE",
+      "source": "[[div class=\"probe-a\"]]\nX\n[[/div]]\n\n@@@@ @@@@\n\n[[div class=\"probe-b\"]]\nY\n[[/div]]",
+      "source_sha256": "8642db6e234d51f18b11351bb6309a618cf807efa575d97f055f79b4f1dc0568",
+      "live_html": "<div class=\"probe-a\">\n<p>X</p>\n</div>\n<p></p>\n<div class=\"probe-b\">\n<p>Y</p>\n</div>",
+      "live_html_sha256": "3edf830199199df1a39b5d7dc2b1fcfee26f099462c8e876721c55a6274389c0"
+    },
+    "209-ctrl-single-raw": {
+      "issue": "#209",
+      "live_slug": "refcorr107:s03b_raw_empty_control",
+      "source": "@@@@",
+      "source_sha256": "e8151b2c92fd188cec72b573a289fefc9d06d3116ba4eb2c8a8719ebf15c1270",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "209-ctrl-empty-tt": {
+      "issue": "#209",
+      "live_slug": "refcorr107:s03b_tt_space",
+      "source": "{{ }}",
+      "source_sha256": "d82ed7c069a834c2d4a55d0ddc202241d7022c76288f7d6cd1f7c4f4a1b77b81",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "209-ctrl-empty-span": {
+      "issue": "#209",
+      "live_slug": "refcorr107:empty_span",
+      "source": "[[span class=\"x\"]][[/span]]",
+      "source_sha256": "58923fd60df67b7c7cc36cfba684f2052466f5f924093a94f00409668c668fe9",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

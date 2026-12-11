@@ -919,6 +919,7 @@ class Text_Wiki {
         $this->vars['scored_anchors'] = array();
         $this->vars['continued_div_leads'] = array();
         $this->vars['rawCancelOwners'] = array();
+        $this->vars['preserveEmptyRawPairParagraphs'] = array();
         $this->vars['externalLinks'] = array();
         $this->vars['internalLinksExist'] = array();
         $this->vars['internalLinksNotExist'] = array();
@@ -945,7 +946,14 @@ class Text_Wiki {
                 // load may have failed; only parse if
                 // an object is in the array now
                 if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
+                    $rawStartId = ($name === 'Raw') ? $this->nextTokenId : null;
+                    if ($name === 'Tighten') {
+                        $this->recordPreserveEmptyRawPairParagraphs();
+                    }
                     $this->parseObj[$name]->parse();
+                    if ($rawStartId !== null && strpos($this->source, "\xEF\xBF\xBD") !== false) {
+                        $this->renumberAngleRawBeforePlainRaw($rawStartId);
+                    }
                 }
             }
             
@@ -1207,6 +1215,15 @@ class Text_Wiki {
                 }
             }
         }
+        if (!empty($this->vars['preserveEmptyRawPairParagraphs'])) {
+            $remappedPreserve = array();
+            foreach ($this->vars['preserveEmptyRawPairParagraphs'] as $oldPid => $flag) {
+                if (isset($map[$oldPid])) {
+                    $remappedPreserve[$map[$oldPid]] = $flag;
+                }
+            }
+            $this->vars['preserveEmptyRawPairParagraphs'] = $remappedPreserve;
+        }
         $this->tokenSource = $newTokenSource;
         $this->tokens = $newTokens;
         $this->nextTokenId = $newId;
@@ -1359,7 +1376,8 @@ class Text_Wiki {
                 while ($digitEnd < $n && ctype_digit($bytes[$digitEnd])) {
                     $digitEnd++;
                 }
-                if ($digitEnd < $n && $bytes[$digitEnd] === "\xFF" && $origin[$digitEnd] === 'O') {
+                if ($digitEnd < $n && $bytes[$digitEnd] === "\xFF"
+                    && ($origin[$digitEnd] === 'O' || $origin[$digitEnd] === 'L')) {
                     $collisionId = (int)substr($bytes, $i + 1, $digitEnd - $i - 1);
                     if (isset($this->tokens[$collisionId])) {
                         $html .= $this->renderTokenId($collisionId);
@@ -1509,9 +1527,146 @@ class Text_Wiki {
     *
     */
 
-    public function purifyStage2($html)
+    /**
+     * REFCORR126 (#209): record Paragraph start token IDs whose pre-Tighten
+     * body consists solely of >=2 empty non-angle Raw tokens separated by
+     * horizontal whitespace (`@@@@ @@@@`). Stage 2 libtidy.so.58 drops empty
+     * `<p></p>`, whereas live Wikidot retains `<p></p>` for these paragraphs.
+     */
+    /**
+     * REFCORR126 (#208): ensure @<...>@ raw tokens precede @@...@@ raw tokens
+     * across the full 1-indexed [$startId, $this->nextTokenId) range (working
+     * around Raw::parse()'s 0-indexed count loop that skipped the final Raw token).
+     */
+    private function renumberAngleRawBeforePlainRaw($startId)
     {
-        return Text_Wiki_Internal_Stage2Purifier::purifyStage2($html);
+        $angleIds = array();
+        $plainIds = array();
+        for ($tid = $startId; $tid < $this->nextTokenId; $tid++) {
+            if (!isset($this->tokens[$tid]) || $this->tokens[$tid][0] !== 'Raw') {
+                continue;
+            }
+            if (!empty($this->tokens[$tid][1]['angle'])) {
+                $angleIds[] = $tid;
+            } else {
+                $plainIds[] = $tid;
+            }
+        }
+        if (empty($angleIds) || empty($plainIds)) {
+            return;
+        }
+        $oldOrder = array_merge($angleIds, $plainIds);
+        $sorted = $oldOrder;
+        sort($sorted, SORT_NUMERIC);
+        if ($oldOrder === $sorted) {
+            return;
+        }
+        $map = array();
+        $newTokens = array();
+        $newSources = array();
+        foreach ($oldOrder as $idx => $oldId) {
+            $newId = $sorted[$idx];
+            $map[$oldId] = $newId;
+            $newTokens[$newId] = $this->tokens[$oldId];
+            if (isset($this->tokenSource[$oldId])) {
+                $newSources[$newId] = $this->tokenSource[$oldId];
+            }
+        }
+        foreach ($sorted as $id) {
+            $this->tokens[$id] = $newTokens[$id];
+            if (isset($newSources[$id])) {
+                $this->tokenSource[$id] = $newSources[$id];
+            } else {
+                unset($this->tokenSource[$id]);
+            }
+        }
+        if (!empty($this->vars['rawCancelOwners'])) {
+            $remapped = array();
+            foreach ($this->vars['rawCancelOwners'] as $oid => $val) {
+                $remapped[isset($map[$oid]) ? $map[$oid] : $oid] = $val;
+            }
+            $this->vars['rawCancelOwners'] = $remapped;
+        }
+        $delim = $this->delim;
+        $this->source = preg_replace_callback('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', function ($m) use ($map, $delim) {
+            $oid = (int)$m[1];
+            if (isset($map[$oid])) {
+                return $delim . $map[$oid] . $delim;
+            }
+            return $m[0];
+        }, $this->source);
+    }
+
+    private function recordPreserveEmptyRawPairParagraphs()
+    {
+        if (!is_string($this->source) || strpos($this->source, $this->delim) === false) {
+            return;
+        }
+        $emptyNonAngleRaw = array();
+        foreach ($this->tokens as $tid => $tok) {
+            if (isset($tok[0]) && $tok[0] === 'Raw'
+                && isset($tok[1]['text']) && $tok[1]['text'] === ''
+                && empty($tok[1]['angle'])) {
+                $emptyNonAngleRaw[(int)$tid] = true;
+            }
+        }
+        if (count($emptyNonAngleRaw) < 2) {
+            return;
+        }
+        $parts = explode($this->delim, $this->source);
+        $partCount = count($parts);
+        $inParaId = null;
+        $rawCount = 0;
+        $hasSpace = false;
+        $valid = false;
+        for ($p = 0; $p < $partCount; $p++) {
+            if (($p & 1) === 0) {
+                $chunk = $parts[$p];
+                if ($inParaId !== null && $chunk !== '') {
+                    if (strspn($chunk, " \t") === strlen($chunk)) {
+                        $hasSpace = true;
+                    } else {
+                        $valid = false;
+                    }
+                }
+            } else {
+                if ($p + 1 >= $partCount) {
+                    break;
+                }
+                $key = $parts[$p];
+                if ($key === '' || !ctype_digit($key) || !isset($this->tokens[(int)$key])) {
+                    $valid = false;
+                    continue;
+                }
+                $tid = (int)$key;
+                $tok = $this->tokens[$tid];
+                $rule = isset($tok[0]) ? $tok[0] : '';
+                $type = isset($tok[1]['type']) ? $tok[1]['type'] : null;
+                if ($rule === 'Paragraph' && $type === 'start') {
+                    $inParaId = $tid;
+                    $rawCount = 0;
+                    $hasSpace = false;
+                    $valid = true;
+                } elseif ($rule === 'Paragraph' && $type === 'end') {
+                    if ($inParaId !== null && $valid && $rawCount >= 2 && $hasSpace) {
+                        $this->vars['preserveEmptyRawPairParagraphs'][$inParaId] = true;
+                    }
+                    $inParaId = null;
+                    $valid = false;
+                } elseif ($inParaId !== null) {
+                    if (isset($emptyNonAngleRaw[$tid])) {
+                        $rawCount++;
+                    } else {
+                        $valid = false;
+                    }
+                }
+            }
+        }
+    }
+
+    public function purifyStage2($html, $emptyPSentinel = null)
+    {
+        return Text_Wiki_Internal_Stage2Purifier::purifyStage2($html, $emptyPSentinel);
     }
 
     /**
@@ -1548,12 +1703,19 @@ class Text_Wiki {
 
     function render($format = 'Xhtml')
     {
-        $output = $this->renderStage1($format, true);
+        $emptyPSentinel = null;
+        if (!empty($this->vars['preserveEmptyRawPairParagraphs'])) {
+            $emptyPSentinel = "\xEE\x80\x82";
+            while (strpos($this->source, $emptyPSentinel) !== false) {
+                $emptyPSentinel .= "\xEE\x80\x82";
+            }
+        }
+        $output = $this->renderStage1($format, true, $emptyPSentinel);
         if ($this->isError($output)) {
             return $output;
         }
 
-        $output = $this->purifyStage2($output);
+        $output = $this->purifyStage2($output, $emptyPSentinel);
 
         // return the rendered source text.
         return $output;
@@ -1570,7 +1732,7 @@ class Text_Wiki {
     *
     */
 
-    private function renderStage1($format, $purifyUfffd)
+    private function renderStage1($format, $purifyUfffd, $emptyPSentinel = null)
     {
         // the rendering method we're going to use from each rule
         $format = ucwords(strtolower($format));
@@ -1663,6 +1825,13 @@ class Text_Wiki {
                         }
                     }
                     $output .= $renderedToken;
+                    if ($emptyPSentinel !== null
+                        && $rule === 'Paragraph'
+                        && isset($opts['type']) && $opts['type'] === 'start'
+                        && !empty($this->vars['preserveEmptyRawPairParagraphs'][$key])
+                        && $renderedToken === '<p>') {
+                        $output .= $emptyPSentinel;
+                    }
                     $trailingLiteral = '';
             }
         }
