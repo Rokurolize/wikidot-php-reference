@@ -288,6 +288,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if ($splitCount > 0) {
                         $segments = array();
                         $segAttrs = array($attrs);
+                        $segScoredFlags = array($scored);
                         $segStart = 0;
                         for ($idx = 0; $idx < $splitCount; $idx++) {
                             $inPos = $innerMs[$idx][0][1];
@@ -295,11 +296,23 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $inAttrStr = isset($innerMs[$idx][2][0]) ? $innerMs[$idx][2][0] : '';
                             $segments[] = substr($body, $segStart, $inPos - $segStart);
                             $segAttrs[] = $this->buildAnchorAttrs($inAttrStr);
+                            $segScoredFlags[] = (isset($innerMs[$idx][1][0]) && $innerMs[$idx][1][0] === '_');
                             $segStart = $inPos + $inLen;
                         }
                         $segments[] = substr($body, $segStart);
 
+                        $firstStartTok = null;
                         foreach ($segments as $idx => $segBody) {
+                            // REFCORR150 (#281): strip leading [ \t]*\n after a scored
+                            // [[a_]] opener and trailing \n before the closing [[/a]]
+                            // in split nested anchors, matching the single-anchor path.
+                            $segIsScored = !empty($segScoredFlags[$idx]);
+                            if ($segIsScored && preg_match('/^[ \t]*\n/', $segBody, $lm)) {
+                                $segBody = substr($segBody, strlen($lm[0]));
+                            }
+                            if ($idx === $splitCount && ($scored || $segIsScored) && substr($segBody, -1) === "\n") {
+                                $segBody = substr($segBody, 0, -1);
+                            }
                             $segTrail = '';
                             if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                                 $segTrail = $tm[0];
@@ -316,10 +329,21 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $eTok = $this->wiki->addToken($this->rule, $eOpts);
                             if ($segScored) {
                                 $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                                $firstStartTok = $sTok;
                             }
                             $out .= $sTok . $segBody . $eTok . $segTrail;
                         }
                         $out .= $consumedText;
+                        // REFCORR150 (#281): when an outer scored [[a_]] wraps a block
+                        // construct (e.g. [[table]]) via a nested anchor and has trailing
+                        // text before its outer [[/a]], emit the outer scored closer after
+                        // $consumedText so Paragraph keeps that trailing run bare.
+                        if ($scored && $consumedText !== '' && $firstStartTok !== null
+                            && preg_match('/\[\[(?:table|div_?|ul_?|ol_?|collapsible|note|tabview)\b/i', $body) === 1) {
+                            $outerEndTok = $this->wiki->addToken($this->rule, array('type' => 'end', 'scored' => true));
+                            $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
+                            $out .= $outerEndTok;
+                        }
                     } else {
                         $sOpts = array('type' => 'start', 'attrs' => $attrs);
                         $eOpts = array('type' => 'end');

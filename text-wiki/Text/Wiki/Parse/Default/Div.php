@@ -272,6 +272,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         }
         $n = strlen($src);
         $events = array();
+        $openDepth = 0;
         $cursor = 0;
         $noMoreOpenerEnd = false;
         while ($cursor < $n) {
@@ -284,17 +285,40 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 if (preg_match('/\G\[\[\/div\]\] */i', $src, $cm, 0, $clPos)) {
                     $end = $clPos + strlen($cm[0]);
                     $events[] = array('type' => 'C', 'start' => $clPos, 'end' => $end);
+                    if ($openDepth > 0) {
+                        $openDepth--;
+                    }
                     $cursor = $end;
                 } else {
                     $cursor = $clPos + 8;
                 }
             } else {
-                // REFCORR123 (#184) + REFCORR137 (#244): if a same-line `[[div class="b"]]...[[/div]]\n`
-                // only matched by swallowing `[[/div]]` at the end of its opener tail,
-                // do not consume `[[/div]]` as an opener so the enclosing `[[div]]`
-                // pairs with it and the second pass parses `[[div class="b"]]`.
-                if (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos)
-                    && !(isset($om[2]) && preg_match('/\]\].*\[\[\/div$/is', $om[2]) === 1)) {
+                // REFCORR123 (#184) + REFCORR137 (#244) + REFCORR150 (#280):
+                // If an opener match swallowed `[[/div]]` at the end of its
+                // DOTALL tail (e.g. `[[div ...]]...[[/div]]\n`), only accept it
+                // when enough `[[/div]]` closers remain after the opener to
+                // close both any enclosing open `[[div]]`s and this opener
+                // (`>= $openDepth + 1`); otherwise reject it so the enclosing
+                // `[[div]]` pairs with the swallowed `[[/div]]`.
+                $matchedOp = (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos) === 1);
+                $swallowsClose = ($matchedOp && isset($om[2]) && preg_match('/\]\].*\[\[\/div$/is', $om[2]) === 1);
+                $acceptOp = $matchedOp;
+                if ($swallowsClose) {
+                    $evEndCheck = $opPos + strlen($om[0]);
+                    $neededClosers = $openDepth + 1;
+                    $foundClosers = 0;
+                    $scanClose = $evEndCheck;
+                    while ($foundClosers < $neededClosers) {
+                        $nextClose = stripos($src, '[[/div]]', $scanClose);
+                        if ($nextClose === false) {
+                            break;
+                        }
+                        $foundClosers++;
+                        $scanClose = $nextClose + 8;
+                    }
+                    $acceptOp = ($foundClosers >= $neededClosers);
+                }
+                if ($acceptOp) {
                     $leadNl = ($opPos > $cursor && $src[$opPos - 1] === "\n") ? "\n" : '';
                     $evStart = ($leadNl !== '') ? $opPos - 1 : $opPos;
                     $evEnd = $opPos + strlen($om[0]);
@@ -306,10 +330,10 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                         'underscore' => $om[1],
                         'attrs' => isset($om[2]) ? $om[2] : '',
                     );
+                    $openDepth++;
                     $cursor = $evEnd;
                 } else {
-                    if (preg_match('/\G\[\[div_?\s/i', $src, $_wsCheck, 0, $opPos)
-                        && !(isset($om[2]) && preg_match('/\]\].*\[\[\/div$/is', $om[2]) === 1)) {
+                    if (!$swallowsClose && preg_match('/\G\[\[div_?\s/i', $src, $_wsCheck, 0, $opPos)) {
                         $noMoreOpenerEnd = true;
                     }
                     $cursor = $opPos + 5;

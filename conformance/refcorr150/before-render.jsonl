@@ -1,0 +1,10 @@
+{"id": "i280-live-witness-scored-div-anchor-double-close", "output": "<p>[[div_ id=&quot;u-x1&quot;]]<a href=\"http://example.com\">c</a>[[/div]][[/div]]<br />\nd<br />\n[[/div]]</p>"}
+{"id": "i280-scored-div-anchor-single-close-before-body", "output": "<p>[[div_ class=&quot;box&quot;]]<a href=\"http://example.com\">c</a>[[/div]]<br />\nbody<br />\n[[/div]]</p>"}
+{"id": "i281-live-witness-nested-scored-anchor-table", "output": "<p><a href=\"/start\"><br /></a> <a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p><a href=\"/start\"></a> y</p>"}
+{"id": "i281-nested-scored-anchor-leading-spaces-nl-table", "output": "<p><a href=\"/start\"></a> <a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p><a href=\"/start\"></a> z</p>"}
+{"id": "ctrl-i280-refcorr123-nested-empty-div", "output": "<div class=\"a\">\n<div class=\"b\"></div>\n</div>"}
+{"id": "ctrl-i280-refcorr137-nested-div-dotall-span-anchor", "output": "<div class=\"a\">[[div class=&quot;b&quot;]]<span class=\"s\">x</span><a href=\"/y\">y</a></div>\n<br />\n[[/div]]"}
+{"id": "ctrl-i280-no-trailing-close-div", "output": "<p>[[div_ id=&quot;u-x1&quot;]]<a href=\"http://example.com\">c</a>[[/div]][[/div]]<br />\nd</p>"}
+{"id": "ctrl-i281-refcorr99-scored-nested-in-div", "output": "<p>[[div class=&quot;case-p06&quot;]]<a href=\"/1\">a</a> <a href=\"/2\">b</a> c<br />\n[[/div]]</p>"}
+{"id": "ctrl-i281-refcorr99-standalone-scored-nested", "output": "<p><a href=\"/1\">a</a> <a href=\"/2\">b</a> c</p>"}
+{"id": "ctrl-i281-unscored-nested-anchor-table", "output": "<p><a href=\"/start\"><br /></a> <a href=\"/start\"></a></p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p><a href=\"/start\"></a> y</p>"}
