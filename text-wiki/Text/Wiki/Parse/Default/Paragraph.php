@@ -295,7 +295,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
-                    if ($tabDepth > 0 || $collapsibleDepth > 0 || empty($scoredBeforeBlock[$lit])) {
+                    if (empty($scoredBeforeBlock[$lit])) {
                         $this->scopedScoredAnchors[$lit] = true;
                     }
                 } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
