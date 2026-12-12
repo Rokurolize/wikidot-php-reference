@@ -1,0 +1,140 @@
+{
+  "provenance": {
+    "round": "REFCORR211",
+    "date": "2026-12-12",
+    "base_commit": "92385f75f5a38321f8df1e8290ec67d58671c4f5",
+    "site": "http://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w88-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "i499-witness-ol-scored": {
+      "slug": "w88-s1-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-01",
+      "source": "x[[footnote]]\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[/footnote]]",
+      "live_html": "<p>x<sup class=\"footnoteref\"><a id=\"footnoteref-536242-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-536242-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-536242-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-536242-1')\">1</a>.\n<ol>\n<li>ab</li>\n</ol>\n</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i499-var-ul-unscored": {
+      "slug": "w88-s1-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-02",
+      "source": "x[[footnote]]\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[/footnote]]",
+      "live_html": "<p>x<sup class=\"footnoteref\"><a id=\"footnoteref-490431-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-490431-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-490431-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-490431-1')\">1</a>.\n<ul>\n<li>ab</li>\n</ul>\n<br /></div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i499-var-ol-scored-multi-blank": {
+      "slug": "w88-s1-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-03",
+      "source": "x[[footnote]]\n[[ol_]]\n[[li]]a\n\nb\n\nc[[/li]]\n[[/ol]]\n[[/footnote]]",
+      "live_html": "<p>x<sup class=\"footnoteref\"><a id=\"footnoteref-581367-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-581367-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-581367-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-581367-1')\">1</a>.\n<ol>\n<li>a\n<p>b</p>\nc</li>\n</ol>\n</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i499-ctrl-footnote-para-after-list": {
+      "slug": "w88-s1-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-04",
+      "source": "x[[footnote]]\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n\ntail\n[[/footnote]]",
+      "live_html": "<p>x<sup class=\"footnoteref\"><a id=\"footnoteref-705644-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-705644-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-705644-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-705644-1')\">1</a>.\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\ntail</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i500-witness-bof-spaces-ul": {
+      "slug": "w88-s1-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-05",
+      "source": "[[footnoteblock]]   \n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "live_html": "<br />\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i500-var-bof-tab-ol": {
+      "slug": "w88-s1-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-06",
+      "source": "[[footnoteblock]]\t\n[[ol]]\n[[li]]a[[/li]]\n[[/ol]]",
+      "live_html": "<br />\n<ol>\n<li>a</li>\n</ol>\n<br />",
+      "saved_source_matches": true
+    },
+    "i500-var-bof-spaces-ul-scored": {
+      "slug": "w88-s1-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-07",
+      "source": "[[footnoteblock]]   \n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li>a</li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "i500-ctrl-bof-nospace-ul": {
+      "slug": "w88-s1-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-08",
+      "source": "[[footnoteblock]]\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i500-ctrl-bof-spaces-para": {
+      "slug": "w88-s1-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-09",
+      "source": "[[footnoteblock]]   \nhello",
+      "live_html": "<p><br />\nhello</p>",
+      "saved_source_matches": true
+    },
+    "i501-witness-footnote-ul-scored": {
+      "slug": "w88-s1-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-10",
+      "source": "Lead[[footnote]]f[[/footnote]]\n[[ul_]]\n[[li]]item[[/li]]\n[[/ul]]",
+      "live_html": "Lead<sup class=\"footnoteref\"><a id=\"footnoteref-83844-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-83844-1')\">1</a></sup>\n<ul>\n<li>item</li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-83844-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-83844-1')\">1</a>. f</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i501-var-footnote-ol-scored": {
+      "slug": "w88-s1-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-11",
+      "source": "Lead[[footnote]]f[[/footnote]]\n[[ol_]]\n[[li]]item[[/li]]\n[[/ol]]",
+      "live_html": "Lead<sup class=\"footnoteref\"><a id=\"footnoteref-132554-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-132554-1')\">1</a></sup>\n<ol>\n<li>item</li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-132554-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-132554-1')\">1</a>. f</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i501-var-bibcite-ul-scored": {
+      "slug": "w88-s1-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-12",
+      "source": "Lead((bibcite k))\n[[ul_]]\n[[li]]item[[/li]]\n[[/ul]]\n[[bibliography]]\n: k : ref\n[[/bibliography]]",
+      "live_html": "Lead<a href=\"javascript:;\" class=\"bibcite\" id=\"bibcite-876121-1-63699a\" onclick=\"WIKIDOT.page.utils.scrollToReference('bibitem-876121-1')\">1</a>\n<ul>\n<li>item</li>\n</ul>\n<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-876121-1\">1. ref</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i501-ctrl-footnote-ul-unscored": {
+      "slug": "w88-s1-13",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-13",
+      "source": "Lead[[footnote]]f[[/footnote]]\n[[ul]]\n[[li]]item[[/li]]\n[[/ul]]",
+      "live_html": "Lead<sup class=\"footnoteref\"><a id=\"footnoteref-919669-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-919669-1')\">1</a></sup><br />\n<ul>\n<li>item</li>\n</ul>\n<br />\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-919669-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-919669-1')\">1</a>. f</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "i502-witness-ul-stray-li-strike": {
+      "slug": "w88-s1-14",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-14",
+      "source": "[[ul]]\n[[li_]]--a[[/li]]\n\n[[li_]]b--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]&#8212;a[[/li]][[li_]]b&#8212;[[/li]]</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i502-var-ol-scored-stray-li-strike": {
+      "slug": "w88-s1-15",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-15",
+      "source": "[[ol_]]\n[[li_]]--a[[/li]]\n\n[[li_]]b--[[/li]]\n[[/ol]]",
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]&#8212;a[[/li]][[li_]]b&#8212;[[/li]]</li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "i502-ctrl-same-line-stray-li-strike": {
+      "slug": "w88-s1-16",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-16",
+      "source": "[[ul]]\n[[li_]]--a[[/li]] [[li_]]b--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]<span style=\"text-decoration: line-through;\">a[<a href=\"/li]]\">[[li_</a>]b</span>[[/li]]</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i503-witness-table-cell-ul-scored": {
+      "slug": "w88-s1-17",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-17",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "live_html": "<table>\n<tr>\n<td>\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "i503-var-table-hcell-ol-unscored": {
+      "slug": "w88-s1-18",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s1-18",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "live_html": "<table>\n<tr>\n<th>\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n</th>\n</tr>\n</table>",
+      "saved_source_matches": true
+    }
+  }
+}

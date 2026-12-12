@@ -95,7 +95,8 @@ class Text_Wiki_Internal_ExplicitListParser
                         'li_body_start' => 0, 'li_has_nested_li' => false, 'li_leading_nl' => false,
                         'in_span' => ($this->openTokenDepth($out, 'Span') > 0 || $this->openTokenDepth($out, 'Size') > 0),
                         'in_div' => ($this->openTokenDepth($out, 'Div') > 0),
-                        'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0),
+                        'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0 || $this->isInsideOpenTableCell($out, substr($source, $pos))),
+                        'in_footnote' => ($this->openTokenDepth($out, 'Footnoteitem') > 0),
                     );
                     // REFCORR161 (#322): scored [[ul_]]/[[ol_]] strips trailing horizontal
                     // whitespace before newline(s); unscored [[ul]]/[[ol]] keeps it as <br />.
@@ -406,7 +407,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         // not fuse `[[/li]]` with a following `[[li_ ...]]` into a `[url text]` link.
                         if ($depth > 0 && $pos < $srcLen && preg_match('/^[ \t]*\n[ \t]*\n(?:[ \t]*\n)*/', substr($source, $pos), $nlm)) {
                             $pos += strlen($nlm[0]);
-                            $out .= $this->addListTok('explicit_empty');
+                            $out .= $this->addListTok('explicit_empty', array('blank_sep' => true));
                         }
                         continue;
                     }
@@ -446,10 +447,14 @@ class Text_Wiki_Internal_ExplicitListParser
                     // closing tags by trailing prose, preserves the last blank line inside [[li]].
                     $scoredTrailingPipeBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*\|\|/i', substr($source, $pos)) === 1);
+                    $scoredTrailingFootnoteBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
+                        && !empty($stack[$liFrameIdx]['in_footnote'])
+                        && $this->hasTrailingBlankLineAfterLiClose($source, $pos, true));
                     $scoredTrailingSpaceBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && ($this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos)
                             || $this->hasScoredTrailingProseAfterLiClose($source, $pos)
-                            || $scoredTrailingPipeBlank));
+                            || $scoredTrailingPipeBlank
+                            || $scoredTrailingFootnoteBlank));
                     if ($liScored && !$stack[$liFrameIdx]['in_span'] && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
                         $stack[$liFrameIdx]['scored_li_had_blank'] = true;
                         $stack[0]['scored_li_had_blank'] = true;
@@ -677,13 +682,38 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         return preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', substr($source, $pos)) === 1;
     }
+    // REFCORR211 (#503): whether $before sits inside an unclosed [[cell]]/[[hcell]]
+    // that has a matching closer in $after (Tableadv runs after List).
+    protected function isInsideOpenTableCell($before, $after)
+    {
+        if (stripos($before, '[[cell') === false && stripos($before, '[[hcell') === false) {
+            return false;
+        }
+        if (stripos($after, '[[/cell]]') === false && stripos($after, '[[/hcell]]') === false) {
+            return false;
+        }
+        $cellScope = $before;
+        if (preg_match_all('/\[\[\/(?:row|table)\]\]/i', $before, $_cm, PREG_OFFSET_CAPTURE)) {
+            $lastClose = end($_cm[0]);
+            $cellScope = substr($before, $lastClose[1] + strlen($lastClose[0]));
+        }
+        return preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
+            > preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2);
+    }
     protected function hasTrailingBlankLineAfterLiClose($source, $pos, $scored = false)
     {
         $tail = substr($source, $pos);
+        $d = preg_quote($this->wiki->delim, '/');
         if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', $tail) === 1) { return true; }
-        if (preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*(\S[^
-]*)/i', $tail, $m) === 1) {
+        if (preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*(\S[^\n]*)/i', $tail, $m) === 1) {
             if (!$scored && strncmp($m[1], '||', 2) === 0) {
+                return false;
+            }
+            // REFCORR211 (#499): Footnoteblock appends "\n\n" . Footnoteitem:end
+            // after every footnote body; do not mistake that synthetic closer for
+            // authored trailing content after [[/ul]]/[[/ol]].
+            if (preg_match('/^' . $d . '(\d+)' . $d . '/', $m[1], $fnm)
+                && $this->isTok($fnm[1], 'Footnoteitem', 'end')) {
                 return false;
             }
             return true;
@@ -930,6 +960,13 @@ class Text_Wiki_Internal_ExplicitListParser
             } elseif (!$scored && $leadSingleNl) {
                 $leadSepLen = 1;
             }
+            // REFCORR211 (#500): BOF whitespace-only line before a scored [[ul_]]/[[ol_]]
+            // (e.g. after empty [[footnoteblock]]   \n) is consumed with no <br />.
+            if ($scored && $leadSepLen > 0 && $sPos === $leadSepLen) {
+                $source = substr($source, $sPos);
+                $delta = -$sPos;
+                $sPos = 0; $ePos += $delta; $afterEnd += $delta;
+            }
             if ($leadSepLen > 0 && $sPos > $leadSepLen) {
                 $prevEnd = $sPos - $leadSepLen;
                 $ls = strrpos(substr($source, 0, $prevEnd), "\n");
@@ -946,8 +983,9 @@ class Text_Wiki_Internal_ExplicitListParser
                 $prevLineEndsInline = ($scored && substr($prevLine, -1) === $delim
                     && preg_match('/' . $d . '(\d+)' . $d . '$/', $prevLine, $plm)
                     && isset($this->wiki->tokens[(int)$plm[1]])
-                    && in_array($this->wiki->tokens[(int)$plm[1]][0], array('Size', 'Span', 'Anchor'), true)
-                    && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$plm[1]]) === 'end');
+                    && ((in_array($this->wiki->tokens[(int)$plm[1]][0], array('Size', 'Span', 'Anchor'), true)
+                            && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$plm[1]]) === 'end')
+                        || in_array($this->wiki->tokens[(int)$plm[1]][0], array('Footnote', 'Bibcite'), true)));
                 // REFCORR206 (#478): scored [[ul_]]/[[ol_]] immediately following [[size ...]]
                 // on the next line absorbs the separator newline so Size:start does not
                 // produce a spurious <p><span ...><br /></span></p> before <ul>/<ol>.
@@ -1009,11 +1047,16 @@ class Text_Wiki_Internal_ExplicitListParser
                         // [[ul]]/[[ol]] at EOF or before Heading/Horiz stay bare on live
                         // Wikidot (no <p> wrapper). Require $ls !== false so single-line
                         // root `lead\n[[ul]]...` stays aligned with refcorr143's pinned control.
-                        $bareAtBoundary = ($ls !== false && trim(substr($source, 0, $ls)) !== '')
-                            && ((preg_match('/^\n*$/', $restAfter) === 1)
-                                || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $restAfter, $hmLead)
-                                    && isset($this->wiki->tokens[(int)$hmLead[2]])
-                                    && in_array($this->wiki->tokens[(int)$hmLead[2]][0], array('Heading', 'Horiz'), true)));
+                        // REFCORR211 (#500): whitespace-only line at BOF before unscored
+                        // [[ul]]/[[ol]] (e.g. `[[footnoteblock]]   \n[[ul]]`) emits a bare
+                        // `<br />\n<ul>` without wrapping the whitespace in `<p><br /></p>`.
+                        $wsOnlyAtBof = (trim(substr($source, 0, $prevEnd)) === '');
+                        $bareAtBoundary = $wsOnlyAtBof
+                            || (($ls !== false && trim(substr($source, 0, $ls)) !== '')
+                                && ((preg_match('/^\n*$/', $restAfter) === 1)
+                                    || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $restAfter, $hmLead)
+                                        && isset($this->wiki->tokens[(int)$hmLead[2]])
+                                        && in_array($this->wiki->tokens[(int)$hmLead[2]][0], array('Heading', 'Horiz'), true))));
                         $brOpts = array('inline_list_lead' => true);
                         if ($hasQuote) {
                             $brOpts['quote_list_lead'] = true;
@@ -1023,8 +1066,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                         $brTok = $this->addListTok('explicit_br_no_nl', $brOpts);
                         $sep = ($bareAtBoundary || $this->openTokenDepth($beforeSpan, 'Anchor') > 0) ? '' : "\n\n";
-                        $source = substr($source, 0, $sPos - 1) . $brTok . $sep . substr($source, $sPos);
-                        $delta = strlen($brTok) + strlen($sep) - 1;
+                        $replaceFrom = $wsOnlyAtBof ? (($ls === false) ? 0 : ($ls + 1)) : ($sPos - 1);
+                        $source = substr($source, 0, $replaceFrom) . $brTok . $sep . substr($source, $sPos);
+                        $delta = strlen($brTok) + strlen($sep) - ($sPos - $replaceFrom);
                         $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
                     }
                 }
