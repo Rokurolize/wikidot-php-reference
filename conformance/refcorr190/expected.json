@@ -1,0 +1,15 @@
+{
+  "i425-min-01-scored-span-before-newline": "<div class=\"a\">d</div>\n<span class=\"b\">span inner</span>after",
+  "i425-min-02-scored-anchor-before-newline": "<div class=\"a\">d</div>\n<a href=\"http://example.com\">link inner</a>after",
+  "i425-min-03-scored-span-blank-line-math": "<div class=\"code\">\n<pre><code>x</code></pre></div>\n<span class=\"rs\">s</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 1 \\end{equation}</div>",
+  "i425-var-01-scored-span-tabs-blank-line": "<p><span class=\"b\">span inner</span>after</p>",
+  "i425-var-02-scored-anchor-tabs-blank-line": "<p><a href=\"http://example.com\">link inner</a>after</p>",
+  "i425-var-03-scored-span-unattributed-newline": "<p><span>inner</span>after</p>",
+  "i425-var-04-scored-span-newline-strong": "<p><span class=\"b\">inner</span><strong>after</strong></p>",
+  "i425-var-05-scored-anchor-newline-strong": "<p><a href=\"http://example.com\">inner</a><strong>after</strong></p>",
+  "i425-ctrl-01-unscored-span-before-newline": "<div class=\"a\">d</div>\n<br />\n<span class=\"b\">span inner</span><br />\nafter",
+  "i425-ctrl-02-unscored-anchor-before-newline": "<div class=\"a\">d</div>\n<br />\n<a href=\"http://example.com\">link inner</a><br />\nafter",
+  "i425-ctrl-03-scored-span-outer-space-before-newline": "<div class=\"a\">d</div>\n<span class=\"b\">span inner</span><br />\nafter",
+  "i425-ctrl-04-scored-anchor-outer-space-before-newline": "<div class=\"a\">d</div>\n<a href=\"http://example.com\">link inner</a><br />\nafter",
+  "i425-ctrl-05-scored-anchor-blank-line-math": "<div class=\"code\">\n<pre><code>x</code></pre></div>\n<a href=\"http://example.com\">s</a><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 1 \\end{equation}</div>"
+}
