@@ -1,0 +1,18 @@
+{
+  "i478-witness": "<ul>\n<li><span style=\"font-size:120%;\">one</span></li>\n</ul>",
+  "i481-witness": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>\n<ol>\n<li>x</li>\n</ol>\n</td>\n<td>c</td>\n</tr>\n</table>",
+  "i482-witness": "<p>Lead</p>\n<ul>\n<li>a</li>\n</ul>\n<p>After</p>",
+  "i483-witness": "<ul>\n<li>\n<ul>\n<li>nat</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>t1</td>\n<td>t2</td>\n</tr>\n</table>\n</li>\n</ul>\n<br />",
+  "i478-var-ol-scored": "<ol>\n<li><span style=\"font-size:120%;\">one</span></li>\n<li><span style=\"font-size:120%;\">two</span></li>\n</ol>",
+  "i481-var-ul-two-cols": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n<td>\n<ul>\n<li>x</li>\n</ul>\n</td>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>",
+  "i481-var-ol-header-row": "<table class=\"wiki-content-table\">\n<tr>\n<th>H</th>\n<td>\n<ol>\n<li>x</li>\n</ol>\n</td>\n<th>H2</th>\n</tr>\n</table>",
+  "i481-var-no-lead-pipe": "<ol>\n<li>x</li>\n</ol>\n|| c ||",
+  "i482-var-ol-trail-tab": "<p>Lead</p>\n<ol>\n<li>a</li>\n</ol>\n<p>After</p>",
+  "i482-var-single-nl-after": "<p>Lead</p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nAfter",
+  "i483-var-ol-numbered-table": "<ol>\n<li>\n<ol>\n<li>num</li>\n</ol>\n<table class=\"wiki-content-table\">\n<tr>\n<th>H1</th>\n<th>H2</th>\n</tr>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</li>\n</ol>\n<br />",
+  "i483-var-nested-ol-ul": "<ol>\n<li>outer<br />\n<ul>\n<li>\n<ul>\n<li>nat</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>t1</td>\n<td>t2</td>\n</tr>\n</table>\n</li>\n</ul>\n</li>\n</ol>",
+  "i478-ctrl-blank-line": "<ul>\n<li><span style=\"font-size:120%;\">one</span></li>\n</ul>",
+  "i478-ctrl-unscored-ul": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<ul>\n<li><span style=\"font-size:120%;\">one</span></li>\n</ul>",
+  "i481-ctrl-unscored-ol-blank-pipe": "<ol>\n<li>x</li>\n</ol>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n</tr>\n</table>",
+  "i482-ctrl-no-after-eof": "Lead\n<ul>\n<li>a</li>\n</ul>"
+}
