@@ -344,8 +344,11 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // [[span]]...[[/span]] closer, preserve the line break so the preceding
         // plain span retains its <p> or <br /> separation on live Wikidot.
         $leadCollapsed = false;
-        if ($this->earlyRunHasBreak($leadRaw) && !$afterPlainSpanClose) {
-            $firstBreak = strcspn($leadRaw, "\r\n");
+        $firstBreak = strcspn($leadRaw, "\r\n");
+        // REFCORR212 (#506): when horizontal whitespace separates a preceding
+        // plain [[/span]] from the line break (`[[span]]a[[/span]]   \n[[span_]]b[[/span]]`),
+        // live still collapses the line break while keeping the horizontal space.
+        if ($this->earlyRunHasBreak($leadRaw) && (!$afterPlainSpanClose || $firstBreak > 0)) {
             $lead = ($firstBreak > 0) ? substr($leadRaw, 0, $firstBreak) : '';
             $leadCollapsed = true;
         } else {
@@ -381,9 +384,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         }
         // REFCORR195 (#450): do not treat a Blockquote start token as a preserved
         // native-list boundary; live collapses the break so List swallows <blockquote>.
+        $afterIsBqStart = ($afterRule === 'Blockquote' && $afterType === 'start');
         $listLineBoundary = ($afterOffset === strlen($source)
             || ($source[$afterOffset] === $this->wiki->delim
-                && !($afterRule === 'Blockquote' && $afterType === 'start')));
+                && !$afterIsBqStart));
         $onLineFramedBlock = false;
         if (!$this->earlyRunHasBreak($leadRaw)) {
             $lineStart = ($fullOffset > 0)
@@ -415,9 +419,18 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             // boundary, across a blank line (\n\n, pinned by REFCORR102), or
             // before another `: ` deflist line; single-newline plain prose on
             // the following line joins into <dd>, matching live Wikidot.
-            $nextIsDeflistLine = ($afterOffset < strlen($source)
+            // REFCORR212 (#504, #508): a multiline scored [[span_]] on a `: `
+            // Deflist line does not preserve its trailing break before a
+            // following `: ` line or blank line, and a following Blockquote
+            // start token (whose own leading `\n\n` inflates `$trailRaw`)
+            // never qualifies as a preserved blank-line Deflist boundary.
+            $bodyIsMultiline = $this->earlyRunHasBreak($bodyRaw);
+            $nextIsDeflistLine = (!$bodyIsMultiline
+                && $afterOffset < strlen($source)
                 && substr($source, $afterOffset, 2) === ': ');
-            $trailHasBlankLine = (substr_count($trailRaw, "\n") >= 2);
+            $trailHasBlankLine = (!$bodyIsMultiline
+                && !$afterIsBqStart
+                && substr_count($trailRaw, "\n") >= 2);
             $onLineFramedBlock = ((strpos($lineBeforeSpan, ': ') === 0
                     && ($listLineBoundary || $nextIsDeflistLine || $trailHasBlankLine))
                 || ($listLineBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
