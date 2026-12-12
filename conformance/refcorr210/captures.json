@@ -1,0 +1,84 @@
+{
+  "provenance": {
+    "round": "REFCORR210",
+    "date": "2026-12-12",
+    "base_commit": "246df72d01713d2c604e278979cf630b092ddc8d",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w87-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "i495-witness-ul": {
+      "slug": "w87-s1-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-01",
+      "source": "[[ul]]\n[[li]]--a\n\nb--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li>&#8212;ab&#8212;</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i495-var-ol": {
+      "slug": "w87-s1-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-02",
+      "source": "[[ol]]\n[[li]]--a\n\nb--[[/li]]\n[[/ol]]",
+      "live_html": "<ol>\n<li>&#8212;ab&#8212;</li>\n</ol>\n<br />",
+      "saved_source_matches": true
+    },
+    "i495-var-scored-ul": {
+      "slug": "w87-s1-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-03",
+      "source": "[[ul_]]\n[[li]]--a\n\nb--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li>&#8212;ab&#8212;</li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "i495-var-scored-ol-multi-blank": {
+      "slug": "w87-s1-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-04",
+      "source": "[[ol_]]\n[[li]]--a\n\nb\n\nc--[[/li]]\n[[/ol]]",
+      "live_html": "<ol>\n<li>&#8212;a\n<p>b</p>\nc&#8212;</li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "i495-var-second-line-strike": {
+      "slug": "w87-s1-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-05",
+      "source": "[[ul]]\n[[li]]--a\n\n--b--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li>&#8212;a<span style=\"text-decoration: line-through;\">b</span></li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i495-ctrl-first-line-strike-second-open": {
+      "slug": "w87-s1-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-06",
+      "source": "[[ul]]\n[[li]]--a--\n\n--b[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li><span style=\"text-decoration: line-through;\">a</span>&#8212;b</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i495-var-trailing-table": {
+      "slug": "w87-s1-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-07",
+      "source": "[[ul]]\n[[li]]--para1\n\npara2-- ^^up^^[[/li]]\n[[/ul]]\n\n|| a || b ||",
+      "live_html": "<ul>\n<li>&#8212;para1para2&#8212; <sup>up</sup></li>\n</ul>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "i495-var-scored-trailing-table": {
+      "slug": "w87-s1-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-08",
+      "source": "[[ul_]]\n[[li]]--para1\n\npara2-- ^^up^^[[/li]]\n[[/ul]]\n\n|| a || b ||",
+      "live_html": "<ul>\n<li>&#8212;para1\n<p>para2&#8212; <sup>up</sup></p>\n</li>\n</ul>\n|| a || b ||",
+      "saved_source_matches": true
+    },
+    "i495-ctrl-same-line-strike": {
+      "slug": "w87-s1-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-09",
+      "source": "[[ul]]\n[[li]]--a b--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li><span style=\"text-decoration: line-through;\">a b</span></li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "i495-ctrl-single-nl-strike": {
+      "slug": "w87-s1-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w87-s1-10",
+      "source": "[[ul]]\n[[li]]--a\nb--[[/li]]\n[[/ul]]",
+      "live_html": "<ul>\n<li><span style=\"text-decoration: line-through;\">a<br />\nb</span></li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    }
+  }
+}
