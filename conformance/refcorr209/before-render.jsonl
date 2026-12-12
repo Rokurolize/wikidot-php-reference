@@ -1,0 +1,14 @@
+{"id": "i487-witness", "output": "<p>Ref<a href=\"#b1\">B1</a></p>\n<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. Item</div>\n</div>\n<a href=\"#b2\">B2</a>After"}
+{"id": "i487-no-after-anchor", "output": "Ref<a href=\"#b1\">B1</a>\n<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. Item</div>\n</div>\n<p>After</p>"}
+{"id": "i487-no-before-anchor", "output": "<p>Ref</p>\n<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. Item</div>\n</div>\n<a href=\"#b2\">B2</a>After"}
+{"id": "i487-blank-lines-around-bib", "output": "Ref<a href=\"#b1\">B1</a>\n<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. Item</div>\n</div>\n<br />\n<a href=\"#b2\">B2</a>After"}
+{"id": "i487-footnoteblock-variant", "output": "Ref<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup><a href=\"#b1\">B1</a>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<a href=\"#b2\">B2</a>After"}
+{"id": "i487-div-control", "output": "Ref<a href=\"#b1\">B1</a>\n<div>\n<p>Body</p>\n</div>\n<a href=\"#b2\">B2</a>After"}
+{"id": "i487-plain-anchor-control", "output": "<p>Ref<br />\n<a href=\"#b1\">B1</a></p>\n<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. Item</div>\n</div>\n<p><a href=\"#b2\">B2</a><br />\nAfter</p>"}
+{"id": "i493-witness", "output": "<a href=\"#1\">a1</a>\n<ol>\n<li>x</li>\n</ol>\n<a href=\"#2\">a2</a>: dt : dd"}
+{"id": "i493-ul-plain-text", "output": "<a href=\"#1\">a1</a>\n<ul>\n<li>x</li>\n</ul>\n<a href=\"#2\">a2</a>After"}
+{"id": "i493-prose-before-ol", "output": "Before\n<ol>\n<li>x</li>\n</ol>\n<a href=\"#2\">a2</a>After"}
+{"id": "i493-no-after-text", "output": "<a href=\"#1\">a1</a>\n<ol>\n<li>x</li>\n</ol>\n<a href=\"#2\">a2</a>"}
+{"id": "i493-unscored-ol-control", "output": "<p><a href=\"#1\">a1</a><br /></p>\n<ol>\n<li>x</li>\n</ol>\n<a href=\"#2\">a2</a>: dt : dd"}
+{"id": "i493-inside-note-control", "output": "[[note]]<a href=\"#1\">a1</a>\n<ol>\n<li>x</li>\n</ol>\n<a href=\"#2\">a2</a>After<br />\n[[/note]]"}
+{"id": "i493-blank-line-after-ol", "output": "<a href=\"#1\">a1</a>\n<ol>\n<li>x</li>\n</ol>\n<a href=\"#2\">a2</a>After"}
