@@ -304,8 +304,12 @@ class Text_Wiki_Internal_ExplicitListParser
                         $foundIdx = $targetIdx;
                         $override = true;
                         for ($i = count($stack) - 1; $i > $foundIdx; $i--) {
-                            $rp = $stack[$i]['start_out'];
-                            $out = substr($out, 0, $rp) . $stack[$i]['raw'] . substr($out, $rp);
+                            // REFCORR246 (#658): an uppercase frame that already absorbed its own
+                            // closer was matched, not unclosed; do not reinject its raw opener.
+                            if (empty($stack[$i]['absorbed_close'])) {
+                                $rp = $stack[$i]['start_out'];
+                                $out = substr($out, 0, $rp) . $stack[$i]['raw'] . substr($out, $rp);
+                            }
                             if ($stack[$i]['has_li']) { $stack[$foundIdx]['has_li'] = true; }
                             if ($stack[$i]['in_li']) { $stack[$foundIdx]['in_li'] = true; }
                             if (!empty($stack[$i]['loose_wrapped'])) { $stack[$foundIdx]['loose_wrapped'] = true; }
@@ -384,9 +388,9 @@ class Text_Wiki_Internal_ExplicitListParser
                             continue;
                         }
                         $stack[$foundIdx]['absorbed_close'] = true;
-                        // REFCORR244 (#653): scored uppercase [[UL_]]/[[OL_]] with no [[li]]
+                        // REFCORR244 (#653) + REFCORR246 (#658): scored uppercase [[UL_]]/[[OL_]]
                         // trims the trailing newline before its absorbed closer so no spurious <br /> emits.
-                        if (!empty($stack[$foundIdx]['scored']) && empty($stack[$foundIdx]['has_li'])) {
+                        if (!empty($stack[$foundIdx]['scored'])) {
                             $chunk = $this->trimBeforeListClose($chunk, $d);
                         }
                         $out .= $chunk;
@@ -402,8 +406,10 @@ class Text_Wiki_Internal_ExplicitListParser
                                 && $mStart >= 7
                                 && strtolower(substr($source, $mStart - 7, 7)) === '[[/li]]'
                                 && substr($source, $pos, 2) !== "\n\n");
+                            $nestedInUpper = ($foundIdx > 0 && !empty($stack[$foundIdx - 1]['is_upper']));
                             if (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
-                                && !$nextIsContainerClose && !$prevEndedExplicitList && !$sameLineAfterLiClose) {
+                                && !$nextIsContainerClose && !$prevEndedExplicitList && !$sameLineAfterLiClose
+                                && !$nestedInUpper) {
                                 $out .= $this->wiki->addToken('Newline', array());
                             }
                             while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }

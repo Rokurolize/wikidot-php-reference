@@ -1,0 +1,16 @@
+{"id": "rc246-01", "source": "[[# a1]]\n[[a_ href=\"#a1\"]]link1[[/a]]", "source_sha256": "b5d17bd34238a219b0a49537441c052b12c72fd59004bbcd5ee732ffbc01494a"}
+{"id": "rc246-02", "source": "before\n[[# a1]]\n[[a_ href=\"#a1\"]]link1[[/a]]", "source_sha256": "0a55b9805b946cf0032ae94b32f63dbb10a3f3d3388c648953e2596c2bd3b587"}
+{"id": "rc246-03", "source": "[[# a1]]\n\n[[a_ href=\"#a1\"]]link1[[/a]]", "source_sha256": "f79bcb80a6b8f6f1f3a86591e4e01d40239e9f2981ecf34d9826033955a57e36"}
+{"id": "rc246-04", "source": "[[# a1]] _\n[[a_ href=\"#a1\"]]link1[[/a]]", "source_sha256": "4b7331dfb7eef86b91f50103a609f8f64cc522d6062a02c931f3c57a83a17d14"}
+{"id": "rc246-05", "source": "[[# a1]]\n[[a href=\"#a1\"]]link1[[/a]]", "source_sha256": "faf9c83cd5f9a2feeef2f61835d7655c44c533211520c79ef1f5df35096eb9ef"}
+{"id": "rc246-06", "source": "[[a href=\"#a1\"]]first[[/a]]\n[[a_ href=\"#a2\"]]second[[/a]]", "source_sha256": "7debd5391a9e722e23d04c62b9432950a6ce2286947d2fe9cd56dda860045192"}
+{"id": "rc246-07", "source": "[[# a1]]\n[[a_ href=\"#a1\"]]outer[[a href=\"#a2\"]]inner[[/a]][[/a]]", "source_sha256": "9bbe3b156546cd1bfe8671c7d0f594c6b7deae4e1db5cc63e3ca413bc8456b11"}
+{"id": "rc246-08", "source": "before _\n[[# a1]]\n[[a_ href=\"#a1\"]]link1[[/a]] _\n[[note]]\n[[div_]]\ninside _\nline2\n[[/div]]\n[[/note]]", "source_sha256": "91182d5aac3cdfd8826ad8d7dd4a562998355922f4af8138ccec6daa015079fc"}
+{"id": "rc246-09", "source": "[[UL_]]\n[[Ol]]\n[[Li]]second[[/Li]]\n[[/Ol]]\n[[/UL]]", "source_sha256": "804cad5729b4211aab534eeb6470497a3dd9d7e67b93066a82a543a89904747a"}
+{"id": "rc246-10", "source": "[[UL_ class=\"u1\"]]\n[[LI_]]first\n[[Ol]]\n[[Li]]second[[/Li]]\n[[/Ol]]\n[[/LI]]\n[[/UL]]", "source_sha256": "8b91f3086758114f1b4237befe5065c507d870b12cf575799168d2553821f60b"}
+{"id": "rc246-11", "source": "[[OL_]]\n[[Ul]]\n[[Li]]item[[/Li]]\n[[/Ul]]\n[[/OL]]", "source_sha256": "0872b7339169837dca84797930b1d95046d7a7cd5cfa14d51319eed3768b86d6"}
+{"id": "rc246-12", "source": "[[UL]]\n[[Ol]]\n[[Li]]second[[/Li]]\n[[/Ol]]\n[[/UL]]", "source_sha256": "99d3c45ed82f8003902d2dfd3c9e378fa12be714d14a9f275a99706cd606fb83"}
+{"id": "rc246-13", "source": "[[Ol]]\n[[Li]]second[[/Li]]\n[[/Ol]]", "source_sha256": "990f3e4bc909f9f065fafeacd17298a4ed604ad034f8b43507ebd24b0db175b4"}
+{"id": "rc246-14", "source": "[[UL_]]\n[[Ol]]\n[[Li]]second[[/Li]]\n[[/Ol]]\nafter\n[[/UL]]", "source_sha256": "cbc8869ed2048c46b160185fb701253630bac87a2b2e17b5985034e3fb474cd4"}
+{"id": "rc246-15", "source": "[[UL_]]\n[[Ol_]]\n[[Li]]second[[/Li]]\n[[/Ol]]\n[[/UL]]", "source_sha256": "c20c82a16f99c2cbb116e08d55a48c154ca2ede58051921b18be714e79e8d40d"}
+{"id": "rc246-16", "source": "[[ul_]]\n[[ol]]\n[[li]]second[[/li]]\n[[/ol]]\n[[/ul]]", "source_sha256": "c642dddcaa265453f91d3ab252c504f327045c8df4c2a5f21971baa01f4c1144"}
