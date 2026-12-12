@@ -775,6 +775,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenCodeInsideExplicitList = false;
         $seenTextInsideExplicitList = false;
         $seenScoredListLead = false;
+        $seenExplicitListEndBeforeBlock = false;
+        $seenSplitLeadInsideExplicitList = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -840,10 +842,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                             && !empty($tok[1]['split_lead'])) {
                             return false;
                         }
+                    } elseif ($firstBlockIsExplicitList && $depth === 2
+                        && $ruleLower === 'list' && $type === 'explicit_item_start'
+                        && !empty($tok[1]['split_lead'])) {
+                        // REFCORR196 (#453): record split-lead opening [[li]] inside an
+                        // adjacent explicit list so trailing loose prose after [[/ul]]
+                        // wraps in <p> unless a [[code]] block splits the list.
+                        $seenSplitLeadInsideExplicitList = true;
                     }
                     $seenBlock = true;
                 } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type)
                     || ($ruleLower === 'tabview' && $type === 'tabEnd')) {
+                    if (!$seenBlock && $ruleLower === 'list' && $type === 'explicit_list_end') {
+                        $seenExplicitListEndBeforeBlock = true;
+                    }
                     if ($depth > 0) {
                         $depth--;
                     }
@@ -869,7 +881,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $seenTextInsideExplicitList = true;
             }
         }
-        if ($firstBlockIsExplicitList && ($depth === 0 || $seenTextInsideExplicitList || $seenScoredListLead)
+        if ($firstBlockIsExplicitList
+            && (($depth === 0 && !$seenExplicitListEndBeforeBlock)
+                || $seenTextInsideExplicitList
+                || $seenScoredListLead
+                || ($seenExplicitListEndBeforeBlock && $seenSplitLeadInsideExplicitList))
             && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
             return false;
         }

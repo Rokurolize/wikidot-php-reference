@@ -1,0 +1,163 @@
+{
+  "provenance": {
+    "round": "REFCORR196",
+    "wave": "Wave 78 Slot 3",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account B",
+    "base_commit": "332cb31c89a80b766da882d4d9ca303dd6f4b940",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#453",
+      "Rokurolize/wikidot-php-reference#454",
+      "Rokurolize/wikidot-php-reference#455",
+      "Rokurolize/wikidot-php-reference#456"
+    ],
+    "saved_source_matches": true
+  },
+  "cases": {
+    "i453-live-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#453",
+      "slug": "w78-s3-453-w1",
+      "source": "[[ul]]\n[[li]]\n: dt1 : dd1\n[[/li]]\n[[li]]\n----\n: dt2 : dd2\ntrailing prose\n[[/li]]\n[[li_]]\n: dt3 : dd3\n[[/li]]\n[[/ul]]\n[[ol]]\n[[li]]\n: dt4 : dd4\n+ Heading in li\n: dt5 : dd5\n[[/li]]\n[[/ol]]",
+      "source_sha256": "a956f29f82676b1bd3203e828934f39afd781e6a51992086a013e328ae36aad0",
+      "expected_html": "<ul>\n<li>: dt1 : dd1<br /></li>\n<li>\n<hr />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\ntrailing prose<br />\n[[li_]]<br />\n<dl>\n<dt>dt3</dt>\n<dd>dd3</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>: dt4 : dd4\n<h1 id=\"toc0\"><span>Heading in li</span></h1>\n<dl>\n<dt>dt5</dt>\n<dd>dd5</dd>\n</dl>\n</li>\n</ol>\n<br />",
+      "expected_html_sha256": "b992eda110b3a1f21755c2529d814a78752468f3f2b9ce15f57f248273b9cabc"
+    },
+    "i453-var-min-heading": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#453",
+      "slug": "w78-s3-453-v1",
+      "source": "[[ul]]\n[[li]]\n: dt1 : dd1\n[[/li]]\n[[li_]]\n: dt2 : dd2\n[[/li]]\n[[/ul]]\n[[ol]]\n[[li]]\nlead\n+ H\n[[/li]]\n[[/ol]]",
+      "source_sha256": "988b14f3da146525997a96512213e893ed377d9d93c5ec8de01501e57e833d9c",
+      "expected_html": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>lead\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ol>\n<br />",
+      "expected_html_sha256": "6b135825aab22919818e135d82d445ea2f0966f7312e8e900413793dfe64a133"
+    },
+    "i453-var-horiz-in-ol": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#453",
+      "slug": "w78-s3-453-v2",
+      "source": "[[ul]]\n[[li]]\n: dt1 : dd1\n[[/li]]\n[[li_]]\n: dt2 : dd2\n[[/li]]\n[[/ul]]\n[[ol]]\n[[li]]\nlead\n----\nafter\n[[/li]]\n[[/ol]]",
+      "source_sha256": "a6d52f3c6790cff699ab6b515e82bbb53b27a4cfc8f9a2c5b82a4f38f8e76e7d",
+      "expected_html": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>lead\n<hr />\nafter<br /></li>\n</ol>\n<br />",
+      "expected_html_sha256": "4f58d0ec8c80d056b1a15d5c5532a42ed55a2be104b979d4c316256d36f236d8"
+    },
+    "i453-ctrl-no-split-ol": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#453",
+      "slug": "w78-s3-453-c1",
+      "source": "[[ul]]\n[[li]]\n: dt1 : dd1\n[[/li]]\n[[li_]]\n: dt2 : dd2\n[[/li]]\n[[/ul]]\n[[ol]]\n[[li]]\nplain item\n[[/li]]\n[[/ol]]",
+      "source_sha256": "ff30b3b20439e8330f46eb104a6db6aed80b7fd108cc1f3f9105e5347024f654",
+      "expected_html": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n[[/li]]</li>\n</ul>\n<ol>\n<li>plain item<br /></li>\n</ol>\n<br />",
+      "expected_html_sha256": "ead5c9fafa2419a4759bc81e14580200931630f61d5495ad1765f349d1f841cf"
+    },
+    "i454-live-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#454",
+      "slug": "w78-s3-454-w1",
+      "source": "[[ul]]\n[[li]] four [[/li]]\n: midt : midd\n[[li]] five [[/li]]\n[[/ul]]",
+      "source_sha256": "1d85a922efc95431ef038b4f903581f03ee9404080179b24bdbde9131149d714",
+      "expected_html": "<ul>\n<li>four : midt : midd</li>\n<li>five</li>\n</ul>\n<br />",
+      "expected_html_sha256": "876c47bb1d08762cc2a6b9a3221c7edbe0b03e992cac7ea83b601ffb59db15d8"
+    },
+    "i454-var-plain-prose": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#454",
+      "slug": "w78-s3-454-v1",
+      "source": "[[ul]]\n[[li]] four [[/li]]\nloose text\n[[li]] five [[/li]]\n[[/ul]]",
+      "source_sha256": "255e89603fe5a4a46bd5908f5648670369eea44593c52fff2ba3a87f144ba356",
+      "expected_html": "<ul>\n<li>four loose text</li>\n<li>five</li>\n</ul>\n<br />",
+      "expected_html_sha256": "bc310a5615421294e18516d5abb5ef16b8590f522294e80749104b55e0ad6a12"
+    },
+    "i454-var-no-trailing-space": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#454",
+      "slug": "w78-s3-454-v2",
+      "source": "[[ul]]\n[[li]]four[[/li]]\n: midt : midd\n[[li]]five[[/li]]\n[[/ul]]",
+      "source_sha256": "3b5d3ac964d08ec1dec98674e645366b4f6830dc0fcc236dcca4a4c3908efdc2",
+      "expected_html": "<ul>\n<li>four: midt : midd</li>\n<li>five</li>\n</ul>\n<br />",
+      "expected_html_sha256": "ae391b5715dd1e15b688225b8895f9e85b800aff88c58f5feb8e91416b9a0bc7"
+    },
+    "i454-ctrl-normal-li": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#454",
+      "slug": "w78-s3-454-c1",
+      "source": "[[ul]]\n[[li]] four [[/li]]\n[[li]] five [[/li]]\n[[/ul]]",
+      "source_sha256": "73ac97b2f8cd9b4af210c51e57ce87e52c796458699448d94dafe913cc411694",
+      "expected_html": "<ul>\n<li>four</li>\n<li>five</li>\n</ul>\n<br />",
+      "expected_html_sha256": "8b1892a6c2fd5282009aa3439808b45bc3f2588a29a6f62d4fe3af2d3f8233af"
+    },
+    "i455-live-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#455",
+      "slug": "w78-s3-455-w1",
+      "source": "[[ul]]\n[[li]] a [[/li]]\n[[/ul]]\n\n\n\n[[#ifexpr 1]]\n: t : d\n[[/ifexpr]]",
+      "source_sha256": "d5a00381030133c6c66ce8febbe4c0915a754e158fdbf54ddf0029c8b7cfc2b8",
+      "expected_html": "<ul>\n<li>a</li>\n</ul>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n<p>[[/ifexpr]]</p>",
+      "expected_html_sha256": "2887de71118a78fe1a2c23fda9c0c7b0ae6ef6010cb01d41a97b9e49a880a88c"
+    },
+    "i455-var-ifexpr-table": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#455",
+      "slug": "w78-s3-455-v1",
+      "source": "[[ul]]\n[[li]] a [[/li]]\n[[/ul]]\n\n\n\n[[#ifexpr 1]]\n|| a || b ||\n[[/ifexpr]]",
+      "source_sha256": "91796dc0c50c31498649b7debd2190f651756124252e3dd1ebda2d4867defb41",
+      "expected_html": "<ul>\n<li>a</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>[[/ifexpr]]</p>",
+      "expected_html_sha256": "45a0446eef52cd73143ed00c8c80b7569f1a0a7598350f969759269d8351a359"
+    },
+    "i455-var-ifexpr-prose": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#455",
+      "slug": "w78-s3-455-v2",
+      "source": "[[ul]]\n[[li]] a [[/li]]\n[[/ul]]\n\n\n\n[[#ifexpr 1]]\nhello\n[[/ifexpr]]",
+      "source_sha256": "33fe49874ec4a3f6f50ffa788b0329d4ef5440040bb104e897dd6d023f9e2505",
+      "expected_html": "<ul>\n<li>a</li>\n</ul>\n<p>hello<br />\n[[/ifexpr]]</p>",
+      "expected_html_sha256": "05909212eb2e0d9a71f76aa9d859a1225452ad74dc2ef1d32a2bcb9cc5c40e33"
+    },
+    "i455-ctrl-no-ifexpr": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#455",
+      "slug": "w78-s3-455-c1",
+      "source": "[[ul]]\n[[li]] a [[/li]]\n[[/ul]]\n\n\n\n: t : d",
+      "source_sha256": "3a79495d3803a1c4a225282c4d5016379cfbd5b44c9d0b65fb599dc22e6f798d",
+      "expected_html": "<ul>\n<li>a</li>\n</ul>\n<br />\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>",
+      "expected_html_sha256": "e529b6fb6b358666987a37446aa63db79a89829323b6c8f0ce7f7466189739b7"
+    },
+    "i456-live-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#456",
+      "slug": "w78-s3-456-w1",
+      "source": "[[ol]]\n+ H\n[[/ol]]",
+      "source_sha256": "28fdac03c020b8a8d1c92919f68c2a9c259ec019512fa43dcf691c6446f15567",
+      "expected_html": "<ol>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ol>\n<br />",
+      "expected_html_sha256": "ed50edb05a9ced6cfaeb3c06a98f62c937c30857e6d654cc16860f1217c52834"
+    },
+    "i456-var-ul-heading": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#456",
+      "slug": "w78-s3-456-v1",
+      "source": "[[ul]]\n+ H\n[[/ul]]",
+      "source_sha256": "44b8b4470515526370ea3be9de81406eee80a27729aa913a0c97e6a74fb99b39",
+      "expected_html": "<ul>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ul>\n<br />",
+      "expected_html_sha256": "2583276f0b3081942b848e534cd4992a655ab319457e870c617b86fa8093a5a4"
+    },
+    "i456-var-ol-div": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#456",
+      "slug": "w78-s3-456-v2",
+      "source": "[[ol]]\n[[div]]\nhello\n[[/div]]\n[[/ol]]",
+      "source_sha256": "0a488c61f21c7b58aa46c1bab2eef24f9105ce92f454f66316f488477786cb96",
+      "expected_html": "<ol>\n<li style=\"list-style: none; display: inline\">\n<div>\n<p>hello</p>\n</div>\n</li>\n</ol>\n<br />",
+      "expected_html_sha256": "2fc2e0ef5d31ca04a473b214a9274e7bcbb055a885ca0d2e0e72794559b95b3d"
+    },
+    "i456-ctrl-crossed-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#456",
+      "slug": "w78-s3-456-c1",
+      "source": "[[div]]\n[[ol]]\n[[/div]]\n[[/ol]]",
+      "source_sha256": "4e6a6d0f5bd0ae97e724439afb78e201727d3e04519a462c0c3234aa71c6dacc",
+      "expected_html": "<ul>\n<li style=\"list-style: none\"><br />",
+      "expected_html_sha256": "9e8fe525e7f716144994413c2ef27555c17bc77c01051f5738fb89455957fdc9"
+    }
+  }
+}

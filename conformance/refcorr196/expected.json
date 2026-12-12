@@ -1,0 +1,18 @@
+{
+  "i453-live-witness": "<ul>\n<li>: dt1 : dd1<br /></li>\n<li>\n<hr />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\ntrailing prose<br />\n[[li_]]<br />\n<dl>\n<dt>dt3</dt>\n<dd>dd3</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>: dt4 : dd4\n<h1 id=\"toc0\"><span>Heading in li</span></h1>\n<dl>\n<dt>dt5</dt>\n<dd>dd5</dd>\n</dl>\n</li>\n</ol>\n<br />",
+  "i453-var-min-heading": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>lead\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ol>\n<br />",
+  "i453-var-horiz-in-ol": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>lead\n<hr />\nafter<br /></li>\n</ol>\n<br />",
+  "i453-ctrl-no-split-ol": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n[[/li]]</li>\n</ul>\n<ol>\n<li>plain item<br /></li>\n</ol>\n<br />",
+  "i454-live-witness": "<ul>\n<li>four : midt : midd</li>\n<li>five</li>\n</ul>\n<br />",
+  "i454-var-plain-prose": "<ul>\n<li>four loose text</li>\n<li>five</li>\n</ul>\n<br />",
+  "i454-var-no-trailing-space": "<ul>\n<li>four: midt : midd</li>\n<li>five</li>\n</ul>\n<br />",
+  "i454-ctrl-normal-li": "<ul>\n<li>four</li>\n<li>five</li>\n</ul>\n<br />",
+  "i455-live-witness": "<ul>\n<li>a</li>\n</ul>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n<p>[[/ifexpr]]</p>",
+  "i455-var-ifexpr-table": "<ul>\n<li>a</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>[[/ifexpr]]</p>",
+  "i455-var-ifexpr-prose": "<ul>\n<li>a</li>\n</ul>\n<p>hello<br />\n[[/ifexpr]]</p>",
+  "i455-ctrl-no-ifexpr": "<ul>\n<li>a</li>\n</ul>\n<br />\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>",
+  "i456-live-witness": "<ol>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ol>\n<br />",
+  "i456-var-ul-heading": "<ul>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ul>\n<br />",
+  "i456-var-ol-div": "<ol>\n<li style=\"list-style: none; display: inline\">\n<div>\n<p>hello</p>\n</div>\n</li>\n</ol>\n<br />",
+  "i456-ctrl-crossed-div": "<ul>\n<li style=\"list-style: none\"><br />"
+}
