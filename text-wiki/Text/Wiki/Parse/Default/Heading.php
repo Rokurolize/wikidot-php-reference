@@ -96,6 +96,32 @@ class Text_Wiki_Parse_Heading extends Text_Wiki_Parse {
         $hasToc = ($matches[2] === '');
         $prefix = htmlspecialchars($this->getConf('id_prefix'));
         $text = rtrim($matches[3], " \t");
+        // REFCORR221 (#553): when a heading ends with horizontal whitespace
+        // followed by an empty Raw token (`+ Head2 @@@@`), live Wikidot keeps
+        // the trailing space inside `<span>Head2 </span>`. Emit an empty Span
+        // token pair at the empty Raw boundary so Stage 2 libtidy prunes the
+        // empty span while preserving the preceding space.
+        $trailingEmptySpan = '';
+        $delim = $this->wiki->delim;
+        if (strpos($text, $delim) !== false) {
+            $d = preg_quote($delim, '/');
+            if (preg_match('/[ \t]+((?:' . $d . '\d+' . $d . ')+)\z/', $text, $hm)) {
+                if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $hm[1], $tids)) {
+                    $allEmptyRaw = true;
+                    foreach ($tids[1] as $tidStr) {
+                        $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
+                        if ($tok === null || $tok[0] !== 'Raw' || !isset($tok[1]['text']) || $tok[1]['text'] !== '') {
+                            $allEmptyRaw = false;
+                            break;
+                        }
+                    }
+                    if ($allEmptyRaw) {
+                        $trailingEmptySpan = $this->wiki->addToken('Emphasis', array('type' => 'start'))
+                            . $this->wiki->addToken('Emphasis', array('type' => 'end'));
+                    }
+                }
+            }
+        }
 
         if ($hasToc) {
             $id = $prefix . $this->wiki->vars['headline_id'];
@@ -124,6 +150,6 @@ class Text_Wiki_Parse_Heading extends Text_Wiki_Parse {
             )
         );
 
-        return "\n".$start . $text . $end . "\n\n";
+        return "\n".$start . $text . $trailingEmptySpan . $end . "\n\n";
     }
 }

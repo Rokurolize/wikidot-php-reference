@@ -139,7 +139,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // REFCORR94 (#2457): retain hoisted horizontal whitespace outside the
         // empty atom so inline `a[[span ...]]   [[/span]]b` preserves a
         // separating space (`a b`) while Tighten still trims standalone edges.
-        if (preg_match('/\A[ \t]+\z/', $matches[2]) === 1 && !empty($args)) {
+        // REFCORR221 (#539): Stage 2 Tidy preserves empty <span> elements that
+        // carry an `id` attribute (`<span id="u-..."></span>`), so do not elide
+        // horizontal-whitespace-only spans with `id` into an emptyAtom.
+        if (preg_match('/\A[ \t]+\z/', $matches[2]) === 1 && !empty($args) && !isset($args['id'])) {
             return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
                 $this->wiki, $this->rule, $leadSpace
             );
