@@ -52,7 +52,9 @@ CASES = {
 EXPECTED = {
     "gallery-script-sep": GALLERY_FIXED,
     # REFCORR194 (#431): `+ ` emits `<h1 id="toc0"></h1>`, giving toc0..toc4.
-    "empty-headings-concat": '<h1 id="toc0"></h1><h1 id="toc1"></h1><h1 id="toc2"></h1><h1 id="toc3"></h1><h1 id="toc4"></h1>',
+    # REFCORR197 (#452): live saved-page verification (`w78-s4-c09`) confirms
+    # consecutive empty headings retain separating newlines.
+    "empty-headings-concat": '<h1 id="toc0"></h1>\n<h1 id="toc1"></h1>\n<h1 id="toc2"></h1>\n<h1 id="toc3"></h1>\n<h1 id="toc4"></h1>',
     "ctrl-empty-then-content": '<h1 id="toc0"></h1>\n<h1 id="toc1"><span>x</span></h1>',
     "ctrl-two-content-headings": '<h1 id="toc0"><span>A</span></h1>\n<h1 id="toc1"><span>B</span></h1>',
 }

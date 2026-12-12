@@ -171,10 +171,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         if (strpos($code, 'lightbox-jquery.js"></script>' . "\n" . '<script') !== false) {
             $out = str_replace('lightbox-jquery.js"></script> ' . "\n" . '<script', 'lightbox-jquery.js"></script>' . "\n" . '<script', $out);
         }
-        // REFCORR106b (headings): consecutive EMPTY headings concatenate on
-        // live (refcorr85 1900-empty-toc-headings); an empty heading before a
-        // non-empty one keeps its newline (refcorr38 probe-task31, exact today).
-        $out = preg_replace_callback('/<h([1-6])\b[^>]*><\/h\1>\n(?=<h[1-6]\b[^>]*><\/h[1-6]>)/', function ($m) { return substr($m[0], 0, -1); }, $out);
         if ($emptyPSentinel !== null) {
             $out = str_replace($emptyPSentinel, '', $out);
         }

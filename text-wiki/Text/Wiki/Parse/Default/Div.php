@@ -224,16 +224,20 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // must not retain a trailing newline before the Div end token, or
                 // Table.php splits the row and drops the cell while leaking </div>||.
                 $inlineTableCell = false;
-                if ($matches[1] === '' && isset($matches[6])) {
-                    $openStart = intval($matches[6]);
-                    $srcLen = strlen($this->wiki->source);
-                    $lineStart = ($openStart > 0)
-                        ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
-                        : false;
-                    $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
-                    if ($openStart - $lineStartPos >= 2
-                        && substr($this->wiki->source, $lineStartPos, 2) === '||') {
-                        $inlineTableCell = true;
+                if ($matches[1] === '') {
+                    if (isset($matches[7])) {
+                        $inlineTableCell = (bool)$matches[7];
+                    } elseif (isset($matches[6])) {
+                        $openStart = intval($matches[6]);
+                        $srcLen = strlen($this->wiki->source);
+                        $lineStart = ($openStart > 0)
+                            ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
+                            : false;
+                        $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
+                        if ($openStart - $lineStartPos >= 2
+                            && substr($this->wiki->source, $lineStartPos, 2) === '||') {
+                            $inlineTableCell = true;
+                        }
                     }
                 }
                 // REFCORR156 (#308): a scored [[div_]] whose final line before
@@ -384,6 +388,14 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             }
             $matches[6] = $openEv['start'];
             $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);
+            // REFCORR197 (#444): check the post-replacement current line in $out
+            // so a second or later scored [[div_]] on the same `||` pipe-table
+            // row (whose raw line began with `[[/div]] || `) is still recognized
+            // as an inline table cell.
+            $outLineStart = strrpos($out, "\n");
+            $outLinePos = ($outLineStart === false) ? 0 : $outLineStart + 1;
+            $matches[7] = (strlen($out) - $outLinePos >= 2
+                && substr($out, $outLinePos, 2) === '||');
             $out .= $this->process($matches);
             // REFCORR178 (#389): a scored explicit list ([[ul_]]/[[ol_]]) immediately
             // following [[/div]] on the next line (at top level or inside a blockquote)
