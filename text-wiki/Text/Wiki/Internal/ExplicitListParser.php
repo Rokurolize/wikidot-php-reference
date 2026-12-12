@@ -49,7 +49,21 @@ class Text_Wiki_Internal_ExplicitListParser
                     $isUpper = ($rawTag !== $tag);
                     // REFCORR123 (#176.3): unclosed uppercase [[UL]]/[[OL]] with no
                     // closer stays literal on live Wikidot, same as lowercase.
-                    if (stripos($source, '[[/ul]]', $pos) === false && stripos($source, '[[/ol]]', $pos) === false) {
+                    // REFCORR177 (#393): also leave a nested lowercase opener literal when
+                    // all remaining closers are already needed by enclosing open lists on
+                    // $stack, so its trailing newline is preserved and outer [[li]] is intact.
+                    $hasUpperOnStack = false;
+                    foreach ($stack as $_sf) {
+                        if (!empty($_sf['is_upper'])) {
+                            $hasUpperOnStack = true;
+                            break;
+                        }
+                    }
+                    if ((stripos($source, '[[/ul]]', $pos) === false && stripos($source, '[[/ol]]', $pos) === false)
+                        || (!$isUpper && !$hasUpperOnStack && count($stack) > 0 && $remainingListClosers <= count($stack))) {
+                        if (count($stack) > 0 && !empty($stack[count($stack) - 1]['scored']) && empty($stack[count($stack) - 1]['in_li'])) {
+                            $chunk = $this->neutralizeScoredLoosePipes($chunk);
+                        }
                         $out .= $chunk . $m[0][0];
                         continue;
                     }
@@ -234,6 +248,13 @@ class Text_Wiki_Internal_ExplicitListParser
                         $chunk = $this->formatLiChunk($chunk, $opener['in_span'], !empty($opener['scored']) && empty($opener['in_container']), !empty($opener['li_leading_nl']) || !empty($opener['in_div']) || !empty($opener['in_container']) || !empty($opener['in_span']) || $this->hasTrailingBlankLineAfterListClose($source, $pos));
                     }
                     $chunk = $this->trimBeforeListClose($chunk, $d);
+                    if (!$opener['in_li'] && strpos($chunk, "
+") !== false) {
+                        // REFCORR177 (#385): strip trailing horizontal spaces/tabs before blank
+                        // lines in loose text inside an explicit list so Tighten does not emit
+                        // a spurious space when collapsing the blank line.
+                        $chunk = preg_replace('/[ \t]+(\n[ \t]*\n)/', '$1', $chunk);
+                    }
                     if (!empty($opener['scored']) && !$opener['in_li']) {
                         $chunk = $this->neutralizeScoredLoosePipes($chunk);
                     }
@@ -254,9 +275,10 @@ class Text_Wiki_Internal_ExplicitListParser
                         // outer [[li]] closed in a nested scored list stays bare without <p>.
                         $endOpts['no_li_root'] = true;
                     } elseif ($isRoot && !empty($opener['loose_tail_blank_line'])
-                        && !$this->hasTrailingBlankLineAfterListClose($source, $pos)) {
-                        // REFCORR168 (#349): trailing loose segment after a blank-line
-                        // paragraph crossing [[/li]] stays bare at root list close.
+                        && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1) {
+                        // REFCORR168 (#349) + REFCORR177 (#385): trailing loose segment after
+                        // a blank-line paragraph crossing [[/li]] stays bare at EOF root list
+                        // close, but wraps in <p> when another list/content follows.
                         $endOpts['no_li_root'] = true;
                     }
                     // ak-101: empty list with a stray block closer gets a none-item wrap.
@@ -315,6 +337,10 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                     }
                     if ($liFrameIdx < 0 || !$stack[$liFrameIdx]['in_li']) {
+                        if ($depth > 0 && strpos($chunk, "
+") !== false) {
+                            $chunk = preg_replace('/[ \t]+(\n[ \t]*\n)/', '$1', $chunk);
+                        }
                         if ($depth > 0 && !empty($stack[$depth - 1]['scored']) && empty($stack[$depth - 1]['in_li'])) {
                             $chunk = $this->neutralizeScoredLoosePipes($chunk);
                         }
@@ -357,11 +383,15 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (!$wrapLastStrict && !$liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank) {
                         $stack[$liFrameIdx]['loose_tail_blank_line'] = true;
                     }
-                    // REFCORR170 (#371): scored [[ul_]]/[[ol_]] with horizontal whitespace before a
-                    // trailing blank line after [[/ul]]/[[/ol]] preserves the last blank line inside [[li]].
-                    $scoredTrailingSpaceBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped']) && $this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos));
+                    // REFCORR170 (#371) + REFCORR177 (#386): scored [[ul_]]/[[ol_]] with horizontal
+                    // whitespace before a trailing blank line, or followed immediately after its
+                    // closing tags by trailing prose, preserves the last blank line inside [[li]].
+                    $scoredTrailingSpaceBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
+                        && ($this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos)
+                            || $this->hasScoredTrailingProseAfterLiClose($source, $pos)));
                     if ($liScored && !$stack[$liFrameIdx]['in_span'] && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
                         $stack[$liFrameIdx]['scored_li_had_blank'] = true;
+                        $stack[0]['scored_li_had_blank'] = true;
                     }
                     $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], $liScored, $wrapLast, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict);
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
@@ -380,7 +410,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->isTok($cdm[2], 'Div', 'end')) {
                         $chunk = substr($chunk, 0, -1) . $this->wiki->addToken('Newline', array());
                     }
-                    $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivClose;
+                    $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivClose && !($liFrameIdx < $depth - 1 && !empty($stack[$depth - 1]['in_container']));
                     $out .= $chunk . $this->addListTok('explicit_item_end', array('omit_close' => $omitClose)) . $residual; // crossed loose-wrap or crossed-div lists need a real </li> for tidy repair
                     $stack[$liFrameIdx]['in_li'] = false;
                     $stack[$liFrameIdx]['li_depth'] = 0;
@@ -459,7 +489,7 @@ class Text_Wiki_Internal_ExplicitListParser
             $isClose = (isset($m[4][0]) && $m[4][0] !== '');
             if (!$isClose) {
                 $t = strtolower($m[1][0]);
-                if ($t === 'ul' || $t === 'ol') {
+                if (($t === 'ul' || $t === 'ol') && ($outerDepth + $listDepth < $remClosers)) {
                     $listDepth++;
                 }
             } else {
@@ -582,6 +612,14 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         $afterClose = substr($tail, $cm[0][1] + strlen($cm[0][0]));
         return preg_match('/^[ \t]+\n(?:[ \t]*\n)+[ \t]*\S/', $afterClose) === 1;
+    }
+    // REFCORR177 (#386): whether a scored [[li]] closes directly into list/item
+    // closers followed by a single newline and trailing prose (e.g. Tail\n), so
+    // Paragraph wraps the final blank-line segment inside the inner <li>.
+    protected function hasScoredTrailingProseAfterLiClose($source, $pos)
+    {
+        $tail = substr($source, $pos);
+        return preg_match('/^(?:[ \t]*\n[ \t]*\[\[\/(?:li|ul|ol)\]\])+[ \t]*\n(?![ \t]*\n)[ \t]*[^\s\[<]/i', $tail) === 1;
     }
     protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false)
     {
@@ -769,7 +807,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
                             }
-                            $rawNl = $this->addListTok('explicit_raw_nl');
+                            $rawNl = $this->addListTok('explicit_raw_nl', (!empty($info['scored_li_had_blank']) && !$prevLineHasPipe) ? array('scored_list_lead' => true) : array());
                             $source = substr($source, 0, $prevEnd) . $rawNl . substr($source, $sPos);
                             $delta = strlen($rawNl) - $leadSepLen;
                             $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
@@ -814,10 +852,11 @@ class Text_Wiki_Internal_ExplicitListParser
                     . substr($source, $afterEnd + 1 + strlen($aam[1]));
                 continue;
             }
-            // REFCORR124 (#192): consume single newline between [[/ul]]/[[/ol]]
-            // and a closing [[/size]] so Newline does not emit a spurious trailing <br />.
+            // REFCORR124 (#192) + REFCORR177 (#391): consume single newline between
+            // [[/ul]]/[[/ol]] and a closing [[/size]] or opening [[tabview]] so Newline
+            // does not emit a spurious <br />.
             if (preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', $rest, $sm)
-                && $this->isTok($sm[2], 'Size', 'end')) {
+                && ($this->isTok($sm[2], 'Size', 'end') || $this->isTok($sm[2], 'Tabview', 'start'))) {
                 $source = substr($source, 0, $afterEnd) . substr($rest, 1);
                 continue;
             }

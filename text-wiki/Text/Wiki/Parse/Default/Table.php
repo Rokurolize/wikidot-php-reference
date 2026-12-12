@@ -124,6 +124,24 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             }
             $out .= $gap . $this->process($plainMatches);
             $offset = $matchPos + strlen($matchStr);
+            // REFCORR177 (#390): inside an explicit list, Table::process() omits
+            // trailing newlines; consume any immediately following blank-line
+            // newlines (unless leading into Blockquote:end, REFCORR170 #361) so
+            // Newline does not emit a spurious <br /> after </table>.
+            if ($this->insideExplicitLi && $offset < strlen($source) && $source[$offset] === "\n") {
+                $afterNlPos = $offset;
+                while ($afterNlPos < strlen($source) && $source[$afterNlPos] === "\n") {
+                    $afterNlPos++;
+                }
+                $nextIsBqEnd = (preg_match('/\G' . $d . '(\d+)' . $d . '/', $source, $bqm, 0, $afterNlPos) === 1
+                    && isset($this->wiki->tokens[(int)$bqm[1]])
+                    && $this->wiki->tokens[(int)$bqm[1]][0] === 'Blockquote'
+                    && isset($this->wiki->tokens[(int)$bqm[1]][1]['type'])
+                    && $this->wiki->tokens[(int)$bqm[1]][1]['type'] === 'end');
+                if (!$nextIsBqEnd) {
+                    $offset = $afterNlPos;
+                }
+            }
         }
         $this->insideExplicitLi = false;
         $this->wiki->source = $out . substr($source, $offset);
