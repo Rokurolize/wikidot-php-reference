@@ -75,8 +75,29 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         
         $start = $this->wiki->addToken($this->rule, $options);
         
-        $end = $this->wiki->addToken($this->rule, array(
-            'type' => 'end'));
+        // REFCORR180 (#400): detect when this Divalign block was opened inside
+        // a Blockquote and closed outside it (unmatched Blockquote:end in body).
+        $endOpts = array('type' => 'end');
+        $delim = $this->wiki->delim;
+        if (strpos($content, $delim) !== false
+            && preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $content, $tms)) {
+            $bqDepth = 0;
+            foreach ($tms[1] as $tidStr) {
+                $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
+                if ($tok !== null && $tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
+                    if ($tok[1]['type'] === 'start') {
+                        $bqDepth++;
+                    } elseif ($tok[1]['type'] === 'end') {
+                        $bqDepth--;
+                        if ($bqDepth < 0) {
+                            $endOpts['crossed_blockquote'] = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        $end = $this->wiki->addToken($this->rule, $endOpts);
         
         return $start . "\n\n" . $content . "\n\n" . $end;
     
