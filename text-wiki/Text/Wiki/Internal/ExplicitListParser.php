@@ -454,7 +454,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (!empty($stack[$liFrameIdx]['li_start_key']) && $this->liChunkHasSplitLiteralLead($chunk, $d)) {
                         $this->wiki->tokens[$stack[$liFrameIdx]['li_start_key']][1]['split_lead'] = true;
                     }
-                    $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], $liScored, $wrapLast, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict);
+                    $nextIsFollowLi = (isset($matches[$mIdx + 1])
+                        && empty($matches[$mIdx + 1][4][0])
+                        && strtolower($matches[$mIdx + 1][1][0]) === 'li');
+                    $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], $liScored, $wrapLast, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi);
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
                     // inside the item), emit a real </li> and preserve any newline right after
                     // Div:end so Stage 2 libtidy reproduces the crossed trailing <ul>.
@@ -736,11 +739,14 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         return trim(preg_replace('/' . $d . '\d+' . $d . '/', '', $segments[0])) !== '';
     }
-    protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false)
+    protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false, $stripTrailingPipeNl = true)
     {
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
-        // REFCORR155 (#294): only strip trailing \n after a line-anchored pipe-table row, not inline literal `||...||`.
-        if (preg_match('/(?:^|\n)\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
+        // REFCORR155 (#294) + REFCORR208 (#489, #491): only strip trailing \n after a
+        // line-anchored pipe-table row preceded by \n (first-line rows stay literal and
+        // need \n for <br />) and only when no following [[li]] sits after [[/li]] (so
+        // Table does not swallow the next [[li]]).
+        if ($stripTrailingPipeNl && preg_match('/\n\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
         if (preg_match('/\n[ \t]*\n/', $chunk) !== 1) { return $chunk; }
         $segments = $this->splitExplicitItemSegments($chunk);
         if (count($segments) <= 1) { return $chunk; }
@@ -750,8 +756,16 @@ class Text_Wiki_Internal_ExplicitListParser
             if (trim($seg) !== '') { $nonEmpty[] = $seg; }
         }
         $lastIdx = count($nonEmpty) - 1;
-        $prevWasDeflist = false;
+        $prevWasDeflist = false; $prevWasTable = false;
+        $prevWasTable = false;
         foreach ($nonEmpty as $idx => $seg) {
+            // REFCORR208 (#490, #491): when splitExplicitItemSegments() stripped \n\n
+            // after a pipe-table row inside [[li]], restore a terminating \n before the
+            // next segment so Table does not match across it and drop/truncate the tail.
+            if (preg_match('/\n\|\|[^\n]*\|\|[ \t]*$/', $rebuilt) === 1) {
+                $rebuilt .= "\n";
+                $prevWasTable = true;
+            }
             if ($this->explicitSegmentStartsWithBlock($seg)) {
                 $d = preg_quote($this->wiki->delim, '/');
                 $inline = preg_match('/^\s*' . $d . '(\d+)' . $d . '/', $seg, $sm)
@@ -759,7 +773,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     && in_array($this->wiki->tokens[(int)$sm[1]][0], array('Math', 'Tabview'), true);
                 $rebuilt .= $inline ? "\n\n" . $seg
                     : $this->addListTok('explicit_raw_nl') . $seg;
-                $prevWasDeflist = false;
+                $prevWasDeflist = false; $prevWasTable = false;
                 continue;
             }
             // REFCORR193 (#433): preserve a leading newline before a downstream
@@ -775,7 +789,7 @@ class Text_Wiki_Internal_ExplicitListParser
             // pipe-table segment (`|| ... ||`) so Table can match inside [[li]].
             if (preg_match('/^\|\|[^\n]*\|\|[ \t]*(?:\n|\z)/', $seg) === 1) {
                 $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
-                $prevWasDeflist = false;
+                $prevWasDeflist = false; $prevWasTable = false;
                 continue;
             }
             if ($scored && !$insideSpan) {
@@ -784,7 +798,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 } else {
                     $rebuilt .= $seg;
                 }
-                $prevWasDeflist = false;
+                $prevWasDeflist = false; $prevWasTable = false;
                 continue;
             }
             if ($idx === $lastIdx) {
@@ -797,12 +811,14 @@ class Text_Wiki_Internal_ExplicitListParser
                 // trailing blank line, keep that trailing text bare instead of <p>.
                 if ($skipLastAfterBlockquote) {
                     $d = preg_quote($this->wiki->delim, '/');
-                    if ($prevWasDeflist
+                    if ($prevWasDeflist || $prevWasTable
                         || (preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $rebuilt, $bqm)
                         && ($this->isTok($bqm[1], 'Blockquote', 'end')
+                            || $this->isTok($bqm[1], $this->rule, 'bullet_list_end')
+                            || $this->isTok($bqm[1], $this->rule, 'number_list_end')
                             || (isset($this->wiki->tokens[(int)$bqm[1]]) && $this->wiki->tokens[(int)$bqm[1]][0] === 'Horiz')))) {
                         $rebuilt .= $this->addListTok('explicit_raw_nl') . $seg;
-                        $prevWasDeflist = false;
+                        $prevWasDeflist = false; $prevWasTable = false;
                         continue;
                     }
                 }
@@ -813,7 +829,7 @@ class Text_Wiki_Internal_ExplicitListParser
             $rebuilt .= $this->addListTok('explicit_raw_nl')
                 . $this->wiki->addToken('Paragraph', array('type' => 'start')) . $seg
                 . $this->wiki->addToken('Paragraph', array('type' => 'end'));
-            $prevWasDeflist = false;
+            $prevWasDeflist = false; $prevWasTable = false;
         }
         return $rebuilt;
     }
@@ -860,6 +876,7 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         $delim = $this->wiki->delim;
         $d = preg_quote($delim, '/');
+        $pendingScoredLeadEndKeys = array();
         foreach ($this->explicitBlocks as $sTok => $info) {
             $eTok = $info['end_tok'];
             $endKey = $info['end_key'];
@@ -1044,6 +1061,14 @@ class Text_Wiki_Internal_ExplicitListParser
             }
             // Adjacent explicit lists: 1 \n eaten, 2+ \n emit <br /> (REFCORR110 ak-003)
             if (preg_match('/^(\n+)(' . $d . '\d+' . $d . ')/', $rest, $rm) && isset($this->explicitBlocks[$rm[2]])) {
+                $nextIsScored = !empty($this->explicitBlocks[$rm[2]]['scored']);
+                if ($scored && $nextIsScored) {
+                    if ($scoredLeadNoLiRoot) {
+                        $pendingScoredLeadEndKeys[] = $endKey;
+                    }
+                } else {
+                    $pendingScoredLeadEndKeys = array();
+                }
                 if (strlen($rm[1]) === 1) {
                     $source = substr($source, 0, $afterEnd) . substr($rest, 1);
                 } elseif (!$scored) {
@@ -1056,6 +1081,8 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
                 continue;
             }
+            $chainEndKeys = $scored ? $pendingScoredLeadEndKeys : array();
+            $pendingScoredLeadEndKeys = array();
             // EOF trailing <br /> (skip scored or native-list-item-preceded `* [[ul]]`).
             // REFCORR123 (#177.5, #178.5, #178.7): empty [[ul]][[/ul]] and inline-text-led
             // lists (e.g. `lead[[ul]]...`, `[[div]][[ul]]...`) emit trailing <br /> on live.
@@ -1114,10 +1141,16 @@ class Text_Wiki_Internal_ExplicitListParser
                 && !$this->isMatchedTableadvCloser(substr($rest, 1), $beforeSpan)) {
                 if (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
-                } elseif ($scoredLeadNoLiRoot) {
-                    // REFCORR204 (#473): when trailing prose joins after a scored list,
-                    // allow Paragraph to wrap the preceding prose lead in <p>...</p>.
-                    unset($this->wiki->tokens[$endKey][1]['no_li_root']);
+                } elseif ($scoredLeadNoLiRoot || !empty($chainEndKeys)) {
+                    // REFCORR204 (#473) + REFCORR208 (#494): when trailing prose joins after
+                    // a scored list (or chain of adjacent scored lists), allow Paragraph to
+                    // wrap the preceding prose lead in <p>...</p>.
+                    if ($scoredLeadNoLiRoot) {
+                        unset($this->wiki->tokens[$endKey][1]['no_li_root']);
+                    }
+                    foreach ($chainEndKeys as $pk) {
+                        unset($this->wiki->tokens[$pk][1]['no_li_root']);
+                    }
                 }
                 $tail = substr($rest, 1);
                 if (preg_match('/^[^\n]+\n(?=\n)/', $tail, $pm)) {
@@ -1199,13 +1232,22 @@ class Text_Wiki_Internal_ExplicitListParser
                         if ($scoredLeadNoLiRoot) {
                             unset($this->wiki->tokens[$endKey][1]['no_li_root']);
                         }
+                        foreach ($chainEndKeys as $pk) {
+                            unset($this->wiki->tokens[$pk][1]['no_li_root']);
+                        }
                         $source = substr($source, 0, $afterEnd) . substr($rest, $nlLen);
                     }
                 }
-            } elseif ($scored && $scoredLeadNoLiRoot && preg_match('/^[ \t]+\n(?:[ \t]*\n)*[^\n]/', $rest)) {
-                // REFCORR206 (#482): trailing horizontal spaces after [[/ul]]/[[/ol]] before
-                // trailing prose still allow Paragraph to wrap the preceding prose lead in <p>.
-                unset($this->wiki->tokens[$endKey][1]['no_li_root']);
+            } elseif ($scored && ($scoredLeadNoLiRoot || !empty($chainEndKeys)) && preg_match('/^[ \t]+\n(?:[ \t]*\n)*[^\n]/', $rest)) {
+                // REFCORR206 (#482) + REFCORR208 (#494): trailing horizontal spaces after
+                // [[/ul]]/[[/ol]] before trailing prose still allow Paragraph to wrap the
+                // preceding prose lead in <p>.
+                if ($scoredLeadNoLiRoot) {
+                    unset($this->wiki->tokens[$endKey][1]['no_li_root']);
+                }
+                foreach ($chainEndKeys as $pk) {
+                    unset($this->wiki->tokens[$pk][1]['no_li_root']);
+                }
             }
         }
         return $source;

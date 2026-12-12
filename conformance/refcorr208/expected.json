@@ -1,0 +1,20 @@
+{
+  "i488-witness": "<ul>\n<li>\n<ul>\n<li>nat</li>\n</ul>\nplain after nat<br /></li>\n</ul>\n<br />",
+  "i488-var-hash-ol": "<ol>\n<li>\n<ol>\n<li>num</li>\n</ol>\nplain after num<br /></li>\n</ol>\n<br />",
+  "i488-var-blank-after-nat": "<ul>\n<li>\n<ul>\n<li>nat</li>\n</ul>\nplain after blank<br /></li>\n</ul>\n<br />",
+  "i489-witness": "<ul>\n<li>|| t1 || t2 ||<br /></li>\n</ul>\n<br />",
+  "i489-var-ol-compact-close": "<ol>\n<li>||a||b||<br /></li>\n</ol>\n<br />",
+  "i489-ctrl-second-line-table": "<ul>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>t1</td>\n<td>t2</td>\n</tr>\n</table>\n</li>\n</ul>\n<br />",
+  "i490-witness": "<ul>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>v</td>\n</tr>\n</table>\nafter<br /></li>\n</ul>",
+  "i490-var-unscored-ul": "<ul>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>v</td>\n</tr>\n</table>\nafter<br /></li>\n</ul>\n<br />",
+  "i490-var-multi-row-ol": "<ol>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>\ntail line<br /></li>\n</ol>",
+  "i491-witness": "<ul>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\n<ul>\n<li>sub</li>\n</ul>\n</li>\n</ul>\n<br />",
+  "i491-var-scored-ol-hash": "<ol>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\n<ol>\n<li>sub</li>\n</ol>\n</li>\n</ol>",
+  "i491-ctrl-table-end-li": "<ul>\n<li>x<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\n</li>\n<li>y</li>\n</ul>\n<br />",
+  "i492-witness": "<dl>\n<dt>a</dt>\n<dd>b\n<ul>\n<li>x</li>\n</ul>\n: c : d</dd>\n</dl>",
+  "i492-var-plain-tail": "<dl>\n<dt>a</dt>\n<dd>b\n<ol>\n<li>x</li>\n</ol>\nplain tail</dd>\n</dl>",
+  "i492-ctrl-eof-no-tail": ": a : b\n<ul>\n<li>x</li>\n</ul>",
+  "i494-witness": "<p>Lead</p>\n<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\nTail",
+  "i494-var-three-scored-lists": "<p>Lead</p>\n<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\n<ul>\n<li>c</li>\n</ul>\nTail",
+  "i494-ctrl-no-tail-eof": "Lead\n<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>"
+}
