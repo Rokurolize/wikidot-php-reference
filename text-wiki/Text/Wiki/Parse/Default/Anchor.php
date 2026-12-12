@@ -279,7 +279,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
                     // still apply scored preceding/following newline stripping.
                     if ($scored) {
-                        $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|>+ [^\n]*)\n{1,2}$/', $out) === 1);
+                        $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|>+ [^\n]*)\n{1,2}$/', $out) === 1);
                         $delimQ = preg_quote($this->wiki->delim, '/');
                         if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,3})\z/', $out, $fbm)
                             && isset($this->wiki->tokens[(int)$fbm[1]])
@@ -422,7 +422,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if ($lastSegScored) {
                         $afterScored = substr($source, $nextPos);
                         $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out) === 1);
-                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
                         if (!$nextIsBlock && preg_match($nestedInBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         }
@@ -442,7 +442,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // EXCEPT do not pull a scored [[a_]] onto a preceding heading, horizontal rule (----),
                 // or blockquote (> ) line (REFCORR94 #2461, REFCORR141 #257), or a blank-line-split
                 // [[a]]\n\n[[/a]] anchor across a blank line (REFCORR125 #195).
-                $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|>+ [^\n]*)\n{1,2}$/', $out) === 1);
+                $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|>+ [^\n]*)\n{1,2}$/', $out) === 1);
                 $prevIsAnchor = false;
                 $delimQ = preg_quote($this->wiki->delim, '/');
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{1,2}$/', $out, $am)) {

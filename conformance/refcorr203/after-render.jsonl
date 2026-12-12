@@ -1,0 +1,12 @@
+{"id": "i472-witness", "output": "<span>s</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-before-anchor", "output": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-left-before-anchor", "output": "<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-right-before-anchor", "output": "<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\n<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-blank-before-anchor", "output": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#f\">f</a>"}
+{"id": "i472-var-between-two-anchors", "output": "<a href=\"#a\">a</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#b\">b</a>"}
+{"id": "i472-var-span-clearfloat-left-anchor", "output": "<span>s</span>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<a href=\"#f\">f</a>"}
+{"id": "i472-var-nested-anchor-after-clearfloat", "output": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#outer\">o</a><a href=\"#inner\">i</a>"}
+{"id": "i472-var-nested-anchor-before-clearfloat", "output": "<a href=\"#outer\">o</a><a href=\"#inner\">i</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>After</p>"}
+{"id": "i472-ctrl-between-two-spans", "output": "<span>s</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<span>t</span>"}
+{"id": "i472-ctrl-three-tildes", "output": "<span>s</span>~~~<a href=\"#f\">f</a>"}
+{"id": "i472-ctrl-clearfloat-before-unscored-anchor", "output": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p><a href=\"#f\">f</a></p>"}
