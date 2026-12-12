@@ -1,0 +1,13 @@
+{
+  "i422-min-03-single-line-trail-space": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+  "i422-min-02-newline-after-outer-close": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+  "i422-min-01-size-after-newline": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between<span style=\"font-size:80%;\">s</span></p>",
+  "i422-var-01-tabs-spaces-before-close": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+  "i422-var-02-only-horiz-ws-between-closes": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a>after</p>",
+  "i422-var-03-newline-then-spaces-before-close": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+  "i422-var-04-both-outer-inner-scored": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+  "i422-ctrl-01-space-after-outer-close": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between after</p>",
+  "i422-ctrl-02-trail-space-at-eof": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between",
+  "i422-ctrl-03-both-unscored-nested": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between after</p>",
+  "i422-ctrl-04-outer-scored-inner-unscored": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between after</p>"
+}
