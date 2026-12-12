@@ -731,6 +731,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenNewlineBeforeBlock = false;
         $seenCodeInsideExplicitList = false;
         $seenTextInsideExplicitList = false;
+        $seenScoredListLead = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -742,6 +743,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $ruleLower = strtolower($tok[0]);
                 if (!$seenBlock && $ruleLower === 'newline') {
                     $seenNewlineBeforeBlock = true;
+                }
+                if (!$seenBlock && $ruleLower === 'list' && !empty($tok[1]['scored_list_lead'])) {
+                    $seenScoredListLead = true;
                 }
                 if ($firstBlockIsExplicitList && $depth > 0 && $ruleLower === 'code') {
                     $seenCodeInsideExplicitList = true;
@@ -813,7 +817,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $seenTextInsideExplicitList = true;
             }
         }
-        if ($firstBlockIsExplicitList && ($depth === 0 || $seenTextInsideExplicitList)
+        if ($firstBlockIsExplicitList && ($depth === 0 || $seenTextInsideExplicitList || $seenScoredListLead)
             && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
             return false;
         }
