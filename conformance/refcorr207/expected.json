@@ -1,0 +1,11 @@
+{
+  "rc207-480-witness": "<hr />\n<a href=\"#y\">y</a>[[/div]]",
+  "rc207-480-var-plain-tail": "<hr />\n<a href=\"#y\">y</a>Tail",
+  "rc207-480-var-non-eof": "<hr />\n<a href=\"#y\">y</a>Tail\n<p>After</p>",
+  "rc207-480-var-same-line-tail": "<hr />\n<a href=\"#y\">y</a>Tail",
+  "rc207-480-var-clearfloat": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#y\">y</a>Tail",
+  "rc207-480-ctrl-bof-tail": "<p><a href=\"#y\">y</a>Tail</p>",
+  "rc207-480-ctrl-bof-divclose": "<p><a href=\"#y\">y</a>[[/div]]</p>",
+  "rc207-480-ctrl-after-para": "<p>Before<a href=\"#y\">y</a>Tail</p>",
+  "rc207-480-ctrl-unscored": "<hr />\n<p><a href=\"#y\">y</a><br />\n[[/div]]</p>"
+}

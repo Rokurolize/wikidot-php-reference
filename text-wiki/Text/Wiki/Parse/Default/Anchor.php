@@ -437,6 +437,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $scoredBqWrap = false;
             $scoredHeadingLead = false;
             $scoredVoidBlockBody = false;
+            $prevIsBlock = false;
             if ($scored) {
                 // If preceded by non-newline content across 1-2 newlines, join onto previous line,
                 // EXCEPT do not pull a scored [[a_]] onto a preceding heading, horizontal rule (----),
@@ -649,6 +650,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if ($scoredBqWrap) {
                         $startOpts['scored_bq_wrap'] = true;
                         $endOpts['scored_bq_wrap'] = true;
+                    }
+                    if (!empty($prevIsBlock)) {
+                        $startOpts['scored_after_block'] = true;
                     }
                 }
                 if ($scoredVoidBlockBody) {

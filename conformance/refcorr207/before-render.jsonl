@@ -1,0 +1,9 @@
+{"id": "rc207-480-witness", "output": "<hr />\n<p><a href=\"#y\">y</a>[[/div]]</p>"}
+{"id": "rc207-480-var-plain-tail", "output": "<hr />\n<p><a href=\"#y\">y</a>Tail</p>"}
+{"id": "rc207-480-var-non-eof", "output": "<hr />\n<p><a href=\"#y\">y</a>Tail</p>\n<p>After</p>"}
+{"id": "rc207-480-var-same-line-tail", "output": "<hr />\n<p><a href=\"#y\">y</a>Tail</p>"}
+{"id": "rc207-480-var-clearfloat", "output": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p><a href=\"#y\">y</a>Tail</p>"}
+{"id": "rc207-480-ctrl-bof-tail", "output": "<p><a href=\"#y\">y</a>Tail</p>"}
+{"id": "rc207-480-ctrl-bof-divclose", "output": "<p><a href=\"#y\">y</a>[[/div]]</p>"}
+{"id": "rc207-480-ctrl-after-para", "output": "<p>Before<a href=\"#y\">y</a>Tail</p>"}
+{"id": "rc207-480-ctrl-unscored", "output": "<hr />\n<p><a href=\"#y\">y</a><br />\n[[/div]]</p>"}

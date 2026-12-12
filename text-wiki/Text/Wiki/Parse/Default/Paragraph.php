@@ -1423,6 +1423,17 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         || ($endLen > 0 && substr($rtrimmedRun, 0, $endLen) === $endTok))) {
                     return $run;
                 }
+                // REFCORR207 (#480): when a scored [[a_ ...]] follows a block rule
+                // (----, ~~~~, + Heading, > Blockquote) that runs after Anchor,
+                // live Wikidot glues [[a_]] onto that block so Paragraph leaves the
+                // entire run starting at Anchor:start (including trailing text) bare.
+                $startLen = strlen($startTok);
+                if ($startLen > 0 && substr($rtrimmedRun, 0, $startLen) === $startTok) {
+                    $startId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($startTok, $delim);
+                    if ($startId !== null && !empty($this->wiki->tokens[$startId][1]['scored_after_block'])) {
+                        return $run;
+                    }
+                }
             }
         }
         
