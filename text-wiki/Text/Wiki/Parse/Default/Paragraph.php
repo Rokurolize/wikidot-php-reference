@@ -1381,14 +1381,16 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         'type' => 'end', 'divalign_shell' => true));
                     return $start . $trimmedRun . $end . "\n\n";
                 }
-                // REFCORR91 (#2343): when a Divalign end token shares a run
-                // with a closing Span token (e.g. `</div><br /></span>`), live
-                // wraps the run in <p>...</p>; purifyHtml then preserves the
-                // trailing empty `<p><span ...></span></p>` for attributed
-                // spans while dropping it for unattributed spans.
+                // REFCORR91 (#2343) / REFCORR180 (#400): when a Divalign end
+                // token shares a run with a closing Span token (e.g.
+                // `</div><br /></span>`) or was cross-paired out of a
+                // Blockquote (`> [[>]]` closed by `[[/>]]` outside blockquote),
+                // live wraps the run in <p>...</p> so Stage 2 libtidy preserves
+                // the trailing `<p><br />\nC</p>` after discarding the orphan
+                // `</div>`.
                 if (isset($this->wiki->tokens[$key][1]['type'])
                     && $this->wiki->tokens[$key][1]['type'] === 'end'
-                    && $hasSpanEnd) {
+                    && ($hasSpanEnd || !empty($this->wiki->tokens[$key][1]['crossed_blockquote']))) {
                     $start = $this->wiki->addToken($this->rule, array(
                         'type' => 'start'));
                     $end = $this->wiki->addToken($this->rule, array(

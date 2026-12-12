@@ -1,0 +1,16 @@
+{"id": "i400-min-bq-divalign-cross", "output": "<blockquote>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p><br />\nC</p>"}
+{"id": "i400-var-center-bq", "output": "<blockquote>\n<div style=\"text-align: center;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p><br />\nC</p>"}
+{"id": "i400-var-left-bq", "output": "<blockquote>\n<div style=\"text-align: left;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p><br />\nC</p>"}
+{"id": "i400-var-no-b", "output": "<blockquote>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n</blockquote>\n<p><br />\nC</p>"}
+{"id": "i400-ctrl-div-cross", "output": "<div>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n<p>B</p>\n</div>\n<br />\nC"}
+{"id": "i400-ctrl-normal", "output": "<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n<br />\nC"}
+{"id": "i400-ctrl-blank-after", "output": "<blockquote>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p>C</p>"}
+{"id": "i401-min-empty-fnb-tab-heading", "output": "<p>A<br /></p>\n<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i401-min-note-empty-fnb-tab-heading", "output": "<div class=\"wiki-note\">\n<p>A</p>\n</div>\n<br />\n<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i401-var-space-heading", "output": "<p>A<br /></p>\n<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i401-var-tab-para", "output": "<p>A<br />\n<br />\nB</p>"}
+{"id": "i401-ctrl-note-empty-fnb-notab", "output": "<div class=\"wiki-note\">\n<p>A</p>\n</div>\n<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i401-ctrl-bof-tab-heading", "output": "<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i401-ctrl-bof-space-heading", "output": "<h1 id=\"toc0\"><span>H</span></h1>"}
+{"id": "i401-ctrl-eof-tab", "output": "<p>A</p>"}
+{"id": "i401-ctrl-notab-heading", "output": "<p>A</p>\n<h1 id=\"toc0\"><span>H</span></h1>"}

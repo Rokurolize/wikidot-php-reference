@@ -42,10 +42,12 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 
 	public $regex = null;
     protected $matchedAtEof = false;
+    protected $matchedAtBof = false;
     
     function parse(){
     		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
     		$this->matchedAtEof = false;
+    		$this->matchedAtBof = false;
     		// REFCORR160 (#317) / REFCORR171 (#363): consume trailing horizontal
 		// whitespace on the [[footnoteblock]] line when followed by EOL or EOF,
 		// and track whether *this* matched [[footnoteblock]] sits at EOF (so a
@@ -55,6 +57,8 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			$matchStart = $m[0][1];
     			$matchEnd = $matchStart + strlen($m[0][0]);
     			$afterMatch = substr($this->wiki->source, $matchEnd);
+    			$beforeMatch = substr($this->wiki->source, 0, $matchStart);
+    			$this->matchedAtBof = (isset($m[1][0]) && $m[1][0] !== '' && trim($beforeMatch, " \t\r\n") === '');
     			$this->matchedAtEof = (isset($m[1][0]) && $m[1][0] !== '' && trim($afterMatch, " \t\r\n") === '');
     			$plain = array();
     			foreach ($m as $k => $v) {
@@ -75,6 +79,13 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			// ExplicitListParser's trailing EOF <br /> after [[/ul]]/[[/ol]].
     			if (!empty($matches[1]) && $this->matchedAtEof) {
     				$this->wiki->vars['empty_footnoteblock_at_eof'] = true;
+    			}
+    			// REFCORR180 (#401): preserve trailing horizontal whitespace on a
+    			// mid-document empty [[footnoteblock]] line so Newline emits <br />
+    			// before the following block/heading; keep BOF and EOF trailing
+    			// whitespace consumed (REFCORR160 #317 / REFCORR163).
+    			if (!empty($matches[3]) && !$this->matchedAtEof && !$this->matchedAtBof) {
+    				return $matches[3];
     			}
     			return '';
     		} // render nothing if no footnotes.

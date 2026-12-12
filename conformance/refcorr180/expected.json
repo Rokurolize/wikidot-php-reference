@@ -1,0 +1,18 @@
+{
+  "i400-min-bq-divalign-cross": "<blockquote>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p><br />\nC</p>",
+  "i400-var-center-bq": "<blockquote>\n<div style=\"text-align: center;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p><br />\nC</p>",
+  "i400-var-left-bq": "<blockquote>\n<div style=\"text-align: left;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p><br />\nC</p>",
+  "i400-var-no-b": "<blockquote>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n</blockquote>\n<p><br />\nC</p>",
+  "i400-ctrl-div-cross": "<div>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n<p>B</p>\n</div>\n<br />\nC",
+  "i400-ctrl-normal": "<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n<br />\nC",
+  "i400-ctrl-blank-after": "<blockquote>\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n</blockquote>\n<p>B</p>\n<p>C</p>",
+  "i401-min-empty-fnb-tab-heading": "<p>A<br /></p>\n<h1 id=\"toc0\"><span>H</span></h1>",
+  "i401-min-note-empty-fnb-tab-heading": "<div class=\"wiki-note\">\n<p>A</p>\n</div>\n<br />\n<h1 id=\"toc0\"><span>H</span></h1>",
+  "i401-var-space-heading": "<p>A<br /></p>\n<h1 id=\"toc0\"><span>H</span></h1>",
+  "i401-var-tab-para": "<p>A<br />\n<br />\nB</p>",
+  "i401-ctrl-note-empty-fnb-notab": "<div class=\"wiki-note\">\n<p>A</p>\n</div>\n<h1 id=\"toc0\"><span>H</span></h1>",
+  "i401-ctrl-bof-tab-heading": "<h1 id=\"toc0\"><span>H</span></h1>",
+  "i401-ctrl-bof-space-heading": "<h1 id=\"toc0\"><span>H</span></h1>",
+  "i401-ctrl-eof-tab": "<p>A</p>",
+  "i401-ctrl-notab-heading": "<p>A</p>\n<h1 id=\"toc0\"><span>H</span></h1>"
+}
