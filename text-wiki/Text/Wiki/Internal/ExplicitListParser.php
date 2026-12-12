@@ -771,6 +771,13 @@ class Text_Wiki_Internal_ExplicitListParser
                 $prevWasDeflist = true;
                 continue;
             }
+            // REFCORR206 (#483): preserve leading/trailing newlines around a downstream
+            // pipe-table segment (`|| ... ||`) so Table can match inside [[li]].
+            if (preg_match('/^\|\|[^\n]*\|\|[ \t]*(?:\n|\z)/', $seg) === 1) {
+                $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
+                $prevWasDeflist = false;
+                continue;
+            }
             if ($scored && !$insideSpan) {
                 if ($idx === $lastIdx && $preserveLastBlank) {
                     $rebuilt .= "\n\n" . $seg;
@@ -911,6 +918,17 @@ class Text_Wiki_Internal_ExplicitListParser
                     && isset($this->wiki->tokens[(int)$plm[1]])
                     && in_array($this->wiki->tokens[(int)$plm[1]][0], array('Size', 'Span', 'Anchor'), true)
                     && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$plm[1]]) === 'end');
+                // REFCORR206 (#478): scored [[ul_]]/[[ol_]] immediately following [[size ...]]
+                // on the next line absorbs the separator newline so Size:start does not
+                // produce a spurious <p><span ...><br /></span></p> before <ul>/<ol>.
+                if ($scored && substr($prevLine, -1) === $delim
+                    && preg_match('/' . $d . '(\d+)' . $d . '$/', $prevLine, $szLead)
+                    && $this->isTok($szLead[1], 'Size', 'start')) {
+                    $source = substr($source, 0, $prevEnd) . substr($source, $sPos);
+                    $delta = -$leadSepLen;
+                    $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                    $prevLine = '';
+                }
                 $prevLineEndsTableClose = $this->prevLineEndsValidTableadv($prevLine, $beforeSpan);
                 $prevLineHasPipe = (strpos($prevLine, '||') !== false);
                 // REFCORR193 (#432): Deflist runs after List; do not glue a `: ` line
@@ -1160,6 +1178,14 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($nlLen >= 3) {
                         $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                         $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, $nlLen);
+                    } elseif ($scored && substr($rest, $nlLen, 2) === '||') {
+                        // REFCORR206 (#481): scored [[ul_]]/[[ol_]] collapses a following blank
+                        // line before `||` (embedding the list as a middle <td> cell when joined
+                        // to a preceding pipe-table row, or leaving `|| ... ||` literal when not).
+                        if (empty($info['scored_pipe_lead'])) {
+                            $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                        }
+                        $source = substr($source, 0, $afterEnd) . substr($rest, $nlLen);
                     } elseif (substr($rest, $nlLen, 2) === ': ' || substr($rest, $nlLen, 2) === '||') {
                         // REFCORR135 (#238): preserve a literal \n before downstream line-anchored
                         // Deflist (`: `) and Table (`||`) so they still match and Newline emits <br />.
@@ -1176,6 +1202,10 @@ class Text_Wiki_Internal_ExplicitListParser
                         $source = substr($source, 0, $afterEnd) . substr($rest, $nlLen);
                     }
                 }
+            } elseif ($scored && $scoredLeadNoLiRoot && preg_match('/^[ \t]+\n(?:[ \t]*\n)*[^\n]/', $rest)) {
+                // REFCORR206 (#482): trailing horizontal spaces after [[/ul]]/[[/ol]] before
+                // trailing prose still allow Paragraph to wrap the preceding prose lead in <p>.
+                unset($this->wiki->tokens[$endKey][1]['no_li_root']);
             }
         }
         return $source;
