@@ -1,0 +1,15 @@
+{"id": "i404-min-scored-anchor-bq-single", "output": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1</p>\n</blockquote>"}
+{"id": "i404-min-scored-anchor-bq-multi", "output": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1<br />\nquote line 2</p>\n</blockquote>"}
+{"id": "i404-var-scored-anchor-bq-nested", "output": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>outer</p>\n<blockquote>\n<p>inner</p>\n</blockquote>\n</blockquote>"}
+{"id": "i404-var-scored-anchor-lead-bq", "output": "<p><a href=\"https://example.com/scored\">lead</a></p>\n<blockquote><a href=\"https://example.com/scored\"></a>\n<p>quote line 1</p>\n</blockquote>"}
+{"id": "i404-var-scored-anchor-bq-tail", "output": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1</p>\n</blockquote>\ntail"}
+{"id": "i404-var-scored-anchor-bq-after-blank", "output": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1</p>\n</blockquote>\nafter"}
+{"id": "i404-ctrl-scored-anchor-plain-line", "output": "<a href=\"https://example.com/scored\">plain line 1</a>"}
+{"id": "i405-min-plain-span-blank-scored-span", "output": "<p><span class=\"a\">p1</span></p>\n<span class=\"b\">p2</span>"}
+{"id": "i405-min-plain-span-multipara-scored-span", "output": "<p><span class=\"a\">p1</span></p>\n<p><span class=\"a\">p2</span></p>\n<span class=\"b\">p3</span>"}
+{"id": "i405-var-plain-span-single-nl-scored-span", "output": "<span class=\"a\">p1</span><br />\n<span class=\"b\">p2</span>"}
+{"id": "i405-var-lead-plain-span-blank-scored-span", "output": "<p>lead <span class=\"a\">p1</span></p>\n<span class=\"b\">p2</span>"}
+{"id": "i405-ctrl-plain-text-blank-scored-span", "output": "first<span class=\"s\">second</span>"}
+{"id": "i405-ctrl-plain-span-tail-blank-scored-span", "output": "<span class=\"a\">p1</span> tail<span class=\"b\">p2</span>"}
+{"id": "i405-ctrl-scored-span-blank-scored-span", "output": "<span class=\"a\">p1</span><span class=\"b\">p2</span>"}
+{"id": "i405-ctrl-plain-anchor-blank-scored-span", "output": "<a href=\"https://example.com\">p1</a><span class=\"b\">p2</span>"}

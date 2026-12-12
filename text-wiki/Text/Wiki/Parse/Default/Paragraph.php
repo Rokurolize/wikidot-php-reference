@@ -1324,6 +1324,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if ($endLen > 0 && substr($rtrimmedRun, -$endLen) === $endTok) {
                     return $run;
                 }
+                // REFCORR181 (#404): when a scored [[a_ ...]] wraps a > blockquote,
+                // keep the standalone opener run and any trailing run joined to the
+                // scored closer bare so Stage 2 emits `<a ...></a>\n<blockquote>...`.
+                $endId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($endTok, $delim);
+                if ($endId !== null && !empty($this->wiki->tokens[$endId][1]['scored_bq_wrap'])
+                    && ($rtrimmedRun === $startTok
+                        || ($endLen > 0 && substr($rtrimmedRun, 0, $endLen) === $endTok))) {
+                    return $run;
+                }
             }
         }
         
