@@ -161,6 +161,41 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 $return .= "\n\n";
             }
             
+            // REFCORR174 (#382): Anchor runs before Blockquote, so a scored [[a_]]
+            // on a "> " continuation line cannot see or join onto the preceding
+            // blockquote line until "> " prefixes are stripped here. When the
+            // stripped line begins with a scored Anchor start token, strip trailing
+            // newlines from preceding plain blockquote content (never across a
+            // nested Blockquote/block token, heading, horizontal rule, or block
+            // directive) so Newline does not emit a spurious <br />.
+            $delimQ = preg_quote($this->wiki->delim, '/');
+            if (preg_match('/^' . $delimQ . '(\d+)' . $delimQ . '/', $text, $am)) {
+                $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
+                if ($atok !== null
+                    && $atok[0] === 'Anchor'
+                    && isset($atok[1]['type']) && $atok[1]['type'] === 'start'
+                    && !empty($atok[1]['scored'])
+                    && preg_match('/([^\n])(\n+)\z/s', $return, $rm)) {
+                    $prevBody = substr($return, 0, -strlen($rm[2]));
+                    $lastNl = strrpos($prevBody, "\n");
+                    $prevLine = ($lastNl === false) ? $prevBody : substr($prevBody, $lastNl + 1);
+                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|[ \t]*\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)\b)/i', $prevLine) === 1);
+                    if (!$prevIsBlock && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $prevLine, $ptm)) {
+                        $ptok = isset($this->wiki->tokens[(int)$ptm[1]]) ? $this->wiki->tokens[(int)$ptm[1]] : null;
+                        if ($ptok !== null && in_array($ptok[0], array(
+                            'Blockquote', 'Center', 'Collapsible', 'Deflist', 'Div', 'Divalign',
+                            'Footnoteblock', 'Gallery', 'Heading', 'Horiz', 'List', 'Note',
+                            'Table', 'Tableadv', 'Tabview'
+                        ), true)) {
+                            $prevIsBlock = true;
+                        }
+                    }
+                    if (!$prevIsBlock) {
+                        $return = $prevBody;
+                    }
+                }
+            }
+
             // add the line text.
             $return .= $text;
         }

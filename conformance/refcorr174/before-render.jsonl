@@ -1,0 +1,15 @@
+{"id": "i382-w59-s3-min-08-bq-nested-blank-scored-anchor", "output": "<blockquote>&gt; deep<br />\n<a href=\"#b\">al1<br />\nal2</a></blockquote>"}
+{"id": "i382-w60-s2-var-plain-blank", "output": "<blockquote>deep<br />\n<a href=\"#b\">al1<br />\nal2</a></blockquote>"}
+{"id": "i382-w60-s2-var-plain-adj", "output": "<blockquote>deep<br />\n<a href=\"#b\">al1<br />\nal2</a></blockquote>"}
+{"id": "i382-w60-s2-var-singleline", "output": "<blockquote>deep<br />\n<a href=\"#b\">al1</a></blockquote>"}
+{"id": "i382-w60-s2-var-nested-adj", "output": "<blockquote>&gt; deep<br />\n<a href=\"#b\">al1<br />\nal2</a></blockquote>"}
+{"id": "i382-w60-s2-var-space-blank", "output": "<blockquote>\n<p>&gt; deep</p>\n<a href=\"#b\">al1<br />\nal2</a></blockquote>"}
+{"id": "i382-w60-s2-var-two-lines-before", "output": "<blockquote>a<br />\nb<br />\n<a href=\"#b\">c</a></blockquote>"}
+{"id": "i382-w60-s2-var-two-blank-lines", "output": "<blockquote>\n<p>deep</p>\n<a href=\"#b\">al1</a></blockquote>"}
+{"id": "ctrl-i382-deep-level2-bq", "output": "<blockquote>\n<blockquote>\n<p>deep</p>\n</blockquote>\n<a href=\"#b\">al1<br />\nal2</a></blockquote>"}
+{"id": "ctrl-i382-unscored-nested-blank", "output": "<blockquote>\n<p>&gt; deep<br />\n<a href=\"#b\">al1<br />\nal2</a></p>\n</blockquote>"}
+{"id": "ctrl-i382-unscored-plain-adj", "output": "<blockquote>\n<p>deep<br />\n<a href=\"#b\">al1<br />\nal2</a></p>\n</blockquote>"}
+{"id": "ctrl-i382-two-scored-anchors", "output": "<blockquote><a href=\"#a\">one</a><a href=\"#b\">two</a></blockquote>"}
+{"id": "ctrl-i382-after-heading", "output": "<blockquote>\n<h1 id=\"toc0\"><span>heading</span></h1>\n<a href=\"#b\">al1</a></blockquote>"}
+{"id": "ctrl-i382-after-hr", "output": "<blockquote>\n<hr />\n<a href=\"#b\">al1</a></blockquote>"}
+{"id": "ctrl-i382-toplevel-after-bq", "output": "<blockquote>\n<p>quote</p>\n</blockquote>\n<a href=\"#b\">top</a>"}
