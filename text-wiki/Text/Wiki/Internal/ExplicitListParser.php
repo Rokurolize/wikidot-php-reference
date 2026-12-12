@@ -305,7 +305,17 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($isRoot && !$opener['has_li'] && !$opener['in_div']
                         && $this->openTokenDepth(substr($out, $opener['start_out']), 'Collapsible') === 0
                         && preg_match('/\n[ \t]*\n/', substr($out, $opener['start_out'])) === 1) {
-                        $endOpts['no_li_root'] = true;
+                        // REFCORR193 (#434): trailing prose after a block rule in a no-[[li]]
+                        // explicit list stays bare at EOF or before Heading/Horiz (where a
+                        // trailing <br /> is emitted), but wraps in <p> before Clearfloat or prose.
+                        $restAfterClose = substr($source, $pos);
+                        $isEofOrBreakBlock = (preg_match('/^[ \t]*\n*[ \t]*\S/', $restAfterClose) !== 1)
+                            || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $restAfterClose, $hmNoLi)
+                                && isset($this->wiki->tokens[(int)$hmNoLi[2]])
+                                && in_array($this->wiki->tokens[(int)$hmNoLi[2]][0], array('Heading', 'Horiz'), true));
+                        if ($isEofOrBreakBlock) {
+                            $endOpts['no_li_root'] = true;
+                        }
                         if (!$opener['scored']) {
                             $endOpts['trail'] = "\n";
                         }
@@ -415,6 +425,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     $endsWithMathBlock = (preg_match('/' . $d . '(\d+)' . $d . '(?:\n[ \t]*){2,}$/', $chunk, $mbEndM) === 1
                         && isset($this->wiki->tokens[(int)$mbEndM[1]])
                         && $this->wiki->tokens[(int)$mbEndM[1]][0] === 'Math');
+                    $endsWithStandaloneBlock = (preg_match('/' . $d . '(\d+)' . $d . '(?:\n[ \t]*){2,}$/', $chunk, $sbEndM) === 1
+                        && isset($this->wiki->tokens[(int)$sbEndM[1]])
+                        && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], array('Horiz', 'Clearfloat'), true));
+                    $hadBlankAfterLiClose = ($pos < $srcLen && preg_match('/^\n[ \t]*\n/', substr($source, $pos)) === 1);
                     $liScored = !empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container']);
                     $wrapLastStrict = !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || !empty($stack[$liFrameIdx]['in_span']) || $this->hasTrailingBlankLineAfterLiClose($source, $pos);
                     $wrapLast = $wrapLastStrict || !empty($stack[$liFrameIdx]['li_leading_nl']);
@@ -470,7 +484,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     // ends [[li]] and is followed by literal text (e.g. unclosed [[li]] or [[li_]])
                     // rather than a list closer or valid [[li]], separate it with \n\n so Table
                     // does not swallow the tail (or Paragraph wraps the loose tail after native list).
-                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank)) && $pos < $srcLen) {
+                    // REFCORR193 (#434): also preserve a blank-line boundary after Horiz/Clearfloat
+                    // when [[/li]] is followed by a blank line and loose text before a non-EOF closer.
+                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank) || ($endsWithStandaloneBlock && $hadBlankAfterLiClose)) && $pos < $srcLen) {
                         $nextIsListCloseOrValidLi = false;
                         if (isset($matches[$mIdx + 1]) && $matches[$mIdx + 1][0][1] === $pos) {
                             $nm = $matches[$mIdx + 1];
@@ -492,6 +508,9 @@ class Text_Wiki_Internal_ExplicitListParser
                             $out .= "\n\n";
                             if ($endsWithPipeRow) {
                                 $stack[$liFrameIdx]['pipe_row_literal_tail'] = true;
+                            }
+                            if ($endsWithStandaloneBlock && $hadBlankAfterLiClose) {
+                                $stack[$liFrameIdx]['loose_tail_blank_line'] = true;
                             }
                         }
                     }
@@ -706,6 +725,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     : $this->addListTok('explicit_raw_nl') . $seg;
                 continue;
             }
+            // REFCORR193 (#433): preserve a leading newline before a downstream
+            // Deflist segment (`: term : def\n`) so Deflist can match inside [[li]].
+            if (preg_match('/^: [^\n]*\n/', $seg) === 1) {
+                $rebuilt .= "\n\n" . $seg;
+                continue;
+            }
             if ($scored && !$insideSpan) {
                 if ($idx === $lastIdx && $preserveLastBlank) {
                     $rebuilt .= "\n\n" . $seg;
@@ -842,7 +867,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$plm[1]]) === 'end');
                 $prevLineEndsTableClose = $this->prevLineEndsValidTableadv($prevLine, $beforeSpan);
                 $prevLineHasPipe = (strpos($prevLine, '||') !== false);
-                if ($prevLine !== '' && $prevLine !== '--' && ($scored || !$prevLineHasPipe)
+                // REFCORR193 (#432): Deflist runs after List; do not glue a `: ` line
+                // to a following unscored explicit list opener.
+                $prevLineIsDeflist = (substr($prevLine, 0, 2) === ': ');
+                if ($prevLine !== '' && $prevLine !== '--' && ($scored || (!$prevLineHasPipe && !$prevLineIsDeflist))
                     && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && !$insideCell
                     && !$prevLineEndsTableClose
                     // REFCORR173 (#370): scored [[ul_]]/[[ol_]] inside a blockquote still
