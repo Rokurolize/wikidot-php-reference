@@ -869,9 +869,13 @@ class Text_Wiki_Internal_ExplicitListParser
             if ($insideSpan) {
                 $rebuilt .= $this->addListTok('explicit_br_no_nl') . $this->addListTok('explicit_raw_nl') . $this->addListTok('explicit_br_no_nl');
             }
+            // REFCORR214 (#516): emit a blank_sep line barrier after synthetic
+            // Paragraph:end inside [[li]] (matching Paragraph::parse()'s trailing \n\n)
+            // so Strikethrough does not match across <li></p> into a following cell/block.
             $rebuilt .= $this->addListTok('explicit_raw_nl')
                 . $this->wiki->addToken('Paragraph', array('type' => 'start')) . $seg
-                . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                . $this->wiki->addToken('Paragraph', array('type' => 'end'))
+                . $this->addListTok('explicit_empty', array('blank_sep' => true));
             $prevWasDeflist = false; $prevWasTable = false;
         }
         return $rebuilt;
@@ -1002,6 +1006,30 @@ class Text_Wiki_Internal_ExplicitListParser
                 // REFCORR193 (#432): Deflist runs after List; do not glue a `: ` line
                 // to a following unscored explicit list opener.
                 $prevLineIsDeflist = (substr($prevLine, 0, 2) === ': ');
+                // REFCORR214 (#515): scored [[ul_]]/[[ol_]] inside [[cell]]/[[hcell]]
+                // also joins a preceding prose line on the same/prior line (emitting
+                // explicit_raw_nl when no blank line in [[li]], or \n\n for <p> when
+                // scored_li_had_blank is set).
+                if ($scored && $insideCell
+                    && preg_match('/^[ \t]*\[\[(?:h)?cell(?:\s[^\]]*)?\]\](.+)$/i', $prevLine, $cellLeadM)) {
+                    $cellPrevProse = $cellLeadM[1];
+                    if ($cellPrevProse !== '' && $cellPrevProse !== '--'
+                        && (substr($cellPrevProse, -1) !== $delim || $prevLineEndsInline)
+                        && !$prevLineEndsTableClose) {
+                        $cellListHasPara = !empty($info['scored_li_had_blank'])
+                            || Text_Wiki_Internal_TokenStream::anyToken(
+                                $bodySpan, $this->wiki->tokens,
+                                function ($tk) { return $tk[0] === 'Paragraph'; },
+                                $delim
+                            );
+                        $cellSep = $cellListHasPara
+                            ? "\n\n"
+                            : $this->addListTok('explicit_raw_nl', array('allow_strike' => true));
+                        $source = substr($source, 0, $prevEnd) . $cellSep . substr($source, $sPos);
+                        $delta = strlen($cellSep) - $leadSepLen;
+                        $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                    }
+                }
                 if ($prevLine !== '' && $prevLine !== '--' && ($scored || (!$prevLineHasPipe && !$prevLineIsDeflist))
                     && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && !$insideCell
                     && !$prevLineEndsTableClose
@@ -1031,7 +1059,13 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
                             }
-                            $rawNl = $this->addListTok('explicit_raw_nl', (!empty($info['scored_li_had_blank']) && !$prevLineHasPipe) ? array('scored_list_lead' => true) : array());
+                            // REFCORR214 (#513): scored-list lead explicit_raw_nl without
+                            // blank-line paragraphing or pipe-table lead allows Strikethrough
+                            // to cross into/through the scored list.
+                            $rawNlOpts = (!empty($info['scored_li_had_blank']) && !$prevLineHasPipe)
+                                ? array('scored_list_lead' => true)
+                                : (!$prevLineHasPipe ? array('allow_strike' => true) : array());
+                            $rawNl = $this->addListTok('explicit_raw_nl', $rawNlOpts);
                             $source = substr($source, 0, $prevEnd) . $rawNl . substr($source, $sPos);
                             $delta = strlen($rawNl) - $leadSepLen;
                             $sPos += $delta; $ePos += $delta; $afterEnd += $delta;

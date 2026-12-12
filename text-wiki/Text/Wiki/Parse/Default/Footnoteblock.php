@@ -43,12 +43,14 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 	public $regex = null;
     protected $matchedAtEof = false;
     protected $matchedAtBof = false;
+    protected $matchedBeforeScoredList = false;
     protected $matchedBofBeforeScoredList = false;
     
     function parse(){
     		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
     		$this->matchedAtEof = false;
     		$this->matchedAtBof = false;
+    		$this->matchedBeforeScoredList = false;
     		$this->matchedBofBeforeScoredList = false;
     		// REFCORR160 (#317) / REFCORR171 (#363): consume trailing horizontal
 		// whitespace on the [[footnoteblock]] line when followed by EOL or EOF,
@@ -61,7 +63,8 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			$afterMatch = substr($this->wiki->source, $matchEnd);
     			$beforeMatch = substr($this->wiki->source, 0, $matchStart);
     			$this->matchedAtBof = (isset($m[1][0]) && $m[1][0] !== '' && trim($beforeMatch, " \t\r\n") === '');
-    			$this->matchedBofBeforeScoredList = ($this->matchedAtBof && preg_match('/^\n(?:[ \t]*\n)*\[\[(?:ul|ol)_(?:\s[^\]]*)?\]\]/i', $afterMatch) === 1);
+    			$this->matchedBeforeScoredList = (isset($m[1][0]) && $m[1][0] !== '' && preg_match('/^\n(?:[ \t]*\n)*\[\[(?:ul|ol)_(?:\s[^\]]*)?\]\]/i', $afterMatch) === 1);
+    			$this->matchedBofBeforeScoredList = ($this->matchedAtBof && $this->matchedBeforeScoredList);
     			$this->matchedAtEof = (isset($m[1][0]) && $m[1][0] !== '' && trim($afterMatch, " \t\r\n") === '');
     			$plain = array();
     			foreach ($m as $k => $v) {
@@ -120,7 +123,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     					// parabreak at a blank line consumed by a scored inline
     					// container, leaving $marked false for any later real break.
     					if ($this->isBlankLineCollapsedByScoredInline($content, $m[0][1], strlen($m[0][0]))
-    					|| $this->isBlankLineInsideExplicitList($content, $m[0][1])) {
+    					|| $this->isBlankLineInsideExplicitList($content, $m[0][1], strlen($m[0][0]))) {
     						return $m[0][0];
     					}
     					$marked = true;
@@ -153,8 +156,10 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     	// REFCORR169 (#353): preserve trailing horizontal whitespace on a
     	// mid-document non-empty [[footnoteblock]] line so Newline emits <br />;
     	// keep EOF trailing whitespace consumed (REFCORR160 #317).
+    	// REFCORR214 (#514): also omit trailing horizontal whitespace when a
+    	// non-empty [[footnoteblock]] is immediately followed by a scored [[ul_]]/[[ol_]].
     	$trailWs = '';
-    	if (!empty($matches[3]) && !$this->matchedAtEof) {
+    	if (!empty($matches[3]) && !$this->matchedAtEof && !$this->matchedBeforeScoredList) {
     		$trailWs = $matches[3];
     	}
         return "\n".$this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title))
@@ -226,28 +231,42 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
      * so inserting a Footnoteitem parabreak token there would leave a spurious
      * newline/space after Stage 2 Tidy.
      */
-    private function isBlankLineInsideExplicitList($content, $offset)
+    private function isBlankLineInsideExplicitList($content, $offset, $len = 0)
     {
         $before = substr($content, 0, $offset);
         $after = substr($content, $offset);
+        $afterBlank = substr($content, $offset + $len);
+        // REFCORR214 (#513): skip parabreak immediately before a closed scored
+        // [[ul_]]/[[ol_]] so ExplicitListParser can join the preceding prose line
+        // and Strikethrough can cross the collapsed blank line.
+        if (preg_match('/^[ \t]*\[\[(ul|ol)_(?:\s[^\]]*)?\]\]/i', $afterBlank, $om)) {
+            $tag = strtolower($om[1]);
+            if (stripos($afterBlank, '[[/' . $tag . ']]') !== false) {
+                return true;
+            }
+        }
         if (stripos($before, '[[ul') === false && stripos($before, '[[ol') === false) {
             return false;
         }
-        // Skip if $before ends with [[/ul]]/[[/ol]] closing a scored [[ul_]]/[[ol_]]
-        // (ExplicitListParser collapses the following blank line for scored explicit lists).
+        // REFCORR211 (#499) + REFCORR214 (#512): skip parabreak immediately after
+        // any closed [[/ul]]/[[/ol]] (scored or unscored) so ExplicitListParser
+        // owns the post-list blank line (collapsing for scored, <br /> for unscored).
         if (preg_match('/\[\[\/(ul|ol)\]\][ \t]*$/i', $before)) {
             $stack = array();
-            $lastClosedScored = false;
+            $lastClosed = false;
             if (preg_match_all('/\[\[(?:ul|ol)(_?)(?:\s[^\]]*)?\]\]|\[\[\/(?:ul|ol)\]\]/i', $before, $all2, PREG_SET_ORDER)) {
                 foreach ($all2 as $tok) {
                     if (strncasecmp($tok[0], '[[/', 3) === 0) {
-                        $lastClosedScored = !empty($stack) ? array_pop($stack) : false;
+                        $lastClosed = !empty($stack);
+                        if (!empty($stack)) {
+                            array_pop($stack);
+                        }
                     } else {
-                        $stack[] = ($tok[1] === '_');
+                        $stack[] = true;
                     }
                 }
             }
-            if ($lastClosedScored) {
+            if ($lastClosed) {
                 return true;
             }
         }
