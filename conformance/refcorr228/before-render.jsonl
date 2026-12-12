@@ -1,0 +1,20 @@
+{"id": "569-witness-all-scored", "output": "<a href=\"#1\">L1</a><a href=\"#2\">L2</a><a href=\"#3\">L3</a>tail2<br />\ntail1"}
+{"id": "569-witness-mixed-mid-scored", "output": "<p><a href=\"#1\"><br />\nu-outer</a><a href=\"#2\">s-mid<br /></a> <a href=\"#3\"><br />\nu-inner<br /></a><br />\ns-tail<br />\nu-tail</p>"}
+{"id": "569-var-4deep-all-scored", "output": "<a href=\"#1\">A</a><a href=\"#2\">B</a><a href=\"#3\">C</a><a href=\"#4\">D</a>t3<br />\nt2<br />\nt1"}
+{"id": "570-witness", "output": "<p><a href=\"#1\">outer<br /></a> <a href=\"#2\"><br />\nmid</a><a href=\"#3\">inner</a>mid-tail</p>\nouter-tail"}
+{"id": "570-var-with-following-line", "output": "<p><a href=\"#1\">outer<br /></a> <a href=\"#2\"><br />\nmid</a><a href=\"#3\">inner</a>mid-tail</p>\n<p>outer-tailnext</p>"}
+{"id": "572-witness", "output": "<h1 id=\"toc0\"><a href=\"#h1\"><span>Heading Before Scored Inner</span></a></h1>\n<a href=\"#h2\">inner scored</a>tail after inner"}
+{"id": "572-var-h2-star", "output": "<h2><a href=\"#h1\"><span>Starred Before Scored Inner</span></a></h2>\n<a href=\"#h2\">inner scored</a>"}
+{"id": "572-ctrl-unscored-inner", "output": "<h1 id=\"toc0\"><a href=\"#h1\"><span>Heading Before Unscored</span></a></h1>\n<p><a href=\"#h1\"></a><a href=\"#h2\">inner unscored</a></p>"}
+{"id": "574-witness", "output": "<a href=\"#r1\">&#8212;&#8212;<br /></a> <a href=\"#r2\">after hr</a><a href=\"#r3\">~~~~<br /></a> <a href=\"#r4\">after clear</a>"}
+{"id": "574-var-hr-before-scored", "output": "<a href=\"#r1\">&#8212;&#8212;<br /></a> <a href=\"#r2\">after hr scored</a>"}
+{"id": "574-var-clear-before-unscored", "output": "<p><a href=\"#r3\">~~~~<br /></a> <a href=\"#r4\">after clear unscored</a></p>"}
+{"id": "575-witness-clear-heading", "output": "<div class=\"sw1\">\n<p>text before clear</p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>\n<div class=\"sw2\">\n<p>text before heading</p>\n<h1 id=\"toc0\"><span>Heading After</span></h1>\n</div>"}
+{"id": "575-witness-code-math", "output": "<div class=\"sw3\">\n<p><span style=\"white-space: pre-wrap;\">raw</span></p>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n</div>\n<div class=\"sw4\">\n<p><span style=\"white-space: pre-wrap;\">raw2</span></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 2 \\end{equation}</div>\n</div>"}
+{"id": "575-var-raw-before-clear-hr", "output": "<div class=\"ks-in\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]</span></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<hr /></div>"}
+{"id": "575-ctrl-no-block-after", "output": "<div class=\"sw5\">\n<p>plain inside div</p>\n</div>"}
+{"id": "578-witness", "output": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<h1 id=\"toc0\"><span>Heading In Tailafter all</span></h1>"}
+{"id": "578-var-hr-in-tail", "output": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<p>&#8212;&#8212;after hr</p>"}
+{"id": "578-var-clear-in-tail", "output": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<p>~~~~after clear</p>"}
+{"id": "580-witness", "output": "<p>[[note]]<a href=\"#k1\">outer</a><a href=\"#k2\">inner</a>tail<br />\n[[/note]]</p>"}
+{"id": "580-ctrl-valid-note", "output": "<div class=\"wiki-note\">\n<p>intro<a href=\"#k1\">outer</a><a href=\"#k2\">inner</a>tail</p>\n</div>"}

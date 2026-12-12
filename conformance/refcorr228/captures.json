@@ -1,0 +1,173 @@
+{
+  "provenance": {
+    "round": "REFCORR228",
+    "date": "2026-12-13",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w97-s3-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + authenticated #page-content + PageEditModule source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "569-witness-all-scored": {
+      "slug": "w97-s3-01",
+      "source": "[[a_ href=\"#1\"]]\nL1\n[[a_ href=\"#2\"]]\nL2\n[[a_ href=\"#3\"]]\nL3\n[[/a]]\ntail2\n[[/a]]\ntail1\n[[/a]]",
+      "source_sha256": "d0c613dbd311144e611875e94dc60e1fadb02d726ddfd2a82a28f485cbcf70ff",
+      "live_html": "<a href=\"#1\">L1</a><a href=\"#2\">L2</a><a href=\"#3\">L3</a>tail2tail1",
+      "listpages_html": "<a href=\"#1\">L1</a><a href=\"#2\">L2</a><a href=\"#3\">L3</a>tail2tail1",
+      "saved_source_matches": true
+    },
+    "569-witness-mixed-mid-scored": {
+      "slug": "w97-s3-02",
+      "source": "[[a href=\"#1\"]]\nu-outer\n[[a_ href=\"#2\"]]\ns-mid\n[[a href=\"#3\"]]\nu-inner\n[[/a]]\ns-tail\n[[/a]]\nu-tail\n[[/a]]",
+      "source_sha256": "e1eec51be9dc688095cd702998eae8246383e994fad7c3958a98f8aa7f87c8a5",
+      "live_html": "<p><a href=\"#1\"><br />\nu-outer</a><a href=\"#2\">s-mid<br /></a> <a href=\"#3\"><br />\nu-inner<br /></a><br />\ns-tailu-tail<br /></p>",
+      "listpages_html": "<p><a href=\"#1\"><br />\nu-outer</a><a href=\"#2\">s-mid<br /></a> <a href=\"#3\"><br />\nu-inner<br /></a><br />\ns-tailu-tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "569-var-4deep-all-scored": {
+      "slug": "w97-s3-03",
+      "source": "[[a_ href=\"#1\"]]\nA\n[[a_ href=\"#2\"]]\nB\n[[a_ href=\"#3\"]]\nC\n[[a_ href=\"#4\"]]\nD\n[[/a]]\nt3\n[[/a]]\nt2\n[[/a]]\nt1\n[[/a]]",
+      "source_sha256": "11c0ad6ff486e67303cd505455b1a0a355cb5c52d0540e37daef100f3967ee57",
+      "live_html": "<a href=\"#1\">A</a><a href=\"#2\">B</a><a href=\"#3\">C</a><a href=\"#4\">D</a>t3t2t1",
+      "listpages_html": "<a href=\"#1\">A</a><a href=\"#2\">B</a><a href=\"#3\">C</a><a href=\"#4\">D</a>t3t2t1",
+      "saved_source_matches": true
+    },
+    "570-witness": {
+      "slug": "w97-s3-04",
+      "source": "[[a_ href=\"#1\"]]\nouter\n[[a href=\"#2\"]]\nmid\n[[a_ href=\"#3\"]]\ninner\n[[/a]]\nmid-tail\n[[/a]]\nouter-tail\n[[/a]]",
+      "source_sha256": "7eff129157e601a45b440b98b650d218a64c72592a0acc34d139ed50591bfe0e",
+      "live_html": "<a href=\"#1\">outer<br /></a> <a href=\"#2\"><br />\nmid</a><a href=\"#3\">inner</a>mid-tail<br />\n<br />\nouter-tail",
+      "listpages_html": "<a href=\"#1\">outer<br /></a> <a href=\"#2\"><br />\nmid</a><a href=\"#3\">inner</a>mid-tail<br />\n<br />\nouter-tail",
+      "saved_source_matches": true
+    },
+    "570-var-with-following-line": {
+      "slug": "w97-s3-05",
+      "source": "[[a_ href=\"#1\"]]\nouter\n[[a href=\"#2\"]]\nmid\n[[a_ href=\"#3\"]]\ninner\n[[/a]]\nmid-tail\n[[/a]]\nouter-tail\n[[/a]]\nnext",
+      "source_sha256": "2626455869e044f0662d3c65b64d321218145db9127e2b2c3be3752c255a024c",
+      "live_html": "<p><a href=\"#1\">outer<br /></a> <a href=\"#2\"><br />\nmid</a><a href=\"#3\">inner</a>mid-tail<br />\n<br />\nouter-tailnext</p>",
+      "listpages_html": "<p><a href=\"#1\">outer<br /></a> <a href=\"#2\"><br />\nmid</a><a href=\"#3\">inner</a>mid-tail<br />\n<br />\nouter-tailnext</p>",
+      "saved_source_matches": true
+    },
+    "572-witness": {
+      "slug": "w97-s3-06",
+      "source": "[[a_ href=\"#h1\"]]\n+ Heading Before Scored Inner\n[[a_ href=\"#h2\"]]\ninner scored\n[[/a]]\ntail after inner\n[[/a]]",
+      "source_sha256": "bf6cb1f1b7069a2b05c2416e1dabc3b4ed2bed54a77501503964d62eb13eb7db",
+      "live_html": "<h1 id=\"toc0\"><a href=\"#h1\"><span>Heading Before Scored Inner</span></a></h1>\n<a href=\"#h1\"></a><a href=\"#h2\">inner scored</a>tail after inner",
+      "listpages_html": "<h1><a href=\"#h1\"><span>Heading Before Scored Inner</span></a></h1>\n<a href=\"#h1\"></a><a href=\"#h2\">inner scored</a>tail after inner",
+      "saved_source_matches": true
+    },
+    "572-var-h2-star": {
+      "slug": "w97-s3-07",
+      "source": "[[a_ href=\"#h1\"]]\n++* Starred Before Scored Inner\n[[a_ href=\"#h2\"]]\ninner scored\n[[/a]]\n[[/a]]",
+      "source_sha256": "1240644cb63d9245ba67cc4311131aa60b68c1126a7790991d219ecad1ff8adf",
+      "live_html": "<h2><a href=\"#h1\"><span>Starred Before Scored Inner</span></a></h2>\n<a href=\"#h1\"></a><a href=\"#h2\">inner scored</a>",
+      "listpages_html": "<h2><a href=\"#h1\"><span>Starred Before Scored Inner</span></a></h2>\n<a href=\"#h1\"></a><a href=\"#h2\">inner scored</a>",
+      "saved_source_matches": true
+    },
+    "572-ctrl-unscored-inner": {
+      "slug": "w97-s3-08",
+      "source": "[[a_ href=\"#h1\"]]\n+ Heading Before Unscored\n[[a href=\"#h2\"]]inner unscored[[/a]]\n[[/a]]",
+      "source_sha256": "33beeee4c3d1bffe55734d83d14a7cca820c35f6b58f29cee238bbcced467d1c",
+      "live_html": "<h1 id=\"toc0\"><a href=\"#h1\"><span>Heading Before Unscored</span></a></h1>\n<p><a href=\"#h1\"></a><a href=\"#h2\">inner unscored</a></p>",
+      "listpages_html": "<h1><a href=\"#h1\"><span>Heading Before Unscored</span></a></h1>\n<p><a href=\"#h1\"></a><a href=\"#h2\">inner unscored</a></p>",
+      "saved_source_matches": true
+    },
+    "574-witness": {
+      "slug": "w97-s3-09",
+      "source": "[[a_ href=\"#r1\"]]\n----\n[[a href=\"#r2\"]]after hr[[/a]]\n[[/a]]\n[[a_ href=\"#r3\"]]\n~~~~\n[[a_ href=\"#r4\"]]after clear[[/a]]\n[[/a]]",
+      "source_sha256": "eb4ca9c6135dd2d635d0f0412d85a16f09b95587b71b01376c9a61dc15b55c93",
+      "live_html": "<a href=\"#r1\"></a>\n<hr />\n<a href=\"#r2\">after hr</a><a href=\"#r3\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#r4\">after clear</a>",
+      "listpages_html": "<a href=\"#r1\"></a>\n<hr />\n<a href=\"#r2\">after hr</a><a href=\"#r3\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#r4\">after clear</a>",
+      "saved_source_matches": true
+    },
+    "574-var-hr-before-scored": {
+      "slug": "w97-s3-10",
+      "source": "[[a_ href=\"#r1\"]]\n----\n[[a_ href=\"#r2\"]]after hr scored[[/a]]\n[[/a]]",
+      "source_sha256": "522c93502e15d8296a23329eb325c8909453c4c4f78f27e5f35870227f583d05",
+      "live_html": "<a href=\"#r1\"></a>\n<hr />\n<a href=\"#r2\">after hr scored</a>",
+      "listpages_html": "<a href=\"#r1\"></a>\n<hr />\n<a href=\"#r2\">after hr scored</a>",
+      "saved_source_matches": true
+    },
+    "574-var-clear-before-unscored": {
+      "slug": "w97-s3-11",
+      "source": "[[a_ href=\"#r3\"]]\n~~~~\n[[a href=\"#r4\"]]after clear unscored[[/a]]\n[[/a]]",
+      "source_sha256": "16d192550ef147b73fda965e70024988b70673f21dbe5a4733a3ab2929305578",
+      "live_html": "<a href=\"#r3\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p><a href=\"#r4\">after clear unscored</a></p>",
+      "listpages_html": "<a href=\"#r3\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p><a href=\"#r4\">after clear unscored</a></p>",
+      "saved_source_matches": true
+    },
+    "575-witness-clear-heading": {
+      "slug": "w97-s3-12",
+      "source": "[[div class=\"sw1\"]]\n[[a_ href=\"#s1\"]]\n[[image https://example.com/a.png]]\ntext before clear\n[[/a]]\n~~~~\n[[/div]]\n[[div class=\"sw2\"]]\n[[a_ href=\"#s2\"]]\n[[image https://example.com/b.png]]\ntext before heading\n[[/a]]\n+ Heading After\n[[/div]]",
+      "source_sha256": "8ce2f8c83315fcfa0c9b536de74e8e64b50091d170ede08c430bf534daa4e760",
+      "live_html": "<div class=\"sw1\">text before clear\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>\n<div class=\"sw2\">text before heading\n<h1 id=\"toc0\"><span>Heading After</span></h1>\n</div>",
+      "listpages_html": "<div class=\"sw1\">text before clear\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>\n<div class=\"sw2\">text before heading\n<h1><span>Heading After</span></h1>\n</div>",
+      "saved_source_matches": true
+    },
+    "575-witness-code-math": {
+      "slug": "w97-s3-13",
+      "source": "[[div class=\"sw3\"]]\n[[a_ href=\"#s3\"]]\n[[image https://example.com/c.png]]\n@@raw@@\n[[/a]]\n[[code]]\nx = 1\n[[/code]]\n[[/div]]\n[[div class=\"sw4\"]]\n[[a_ href=\"#s4\"]]\n[[image https://example.com/d.png]]\n@@raw2@@\n[[/a]]\n[[math]]\ny = 2\n[[/math]]\n[[/div]]",
+      "source_sha256": "9c122fb15f51c75ccc18bac3ca65d1c857108ab1391e2de883af9d0e6ac67e8a",
+      "live_html": "<div class=\"sw3\"><span style=\"white-space: pre-wrap;\">raw</span>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n</div>\n<div class=\"sw4\"><span style=\"white-space: pre-wrap;\">raw2</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 2 \\end{equation}</div>\n</div>",
+      "listpages_html": "<div class=\"sw3\"><span style=\"white-space: pre-wrap;\">raw</span>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n</div>\n<div class=\"sw4\"><span style=\"white-space: pre-wrap;\">raw2</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-168194-1\">\\begin{equation} y = 2 \\end{equation}</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "575-var-raw-before-clear-hr": {
+      "slug": "w97-s3-14",
+      "source": "[[div class=\"ks-in\"]]\n[[a_ href=\"#k3\"]]\n[[=image https://example.com/k.png]]\n@@[[/a]]@@\n[[/a]]\n~~~~\n----\n[[/div]]",
+      "source_sha256": "79f70d2c0f9b55b20d37dff72350dee50a9b4d762f33bd291fb30a07547ab775",
+      "live_html": "<div class=\"ks-in\"><span style=\"white-space: pre-wrap;\">[[/a]]</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<hr /></div>",
+      "listpages_html": "<div class=\"ks-in\"><span style=\"white-space: pre-wrap;\">[[/a]]</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<hr /></div>",
+      "saved_source_matches": true
+    },
+    "575-ctrl-no-block-after": {
+      "slug": "w97-s3-15",
+      "source": "[[div class=\"sw5\"]]\n[[a_ href=\"#s5\"]]\n[[image https://example.com/e.png]]\nplain inside div\n[[/a]]\n[[/div]]",
+      "source_sha256": "19fbc786acd91c93b894c5ca4b2498c0a8d4d146716ffdf68ba60d646cd957d0",
+      "live_html": "<div class=\"sw5\">\n<p>plain inside div</p>\n</div>",
+      "listpages_html": "<div class=\"sw5\">\n<p>plain inside div</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "578-witness": {
+      "slug": "w97-s3-16",
+      "source": "[[a_ href=\"#mp1\"]]\npara1\n\n[[a_ href=\"#mp2\"]]\npara2\n[[/a]]\n\n+ Heading In Tail\n[[/a]]\nafter all",
+      "source_sha256": "382ff5afea371aa8c25afb92bcbebb4778dffb9f89abf3a688c4fbc450ac49ff",
+      "live_html": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<h1 id=\"toc0\"><span>Heading In Tail</span></h1>\nafter all",
+      "listpages_html": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<h1><span>Heading In Tail</span></h1>\nafter all",
+      "saved_source_matches": true
+    },
+    "578-var-hr-in-tail": {
+      "slug": "w97-s3-17",
+      "source": "[[a_ href=\"#mp1\"]]\npara1\n\n[[a_ href=\"#mp2\"]]\npara2\n[[/a]]\n\n----\n[[/a]]\nafter hr",
+      "source_sha256": "ccaa267718692a200528c171b2dc079439a23942ebcdf728f90c99680a72ad23",
+      "live_html": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<hr />\nafter hr",
+      "listpages_html": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<hr />\nafter hr",
+      "saved_source_matches": true
+    },
+    "578-var-clear-in-tail": {
+      "slug": "w97-s3-18",
+      "source": "[[a_ href=\"#mp1\"]]\npara1\n\n[[a_ href=\"#mp2\"]]\npara2\n[[/a]]\n\n~~~~\n[[/a]]\nafter clear",
+      "source_sha256": "8281f0f3f88c51036e306960a2ae514604fb790355bafcf305e73882e13c1156",
+      "live_html": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nafter clear",
+      "listpages_html": "<a href=\"#mp1\">para1</a><a href=\"#mp2\">para2</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nafter clear",
+      "saved_source_matches": true
+    },
+    "580-witness": {
+      "slug": "w97-s3-19",
+      "source": "[[note]]\n[[a_ href=\"#k1\"]]\nouter\n[[a_ href=\"#k2\"]]\ninner\n[[/a]]\ntail\n[[/a]]\n[[/note]]",
+      "source_sha256": "61126bc34aaf856528e04b1daa3d43e5f6daca11db443c1169c66bf4866d1022",
+      "live_html": "<p>[[note]]<a href=\"#k1\">outer</a><a href=\"#k2\">inner</a>tail[[/note]]</p>",
+      "listpages_html": "<p>[[note]]<a href=\"#k1\">outer</a><a href=\"#k2\">inner</a>tail[[/note]]</p>",
+      "saved_source_matches": true
+    },
+    "580-ctrl-valid-note": {
+      "slug": "w97-s3-20",
+      "source": "[[note]]\nintro\n[[a_ href=\"#k1\"]]\nouter\n[[a_ href=\"#k2\"]]\ninner\n[[/a]]\ntail\n[[/a]]\n[[/note]]",
+      "source_sha256": "b710fb69477d4aead4326c5872e0e3d7ca179a179e255608a55264fc71d44a5b",
+      "live_html": "<div class=\"wiki-note\">\n<p>intro<a href=\"#k1\">outer</a><a href=\"#k2\">inner</a>tail</p>\n</div>",
+      "listpages_html": "<div class=\"wiki-note\">\n<p>intro<a href=\"#k1\">outer</a><a href=\"#k2\">inner</a>tail</p>\n</div>",
+      "saved_source_matches": true
+    }
+  }
+}

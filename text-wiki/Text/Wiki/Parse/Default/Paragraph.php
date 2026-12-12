@@ -227,17 +227,21 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         foreach ($matches[1] as $tidStr) {
             $presentTokens[$delim . $tidStr . $delim] = true;
         }
-        // REFCORR225 (#564): when an unscored [[div]] swallows a scored [[a_]]
-        // opener and its orphaned closing token is immediately followed by a
-        // horizontal rule (----), live keeps the preceding inline run bare.
+        // REFCORR225 (#564) + REFCORR228 (#575): when an unscored [[div]] swallows
+        // a scored [[a_]] opener and its orphaned closing token is immediately
+        // followed by a block element (Horiz, Clearfloat, Heading, Code, Math),
+        // live keeps the preceding inline run bare.
         $delimQ = preg_quote($delim, '/');
-        $orphanedBeforeHoriz = array();
+        $orphanedBeforeBlock = array();
+        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true);
         foreach ($scoredAnchors as $endTok => $startTok) {
             if (!isset($presentTokens[$startTok])) {
                 if (preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
                     && isset($this->wiki->tokens[(int)$hm[1]])
-                    && $this->wiki->tokens[(int)$hm[1]][0] === 'Horiz') {
-                    $orphanedBeforeHoriz[$endTok] = true;
+                    && isset($bareFollowingBlocks[$this->wiki->tokens[(int)$hm[1]][0]])
+                    && ($this->wiki->tokens[(int)$hm[1]][0] !== 'Heading'
+                        || (isset($this->wiki->tokens[(int)$hm[1]][1]['type']) && $this->wiki->tokens[(int)$hm[1]][1]['type'] === 'start'))) {
+                    $orphanedBeforeBlock[$endTok] = true;
                 } else {
                     $this->scopedScoredAnchors[$endTok] = true;
                 }
@@ -273,7 +277,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
-                    if ($tabDepth > 0 || $collapsibleDepth > 0 || empty($orphanedBeforeHoriz[$lit])) {
+                    if ($tabDepth > 0 || $collapsibleDepth > 0 || empty($orphanedBeforeBlock[$lit])) {
                         $this->scopedScoredAnchors[$lit] = true;
                     }
                 } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
