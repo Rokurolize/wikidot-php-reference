@@ -1,0 +1,18 @@
+{
+  "rc249-01": "<p>[<a href=\"javascript:;\">a b</a>]]</p>",
+  "rc249-02": "<p>x[<a href=\"javascript:;\">a b</a>]]y</p>",
+  "rc249-03": "<p>[[<a href=\"javascript:;\">a b</a>]]</p>",
+  "rc249-04": "<p>[ <a href=\"javascript:;\">spaced</a> ]]</p>",
+  "rc249-05": "<p><a name=\"valid-name\"></a>]</p>",
+  "rc249-06": "<p>[<a href=\"javascript:;\">a b</a>]]]</p>",
+  "rc249-07": "<p>[<a href=\"javascript:;\">!@#</a>]]</p>",
+  "rc249-08": "<dl>\n<dt>[[# a</dt>\n<dd>b]]] : def</dd>\n</dl>",
+  "rc249-09": "<div style=\"text-align: center;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+  "rc249-10": "<p>[[=]]<a href=\"https://example.com\">y</a>[[/=]]</p>",
+  "rc249-11": "<div style=\"text-align: left;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+  "rc249-12": "<div style=\"text-align: right;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+  "rc249-13": "<div style=\"text-align: justify;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+  "rc249-14": "[[=]]<a href=\"https://example.com\">y</a>\n<hr />\n<p>[[/=]]</p>",
+  "rc249-15": "<div style=\"text-align: center;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a>After</p>\n</div>",
+  "rc249-16": "<a name=\"x\"></a><a href=\"https://example.com\">y</a>"
+}

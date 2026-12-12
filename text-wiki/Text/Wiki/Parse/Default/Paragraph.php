@@ -140,7 +140,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $hasTableadv = true;
             } elseif ($r === 'List' && !empty($tok[1]['inline_list_lead'])) {
                 $hasInlineListLead = true;
-            } elseif ($r === 'Tabview' || $r === 'Collapsible'
+            } elseif ($r === 'Tabview' || $r === 'Collapsible' || $r === 'Divalign'
                 || ($r === 'Div' && empty($tok[1]['scored']))) {
                 $hasScopedAnchorContainer = true;
             } elseif ($r === 'Footnoteitem' && isset($tok[1]['type']) && $tok[1]['type'] === 'parabreak') {
@@ -261,6 +261,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $tabDepth = 0;
         $collapsibleDepth = 0;
         $unscoredDivDepth = 0;
+        $divalignDepth = 0;
         foreach ($matches[1] as $tidStr) {
             $tid = (int)$tidStr;
             if (!isset($this->wiki->tokens[$tid])) {
@@ -285,7 +286,13 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 } elseif ($tok[1]['type'] === 'end' && $unscoredDivDepth > 0) {
                     $unscoredDivDepth--;
                 }
-            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0) {
+            } elseif ($tok[0] === 'Divalign' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'start') {
+                    $divalignDepth++;
+                } elseif ($tok[1]['type'] === 'end' && $divalignDepth > 0) {
+                    $divalignDepth--;
+                }
+            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
                     if ($tabDepth > 0 || $collapsibleDepth > 0 || empty($scoredBeforeBlock[$lit])) {
