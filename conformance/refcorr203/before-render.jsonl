@@ -1,0 +1,12 @@
+{"id": "i472-witness", "output": "<span>s</span>~~~~<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-before-anchor", "output": "~~~~<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-left-before-anchor", "output": "~~~~&lt;<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-right-before-anchor", "output": "~~~~&gt;<a href=\"#f\">f</a>"}
+{"id": "i472-var-clearfloat-blank-before-anchor", "output": "~~~~<a href=\"#f\">f</a>"}
+{"id": "i472-var-between-two-anchors", "output": "<a href=\"#a\">a</a><br />\n~~~~<a href=\"#b\">b</a>"}
+{"id": "i472-var-span-clearfloat-left-anchor", "output": "<span>s</span>~~~~&lt;<a href=\"#f\">f</a>"}
+{"id": "i472-var-nested-anchor-after-clearfloat", "output": "~~~~<a href=\"#outer\">o</a><a href=\"#inner\">i</a>"}
+{"id": "i472-var-nested-anchor-before-clearfloat", "output": "<p><a href=\"#outer\">o</a><a href=\"#inner\">i</a>~~~~<br />\nAfter</p>"}
+{"id": "i472-ctrl-between-two-spans", "output": "<span>s</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<span>t</span>"}
+{"id": "i472-ctrl-three-tildes", "output": "<span>s</span>~~~<a href=\"#f\">f</a>"}
+{"id": "i472-ctrl-clearfloat-before-unscored-anchor", "output": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p><a href=\"#f\">f</a></p>"}
