@@ -1,0 +1,144 @@
+{
+  "provenance": {
+    "round": "REFCORR199",
+    "wave": "Wave 80 Slot 1",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A",
+    "base_commit": "ffd5f196822e0cc5fe7599237c3eb643aca2e0cf",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#460",
+      "Rokurolize/wikidot-php-reference#461"
+    ],
+    "capture_route": "authenticated AMC list/ListPagesModule %%content%% + saved page source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "i460-unclosed-nested-table": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-01",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "21b91817fa2cc116a0f3ee0c06c03720d6565e24a26418a07aba0ddaff674802",
+      "expected_html": "[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "b12d10646b76ef73c4af441d6de09d165bcc39ac61d04b905b7e7d2c7358fb5b"
+    },
+    "i460-var-hcell": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-02",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n[[table]]\n[[row]]\n[[hcell]]a[[/hcell]]\n[[/row]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2c94989685954006c59e423cebbb3abd7b8846d95a7ad8bc439cbd3f72de30d1",
+      "expected_html": "[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>[[table]]<br />\n[[row]]<br />\n[[hcell]]a</th>\n</tr>\n</table>",
+      "expected_html_sha256": "4a702c54d927ef3bc99d3af3e483382a6a8b1c7ed99e1529693220ad2d7e8c23"
+    },
+    "i460-var-no-inner-table": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-03",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "d96f20c1f7a1d124693a985efc3f7553c47d5a191a082aa6e601a6150785c367",
+      "expected_html": "[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[row]]<br />\n[[cell]]a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "47c39cf6f2c5a799cd569d308aff2265e546a35ed927d9d7935f5e6992497e26"
+    },
+    "i460-var-inline-closers": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-04",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "0120071139098abc14b7495009f6b3892839bfa6a5884be7c285332e4536f6db",
+      "expected_html": "[[/cell]][[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "16d4d0911e2c8ad73613477adc0923e2b9995d886ac73aea59bc4c1700aaf6bf"
+    },
+    "i460-var-two-rows-then-unclosed": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-05",
+      "source": "[[table]]\n[[row]]\n[[cell]]x[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "7d5d9aca786263be0ccba97943161518469339549b118a2699531c610026f91f",
+      "expected_html": "[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>x</td>\n</tr>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]a</td>\n</tr>\n</table>",
+      "expected_html_sha256": "49a5889e277e856801bf8dbd1e842ee5870f123803d4a5fd8af7c39fbb7f4df1"
+    },
+    "i460-ctrl-extra-row-only": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-06",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "c293e220668539736ced0b5ae9acb326fe652545d7672ec56893bac22ea9747b",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "f88b6088510cdc4af963d9c35afea0576c1b439b6e3cf494eae08858578406cd"
+    },
+    "i460-ctrl-trailing-cell-only": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-07",
+      "source": "[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/cell]]\n[[/table]]",
+      "source_sha256": "ef4f55881869448fdc72a18746d403b3c713a5a4098d7de91941d2faad00aa6b",
+      "expected_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/cell]]<br />\n[[/table]]</p>",
+      "expected_html_sha256": "5c282ca032248b29641e463f07a3a0a3ff1ec43bc5a6dd34b993fdc60472aeba"
+    },
+    "i460-ctrl-closed-nested-table": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#460",
+      "slug": "w80-s1-08",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "bd216352617b0b4cf28304121cb0ca9885332afb95cfad29b31ffab4156e8244",
+      "expected_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+      "expected_html_sha256": "2bcbe3963bb247576530a9f28dd7abab0d37545c539d8e4511e6bb8ad8dd0f07"
+    },
+    "i461-dup-opener-trailing-text": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#461",
+      "slug": "w80-s1-09",
+      "source": "[[table]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\nb\n[[/table]]",
+      "source_sha256": "68461724e236502509aaeea9fa6c75418589318556470c322a1485ee204bdd5e",
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b<br />\n[[/table]]</p>",
+      "expected_html_sha256": "a5659e63a65abb3aa68d4d18cc693afceabcacbfb587057b2bbaf6fa1806b288"
+    },
+    "i461-var-spaced-dup-trailing-text": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#461",
+      "slug": "w80-s1-10",
+      "source": "[[table]] [[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\nb\n[[/table]]",
+      "source_sha256": "e6048d931bd7488510069f7e644f0831be295ad3a77af79a40c00dcc1b7b5173",
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b<br />\n[[/table]]</p>",
+      "expected_html_sha256": "a5659e63a65abb3aa68d4d18cc693afceabcacbfb587057b2bbaf6fa1806b288"
+    },
+    "i461-var-trailing-same-line": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#461",
+      "slug": "w80-s1-11",
+      "source": "[[table]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\nb[[/table]]",
+      "source_sha256": "43875dfd4181e94e5303c47c1b5f6d213b161e08455d5457766f5e83b848bd03",
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b[[/table]]</p>",
+      "expected_html_sha256": "690bcbe9238031d6b3d6058c614afc65bdde67092faedb62d0423151d358d8d6"
+    },
+    "i461-var-multiline-trailing": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#461",
+      "slug": "w80-s1-12",
+      "source": "[[table]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\nb\nc\n[[/table]]",
+      "source_sha256": "6e59ee2eb3dcc8bdc6e1f72ec435ecc8abc85c3ac4bc7ea30b6a5f728c5f2503",
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b<br />\nc<br />\n[[/table]]</p>",
+      "expected_html_sha256": "9741202919236c17ee9e0c71b824668289d06232cd1d9d9668bebcc91197639f"
+    },
+    "i461-ctrl-blank-line-before-closer": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#461",
+      "slug": "w80-s1-13",
+      "source": "[[table]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\nb\n\n[[/table]]",
+      "source_sha256": "141718788a7ed5f81eb7f0bf5ae76d6ae1b5779c452f65701223fd646c4453d5",
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b</p>\n<p>[[/table]]</p>",
+      "expected_html_sha256": "36b2f86818652a1dff5a7799932665731360f2d9d6dd64baffd89bbdfae28bac"
+    },
+    "i461-ctrl-no-trailing-text": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#461",
+      "slug": "w80-s1-14",
+      "source": "[[table]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\n[[/table]]",
+      "source_sha256": "561e4fa084ddaee4162ee1d12f0d6fe83ecc02b2465dffd54590efe8a255f97a",
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "expected_html_sha256": "e766d736557ce6227a7b2f9a28c71a5547fe76d20086cb5f25d0a0db2c0404e1"
+    }
+  }
+}

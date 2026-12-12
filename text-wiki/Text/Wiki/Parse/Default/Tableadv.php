@@ -63,7 +63,11 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $trimmedBody = ltrim($body, " \t\n");
             $inner = $this->_scanTableadv($trimmedBody);
             if ($trimmedBody !== $body && $inner !== $trimmedBody) {
-                return $opener . "\n\n" . $inner . "\n\n" . $closer;
+                // REFCORR199 (#461): only separate $closer with "\n\n" when
+                // $inner ends directly at the inner table token (no trailing
+                // content or newline before the outer [[/table]]).
+                $closerSep = (substr($inner, -1) === $this->wiki->delim) ? "\n\n" : '';
+                return $opener . "\n\n" . $inner . $closerSep . $closer;
             }
             return $opener . $inner . $closer;
         }
@@ -331,6 +335,18 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $trCursor = $tr[0][1] + strlen($tr[0][0]);
             }
             if ($validTrailingRows && trim(substr($gap, $trCursor)) === '') {
+                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+                if (trim($gap) !== '') {
+                    $rowsOut .= $gap;
+                    $hasInterRowContent = true;
+                }
+            } elseif (preg_match('~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+\[\[/row\]\]\s*)+\z~i', $gap) === 1) {
+                // REFCORR199 (#460): when an unclosed nested [[table]] (or
+                // nested [[row]]/[[cell]]) inside a cell lets the non-greedy
+                // row/cell regexes close on the inner [[/cell]][[/row]], the
+                // outer [[/cell]]/[[/hcell]] and [[/row]] remain in $gap. Live
+                // still accepts the table and lets Stage 2 Tidy foster-parent
+                // those trailing closers before <table>.
                 $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
                 if (trim($gap) !== '') {
                     $rowsOut .= $gap;
