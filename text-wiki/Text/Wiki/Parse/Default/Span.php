@@ -213,9 +213,21 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             if (!preg_match_all($tagPattern, $oldSource, $events, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
                 break;
             }
+            // REFCORR176 (#392): precompute remaining [[/span]] closers after
+            // each event so we only push an opener when enough closers remain
+            // for both it and all enclosing open frames (matching PCRE (?R)
+            // backtracking where an unclosed inner [[span]]/[[span_]] stays
+            // literal so the outer opener pairs with [[/span]]).
+            $evCount = count($events);
+            $remCloses = array_fill(0, $evCount + 1, 0);
+            for ($idx = $evCount - 1; $idx >= 0; $idx--) {
+                $isClose = (strncasecmp($events[$idx][0][0], '[[/span]]', 9) === 0);
+                $remCloses[$idx] = $remCloses[$idx + 1] + ($isClose ? 1 : 0);
+            }
             $stack = array();
             $innermost = array();
-            foreach ($events as $ev) {
+            for ($idx = 0; $idx < $evCount; $idx++) {
+                $ev = $events[$idx];
                 $tag = $ev[0][0];
                 $off = $ev[0][1];
                 $len = strlen($tag);
@@ -241,6 +253,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                         $stack[count($stack) - 1]['has_inner_scored'] = true;
                     }
                 } else {
+                    if ($remCloses[$idx + 1] < count($stack) + 1) {
+                        continue;
+                    }
                     $isScored = (strncasecmp($tag, '[[span_', 7) === 0);
                     $stack[] = array(
                         'scored' => $isScored,
