@@ -1,0 +1,14 @@
+{
+  "i462-witness-eof-spaces": "<a href=\"#e\">body</a>",
+  "i462-witness-lead-line": "Lead<a href=\"#e\">body</a>",
+  "i462-var-single-line-eof-spaces": "<a href=\"#e\">body</a>",
+  "i462-var-eof-tabs": "<a href=\"#e\">body</a>",
+  "i462-var-eof-spaces-and-nl": "<a href=\"#e\">body</a>",
+  "i462-var-lead-single-line-eof-space": "Lead<a href=\"#e\">body</a>",
+  "i462-var-multiline-no-blank-eof-spaces": "<a href=\"#e\">body</a>",
+  "i462-var-bq-eof-spaces": "<blockquote><a href=\"#e\">body</a></blockquote>",
+  "i462-ctrl-spaces-before-single-nl-text": "<p><a href=\"#e\">body</a><br />\nAfter</p>",
+  "i462-ctrl-spaces-before-blank-line-text": "<p><a href=\"#e\">body</a></p>\n<p>After</p>",
+  "i462-ctrl-unscored-eof-spaces": "<p><a href=\"#e\"><br />\nbody</a></p>\n<p><a href=\"#e\"></a></p>",
+  "i462-ctrl-collapsible-eof-spaces": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"#e\">body</a></p>\n</div>\n</div>\n</div>"
+}
