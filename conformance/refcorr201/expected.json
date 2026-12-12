@@ -1,0 +1,16 @@
+{
+  "rc201-463-witness": "<ul>\n<li>\n<h1 id=\"toc0\"><span>Heading in li</span></h1>\n<dl>\n<dt>dt</dt>\n<dd>dd in li</dd>\n</dl>\n<blockquote>\n<p>quote in li</p>\n</blockquote>\n</li>\n</ul>\n<br />",
+  "rc201-463-var-before-horiz": "<ul>\n<li>\n<h1 id=\"toc0\"><span>Heading in li</span></h1>\n<dl>\n<dt>dt</dt>\n<dd>dd in li</dd>\n</dl>\n<hr /></li>\n</ul>\n<br />",
+  "rc201-463-var-before-blank-prose": "<ul>\n<li>\n<h1 id=\"toc0\"><span>Heading in li</span></h1>\n<dl>\n<dt>dt</dt>\n<dd>dd in li</dd>\n</dl>\nafter text<br /></li>\n</ul>\n<br />",
+  "rc201-463-ctrl-first-in-li": "<ul>\n<li>: dt : dd in li\n<blockquote>\n<p>quote in li</p>\n</blockquote>\n</li>\n</ul>\n<br />",
+  "rc201-464-witness": "<ul>\n<li>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>Trailing text</p>\n</li>\n</ul>\n<br />\nAfter",
+  "rc201-464-var-horiz": "<ul>\n<li>\n<hr />\n<p>Trailing text</p>\n</li>\n</ul>\n<br />\nAfter",
+  "rc201-464-var-ol": "<ol>\n<li>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>Trailing text</p>\n</li>\n</ol>\n<br />\nAfter",
+  "rc201-464-var-single-nl-after": "<ul>\n<li>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>Trailing text</p>\n</li>\n</ul>\nAfter",
+  "rc201-464-ctrl-eof": "<ul>\n<li>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nTrailing text</li>\n</ul>\n<br />",
+  "rc201-465-witness": "<ul>\n<li>ATail</li>\n<li>B</li>\n</ul>\n<br />",
+  "rc201-465-var-authored-blank": "<ul>\n<li>ATail</li>\n<li>B</li>\n</ul>\n<br />",
+  "rc201-465-var-if-empty": "<ul>\n<li>ATail</li>\n<li>B</li>\n</ul>\n<br />",
+  "rc201-465-var-ol-ifexpr": "<ol>\n<li>ATail</li>\n<li>B</li>\n</ol>\n<br />",
+  "rc201-465-ctrl-ifexpr-nonempty": "<ul>\n<li>ATail<br />\nMid</li>\n<li>B</li>\n</ul>\n<br />"
+}
