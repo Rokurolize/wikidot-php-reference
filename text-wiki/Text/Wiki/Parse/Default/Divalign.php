@@ -56,7 +56,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      *
      */
     
-    function process($matches) {
+    function process($matches, $inSize = false) {
         $align = $matches[1];
         $content = $matches[2];
         
@@ -99,7 +99,16 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         }
         $end = $this->wiki->addToken($this->rule, $endOpts);
         
-        return $start . "\n\n" . $content . "\n\n" . $end;
+        // REFCORR227 (#581): when Divalign sits inside an open [[size]] span,
+        // live Wikidot wraps standalone Divalign:start in real <p>...</p> rather
+        // than silent divalign_shell, so Stage 2 libtidy emits
+        // <span style="font-size:...;"><br />\n<br /></span> inside the div.
+        // Prepending an empty-rendering Size atom prevents Paragraph's
+        // divalign_shell suppression without altering rendered Stage 1 HTML.
+        $leadAtom = $inSize
+            ? $this->wiki->addToken('Size', array('type' => 'empty'))
+            : '';
+        return $leadAtom . $start . "\n\n" . $content . "\n\n" . $end;
     
     }
 
@@ -113,6 +122,106 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
     /**
      * REFCORR16: linear-time scan replacing the whole-document recursive (?R) preg_replace_callback, whose PCRE JIT stack exhaustion silently wiped large documents (measured on real pages in the package 2.1 holdout). The public $regex remains the definitional pattern; the scanner reproduces the pattern's pairing semantics exactly, including PCRE's preference order at each body position (closer first, then a complete nested block, then one character) and its demotion backtrack: a nested block that leaves the enclosing block unclosable is demoted to literal text so the enclosing block can close at the nested block's closer.
      */
+    /**
+     * REFCORR227 (#581): determine whether an open [[size]] span at $offset
+     * requires a real <p>...</p> wrapper around Divalign:start (matching live
+     * Wikidot's Stage 1 HTML so Stage 2 libtidy emits the <br /><br /> span).
+     * Mirrors Newline::_insertDivalignSegmentBreaks() exclusions:
+     *  - Ignore [[size]] spans that leaked out of an enclosing block
+     *    (Div, Footnoteitem, Footnoteblock, or literal [[collapsible]]).
+     *  - For center alignment (`=`), defer to Newline::_insertDivalignSegmentBreaks()
+     *    when an earlier center Divalign already segmented the open [[size]] span.
+     */
+    private function _needsSizeLeadAtom($src, $offset, $marker) {
+        $delim = $this->wiki->delim;
+        if ($offset <= 0 || strpos($src, $delim) === false) {
+            return false;
+        }
+        $prefix = substr($src, 0, $offset);
+        $q = preg_quote($delim, '/');
+        $pattern = '/' . $q . '(\d+)' . $q . '|\[\[(\/)?collapsible(?:\s[^\]]*)?\]\]|\[\[\/\=\]\]/i';
+        if (!preg_match_all($pattern, $prefix, $ms, PREG_OFFSET_CAPTURE)) {
+            return false;
+        }
+        static $enclosingBlockRules = array(
+            'Div' => true, 'Collapsible' => true,
+            'Footnoteitem' => true, 'Footnoteblock' => true,
+        );
+        $blockBalance = 0;
+        $openSizes = array();
+        foreach ($ms[0] as $i => $wholem) {
+            $text = $wholem[0];
+            if ($text[0] === $delim) {
+                $tid = (int)$ms[1][$i][0];
+                $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+                if ($tok === null || !isset($tok[1]['type'])) {
+                    continue;
+                }
+                $rule = $tok[0];
+                $type = $tok[1]['type'];
+                if (isset($enclosingBlockRules[$rule])) {
+                    if ($type === 'start') {
+                        $blockBalance++;
+                    } elseif ($type === 'end') {
+                        $blockBalance--;
+                        foreach ($openSizes as $k => $st) {
+                            if ($blockBalance < $st['block_balance0']) {
+                                $openSizes[$k]['crossed'] = true;
+                            }
+                        }
+                    }
+                } elseif ($rule === 'Size') {
+                    if ($type === 'start') {
+                        $openSizes[] = array(
+                            'block_balance0' => $blockBalance,
+                            'crossed' => false,
+                            'segmented' => false,
+                        );
+                    } elseif ($type === 'end' && !empty($openSizes)) {
+                        array_pop($openSizes);
+                    }
+                } elseif ($rule === 'Divalign' && $type === 'end') {
+                    // Already-processed center Divalign:end segments open sizes.
+                    $prevTok = isset($this->wiki->tokens[$tid - 1]) ? $this->wiki->tokens[$tid - 1] : null;
+                    if ($prevTok && $prevTok[0] === 'Divalign'
+                        && isset($prevTok[1]['align']) && $prevTok[1]['align'] === 'center') {
+                        foreach ($openSizes as $k => $st) {
+                            if (!$st['crossed']) {
+                                $openSizes[$k]['segmented'] = true;
+                            }
+                        }
+                    }
+                }
+            } elseif (strncasecmp($text, '[[/collapsible', 14) === 0) {
+                $blockBalance--;
+                foreach ($openSizes as $k => $st) {
+                    if ($blockBalance < $st['block_balance0']) {
+                        $openSizes[$k]['crossed'] = true;
+                    }
+                }
+            } elseif (strncasecmp($text, '[[collapsible', 13) === 0) {
+                $blockBalance++;
+            } elseif ($text === '[[/=]]') {
+                foreach ($openSizes as $k => $st) {
+                    if (!$st['crossed']) {
+                        $openSizes[$k]['segmented'] = true;
+                    }
+                }
+            }
+        }
+        $isCenter = ($marker === '=');
+        foreach ($openSizes as $st) {
+            if ($st['crossed']) {
+                continue;
+            }
+            if ($isCenter && $st['segmented']) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
     private function _scanDivalign($src) {
         $n = strlen($src);
         $out = '';
@@ -133,8 +242,9 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                 $pos = $cand + 1;
                 continue;
             }
+            $inSize = $this->_needsSizeLeadAtom($src, $cand, $m[1][1]);
             $out .= substr($src, $last, $cand - $last);
-            $out .= $this->process($m[1]);
+            $out .= $this->process($m[1], $inSize);
             $last = $m[0];
             $pos = $m[0];
         }
