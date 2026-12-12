@@ -1,0 +1,125 @@
+{
+  "provenance": {
+    "round": "REFCORR223",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w96-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc223-01": {
+      "slug": "w96-s1-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-01",
+      "source": "* **a\n[[ul_]]b**[[/ul]]\n",
+      "source_sha256": "9ea450cb836e7fc47d9b768fed1824d4d124333622edf6864d667a9689d195ef",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-02": {
+      "slug": "w96-s1-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-02",
+      "source": "* **a\n[[ul_]][[li_]]b**[[/li]][[/ul]]\n",
+      "source_sha256": "c23f459f8c23d615b3a7c02ec2c41f05f9990f055e5893ce38b17a26f3fa0b41",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>[[li_]]b</strong>[[/li]]</li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-03": {
+      "slug": "w96-s1-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-03",
+      "source": "* ^^a\n[[ol_]]b^^[[/ol]]\n",
+      "source_sha256": "e63791aafea791ca155e8ab4af609b6b70cf20b2c7f8c95299606e0d9cf3fc9a",
+      "live_html": "<ul>\n<li><sup>a</sup></li>\n</ul>\n<ol>\n<li style=\"list-style: none\"><sup>b</sup></li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "rc223-04": {
+      "slug": "w96-s1-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-04",
+      "source": "# {{a\n[[ul_]]b}}[[/ul]]\n",
+      "source_sha256": "d77734520012a0f4390733675af82e79fa5ea94639509a03b844aafc19e98052",
+      "live_html": "<ol>\n<li><tt>a</tt></li>\n</ol>\n<ul>\n<li style=\"list-style: none\"><tt>b</tt></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-05": {
+      "slug": "w96-s1-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-05",
+      "source": "* **a\n[[ul_]]\n[[li]]b**[[/li]]\n[[/ul]]\n",
+      "source_sha256": "c4cd3f7ab3973b4e6cd076f7ada6d86b62e6187f96f8267f32278c2c08e2153e",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-06": {
+      "slug": "w96-s1-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-06",
+      "source": "* **a\n\n[[ul_]]b**[[/ul]]\n",
+      "source_sha256": "53c9318904555e2354aac3207c703c1280a516f7d4af6745cad4ca377f20916b",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-07": {
+      "slug": "w96-s1-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-07",
+      "source": "* **a\n\n\n[[ul_]]b**[[/ul]]\n",
+      "source_sha256": "26d31ec6ffc32b4b626e034c2e11e8d443ff7362ead0765bfac50ace97684d47",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-08": {
+      "slug": "w96-s1-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-08",
+      "source": "* //a __b --c ,,d\n[[ul_]]d,, c-- b__ a//[[/ul]]\n",
+      "source_sha256": "476a9889b6e17459b1537ac1c6b0b4bd9be587d45e3e61928ce0597c05d0bd95",
+      "live_html": "<ul>\n<li><em>a <span style=\"text-decoration: underline;\">b <span style=\"text-decoration: line-through;\">c <sub>d</sub></span></span></em></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><em><span style=\"text-decoration: underline;\"><sub>d</sub> c</span> b</em> a</li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-09": {
+      "slug": "w96-s1-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-09",
+      "source": "# **a\n * //b\n[[ol_]]\n[[li]]c// d**[[/li]]\n[[/ol]]\n",
+      "source_sha256": "62dca28d619b880fd7f5641cba65a4006de1843926a54545a4719f7a7d866d34",
+      "live_html": "<ol>\n<li><strong>a</strong>\n<ul>\n<li><strong><em>b</em></strong></li>\n</ul>\n</li>\n</ol>\n<ol>\n<li><strong><em>c</em> d</strong></li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "rc223-10": {
+      "slug": "w96-s1-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-10",
+      "source": "* **a\n[[ul_]]\n[[li]]b\n\nc**[[/li]]\n[[/ul]]\n",
+      "source_sha256": "9cdf9d9844934b169dbb02409ff2172f8f1514e5abb0f9011418226f02511e40",
+      "live_html": "<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li>bc**</li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "rc223-11": {
+      "slug": "w96-s1-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-11",
+      "source": "[[table]][[row]][[cell]]\n* **a\n[[ul_]]b**[[/ul]]\n[[/cell]][[/row]][[/table]]\n",
+      "source_sha256": "266d54c9249d3226c4402ea4edb9d4e90abc53ca6e7d3569c6c3c2f0bfb05490",
+      "live_html": "<table>\n<tr>\n<td>\n<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>\n</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc223-12": {
+      "slug": "w96-s1-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-12",
+      "source": "* Top **bold //ital [[footnote]]fn1 __under[[/footnote]]\n # Sub --strike ^^sup ,,sub {{tt\n[[ul_]][[li_]]in li_}} ,,end^^ --end__ //end**[[/li]][[/ul]]\n||~ Th || [[table]][[row]][[cell]]**c1[[footnote]]fn2[[/footnote]]||pipe?[[/cell]][[cell]]c2**[[/cell]][[/row]][[/table]] ||\n[[footnoteblock title=\"All In One\"]]\n",
+      "source_sha256": "f5c2001d77687af3c4b983dd8a830371b8c56e85aeeb97dca6192dfb424222ec",
+      "live_html": "<ul>\n<li>Top <strong>bold //ital<sup class=\"footnoteref\"><a id=\"footnoteref-623983-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-623983-1')\">1</a></sup></strong>\n<ol>\n<li><strong>Sub &#8212;strike <sup>sup ,,sub <tt>tt</tt></sup></strong></li>\n</ol>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong><sup><tt>[[li_]]in li_</tt> ,,end</sup> &#8212;end__ //end</strong>[[/li]]</li>\n</ul>\n||~ Th ||\n<table>\n<tr>\n<td><strong>c1<sup class=\"footnoteref\"><a id=\"footnoteref-623983-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-623983-2')\">2</a></sup>||pipe?</strong></td>\n<td>c2</td>\n</tr>\n</table>\n<p>||</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">All In One</div>\n<div class=\"footnote-footer\" id=\"footnote-623983-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-623983-1')\">1</a>. fn1 __under</div>\n<div class=\"footnote-footer\" id=\"footnote-623983-2\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-623983-2')\">2</a>. fn2</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc223-13": {
+      "slug": "w96-s1-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-13",
+      "source": "* **a\n[[ul]]b**[[/ul]]\n",
+      "source_sha256": "1e70b80abfd91be9f5f1b364d51f7df29e977dd5fac81a890887c106c50d8c17",
+      "live_html": "<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">b**</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "rc223-14": {
+      "slug": "w96-s1-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w96-s1-14",
+      "source": "# ^^a\n[[ol]]\n[[li]]b^^[[/li]]\n[[/ol]]\n",
+      "source_sha256": "7dd21b2e340ec2b7c1d4613691709d221616fa0e631c4a049bc3e6efc1d0a3b1",
+      "live_html": "<ol>\n<li>^^a</li>\n</ol>\n<ol>\n<li>b^^</li>\n</ol>\n<br />",
+      "saved_source_matches": true
+    }
+  }
+}
