@@ -70,12 +70,13 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
         // the same ownership surface REFCORR44 measured for subscript.
         if (strpos($this->wiki->source, '--') === false) {
             if (strpos($this->wiki->source, "\x0B\x0B") !== false) {
-                $this->wiki->source = str_replace("\x0B\x0B", '', $this->wiki->source);
+                $this->wiki->source = str_replace(array("\x0B\n\x0B", "\x0B\x0B"), '', $this->wiki->source);
             }
             return;
         }
         $edgeCells = array();
         $trailEdgeCells = array();
+        $lineBarriers = array();
         foreach ($this->wiki->tokens as $tid => $tok) {
             if (is_array($tok) && $tok[0] === 'Table' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'cell_start' && ! empty($tok[1]['edge_lead'])) {
@@ -83,6 +84,10 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
                 } elseif ($tok[1]['type'] === 'cell_end' && ! empty($tok[1]['edge_trail'])) {
                     $trailEdgeCells[(int)$tid] = true;
                 }
+            } elseif (is_array($tok) && $tok[0] === 'List' && isset($tok[1]['type'])
+                && ($tok[1]['type'] === 'explicit_raw_nl'
+                    || ($tok[1]['type'] === 'explicit_empty' && !empty($tok[1]['blank_sep'])))) {
+                $lineBarriers[(int)$tid] = true;
             }
         }
         $delim = $this->wiki->delim;
@@ -106,6 +111,21 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
                 function ($m) use ($trailEdgeCells, $delim) {
                     return isset($trailEdgeCells[(int)$m[1]])
                         ? ("--\x0B\x0B" . $delim . $m[1] . $delim)
+                        : $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+        // REFCORR125 (#194) + REFCORR210 (#495): inject a temporary newline sentinel
+        // after List explicit_raw_nl and collapsed blank-line explicit_empty tokens so
+        // the non-/s strikethrough regex cannot match across them (while still allowing
+        // a later valid --...-- pair on the following segment to match).
+        if (!empty($lineBarriers)) {
+            $this->wiki->source = preg_replace_callback(
+                '/' . $dq . '(\d+)' . $dq . '/',
+                function ($m) use ($lineBarriers) {
+                    return isset($lineBarriers[(int)$m[1]])
+                        ? ($m[0] . "\x0B\n\x0B")
                         : $m[0];
                 },
                 $this->wiki->source
@@ -142,7 +162,7 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
             return;
         }
         $out .= substr($src, $offset);
-        $this->wiki->source = str_replace("\x0B\x0B", '', $out);
+        $this->wiki->source = str_replace(array("\x0B\n\x0B", "\x0B\x0B"), '', $out);
     }
 
     function process($matches) {

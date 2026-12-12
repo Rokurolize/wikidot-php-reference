@@ -1,0 +1,10 @@
+{"id": "i495-witness-ul", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">ab</span></li>\n</ul>\n<br />"}
+{"id": "i495-var-ol", "output": "<ol>\n<li><span style=\"text-decoration: line-through;\">ab</span></li>\n</ol>\n<br />"}
+{"id": "i495-var-scored-ul", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">ab</span></li>\n</ul>"}
+{"id": "i495-var-scored-ol-multi-blank", "output": "<ol>\n<li><span style=\"text-decoration: line-through;\">abc</span></li>\n</ol>"}
+{"id": "i495-var-second-line-strike", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">a</span>b&#8212;</li>\n</ul>\n<br />"}
+{"id": "i495-ctrl-first-line-strike-second-open", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">a</span>&#8212;b</li>\n</ul>\n<br />"}
+{"id": "i495-var-trailing-table", "output": "<ul>\n<li>&#8212;para1\n<p>para2&#8212; <sup>up</sup></p>\n</li>\n</ul>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i495-var-scored-trailing-table", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">para1para2</span> <sup>up</sup></li>\n</ul>\n|| a || b ||"}
+{"id": "i495-ctrl-same-line-strike", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">a b</span></li>\n</ul>\n<br />"}
+{"id": "i495-ctrl-single-nl-strike", "output": "<ul>\n<li><span style=\"text-decoration: line-through;\">a<br />\nb</span></li>\n</ul>\n<br />"}

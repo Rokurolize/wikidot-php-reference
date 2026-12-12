@@ -434,7 +434,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], array('Horiz', 'Clearfloat'), true));
                     $hadBlankAfterLiClose = ($pos < $srcLen && preg_match('/^\n[ \t]*\n/', substr($source, $pos)) === 1);
                     $liScored = !empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container']);
-                    $wrapLastStrict = !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || !empty($stack[$liFrameIdx]['in_span']) || $this->hasTrailingBlankLineAfterLiClose($source, $pos);
+                    $wrapLastStrict = !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || !empty($stack[$liFrameIdx]['in_span']) || $this->hasTrailingBlankLineAfterLiClose($source, $pos, $liScored);
                     $wrapLast = $wrapLastStrict || !empty($stack[$liFrameIdx]['li_leading_nl']);
                     $hasLooseTailBlank = $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
                     $preserveLastBlank = (!$wrapLast && !$liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
@@ -444,9 +444,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     // REFCORR170 (#371) + REFCORR177 (#386): scored [[ul_]]/[[ol_]] with horizontal
                     // whitespace before a trailing blank line, or followed immediately after its
                     // closing tags by trailing prose, preserves the last blank line inside [[li]].
+                    $scoredTrailingPipeBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
+                        && preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*\|\|/i', substr($source, $pos)) === 1);
                     $scoredTrailingSpaceBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && ($this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos)
-                            || $this->hasScoredTrailingProseAfterLiClose($source, $pos)));
+                            || $this->hasScoredTrailingProseAfterLiClose($source, $pos)
+                            || $scoredTrailingPipeBlank));
                     if ($liScored && !$stack[$liFrameIdx]['in_span'] && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
                         $stack[$liFrameIdx]['scored_li_had_blank'] = true;
                         $stack[0]['scored_li_had_blank'] = true;
@@ -674,11 +677,17 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         return preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', substr($source, $pos)) === 1;
     }
-    protected function hasTrailingBlankLineAfterLiClose($source, $pos)
+    protected function hasTrailingBlankLineAfterLiClose($source, $pos, $scored = false)
     {
         $tail = substr($source, $pos);
         if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', $tail) === 1) { return true; }
-        if (preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*\S/i', $tail) === 1) { return true; }
+        if (preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*(\S[^
+]*)/i', $tail, $m) === 1) {
+            if (!$scored && strncmp($m[1], '||', 2) === 0) {
+                return false;
+            }
+            return true;
+        }
         return false;
     }
     // REFCORR168 (#349): whether loose text immediately following [[/li]] contains
@@ -793,17 +802,21 @@ class Text_Wiki_Internal_ExplicitListParser
                 continue;
             }
             if ($scored && !$insideSpan) {
-                if ($idx === $lastIdx && $preserveLastBlank) {
-                    $rebuilt .= "\n\n" . $seg;
-                } else {
-                    $rebuilt .= $seg;
+                if ($idx === $lastIdx) {
+                    if ($preserveLastBlank) {
+                        $rebuilt .= "\n\n" . $seg;
+                    } else {
+                        $rebuilt .= $this->addListTok('explicit_empty', array('blank_sep' => true)) . $seg;
+                    }
+                    $prevWasDeflist = false; $prevWasTable = false;
+                    continue;
                 }
-                $prevWasDeflist = false; $prevWasTable = false;
-                continue;
             }
             if ($idx === $lastIdx) {
                 if (!$wrapLastSeg) {
-                    $rebuilt .= $preserveLastBlank ? ("\n\n" . $seg) : $seg;
+                    $rebuilt .= $preserveLastBlank
+                        ? ("\n\n" . $seg)
+                        : ($this->addListTok('explicit_empty', array('blank_sep' => true)) . $seg);
                     continue;
                 }
                 // REFCORR168 (#356): a Blockquote:end injects \n\n before trailing
