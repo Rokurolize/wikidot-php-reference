@@ -211,9 +211,14 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
             }
 
             $trimmedContent = trim($content);
+            // REFCORR227 (#582): do not rescope Size:start into a single-line
+            // body that begins with a downstream line-start block construct
+            // (Deflist, List, Table, Center, Tabview, Note, Gallery); inserting
+            // a Size token at column 0 prevents those rules from matching.
             $simpleBody = $trimmedContent !== ''
                 && strpos($trimmedContent, "\n") === false
-                && strpos($trimmedContent, "\r") === false;
+                && strpos($trimmedContent, "\r") === false
+                && preg_match('/\A(?:: |[*#]+ |= |\|\||\[\[(?:tabview|tabs|note|table|ul_?|ol_?|gallery)\b)/i', $trimmedContent) !== 1;
             $openerOnly = false;
             $rescopeBody = false;
             if ($endPos !== null) {
