@@ -538,7 +538,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                 }
                             }
                             $divalignLeadingBreaks = !$alreadySupplied && !$scopeCrossedEnclosingBlockEnd
-                                && !($scopeOpenedInsideContainer && $hasOrdinaryText)
+                                && !((!$scopeAfterBlockEnd || $scopeOpenedInsideContainer) && $hasOrdinaryText)
                                 && !($hasPriorInlineParagraphBreak && !$scopeHasHorizBeforeEdge);
                         }
                     }
