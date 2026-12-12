@@ -360,8 +360,19 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             // boundary (e.g. `> # [[span_]]x[[/span]]` / ak-036). When another
             // text line follows, live Wikidot consumes the trailing newline
             // after `[[span_]]` and joins it into the `<li>`.
+            // REFCORR184 (#413): when scored [[a_ ...]] ended on this line
+            // (e.g. `[[a_]]\n* item A\n* item B\n[[/a]]` followed by `[[span_]]`
+            // at EOF), do not preserve the trailing newline for List matching.
+            $afterScoredAnchor = false;
+            if (!empty($this->wiki->vars['scored_anchors'])) {
+                $delimQ = preg_quote($this->wiki->delim, '/');
+                if (preg_match('/(' . $delimQ . '[0-9]+' . $delimQ . ')[ \t]*\z/', $lineBeforeSpan, $am) === 1
+                    && isset($this->wiki->vars['scored_anchors'][$am[1]])) {
+                    $afterScoredAnchor = true;
+                }
+            }
             $onLineFramedBlock = (strpos($lineBeforeSpan, ': ') === 0
-                || ($listLineBoundary && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
+                || ($listLineBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
         // REFCORR142 (#255): do not collapse a trailing line break before an
         // already-tokenized Heading or Horiz block token, so a leading scored

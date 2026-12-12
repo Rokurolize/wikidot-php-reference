@@ -1,0 +1,12 @@
+{
+  "i413-w68-s3-min-03-ul-eof": "<a href=\"https://example.org\">* item A<br />\n* item B</a>",
+  "i413-w68-s3-min-04-ol-eof": "<a href=\"https://example.org\"># item A<br />\n# item B</a>",
+  "i413-w68-s3-24-before-span-table": "<a href=\"https://example.com\"><br /></a>\n<table class=\"wiki-content-table\">\n<tr>\n<td>link1</td>\n<td>link2</td>\n</tr>\n</table>\n<p><a href=\"https://example.org\">* item A<br />\n* item B</a></p>\n<table>\n<tr>\n<td>inside</td>\n</tr>\n</table>",
+  "i413-var-same-line-span-table": "<p><a href=\"https://example.org\">* item A<br />\n* item B</a></p>\n<table>\n<tr>\n<td>inside</td>\n</tr>\n</table>",
+  "i413-var-before-span-text-eof": "<a href=\"https://example.org\">* item A<br />\n* item B</a><span class=\"x\">hello</span>",
+  "i413-var-before-direct-table": "<p><a href=\"https://example.org\">* item A</a></p>\n<ul>\n<li><a href=\"https://example.org\">item B</a>\n<table>\n<tr>\n<td>inside</td>\n</tr>\n</table>\n</li>\n</ul>",
+  "i413-var-three-items-eof": "<a href=\"https://example.org\">* item A<br />\n* item B<br />\n* item C</a>",
+  "i413-var-ol-before-span-table": "<p><a href=\"https://example.org\"># item A<br />\n# item B</a></p>\n<table>\n<tr>\n<td>inside</td>\n</tr>\n</table>",
+  "ctrl-i413-w68-s3-min-05-three-items-tail": "<p><a href=\"https://example.org\">* item A</a></p>\n<ul>\n<li><a href=\"https://example.org\">item B</a></li>\n<li><a href=\"https://example.org\">item C</a>tail</li>\n</ul>",
+  "ctrl-i413-before-span-text-tail": "<p><a href=\"https://example.org\">* item A</a></p>\n<ul>\n<li><a href=\"https://example.org\">item B</a><span class=\"x\">hello</span>tail</li>\n</ul>"
+}
