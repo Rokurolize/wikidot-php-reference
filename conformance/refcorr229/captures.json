@@ -1,0 +1,149 @@
+{
+  "provenance": {
+    "round": "REFCORR229",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w98-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + edit/PageEditModule saved source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "590-witness-pipe-upper-ul": {
+      "slug": "w98-s1-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-01",
+      "source": "|| **a || b ||\n[[UL_]]c**[[/ul]]",
+      "source_sha256": "4339828ad727b477d26057e21737ad427830838e33e963d6dac4585df5b5761b",
+      "live_html": "|| <strong>a || b ||c</strong>",
+      "saved_source_matches": true
+    },
+    "590-witness-pipe-indented-ul": {
+      "slug": "w98-s1-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-02",
+      "source": "|| //d || e ||\n [[ul_]]f//[[/ul]]",
+      "source_sha256": "3332403d77d11196662cf736c9346441739e7d575792c7b7c03d41c0f5d9964f",
+      "live_html": "|| <em>d || e ||</em>\n<ul>\n<li style=\"list-style: none\"><em>f</em></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "590-var-pipe-upper-ol": {
+      "slug": "w98-s1-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-03",
+      "source": "|| __a || b ||\n[[OL_]]c__[[/ol]]",
+      "source_sha256": "11f0a032cdf8cf86efbd49f7d9aceeb0238149d6f4b542ca61f68cd007884834",
+      "live_html": "|| <span style=\"text-decoration: underline;\">a || b ||c</span>",
+      "saved_source_matches": true
+    },
+    "590-var-pipe-indented-ol": {
+      "slug": "w98-s1-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-04",
+      "source": "|| ^^a || b ||\n  [[ol_]]c^^[[/ol]]",
+      "source_sha256": "f2b88981af187997fca7f398c8c19038442d8f4ac18540eb4d1eddad751ca499",
+      "live_html": "|| <sup>a || b ||</sup>\n<ol>\n<li style=\"list-style: none\"><sup>c</sup></li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "590-ctrl-pipe-unscored-indented": {
+      "slug": "w98-s1-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-05",
+      "source": "|| //d || e ||\n [[ul]]f//[[/ul]]",
+      "source_sha256": "881b31a75eae0d4ace7ac040784bbd917b0a2812a606601d7d13c3253586d2e6",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>//d</td>\n<td>e</td>\n</tr>\n</table>\n<ul>\n<li style=\"list-style: none\">f//</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "591-witness-cell-pipe-ul": {
+      "slug": "w98-s1-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-06",
+      "source": "[[table]][[row]][[cell]]\n|| a || b ||\n[[ul_]]c[[/ul]]\n[[/cell]][[hcell]]H[[/hcell]][[/row]][[/table]]",
+      "source_sha256": "8faae3911bc8e0abd51b0ad9330f43ed55ed9d65cddf821779ed028b32206361",
+      "live_html": "[[table]][[row]][[cell]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "591-witness-pipe-ul-bib": {
+      "slug": "w98-s1-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-07",
+      "source": "|| ((BIBCITE r1)) || ((bibcite  r1 )) ||\n[[ul_]]((bibcite r1)) and ((bibcite r2))[[/ul]]\n[[bibliography]]\n: r1 : Ref one\n: r2 : Ref two\n[[/bibliography]]",
+      "source_sha256": "1ec9507e88f0bb0249fd3ed40bcf20cf3c0352655ce512412b3dfe0b24d923de",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td><a href=\"javascript:;\" class=\"bibcite\" id=\"bibcite-1-SEED\" onclick=\"WIKIDOT.page.utils.scrollToReference('bibitem-1')\">1</a></td>\n<td>((bibcite r1 ))</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "591-witness-pipe-blank-ul-pipe-li": {
+      "slug": "w98-s1-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-08",
+      "source": "|| **a || b ||\n\n[[ul_]]c**[[/ul]]\n\n|| //d || e ||\n[[ul_]]\n[[li]]f\n\ng//[[/li]]\n[[/ul]]",
+      "source_sha256": "9f8e8858ed5ea46653fd95a1227611535b0233daac36215e79c0c1a49a1cb462",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td><strong>a</strong></td>\n<td>b</td>\n<td>\n<ul>\n<li style=\"list-style: none\">c</li>\n</ul>\n</td>\n<td>//d</td>\n<td>e</td>\n</tr>\n</table>\ng//",
+      "saved_source_matches": true
+    },
+    "591-var-cell-pipe-ol": {
+      "slug": "w98-s1-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-09",
+      "source": "[[table]][[row]][[cell]]\n|| x || y ||\n[[ol_]]z[[/ol]]\n[[/cell]][[/row]][[/table]]",
+      "source_sha256": "2f3e683d3e7271270ae808c6886da91dd1c18e7245fdfc15e6770ad9afb0a2f4",
+      "live_html": "[[table]][[row]][[cell]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "591-ctrl-cell-pipe-unscored": {
+      "slug": "w98-s1-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-10",
+      "source": "[[table]][[row]][[cell]]\n|| a || b ||\n[[ul]]c[[/ul]]\n[[/cell]][[hcell]]H[[/hcell]][[/row]][[/table]]",
+      "source_sha256": "d9d5823f4ed080563ab03189fc03ccd98e7ac669851509b00b649f11ee215d23",
+      "live_html": "<table>\n<tr>\n<td>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<ul>\n<li style=\"list-style: none\">c</li>\n</ul>\n</td>\n<th>H</th>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "592-witness-bib-before-ul": {
+      "slug": "w98-s1-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-11",
+      "source": "[[bibliography]]\n: r1 : **a\n[[/bibliography]]\n[[ul_]]b**[[/ul]]",
+      "source_sha256": "b330025e7afc30b89153f16c20760f5c20f2e66b75f36182d0a7440778c94008",
+      "live_html": "<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. <strong>a</strong></div>\n</div>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "592-witness-ul-before-bib": {
+      "slug": "w98-s1-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-12",
+      "source": "[[ul_]]**a[[/ul]]\n[[bibliography]]\n: r2 : b**\n[[/bibliography]]",
+      "source_sha256": "54142651be200ecd1ab37c9fb17958b3ce9ce875ca65139c6baf22aaa3da044d",
+      "live_html": "<ul>\n<li style=\"list-style: none\"><strong>a</strong></li>\n</ul>\n<div class=\"bibitems\">\n<div class=\"title\"><strong>Bibliography</strong></div>\n<div class=\"bibitem\" id=\"bibitem-1\"><strong>1. b</strong></div>\n</div>",
+      "saved_source_matches": true
+    },
+    "592-var-bib-before-ol-blank": {
+      "slug": "w98-s1-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-13",
+      "source": "[[bibliography]]\n: r1 : //a\n[[/bibliography]]\n\n[[ol_]]b//[[/ol]]",
+      "source_sha256": "8da0829a1d5dee75144e2aa6946ef779ec574d7815495c4183af6319bb807c07",
+      "live_html": "<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. <em>a</em></div>\n</div>\n<ol>\n<li style=\"list-style: none\"><em>b</em></li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "592-ctrl-bib-before-unscored": {
+      "slug": "w98-s1-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-14",
+      "source": "[[bibliography]]\n: r1 : **a\n[[/bibliography]]\n[[ul]]b**[[/ul]]",
+      "source_sha256": "9abdbd5d9ab6f25cf8428c3ef3165e8edb2f3bb1a9aae8463e32e7b91fea5aba",
+      "live_html": "<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. **a</div>\n</div>\n<ul>\n<li style=\"list-style: none\">b**</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "593-witness-footnote-prose-ul": {
+      "slug": "w98-s1-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-15",
+      "source": "Lead[[footnote]]\n**a\n[[ul_]]b**[[/ul]]\n[[/footnote]]\n[[footnoteblock]]",
+      "source_sha256": "2bc7cadd7ff36a41b134822d2b8ff401c9783aa54c4209b4898413c093cf0406",
+      "live_html": "<p>Lead<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. <strong>a</strong>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>\n</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "593-var-footnote-prose-ol": {
+      "slug": "w98-s1-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-16",
+      "source": "Lead[[footnote]]\n//a\n[[ol_]]b//[[/ol]]\n[[/footnote]]\n[[footnoteblock]]",
+      "source_sha256": "3ad3de2dbb9e047f3eb6037c43f0007d4665c5079c354935981b597a77ba2b57",
+      "live_html": "<p>Lead<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. <em>a</em>\n<ol>\n<li style=\"list-style: none\"><em>b</em></li>\n</ol>\n</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "593-ctrl-footnote-prose-unscored": {
+      "slug": "w98-s1-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s1-17",
+      "source": "Lead[[footnote]]\n**a\n[[ul]]b**[[/ul]]\n[[/footnote]]\n[[footnoteblock]]",
+      "source_sha256": "58ef034da9a109e76df21b4fcb6c9091d57913267c3e9c692d6ffd7ec0f48802",
+      "live_html": "<p>Lead<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. <strong>a<br /></strong>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>\n<br /></div>\n</div>",
+      "saved_source_matches": true
+    }
+  }
+}
