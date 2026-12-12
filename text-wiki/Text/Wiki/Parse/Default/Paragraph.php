@@ -234,17 +234,27 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // preceding inline run bare.
         $delimQ = preg_quote($delim, '/');
         $scoredBeforeBlock = array();
-        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true);
+        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true, 'Note' => true, 'Toc' => true, 'Div' => true);
         foreach ($scoredAnchors as $endTok => $startTok) {
-            $followedByBareBlock = (
-                preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
-                && isset($this->wiki->tokens[(int)$hm[1]])
-                && isset($bareFollowingBlocks[$this->wiki->tokens[(int)$hm[1]][0]])
-                && ($this->wiki->tokens[(int)$hm[1]][0] !== 'Heading'
-                    || (isset($this->wiki->tokens[(int)$hm[1]][1]['type'])
-                        && ($this->wiki->tokens[(int)$hm[1]][1]['type'] === 'start'
-                            || $this->wiki->tokens[(int)$hm[1]][1]['type'] === 'start-notoc')))
-            );
+            $followedByBareBlock = false;
+            if (preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
+                && isset($this->wiki->tokens[(int)$hm[1]])) {
+                $nextTok = $this->wiki->tokens[(int)$hm[1]];
+                $nextRule = $nextTok[0];
+                if (isset($bareFollowingBlocks[$nextRule])) {
+                    if ($nextRule === 'Heading') {
+                        $followedByBareBlock = isset($nextTok[1]['type'])
+                            && ($nextTok[1]['type'] === 'start' || $nextTok[1]['type'] === 'start-notoc');
+                    } elseif ($nextRule === 'Note') {
+                        $followedByBareBlock = isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start';
+                    } elseif ($nextRule === 'Div') {
+                        $followedByBareBlock = !empty($nextTok[1]['scored'])
+                            && isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start';
+                    } else {
+                        $followedByBareBlock = true;
+                    }
+                }
+            }
             if ($followedByBareBlock) {
                 $scoredBeforeBlock[$endTok] = true;
             } elseif (!isset($presentTokens[$startTok])) {
@@ -819,6 +829,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenExplicitListEndBeforeBlock = false;
         $seenSplitLeadInsideExplicitList = false;
         $seenStandaloneBlock = false;
+        $seenTextBetweenNativeLists = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -891,6 +902,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         // adjacent explicit list so trailing loose prose after [[/ul]]
                         // wraps in <p> unless a [[code]] block splits the list.
                         $seenSplitLeadInsideExplicitList = true;
+                    } elseif ($seenTextBetweenNativeLists && $depth === 1
+                        && $ruleLower === 'list'
+                        && ($type === 'bullet_list_start' || $type === 'number_list_start')) {
+                        // REFCORR233 (#589): depth-0 inline text between chained native
+                        // lists is the lead-in for the next native list, not trailing prose.
+                        $seenTextBetweenNativeLists = false;
                     }
                     $seenBlock = true;
                 } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type)
@@ -930,6 +947,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if ($seenCodeInsideExplicitList || $seenStandaloneBlock) {
                     continue;
                 }
+                if ($firstBlockRule === 'list' && !$firstBlockIsExplicitList) {
+                    $seenTextBetweenNativeLists = true;
+                    continue;
+                }
                 return false;
             }
             if (! $seenBlock) {
@@ -947,6 +968,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 || $seenScoredListLead
                 || ($seenExplicitListEndBeforeBlock && $seenSplitLeadInsideExplicitList))
             && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
+            return false;
+        }
+        if ($seenTextBetweenNativeLists) {
             return false;
         }
         return $seenBlock && ($seenLead

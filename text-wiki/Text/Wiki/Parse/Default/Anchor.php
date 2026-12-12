@@ -406,6 +406,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             }
                             $sTok = $this->wiki->addToken($this->rule, $sOpts);
                             $eTok = $this->wiki->addToken($this->rule, $eOpts);
+                            $lastSegStartTok = $sTok;
                             $lastSegEndTok = $eTok;
                             if ($segScored) {
                                 $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
@@ -420,7 +421,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // REFCORR228 (#572): when a scored [[a_]] wraps a + heading followed
                             // immediately by a nested scored [[a_]], live emits an empty outer
                             // <a></a> after the heading before opening the inner <a>.
-                            if ($segHeadingLead && $idx < $splitCount && !empty($segScoredFlags[$idx + 1])) {
+                            $nextUnscoredBeforeBlock = (empty($segScoredFlags[$idx + 1])
+                                && $idx === $splitCount - 1
+                                && isset($consumedParts[0])
+                                && preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $consumedParts[0]) === 1);
+                            if ($segHeadingLead && $idx < $splitCount && (!empty($segScoredFlags[$idx + 1]) || $nextUnscoredBeforeBlock)) {
                                 $dupS = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $segAttrs[$idx], 'scored' => true));
                                 $dupE = $this->wiki->addToken($this->rule, array('type' => 'end', 'scored' => true));
                                 $this->wiki->vars['scored_anchors'][$dupE] = $dupS;
@@ -459,11 +464,22 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     && substr($part, -1) === "\n"
                                     && substr($part, -2) !== "\n\n"
                                     && substr($consumedParts[$ci + 1], 0, 1) === "\n") {
-                                    // REFCORR228 (#570): when an intermediate [[/a]] closes an
+                                    // REFCORR228 (#570) + REFCORR233 (#601): when an intermediate [[/a]] closes an
                                     // unscored [[a]], prevent adjacent single newlines from fusing
-                                    // into a synthetic blank line (\n\n) that splits into <p>.
-                                    $part = substr($part, 0, -1) . $this->wiki->addToken('Newline', array());
-                                    $hasUnscoredInterBreak = true;
+                                    // into a synthetic blank line (\n\n) that splits into <p>. When the part
+                                    // ends with a block line (+ heading, ----, ~~~~, > quote), keep its
+                                    // trailing \n intact and only emit a Newline token after it when the
+                                    // next part starts with non-block text.
+                                    if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $part) === 1) {
+                                        if (preg_match('/^\n(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $consumedParts[$ci + 1]) !== 1) {
+                                            $part .= $this->wiki->addToken('Newline', array());
+                                            $consumedParts[$ci + 1] = substr($consumedParts[$ci + 1], 1);
+                                            $hasUnscoredInterBreak = true;
+                                        }
+                                    } else {
+                                        $part = substr($part, 0, -1) . $this->wiki->addToken('Newline', array());
+                                        $hasUnscoredInterBreak = true;
+                                    }
                                 }
                             }
                             $emitConsumed .= $part;
@@ -485,27 +501,40 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
                             }
                         } elseif ($scored) {
+                            // REFCORR233 (#606): when consumed tail begins with newlines followed
+                            // by an early-tokenized Code/Math/Html placeholder, strip the leading
+                            // newlines so the block glues directly onto the inner </a> as on live.
+                            $delimQ = preg_quote($this->wiki->delim, '/');
+                            $consumedStartsEarlyBlock = false;
+                            if (preg_match('/^\n+' . $delimQ . '(\d+)' . $delimQ . '/', $emitConsumed, $em)
+                                && isset($this->wiki->tokens[(int)$em[1]])
+                                && in_array($this->wiki->tokens[(int)$em[1]][0], array('Code', 'Math', 'Html'), true)) {
+                                $consumedStartsEarlyBlock = true;
+                                $emitConsumed = ltrim($emitConsumed, "\n");
+                            }
                             // REFCORR231 (#594): preserve leading newline before a block line
                             // (+ heading, ----, ~~~~, > blockquote, block tag) after an inner
                             // unscored [[/a]] so line-anchored block rules still match, and keep
                             // the preceding split-anchor run bare (no <p> wrapper).
-                            $consumedStartsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $emitConsumed) === 1);
+                            $consumedStartsBlock = !$consumedStartsEarlyBlock
+                                && (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $emitConsumed) === 1);
                             if ($consumedStartsBlock && isset($lastSegEndTok) && $firstStartTok !== null) {
                                 $this->wiki->vars['scored_anchors'][$lastSegEndTok] = $firstStartTok;
                             }
-                            if (!$consumedStartsBlock && substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
+                            if (!$consumedStartsEarlyBlock && !$consumedStartsBlock && substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
                                 $emitConsumed = substr($emitConsumed, 1);
                             }
                             if (substr($emitConsumed, -1) === "\n") {
                                 if (trim($emitConsumed, " \t\n") === '') {
                                     $emitConsumed = substr($emitConsumed, 0, -1);
                                 } elseif (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
-                                    // Keep trailing newline after a block line so Heading/Horiz/etc.
-                                    // are not polluted; if a single newline + text follows the outer
+                                    // REFCORR231 (#594) + REFCORR233 (#605): keep trailing newline after a
+                                    // block line; if a single newline + non-block text follows the outer
                                     // [[/a]], preserve that break as a Newline (<br />) token.
                                     $afterOuterPos = $fullEnd + $consumedLen;
                                     if ($afterOuterPos < $srcLen && $source[$afterOuterPos] === "\n"
-                                        && ($afterOuterPos + 1 >= $srcLen || $source[$afterOuterPos + 1] !== "\n")) {
+                                        && ($afterOuterPos + 1 >= $srcLen || $source[$afterOuterPos + 1] !== "\n")
+                                        && preg_match('/^\n(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', substr($source, $afterOuterPos)) !== 1) {
                                         $emitConsumed .= $this->wiki->addToken('Newline', array());
                                         $consumedLen++;
                                     }
@@ -543,8 +572,19 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
                                     && !preg_match('/^\[\[\/(?:li|ul|ol|div|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
                                 || ($numParts >= 2 && trim(substr($source, $nextPos), "\n") === ''))) {
-                            $emitConsumed = substr($emitConsumed, 0, -1)
-                                . $this->wiki->addToken('Newline', array());
+                            if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
+                                // REFCORR233 (#603): keep trailing \n after block line so Horiz/Heading/etc.
+                                // match, and preserve the post-closer newline as a Newline token.
+                                if ($nextPos < $srcLen && $source[$nextPos] === "\n"
+                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")) {
+                                    $emitConsumed .= $this->wiki->addToken('Newline', array());
+                                    $consumedLen++;
+                                    $nextPos++;
+                                }
+                            } else {
+                                $emitConsumed = substr($emitConsumed, 0, -1)
+                                    . $this->wiki->addToken('Newline', array());
+                            }
                         }
                         $out .= $emitConsumed;
                         // REFCORR150 (#281): when an outer scored [[a_]] wraps a block
@@ -561,6 +601,19 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             }
                             $outerEndTok = $this->wiki->addToken($this->rule, $outerEndOpts);
                             $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
+                            $out .= $outerEndTok;
+                        } elseif (!$scored && $lastSegScored && $consumedEndsWithBlock
+                            && $emitConsumed !== '' && isset($lastSegStartTok) && isset($lastSegEndTok)) {
+                            // REFCORR233 (#602): when an unscored outer [[a]] wraps a scored inner
+                            // [[a_]] whose consumed tail ends with a block line, live wraps the
+                            // preceding anchor run in <p> and leaves post-outer text bare.
+                            unset($this->wiki->vars['scored_anchors'][$lastSegEndTok]);
+                            $outerEndTok = $this->wiki->addToken($this->rule, array(
+                                'type' => 'end',
+                                'scored' => true,
+                                'scored_bq_wrap' => true,
+                            ));
+                            $this->wiki->vars['scored_anchors'][$outerEndTok] = $lastSegStartTok;
                             $out .= $outerEndTok;
                         }
                     } else {

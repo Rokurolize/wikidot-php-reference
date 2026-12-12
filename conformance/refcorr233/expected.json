@@ -1,0 +1,20 @@
+{
+  "589-witness": "<strong>a</strong>\n<ul>\n<li><strong>b</strong></li>\n</ul>\n<sup>c</sup>\n<ol>\n<li><sup>d</sup></li>\n</ol>",
+  "589-var-lower": "<ul>\n<li style=\"list-style: none\"><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>\n<ol>\n<li style=\"list-style: none\"><sup>c</sup></li>\n</ol>\n<ol>\n<li><sup>d</sup></li>\n</ol>",
+  "589-ctrl-trailing-text": "<strong>a</strong>\n<ul>\n<li><strong>b</strong></li>\n</ul>\n<sup>c</sup>\n<ol>\n<li><sup>d</sup></li>\n</ol>\n<p>trailing</p>",
+  "600-witness-note": "<div>Before<a href=\"#x\">Link</a>\n<div class=\"wiki-note\">\n<p>N</p>\n</div>\n</div>",
+  "600-witness-div-scored": "<div>Before<a href=\"#x\">Link</a>\n<div>D</div>\n</div>",
+  "600-witness-toc": "<div>Before<a href=\"#x\">Link</a>\n<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n</div>\n<h1 id=\"toc0\"><span>H1</span></h1>",
+  "600-ctrl-html": "<div>\n<p>Before<a href=\"#x\">Link</a><iframe src=\"/html/99942e96c7967d45f878e4a00f0b1a5f8598e85a-745138217514769860\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n</div>",
+  "601-witness": "<a href=\"#1\">L1<br /></a> <a href=\"#2\"><br />\nL2</a><a href=\"#3\">L3</a>\n<h1 id=\"toc0\"><span>Heading after 3-deep</span></h1>\n<hr />\nTail",
+  "601-var-horiz-inter": "<a href=\"#1\">L1<br /></a> <a href=\"#2\"><br />\nL2</a><a href=\"#3\">L3</a>\n<hr />\n<br />\nTail",
+  "602-witness": "<p><a href=\"#1\"><br />\nUnscored outer</a><a href=\"#2\">Scored inner<br /></a></p>\n<h1 id=\"toc0\"><span>Heading after scored inner</span></h1>\nAfter all",
+  "602-var-horiz": "<p><a href=\"#1\"><br />\nUnscored outer</a><a href=\"#2\">Scored inner<br /></a></p>\n<hr />\nAfter all",
+  "603-witness": "<p><a href=\"#1\"><br />\nUnscored outer<br /></a> <a href=\"#2\"><br />\nUnscored inner<br /></a></p>\n<h1 id=\"toc0\"><span>Heading after unscored inner</span></h1>\n<hr />\n<p><br />\nAfter all</p>",
+  "603-var-clearfloat": "<p><a href=\"#1\"><br />\nUnscored outer<br /></a> <a href=\"#2\"><br />\nUnscored inner<br /></a></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p><br />\nAfter all</p>",
+  "604-witness": "<h1 id=\"toc0\"><a href=\"#outer\"><span>H</span></a></h1>\n<a href=\"#outer\"></a><a href=\"#inner\"><br />\nIn</a>\n<hr />",
+  "605-witness-horiz": "<a href=\"#1\">Outer<br /></a> <a href=\"#2\"><br />\nInner</a>\n<h1 id=\"toc0\"><span>H</span></h1>\n<hr />",
+  "605-witness-heading": "<a href=\"#1\">Outer<br /></a> <a href=\"#2\"><br />\nInner</a>\n<h1 id=\"toc0\"><span>H</span></h1>\n<h1 id=\"toc1\"><span>H2</span></h1>",
+  "606-witness-code-math": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n<br />\n<br />\nAfter code<a href=\"#outer2\">Outer2<br /></a> <a href=\"#mid2\"><br />\nMid2</a><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} x + 1 \\end{equation}</div>\n<p><br />\nAfter math</p>",
+  "606-witness-html": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a><iframe src=\"/html/08d17fbbfdaf45eaba029df564bbff8fa41f9eb9-1140561923066980029\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n<br />\nAfter html</p>"
+}
