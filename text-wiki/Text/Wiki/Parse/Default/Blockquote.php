@@ -54,6 +54,43 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
     public $regex = '/\n((\>).*\n)(?!(\>))/Us';
 
     /**
+    *
+    * Parses blockquotes, then collapses newlines between a native list line
+    * ending with a scored [[a_]] closer and an immediately following
+    * Blockquote start token (REFCORR195 / #445).
+    *
+    */
+    function parse()
+    {
+        parent::parse();
+
+        $delim = $this->wiki->delim;
+        if (strpos($this->wiki->source, $delim) === false) {
+            return;
+        }
+        $delimQ = preg_quote($delim, '/');
+        $self = $this;
+        $this->wiki->source = preg_replace_callback(
+            '/^([ \t]*[*#]+ [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')/m',
+            function ($m) use ($self) {
+                $aTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
+                $bTok = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
+                if ($aTok !== null && $bTok !== null
+                    && $aTok[0] === 'Anchor'
+                    && isset($aTok[1]['type']) && $aTok[1]['type'] === 'end'
+                    && !empty($aTok[1]['scored'])
+                    && empty($aTok[1]['scored_bq_wrap'])
+                    && $bTok[0] === 'Blockquote'
+                    && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start') {
+                    return $m[1] . $m[3];
+                }
+                return $m[0];
+            },
+            $this->wiki->source
+        );
+    }
+
+    /**
     * 
     * Generates a replacement for the matched text.
     * 
