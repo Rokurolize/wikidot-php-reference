@@ -1,0 +1,18 @@
+{
+  "w111-rc250-01": "<ol>\n<li>outer</li>\n<li>u1[[ul]]<br />\n[[li]]u2[[/li]]<br /></li>\n</ol>\n<br />",
+  "w111-rc250-02": "<ol>\n<li>outer<br /></li>\n<li>u1[[ul]]<br />\n[[li]]u2[[/li]]<br /></li>\n</ol>\n<br />",
+  "w111-rc250-03": "<ol>\n<li>outer</li>\n<li>u1[[li]]u2[[/li]]<br /></li>\n</ol>\n<br />",
+  "w111-rc250-04": "<ul>\n<li>outer</li>\n<li>o1[[ol]]<br />\n[[li]]o2[[/li]]<br /></li>\n</ul>\n<br />",
+  "w111-rc250-05": "<ol>\n<li>start</li>\n<li>inafter<br /></li>\n</ol>\n<br />",
+  "w111-rc250-06": "<ol>\n<li>start</li>\n<li>inafter<br /></li>\n</ol>\n<br />",
+  "w111-rc250-07": "<ol>\n<li>start<br /></li>\n<li>inafter<br /></li>\n</ol>\n<br />",
+  "w111-rc250-08": "<ul>\n<li>start</li>\n<li>inafter<br /></li>\n</ul>",
+  "w111-rc250-09": "<div>\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>",
+  "w111-rc250-10": "<div>\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>",
+  "w111-rc250-11": "<div>\n<ul>\n<li>a\n<ol>\n<li>b</li>\n</ol>\n</li>\n</ul>\n</div>",
+  "w111-rc250-12": "<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>b</li>\n</ul>",
+  "w111-rc250-13": "<p><span style=\"color:red\">lead</span></p>\n<ul>\n<li><span style=\"color:red\">a</span></li>\n<li>bc</li>\n</ul>",
+  "w111-rc250-14": "<p><span style=\"color:red\">lead</span></p>\n<ul>\n<li><span style=\"color:red\">a</span></li>\n<li>bc</li>\n</ul>",
+  "w111-rc250-15": "<p><span style=\"color:red\">lead</span></p>\n<ul>\n<li><span style=\"color:red\">a</span></li>\n<li><span style=\"color:red\">b<br />\n<br />\nc</span></li>\n</ul>",
+  "w111-rc250-16": "<span style=\"color:red\">lead</span>\n<ul>\n<li><span style=\"color:red\">a</span></li>\n<li>b</li>\n</ul>"
+}
