@@ -1,0 +1,16 @@
+{
+  "i533-live-witness-scored-nested-a-tail-next-scored": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<a href=\"http://example.com/3\">next</a>",
+  "i533-live-witness-scored-nested-a-tail-plain": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\nplain</p>",
+  "i533-var-scored-nested-a-tail-blank-plain": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br /></p>\n<p>plain</p>",
+  "i533-var-scored-nested-a-tail-eof": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br /></p>",
+  "i533-var-scored-nested-a-tail-inside-div": "<p>[[div class=&quot;w&quot;]]<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\n[[/div]]</p>",
+  "i533-var-scored-nested-a-multiline-opener-next": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<a class=\"ml\" href=\"http://example.com/3\">next</a>",
+  "i533-var-scored-nested-a-no-tail-next-scored": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a><a href=\"http://example.com/3\">next</a>",
+  "ctrl-i533-scored-nested-a-inner-scored-tail": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tailplain</p>",
+  "i534-live-witness-div-swallows-scored-a-note": "<div class=\"l2\">\n<p>body<br />\n[[/note]]<br />\npost</p>\n</div>",
+  "i534-var-nested-scored-div-outer-unscored-swallows-a": "<div class=\"l1\">\n<div class=\"l2\">\n<p>body<br />\n[[/note]]<br />\npost</p>\n</div>\n</div>",
+  "i534-var-div-swallows-scored-a-with-comment": "<div class=\"l2\">\n<p>body<br />\n[[/note]]<br />\npost</p>\n</div>",
+  "i534-var-div-swallows-scored-a-multi-para": "<div class=\"l2\">\n<p>para1</p>\n<p>para2<br />\n[[/note]]<br />\npost</p>\n</div>",
+  "ctrl-i534-scored-div-swallows-scored-a": "<div class=\"l2\">body<br />\n[[/note]]<br />\npost</div>",
+  "ctrl-i534-unscored-div-normal-scored-a": "<p>[[div class=&quot;l2&quot;]]<a href=\"http://example.com/d\">body</a>[[/div]]</p>"
+}

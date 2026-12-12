@@ -376,7 +376,18 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         if ($lastSegScored) {
                             $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
                         } elseif ($scored && substr($emitConsumed, -1) === "\n") {
-                            $emitConsumed = substr($emitConsumed, 0, -1);
+                            if (trim($emitConsumed, " \t\n") === '') {
+                                $emitConsumed = substr($emitConsumed, 0, -1);
+                            } else {
+                                // REFCORR219 (#533): when a scored [[a_]] splits around an
+                                // unscored nested [[a]]...[[/a]] and has non-whitespace tail
+                                // text before a newline + outer [[/a]], live preserves that
+                                // trailing newline as a <br /> (Newline token) regardless of
+                                // what follows (next [[a_]], plain text, blank line, EOF, or
+                                // a following block closer).
+                                $emitConsumed = substr($emitConsumed, 0, -1)
+                                    . $this->wiki->addToken('Newline', array());
+                            }
                         }
                         // REFCORR158 (#306): when an unscored nested anchor's $consumedText
                         // ends with a single newline immediately followed by a newline after
@@ -426,6 +437,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         if (!$nextIsBlock && preg_match($nestedInBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         }
+                    } elseif ($scored && $splitCount > 0 && $emitConsumed === ''
+                        && preg_match('/^\n(?=\[\[a_(?:[\s\]]))/i', substr($source, $nextPos))) {
+                        // REFCORR219 (#533): when a scored [[a_]] splits around a nested
+                        // unscored [[a]]...[[/a]] with no tail text before outer [[/a]],
+                        // an immediately following scored [[a_]] joins without <br />.
+                        $nextPos += 1;
                     }
                     $cursor = $nextPos;
                     continue;

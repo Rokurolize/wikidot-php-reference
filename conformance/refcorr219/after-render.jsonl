@@ -1,0 +1,14 @@
+{"id": "i533-live-witness-scored-nested-a-tail-next-scored", "output": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<a href=\"http://example.com/3\">next</a>"}
+{"id": "i533-live-witness-scored-nested-a-tail-plain", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\nplain</p>"}
+{"id": "i533-var-scored-nested-a-tail-blank-plain", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br /></p>\n<p>plain</p>"}
+{"id": "i533-var-scored-nested-a-tail-eof", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br /></p>"}
+{"id": "i533-var-scored-nested-a-tail-inside-div", "output": "<p>[[div class=&quot;w&quot;]]<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\n[[/div]]</p>"}
+{"id": "i533-var-scored-nested-a-multiline-opener-next", "output": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<a class=\"ml\" href=\"http://example.com/3\">next</a>"}
+{"id": "i533-var-scored-nested-a-no-tail-next-scored", "output": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a><a href=\"http://example.com/3\">next</a>"}
+{"id": "ctrl-i533-scored-nested-a-inner-scored-tail", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tailplain</p>"}
+{"id": "i534-live-witness-div-swallows-scored-a-note", "output": "<div class=\"l2\">\n<p>body<br />\n[[/note]]<br />\npost</p>\n</div>"}
+{"id": "i534-var-nested-scored-div-outer-unscored-swallows-a", "output": "<div class=\"l1\">\n<div class=\"l2\">\n<p>body<br />\n[[/note]]<br />\npost</p>\n</div>\n</div>"}
+{"id": "i534-var-div-swallows-scored-a-with-comment", "output": "<div class=\"l2\">\n<p>body<br />\n[[/note]]<br />\npost</p>\n</div>"}
+{"id": "i534-var-div-swallows-scored-a-multi-para", "output": "<div class=\"l2\">\n<p>para1</p>\n<p>para2<br />\n[[/note]]<br />\npost</p>\n</div>"}
+{"id": "ctrl-i534-scored-div-swallows-scored-a", "output": "<div class=\"l2\">body<br />\n[[/note]]<br />\npost</div>"}
+{"id": "ctrl-i534-unscored-div-normal-scored-a", "output": "<p>[[div class=&quot;l2&quot;]]<a href=\"http://example.com/d\">body</a>[[/div]]</p>"}

@@ -155,7 +155,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if (stripos($this->wiki->source, '[[span_') !== false) {
             $this->tokenizeScoredSpans();
         }
-        if ($hasScopedAnchorContainer) {
+        if ($hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
             $this->collectScopedScoredAnchors();
         }
         parent::parse();
@@ -218,6 +218,18 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             ? $this->wiki->vars['scored_anchors'] : array();
         if (!preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $this->wiki->source, $matches)) {
             return;
+        }
+        // REFCORR219 (#534): if an earlier block opener (e.g. an unscored [[div]]'s
+        // DOTALL attribute scan) swallowed a scored [[a_]] start token, its orphaned
+        // end token must not suppress <p>...</p> wrapping inside that block.
+        $presentTokens = array();
+        foreach ($matches[1] as $tidStr) {
+            $presentTokens[$delim . $tidStr . $delim] = true;
+        }
+        foreach ($scoredAnchors as $endTok => $startTok) {
+            if (!isset($presentTokens[$startTok])) {
+                $this->scopedScoredAnchors[$endTok] = true;
+            }
         }
         $tabDepth = 0;
         $collapsibleDepth = 0;
