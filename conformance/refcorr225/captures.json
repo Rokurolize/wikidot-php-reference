@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "round": "REFCORR225",
+    "date": "2026-12-13",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w96-s3-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + authenticated #page-content + PageEditModule source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "561-witness": {
+      "slug": "w96-s3-01",
+      "source": "[[a_ href=\"https://example.com/a1\"]]\nouter1\n[[a_ href=\"https://example.com/a2\"]]\ninner2\n[[/a]]\nouter-tail\n[[/a]]",
+      "source_sha256": "3e5b35d8d4b1e315f89c51bf4cb959e088076971b10e5a2a2bbf472dc8285370",
+      "live_html": "<a href=\"https://example.com/a1\">outer1</a><a href=\"https://example.com/a2\">inner2</a>outer-tail",
+      "listpages_html": "<a href=\"https://example.com/a1\">outer1</a><a href=\"https://example.com/a2\">inner2</a>outer-tail",
+      "saved_source_matches": true
+    },
+    "561-var-blank-tail": {
+      "slug": "w96-s3-02",
+      "source": "[[a_ href=\"https://example.com/a1\"]]\nouter1\n[[a_ href=\"https://example.com/a2\"]]\ninner2\n[[/a]]\n\nouter-tail\n[[/a]]",
+      "source_sha256": "67f6ecf5db79ba4c235387207b91e73f531393bebe95f1b787668834edbe7a3c",
+      "live_html": "<a href=\"https://example.com/a1\">outer1</a><a href=\"https://example.com/a2\">inner2</a>outer-tail",
+      "listpages_html": "<a href=\"https://example.com/a1\">outer1</a><a href=\"https://example.com/a2\">inner2</a>outer-tail",
+      "saved_source_matches": true
+    },
+    "561-var-block-tail": {
+      "slug": "w96-s3-03",
+      "source": "[[a_ href=\"https://example.com/a1\"]]\nouter1\n[[a_ href=\"https://example.com/a2\"]]\ninner2\n[[/a]]\n----\nouter-tail\n[[/a]]",
+      "source_sha256": "2131e3fc519f60e22bd26bf64aa76e8ad3db3d5830d3decf46bb86189cb53d54",
+      "live_html": "<a href=\"https://example.com/a1\">outer1</a><a href=\"https://example.com/a2\">inner2</a>\n<hr />\nouter-tail",
+      "listpages_html": "<a href=\"https://example.com/a1\">outer1</a><a href=\"https://example.com/a2\">inner2</a>\n<hr />\nouter-tail",
+      "saved_source_matches": true
+    },
+    "561-ctrl-unscored-inner": {
+      "slug": "w96-s3-04",
+      "source": "[[a_ href=\"https://example.com/a1\"]]\nouter1\n[[a href=\"https://example.com/a2\"]]\ninner2\n[[/a]]\nouter-tail\n[[/a]]",
+      "source_sha256": "dc9c8b6f2aa821d5eb2d0e4e4eadc771f6e3d2d97a2ae1696293734a889b246d",
+      "live_html": "<p><a href=\"https://example.com/a1\">outer1<br /></a> <a href=\"https://example.com/a2\"><br />\ninner2</a>outer-tail<br /></p>",
+      "listpages_html": "<p><a href=\"https://example.com/a1\">outer1<br /></a> <a href=\"https://example.com/a2\"><br />\ninner2</a>outer-tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "562-witness": {
+      "slug": "w96-s3-05",
+      "source": "[[a_ href=\"https://example.com/a3\"]]\n+ Heading inside a_\n[[a href=\"https://example.com/a4\"]]nested unscored[[/a]]\n[[/a]]",
+      "source_sha256": "3d940e5d362606697f71f829f68236f05b396d05981ebcd0b88a0d1c32bc1be7",
+      "live_html": "<h1 id=\"toc0\"><a href=\"https://example.com/a3\"><span>Heading inside a_</span></a></h1>\n<p><a href=\"https://example.com/a3\"></a><a href=\"https://example.com/a4\">nested unscored</a></p>",
+      "listpages_html": "<h1><a href=\"https://example.com/a3\"><span>Heading inside a_</span></a></h1>\n<p><a href=\"https://example.com/a3\"></a><a href=\"https://example.com/a4\">nested unscored</a></p>",
+      "saved_source_matches": true
+    },
+    "562-var-h2-star": {
+      "slug": "w96-s3-06",
+      "source": "[[a_ href=\"https://example.com/a3\"]]\n++* Sub Heading\n[[a href=\"https://example.com/a4\"]]nested unscored[[/a]]\n[[/a]]",
+      "source_sha256": "f8c85e4183ba8036f18cba0335fba692ebb4d523a316d0b8696ebb9b2ca86faf",
+      "live_html": "<h2><a href=\"https://example.com/a3\"><span>Sub Heading</span></a></h2>\n<p><a href=\"https://example.com/a3\"></a><a href=\"https://example.com/a4\">nested unscored</a></p>",
+      "listpages_html": "<h2><a href=\"https://example.com/a3\"><span>Sub Heading</span></a></h2>\n<p><a href=\"https://example.com/a3\"></a><a href=\"https://example.com/a4\">nested unscored</a></p>",
+      "saved_source_matches": true
+    },
+    "562-var-bq-nested-a": {
+      "slug": "w96-s3-07",
+      "source": "[[a_ href=\"https://example.com/a3\"]]\n> Quoted line\n[[a href=\"https://example.com/a4\"]]nested unscored[[/a]]\n[[/a]]",
+      "source_sha256": "b9fe45a7f01edce0eeca4847fa41e21f7de4c43b62bd09619d02f42bf628dc65",
+      "live_html": "<a href=\"https://example.com/a3\"></a>\n<blockquote>\n<p>Quoted line</p>\n</blockquote>\n<p><a href=\"https://example.com/a4\">nested unscored</a></p>",
+      "listpages_html": "<a href=\"https://example.com/a3\"></a>\n<blockquote>\n<p>Quoted line</p>\n</blockquote>\n<p><a href=\"https://example.com/a4\">nested unscored</a></p>",
+      "saved_source_matches": true
+    },
+    "562-ctrl-heading-only": {
+      "slug": "w96-s3-08",
+      "source": "[[a_ href=\"https://example.com/a3\"]]\n+ Heading inside a_\n[[/a]]",
+      "source_sha256": "154dc182732b1e6bd45c79148d56467de3a561cfc815070f904e44b6fbaa8f88",
+      "live_html": "<h1 id=\"toc0\"><a href=\"https://example.com/a3\"><span>Heading inside a_</span></a></h1>",
+      "listpages_html": "<h1><a href=\"https://example.com/a3\"><span>Heading inside a_</span></a></h1>",
+      "saved_source_matches": true
+    },
+    "563-witness": {
+      "slug": "w96-s3-09",
+      "source": "[[a_ href=\"#e2\"]][[/a]]\n[[a_ href=\"#e3\"]]   [[/a]]",
+      "source_sha256": "c334c01c3f4bf4017b231387582d85adbe5b8044a7eaa566172b693232214906",
+      "live_html": "<a href=\"#e2\"></a><a href=\"#e3\"></a>",
+      "listpages_html": "<a href=\"#e2\"></a><a href=\"#e3\"></a>",
+      "saved_source_matches": true
+    },
+    "563-var-nonempty-lead-space": {
+      "slug": "w96-s3-10",
+      "source": "[[a_ href=\"#e2\"]]foo[[/a]]\n[[a_ href=\"#e3\"]] bar[[/a]]",
+      "source_sha256": "7c01cd490c2db7f164b6ad2f7c3d16b5d8171057cf4ccb2b00b4163e386f1b11",
+      "live_html": "<a href=\"#e2\">foo</a><a href=\"#e3\">bar</a>",
+      "listpages_html": "<a href=\"#e2\">foo</a><a href=\"#e3\">bar</a>",
+      "saved_source_matches": true
+    },
+    "563-var-three-chained": {
+      "slug": "w96-s3-11",
+      "source": "[[a_ href=\"#e1\"]][[/a]]\n[[a_ href=\"#e2\"]]   [[/a]]\n[[a_ href=\"#e3\"]] tail[[/a]]",
+      "source_sha256": "835856c3bfc3cb59fe8749b14ed0e3938291b8ad64115a9ad65b59b6ae214d83",
+      "live_html": "<a href=\"#e1\"></a><a href=\"#e2\"></a><a href=\"#e3\">tail</a>",
+      "listpages_html": "<a href=\"#e1\"></a><a href=\"#e2\"></a><a href=\"#e3\">tail</a>",
+      "saved_source_matches": true
+    },
+    "563-ctrl-same-line-space": {
+      "slug": "w96-s3-12",
+      "source": "[[a_ href=\"#e2\"]]foo[[/a]][[a_ href=\"#e3\"]] bar[[/a]]",
+      "source_sha256": "9564accf6d849ecaa18889a81edae78896c8e5af5e631eb52ea8bf26ef621058",
+      "live_html": "<a href=\"#e2\">foo</a><a href=\"#e3\">bar</a>",
+      "listpages_html": "<a href=\"#e2\">foo</a><a href=\"#e3\">bar</a>",
+      "saved_source_matches": true
+    },
+    "564-witness": {
+      "slug": "w96-s3-13",
+      "source": "[[div class=\"inner\"]]\n[[a_ href=\"https://example.com/ks3\"]]\n[[image https://example.com/ks2.png]]\n@@[[/a]] ---- ~~~~@@\n[[/a]]\n----\n[[/div]]",
+      "source_sha256": "74326ee65e2b7c580c7c9e613f359419df2ee9a5979a61f6ddd7f75ff61e1944",
+      "live_html": "<div class=\"inner\"><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span>\n<hr /></div>",
+      "listpages_html": "<div class=\"inner\"><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span>\n<hr /></div>",
+      "saved_source_matches": true
+    },
+    "564-var-plain-text-hr": {
+      "slug": "w96-s3-14",
+      "source": "[[div class=\"inner\"]]\n[[a_ href=\"https://example.com/ks3\"]]\n[[image https://example.com/ks2.png]]\nhello\n[[/a]]\n----\n[[/div]]",
+      "source_sha256": "0019aaf9a3fab96537062a9f31aa505248b3ec9237d1c10833a411a42411b64f",
+      "live_html": "<div class=\"inner\">hello\n<hr /></div>",
+      "listpages_html": "<div class=\"inner\">hello\n<hr /></div>",
+      "saved_source_matches": true
+    },
+    "564-var-raw-no-hr": {
+      "slug": "w96-s3-15",
+      "source": "[[div class=\"inner\"]]\n[[a_ href=\"https://example.com/ks3\"]]\n[[image https://example.com/ks2.png]]\n@@[[/a]] ---- ~~~~@@\n[[/a]]\n[[/div]]",
+      "source_sha256": "260f307597017f837842989d23dc33f8e27fc211914fc97415a134875a37e5e9",
+      "live_html": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span></p>\n</div>",
+      "listpages_html": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span></p>\n</div>",
+      "saved_source_matches": true
+    },
+    "564-ctrl-no-swallow-hr": {
+      "slug": "w96-s3-16",
+      "source": "[[div class=\"inner\"]]\n@@[[/a]] ---- ~~~~@@\n----\n[[/div]]",
+      "source_sha256": "98b62a52e4eac98e775321e1cd2a2e81e755dab72caa2033a942e5aa4fc13d35",
+      "live_html": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span></p>\n<hr /></div>",
+      "listpages_html": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span></p>\n<hr /></div>",
+      "saved_source_matches": true
+    }
+  }
+}
