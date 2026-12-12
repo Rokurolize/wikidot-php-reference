@@ -1,0 +1,15 @@
+{"id": "i607-witness-mixed-ul-attrs", "output": "<ul class=\"outer\">\n<li>Item 1<br />"}
+{"id": "i607-witness-upper-ul-attrs", "output": "<ul class=\"outer\">\n<li>Item 1<br />"}
+{"id": "i607-var-mixed-ol-style-id", "output": "<ul id=\"u-ol1\" style=\"color:red\">\n<li>Item A<br />"}
+{"id": "i607-var-upper-ol-scored-attrs", "output": "<ul class=\"scored\">\n<li>Scored A"}
+{"id": "i607-var-upper-ul-scored-sibling-attrs", "output": "<ul class=\"first\">\n<li>First</li>\n</ul>\n<ul class=\"second\">\n<li>Second</li>\n</ul>\n<br />"}
+{"id": "i607-var-mixed-ul-li-attrs", "output": "<ul class=\"outer\">\n<li class=\"inner\">Item 1<br />"}
+{"id": "i607-ctrl-lower-ul-attrs", "output": "<ul class=\"outer\">\n<li class=\"inner\">Item 1</li>\n</ul>\n<br />"}
+{"id": "i608-witness-ul-li-native-bullet", "output": "<ul>\n<li>A\n<ul>\n<li>Native</li>\n</ul>\n[[LI]]B[[/LI]]<br />\n<br />"}
+{"id": "i608-witness-ul-li-unclosed-ol-scored", "output": "<ul class=\"outer\">\n<li>Outer[[ol_]][[li_]]Sub[[/li_]]<br />\n[[/ol_]]<br />\n<br />"}
+{"id": "i608-witness-full-nested-mixed-native", "output": "<ul class=\"outer\">\n<li>Outer item 1[[ol_ style=&quot;color:red&quot;]]</li>\n<li style=\"list-style: none\">[[li_]]Scored sub 1\n<ul>\n<li>Native inside li_\n<ol>\n<li>Nested native</li>\n</ol>\n</li>\n</ul>\n[[/li_]]</li>\n<li>Unscored sub 2[[ul_]]</li>\n<li>Deepest item[[/ul_]]<br />\n[[/ol_]]<br />\n<br />"}
+{"id": "i608-var-ol-li-native-number", "output": "<ul>\n<li>Lead\n<ol>\n<li>One\n<ol>\n<li>Two</li>\n</ol>\n</li>\n</ol>\n<br />"}
+{"id": "i608-var-upper-ul-scored-native-bullet", "output": "<ul>\n<li>Lead\n<ul>\n<li>Native</li>\n</ul>"}
+{"id": "i608-var-upper-ul-nested-closed-lower-ol", "output": "<ul class=\"outer\">\n<li>Outer<br />\n<ol>\n<li>Inner</li>\n</ol>\n<br />"}
+{"id": "i608-ctrl-lower-ul-li-native-bullet", "output": "<ul>\n<li>Outer\n<ul>\n<li>Native</li>\n</ul>\n[[li]]Next[[/li]]<br /></li>\n</ul>\n<br />"}
+{"id": "i608-ctrl-lower-ul-unclosed-ol-scored-native", "output": "<ul class=\"outer\">\n<li>Outer<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Sub\n<ul>\n<li>Native</li>\n</ul>\n[[/li_]]<br />\n[[li]]Next[[/li]]<br />\n[[/ol_]]<br /></li>\n</ul>\n<br />"}

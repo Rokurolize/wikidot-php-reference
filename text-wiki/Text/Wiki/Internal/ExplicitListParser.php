@@ -52,15 +52,17 @@ class Text_Wiki_Internal_ExplicitListParser
                     // REFCORR177 (#393): also leave a nested lowercase opener literal when
                     // all remaining closers are already needed by enclosing open lists on
                     // $stack, so its trailing newline is preserved and outer [[li]] is intact.
-                    $hasUpperOnStack = false;
+                    // REFCORR234 (#608): count unabsorbed enclosing frames on $stack (including
+                    // non-lowercase [[Ul]]/[[OL]] openers) so unclosed nested lowercase openers
+                    // stay literal with their newlines intact instead of being pushed and later demoted.
+                    $unabsorbedOnStack = 0;
                     foreach ($stack as $_sf) {
-                        if (!empty($_sf['is_upper'])) {
-                            $hasUpperOnStack = true;
-                            break;
+                        if (empty($_sf['absorbed_close'])) {
+                            $unabsorbedOnStack++;
                         }
                     }
                     if ((stripos($source, '[[/ul]]', $pos) === false && stripos($source, '[[/ol]]', $pos) === false)
-                        || (!$isUpper && !$hasUpperOnStack && count($stack) > 0 && $remainingListClosers <= count($stack))) {
+                        || (!$isUpper && $unabsorbedOnStack > 0 && $remainingListClosers <= $unabsorbedOnStack)) {
                         if (count($stack) > 0 && !empty($stack[count($stack) - 1]['scored']) && empty($stack[count($stack) - 1]['in_li'])) {
                             $chunk = $this->neutralizeScoredLoosePipes($chunk);
                         }
@@ -111,7 +113,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     $stack[] = array(
                         'tag' => $tag, 'emit_type' => $emitType, 'is_upper' => $isUpper,
                         'raw' => $m[0][0], 'src' => $mStart,
-                        'scored' => $scored, 'attrs' => $this->buildListAttrs($attrStr),
+                        'scored' => $scored, 'attrs' => $isUpper ? array() : $this->buildListAttrs($attrStr), // REFCORR234 (#607): live drops attrs on non-lowercase [[Ul]]/[[UL]]/[[Ol]]/[[OL]]
                         'start_tok' => null, 'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false, 'li_depth' => 0,
                         'li_body_start' => 0, 'li_has_nested_li' => false, 'li_leading_nl' => false,
@@ -705,12 +707,12 @@ class Text_Wiki_Internal_ExplicitListParser
             }
         }
 
+        // REFCORR234 (#607, #608): absorbed non-lowercase [[Ul]]/[[UL]]/[[Ol]]/[[OL]]
+        // emits no Stage-1 <ul> opener on live Wikidot; Stage-2 libtidy wraps bare <li>
+        // items in a bare <ul> and closes it before a following native list.
         for ($i = count($stack) - 1; $i >= 0; $i--) {
             $st = ($stack[$i]['is_upper'] && !empty($stack[$i]['absorbed_close']))
-                ? ($stack[$i]['has_li']
-                    ? $this->addListTok('explicit_list_start', array(
-                        'list_type' => $stack[$i]['emit_type'], 'attrs' => $stack[$i]['attrs']))
-                    : '')
+                ? ''
                 : $stack[$i]['raw'];
             $out = substr($out, 0, $stack[$i]['start_out']) . $st . substr($out, $stack[$i]['start_out']);
         }

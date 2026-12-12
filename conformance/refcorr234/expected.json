@@ -1,0 +1,17 @@
+{
+  "i607-witness-mixed-ul-attrs": "<ul>\n<li>Item 1<br />",
+  "i607-witness-upper-ul-attrs": "<ul>\n<li>Item 1<br />",
+  "i607-var-mixed-ol-style-id": "<ul>\n<li>Item A<br />",
+  "i607-var-upper-ol-scored-attrs": "<ul>\n<li>Scored A",
+  "i607-var-upper-ul-scored-sibling-attrs": "<ul>\n<li>First</li>\n</ul>\n<ul class=\"second\">\n<li>Second</li>\n</ul>\n<br />",
+  "i607-var-mixed-ul-li-attrs": "<ul>\n<li class=\"inner\">Item 1<br />",
+  "i607-ctrl-lower-ul-attrs": "<ul class=\"outer\">\n<li class=\"inner\">Item 1</li>\n</ul>\n<br />",
+  "i608-witness-ul-li-native-bullet": "<ul>\n<li>A</li>\n</ul>\n<ul>\n<li>Native</li>\n</ul>\n[[LI]]B[[/LI]]<br />\n<br />",
+  "i608-witness-ul-li-unclosed-ol-scored": "<ul>\n<li>Outer<br />\n[[ol_]]<br />\n[[li_]]Sub[[/li_]]<br />\n[[/ol_]]<br />\n<br />",
+  "i608-witness-full-nested-mixed-native": "<ul>\n<li>Outer item 1<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Scored sub 1</li>\n</ul>\n<ul>\n<li>Native inside li_\n<ol>\n<li>Nested native</li>\n</ol>\n</li>\n</ul>\n[[/li_]]<br />\n[[LI]]Unscored sub 2<br />\n[[ul_]]<br />\n[[li]]Deepest item[[/li]]<br />\n[[/ul_]]<br />\n[[/LI]]<br />\n[[/ol_]]<br />\n<br />",
+  "i608-var-ol-li-native-number": "<ul>\n<li>Lead</li>\n</ul>\n<ol>\n<li>One\n<ol>\n<li>Two</li>\n</ol>\n</li>\n</ol>\n<br />",
+  "i608-var-upper-ul-scored-native-bullet": "<ul>\n<li>Lead</li>\n</ul>\n<ul>\n<li>Native</li>\n</ul>",
+  "i608-var-upper-ul-nested-closed-lower-ol": "<ul>\n<li>Outer<br /></li>\n</ul>\n<ol>\n<li>Inner</li>\n</ol>\n<br />",
+  "i608-ctrl-lower-ul-li-native-bullet": "<ul>\n<li>Outer\n<ul>\n<li>Native</li>\n</ul>\n[[li]]Next[[/li]]<br /></li>\n</ul>\n<br />",
+  "i608-ctrl-lower-ul-unclosed-ol-scored-native": "<ul class=\"outer\">\n<li>Outer<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Sub\n<ul>\n<li>Native</li>\n</ul>\n[[/li_]]<br />\n[[li]]Next[[/li]]<br />\n[[/ol_]]<br /></li>\n</ul>\n<br />"
+}
