@@ -422,7 +422,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if ($lastSegScored) {
                         $afterScored = substr($source, $nextPos);
                         $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out) === 1);
-                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
                         if (!$nextIsBlock && preg_match($nestedInBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         }
@@ -433,6 +433,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $scoredJoinedPrev = false;
+            $scoredJoinedSingleNl = false;
             $scoredBqWrap = false;
             $scoredHeadingLead = false;
             $scoredVoidBlockBody = false;
@@ -463,6 +464,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 } elseif (!$prevIsBlock && !$prevIsAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
                     $out = substr($out, 0, -strlen($pm[2]));
                     $scoredJoinedPrev = true;
+                    $scoredJoinedSingleNl = (strlen($pm[2]) === 1);
                 }
                 // Strip leading blank lines ([ \t]*\n+, REFCORR147 #269 / REFCORR158 #309)
                 // and a single trailing newline inside the scored anchor body,
@@ -528,7 +530,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
                 $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
-                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|ul_?|ol_?|collapsible|note|=|>|<|==|tabview|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
@@ -541,7 +543,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $scoredCollapsedTrailBreak = true;
                 } elseif ($nextIsBlock
                     && $inBqLine
-                    && preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    && preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
                     if (preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
                         $nextPos += strlen($bqpm[0]);
                     }
@@ -552,9 +554,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $prefix = '';
-            // REFCORR147 (#269): do not hoist a spurious leading space from a
-            // whitespace-only scored [[a_]] after it joined onto a preceding line.
-            if ($leadSpace && !($scoredJoinedPrev && $body === '')) {
+            // REFCORR147 (#269) & REFCORR192 (#438): do not hoist leading inner
+            // horizontal whitespace outside <a> when scored [[a_]] collapsed a
+            // preceding single line break (or is whitespace-only after joining).
+            if ($leadSpace && !($scoredJoinedPrev && ($body === '' || $scoredJoinedSingleNl))) {
                 $prevChar = ($out !== '') ? substr($out, -1) : '';
                 if ($prevChar !== '' && $prevChar !== "\n" && $prevChar !== ' ' && $prevChar !== "\t") {
                     $prefix = ' ';
@@ -618,6 +621,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $startOpts['edge_lead'] = $prefix;
                 }
                 $endOpts = array('type' => 'end');
+                if ($scoredCollapsedTrailBreak) {
+                    $endOpts['scored_collapsed_trail_break'] = true;
+                }
                 if ($suffix !== '') {
                     $endOpts['edge_trail'] = $suffix;
                 }

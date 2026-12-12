@@ -300,7 +300,94 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
             }, $content);
         return $rest !== $content && preg_match('/^[ \t]*$/', $rest) === 1;
     }
-    
+
+    /**
+     * REFCORR192 (#435): when an attributeless Span start/end pair sits inline
+     * between content and its body consists solely of Span/Size empty atoms
+     * plus horizontal whitespace ([ \t]+), collapse the Span pair into a
+     * single emptyAtom(..., $space) so Tighten does not erase the separating
+     * space when suppressing the invisible Span container.
+     */
+    private function _collapseEmptyAtomOnlySpans() {
+        $delim = $this->wiki->delim;
+        $src = $this->wiki->source;
+        if ($src === '' || strpos($src, $delim) === false) {
+            return;
+        }
+        $dq = preg_quote($delim, '/');
+        $tokPattern = '/' . $dq . '(\d+)' . $dq . '/';
+        $changed = false;
+        do {
+            $before = $src;
+            $srcLen = strlen($src);
+            if (!preg_match_all($tokPattern, $src, $matches, PREG_OFFSET_CAPTURE)) {
+                break;
+            }
+            $out = '';
+            $cursor = 0;
+            foreach ($matches[1] as $idx => $idCap) {
+                $startOff = $matches[0][$idx][1];
+                if ($startOff < $cursor) {
+                    continue;
+                }
+                $startId = (int)$idCap[0];
+                $endId = $startId + 1;
+                $startTok = isset($this->wiki->tokens[$startId]) ? $this->wiki->tokens[$startId] : null;
+                $endTok = isset($this->wiki->tokens[$endId]) ? $this->wiki->tokens[$endId] : null;
+                if ($startTok === null || $endTok === null
+                    || $startTok[0] !== 'Span' || $endTok[0] !== 'Span'
+                    || !isset($startTok[1]['type']) || $startTok[1]['type'] !== 'start'
+                    || !isset($endTok[1]['type']) || $endTok[1]['type'] !== 'end'
+                    || !empty($startTok[1]['args'])) {
+                    continue;
+                }
+                $bodyOff = $startOff + strlen($matches[0][$idx][0]);
+                $endMarker = $delim . $endId . $delim;
+                $endOff = strpos($src, $endMarker, $bodyOff);
+                if ($endOff === false) {
+                    continue;
+                }
+                $afterOff = $endOff + strlen($endMarker);
+                if ($startOff === 0 || $afterOff >= $srcLen) {
+                    continue;
+                }
+                $prevCh = $src[$startOff - 1];
+                $nextCh = $src[$afterOff];
+                if ($prevCh === "\n" || $prevCh === "\r" || $nextCh === "\n" || $nextCh === "\r") {
+                    continue;
+                }
+                $inner = substr($src, $bodyOff, $endOff - $bodyOff);
+                $hasEmptyAtom = false;
+                $ok = true;
+                $spaceOnly = preg_replace_callback($tokPattern, function ($im) use (&$hasEmptyAtom, &$ok) {
+                    $tok = isset($this->wiki->tokens[(int)$im[1]]) ? $this->wiki->tokens[(int)$im[1]] : null;
+                    if ($tok !== null
+                        && ($tok[0] === 'Size' || $tok[0] === 'Span')
+                        && isset($tok[1]['type']) && $tok[1]['type'] === 'empty') {
+                        $hasEmptyAtom = true;
+                        return '';
+                    }
+                    $ok = false;
+                    return $im[0];
+                }, $inner);
+                if (!$ok || !$hasEmptyAtom || $spaceOnly === '' || preg_match('/\A[ \t]+\z/', $spaceOnly) !== 1) {
+                    continue;
+                }
+                $out .= substr($src, $cursor, $startOff - $cursor);
+                $out .= Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom($this->wiki, 'Span', $spaceOnly);
+                $cursor = $afterOff;
+                $changed = true;
+            }
+            if ($cursor > 0) {
+                $out .= substr($src, $cursor);
+                $src = $out;
+            }
+        } while ($src !== $before);
+        if ($changed) {
+            $this->wiki->source = $src;
+        }
+    }
+
     function parse(){
         $scanConfig = array(
             'open_prefix' => '[[size',
@@ -314,6 +401,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
                 $oldSource, $scanConfig, array($this, 'process')
             );
         } while ($oldSource != $this->wiki->source);
+        $this->_collapseEmptyAtomOnlySpans();
         // REFCORR121: the cross-line empty-raw sentinel is
         // flattened in Newline (immediately before Paragraph) instead, so Div
         // can still tell a raw-derived space from source whitespace.
