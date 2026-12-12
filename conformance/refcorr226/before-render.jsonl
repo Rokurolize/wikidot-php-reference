@@ -1,0 +1,18 @@
+{"id": "571-witness", "output": "<ul>\n<li style=\"list-style: none\">**a</li>\n</ul>\n<ul>\n<li>b**</li>\n</ul>"}
+{"id": "571-var-ol-li-num", "output": "<ol>\n<li>^^a</li>\n</ol>\n<ol>\n<li>b^^</li>\n</ol>"}
+{"id": "571-var-empty-bridge", "output": "<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li>b**</li>\n</ul>"}
+{"id": "571-var-blank-between", "output": "<ul>\n<li style=\"list-style: none\">**a</li>\n</ul>\n<ul>\n<li>b**</li>\n</ul>"}
+{"id": "571-ctrl-unscored", "output": "<ul>\n<li style=\"list-style: none\">**a</li>\n</ul>\n<ul>\n<li>b**</li>\n</ul>"}
+{"id": "573-witness", "output": "<ul>\n<li>**a</li>\n</ul>\nb**"}
+{"id": "573-var-ol-upper", "output": "<ul>\n<li>**a</li>\n</ul>\nb**\n<ol>\n<li><sup>c</sup></li>\n</ol>\n<sup><br />\nd</sup>"}
+{"id": "573-var-blank-upper", "output": "<ol>\n<li>{{a</li>\n</ol>\nb}}"}
+{"id": "573-ctrl-unscored-upper", "output": "<ul>\n<li>**a</li>\n</ul>\nb**<br />"}
+{"id": "576-witness", "output": "<ul>\n<li>\n<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">b**</li>\n</ul>\n</li>\n</ul>\n<br />"}
+{"id": "576-var-nested-ol", "output": "<ol>\n<li>\n<ol>\n<li>^^a</li>\n</ol>\n<ol>\n<li style=\"list-style: none\">b^^</li>\n</ol>\n</li>\n</ol>\n<br />"}
+{"id": "576-ctrl-unscored-nested", "output": "<ul>\n<li>\n<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">b**</li>\n</ul>\n</li>\n</ul>\n<br />"}
+{"id": "577-witness", "output": "<ul>\n<li>//c</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">d//</li>\n</ul>"}
+{"id": "577-var-multi-space-ol", "output": "<ol>\n<li>__a</li>\n</ol>\n<ol>\n<li style=\"list-style: none\">b__</li>\n</ol>"}
+{"id": "577-ctrl-unscored-indent", "output": "<ul>\n<li>//c</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">d//</li>\n</ul>"}
+{"id": "579-witness", "output": "|| **a || b ||\n<ul>\n<li style=\"list-style: none\">c**</li>\n</ul>"}
+{"id": "579-var-full-table", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>**a</td>\n<td>b</td>\n<td>\n<ul>\n<li style=\"list-style: none\">c** <em>d</em></li>\n</ul>\n</td>\n<td>e</td>\n<td>f</td>\n</tr>\n</table>"}
+{"id": "579-ctrl-unscored-pipe", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>**a</td>\n<td>b</td>\n</tr>\n</table>\n<ul>\n<li style=\"list-style: none\">c**</li>\n</ul>\n<br />"}
