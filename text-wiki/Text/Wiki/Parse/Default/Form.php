@@ -24,7 +24,9 @@ class Text_Wiki_Parse_Form extends Text_Wiki_Parse {
     // as ordinary wikitext. The separator is therefore optional here.
     // REFCORR93 (#2394): live Wikidot only claims [[form]] at start-of-line;
     // indented or prefixed occurrences stay ordinary plain text.
-    public $regex = '/^\[\[form\]\]\s*\n(.*?)(?:\n---\s*\n(.*?))?\n\[\[\/form\]\]/ims';
+    // REFCORR183 (#408): live Wikidot requires [[/form]] to end at EOL/EOF;
+    // trailing text or trailing spaces before a newline leave the block plain text.
+    public $regex = '/^\[\[form\]\]\s*\n(.*?)(?:\n---\s*\n(.*?))?\n\[\[\/form\]\]$/ims';
 
     function process($matches) {
         $lines = explode("\n", $matches[0]);
