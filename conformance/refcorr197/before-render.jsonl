@@ -1,0 +1,12 @@
+{"id": "i444-two-scored-divs-pipe-row", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"l\">Left</div>\n</td>\n</tr>\n</table>\n||"}
+{"id": "i444-three-scored-divs-pipe-row", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"a\">A</div>\n</td>\n</tr>\n</table>\n||\n<div class=\"c\">C</div>\n||"}
+{"id": "i444-two-rows-scored-divs", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"r1c1\">R1C1</div>\n</td>\n</tr>\n</table>\n||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"r2c1\">R2C1</div>\n</td>\n</tr>\n</table>\n||"}
+{"id": "i444-header-and-scored-divs", "output": "<table class=\"wiki-content-table\">\n<tr>\n<th>\n<div class=\"h1\">H1</div>\n</th>\n</tr>\n</table>\n||"}
+{"id": "i444-ctrl-multiline-first-scored-div", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n</tr>\n</table>\nLine2 ||\n<div class=\"r\">Right</div>\n||"}
+{"id": "i444-ctrl-nontable-line-scored-divs", "output": "foo\n<div class=\"l\">Left</div>\n||\n<div class=\"r\">Right</div>\n||"}
+{"id": "i452-consecutive-empty-h1-h2", "output": "<h1 id=\"toc0\"></h1><h2 id=\"toc1\"></h2>\n<p>x</p>"}
+{"id": "i452-consecutive-empty-h1-unnumbered-h2", "output": "<h1 id=\"toc0\"></h1><h2 id=\"toc1\"></h2>\n<p>x</p>"}
+{"id": "i452-five-empty-h1-refcorr85", "output": "<h1 id=\"toc0\"></h1><h1 id=\"toc1\"></h1><h1 id=\"toc2\"></h1><h1 id=\"toc3\"></h1><h1 id=\"toc4\"></h1>"}
+{"id": "i452-empty-h1-h3-h6-with-toc", "output": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\"></a></div>\n<div style=\"margin-left: 3em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc2\"></a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<h1 id=\"toc0\"></h1><h3 id=\"toc1\"></h3><h6 id=\"toc2\"></h6>\n<p>x</p>"}
+{"id": "i452-ctrl-empty-then-nonempty-heading", "output": "<h1 id=\"toc0\"></h1>\n<h2 id=\"toc1\"><span>Title</span></h2>"}
+{"id": "i452-ctrl-two-nonempty-headings", "output": "<h1 id=\"toc0\"><span>Alpha</span></h1>\n<h2 id=\"toc1\"><span>Beta</span></h2>"}

@@ -1,0 +1,152 @@
+{
+  "provenance": {
+    "round": "REFCORR197",
+    "wave": "Wave 78 Slot 4",
+    "date": "2026-12-12",
+    "base_commit": "332cb31c89a80b766da882d4d9ca303dd6f4b940",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#444",
+      "Rokurolize/wikidot-php-reference#452"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "Account C",
+    "slug_prefix": "w78-s4-",
+    "capture_method": "authenticated saved-page GET #page-content",
+    "saved_source_matches": true,
+    "live_verified_cases": 12
+  },
+  "cases": {
+    "i444-two-scored-divs-pipe-row": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#444",
+      "slug": "w78-s4-c01",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c01",
+      "page_id": 1470276893,
+      "source": "|| [[div_ class=\"l\"]]\nLeft\n[[/div]] || [[div_ class=\"r\"]]\nRight\n[[/div]] ||",
+      "source_sha256": "bc82d1833b3785434f5363adcebaa7f90e39531df9cce34633147390d77f2987",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"l\">Left</div>\n</td>\n<td>\n<div class=\"r\">Right</div>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "6bc56e7d1b109cd2b90abf64831f3efac94bd2bc061c6288d7aea3096211c848"
+    },
+    "i444-three-scored-divs-pipe-row": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#444",
+      "slug": "w78-s4-c02",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c02",
+      "page_id": 1470276894,
+      "source": "|| [[div_ class=\"a\"]]\nA\n[[/div]] || [[div_ class=\"b\"]]\nB\n[[/div]] || [[div_ class=\"c\"]]\nC\n[[/div]] ||",
+      "source_sha256": "c65682a6f6ba80d9dc1111715c41c5bc52aee8dcbb81aa18fd1fd583b3263a21",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"a\">A</div>\n</td>\n<td>\n<div class=\"b\">B</div>\n</td>\n<td>\n<div class=\"c\">C</div>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "d40676ccbb39f3c08c97d246227b49b549e6672d54d5a0c485b15166224c214c"
+    },
+    "i444-two-rows-scored-divs": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#444",
+      "slug": "w78-s4-c03",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c03",
+      "page_id": 1470276895,
+      "source": "|| [[div_ class=\"r1c1\"]]\nR1C1\n[[/div]] || [[div_ class=\"r1c2\"]]\nR1C2\n[[/div]] ||\n|| [[div_ class=\"r2c1\"]]\nR2C1\n[[/div]] || [[div_ class=\"r2c2\"]]\nR2C2\n[[/div]] ||",
+      "source_sha256": "531709641550219609846c78852dcae29f00e820dca36ee247b7cac949a5176b",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>\n<div class=\"r1c1\">R1C1</div>\n</td>\n<td>\n<div class=\"r1c2\">R1C2</div>\n</td>\n</tr>\n<tr>\n<td>\n<div class=\"r2c1\">R2C1</div>\n</td>\n<td>\n<div class=\"r2c2\">R2C2</div>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "f3ecf3190df3f34daca1f32f798761f416dbcf583b2042cd0398049ce2719358"
+    },
+    "i444-header-and-scored-divs": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#444",
+      "slug": "w78-s4-c04",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c04",
+      "page_id": 1470276897,
+      "source": "||~ [[div_ class=\"h1\"]]\nH1\n[[/div]] ||~ [[div_ class=\"h2\"]]\nH2\n[[/div]] ||",
+      "source_sha256": "4d15b2d7a82af57ee421484fe57a9cfecdc79bc330b7fb32bdd5c358f6eea5aa",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<th>\n<div class=\"h1\">H1</div>\n</th>\n<th>\n<div class=\"h2\">H2</div>\n</th>\n</tr>\n</table>",
+      "live_html_sha256": "e5c5fd1676c5f17040851f55329986fed679aa657d5bbedaf84436ff2e4faa7e"
+    },
+    "i444-ctrl-multiline-first-scored-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#444",
+      "slug": "w78-s4-c05",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c05",
+      "page_id": 1470276898,
+      "source": "|| [[div_ class=\"l\"]]\nLine1\nLine2\n[[/div]] || [[div_ class=\"r\"]]\nRight\n[[/div]] ||",
+      "source_sha256": "8dee532d1865fd3890cd8e5a5fe0c01a614e66b315158387de3769bf0066089d",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n</tr>\n</table>\nLine2 ||\n<div class=\"r\">Right</div>\n||",
+      "live_html_sha256": "f72b540e8c38d4c12b0e8bb0e383bc9fc17dfc7e2348c9bb8af5ae368908d2a9"
+    },
+    "i444-ctrl-nontable-line-scored-divs": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#444",
+      "slug": "w78-s4-c06",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c06",
+      "page_id": 1470276899,
+      "source": "foo [[div_ class=\"l\"]]\nLeft\n[[/div]] || [[div_ class=\"r\"]]\nRight\n[[/div]] ||",
+      "source_sha256": "6d57c9cab193d2bfc90c8c693bbed0880793562f8e4884e049b92025760cba36",
+      "live_html": "foo\n<div class=\"l\">Left</div>\n||\n<div class=\"r\">Right</div>\n||",
+      "live_html_sha256": "f844afbf4f5fdbde9307a1d15c5528f3c9a6c7935efd709e00577bdf61854c1b"
+    },
+    "i452-consecutive-empty-h1-h2": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#452",
+      "slug": "w78-s4-c07",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c07",
+      "page_id": 1470276900,
+      "source": "+ \n++ \nx",
+      "source_sha256": "8bcc1caaf2e8d65857a156e2fe1f91b468240a34af9c4fa50c2551328bafa029",
+      "live_html": "<h1 id=\"toc0\"></h1>\n<h2 id=\"toc1\"></h2>\n<p>x</p>",
+      "live_html_sha256": "966a419ad3651e8ce7d951d450380065d5cacc60cee653adb1ec68d7f4bee97c"
+    },
+    "i452-consecutive-empty-h1-unnumbered-h2": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#452",
+      "slug": "w78-s4-c08",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c08",
+      "page_id": 1470276901,
+      "source": "+ \n+* \n++ \nx",
+      "source_sha256": "08d5ca0e6262924638eb437f4c321c97a3872ab83b647b46ba1245a1ccb6c7ce",
+      "live_html": "<h1 id=\"toc0\"></h1>\n<h2 id=\"toc1\"></h2>\n<p>x</p>",
+      "live_html_sha256": "966a419ad3651e8ce7d951d450380065d5cacc60cee653adb1ec68d7f4bee97c"
+    },
+    "i452-five-empty-h1-refcorr85": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#452",
+      "slug": "w78-s4-c09",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c09",
+      "page_id": 1470276903,
+      "source": "+ \n+ ****\n+ ////\n+ {{}}\n+ [[span]][[/span]]",
+      "source_sha256": "c48778bfdf2d8c32b9cf68ffde4720e283291cd0eeb4c87e436b97773888a2ea",
+      "live_html": "<h1 id=\"toc0\"></h1>\n<h1 id=\"toc1\"></h1>\n<h1 id=\"toc2\"></h1>\n<h1 id=\"toc3\"></h1>\n<h1 id=\"toc4\"></h1>",
+      "live_html_sha256": "7b365dbdda4b3b58ab47e24de9348ca8d45ae126d371e00780b2b614a44f1d90"
+    },
+    "i452-empty-h1-h3-h6-with-toc": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#452",
+      "slug": "w78-s4-c10",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c10",
+      "page_id": 1470276904,
+      "source": "[[toc]]\n\n+ \n+++ \n++++++ \nx",
+      "source_sha256": "ecc445f95d6bb10300215bcc77514488ee4acf13d4dcd880402f8c9caf204257",
+      "live_html": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\"></a></div>\n<div style=\"margin-left: 3em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc2\"></a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<h1 id=\"toc0\"></h1>\n<h3 id=\"toc1\"></h3>\n<h6 id=\"toc2\"></h6>\n<p>x</p>",
+      "live_html_sha256": "7df50f70413ca25a56d2725752e603f5859bcdda2b349d505f15be43fbedd936"
+    },
+    "i452-ctrl-empty-then-nonempty-heading": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#452",
+      "slug": "w78-s4-c11",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c11",
+      "page_id": 1470276905,
+      "source": "+ \n++ Title",
+      "source_sha256": "e50442e5208aee544cb66da65fd3dd53939c7bc17c70adb2d79272b5097f2c72",
+      "live_html": "<h1 id=\"toc0\"></h1>\n<h2 id=\"toc1\"><span>Title</span></h2>",
+      "live_html_sha256": "69607d2248b4ab547ed8b0dd00c5c64e7c68be478e975c34fbf8ea0cef450087"
+    },
+    "i452-ctrl-two-nonempty-headings": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#452",
+      "slug": "w78-s4-c12",
+      "live_page": "https://sandbox-for-codex.wikidot.com/w78-s4-c12",
+      "page_id": 1470276906,
+      "source": "+ Alpha\n++ Beta",
+      "source_sha256": "8a6255590f269f23f02d40104516dbc495c06c0823185ae1635245928c4b0f9b",
+      "live_html": "<h1 id=\"toc0\"><span>Alpha</span></h1>\n<h2 id=\"toc1\"><span>Beta</span></h2>",
+      "live_html_sha256": "834361245c9f9484921c5d67d0f5a2ba7924efbf6bec227cf516e82182e95e9c"
+    }
+  }
+}
