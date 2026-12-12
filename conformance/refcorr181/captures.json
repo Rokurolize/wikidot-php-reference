@@ -1,0 +1,150 @@
+{
+  "provenance": {
+    "round": "REFCORR181",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A (new variations/controls w66-s2-01..10 via authenticated AMC list/ListPagesModule %%content%% and existing Wave 65 witnesses w65-s3-min-01/02/03/04/05)",
+    "saved_source_matches": true,
+    "issues": [
+      "#404",
+      "#405"
+    ]
+  },
+  "cases": {
+    "i404-min-scored-anchor-bq-single": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w65-s3-min-02",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\n> quote line 1\n[[/a]]",
+      "source_sha256": "0371003eac0b2785a0b2df1ba8b8343a35fe989c8a9e92b4918e8f3f0a0fbf0f",
+      "live_html": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1</p>\n</blockquote>",
+      "live_html_sha256": "32a51d4a9a0b6f5dda6367393af2b7439a3f040dd1abdb1e618c25f2312285be"
+    },
+    "i404-min-scored-anchor-bq-multi": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w65-s3-min-01",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\n> quote line 1\n> quote line 2\n[[/a]]",
+      "source_sha256": "36c2f936bee4778226fb8dfc152c702e4ebf85eb9e8197000b7d5ac2bc327d2f",
+      "live_html": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1<br />\nquote line 2</p>\n</blockquote>",
+      "live_html_sha256": "a4be01253a5a87307f278f5ef0fdf1280f6ffaa81ace18df815a684746324d42"
+    },
+    "i404-var-scored-anchor-bq-nested": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-01",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\n> outer\n>> inner\n[[/a]]",
+      "source_sha256": "98048d66fe550cb2879d41f555a2d8437439c24ad107f05970bb17a08afe68d1",
+      "live_html": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>outer</p>\n<blockquote>\n<p>inner</p>\n</blockquote>\n</blockquote>",
+      "live_html_sha256": "02489577758799a610ae1536c55cebc314b80db63be4d7c0a6b9a3398b35bb91"
+    },
+    "i404-var-scored-anchor-lead-bq": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-02",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\nlead\n> quote line 1\n[[/a]]",
+      "source_sha256": "7978662826ef29b7522bd8dbfef5221e572ba21ed687df6216f4cff1b6d96bf9",
+      "live_html": "<p><a href=\"https://example.com/scored\">lead</a></p>\n<blockquote><a href=\"https://example.com/scored\"></a>\n<p>quote line 1</p>\n</blockquote>",
+      "live_html_sha256": "6d546ee67fec1e11e1075f60d2dde834a0519b3cdd417b806466eca1e2b5e2c8"
+    },
+    "i404-var-scored-anchor-bq-tail": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-03",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\n> quote line 1\ntail\n[[/a]]",
+      "source_sha256": "5c53d0251a1173a32848b52b62b748d6cb257a3df2aa7aa88cc0d7ba4f0e1cad",
+      "live_html": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1</p>\n</blockquote>\ntail",
+      "live_html_sha256": "b33704c282d3bb9c7d768502770268e10fd9a412490baf176e6c8516c98d937e"
+    },
+    "i404-var-scored-anchor-bq-after-blank": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-04",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\n> quote line 1\n[[/a]]\n\nafter",
+      "source_sha256": "e40a18104638c329058b193d766281c9794c3bc0838d75ee9d1deeb76c272f81",
+      "live_html": "<a href=\"https://example.com/scored\"></a>\n<blockquote>\n<p>quote line 1</p>\n</blockquote>\nafter",
+      "live_html_sha256": "e544b34a192d6ea34816ec5a28e1ab69414aac6951e3d840924c8471d994073a"
+    },
+    "i404-ctrl-scored-anchor-plain-line": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#404",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-05",
+      "source": "[[a_ href=\"https://example.com/scored\"]]\nplain line 1\n[[/a]]",
+      "source_sha256": "482a5d1876cdb94911fd089e9ea078ae4c302049c2990dd7dffeaa73143fe728",
+      "live_html": "<a href=\"https://example.com/scored\">plain line 1</a>",
+      "live_html_sha256": "8f937428692c99bd27e937fc28b0176fd581a43ef9188aa13121ebc126bd9940"
+    },
+    "i405-min-plain-span-blank-scored-span": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w65-s3-min-04",
+      "source": "[[span class=\"a\"]]p1[[/span]]\n\n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "f088929490a7c43176306d66c76379e750b1df63e3905a0b2caba3335112a3c8",
+      "live_html": "<p><span class=\"a\">p1</span></p>\n<span class=\"b\">p2</span>",
+      "live_html_sha256": "bb0495fe835bcde1907e15ed51a4053ed0e92f26fd2cb6ff8001e2850d123d19"
+    },
+    "i405-min-plain-span-multipara-scored-span": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w65-s3-min-05",
+      "source": "[[span class=\"a\"]]p1\n\np2[[/span]]\n\n[[span_ class=\"b\"]]p3[[/span]]",
+      "source_sha256": "19cbf73fc79e966a22239c61e360e6fae9d7ac955ddb38624be5703737f461e8",
+      "live_html": "<p><span class=\"a\">p1</span></p>\n<p><span class=\"a\">p2</span></p>\n<span class=\"b\">p3</span>",
+      "live_html_sha256": "bb34a69d64f6100fda789139441bfa6fc4f2f1978cc79ccf7096f0a5652c13b7"
+    },
+    "i405-var-plain-span-single-nl-scored-span": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-06",
+      "source": "[[span class=\"a\"]]p1[[/span]]\n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "dac4dd6efcdd5fafcd9a655a8edf8b268b5c1f013dfdaeaf37fb2233cdc38abd",
+      "live_html": "<span class=\"a\">p1</span><br />\n<span class=\"b\">p2</span>",
+      "live_html_sha256": "20dce00971e3fb35be90705a624f384be5fcca450eb4a80ce2e5289e95f3fda4"
+    },
+    "i405-var-lead-plain-span-blank-scored-span": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-07",
+      "source": "lead [[span class=\"a\"]]p1[[/span]]\n\n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "c772c6198c32bd500edaf0aeae402f5263465850a76c815a63dfd624626e18e2",
+      "live_html": "<p>lead <span class=\"a\">p1</span></p>\n<span class=\"b\">p2</span>",
+      "live_html_sha256": "764e31fe0ba8b7afc3d4f6a627e95adf7dbff870b5d35d6c776d255c042a4c81"
+    },
+    "i405-ctrl-plain-text-blank-scored-span": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w65-s3-min-03",
+      "source": "first\n\n[[span_ class=\"s\"]]second[[/span]]",
+      "source_sha256": "d891f4251b16f6cec95644c7dc1adafbab74aa26071214ebef3e288715534694",
+      "live_html": "first<span class=\"s\">second</span>",
+      "live_html_sha256": "65cae19f9a5ad6f088d37241910c48fa5453b7131293c86ca0093a85564bc9f0"
+    },
+    "i405-ctrl-plain-span-tail-blank-scored-span": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-08",
+      "source": "[[span class=\"a\"]]p1[[/span]] tail\n\n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "e04ff96bd0dc26856c2b846bfc1039caafdec8d4bec5b87234f9f3626fec4dc9",
+      "live_html": "<span class=\"a\">p1</span> tail<span class=\"b\">p2</span>",
+      "live_html_sha256": "87ce16430cdc77643484e43fff48d725a1250977e7a093c616d57e2364907e99"
+    },
+    "i405-ctrl-scored-span-blank-scored-span": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-09",
+      "source": "[[span_ class=\"a\"]]p1[[/span]]\n\n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "aacacd0a9e36d58b56a37f24afb3e868a85762237d5e7e02ae31330d43505bd8",
+      "live_html": "<span class=\"a\">p1</span><span class=\"b\">p2</span>",
+      "live_html_sha256": "71edefaf47ec319b48d7a5de786ca364f232a970d67c21fef4e8a175a8b707af"
+    },
+    "i405-ctrl-plain-anchor-blank-scored-span": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#405",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w66-s2-10",
+      "source": "[[a href=\"https://example.com\"]]p1[[/a]]\n\n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "25560c73fb21f5af0fb9d2009d2a439bc2d132cfaf2c15677a0294530b6672bb",
+      "live_html": "<a href=\"https://example.com\">p1</a><span class=\"b\">p2</span>",
+      "live_html_sha256": "8bb74e3a72917f3f9caa3a2cd0d406c4af83decd4e074b331db40e53f365e145"
+    }
+  }
+}

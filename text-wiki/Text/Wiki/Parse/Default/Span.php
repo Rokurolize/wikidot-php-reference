@@ -226,6 +226,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             }
             $stack = array();
             $innermost = array();
+            $plainSpanCloseEnds = array();
             for ($idx = 0; $idx < $evCount; $idx++) {
                 $ev = $events[$idx];
                 $tag = $ev[0][0];
@@ -249,8 +250,11 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                         if (!empty($stack)) {
                             $stack[count($stack) - 1]['has_inner_scored'] = true;
                         }
-                    } elseif ($open['has_inner_scored'] && !empty($stack)) {
-                        $stack[count($stack) - 1]['has_inner_scored'] = true;
+                    } else {
+                        $plainSpanCloseEnds[$off + $len] = true;
+                        if ($open['has_inner_scored'] && !empty($stack)) {
+                            $stack[count($stack) - 1]['has_inner_scored'] = true;
+                        }
                     }
                 } else {
                     if ($remCloses[$idx + 1] < count($stack) + 1) {
@@ -302,7 +306,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                     array($pair['attr'], $pair['open_start'] + 7),
                     array($bodyRaw, $pair['body_start']),
                     array($trailRaw, $pair['close_end']),
-                ), $oldSource);
+                ), $oldSource, !empty($plainSpanCloseEnds[$leadStart]));
                 $cursor = $trailEnd;
             }
             $out .= substr($oldSource, $cursor);
@@ -314,7 +318,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         return (strpos($run, "\n") !== false || strpos($run, "\r") !== false);
     }
 
-    protected function replaceScoredSpanEarly($matches, $source) {
+    protected function replaceScoredSpanEarly($matches, $source, $afterPlainSpanClose = false) {
         $full = $matches[0][0];
         $fullOffset = $matches[0][1];
         $leadRaw = $matches[1][0];
@@ -325,7 +329,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // REFCORR146 (#268): preserve trailing horizontal whitespace from the
         // preceding line before the collapsed line break, while still
         // discarding the break and any indentation on the [[span_]] line.
-        if ($this->earlyRunHasBreak($leadRaw)) {
+        // REFCORR181 (#405): when immediately preceded by a matched plain
+        // [[span]]...[[/span]] closer, preserve the line break so the preceding
+        // plain span retains its <p> or <br /> separation on live Wikidot.
+        if ($this->earlyRunHasBreak($leadRaw) && !$afterPlainSpanClose) {
             $firstBreak = strcspn($leadRaw, "\r\n");
             $lead = ($firstBreak > 0) ? substr($leadRaw, 0, $firstBreak) : '';
         } else {

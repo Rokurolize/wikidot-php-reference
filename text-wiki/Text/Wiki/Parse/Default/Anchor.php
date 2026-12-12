@@ -432,6 +432,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $scoredJoinedPrev = false;
+            $scoredBqWrap = false;
             if ($scored) {
                 // If preceded by non-newline content across 1-2 newlines, join onto previous line,
                 // EXCEPT do not pull a scored [[a_]] onto a preceding heading, horizontal rule (----),
@@ -461,13 +462,23 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $scoredJoinedPrev = true;
                 }
                 // Strip leading blank lines ([ \t]*\n+, REFCORR147 #269 / REFCORR158 #309)
-                // and a single trailing newline inside the scored anchor body.
+                // and a single trailing newline inside the scored anchor body,
+                // EXCEPT preserve a single leading/trailing newline around > blockquote
+                // lines so Blockquote still matches them (REFCORR181 #404).
                 if (preg_match('/^(?:[ \t]*\n)+/', $body, $lm)) {
                     $body = substr($body, strlen($lm[0]));
                     $bodyStartIsSourceLineStart = true;
+                    if (preg_match('/^>+ /', $body) === 1) {
+                        $body = "\n" . $body;
+                        $scoredBqWrap = true;
+                    }
                 }
                 if (substr($body, -1) === "\n") {
-                    $body = substr($body, 0, -1);
+                    if (preg_match('/(?:^|\n)>+ [^\n]*\n\z/', $body) === 1) {
+                        $scoredBqWrap = true;
+                    } else {
+                        $body = substr($body, 0, -1);
+                    }
                 }
             }
 
@@ -592,6 +603,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $endOpts['scored'] = true;
                     if ($bqScoredJoin) {
                         $endOpts['bq_scored_join'] = true;
+                    }
+                    if ($scoredBqWrap) {
+                        $startOpts['scored_bq_wrap'] = true;
+                        $endOpts['scored_bq_wrap'] = true;
                     }
                 }
                 $startTok = $this->wiki->addToken($this->rule, $startOpts);
