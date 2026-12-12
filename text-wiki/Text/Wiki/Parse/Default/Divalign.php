@@ -275,6 +275,34 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
     }
 
     /**
+     * REFCORR243 (#645): return true when $offset lies inside an already-tokenized
+     * open Anchor:start...Anchor:end block.
+     */
+    private function _inOpenAnchor($src, $offset) {
+        $delim = $this->wiki->delim;
+        if ($offset <= 0 || strpos($src, $delim) === false) {
+            return false;
+        }
+        $prefix = substr($src, 0, $offset);
+        $q = preg_quote($delim, '/');
+        if (!preg_match_all('/' . $q . '(\d+)' . $q . '/', $prefix, $ms)) {
+            return false;
+        }
+        $depth = 0;
+        foreach ($ms[1] as $tidStr) {
+            $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
+            if ($tok !== null && $tok[0] === 'Anchor' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'start') {
+                    $depth++;
+                } elseif ($tok[1]['type'] === 'end' && $depth > 0) {
+                    $depth--;
+                }
+            }
+        }
+        return $depth > 0;
+    }
+
+    /**
      * REFCORR241 (#636): return true when an alignment block's body contains an
      * unclosed alignment opener whose matching closer appears after $afterEnd
      * (interleaved/crossed alignment closers such as [[=]]..[[>]]..[[/=]]..[[/>]]).
@@ -334,6 +362,13 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                     // REFCORR241 (#636): same when alignment closers are interleaved.
                     $endMode = 'size_atom';
                 }
+            } elseif ($afterEnd < $n && $src[$afterEnd] === "\n"
+                && $this->_inEnclosingDivalign($src, $cand)
+                && $this->_inOpenAnchor($src, $cand)) {
+                // REFCORR243 (#645): nested Divalign inside an open [[a]] whose
+                // closing </div> is followed by a scored [[a_]] before the outer
+                // Divalign:end needs <p>...</p> so Stage 2 Tidy preserves <br /><br />.
+                $endMode = 'size_atom';
             }
             $out .= $this->process($m[1], $inSize, $endMode);
             $last = $m[0];

@@ -218,12 +218,12 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 'Table' => true, 'Tableadv' => true, 'Blockquote' => true,
                 'Heading' => true, 'Div' => true, 'Divalign' => true,
                 'Collapsible' => true, 'Footnoteblock' => true, 'Footnoteitem' => true,
-                'Bibliography' => true, 'Bibitem' => true,
+                'Bibliography' => true, 'Bibitem' => true, 'Note' => true,
             );
             static $enclosingBlockRules = array(
                 'Div' => true, 'Divalign' => true, 'Collapsible' => true,
                 'Footnoteitem' => true, 'Footnoteblock' => true,
-                'Bibliography' => true, 'Bibitem' => true,
+                'Bibliography' => true, 'Bibitem' => true, 'Note' => true,
             );
             static $containerRules = array(
                 'Div' => true, 'Divalign' => true, 'Collapsible' => true, 'Blockquote' => true,
@@ -386,6 +386,23 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
                             && isset($blockLeadRules[$prevTok[0]])) {
                             $directInlineLead = true;
+                        } elseif ($prevTok !== null
+                            && preg_match('/\A\n[ \t]*\z/', $between) === 1
+                            && $prevTok[0] === 'Size'
+                            && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
+                            && $lastIndex > 1) {
+                            // REFCORR243 (#646): [[size]] wrapping [[=]]...[[/=]] followed
+                            // by [[span]]/[[size]] wrapping [[bibliography]] has Size:end
+                            // between Divalign:end and the new Span/Size opener.
+                            $prev2Tok = isset($this->wiki->tokens[$tokId[$lastIndex - 2]])
+                                ? $this->wiki->tokens[$tokId[$lastIndex - 2]] : null;
+                            $between2 = substr($src, $tokEnd[$lastIndex - 2], $tokStart[$lastIndex - 1] - $tokEnd[$lastIndex - 2]);
+                            if ($prev2Tok !== null
+                                && $prev2Tok[0] === 'Divalign'
+                                && isset($prev2Tok[1]['type']) && $prev2Tok[1]['type'] === 'end'
+                                && preg_match('/\A\n[ \t]*\z/', $between2) === 1) {
+                                $directInlineLead = true;
+                            }
                         }
                         if ($directInlineLead) {
                             $openerEnd = $tokEnd[$lastIndex];
@@ -572,7 +589,40 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             $divalignSegmentEndPos = $lastNestedDivalignEndPos;
                             $sinceBlockEnd = substr($src, $lastNestedDivalignEndTokenEnd,
                                 $fullPos - $lastNestedDivalignEndTokenEnd);
-                            $sinceText = preg_replace($placeholder, '', $sinceBlockEnd);
+                            // REFCORR243 (#643): strip pipe-table spans so text inside
+                            // Table cells after Divalign:end does not trigger spurious
+                            // segment <br /><br /> after </table>.
+                            $sinceNoTable = $sinceBlockEnd;
+                            if (preg_match_all($placeholder, $sinceBlockEnd, $stms, PREG_OFFSET_CAPTURE)) {
+                                $tblDepth = 0;
+                                $tblStartOff = 0;
+                                $rebuilt = '';
+                                $stCursor = 0;
+                                foreach ($stms[0] as $sti => $stWhole) {
+                                    $stTok = isset($this->wiki->tokens[(int)$stms[1][$sti][0]])
+                                        ? $this->wiki->tokens[(int)$stms[1][$sti][0]] : null;
+                                    if ($stTok !== null && $stTok[0] === 'Table' && isset($stTok[1]['type'])) {
+                                        if ($stTok[1]['type'] === 'table_start') {
+                                            if ($tblDepth === 0) {
+                                                $rebuilt .= substr($sinceBlockEnd, $stCursor, $stWhole[1] - $stCursor);
+                                                $tblStartOff = $stWhole[1];
+                                            }
+                                            $tblDepth++;
+                                        } elseif ($stTok[1]['type'] === 'table_end' && $tblDepth > 0) {
+                                            $tblDepth--;
+                                            if ($tblDepth === 0) {
+                                                $stCursor = $stWhole[1] + strlen($stWhole[0]);
+                                            }
+                                        }
+                                    }
+                                }
+                                if ($tblDepth === 0) {
+                                    $sinceNoTable = $rebuilt . substr($sinceBlockEnd, $stCursor);
+                                } else {
+                                    $sinceNoTable = $rebuilt;
+                                }
+                            }
+                            $sinceText = preg_replace($placeholder, '', $sinceNoTable);
                             foreach (preg_split('/\r\n|\r|\n/', $sinceText) as $sinceLine) {
                                 $lineText = trim($sinceLine);
                                 if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
@@ -748,7 +798,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             || !isset($t1[1]['type']) || $t1[1]['type'] !== 'start') {
             return false;
         }
-        if (($t2[0] !== 'Footnoteblock' && $t2[0] !== 'Bibliography')
+        if (($t2[0] !== 'Footnoteblock' && $t2[0] !== 'Bibliography' && $t2[0] !== 'Note')
             || !isset($t2[1]['type']) || $t2[1]['type'] !== 'start') {
             return false;
         }

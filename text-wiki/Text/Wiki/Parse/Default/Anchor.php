@@ -941,7 +941,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 if (preg_match_all('/' . $delimQ . '([0-9]+)' . $delimQ . '/', $body, $btms)) {
                     foreach ($btms[1] as $btid) {
                         $btok = isset($this->wiki->tokens[(int)$btid]) ? $this->wiki->tokens[(int)$btid] : null;
-                        if ($btok !== null && $btok[0] === 'Math') {
+                        if ($btok !== null && ($btok[0] === 'Math' || $btok[0] === 'Bibliography')) {
                             $hasMathBlock = true;
                             break;
                         }
