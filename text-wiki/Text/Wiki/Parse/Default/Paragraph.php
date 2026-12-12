@@ -730,6 +730,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $firstBlockIsExplicitList = false;
         $seenNewlineBeforeBlock = false;
         $seenCodeInsideExplicitList = false;
+        $seenTextInsideExplicitList = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -808,9 +809,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if (strpos($part, "\n") !== false) {
                     $seenNewlineBeforeBlock = true;
                 }
+            } elseif ($firstBlockIsExplicitList && $depth === 1) {
+                $seenTextInsideExplicitList = true;
             }
         }
-        if ($firstBlockIsExplicitList && $depth === 0 && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
+        if ($firstBlockIsExplicitList && ($depth === 0 || $seenTextInsideExplicitList)
+            && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
             return false;
         }
         return $seenBlock && ($seenLead

@@ -283,6 +283,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             'scored' => $opener['scored'],
                             'list_type' => $opener['emit_type'],
                             'pipe_row_literal_tail' => !empty($opener['pipe_row_literal_tail']),
+                            'scored_li_had_blank' => !empty($opener['scored_li_had_blank']),
                         );
                     } else {
                         if (!empty($stack[count($stack) - 1]['in_li'])) {
@@ -345,17 +346,23 @@ class Text_Wiki_Internal_ExplicitListParser
                     $endsWithNativeList = (preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $chunk, $nlEndM) === 1
                         && ($this->isTok($nlEndM[1], $this->rule, 'bullet_list_end')
                             || $this->isTok($nlEndM[1], $this->rule, 'number_list_end')));
+                    $endsWithMathBlock = (preg_match('/' . $d . '(\d+)' . $d . '(?:\n[ \t]*){2,}$/', $chunk, $mbEndM) === 1
+                        && isset($this->wiki->tokens[(int)$mbEndM[1]])
+                        && $this->wiki->tokens[(int)$mbEndM[1]][0] === 'Math');
                     $liScored = !empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container']);
                     $wrapLastStrict = !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || !empty($stack[$liFrameIdx]['in_span']) || $this->hasTrailingBlankLineAfterLiClose($source, $pos);
                     $wrapLast = $wrapLastStrict || !empty($stack[$liFrameIdx]['li_leading_nl']);
                     $hasLooseTailBlank = $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
                     $preserveLastBlank = (!$wrapLast && !$liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
-                    if ($preserveLastBlank) {
+                    if (!$wrapLastStrict && !$liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank) {
                         $stack[$liFrameIdx]['loose_tail_blank_line'] = true;
                     }
                     // REFCORR170 (#371): scored [[ul_]]/[[ol_]] with horizontal whitespace before a
                     // trailing blank line after [[/ul]]/[[/ol]] preserves the last blank line inside [[li]].
                     $scoredTrailingSpaceBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped']) && $this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos));
+                    if ($liScored && !$stack[$liFrameIdx]['in_span'] && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
+                        $stack[$liFrameIdx]['scored_li_had_blank'] = true;
+                    }
                     $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], $liScored, $wrapLast, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict);
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
                     // inside the item), emit a real </li> and preserve any newline right after
@@ -390,7 +397,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     // ends [[li]] and is followed by literal text (e.g. unclosed [[li]] or [[li_]])
                     // rather than a list closer or valid [[li]], separate it with \n\n so Table
                     // does not swallow the tail (or Paragraph wraps the loose tail after native list).
-                    if (($endsWithPipeRow || ($endsWithNativeList && $hasLooseTailBlank)) && $pos < $srcLen) {
+                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank)) && $pos < $srcLen) {
                         $nextIsListCloseOrValidLi = false;
                         if (isset($matches[$mIdx + 1]) && $matches[$mIdx + 1][0][1] === $pos) {
                             $nm = $matches[$mIdx + 1];
@@ -735,7 +742,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     && in_array($this->wiki->tokens[(int)$plm[1]][0], array('Size', 'Span', 'Anchor'), true)
                     && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$plm[1]]) === 'end');
                 $prevLineEndsTableClose = $this->prevLineEndsValidTableadv($prevLine, $beforeSpan);
-                if ($prevLine !== '' && $prevLine !== '--' && strpos($prevLine, '||') === false
+                $prevLineHasPipe = (strpos($prevLine, '||') !== false);
+                if ($prevLine !== '' && $prevLine !== '--' && ($scored || !$prevLineHasPipe)
                     && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && !$insideCell
                     && !$prevLineEndsTableClose
                     // REFCORR173 (#370): scored [[ul_]]/[[ol_]] inside a blockquote still
@@ -755,7 +763,12 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
                             }
                         } else {
-                            $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
+                            if (empty($info['scored_li_had_blank']) || $prevLineHasPipe) {
+                                $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
+                            }
+                            if ($prevLineHasPipe) {
+                                $info['scored_pipe_lead'] = true;
+                            }
                             $rawNl = $this->addListTok('explicit_raw_nl');
                             $source = substr($source, 0, $prevEnd) . $rawNl . substr($source, $sPos);
                             $delta = strlen($rawNl) - $leadSepLen;
@@ -846,7 +859,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         // REFCORR168 (#354) + REFCORR170 (#360): mid-line `x [[ol]]...[[/ol]]` or
                         // scored `x [[ul_]]...[[/ul]]` at EOF leaves the prefix bare (no <p>x</p>).
                         $midLineProseLead = true;
-                    } else {
+                    } elseif (preg_match('/\n[ \t]*\n/', substr($source, $sPos + strlen($sTok), $ePos - $sPos - strlen($sTok))) !== 1) {
                         $inlinePrev = true;
                     }
                 }
@@ -858,7 +871,9 @@ class Text_Wiki_Internal_ExplicitListParser
                 if (!empty($info['pipe_row_literal_tail']) || $midLineProseLead) {
                     $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
                 }
-                if (!$scored && !$inlinePrev && empty($this->wiki->vars['empty_footnoteblock_at_eof'])) {
+                if ($scored && !empty($info['scored_pipe_lead'])) {
+                    $source = substr($source, 0, $afterEnd);
+                } elseif (!$scored && !$inlinePrev && empty($this->wiki->vars['empty_footnoteblock_at_eof'])) {
                     $source = substr($source, 0, $afterEnd) . $this->wiki->addToken('Newline', array()) . $rest;
                 }
                 continue;
