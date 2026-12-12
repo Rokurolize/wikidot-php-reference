@@ -1,0 +1,18 @@
+{
+  "rc244-01": "<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>",
+  "rc244-02": "<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n<br />",
+  "rc244-03": "<ol>\n<li style=\"list-style: none\">[[li_]]\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br />\n[[/li]]</li>\n</ol>",
+  "rc244-04": "<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\nafter",
+  "rc244-05": "[[blockquote]]\n<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]</li>\n</ul>\n[[/blockquote]]<br />\n<ul>\n<li>y</li>\n</ul>\n<br />",
+  "rc244-06": "<p>[[blockquote]]</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]</li>\n</ul>\n[[/blockquote]]",
+  "rc244-07": "lead\n<ol>\n<li>x</li>\n</ol>\nmid<br />\n<ol>\n<li>y</li>\n</ol>\n<br />",
+  "rc244-08": "<p>lead</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]</li>\n</ul>\nmid<br />\n<ul>\n<li>y</li>\n</ul>\n<br />\nafter",
+  "rc244-09": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ul>\n</div>\n[[/li]]<br />\n[[li]]u[[/li]]<br />\n[[/div]]",
+  "rc244-10": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n[[/li]]<br />\n[[li]]u\n<ul>\n<li style=\"list-style: none\">[[/li]]<br />\n[[/div]]",
+  "rc244-11": "<ul>\n<li style=\"list-style: none\">[[li_]]d[[/li]]<br />\n[[li]]u</li>\n</ul>\n[[/li]]",
+  "rc244-12": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ul>\n</div>\n[[/li]]<br />\n[[li]]utail<br />\n[[/div]]",
+  "rc244-13": "[[LI_]]x[[/lI]]",
+  "rc244-14": "[[LI_]]x[[/lI]]",
+  "rc244-15": "[[LI_]]x[[/lI]]<br />",
+  "rc244-16": "<ul>\n<li>x"
+}

@@ -383,7 +383,13 @@ class Text_Wiki_Internal_ExplicitListParser
                             }
                             continue;
                         }
-                        $stack[$foundIdx]['absorbed_close'] = true; $out .= $chunk;
+                        $stack[$foundIdx]['absorbed_close'] = true;
+                        // REFCORR244 (#653): scored uppercase [[UL_]]/[[OL_]] with no [[li]]
+                        // trims the trailing newline before its absorbed closer so no spurious <br /> emits.
+                        if (!empty($stack[$foundIdx]['scored']) && empty($stack[$foundIdx]['has_li'])) {
+                            $chunk = $this->trimBeforeListClose($chunk, $d);
+                        }
+                        $out .= $chunk;
                         if ($pos < $srcLen && $source[$pos] === "\n") {
                             $afterCloseNl = ltrim(substr($source, $pos), "\n");
                             $nextIsContainerClose = (preg_match('/^' . $d . '(\d+)' . $d . '/', $afterCloseNl, $ncm) === 1
@@ -470,11 +476,24 @@ class Text_Wiki_Internal_ExplicitListParser
                         // that closes past [[/table]] at EOF leaves its post-table tail bare
                         // rather than wrapping it in <p>.
                         $endOpts['no_li_root'] = true;
+                    } elseif ($isRoot && !$opener['in_div']
+                        && preg_match('/\[\[table(?:\s[^\]]*)?\]\]/i', substr($out, $opener['start_out'])) === 1
+                        && stripos(substr($out, $opener['start_out']), '[[/table]]') !== false
+                        && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1) {
+                        // REFCORR244 (#650): [[table]]...[[/table]] inside a root explicit list
+                        // injects \n\n after Tableadv:end; keep trailing text before EOF list
+                        // close bare rather than wrapping it in <p>.
+                        $endOpts['no_li_root'] = true;
                     }
-                    // ak-101 + REFCORR196 (#456): empty list with a stray (unmatched) block
-                    // closer gets a none-item wrap; a matched block pair (e.g. Heading or Div
-                    // inside no-[[li]] [[ol]]/[[ul]]) stays bare for Stage 2 tidy inline-wrapping.
-                    $akNone = !$opener['has_li'] && ($override || $this->hasStrayBlockCloser($chunk, $delim));
+                    // ak-101 + REFCORR196 (#456) + REFCORR244 (#652): empty list with a stray
+                    // (unmatched) block closer anywhere in its body (not just the last chunk
+                    // after a literal [[/li]]) gets a none-item wrap; a matched block pair
+                    // stays bare for Stage 2 tidy inline-wrapping.
+                    $listBody = substr($out, $opener['start_out']);
+                    $akNone = !$opener['has_li'] && ($override
+                        || $this->hasStrayBlockCloser($chunk, $delim)
+                        || ($this->hasStrayBlockCloser($listBody, $delim)
+                            && preg_match('/' . $d . '\d+' . $d . '\[\[\/li\]\]/i', $listBody) === 1));
                     $noneStart = $akNone ? $this->addListTok('explicit_none_item_start') : null;
                     $noneEnd = $akNone ? $this->addListTok('explicit_none_item_end') : null;
                     $startTok = $this->addListTok('explicit_list_start', array(
@@ -1325,8 +1344,20 @@ class Text_Wiki_Internal_ExplicitListParser
                         $wsBofFollowedByTable = ($wsOnlyAtBof
                             && preg_match('/\[\[table(?:\s[^\]]*)?\]\]/i', $restAfter) === 1
                             && stripos($restAfter, '[[/table]]') !== false);
+                        // REFCORR244 (#651): a preceding scored [[ul_]]/[[ol_]] replaces its
+                        // surrounding newlines with explicit_raw_nl/explicit_list_end, leaving
+                        // $ls === false even though prior content precedes this unscored list.
+                        $hasPriorLineOrList = ($ls !== false && trim(substr($source, 0, $ls)) !== '')
+                            || Text_Wiki_Internal_TokenStream::anyToken(
+                                $prevLine, $this->wiki->tokens,
+                                function ($tk) {
+                                    return $tk[0] === $this->rule
+                                        && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'explicit_list_end';
+                                },
+                                $delim
+                            );
                         $bareAtBoundary = ($wsOnlyAtBof && !$wsBofFollowedByTable)
-                            || (($ls !== false && trim(substr($source, 0, $ls)) !== '')
+                            || ($hasPriorLineOrList
                                 && ((preg_match('/^\n*$/', $restAfter) === 1)
                                     || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $restAfter, $hmLead)
                                         && isset($this->wiki->tokens[(int)$hmLead[2]])
