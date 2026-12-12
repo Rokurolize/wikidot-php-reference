@@ -1,0 +1,12 @@
+{"id": "i415-min-01-scored-anchor-heading", "output": "<a href=\"https://example.com/1\">+ Heading inside a_</a>"}
+{"id": "i415-min-02-scored-anchor-horiz", "output": "<a href=\"https://example.com/4\">&#8212;&#8212;</a>"}
+{"id": "i415-min-03-mid-doc-heading", "output": "<p>before<a href=\"https://example.com/1\">++ Subheading</a>after</p>"}
+{"id": "i415-min-04-mid-doc-horiz", "output": "<p>before<a href=\"https://example.com/4\">&#8212;&#8212;</a>after</p>"}
+{"id": "i415-min-05-clearfloat-and-toc", "output": "<a href=\"https://example.com/5\">~~~~</a>\n<h1 id=\"toc0\"><span>Top</span></h1>\n<a href=\"https://example.com/6\">[[toc]]</a>"}
+{"id": "i415-var-01-mid-doc-clearfloat", "output": "<p>before<a href=\"https://example.com/5\">~~~~&lt;</a>after</p>"}
+{"id": "i415-var-02-mid-doc-toc", "output": "<h1 id=\"toc0\"><span>Top</span></h1>\n<p>before<a href=\"https://example.com/6\">[[f&gt;toc]]</a>after</p>"}
+{"id": "i415-var-03-heading-notoc-and-order", "output": "<h1 id=\"toc0\"><span>First</span></h1>\n<p><a href=\"https://example.com/1\">+* NoToc</a></p>\n<h2 id=\"toc1\"><a href=\"https://example.com/1\"><span>Second</span></a>[[toc]]</h2>"}
+{"id": "i415-var-04-scored-anchor-lead-text-and-heading", "output": "<p><a href=\"https://example.com/1\">lead</a></p>\n<h1 id=\"toc0\"><a href=\"https://example.com/1\"><span>Heading after lead</span></a></h1>"}
+{"id": "i415-var-05-scored-anchor-heading-and-tail", "output": "<a href=\"https://example.com/1\">+ Heading before tail<br />\ntail</a>"}
+{"id": "i415-ctrl-01-scored-anchor-pipe-table-and-deflist", "output": "<a href=\"https://example.com/2\">|| cell1 || cell2 ||</a><a href=\"https://example.com/3\">: term : def</a>"}
+{"id": "i415-ctrl-02-scored-anchor-same-line-heading-horiz", "output": "<a href=\"https://example.com/1\">+ Not a heading</a><a href=\"https://example.com/4\">&#8212;&#8212;</a>"}

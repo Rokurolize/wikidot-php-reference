@@ -434,6 +434,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
             $scoredJoinedPrev = false;
             $scoredBqWrap = false;
+            $scoredHeadingLead = false;
+            $scoredVoidBlockBody = false;
             if ($scored) {
                 // If preceded by non-newline content across 1-2 newlines, join onto previous line,
                 // EXCEPT do not pull a scored [[a_]] onto a preceding heading, horizontal rule (----),
@@ -465,17 +467,29 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // Strip leading blank lines ([ \t]*\n+, REFCORR147 #269 / REFCORR158 #309)
                 // and a single trailing newline inside the scored anchor body,
                 // EXCEPT preserve a single leading/trailing newline around > blockquote
-                // lines so Blockquote still matches them (REFCORR181 #404).
+                // (REFCORR181 #404), + heading, ---- horiz, ~~~~ clearfloat, and [[toc]]
+                // lines so those line-anchored rules still match (REFCORR185 #415).
                 if (preg_match('/^(?:[ \t]*\n)+/', $body, $lm)) {
                     $body = substr($body, strlen($lm[0]));
                     $bodyStartIsSourceLineStart = true;
-                    if (preg_match('/^>+ /', $body) === 1) {
+                    if (preg_match('/^(?:>+ |\+{1,6}\*?[ \t]+)/', $body) === 1) {
                         $body = "\n" . $body;
                         $scoredBqWrap = true;
+                        if (preg_match('/^\n\+{1,6}\*?[ \t]+/', $body) === 1) {
+                            $scoredHeadingLead = true;
+                        }
+                    } elseif (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])(?:\n|\z)/', $body) === 1) {
+                        if (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n*\z/', $body) === 1) {
+                            $body = rtrim($body, "\n");
+                            $scoredVoidBlockBody = true;
+                        } else {
+                            $body = "\n" . $body;
+                            $scoredBqWrap = true;
+                        }
                     }
                 }
-                if (substr($body, -1) === "\n") {
-                    if (preg_match('/(?:^|\n)>+ [^\n]*\n\z/', $body) === 1) {
+                if (!$scoredVoidBlockBody && substr($body, -1) === "\n") {
+                    if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n\z/', $body) === 1) {
                         $scoredBqWrap = true;
                     } else {
                         $body = substr($body, 0, -1);
@@ -513,7 +527,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
                 $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
-                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|ul_?|ol_?|collapsible|note|=|>|<|==|tabview|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
@@ -614,12 +628,29 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $endOpts['scored_bq_wrap'] = true;
                     }
                 }
-                $startTok = $this->wiki->addToken($this->rule, $startOpts);
-                $endTok = $this->wiki->addToken($this->rule, $endOpts);
-                if ($scored) {
-                    $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
+                if ($scoredVoidBlockBody) {
+                    $closeOpts = array('type' => 'end', 'scored' => true);
+                    $sentinelOpts = array('type' => 'literal', 'text' => '', 'scored' => true, 'scored_bq_wrap' => true);
+                    if ($suffix !== '') {
+                        $sentinelOpts['edge_trail'] = $suffix;
+                    }
+                    $startTok = $this->wiki->addToken($this->rule, $startOpts);
+                    $closeTok = $this->wiki->addToken($this->rule, $closeOpts);
+                    $sentinelTok = $this->wiki->addToken($this->rule, $sentinelOpts);
+                    $this->wiki->vars['scored_anchors'][$closeTok] = $startTok;
+                    $this->wiki->vars['scored_anchors'][$sentinelTok] = $startTok;
+                    $out .= $prefix . $startTok . $closeTok . "\n" . $body . "\n" . $sentinelTok . $suffix;
+                } else {
+                    $startTok = $this->wiki->addToken($this->rule, $startOpts);
+                    $endTok = $this->wiki->addToken($this->rule, $endOpts);
+                    if ($scored) {
+                        $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
+                        if ($scoredHeadingLead) {
+                            $this->wiki->vars['scored_anchors'][$startTok] = $startTok;
+                        }
+                    }
+                    $out .= $prefix . $startTok . $body . $endTok . $suffix;
                 }
-                $out .= $prefix . $startTok . $body . $endTok . $suffix;
             }
 
             $cursor = $nextPos;
