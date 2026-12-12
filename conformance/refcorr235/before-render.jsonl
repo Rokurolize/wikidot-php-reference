@@ -1,0 +1,16 @@
+{"id": "i616-witness-color-ol-eof", "output": "<p><span style=\"color: green\">After</span></p>\n<ol>\n<li><span style=\"color: green\">Inside</span></li>\n</ol>\n<br />"}
+{"id": "i616-witness-ul-scored-then-color-ol", "output": "<ul>\n<li>A</li>\n</ul>\n<span style=\"color: green\">After</span>\n<ol>\n<li><span style=\"color: green\">Inside</span></li>\n</ol>"}
+{"id": "i616-var-hex-color-ol-eof", "output": "<p><span style=\"color: #ff0088\">HexLead</span></p>\n<ol>\n<li><span style=\"color: #ff0088\">HexBody</span></li>\n</ol>\n<br />"}
+{"id": "i616-var-ol-scored-then-color-ul", "output": "<ol>\n<li>One</li>\n</ol>\n<span style=\"color: blue\">Lead</span>\n<ul>\n<li><span style=\"color: blue\">Body</span></li>\n</ul>"}
+{"id": "i616-ctrl-plain-ol-eof", "output": "After\n<ol>\n<li>Inside</li>\n</ol>\n<br />"}
+{"id": "i617-witness-ul-loose-prefix-eof", "output": "<ul>\n<li style=\"list-style: none\">Loose</li>\n<li>Item<br />"}
+{"id": "i617-witness-ul-loose-prefix-tail", "output": "<ul>\n<li style=\"list-style: none\">Loose</li>\n<li>Item<br />\nTail"}
+{"id": "i617-witness-ul-loose-before-and-after", "output": "<ul>\n<li style=\"list-style: none\">Loose before first Li</li>\n<li style=\"font-weight:bold\">Middle itemLoose after Li<br />\n<br />\nTrailing paragraph"}
+{"id": "i617-var-ol-loose-prefix-eof", "output": "<ul>\n<li style=\"list-style: none\">Loose ol</li>\n<li>Item<br />"}
+{"id": "i617-var-upper-ul-loose-prefix-two-li", "output": "<ul>\n<li style=\"list-style: none\">Intro</li>\n<li>One</li>\n<li>Two<br />\nEnd"}
+{"id": "i617-ctrl-lower-ul-loose-prefix", "output": "<ul>\n<li style=\"list-style: none\">Loose</li>\n<li>Item</li>\n</ul>\n<br />"}
+{"id": "i618-witness-scored-ol-pipe-tail", "output": "<ol>\n<li>First\n<p>Second<br /></p>\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n</tr>\n<tr>\n<td>1</td>\n</tr>\n</table>\n<p>Third</p>\n</li>\n</ol>\nTail"}
+{"id": "i618-witness-scored-ol-pipe-eof", "output": "<ol>\n<li>First\n<p>Second<br /></p>\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n</tr>\n<tr>\n<td>1</td>\n</tr>\n</table>"}
+{"id": "i618-var-scored-ul-pipe-eof", "output": "<ul>\n<li>Alpha\n<p>Beta<br /></p>\n<table class=\"wiki-content-table\">\n<tr>\n<th>H</th>\n<th>I</th>\n</tr>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "i618-var-scored-ol-footnote-pipe-tail", "output": "<ol style=\"padding-left:20px\">\n<li>First para<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>\n<p>Second para<br /></p>\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n<th>V</th>\n</tr>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n<p>Third para after pipe table</p>\n</li>\n</ol>\nTrailing line after ol_\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. Fn in scored ol_</div>\n</div>"}
+{"id": "i618-ctrl-scored-ol-three-paras", "output": "<ol>\n<li>First\n<p>Second</p>\nThird</li>\n</ol>"}

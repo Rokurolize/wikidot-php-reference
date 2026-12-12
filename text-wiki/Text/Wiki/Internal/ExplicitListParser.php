@@ -218,7 +218,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         if ($hasBqEnd) {
                             $stack[$depth - 1]['loose_wrapped'] = true;
                             $out .= $this->addListTok('explicit_none_item_start') . rtrim($chunk, "\n") . $this->addListTok('explicit_none_item_end');
-                        } elseif ($hasLiteral && !$startsWithNativeList) {
+                        } elseif ($hasLiteral && !$startsWithNativeList && empty($top['is_upper'])) {
                             $out .= $this->addListTok('explicit_none_item_start') . rtrim($chunk, "\n") . $this->addListTok('explicit_none_item_end');
                         } else {
                             $out .= rtrim($chunk, "\n");
@@ -387,7 +387,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                         $stack[$foundIdx]['absorbed_close'] = true; $out .= $chunk;
                         if ($pos < $srcLen && $source[$pos] === "\n") {
-                            if (empty($stack[$foundIdx]['scored'])) {
+                            if (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n") {
                                 $out .= $this->wiki->addToken('Newline', array());
                             }
                             while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
@@ -994,6 +994,11 @@ class Text_Wiki_Internal_ExplicitListParser
                     $prevWasDeflist = false; $prevWasTable = false;
                     continue;
                 }
+                if (preg_match('/\n\|\|[^\n]*\|\|[ \t]*$/', $seg) === 1) {
+                    $rebuilt .= $this->addListTok('explicit_empty', array('blank_sep' => true)) . $seg . "\n";
+                    $prevWasDeflist = false; $prevWasTable = true;
+                    continue;
+                }
             }
             if ($idx === $lastIdx) {
                 if (!$wrapLastSeg) {
@@ -1394,14 +1399,16 @@ class Text_Wiki_Internal_ExplicitListParser
             if (preg_match('/^\n*$/', $rest)) {
                 $inlinePrev = false;
                 $midLineProseLead = false;
-                if ($sPos > 0 && ($source[$sPos - 1] === ' ' || $source[$sPos - 1] === "\t")) {
+                if ($sPos > 0 && $source[$sPos - 1] !== "\n") {
                     $lsPrev = strrpos(substr($source, 0, $sPos), "\n");
                     $lineLead = substr($source, ($lsPrev === false) ? 0 : $lsPrev + 1, $sPos - (($lsPrev === false) ? 0 : $lsPrev + 1));
-                    if (trim($lineLead) !== '' && ($scored || (isset($info['list_type']) && $info['list_type'] === 'ol'))) {
-                        // REFCORR168 (#354) + REFCORR170 (#360): mid-line `x [[ol]]...[[/ol]]` or
-                        // scored `x [[ul_]]...[[/ul]]` at EOF leaves the prefix bare (no <p>x</p>).
+                    $hasSpaceBefore = ($source[$sPos - 1] === ' ' || $source[$sPos - 1] === "\t");
+                    if (trim($lineLead) !== '' && (($hasSpaceBefore && ($scored || (isset($info['list_type']) && $info['list_type'] === 'ol')))
+                        || (!$hasSpaceBefore && isset($info['list_type']) && $info['list_type'] === 'ol' && strpos($lineLead, '##') !== false))) {
+                        // REFCORR168 (#354) + REFCORR170 (#360) + REFCORR235 (#616): mid-line `x [[ol]]...[[/ol]]`,
+                        // `##color|x[[ol]]...[[/ol]]`, or scored `x [[ul_]]...[[/ul]]` at EOF leaves the prefix bare.
                         $midLineProseLead = true;
-                    } elseif (trim($lineLead) !== '' && preg_match('/\n[ \t]*\n/', substr($source, $sPos + strlen($sTok), $ePos - $sPos - strlen($sTok))) !== 1) {
+                    } elseif ($hasSpaceBefore && trim($lineLead) !== '' && preg_match('/\n[ \t]*\n/', substr($source, $sPos + strlen($sTok), $ePos - $sPos - strlen($sTok))) !== 1) {
                         $inlinePrev = true;
                     }
                 }
@@ -1458,7 +1465,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                 }
                 $tail = substr($rest, 1);
-                if (preg_match('/^[^\n]+\n(?=\n)/', $tail, $pm)) {
+                if (preg_match('/^[^\n]+\n(?=\n)/', $tail, $pm)
+                    && !Text_Wiki_Internal_TokenStream::anyToken(
+                        $pm[0], $this->wiki->tokens,
+                        function ($tk) { return $tk[0] === $this->rule && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'explicit_list_end'; },
+                        $delim
+                    )) {
                     $ins = strlen($pm[0]) - 1;
                     $tail = substr($tail, 0, $ins) . $this->addListTok('explicit_raw_nl') . substr($tail, $ins);
                 }
