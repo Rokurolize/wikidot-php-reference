@@ -1,0 +1,94 @@
+{
+  "provenance": {
+    "round": "REFCORR178",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account C (new variations/controls w62-s4-* and existing issue witness w61-s3-min-05 via authenticated saved-page GET)",
+    "saved_source_matches": true,
+    "issues": [
+      "#389"
+    ]
+  },
+  "cases": {
+    "i389-w61-s3-min-05-bq-div-scored-ul-scored": {
+      "slug": "w61-s3-min-05",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div_]]\n> in div\n> [[/div]]\n> [[ul_]]\n> [[li]]l1[[/li]]\n> [[/ul]]",
+      "source_sha256": "0edfbea5e5585db6e514040785b73d539e2d82538d7d05456d8ea087cb872664",
+      "live_html": "<blockquote>\n<div>in div</div>\n<ul>\n<li>l1</li>\n</ul>\n</blockquote>"
+    },
+    "i389-w62-s4-02-toplevel-div-scored-ul-scored": {
+      "slug": "w62-s4-02",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "[[div_]]\nin div\n[[/div]]\n[[ul_]]\n[[li]]l1[[/li]]\n[[/ul]]",
+      "source_sha256": "dc8725a7d073554663a0fae50b2d5e97fa55cb3fe002052b46eac2f883a4acc8",
+      "live_html": "<div>in div</div>\n<ul>\n<li>l1</li>\n</ul>"
+    },
+    "i389-w62-s4-03-bq-div-unscored-ul-scored": {
+      "slug": "w62-s4-03",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div]]\n> in div\n> [[/div]]\n> [[ul_]]\n> [[li]]l1[[/li]]\n> [[/ul]]",
+      "source_sha256": "e41855a739f67764271c1aebee50f48b9dd9e8228d65b0d708acf2bd4745e35a",
+      "live_html": "<blockquote>\n<div>\n<p>in div</p>\n</div>\n<ul>\n<li>l1</li>\n</ul>\n</blockquote>"
+    },
+    "i389-w62-s4-04-toplevel-div-unscored-ul-scored": {
+      "slug": "w62-s4-04",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "[[div]]\nin div\n[[/div]]\n[[ul_]]\n[[li]]l1[[/li]]\n[[/ul]]",
+      "source_sha256": "da43b474e93188e682d86a5df5d1900d1b99f4c8dfde8fee6e5908e365f964b2",
+      "live_html": "<div>\n<p>in div</p>\n</div>\n<ul>\n<li>l1</li>\n</ul>"
+    },
+    "i389-w62-s4-07-bq-div-scored-ol-scored": {
+      "slug": "w62-s4-07",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div_]]\n> in div\n> [[/div]]\n> [[ol_]]\n> [[li]]l1[[/li]]\n> [[/ol]]",
+      "source_sha256": "ce1d7ce8db72a8ebebed59ccc2ce3bc161022b5d0f3bc0be0469bf0f7d78f35a",
+      "live_html": "<blockquote>\n<div>in div</div>\n<ol>\n<li>l1</li>\n</ol>\n</blockquote>"
+    },
+    "ctrl-i389-w62-s4-05-bq-div-scored-ul-unscored": {
+      "slug": "w62-s4-05",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div_]]\n> in div\n> [[/div]]\n> [[ul]]\n> [[li]]l1[[/li]]\n> [[/ul]]",
+      "source_sha256": "847dc64fb756fd147314dc8f2b1943f5fc3fa41aad4c4680a99eaa4a45660dc0",
+      "live_html": "<blockquote>\n<div>in div</div>\n<br />\n<ul>\n<li>l1</li>\n</ul>\n<br /></blockquote>"
+    },
+    "ctrl-i389-w62-s4-06-toplevel-div-scored-ul-unscored": {
+      "slug": "w62-s4-06",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "[[div_]]\nin div\n[[/div]]\n[[ul]]\n[[li]]l1[[/li]]\n[[/ul]]",
+      "source_sha256": "9d30a00c8940485b0e6b5bd1e5e3d98acf1d4f756803ef2aa0041ae68eadde15",
+      "live_html": "<div>in div</div>\n<br />\n<ul>\n<li>l1</li>\n</ul>\n<br />"
+    },
+    "ctrl-i389-w62-s4-08-bq-div-scored-blank-ul-scored": {
+      "slug": "w62-s4-08",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div_]]\n> in div\n> [[/div]]\n> \n> [[ul_]]\n> [[li]]l1[[/li]]\n> [[/ul]]",
+      "source_sha256": "8c362fdad2b686729fcb778e5af72e7052b359fbd250f5f92a593726eb2397c0",
+      "live_html": "<blockquote>\n<div>in div</div>\n<ul>\n<li>l1</li>\n</ul>\n</blockquote>"
+    },
+    "ctrl-i389-w62-s4-09-bq-div-scored-after-text": {
+      "slug": "w62-s4-09",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div_]]\n> in div\n> [[/div]]\n> after",
+      "source_sha256": "ad830dd4aa614d9977e6b194671bfb558926fcde548bd269c4ee6162b1b22a7c",
+      "live_html": "<blockquote>\n<div>in div</div>\n<br />\nafter</blockquote>"
+    },
+    "ctrl-i389-w62-s4-10-bq-div-scored-native-list": {
+      "slug": "w62-s4-10",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#389",
+      "source": "> [[div_]]\n> in div\n> [[/div]]\n> * item",
+      "source_sha256": "e4db7ed9fa6dd066ddfb5c775f0c7869a31128c410af18554a69ae3920aafc9e",
+      "live_html": "<blockquote>\n<div>in div</div>\n<ul>\n<li>item</li>\n</ul>\n</blockquote>"
+    }
+  }
+}

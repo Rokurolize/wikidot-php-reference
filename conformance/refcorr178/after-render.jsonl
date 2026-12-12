@@ -1,0 +1,10 @@
+{"id": "i389-w61-s3-min-05-bq-div-scored-ul-scored", "output": "<blockquote>\n<div>in div</div>\n<ul>\n<li>l1</li>\n</ul>\n</blockquote>"}
+{"id": "i389-w62-s4-02-toplevel-div-scored-ul-scored", "output": "<div>in div</div>\n<ul>\n<li>l1</li>\n</ul>"}
+{"id": "i389-w62-s4-03-bq-div-unscored-ul-scored", "output": "<blockquote>\n<div>\n<p>in div</p>\n</div>\n<ul>\n<li>l1</li>\n</ul>\n</blockquote>"}
+{"id": "i389-w62-s4-04-toplevel-div-unscored-ul-scored", "output": "<div>\n<p>in div</p>\n</div>\n<ul>\n<li>l1</li>\n</ul>"}
+{"id": "i389-w62-s4-07-bq-div-scored-ol-scored", "output": "<blockquote>\n<div>in div</div>\n<ol>\n<li>l1</li>\n</ol>\n</blockquote>"}
+{"id": "ctrl-i389-w62-s4-05-bq-div-scored-ul-unscored", "output": "<blockquote>\n<div>in div</div>\n<br />\n<ul>\n<li>l1</li>\n</ul>\n<br /></blockquote>"}
+{"id": "ctrl-i389-w62-s4-06-toplevel-div-scored-ul-unscored", "output": "<div>in div</div>\n<br />\n<ul>\n<li>l1</li>\n</ul>\n<br />"}
+{"id": "ctrl-i389-w62-s4-08-bq-div-scored-blank-ul-scored", "output": "<blockquote>\n<div>in div</div>\n<ul>\n<li>l1</li>\n</ul>\n</blockquote>"}
+{"id": "ctrl-i389-w62-s4-09-bq-div-scored-after-text", "output": "<blockquote>\n<div>in div</div>\n<br />\nafter</blockquote>"}
+{"id": "ctrl-i389-w62-s4-10-bq-div-scored-native-list", "output": "<blockquote>\n<div>in div</div>\n<ul>\n<li>item</li>\n</ul>\n</blockquote>"}
