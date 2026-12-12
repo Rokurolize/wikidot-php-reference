@@ -1,0 +1,18 @@
+{
+  "i539-span-ws-only-id": "<p>a <span id=\"u-x\"></span>b</p>",
+  "i539-scored-span-ws-only-id": "<p>a<span id=\"u-x\"></span>b</p>",
+  "i539-var-span-ws-only-id-multi-attr": "<p>c<span id=\"u-myid2\" role=\"note\" data-foo=\"bar\"></span>d</p>",
+  "i539-ctrl-span-ws-only-no-id": "<p>a b</p>",
+  "i540-nested-size-collapsible": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n</div>\n</div>",
+  "i540-nested-size-collapsible-both": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">nest</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">hnest</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">nested size body</span></p>\n</div>\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">hnest</a></span></div>\n</div>\n</div>",
+  "i540-var-triple-size-collapsible": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:150%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:150%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:150%;\">deep</span></p>\n</div>\n</div>\n</div>",
+  "i540-ctrl-single-size-collapsible": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n</div>\n</div>",
+  "i541-deflist-plain-span-colon-class": "<dl>\n<dt>c</dt>\n<dd>d : def2</dd>\n</dl>",
+  "i541-deflist-plain-span-colon-id": "<dl>\n<dt>c <span id=\"u-y\"></span></dt>\n<dd><span id=\"u-y\"></span> d : def2</dd>\n</dl>",
+  "i541-var-deflist-plain-span-lead-colon": "<dl>\n<dt>c</dt>\n<dd><span class=\"y\">bar</span> d : def2</dd>\n</dl>",
+  "i541-ctrl-deflist-scored-span-colon": "<dl>\n<dt>a <span class=\"x\">:</span> b</dt>\n<dd>def1</dd>\n</dl>",
+  "i553-heading-trail-space-empty-raw": "<h1 id=\"toc0\"><span>Head2 </span></h1>",
+  "i553-var-heading-notoc-trail-space-empty-raw": "<h1><span>Head2 </span></h1>",
+  "i553-var-heading-h2-multi-space-empty-raw": "<h2 id=\"toc0\"><span>Head2 </span></h2>",
+  "i553-ctrl-heading-plain-trail-space": "<h1 id=\"toc0\"><span>Head2</span></h1>"
+}

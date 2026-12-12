@@ -49,7 +49,7 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
      * 
      */
     
-    public $regex = '/(\xFF\d+\xFF)?(\n)?\[\[collapsible(\s.*?)?\]\](.*?)\[\[\/collapsible\]\](\xFF\d+\xFF)? */msi';
+    public $regex = '/((?:\xFF\d+\xFF)+)?(\n)?\[\[collapsible(\s.*?)?\]\](.*?)\[\[\/collapsible\]\]((?:\xFF\d+\xFF)+)? */msi';
 
     /**
      * 
@@ -82,25 +82,38 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
         $sid = null;
         $outerStart = '';
         $removedSuppressedEnd = false;
+        // REFCORR221 (#540): inspect trailing run of Size:start tokens in
+        // $matches[1]. When exactly one Size:start immediately precedes
+        // [[collapsible]], transfer font-size as before. When 2+ nested
+        // Size:start tokens wrap [[collapsible]], leave $sid = null so Stage 2
+        // libtidy applies live Wikidot's native outer-Size repair.
+        $leadSizeIds = array();
         if ($matches[1] !== ''
-            && preg_match('/^' . $q . '(\d+)' . $q . '$/', $matches[1], $sm)) {
-            $candidateSid = (int)$sm[1];
-            $st = isset($this->wiki->tokens[$candidateSid])
-                ? $this->wiki->tokens[$candidateSid] : null;
-            if ($st && $st[0] === 'Size' && isset($st[1]['type'])
-                && $st[1]['type'] === 'start') {
-                $sid = $candidateSid;
+            && preg_match_all('/' . $q . '(\d+)' . $q . '/', $matches[1], $smAll)) {
+            for ($li = count($smAll[1]) - 1; $li >= 0; $li--) {
+                $cid = (int)$smAll[1][$li];
+                $st = isset($this->wiki->tokens[$cid]) ? $this->wiki->tokens[$cid] : null;
+                if ($st && $st[0] === 'Size' && isset($st[1]['type']) && $st[1]['type'] === 'start') {
+                    $leadSizeIds[] = $cid;
+                } else {
+                    break;
+                }
             }
         }
+        if (count($leadSizeIds) === 1) {
+            $sid = $leadSizeIds[0];
+        }
         $trailingSizeEnd = '';
+        $trailingRest = '';
         $dropTrailingSizeEnd = false;
         if ($sid !== null && isset($matches[5]) && $matches[5] !== ''
-            && preg_match('/^' . $q . '(\d+)' . $q . '$/', $matches[5], $tm)) {
-            $trailTok = isset($this->wiki->tokens[(int)$tm[1]])
-                ? $this->wiki->tokens[(int)$tm[1]] : null;
+            && preg_match('/^(' . $q . '(\d+)' . $q . ')(.*)$/s', $matches[5], $tm)) {
+            $trailTok = isset($this->wiki->tokens[(int)$tm[2]])
+                ? $this->wiki->tokens[(int)$tm[2]] : null;
             if ($trailTok && $trailTok[0] === 'Size' && isset($trailTok[1]['type'])
                 && $trailTok[1]['type'] === 'end') {
-                $trailingSizeEnd = $matches[5];
+                $trailingSizeEnd = $tm[1];
+                $trailingRest = $tm[3];
             }
         }
         if ($sid !== null && trim($content) === '' && $trailingSizeEnd !== '') {
@@ -252,7 +265,7 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
             'args' => $attr, 'type' => 'end',
             'count' => $this->collapsibleCount, 'label_size' => $bottomLabelSize));
         $this->collapsibleCount++;
-        $trailing = (!$dropTrailingSizeEnd && isset($matches[5])) ? $matches[5] : '';
+        $trailing = $dropTrailingSizeEnd ? $trailingRest : (isset($matches[5]) ? $matches[5] : '');
         if ($removedSuppressedEnd) {
             $content = ltrim($content, "\n");
         }
