@@ -85,19 +85,26 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     // Stage-1 uppercase quirk: raw-case [[UL]]/[[OL]] enters <ul> unclosed.
                     $emitType = $isUpper ? 'ul' : $tag;
-                    // REFCORR226 (#573): uppercase scored [[UL_]]/[[OL_]] following a native
-                    // markdown list (* / #) absorbs the trailing separator newlines emitted by
-                    // List so inline formatting crosses without a spurious <br />.
-                    if ($isUpper && $scored
-                        && preg_match('/(' . $d . '(\d+)' . $d . ')([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $out . $chunk, $ulLead)
-                        && ($this->isTok($ulLead[2], $this->rule, 'bullet_list_end')
-                            || $this->isTok($ulLead[2], $this->rule, 'number_list_end'))) {
-                        $sepLen = strlen($ulLead[3]);
-                        if ($sepLen <= strlen($chunk)) {
-                            $chunk = substr($chunk, 0, strlen($chunk) - $sepLen);
-                        } else {
-                            $out = substr($out, 0, strlen($out) - ($sepLen - strlen($chunk)));
-                            $chunk = '';
+                    // REFCORR226 (#573) + REFCORR229 (#590, #592): uppercase scored [[UL_]]/[[OL_]]
+                    // following a native markdown list (* / #), Bibliography:end, or pipe row (||)
+                    // absorbs the trailing separator newlines so inline formatting crosses cleanly.
+                    if ($isUpper && $scored) {
+                        $ulSepLen = 0;
+                        if (preg_match('/(' . $d . '(\d+)' . $d . ')([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $out . $chunk, $ulLead)
+                            && ($this->isTok($ulLead[2], $this->rule, 'bullet_list_end')
+                                || $this->isTok($ulLead[2], $this->rule, 'number_list_end')
+                                || $this->isTok($ulLead[2], 'Bibliography', 'end'))) {
+                            $ulSepLen = strlen($ulLead[3]);
+                        } elseif (preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $out . $chunk, $ulPipeLead)) {
+                            $ulSepLen = strlen($ulPipeLead[1]);
+                        }
+                        if ($ulSepLen > 0) {
+                            if ($ulSepLen <= strlen($chunk)) {
+                                $chunk = substr($chunk, 0, strlen($chunk) - $ulSepLen);
+                            } else {
+                                $out = substr($out, 0, strlen($out) - ($ulSepLen - strlen($chunk)));
+                                $chunk = '';
+                            }
                         }
                     }
                     $out .= $chunk;
@@ -112,6 +119,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         'in_div' => ($this->openTokenDepth($out, 'Div') > 0),
                         'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0 || $this->isInsideOpenTableCell($out, substr($source, $pos))),
                         'in_footnote' => ($this->openTokenDepth($out, 'Footnoteitem') > 0),
+                        'pipe_lead' => ($scored && preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?[ \t]*\n(?:[ \t]*\n)*[ \t]*$/', $out) === 1),
                     );
                     // REFCORR161 (#322): scored [[ul_]]/[[ol_]] strips trailing horizontal
                     // whitespace before newline(s); unscored [[ul]]/[[ol]] keeps it as <br />.
@@ -575,11 +583,14 @@ class Text_Wiki_Internal_ExplicitListParser
                     $scoredTrailingFootnoteBlank = ($liScored && empty($stack[$liFrameIdx]['is_upper']) && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && !empty($stack[$liFrameIdx]['in_footnote'])
                         && $this->hasTrailingBlankLineAfterLiClose($source, $pos, true));
+                    $scoredPipeLeadBlank = ($liScored && empty($stack[$liFrameIdx]['is_upper']) && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
+                        && !empty($stack[$liFrameIdx]['pipe_lead']));
                     $scoredTrailingSpaceBlank = ($liScored && !$stack[$liFrameIdx]['in_span'] && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && ($this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos)
                             || $this->hasScoredTrailingProseAfterLiClose($source, $pos)
                             || $scoredTrailingPipeBlank
-                            || $scoredTrailingFootnoteBlank));
+                            || $scoredTrailingFootnoteBlank
+                            || $scoredPipeLeadBlank));
                     if ($liScored && !$stack[$liFrameIdx]['in_span'] && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
                         $stack[$liFrameIdx]['scored_li_had_blank'] = true;
                         $stack[0]['scored_li_had_blank'] = true;
@@ -1101,6 +1112,10 @@ class Text_Wiki_Internal_ExplicitListParser
             $leadSingleNl = ($sPos >= 2 && $source[$sPos - 1] === "\n" && $source[$sPos - 2] !== "\n");
             if ($scored && $sPos >= 2 && preg_match('/[ \t]*\n(?:[ \t]*\n)*$/', $beforeSpan, $leadNl)) {
                 $leadSepLen = strlen($leadNl[0]);
+            } elseif ($scored && $sPos >= 2 && preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?([ \t]*\n(?:[ \t]*\n)*[ \t]+)$/', $beforeSpan, $leadPipeNl)) {
+                // REFCORR229 (#590): indented scored [[ul_]]/[[ol_]] after a pipe row (||)
+                // absorbs the separator newline and leading indentation onto the pipe line.
+                $leadSepLen = strlen($leadPipeNl[1]);
             } elseif (!$scored && $leadSingleNl) {
                 $leadSepLen = 1;
             }
@@ -1111,7 +1126,8 @@ class Text_Wiki_Internal_ExplicitListParser
             if ($scored && empty($info['scored_li_had_blank'])
                 && preg_match('/(' . $d . '(\d+)' . $d . ')([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $beforeSpan, $nlLead)
                 && ($this->isTok($nlLead[2], $this->rule, 'bullet_list_end')
-                    || $this->isTok($nlLead[2], $this->rule, 'number_list_end'))) {
+                    || $this->isTok($nlLead[2], $this->rule, 'number_list_end')
+                    || $this->isTok($nlLead[2], 'Bibliography', 'end'))) {
                 $sepLen = strlen($nlLead[3]);
                 $source = substr($source, 0, $sPos - $sepLen) . substr($source, $sPos);
                 $delta = -$sepLen;
@@ -1197,7 +1213,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                 }
                 if ($prevLine !== '' && $prevLine !== '--' && ($scored || (!$prevLineHasPipe && !$prevLineIsDeflist))
-                    && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && !$insideCell
+                    && (substr($prevLine, -1) !== $delim || $prevLineEndsInline) && (!$insideCell || ($scored && $prevLineHasPipe))
                     && !$prevLineEndsTableClose
                     // REFCORR173 (#370): scored [[ul_]]/[[ol_]] inside a blockquote still
                     // joins a preceding prose line with explicit_raw_nl (no <br />), and
@@ -1225,10 +1241,11 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
                             }
-                            // REFCORR226 (#579): pipe-table line (||) immediately before a
-                            // scored [[ul_]]/[[ol_]] drops the separator newline without
-                            // explicit_raw_nl so inline formatting can cross from || into [[ul_]].
-                            if ($prevLineHasPipe && empty($info['scored_li_had_blank'])) {
+                            // REFCORR226 (#579) + REFCORR229 (#593): pipe-table line (||) or prose
+                            // inside [[footnote]] immediately before a scored [[ul_]]/[[ol_]] drops
+                            // the separator newline without explicit_raw_nl so inline formatting can cross.
+                            $inFootnote = ($this->openTokenDepth($beforeSpan, 'Footnoteitem') > 0);
+                            if (($prevLineHasPipe || $inFootnote) && empty($info['scored_li_had_blank'])) {
                                 $source = substr($source, 0, $prevEnd) . substr($source, $sPos);
                                 $delta = -$leadSepLen;
                                 $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
@@ -1282,7 +1299,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         $brTok = $wsBofFollowedByTable
                             ? $this->wiki->addToken('Newline', array())
                             : $this->addListTok('explicit_br_no_nl', $brOpts);
-                        $sep = ($bareAtBoundary || $this->openTokenDepth($beforeSpan, 'Anchor') > 0) ? '' : "\n\n";
+                        $sep = ($bareAtBoundary || $this->openTokenDepth($beforeSpan, 'Anchor') > 0 || $this->openTokenDepth($beforeSpan, 'Footnoteitem') > 0) ? '' : "\n\n";
                         $replaceFrom = $wsOnlyAtBof ? (($ls === false) ? 0 : ($ls + 1)) : ($sPos - 1);
                         $source = substr($source, 0, $replaceFrom) . $brTok . $sep . substr($source, $sPos);
                         $delta = strlen($brTok) + strlen($sep) - ($sPos - $replaceFrom);
@@ -1338,7 +1355,8 @@ class Text_Wiki_Internal_ExplicitListParser
             // bullet_list_start/number_list_start so inline formatting can cross.
             if ($scored && preg_match('/^([ \t]*\n(?:[ \t]*\n)*[ \t]*)(' . $d . '(\d+)' . $d . ')/', $rest, $nlNext)
                 && ($this->isTok($nlNext[3], $this->rule, 'bullet_list_start')
-                    || $this->isTok($nlNext[3], $this->rule, 'number_list_start'))) {
+                    || $this->isTok($nlNext[3], $this->rule, 'number_list_start')
+                    || $this->isTok($nlNext[3], 'Bibliography', 'start'))) {
                 $source = substr($source, 0, $afterEnd) . substr($rest, strlen($nlNext[1]));
                 continue;
             }
@@ -1423,7 +1441,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$singleNlNextTok]) === 'start')));
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n"
                 && isset($rest[1]) && ($rest[1] !== $delim || $singleNlInlineTok)
-                && !$this->isMatchedTableadvCloser(substr($rest, 1), $beforeSpan)) {
+                && (!empty($info['scored_pipe_lead']) || !$this->isMatchedTableadvCloser(substr($rest, 1), $beforeSpan))) {
                 if (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                 } elseif ($scoredLeadNoLiRoot || !empty($chainEndKeys)) {
