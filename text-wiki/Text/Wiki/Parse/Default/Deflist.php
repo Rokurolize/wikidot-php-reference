@@ -80,6 +80,25 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
     
     function process($matches)
     {
+        // REFCORR193 (#432): when a scored explicit list ([[ul_]]/[[ol_]]) glued a
+        // preceding `: ` line onto its opener, leave the line literal instead of
+        // swallowing the list into <dd>.
+        $delim = $this->wiki->delim;
+        $d = preg_quote($delim, '/');
+        if (strpos($matches[1], $delim) !== false
+            && preg_match_all('/' . $d . '(\d+)' . $d . $d . '(\d+)' . $d . '/', $matches[1], $tm, PREG_SET_ORDER)) {
+            foreach ($tm as $pair) {
+                $t1 = isset($this->wiki->tokens[(int)$pair[1]]) ? $this->wiki->tokens[(int)$pair[1]] : null;
+                $t2 = isset($this->wiki->tokens[(int)$pair[2]]) ? $this->wiki->tokens[(int)$pair[2]] : null;
+                if ($t1 !== null && $t1[0] === 'List'
+                    && isset($t1[1]['type']) && $t1[1]['type'] === 'explicit_raw_nl'
+                    && $t2 !== null && $t2[0] === 'List'
+                    && isset($t2[1]['type']) && $t2[1]['type'] === 'explicit_list_start') {
+                    return $matches[0];
+                }
+            }
+        }
+
         // create an array called $list that contains a new set of
         // matches for the various definition-list elements.
         $list = array();
