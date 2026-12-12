@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "round": "REFCORR207",
+    "wave": "Wave 84 Slot 3",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account C",
+    "base_commit": "ccde3f8a4d2d72b28c2a913b61b45e56d9d0fba0",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#480"
+    ],
+    "capture_route": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule saved source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc207-480-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-01",
+      "source": "----\n[[a_ href=\"#y\"]]y[[/a]]\n[[/div]]",
+      "source_sha256": "5500aa92730fd45c54ea9944b2f5d4ea44f8f697a11be143c52df5f022f50b70",
+      "expected_html": "<hr />\n<a href=\"#y\">y</a>[[/div]]",
+      "expected_html_sha256": "347b492051b348b3d02f9ff2fe3edcabe0fd13656bf429b495e1500bad0089f5"
+    },
+    "rc207-480-var-plain-tail": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-02",
+      "source": "----\n[[a_ href=\"#y\"]]y[[/a]]\nTail",
+      "source_sha256": "8abed9b282adcf7644f36d369ed421e0a0caf5c2d63f3e5bf37fdda458c45449",
+      "expected_html": "<hr />\n<a href=\"#y\">y</a>Tail",
+      "expected_html_sha256": "c7b3ce6866f818f1ad50b36f009200c9c8a5658c8a64e2836407cd67aadeac9f"
+    },
+    "rc207-480-var-non-eof": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-05",
+      "source": "----\n[[a_ href=\"#y\"]]y[[/a]]\nTail\n\nAfter",
+      "source_sha256": "535673120e7d139d81b8af697a3a2cd815c69b0d28b34ca7eb90deb418fb7eba",
+      "expected_html": "<hr />\n<a href=\"#y\">y</a>Tail\n<p>After</p>",
+      "expected_html_sha256": "427294eff653e6234deb900a15c887c36e9d45ceb31a358730d2080fe93e1132"
+    },
+    "rc207-480-var-same-line-tail": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-06",
+      "source": "----\n[[a_ href=\"#y\"]]y[[/a]]Tail",
+      "source_sha256": "b69b288352a8c6e6fa17e3db5fcb5db1da47896fdfde9f374d206ed50cd7c077",
+      "expected_html": "<hr />\n<a href=\"#y\">y</a>Tail",
+      "expected_html_sha256": "c7b3ce6866f818f1ad50b36f009200c9c8a5658c8a64e2836407cd67aadeac9f"
+    },
+    "rc207-480-var-clearfloat": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-07",
+      "source": "~~~~\n[[a_ href=\"#y\"]]y[[/a]]\nTail",
+      "source_sha256": "261912ac23250fa72de4a8b7e53e85d18dcdec931d1cc4933ae6388380b5d571",
+      "expected_html": "<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"#y\">y</a>Tail",
+      "expected_html_sha256": "ba457d170368452d6b95c62cfa3850b2e39e971e074ea8c7cbf97ec7ada35c49"
+    },
+    "rc207-480-ctrl-bof-tail": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-03",
+      "source": "[[a_ href=\"#y\"]]y[[/a]]\nTail",
+      "source_sha256": "edda70563e12986e8f95fed9d1d4f7206f7dc1412f07cf5c19ead073c1ec321f",
+      "expected_html": "<p><a href=\"#y\">y</a>Tail</p>",
+      "expected_html_sha256": "0841b115d3794e733f2f395648ce1e5bf818292d670e1bfcb84e5ec02d133dae"
+    },
+    "rc207-480-ctrl-bof-divclose": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-04",
+      "source": "[[a_ href=\"#y\"]]y[[/a]]\n[[/div]]",
+      "source_sha256": "3053b0351ed475c5d4afa2acd6b5de8c1e6016c2720a27da6e752483c4004972",
+      "expected_html": "<p><a href=\"#y\">y</a>[[/div]]</p>",
+      "expected_html_sha256": "ad7ecc562eff8a552f1c0fe0d4cf3aa90b98256de4fe62c66740b4b2fff2fe62"
+    },
+    "rc207-480-ctrl-after-para": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-09",
+      "source": "Before\n\n[[a_ href=\"#y\"]]y[[/a]]\nTail",
+      "source_sha256": "b73cb06808697603acec56b583de9b6e3747a7cea42698787f07d4c2b4b3870a",
+      "expected_html": "<p>Before<a href=\"#y\">y</a>Tail</p>",
+      "expected_html_sha256": "6f2106c9be35f5c8859863990f13047eddd3a3a9137dc38d4e60efd86fe2a360"
+    },
+    "rc207-480-ctrl-unscored": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#480",
+      "slug": "w84-s3-10",
+      "source": "----\n[[a href=\"#y\"]]y[[/a]]\n[[/div]]",
+      "source_sha256": "b20dabf2bdbfa45401c320855e3c314d7fa810f0e7c192df759c2744b762f239",
+      "expected_html": "<hr />\n<p><a href=\"#y\">y</a><br />\n[[/div]]</p>",
+      "expected_html_sha256": "98e8a95f4283e0be1c10fe3708112d6443cbffa34f3ff299bf7a26190fa03383"
+    }
+  }
+}
