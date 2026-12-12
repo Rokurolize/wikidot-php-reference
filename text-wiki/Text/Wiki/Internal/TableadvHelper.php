@@ -237,9 +237,10 @@ class Text_Wiki_Internal_TableadvHelper
     }
 
     /**
-     * REFCORR199 (#460) + REFCORR202 (#471): returns true when trailing table
-     * gap consists solely of optional Div/Span/Anchor end tokens and one or
-     * more [[/cell]]/[[/hcell]] + [[/row]] closer runs.
+     * REFCORR199 (#460) + REFCORR202 (#471) + REFCORR205 (#479): returns true
+     * when trailing table gap consists solely of optional block/inline
+     * container end tokens (Div/Span/Anchor/Collapsible/Divalign/Tabview) and
+     * one or more [[/cell]]/[[/hcell]] + [[/row]] closer runs.
      *
      * @param string    $gap
      * @param Text_Wiki $wiki
@@ -255,9 +256,12 @@ class Text_Wiki_Internal_TableadvHelper
                 function ($m) use ($wiki, &$hasInvalidToken) {
                     $tid = (int)$m[1];
                     $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
-                    if ($tok !== null
-                        && in_array($tok[0], array('Div', 'Span', 'Anchor'), true)
-                        && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
+                    if ($tok !== null && isset($tok[1]['type'])
+                        && ((in_array($tok[0], array('Div', 'Span', 'Anchor', 'Collapsible', 'Divalign'), true)
+                                && $tok[1]['type'] === 'end')
+                            || ($tok[0] === 'Tabview'
+                                && ($tok[1]['type'] === 'end' || $tok[1]['type'] === 'tabEnd')))
+                    ) {
                         return '';
                     }
                     $hasInvalidToken = true;
@@ -269,7 +273,10 @@ class Text_Wiki_Internal_TableadvHelper
                 return false;
             }
         }
-        return preg_match('~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+\[\[/row\]\]\s*)+\z~i', $stripped) === 1;
+        return preg_match(
+            '~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+(?:\[\[(?:cell|hcell)(?:\s[^\]]*)?\]\](?:(?!\[\[(?:row|table)\b).)*?\[\[/(?:cell|hcell)\]\]\s*)*\[\[/row\]\]\s*)+\z~si',
+            $stripped
+        ) === 1;
     }
 
     /**

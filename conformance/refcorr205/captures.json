@@ -1,0 +1,186 @@
+{
+  "provenance": {
+    "round": "REFCORR205",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "issues": [
+      "#477",
+      "#479"
+    ],
+    "base_commit": "ccde3f8a4d2d72b28c2a913b61b45e56d9d0fba0",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% after Page.create_or_edit + saved page.source.wiki_text verification",
+    "saved_source_matches": true,
+    "case_count": 14,
+    "live_matched_count": 14
+  },
+  "cases": {
+    "rc205-01": {
+      "slug": "w84-s1-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-01",
+      "issue": "#477",
+      "kind": "witness",
+      "source": "[[size 130%]]Start\n[[=]]\nMiddle[[/size]]\n[[/=]]",
+      "source_sha256": "9b935445fe4301fbedcb0b59c34fcf9c409b7e5dcec257ab2d86ba6578190362",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:130%;\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>",
+      "normalized_live_html": "<p><span style=\"font-size:130%;\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>",
+      "exact_match": true
+    },
+    "rc205-02": {
+      "slug": "w84-s1-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-02",
+      "issue": "#477",
+      "kind": "variation",
+      "source": "[[size 130%]]Start\n[[=]]\nMiddle\n[[/=]]\nEnd[[/size]]",
+      "source_sha256": "3ea351d57ebd560b9f14e69156812eebee4b1637af1c921946a77365dad558e2",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:130%;\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>\n<span style=\"font-size:130%;\"><br />\nEnd</span>",
+      "normalized_live_html": "<p><span style=\"font-size:130%;\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>\n<span style=\"font-size:130%;\"><br />\nEnd</span>",
+      "exact_match": true
+    },
+    "rc205-03": {
+      "slug": "w84-s1-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-03",
+      "issue": "#477",
+      "kind": "variation",
+      "source": "[[span style=\"color:red\"]]Start\n[[=]]\nMiddle[[/span]]\n[[/=]]",
+      "source_sha256": "f6b18e09a0ac825fc17063a5e9b27caf2f0c23f00ecc1f8b1b6d389463bb8071",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"color:red\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"color:red\"><br />\n<br /></span>\n<p><span style=\"color:red\">Middle</span></p>\n</div>",
+      "normalized_live_html": "<p><span style=\"color:red\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"color:red\"><br />\n<br /></span>\n<p><span style=\"color:red\">Middle</span></p>\n</div>",
+      "exact_match": true
+    },
+    "rc205-04": {
+      "slug": "w84-s1-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-04",
+      "issue": "#477",
+      "kind": "variation",
+      "source": "[[size 120%]]Line 1\nLine 2\n[[=]]\nCentered[[/size]]\n[[/=]]",
+      "source_sha256": "fbf5218cddf0fe9be31441e090fae1fe8c7bcd746c4754ae73895a2572c669f9",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\">Line 1<br />\nLine 2<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">Centered</span></p>\n</div>",
+      "normalized_live_html": "<p><span style=\"font-size:120%;\">Line 1<br />\nLine 2<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">Centered</span></p>\n</div>",
+      "exact_match": true
+    },
+    "rc205-05": {
+      "slug": "w84-s1-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-05",
+      "issue": "#477",
+      "kind": "control",
+      "source": "[[>]]\nRight\n[[/>]]\n[[size 110%]]Start\n[[=]]\nCenter\n[[/=]]\nEnd[[/size]]",
+      "source_sha256": "2024b70d7b1652ba4d1d6c276e57eaf173b294145c0afd756631f76077a502e5",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: right;\">\n<p>Right</p>\n</div>\n<br />\n<span style=\"font-size:110%;\">Start<br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:110%;\"><br />\n<br /></span>\n<p><span style=\"font-size:110%;\">Center</span></p>\n</div>\n<span style=\"font-size:110%;\"><br />\nEnd</span>",
+      "normalized_live_html": "<div style=\"text-align: right;\">\n<p>Right</p>\n</div>\n<br />\n<span style=\"font-size:110%;\">Start<br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:110%;\"><br />\n<br /></span>\n<p><span style=\"font-size:110%;\">Center</span></p>\n</div>\n<span style=\"font-size:110%;\"><br />\nEnd</span>",
+      "exact_match": true
+    },
+    "rc205-06": {
+      "slug": "w84-s1-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-06",
+      "issue": "#477",
+      "kind": "variation",
+      "source": "[[size 130%]]\n[[=]]\nMiddle[[/size]]\n[[/=]]",
+      "source_sha256": "69b9c1d45a745a12a708945e700ae3baedee3b835bf9ca68bb6e9cfe3c7b1a18",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:130%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>",
+      "normalized_live_html": "<p><span style=\"font-size:130%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>",
+      "exact_match": true
+    },
+    "rc205-07": {
+      "slug": "w84-s1-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-07",
+      "issue": "#477",
+      "kind": "control",
+      "source": "[[div]]\n[[size 130%]]Start\n[[=]]\nMiddle[[/size]]\n[[/=]]\n[[/div]]",
+      "source_sha256": "c1df859440e85f4661727263d7ba83a7c408dcf6ae5add71736ee42b797bdc15",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><span style=\"font-size:130%;\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>\n</div>",
+      "normalized_live_html": "<div>\n<p><span style=\"font-size:130%;\">Start<br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:130%;\"><br />\n<br /></span>\n<p><span style=\"font-size:130%;\">Middle</span></p>\n</div>\n</div>",
+      "exact_match": true
+    },
+    "rc205-08": {
+      "slug": "w84-s1-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-08",
+      "issue": "#479",
+      "kind": "witness",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[collapsible show=\"+ C\" hide=\"- C\"]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/collapsible]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "3de95d0c19626e91015c68561bc1e3db6ba195d8c658b77302e0e4a0edc0643f",
+      "saved_source_matches": true,
+      "live_html": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;C</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;C</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "normalized_live_html": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;C</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;C</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "exact_match": true
+    },
+    "rc205-09": {
+      "slug": "w84-s1-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-09",
+      "issue": "#479",
+      "kind": "variation",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[collapsible show=\"+ Outer\" hide=\"- Outer\"]]\n[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]deep[[/cell]]\n[[/row]]\n[[/collapsible]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "6a1f4315dbb7e566a8f4d2602cd3d9e064abd42efa7f0c92d7b725c34629f4ca",
+      "saved_source_matches": true,
+      "live_html": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;Outer</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;Outer</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell]]deep</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "normalized_live_html": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;Outer</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;Outer</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell]]deep</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "exact_match": true
+    },
+    "rc205-10": {
+      "slug": "w84-s1-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-10",
+      "issue": "#479",
+      "kind": "variation",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[tabview]]\n[[tab T1]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/tab]]\n[[/tabview]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "becce5a83abfa9b537ba74501079aee4e0fdfe6a5172afcb0c1cc58b86846b5c",
+      "saved_source_matches": true,
+      "live_html": "<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewc6a02089383b2e883f70dd8c161bb1dd = new YAHOO.widget.TabView('wiki-tabview-c6a02089383b2e883f70dd8c161bb1dd');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-c6a02089383b2e883f70dd8c161bb1dd\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "normalized_live_html": "<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "exact_match": false
+    },
+    "rc205-11": {
+      "slug": "w84-s1-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-11",
+      "issue": "#479",
+      "kind": "variation",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[=]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/=]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "80ea45bf105b60b13809ae53a8c0e21673b0292a055d6fc23411d51b021ba83e",
+      "saved_source_matches": true,
+      "live_html": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div style=\"text-align: center;\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</td>\n</tr>\n</table>",
+      "normalized_live_html": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div style=\"text-align: center;\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</td>\n</tr>\n</table>",
+      "exact_match": true
+    },
+    "rc205-12": {
+      "slug": "w84-s1-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-12",
+      "issue": "#479",
+      "kind": "variation",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n[[collapsible show=\"+ H\" hide=\"- H\"]]\n[[table]]\n[[row]]\n[[hcell]]hdr[[/hcell]]\n[[/row]]\n[[/collapsible]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "7d33149d1afa9311f41155608fbe593928b959452b811699dbf8a20cdce39d6f",
+      "saved_source_matches": true,
+      "live_html": "<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;H</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;H</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]hdr</p>\n</div>\n</div>\n</div>\n</th>\n</tr>\n</table>",
+      "normalized_live_html": "<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;H</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;H</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]hdr</p>\n</div>\n</div>\n</div>\n</th>\n</tr>\n</table>",
+      "exact_match": true
+    },
+    "rc205-13": {
+      "slug": "w84-s1-13",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-13",
+      "issue": "#479",
+      "kind": "variation",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[collapsible show=\"+ S\" hide=\"- S\"]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/collapsible]]\n[[/cell]]\n[[cell]]b[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "18a6d132e49e712019dc7a8b561a5b41cdcdb1e368a033654c34ee348a61d212",
+      "saved_source_matches": true,
+      "live_html": "<br />\n[[/cell]]<br />\n[[cell]]b[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;S</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "normalized_live_html": "<br />\n[[/cell]]<br />\n[[cell]]b[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;S</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a</p>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "exact_match": true
+    },
+    "rc205-14": {
+      "slug": "w84-s1-14",
+      "url": "http://sandbox-for-codex.wikidot.com/w84-s1-14",
+      "issue": "#479",
+      "kind": "control",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[collapsible show=\"+ OK\" hide=\"- OK\"]]\n[[table]]\n[[row]]\n[[cell]]a[[/cell]]\n[[/row]]\n[[/table]]\n[[/collapsible]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "89cf1ec60392e39936ca23c5f5f890be50236e5ea099ff2289ee29f9f88345a6",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;OK</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;OK</a></div>\n<div class=\"collapsible-block-content\">\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "normalized_live_html": "<table>\n<tr>\n<td>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;OK</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;OK</a></div>\n<div class=\"collapsible-block-content\">\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "exact_match": true
+    }
+  }
+}
