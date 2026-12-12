@@ -274,6 +274,25 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         return $depth > 0;
     }
 
+    /**
+     * REFCORR241 (#636): return true when an alignment block's body contains an
+     * unclosed alignment opener whose matching closer appears after $afterEnd
+     * (interleaved/crossed alignment closers such as [[=]]..[[>]]..[[/=]]..[[/>]]).
+     */
+    private function _hasInterleavedDivalign($body, $src, $afterEnd) {
+        if (!preg_match_all('/(?:^|\n)\[\[(=|<|>|==)\]\]\n/', $body, $om)) {
+            return false;
+        }
+        $tail = substr($src, $afterEnd);
+        foreach ($om[1] as $marker) {
+            $close = '[[/' . $marker . ']]';
+            if (strpos($body, $close) === false && strpos($tail, $close) !== false) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private function _scanDivalign($src) {
         $n = strlen($src);
         $out = '';
@@ -306,11 +325,13 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                     $nextMarker = $nextM[1];
                     $nextSegmentedCenter = ($nextMarker === '=' && ($m[1][1] === '=' || !$inSize));
                     $endMode = $nextSegmentedCenter ? 'empty_p' : 'size_atom';
-                } elseif ($this->_inEnclosingDivalign($src, $cand)) {
+                } elseif ($this->_inEnclosingDivalign($src, $cand)
+                    || $this->_hasInterleavedDivalign($m[1][2], $src, $afterEnd)) {
                     // REFCORR237 (#622): a nested alignment block inside an open
                     // [[span]]/[[size]] followed by tail text before the outer
                     // alignment closer needs <p>...</p> around Divalign:end + tail
                     // so Stage 2 Tidy preserves the trailing <br /><br /> before </div>.
+                    // REFCORR241 (#636): same when alignment closers are interleaved.
                     $endMode = 'size_atom';
                 }
             }

@@ -1,0 +1,159 @@
+{
+  "round": "refcorr241",
+  "provenance": {
+    "account": "B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "slug_prefix": "w102-rc241-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "round": "REFCORR241",
+    "base_commit": "f6d3a5e4f242a89662ea755d2170881004f15319"
+  },
+  "summary": {
+    "total": 14,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "rc241-01": {
+      "slug": "w102-rc241-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-01",
+      "source": "[[span]]\n[[=]]\n[[>]]\nA\n[[/=]]\nB\n[[/>]]\n[[/span]]",
+      "source_sha256": "61f7f62d0d03d7d614e80a74df02b28794b8b509701634badda2c6fd12cbe385",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>A</span></p>\n</div>\n<span><br />\nB<br />\n<br /></span></div>\n<span><br /></span>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>A</span></p>\n</div>\n<span><br />\nB<br />\n<br /></span></div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc241-02": {
+      "slug": "w102-rc241-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-02",
+      "source": "[[size 120%]]\n[[=]]\n[[>]]\nA\n[[/=]]\nB\n[[/>]]\n[[/size]]",
+      "source_sha256": "c8d72d20cc21b06912eaa40d80445a49f1d55ee038162e99a5efb7a309129137",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<div style=\"text-align: right;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">A</span></p>\n</div>\n<span style=\"font-size:120%;\"><br />\nB<br />\n<br /></span></div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true,
+      "local_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<div style=\"text-align: right;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">A</span></p>\n</div>\n<span style=\"font-size:120%;\"><br />\nB<br />\n<br /></span></div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "matches_local": true
+    },
+    "rc241-03": {
+      "slug": "w102-rc241-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-03",
+      "source": "[[span]]\n[[<]]\n[[==]]\nA\n[[/<]]\nB\n[[/==]]\n[[/span]]",
+      "source_sha256": "b3be20d469848e3ffd2f9b73422e04aa3ab3d11f73e57f10946d9b969b78c78f",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<div style=\"text-align: justify;\"><span><br />\n<br /></span>\n<p><span>A</span></p>\n</div>\n<span><br />\nB<br />\n<br /></span></div>\n<span><br /></span>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<div style=\"text-align: justify;\"><span><br />\n<br /></span>\n<p><span>A</span></p>\n</div>\n<span><br />\nB<br />\n<br /></span></div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc241-04": {
+      "slug": "w102-rc241-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-04",
+      "source": "[[span]]\n[[# n10a]]\n[[=]]\n**cross\n[[# n10b]]\n[[>]]\ninner** //overlap\n[[/=]]\nmid//\n[[/>]]\n[[/span]]",
+      "source_sha256": "787ec20951c23a97f90ad1180e2261e434bc870e8cca1845396599362d71ee72",
+      "live_html": "<p><span><br />\n<a name=\"n10a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>**cross<br />\n<a name=\"n10b\"></a><br /></span></p>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>inner** //overlap</span></p>\n</div>\n<span><br />\nmid//<br />\n<br /></span></div>\n<span><br /></span>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br />\n<a name=\"n10a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>**cross<br />\n<a name=\"n10b\"></a><br /></span></p>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>inner** //overlap</span></p>\n</div>\n<span><br />\nmid//<br />\n<br /></span></div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc241-05": {
+      "slug": "w102-rc241-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-05",
+      "source": "[[=]]\n[[>]]\nA\n[[/=]]\nB\n[[/>]]",
+      "source_sha256": "3a8f2134c78ab2d4064383310c206057379715e7170610ee79833dec2c42f0f1",
+      "live_html": "<div style=\"text-align: center;\">\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n<br />\nB</div>",
+      "saved_source_matches": true,
+      "local_html": "<div style=\"text-align: center;\">\n<div style=\"text-align: right;\">\n<p>A</p>\n</div>\n<br />\nB</div>",
+      "matches_local": true
+    },
+    "rc241-06": {
+      "slug": "w102-rc241-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-06",
+      "source": "[[span]]\n[[=]]\nX[[footnote]]f1[[/footnote]]\n[[/=]]\n[[/span]]\n[[span_]]\n[[footnoteblock]]\n[[/span]]",
+      "source_sha256": "6d44f977e65816714e56cc56f577d6b53dd54eb68200e1b2ce27cae4ac4b4c95",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X<sup class=\"footnoteref\"><a id=\"footnoteref-621479-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-621479-1')\">1</a></sup></span></p>\n</div>\n<span><br /></span><br />\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-621479-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-621479-1')\">1</a>. f1</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></span></p>\n</div>\n<span><br /></span><br />\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f1</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-07": {
+      "slug": "w102-rc241-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-07",
+      "source": "[[span]]\n[[=]]\nX[[footnote]]f1[[/footnote]]\n[[/=]]\n[[/span]]\n[[span]]\n[[footnoteblock]]\n[[/span]]",
+      "source_sha256": "67654775cedbf825770c1be269c1844681b97de283a9efad7a4d63d17b31a403",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X<sup class=\"footnoteref\"><a id=\"footnoteref-71913-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-71913-1')\">1</a></sup></span></p>\n</div>\n<span><br /></span><br />\n<span><br />\n<br /></span>\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-71913-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-71913-1')\">1</a>. f1</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></span></p>\n</div>\n<span><br /></span><br />\n<span><br />\n<br /></span>\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f1</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-08": {
+      "slug": "w102-rc241-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-08",
+      "source": "[[size 120%]]\n[[=]]\nX[[footnote]]f1[[/footnote]]\n[[/=]]\n[[/size]]\n[[span_]]\n[[footnoteblock]]\n[[/span]]",
+      "source_sha256": "64b797097671efde173fb714899a7695fa659c50e2b36add35b40d544769a1d6",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X<sup class=\"footnoteref\"><a id=\"footnoteref-721979-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-721979-1')\">1</a></sup></span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-721979-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-721979-1')\">1</a>. f1</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f1</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-09": {
+      "slug": "w102-rc241-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-09",
+      "source": "[[span]]\n[[<]]\nX[[footnote]]f1[[/footnote]]\n[[/<]]\n[[/span]]\n[[span_]]\n[[footnoteblock]]\n[[/span]]",
+      "source_sha256": "882fab7ab89747db7072d36dc426eb7864c8bb6aeb42f4ffaa59d8232a124fc7",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>X<sup class=\"footnoteref\"><a id=\"footnoteref-977598-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-977598-1')\">1</a></sup></span></p>\n</div>\n<span><br /></span><br />\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-977598-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-977598-1')\">1</a>. f1</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>X<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></span></p>\n</div>\n<span><br /></span><br />\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span>Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><span><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f1</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-10": {
+      "slug": "w102-rc241-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-10",
+      "source": "[[span class=\"x\" style=\"color:red\"]]\n[[=]]\n**[[footnote]]fn21a[[/footnote]]** //[[footnote]]fn21b[[/footnote]]// __[[footnote]]fn21c[[/footnote]]__\n[[/=]]\n[[/span]]\n[[span_ class=\"y\"]]\n[[footnoteblock]]\n[[/span]]",
+      "source_sha256": "97906532e31d15e75df61d4fcd82c3c0fba8e9e9b1e8b30b2e53311ff29218b3",
+      "live_html": "<p><span class=\"x\" style=\"color:red\"><br /></span></p>\n<div style=\"text-align: center;\"><span class=\"x\" style=\"color:red\"><br />\n<br /></span>\n<p><span class=\"x\" style=\"color:red\"><strong><sup class=\"footnoteref\"><a id=\"footnoteref-21752-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-21752-1')\">1</a></sup></strong> <em><sup class=\"footnoteref\"><a id=\"footnoteref-21752-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-21752-2')\">2</a></sup></em> <span style=\"text-decoration: underline;\"><sup class=\"footnoteref\"><a id=\"footnoteref-21752-3\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-21752-3')\">3</a></sup></span></span></p>\n</div>\n<br />\n<br />\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span class=\"y\">Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-21752-1\"><span class=\"y\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-21752-1')\">1</a>. fn21a</span></div>\n<div class=\"footnote-footer\" id=\"footnote-21752-2\"><span class=\"y\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-21752-2')\">2</a>. fn21b</span></div>\n<div class=\"footnote-footer\" id=\"footnote-21752-3\"><span class=\"y\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-21752-3')\">3</a>. fn21c</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span class=\"x\" style=\"color:red\"><br /></span></p>\n<div style=\"text-align: center;\"><span class=\"x\" style=\"color:red\"><br />\n<br /></span>\n<p><span class=\"x\" style=\"color:red\"><strong><sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></strong> <em><sup class=\"footnoteref\"><a id=\"footnoteref-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-2')\">2</a></sup></em> <span style=\"text-decoration: underline;\"><sup class=\"footnoteref\"><a id=\"footnoteref-3\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-3')\">3</a></sup></span></span></p>\n</div>\n<br />\n<br />\n<div class=\"footnotes-footer\">\n<div class=\"title\"><span class=\"y\">Footnotes</span></div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><span class=\"y\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn21a</span></div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><span class=\"y\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>. fn21b</span></div>\n<div class=\"footnote-footer\" id=\"footnote-3\"><span class=\"y\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-3')\">3</a>. fn21c</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-11": {
+      "slug": "w102-rc241-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-11",
+      "source": "[[span]]\n[[=]]\nX\n[[/=]]\n[[/span]]\n[[size 90%]]\n[[bibliography]]\n: k1 : Ref\n[[/bibliography]]\n[[/size]]",
+      "source_sha256": "0309d207b40d8f91de8cd434789bb64b48bf6f6462cb9c8ce628a0baec266cbd",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span><br />\n<span style=\"font-size:90%;\"><br />\n<br /></span>\n<div class=\"bibitems\">\n<div class=\"title\"><span style=\"font-size:90%;\">Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-335378-1\"><span style=\"font-size:90%;\">1. Ref</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span><br />\n<span style=\"font-size:90%;\"><br />\n<br /></span>\n<div class=\"bibitems\">\n<div class=\"title\"><span style=\"font-size:90%;\">Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-1\"><span style=\"font-size:90%;\">1. Ref</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-12": {
+      "slug": "w102-rc241-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-12",
+      "source": "[[span]]\n[[=]]\nX\n[[/=]]\n[[/span]]\n[[span]]\n[[bibliography]]\n: k1 : Ref\n[[/bibliography]]\n[[/span]]",
+      "source_sha256": "b91ef55fb5fc109353caa47516a77659ec9c05368322179cb01b73112ac3dfb2",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span><br />\n<span><br />\n<br /></span>\n<div class=\"bibitems\">\n<div class=\"title\"><span>Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-863831-1\"><span>1. Ref</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span><br />\n<span><br />\n<br /></span>\n<div class=\"bibitems\">\n<div class=\"title\"><span>Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-1\"><span>1. Ref</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-13": {
+      "slug": "w102-rc241-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-13",
+      "source": "[[span]]\n[[=]]\nX\n[[/=]]\n[[/span]]\n[[span_]]\n[[bibliography]]\n: k1 : Ref\n[[/bibliography]]\n[[/span]]",
+      "source_sha256": "2532cf80da366f0e54f3904c45a434dedad9c147cd3c21bcee5fcaddc80925d9",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span><br />\n<div class=\"bibitems\">\n<div class=\"title\"><span>Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-483953-1\"><span>1. Ref</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span><br />\n<div class=\"bibitems\">\n<div class=\"title\"><span>Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-1\"><span>1. Ref</span></div>\n</div>",
+      "matches_local": true
+    },
+    "rc241-14": {
+      "slug": "w102-rc241-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc241-14",
+      "source": "[[=]]\nX\n[[/=]]\n[[size 90%]]\n[[bibliography]]\n: k1 : Ref\n[[/bibliography]]\n[[/size]]",
+      "source_sha256": "bcca4eabc21b119b419d0737d3ef04a1824718b9c8b03a52e51d6817d0093960",
+      "live_html": "<div style=\"text-align: center;\">\n<p>X</p>\n</div>\n<br />\n<span style=\"font-size:90%;\"><br />\n<br /></span>\n<div class=\"bibitems\">\n<div class=\"title\"><span style=\"font-size:90%;\">Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-870028-1\"><span style=\"font-size:90%;\">1. Ref</span></div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div style=\"text-align: center;\">\n<p>X</p>\n</div>\n<br />\n<span style=\"font-size:90%;\"><br />\n<br /></span>\n<div class=\"bibitems\">\n<div class=\"title\"><span style=\"font-size:90%;\">Bibliography</span></div>\n<div class=\"bibitem\" id=\"bibitem-1\"><span style=\"font-size:90%;\">1. Ref</span></div>\n</div>",
+      "matches_local": true
+    }
+  }
+}

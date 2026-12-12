@@ -1,0 +1,7 @@
+# REFCORR241 — Issues #636, #637, #638 (`Divalign` / `Newline` / `Span` / `Size` / `Footnoteblock` / `Bibliography`)
+
+Live-verified on `https://sandbox-for-codex.wikidot.com` (Account B, `w102-rc241-01`..`w102-rc241-14`, `saved_source_matches=True`, 14/14 exact normalized match).
+
+- **#636 (`Divalign.php`):** When two alignment blocks inside an open `[[span]]`/`[[size]]` have interleaved/crossed closers (e.g., `[[=]]` -> `[[>]]` -> `A` -> `[[/=]]` -> `B` -> `[[/>]]`), detect the unclosed inner alignment opener whose closer appears after the outer closer and set `$endMode = 'size_atom'` so Stage 2 Tidy preserves the trailing `<br />\n<br />` after `B` before `</span></div>`.
+- **#637 (`Newline.php`):** Add `Footnoteblock` and `Footnoteitem` to `$blockStartRules` so `$looseScopeContentBreaks` does not treat footnote item text inside `[[span_]]`/`[[span]]`/`[[size]]` as an ordinary inline line after a preceding `Divalign:end`, and emit a paragraph break after the `<br />` between `Divalign:end`+`Span:end` and a following scored `[[span_]]` wrapping `[[footnoteblock]]` or `[[bibliography]]` so `Paragraph`'s `<p>` closes before the scored span instead of leaking `</p>` into the first `.footnote-footer`.
+- **#638 (`Newline.php`):** Add `Bibliography` and `Bibitem` to `$blockStartRules` and `$enclosingBlockRules` so a `[[size]]`/`[[span]]` wrapping `[[bibliography]]` after a `[[span]]`-wrapped alignment block does not emit a spurious trailing `<span...><br />\n<br /></span>` after `<div class="bibitems">...</div>`.
