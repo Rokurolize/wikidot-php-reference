@@ -1,0 +1,150 @@
+{
+  "provenance": {
+    "round": "REFCORR186",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A (new variations/controls w71-s2-417-v1..v2, w71-s2-417-c1..c2, w71-s2-418-v1..v4, w71-s2-418-c1..c2 via AMC list/ListPagesModule %%content%% + saved-source verification, plus Wave 70 Slot 3 witnesses w70-s3-min-01..05)",
+    "saved_source_matches": true,
+    "issues": [
+      "#417",
+      "#418"
+    ]
+  },
+  "cases": {
+    "i417-min-01-row-scored-cell": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w70-s3-min-01",
+      "source": "[[table]]\n[[row]]\n[[hcell]]H[[/hcell]]\n[[/row]]\n[[row_]]\n[[cell_]]C[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "43ae9de7658c502da52c4ea1554bf6f032a578757c6fbbb3f5f1b24c43b45cb7",
+      "live_html": "[[row_]]<br />\n[[cell_]]C[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>H</th>\n</tr>\n</table>",
+      "live_html_sha256": "d69dc6a7418a14f2bc46c68e348d6d9939d5238cfbc208e8985ef0eee9d0fbe2"
+    },
+    "i417-min-02-row-scored-hcell": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w70-s3-min-02",
+      "source": "[[table]]\n[[row]]\n[[cell]]A[[/cell]]\n[[/row]]\n[[row_]]\n[[hcell_]]B[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "53d23540f164ed6e5adedf0a95bc804816b4d1db67b8abd060e89b7963bfd0fb",
+      "live_html": "[[row_]]<br />\n[[hcell_]]B[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "live_html_sha256": "89241f2339893e32f7e55a055b881fccd057441b0af6b84abdf0fcd9a383355e"
+    },
+    "i417-min-03-row-scored-cell-attrs-mismatched": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w70-s3-min-03",
+      "source": "[[table]]\n[[row]]\n[[cell]]A[[/cell]]\n[[/row]]\n[[row_]]\n[[cell_ style=\"color:red\"]]Scored[[/cell]]\n[[cell]]Mismatched[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "b55022af87db6c3d0592cee3dc9884035e5bb2bfa2f56aa4e957f76f3a904410",
+      "live_html": "[[row_]]<br />\n[[cell_ style=&quot;color:red&quot;]]Scored[[/cell]]<br />\n[[cell]]Mismatched[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "live_html_sha256": "ae123f535f7c24ae80b76f490dc52650fe800fb1682a11ead9ef5aacbd1c233a"
+    },
+    "i417-var-01-two-trailing-scored-rows": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-417-v1",
+      "source": "[[table]]\n[[row]]\n[[cell]]A[[/cell]]\n[[/row]]\n[[row_]]\n[[cell_]]B[[/cell]]\n[[/row]]\n[[row_]]\n[[hcell_]]C[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "7bbf08c6952a7e21e47b81aeb73165b4dd82442344d84492aa0ad5c59ecab21f",
+      "live_html": "[[row_]]<br />\n[[cell_]]B[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[hcell_]]C[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "live_html_sha256": "52a4d044505a48a9ca9736eee2e0e646cdc6ad52051424aae4bfc968d529f104"
+    },
+    "i417-var-02-trailing-scored-row-plain-cell-closer": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-417-v2",
+      "source": "[[table]]\n[[row]]\n[[cell]]A[[/cell]]\n[[/row]]\n[[row_ class=\"r2\"]]\nplain[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "5b7932c9febc23e606990d92b1835f6bed76c7c1f7ce187896d66aeb0658c810",
+      "live_html": "[[row_ class=&quot;r2&quot;]]<br />\nplain[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "live_html_sha256": "f2df4c474429d83085817d4db72f2fdb4e88d83678e647dbdbea02981a6cc1e1"
+    },
+    "ctrl-i417-trailing-scored-row-unclosed-scored-cell": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-417-c1",
+      "source": "[[table]]\n[[row]]\n[[cell]]A[[/cell]]\n[[/row]]\n[[row_]]\n[[cell_]]C\n[[/row]]\n[[/table]]",
+      "source_sha256": "192e6164fdb567a33cf9dbed983290bfea0ec80daa92183c27c8aa88ab5d232e",
+      "live_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]A[[/cell]]<br />\n[[/row]]<br />\n[[row_]]<br />\n[[cell_]]C<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "78e7fdb303c7edc1bcf343946a8a51bea66ea6614787a4855304687330422150"
+    },
+    "ctrl-i417-only-scored-row-with-scored-cell": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#417",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-417-c2",
+      "source": "[[table]]\n[[row_]]\n[[cell_]]C[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "03b267797fc69e46a324d7764ba861ea177bf51fa63016e9179ada6fbc29e55c",
+      "live_html": "<p>[[table]]<br />\n[[row_]]<br />\n[[cell_]]C[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "331b8c588cdcf46e2056ad5db84d810b70a9984667ce509e5f73c094cae7b69a"
+    },
+    "i418-min-01-footnote-unwrapped-pipe-table": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w70-s3-min-04",
+      "source": "A[[footnote]]\nMulti\n\nParagraph\n|| a || b ||\n[[/footnote]].",
+      "source_sha256": "970033f3a10ab0228f7530e975e775bfcb94e53c18f91db0f15179556468d4a0",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. MultiParagraph<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n</div>",
+      "live_html_sha256": "8abb3b2d47aa6611928fedf55e36c675f8845c483a28f20043e15a2c48ba0eab"
+    },
+    "i418-min-02-footnote-three-para-pipe-table": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w70-s3-min-05",
+      "source": "A[[footnote]]\nP1\n\nP2\n|| a || b ||\n\nP3\n[[/footnote]].",
+      "source_sha256": "f34211f45892ec763e48a0c1578959c5d8cf1c1f932df9220a0ab7b576a7f133",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1P2<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>P3</p>\n</div>\n</div>",
+      "live_html_sha256": "8cbd1e916ec274b64ba54d432d00b1c698a282d96c2efbd28129ace16931e0e7"
+    },
+    "i418-var-01-footnote-unwrapped-strong-pipe-table": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-418-v4",
+      "source": "A[[footnote]]\nP1\n\n**P2**\n|| a || b ||\n[[/footnote]].",
+      "source_sha256": "35b92a8338f1fd79f84c591797432bc8a573ff879f458c3c729d961199519023",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1<strong>P2</strong><br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n</div>",
+      "live_html_sha256": "d0486ac29ff358e9b41c53216284b4db7179cdc84524730f53ea433d72cafa76"
+    },
+    "ctrl-i418-footnote-two-para-standard": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-418-c1",
+      "source": "A[[footnote]]\nP1\n\nP2\n[[/footnote]].",
+      "source_sha256": "9a2c408555c1c70fa9633e1766bec7e42b0095d075af14570491c8faa7527aa2",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1\n<p>P2</p>\n</div>\n</div>",
+      "live_html_sha256": "57de5f4c5442a33e1afad39354d0aaeb2cff156f1512b03900c61875512fdb78"
+    },
+    "ctrl-i418-footnote-blank-line-before-pipe-table": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-418-c2",
+      "source": "A[[footnote]]\nP1\n\nP2\n\n|| a || b ||\n[[/footnote]].",
+      "source_sha256": "0e8feb2dd64274e672761a1d99af110f2cb8c01cb9b30cc6202d98d8b096f37c",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1\n<p>P2</p>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n</div>",
+      "live_html_sha256": "52955c2bf5da661edb7891f06d8761ed81dab54c8d35481b57ae2e58542d8920"
+    },
+    "ctrl-i418-footnote-direct-pipe-table-after-blank-line": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-418-v3",
+      "source": "A[[footnote]]\nP1\n\n|| a || b ||\n[[/footnote]].",
+      "source_sha256": "59f4df05ac6f9f7b29a62571ccf9c36d779f6a5ffe191738d9e62391850cdc17",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n</div>",
+      "live_html_sha256": "9aa552ce22f652cbd21c34f89a04bfdab0b09466db82d928e4a985b5e01bb0ee"
+    },
+    "ctrl-i418-footnote-p2-followed-by-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-418-v1",
+      "source": "A[[footnote]]\nP1\n\nP2\n[[div]]D[[/div]]\n[[/footnote]].",
+      "source_sha256": "8ffe8ad350aebb6b1aebcd8e917116fd03ac74877db6f0a584a922949b0c2689",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1\n<p>P2<br />\n[[div]]D[[/div]]</p>\n</div>\n</div>",
+      "live_html_sha256": "e3a7ac4f67628c800f02517733e032f81e650d50f90eec3638c84c39f1abb1a3"
+    },
+    "ctrl-i418-footnote-p2-followed-by-tableadv": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#418",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s2-418-v2",
+      "source": "A[[footnote]]\nP1\n\nP2\n[[table]]\n[[row]]\n[[cell]]c[[/cell]]\n[[/row]]\n[[/table]]\n[[/footnote]].",
+      "source_sha256": "37b0fd95803058de9c33739aaec24711a8f2b27ba7716a832d9fcd79b6982010",
+      "live_html": "<p>A<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>.</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. P1\n<p>P2</p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n</div>\n</div>",
+      "live_html_sha256": "099b383b77c3ecdabee428febfa38544179b23d8f2c282b3dd0edb60a95ee694"
+    }
+  }
+}
