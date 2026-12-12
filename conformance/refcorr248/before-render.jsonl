@@ -1,0 +1,14 @@
+{"id": "rc248-01", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]b[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-02", "output": "[[table]]<br />\n[[row]][[hcell style=&quot;width:50%&quot; class=&quot;hc&quot;]]H[[/hcell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell colspan=&quot;2&quot;]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-03", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-04", "output": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-05", "output": "<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n</table>"}
+{"id": "rc248-06", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]]<br />\n[[/row]]<br />\n[[row]][[cell]]b[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-07", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]b[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-08", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]]loose[[/row]]<br />\n[[row]][[cell]]b[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-09", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row style=&quot;color:red&quot;]][[/row]]<br />\n[[row]][[cell]]b[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-10", "output": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]][[cell_]]c[[/cell]][[/row]]<br />\n[[row]][[cell]]b[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-11", "output": "<table class=\"t\">\n<tr>\n<td>b</td>\n</tr>\n</table>"}
+{"id": "rc248-12", "output": "<p>[[table]][[row]][[cell]]<br />\n[[table]]<br />\n[[row]][[cell]]in1[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]in2[[/cell]][[/row]]<br />\n[[/table]]<br />\n[[/cell]][[/row]][[/table]]</p>"}
+{"id": "rc248-13", "output": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc248-14", "output": "<p>[[table]]<br />\n[[row]][[cell]]1[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]2[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]3[[/cell]][[/row]]<br />\n[[/table]]</p>"}
