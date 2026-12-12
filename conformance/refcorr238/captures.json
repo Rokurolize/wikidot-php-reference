@@ -1,0 +1,138 @@
+{
+  "provenance": {
+    "round": "REFCORR238",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "slug_prefix": "w101-s2-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "summary": {
+    "total": 12,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "rc238-01": {
+      "slug": "w101-s2-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-01",
+      "source": "[[span]]\n[[# a]]\n[[=]]\nX\n[[/=]]\n[[/span]]",
+      "source_sha256": "76a484c79592edabc4bf86137d0de150168179974d9acbf974dc592f540b3a98",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-02": {
+      "slug": "w101-s2-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-02",
+      "source": "[[size 120%]]\n[[# a]]\n[[=]]\nX\n[[/=]]\n[[/size]]",
+      "source_sha256": "bb58cac2648c5ca8e4982befc7900f1eac03cb4f8653ef0955fac9a5b79d72d0",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\"><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "local_html": "<p><span style=\"font-size:120%;\"><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "matches_local": true
+    },
+    "rc238-03": {
+      "slug": "w101-s2-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-03",
+      "source": "[[span class=\"sp-lnk\"]]\n[[# sp-anc]]\n[[=]]\n[https://example.com/1 Link One]\n[[/=]]\n[[>]]\n[[[page-two|Link Two]]]\n[[/>]]\n[[/span]]",
+      "source_sha256": "2e91af1691dc8a034a9822315ca652db1b696f1f57cca2a809eb5f674471044c",
+      "saved_source_matches": true,
+      "live_html": "<p><span class=\"sp-lnk\"><br />\n<a name=\"sp-anc\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span class=\"sp-lnk\"><br />\n<br /></span>\n<p><span class=\"sp-lnk\"><a href=\"https://example.com/1\">Link One</a></span></p>\n</div>\n<span class=\"sp-lnk\"><br /></span>\n<div style=\"text-align: right;\"><span class=\"sp-lnk\"><br />\n<br /></span>\n<p><span class=\"sp-lnk\"><a class=\"newpage\" href=\"/page-two\">Link Two</a></span></p>\n</div>\n<span class=\"sp-lnk\"><br /></span>",
+      "local_html": "<p><span class=\"sp-lnk\"><br />\n<a name=\"sp-anc\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span class=\"sp-lnk\"><br />\n<br /></span>\n<p><span class=\"sp-lnk\"><a href=\"https://example.com/1\">Link One</a></span></p>\n</div>\n<span class=\"sp-lnk\"><br /></span>\n<div style=\"text-align: right;\"><span class=\"sp-lnk\"><br />\n<br /></span>\n<p><span class=\"sp-lnk\"><a class=\"newpage\" href=\"/page-two\">Link Two</a></span></p>\n</div>\n<span class=\"sp-lnk\"><br /></span>",
+      "matches_local": true
+    },
+    "rc238-04": {
+      "slug": "w101-s2-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-04",
+      "source": "[[span]]\n[[# a]]\n[[<]]\nX\n[[/<]]\n[[/span]]",
+      "source_sha256": "f53581ce04d083b0529c79119d06d75a155a62ca19798d395a75858f4e02ba2a",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-05": {
+      "slug": "w101-s2-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-05",
+      "source": "[[span]]\n[[# a]]\n[[>]]\nX\n[[/>]]\n[[/span]]",
+      "source_sha256": "1f68979403792df7f3e245dec2d0e73bda0e46798f5e6ca399ac0a75f09125b5",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-06": {
+      "slug": "w101-s2-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-06",
+      "source": "[[span]]\n[[# a]]\n[[==]]\nX\n[[/==]]\n[[/span]]",
+      "source_sha256": "2ac6cc2cea9f718e07d61a1581e9e1ee147c6d0dc421938ea309ed1c47ea90d4",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: justify;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: justify;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-07": {
+      "slug": "w101-s2-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-07",
+      "source": "[[size 120%]]\n[[# a]]\n[[<]]\nX\n[[/<]]\n[[/size]]",
+      "source_sha256": "97180ddc5fed321e908726e376cbdebbbbdb185e2293ce021b470686f605b93f",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\"><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: left;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "local_html": "<p><span style=\"font-size:120%;\"><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: left;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "matches_local": true
+    },
+    "rc238-08": {
+      "slug": "w101-s2-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-08",
+      "source": "[[span]]\n[[=]]\nX\n[[/=]]\n[[/span]]",
+      "source_sha256": "1146c96d822dc399f35764672f6049c254e668f8b87d345ad8ef2892a199831a",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-09": {
+      "slug": "w101-s2-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-09",
+      "source": "[[span]]\n[[# a]]\n\n[[=]]\nX\n[[/=]]\n[[/span]]",
+      "source_sha256": "3716a234825e4bb57d0c8f8b694dd9850b104baa646e166f753cc9d22f42d0a3",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<a name=\"a\"></a></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br />\n<a name=\"a\"></a></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-10": {
+      "slug": "w101-s2-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-10",
+      "source": "[[span]]\n[[[page]]]\n[[=]]\nX\n[[/=]]\n[[/span]]",
+      "source_sha256": "41a7a6cee06fceead14fe3b454b46c79ef4f595c9a1e16c29adb5aa2dbdb357e",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<a class=\"newpage\" href=\"/page\">page</a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "local_html": "<p><span><br />\n<a class=\"newpage\" href=\"/page\">page</a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+      "matches_local": true
+    },
+    "rc238-11": {
+      "slug": "w101-s2-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-11",
+      "source": "[[size 120%]]\n[https://example.com Link]\n[[=]]\nX\n[[/=]]\n[[/size]]",
+      "source_sha256": "0bf97bf26b8b1d562e942022c01e2123ab681b5662c3a9c402d6b1bd50448026",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\"><br />\n<a href=\"https://example.com\">Link</a><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "local_html": "<p><span style=\"font-size:120%;\"><br />\n<a href=\"https://example.com\">Link</a><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "matches_local": true
+    },
+    "rc238-12": {
+      "slug": "w101-s2-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w101-s2-12",
+      "source": "[[div]]\n[[span]]\n[[# a]]\n[[=]]\nX\n[[/=]]\n[[/span]]\n[[/div]]",
+      "source_sha256": "fcd2d3b40583f8387816d3750bea5f6e7c1d48bc2c88401e79114da1a362aa4b",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span></div>",
+      "local_html": "<div>\n<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span></div>",
+      "matches_local": true
+    }
+  }
+}
