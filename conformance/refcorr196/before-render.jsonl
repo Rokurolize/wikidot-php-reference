@@ -1,0 +1,16 @@
+{"id": "i453-live-witness", "output": "<ul>\n<li>: dt1 : dd1<br /></li>\n<li>\n<hr />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\ntrailing prose<br />\n[[li_]]<br />\n<dl>\n<dt>dt3</dt>\n<dd>dd3</dd>\n</dl>\n[[/li]]</li>\n</ul>\n<ol>\n<li>: dt4 : dd4\n<h1 id=\"toc0\"><span>Heading in li</span></h1>\n<dl>\n<dt>dt5</dt>\n<dd>dd5</dd>\n</dl>\n</li>\n</ol>\n<br />"}
+{"id": "i453-var-min-heading", "output": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>lead\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ol>\n<br />"}
+{"id": "i453-var-horiz-in-ol", "output": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>lead\n<hr />\n<p>after<br /></p>\n</li>\n</ol>\n<br />"}
+{"id": "i453-ctrl-no-split-ol", "output": "<ul>\n<li>: dt1 : dd1<br />\n[[li_]]<br />\n<dl>\n<dt>dt2</dt>\n<dd>dd2</dd>\n</dl>\n<p>[[/li]]</p>\n</li>\n</ul>\n<ol>\n<li>plain item<br /></li>\n</ol>\n<br />"}
+{"id": "i454-live-witness", "output": "<ul>\n<li>four: midt : midd</li>\n<li>five</li>\n</ul>\n<br />"}
+{"id": "i454-var-plain-prose", "output": "<ul>\n<li>fourloose text</li>\n<li>five</li>\n</ul>\n<br />"}
+{"id": "i454-var-no-trailing-space", "output": "<ul>\n<li>four: midt : midd</li>\n<li>five</li>\n</ul>\n<br />"}
+{"id": "i454-ctrl-normal-li", "output": "<ul>\n<li>four</li>\n<li>five</li>\n</ul>\n<br />"}
+{"id": "i455-live-witness", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n<p>[[/ifexpr]]</p>"}
+{"id": "i455-var-ifexpr-table", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>[[/ifexpr]]</p>"}
+{"id": "i455-var-ifexpr-prose", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\nhello<br />\n[[/ifexpr]]"}
+{"id": "i455-ctrl-no-ifexpr", "output": "<ul>\n<li>a</li>\n</ul>\n<br />\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>"}
+{"id": "i456-live-witness", "output": "<ol>\n<li style=\"list-style: none\">\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ol>\n<br />"}
+{"id": "i456-var-ul-heading", "output": "<ul>\n<li style=\"list-style: none\">\n<h1 id=\"toc0\"><span>H</span></h1>\n</li>\n</ul>\n<br />"}
+{"id": "i456-var-ol-div", "output": "<ol>\n<li style=\"list-style: none\">\n<div>\n<p>hello</p>\n</div>\n</li>\n</ol>\n<br />"}
+{"id": "i456-ctrl-crossed-div", "output": "<ul>\n<li style=\"list-style: none\"><br />"}

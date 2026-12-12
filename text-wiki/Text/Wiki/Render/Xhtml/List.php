@@ -137,7 +137,7 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
 
         case 'explicit_item_end':
             if (!empty($options['omit_close'])) {
-                return '';
+                return !empty($options['trail_space']) ? ' ' : '';
             }
             $lead = isset($options['lead']) ? $options['lead'] : '';
             return $lead . "</li>\n";
