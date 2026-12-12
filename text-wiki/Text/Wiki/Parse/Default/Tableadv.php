@@ -38,7 +38,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     public $regex = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]((?:(?R)|.)*?)\[\[/table\]\]~si';
 
-    function process($matches) {
+    function process($matches, $allowNestedScan = true) {
         $head = $matches[1];
         $body = $matches[2];
         // REFCORR90 (#2296): live requires either an empty head or leading
@@ -47,7 +47,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // table and stay literal. Checking in process() keeps the recursive
         // (?R) head grammar intact for REFCORR24 nested quoted-head tables.
         if ($head !== '' && !preg_match('/^\s/', $head)) {
-            return $matches[0];
+            return $this->rejectOuterOrFallback($matches, $allowNestedScan);
         }
         // REFCORR85 / REFCORR97 (#2617): two adjacent or horizontally-spaced
         // plain [[table]] openers are not a nested
@@ -56,7 +56,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // leaves the second closer literal. The seam may also contain a
         // single newline (live ftml pin newline-duplicate-openers-last-opens:
         // whitespace run with at most one LF); two-newline seams stay literal.
-        if ($head === '' && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body)) {
+        if ($allowNestedScan && $head === '' && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body)) {
             $closerLen = strlen('[[/table]]');
             $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
             $closer = substr($matches[0], -$closerLen);
@@ -81,7 +81,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $trimmedBody = $rest;
             $inner = $this->_scanTableadv($trimmedBody);
             if ($inner === $trimmedBody) {
-                return $matches[0];
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             if ($lastSeam !== '') {
                 // REFCORR199 (#461): only separate $closer with "\n\n" when
@@ -100,39 +100,46 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // the inner [[table]]/[[row]] literal in cell 1, promotes the inner
         // [[cell]] to a sibling <td> in the outer row, closes the outer table at
         // the inner [[/row]][[/table]], and ejects the trailing List outside.
-        $promoted = Text_Wiki_Internal_TableadvHelper::tryPromoteNestedTableAfterBlockquote(
-            $head,
-            $body,
-            $this->wiki,
-            $this->rule,
-            function ($text, $owner) {
-                return $this->buildAttrs($text, $owner);
+        if ($allowNestedScan) {
+            $promoted = Text_Wiki_Internal_TableadvHelper::tryPromoteNestedTableAfterBlockquote(
+                $head,
+                $body,
+                $this->wiki,
+                $this->rule,
+                function ($text, $owner) {
+                    return $this->buildAttrs($text, $owner);
+                }
+            );
+            if ($promoted !== null) {
+                return $promoted;
             }
-        );
-        if ($promoted !== null) {
-            return $promoted;
         }
 
         // Nested tables are converted to opaque tokens before the enclosing
         // body is split into rows, so inner [[row]] and [[cell]] never leak
         // into the outer row or cell grammar.
-        $body = $this->_scanTableadv($body, true);
+        if ($allowNestedScan) {
+            $body = $this->_scanTableadv($body, true);
+        }
 
         $rowRe = '~\[\[row((?:\s[^\]]*)?)\]\](.*?)\[\[/row\]\]~si';
         preg_match_all($rowRe, $body, $rows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
         if (count($rows) === 0) {
-            return $matches[0];
+            return $this->rejectOuterOrFallback($matches, $allowNestedScan);
         }
-        $leadingRows = substr($body, 0, $rows[0][0][1]);
-        $leadingRows = preg_replace('~\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\]~si', '', $leadingRows);
+        $rawLeadingRows = substr($body, 0, $rows[0][0][1]);
+        $leadingRows = $rawLeadingRows;
+        if ($allowNestedScan) {
+            $leadingRows = preg_replace('~\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\]~si', '', $leadingRows);
+        }
         $hasLeadingBacktrack = false;
         if (trim($leadingRows) !== '') {
             // REFCORR156 (#302): like REFCORR148 (#271), an attributed table
             // opener ($head !== '') can backtrack across `]]` through leading
             // non-matching row blocks (e.g. `[[row_]]...[[/row]]`) when the
             // skipped prefix terminates in `]]`.
-            if ($head === '' || substr(rtrim($leadingRows), -2) !== ']]') {
-                return $matches[0];
+            if ($head === '' || substr(rtrim($rawLeadingRows), -2) !== ']]') {
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             $hasLeadingBacktrack = true;
         }
@@ -230,11 +237,11 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($lastInvalidRow >= 0 || $hasLeadingBacktrack) {
             $startRowIdx = ($lastInvalidRow >= 0) ? ($lastInvalidRow + 1) : 0;
             if ($head === '' || $startRowIdx >= count($rows)) {
-                return $matches[0];
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             $skippedPrefix = rtrim(substr($body, 0, $rows[$startRowIdx][0][1]));
             if (substr($skippedPrefix, -2) !== ']]') {
-                return $matches[0];
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             $head = $head . ']]' . substr($skippedPrefix, 0, -2);
             $rows = array_slice($rows, $startRowIdx);
@@ -253,11 +260,11 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $rowBody = $row[2][0];
             preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             if (count($cells) === 0) {
-                return $matches[0];
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             $leadingCells = substr($rowBody, 0, $cells[0][0][1]);
             if (trim($leadingCells) !== '') {
-                return $matches[0];
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             $cellsOut = '';
             $cellCursor = $cells[0][0][1];
@@ -318,7 +325,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                         $rowTrailingResidual = Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
                         $hasInterRowContent = true;
                     } else {
-                        return $matches[0];
+                        return $this->rejectOuterOrFallback($matches, $allowNestedScan);
                     }
                 }
             }
@@ -382,7 +389,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $outerCloser = substr($matches[0], -strlen('[[/table]]'));
                 $innerCloseTail = $innerCloseMatch[1] . $outerCloser;
             } else {
-                return $matches[0];
+                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
         }
 
@@ -400,6 +407,69 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             return $start . $rowsOut . $end . $innerCloseTail;
         }
         return $start . $rowsOut . $end;
+    }
+
+    /**
+     * REFCORR239 (#628): when an outer [[table...]]...[[/table]] fails
+     * recursive validation but its body contains another [[table opener,
+     * live Wikidot first tries non-greedy pairing from the outer opener to
+     * the first inner [[/table]] (reproducing outer-prefix pairing and
+     * attributed-head backtracking), and if that also fails, leaves the
+     * outer opener literal and scans the remainder so valid inner tables
+     * still parse.
+     */
+    private function rejectOuterOrFallback($matches, $allowFallback)
+    {
+        if (!$allowFallback || stripos($matches[2], '[[table') === false) {
+            return $matches[0];
+        }
+        $full = $matches[0];
+        $head = $matches[1];
+        $rawBody = $matches[2];
+        $closerLen = strlen('[[/table]]');
+        $openerLen = strlen($full) - strlen($rawBody) - $closerLen;
+        if ($openerLen <= 0) {
+            return $full;
+        }
+        $opener = substr($full, 0, $openerLen);
+        $outerCloser = substr($full, -$closerLen);
+
+        $firstClosePos = stripos($rawBody, '[[/table]]');
+        if ($firstClosePos !== false) {
+            $afterFirstClose = substr($rawBody, $firstClosePos + $closerLen);
+            // Do not split glued `[[/table]][[/table]]` (REFCORR85/118 controls).
+            if ($afterFirstClose === '') {
+                return $full;
+            }
+            if ($afterFirstClose[0] === "\n") {
+                $innerCloser = substr($rawBody, $firstClosePos, $closerLen);
+                $candBody = substr($rawBody, 0, $firstClosePos);
+                $candFull = $opener . $candBody . $innerCloser;
+                $flat = $this->process(array($candFull, $head, $candBody), false);
+                if ($flat !== $candFull) {
+                    $tail = $afterFirstClose . $outerCloser;
+                    $scannedTail = $this->_scanTableadv($tail);
+                    $sep = ($tail !== '' && $tail[0] === "\n") ? "\n" : '';
+                    return $flat . $sep . $scannedTail;
+                }
+            }
+        } else {
+            // Unclosed outer [[table]] (no inner [[/table]] in $rawBody): only
+            // drop the outer opener when no outer [[row]] precedes the inner
+            // [[table]] opener (preserving REFCORR205 nested-collapsible pins).
+            $firstInnerTable = stripos($rawBody, '[[table');
+            if ($firstInnerTable === false
+                || stripos(substr($rawBody, 0, $firstInnerTable), '[[row') !== false) {
+                return $full;
+            }
+        }
+
+        $rest = substr($full, $openerLen);
+        $scanned = $this->_scanTableadv($rest);
+        if ($scanned !== $rest) {
+            return $opener . $scanned;
+        }
+        return $full;
     }
 
     function parse() {
