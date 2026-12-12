@@ -1,0 +1,95 @@
+{
+  "provenance": {
+    "round": "REFCORR191",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account C (live-verified w74-s4-426-v1..v3, w74-s4-426-v6, w74-s4-426-c1..c3 and re-verified Wave 73 Slot 7 witnesses w73-s7-min-06..07 via AMC list/ListPagesModule %%content%% + saved-source verification)",
+    "saved_source_matches": true,
+    "issues": [
+      "#426"
+    ]
+  },
+  "cases": {
+    "i426-min-06-root-scored-a-code": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s7-min-06",
+      "source": "[[a_ href=\"http://example.com\"]]\n[[code]]\nx\n[[/code]]\n[[/a]]",
+      "source_sha256": "436e9327866276c8d76d60172994f8871063ba6be73503cc264f47e75816f4c8",
+      "live_html": "<a href=\"http://example.com\"></a>\n<div class=\"code\">\n<pre><code>x</code></pre></div>",
+      "live_html_sha256": "8d5fae303ed32f2ca142696498d842bf7323a7b69164ed2167a26630d67f5024"
+    },
+    "i426-min-07-collapsible-scored-a-code": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s7-min-07",
+      "source": "[[collapsible show=\"W\" hide=\"H\"]]\n[[a_ href=\"http://example.com\"]]\n[[code]]\nx\n[[/code]]\n[[/a]]\n[[/collapsible]]",
+      "source_sha256": "5b2dac12d8abae9cbc4a7a6fcf24dfcf25d6ffa04d5c6c9df09d85e3d2b608f7",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">W</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\"><a href=\"http://example.com\"></a>\n<div class=\"code\">\n<pre><code>x</code></pre></div>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "4dfa078afcb22dee4107d07e6980a0ad31ed99c4371f19b4e5a6d660adc96aee"
+    },
+    "i426-var-01-scored-a-display-contents-code": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-v1",
+      "source": "[[a_ href=\"http://example.com\" style=\"display: contents\"]]\n[[code]]\nx\n[[/code]]\n[[/a]]",
+      "source_sha256": "a7b764f15646fcbc91e2e6e0ed23e85678d31e77120fc26dacdbcdb5c3a39ba7",
+      "live_html": "<a style=\"display: contents\" href=\"http://example.com\"></a>\n<div class=\"code\">\n<pre><code>x</code></pre></div>",
+      "live_html_sha256": "8e84d672431a70fcc3fe1b645c0c89e0bdc91c8e2a0703a44194fe70a0aa4055"
+    },
+    "i426-var-02-scored-a-code-trailing-text": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-v2",
+      "source": "[[a_ href=\"http://example.com\"]]\n[[code]]\nx\n[[/code]]\nafter[[/a]]",
+      "source_sha256": "7dcc848bbe584493c542ac070a234c866e6fcfd381129600e297a6cdd946e90e",
+      "live_html": "<a href=\"http://example.com\"></a>\n<div class=\"code\">\n<pre><code>x</code></pre></div>\n<br />\nafter",
+      "live_html_sha256": "381056c6cb1d484cfd83b6780a983c7b866de48013662e49ef04ccbf0dd3ace1"
+    },
+    "i426-var-03-scored-a-blank-line-code": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-v3",
+      "source": "[[a_ href=\"http://example.com\"]]\n\n[[code]]\nx\n[[/code]]\n[[/a]]",
+      "source_sha256": "4b814e877f4ef59ebc3857f8e888d7422c6ed9e5ab0c405be215529bc74ac16e",
+      "live_html": "<a href=\"http://example.com\"></a>\n<div class=\"code\">\n<pre><code>x</code></pre></div>",
+      "live_html_sha256": "8d5fae303ed32f2ca142696498d842bf7323a7b69164ed2167a26630d67f5024"
+    },
+    "i426-var-04-scored-a-after-different-link-para": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-v6",
+      "source": "[[a href=\"http://other.com\"]]prev[[/a]]\n\n[[a_ href=\"http://example.com\"]]\n[[code]]\nx\n[[/code]]\n[[/a]]",
+      "source_sha256": "812368bfdb02d8562801eb04ef66ee20a8274b13c6ae3feb535bd27599ffbd7f",
+      "live_html": "<p><a href=\"http://other.com\">prev</a></p>\n<a href=\"http://example.com\"></a>\n<div class=\"code\">\n<pre><code>x</code></pre></div>",
+      "live_html_sha256": "eabc3c54b4bdcec9108ec50120ca9bd8f00e34da72ee9e900d1bf573f390b53f"
+    },
+    "i426-ctrl-01-scored-a-before-and-after-text": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-c1",
+      "source": "[[a_ href=\"http://example.com\"]]before\n[[code]]\nx\n[[/code]]\nafter[[/a]]",
+      "source_sha256": "8d74bd60592ddda50c90f6a9c212745cef2b890372ba6d5ececab61a91c7f98a",
+      "live_html": "<p><a href=\"http://example.com\">before</a></p>\n<div class=\"code\"><a href=\"http://example.com\"></a>\n<pre><code>x</code></pre></div>\n<br />\nafter",
+      "live_html_sha256": "f0c4f34c3044ed2f6e64049bf8276c892e26c8e0abe8e177a34a197baa5a2212"
+    },
+    "i426-ctrl-02-unscored-a-root-code": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-c2",
+      "source": "[[a href=\"http://example.com\"]]\n[[code]]\nx\n[[/code]]\n[[/a]]",
+      "source_sha256": "bdef876d1f2c4683fe652e6d535eeb0c08459231bc8ca904e1adb64584a96c6d",
+      "live_html": "<p><a href=\"http://example.com\"></a></p>\n<div class=\"code\"><a href=\"http://example.com\"></a>\n<pre><code>x</code></pre></div>\n<br />",
+      "live_html_sha256": "22cd179cd391842d52d03bc2157b8edb3f463c07d87df321a384c3c0d46c9e85"
+    },
+    "i426-ctrl-03-unscored-a-collapsible-code": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#426",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s4-426-c3",
+      "source": "[[collapsible show=\"W\" hide=\"H\"]]\n[[a href=\"http://example.com\"]]\n[[code]]\nx\n[[/code]]\n[[/a]]\n[[/collapsible]]",
+      "source_sha256": "34eb30e3ae49088a8604a119dadc65c30d08b50a13d656a3bcda05d645f4f306",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">W</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"http://example.com\"></a></p>\n<div class=\"code\"><a href=\"http://example.com\"></a>\n<pre><code>x</code></pre></div>\n<br /></div>\n</div>\n</div>",
+      "live_html_sha256": "8fdb4c14c5ff64ad8082e2bdff69aa7cd400ab59b1530b35f689bb9f1268762c"
+    }
+  }
+}
