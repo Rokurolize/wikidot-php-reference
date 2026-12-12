@@ -1,0 +1,18 @@
+{"id": "571-witness", "output": "<ul>\n<li style=\"list-style: none\"><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>"}
+{"id": "571-var-ol-li-num", "output": "<ol>\n<li><sup>a</sup></li>\n</ol>\n<ol>\n<li><sup>b</sup></li>\n</ol>"}
+{"id": "571-var-empty-bridge", "output": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>"}
+{"id": "571-var-blank-between", "output": "<ul>\n<li style=\"list-style: none\"><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>"}
+{"id": "571-ctrl-unscored", "output": "<ul>\n<li style=\"list-style: none\">**a</li>\n</ul>\n<ul>\n<li>b**</li>\n</ul>"}
+{"id": "573-witness", "output": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<strong>b</strong>"}
+{"id": "573-var-ol-upper", "output": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<strong>b</strong>\n<ol>\n<li><sup>c</sup></li>\n</ol>\n<sup>d</sup>"}
+{"id": "573-var-blank-upper", "output": "<ol>\n<li><tt>a</tt></li>\n</ol>\n<tt>b</tt>"}
+{"id": "573-ctrl-unscored-upper", "output": "<ul>\n<li>**a</li>\n</ul>\nb**<br />"}
+{"id": "576-witness", "output": "<ul>\n<li>\n<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>\n</li>\n</ul>\n<br />"}
+{"id": "576-var-nested-ol", "output": "<ol>\n<li>\n<ol>\n<li><sup>a</sup></li>\n</ol>\n<ol>\n<li style=\"list-style: none\"><sup>b</sup></li>\n</ol>\n</li>\n</ol>\n<br />"}
+{"id": "576-ctrl-unscored-nested", "output": "<ul>\n<li>\n<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">b**</li>\n</ul>\n</li>\n</ul>\n<br />"}
+{"id": "577-witness", "output": "<ul>\n<li><em>c</em></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><em>d</em></li>\n</ul>"}
+{"id": "577-var-multi-space-ol", "output": "<ol>\n<li><span style=\"text-decoration: underline;\">a</span></li>\n</ol>\n<ol>\n<li style=\"list-style: none\"><span style=\"text-decoration: underline;\">b</span></li>\n</ol>"}
+{"id": "577-ctrl-unscored-indent", "output": "<ul>\n<li>//c</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">d//</li>\n</ul>\n<br />"}
+{"id": "579-witness", "output": "|| <strong>a || b ||</strong>\n<ul>\n<li style=\"list-style: none\"><strong>c</strong></li>\n</ul>"}
+{"id": "579-var-full-table", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td><strong>a</strong></td>\n<td>b</td>\n<td>\n<ul>\n<li style=\"list-style: none\">c <em>d</em></li>\n</ul>\n</td>\n<td>e</td>\n<td>f</td>\n</tr>\n</table>"}
+{"id": "579-ctrl-unscored-pipe", "output": "<table class=\"wiki-content-table\">\n<tr>\n<td>**a</td>\n<td>b</td>\n</tr>\n</table>\n<ul>\n<li style=\"list-style: none\">c**</li>\n</ul>\n<br />"}

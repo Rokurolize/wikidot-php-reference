@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "round": "REFCORR226",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w97-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "571-witness": {
+      "slug": "w97-s1-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-01",
+      "source": "[[ul_]]**a[[/ul]]\n* b**\n",
+      "source_sha256": "92ee92ac316acf97335186a2172f5de080ffe2e001caf73f7afe0d5c910a133a",
+      "live_html": "<ul>\n<li style=\"list-style: none\"><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "571-var-ol-li-num": {
+      "slug": "w97-s1-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-02",
+      "source": "[[ol_]]\n[[li]]^^a[[/li]]\n[[/ol]]\n# b^^\n",
+      "source_sha256": "528b9bd4d80890ec855e42da79aaa935e403d5f24970a7176b10d23abe28a6ef",
+      "live_html": "<ol>\n<li><sup>a</sup></li>\n</ol>\n<ol>\n<li><sup>b</sup></li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "571-var-empty-bridge": {
+      "slug": "w97-s1-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-03",
+      "source": "* **a\n[[ul_]][[/ul]]\n* b**\n",
+      "source_sha256": "94d886f12bd812785d708787245c785790b4dfba98efa1f52a2e69df8505c152",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "571-var-blank-between": {
+      "slug": "w97-s1-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-04",
+      "source": "[[ul_]]**a[[/ul]]\n\n* b**\n",
+      "source_sha256": "57106c8b2e4e041c5103b41d587c865c1d0a3099b9ee35d5f58ece31be77665c",
+      "live_html": "<ul>\n<li style=\"list-style: none\"><strong>a</strong></li>\n</ul>\n<ul>\n<li><strong>b</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "571-ctrl-unscored": {
+      "slug": "w97-s1-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-05",
+      "source": "[[ul]]**a[[/ul]]\n* b**\n",
+      "source_sha256": "8f7489f3ca8583c4378e01e67629a2079acd81bd457b55f012e3ae7bb3e8d9ba",
+      "live_html": "<ul>\n<li style=\"list-style: none\">**a</li>\n</ul>\n<ul>\n<li>b**</li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "573-witness": {
+      "slug": "w97-s1-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-06",
+      "source": "* **a\n[[UL_]]b**[[/ul]]\n",
+      "source_sha256": "46bab480e04c2f04466af77b496cbb56acfa3894c1210040f274c532add71a68",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<strong>b</strong>",
+      "saved_source_matches": true
+    },
+    "573-var-ol-upper": {
+      "slug": "w97-s1-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-07",
+      "source": "* **a\n[[UL_]]b**[[/ul]]\n# ^^c\n[[OL_]]d^^[[/ol]]\n",
+      "source_sha256": "0285de8afcc72e71497730f2d5ba1ecd901d216af9b078dd887de8ab16bc4495",
+      "live_html": "<ul>\n<li><strong>a</strong></li>\n</ul>\n<strong>b</strong>\n<ol>\n<li><sup>c</sup></li>\n</ol>\n<sup>d</sup>",
+      "saved_source_matches": true
+    },
+    "573-var-blank-upper": {
+      "slug": "w97-s1-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-08",
+      "source": "# {{a\n\n[[UL_]]b}}[[/ul]]\n",
+      "source_sha256": "a4ab187fff47aa5b1dd67a133f2012e8ff173023fcfaf1f5bb13fa168ce89e0c",
+      "live_html": "<ol>\n<li><tt>a</tt></li>\n</ol>\n<tt>b</tt>",
+      "saved_source_matches": true
+    },
+    "573-ctrl-unscored-upper": {
+      "slug": "w97-s1-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-09",
+      "source": "* **a\n[[UL]]b**[[/ul]]\n",
+      "source_sha256": "bcde280b7348ab1c6436d63b11f7c125375dc63adc44fe62075eab3051069982",
+      "live_html": "<ul>\n<li>**a</li>\n</ul>\nb**<br />",
+      "saved_source_matches": true
+    },
+    "576-witness": {
+      "slug": "w97-s1-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-10",
+      "source": "[[ul]]\n[[li]]\n* **a\n[[ul_]]b**[[/ul]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "5a8fa0fad5c8b7ce39fcc7cde8e47454fa1b86ade4162ad6221aa9d62dec4e1c",
+      "live_html": "<ul>\n<li>\n<ul>\n<li><strong>a</strong></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><strong>b</strong></li>\n</ul>\n</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "576-var-nested-ol": {
+      "slug": "w97-s1-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-11",
+      "source": "[[ol]]\n[[li]]\n# ^^a\n[[ol_]]b^^[[/ol]]\n[[/li]]\n[[/ol]]\n",
+      "source_sha256": "f84ae2dcb3fc8da61d27a4afd103a839ccfb775ee9e2493220ab5b8b7ea30d63",
+      "live_html": "<ol>\n<li>\n<ol>\n<li><sup>a</sup></li>\n</ol>\n<ol>\n<li style=\"list-style: none\"><sup>b</sup></li>\n</ol>\n</li>\n</ol>\n<br />",
+      "saved_source_matches": true
+    },
+    "576-ctrl-unscored-nested": {
+      "slug": "w97-s1-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-12",
+      "source": "[[ul]]\n[[li]]\n* **a\n[[ul]]b**[[/ul]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "26e8d42a04f75afcce1d8abe369612f1d80a7d2abf89ef117ad2abaaa0d2ae1b",
+      "live_html": "<ul>\n<li>\n<ul>\n<li>**a</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">b**</li>\n</ul>\n</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "577-witness": {
+      "slug": "w97-s1-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-13",
+      "source": "* //c\n [[ul_]]d//[[/ul]]\n",
+      "source_sha256": "c358df2cb33b64dc30986387d6485ec3702db4aa7ed6498a8c0f3f7e753cacd5",
+      "live_html": "<ul>\n<li><em>c</em></li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><em>d</em></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "577-var-multi-space-ol": {
+      "slug": "w97-s1-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-14",
+      "source": "# __a\n  [[ol_]]b__[[/ol]]\n",
+      "source_sha256": "cf8a8dff936456c3a14956fa43f49c2b98358fc39b85f1d5e461167ad516291b",
+      "live_html": "<ol>\n<li><span style=\"text-decoration: underline;\">a</span></li>\n</ol>\n<ol>\n<li style=\"list-style: none\"><span style=\"text-decoration: underline;\">b</span></li>\n</ol>",
+      "saved_source_matches": true
+    },
+    "577-ctrl-unscored-indent": {
+      "slug": "w97-s1-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-15",
+      "source": "* //c\n [[ul]]d//[[/ul]]\n",
+      "source_sha256": "821ce74a691104a371ffa15f1412e3c8cffbf0256f3c8e6f9391a5d019bd1329",
+      "live_html": "<ul>\n<li>//c</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">d//</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "579-witness": {
+      "slug": "w97-s1-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-16",
+      "source": "|| **a || b ||\n[[ul_]]c**[[/ul]]\n",
+      "source_sha256": "c9534c3855611f36a25361f71d7ea57365557e05be33b5b8e8e2022501f60887",
+      "live_html": "|| <strong>a || b ||</strong>\n<ul>\n<li style=\"list-style: none\"><strong>c</strong></li>\n</ul>",
+      "saved_source_matches": true
+    },
+    "579-var-full-table": {
+      "slug": "w97-s1-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-17",
+      "source": "|| **a || b ||\n[[ul_]]c** //d[[/ul]]\n|| e// || f ||\n",
+      "source_sha256": "d23239cd5e2378a6adf71009bdfd249a119d638b22247703f170dd5ea0918fbd",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td><strong>a</strong></td>\n<td>b</td>\n<td>\n<ul>\n<li style=\"list-style: none\">c <em>d</em></li>\n</ul>\n</td>\n<td>e</td>\n<td>f</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "579-ctrl-unscored-pipe": {
+      "slug": "w97-s1-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w97-s1-18",
+      "source": "|| **a || b ||\n[[ul]]c**[[/ul]]\n",
+      "source_sha256": "edae3290e4a53edfb2d01731ff7d93508f710abd318b1be06399cf96bcc5c2a5",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>**a</td>\n<td>b</td>\n</tr>\n</table>\n<ul>\n<li style=\"list-style: none\">c**</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    }
+  }
+}

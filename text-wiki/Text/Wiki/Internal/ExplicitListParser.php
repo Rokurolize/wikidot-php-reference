@@ -85,6 +85,21 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     // Stage-1 uppercase quirk: raw-case [[UL]]/[[OL]] enters <ul> unclosed.
                     $emitType = $isUpper ? 'ul' : $tag;
+                    // REFCORR226 (#573): uppercase scored [[UL_]]/[[OL_]] following a native
+                    // markdown list (* / #) absorbs the trailing separator newlines emitted by
+                    // List so inline formatting crosses without a spurious <br />.
+                    if ($isUpper && $scored
+                        && preg_match('/(' . $d . '(\d+)' . $d . ')([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $out . $chunk, $ulLead)
+                        && ($this->isTok($ulLead[2], $this->rule, 'bullet_list_end')
+                            || $this->isTok($ulLead[2], $this->rule, 'number_list_end'))) {
+                        $sepLen = strlen($ulLead[3]);
+                        if ($sepLen <= strlen($chunk)) {
+                            $chunk = substr($chunk, 0, strlen($chunk) - $sepLen);
+                        } else {
+                            $out = substr($out, 0, strlen($out) - ($sepLen - strlen($chunk)));
+                            $chunk = '';
+                        }
+                    }
                     $out .= $chunk;
                     $stack[] = array(
                         'tag' => $tag, 'emit_type' => $emitType, 'is_upper' => $isUpper,
@@ -784,6 +799,16 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         $inSpan = ($this->openTokenDepth($outSoFar, 'Span') > 0 || $this->openTokenDepth($outSoFar, 'Size') > 0);
         if (preg_match('/^(.*?)(\n[ \t]*\n+)$/s', $chunk, $bm)) {
+            $d = preg_quote($this->wiki->delim, '/');
+            // REFCORR226 (#576): nested scored [[ul_]]/[[ol_]] after a native markdown
+            // list inside [[li]] absorbs the trailing separator newlines without emitting
+            // explicit_raw_nl so inline formatting can cross into the nested scored list.
+            if ($childScored
+                && preg_match('/' . $d . '(\d+)' . $d . '$/', $bm[1], $nlM)
+                && ($this->isTok($nlM[1], $this->rule, 'bullet_list_end')
+                    || $this->isTok($nlM[1], $this->rule, 'number_list_end'))) {
+                return $this->formatLiChunk($bm[1], $inSpan, $parentScored);
+            }
             return $this->formatLiChunk($bm[1], $inSpan, $parentScored) . $this->addListTok('explicit_raw_nl');
         }
         $formatted = $this->formatLiChunk($chunk, $inSpan, $parentScored);
@@ -1079,6 +1104,20 @@ class Text_Wiki_Internal_ExplicitListParser
             } elseif (!$scored && $leadSingleNl) {
                 $leadSepLen = 1;
             }
+            // REFCORR223 (#565) + REFCORR226 (#577): scored [[ul_]]/[[ol_]] (including
+            // indented openers with leading spaces/tabs) following a native markdown list
+            // (* / #) absorbs the trailing separator newlines + indent emitted after
+            // bullet_list_end/number_list_end when no blank line occurs inside [[li]].
+            if ($scored && empty($info['scored_li_had_blank'])
+                && preg_match('/(' . $d . '(\d+)' . $d . ')([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $beforeSpan, $nlLead)
+                && ($this->isTok($nlLead[2], $this->rule, 'bullet_list_end')
+                    || $this->isTok($nlLead[2], $this->rule, 'number_list_end'))) {
+                $sepLen = strlen($nlLead[3]);
+                $source = substr($source, 0, $sPos - $sepLen) . substr($source, $sPos);
+                $delta = -$sepLen;
+                $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                $leadSepLen = 0;
+            }
             // REFCORR211 (#500): BOF whitespace-only line before a scored [[ul_]]/[[ol_]]
             // (e.g. after empty [[footnoteblock]]   \n) is consumed with no <br />.
             if ($scored && $leadSepLen > 0 && $sPos === $leadSepLen) {
@@ -1186,16 +1225,25 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
                             }
-                            // REFCORR214 (#513): scored-list lead explicit_raw_nl without
-                            // blank-line paragraphing or pipe-table lead allows Strikethrough
-                            // to cross into/through the scored list.
-                            $rawNlOpts = (!empty($info['scored_li_had_blank']) && !$prevLineHasPipe)
-                                ? array('scored_list_lead' => true)
-                                : (!$prevLineHasPipe ? array('allow_strike' => true) : array());
-                            $rawNl = $this->addListTok('explicit_raw_nl', $rawNlOpts);
-                            $source = substr($source, 0, $prevEnd) . $rawNl . substr($source, $sPos);
-                            $delta = strlen($rawNl) - $leadSepLen;
-                            $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                            // REFCORR226 (#579): pipe-table line (||) immediately before a
+                            // scored [[ul_]]/[[ol_]] drops the separator newline without
+                            // explicit_raw_nl so inline formatting can cross from || into [[ul_]].
+                            if ($prevLineHasPipe && empty($info['scored_li_had_blank'])) {
+                                $source = substr($source, 0, $prevEnd) . substr($source, $sPos);
+                                $delta = -$leadSepLen;
+                                $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                            } else {
+                                // REFCORR214 (#513): scored-list lead explicit_raw_nl without
+                                // blank-line paragraphing or pipe-table lead allows Strikethrough
+                                // to cross into/through the scored list.
+                                $rawNlOpts = (!empty($info['scored_li_had_blank']) && !$prevLineHasPipe)
+                                    ? array('scored_list_lead' => true)
+                                    : (!$prevLineHasPipe ? array('allow_strike' => true) : array());
+                                $rawNl = $this->addListTok('explicit_raw_nl', $rawNlOpts);
+                                $source = substr($source, 0, $prevEnd) . $rawNl . substr($source, $sPos);
+                                $delta = strlen($rawNl) - $leadSepLen;
+                                $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                            }
                         }
                     } else {
                         $hasQuote = Text_Wiki_Internal_TokenStream::anyToken(
@@ -1285,6 +1333,15 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, strlen($dm[0]) - strlen($dm[3]));
                 continue;
             }
+            // REFCORR226 (#571): scored [[ul_]]/[[ol_]] immediately followed by a native
+            // markdown list (* / #) absorbs the separator newlines emitted before
+            // bullet_list_start/number_list_start so inline formatting can cross.
+            if ($scored && preg_match('/^([ \t]*\n(?:[ \t]*\n)*[ \t]*)(' . $d . '(\d+)' . $d . ')/', $rest, $nlNext)
+                && ($this->isTok($nlNext[3], $this->rule, 'bullet_list_start')
+                    || $this->isTok($nlNext[3], $this->rule, 'number_list_start'))) {
+                $source = substr($source, 0, $afterEnd) . substr($rest, strlen($nlNext[1]));
+                continue;
+            }
             // Adjacent explicit lists: 1 \n eaten, 2+ \n emit <br /> (REFCORR110 ak-003)
             if (preg_match('/^(\n+)(' . $d . '\d+' . $d . ')/', $rest, $rm) && isset($this->explicitBlocks[$rm[2]])) {
                 $nextIsScored = !empty($this->explicitBlocks[$rm[2]]['scored']);
@@ -1324,7 +1381,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         // REFCORR168 (#354) + REFCORR170 (#360): mid-line `x [[ol]]...[[/ol]]` or
                         // scored `x [[ul_]]...[[/ul]]` at EOF leaves the prefix bare (no <p>x</p>).
                         $midLineProseLead = true;
-                    } elseif (preg_match('/\n[ \t]*\n/', substr($source, $sPos + strlen($sTok), $ePos - $sPos - strlen($sTok))) !== 1) {
+                    } elseif (trim($lineLead) !== '' && preg_match('/\n[ \t]*\n/', substr($source, $sPos + strlen($sTok), $ePos - $sPos - strlen($sTok))) !== 1) {
                         $inlinePrev = true;
                     }
                 }
