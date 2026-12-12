@@ -1,0 +1,166 @@
+{
+  "provenance": {
+    "round": "REFCORR236",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "Account C",
+    "method": "authenticated AMC list/ListPagesModule %%content%% + edit/PageEditModule saved source verification",
+    "saved_source_matches": true,
+    "base_commit": "a954f4be8d0556b27bb2f33e7563058d16c0d2ab",
+    "issues": [
+      "#612",
+      "#613",
+      "#614",
+      "#615",
+      "#619",
+      "#620",
+      "#621"
+    ]
+  },
+  "cases": {
+    "rc236_01_612_3deep_unscored_h1_hr": {
+      "slug": "w100-s3-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-01",
+      "source": "[[a href=\"#1\"]]\nL1\n[[a_ href=\"#2\"]]\nL2\n[[a href=\"#3\"]]\nL3\n[[/a]]\n+ H1\n[[/a]]\n----\nTail\n[[/a]]",
+      "source_sha256": "a6ae1fa667f1fe8520b193bf68e51522984fdc24f52eb19ce9d07afd0e7ff8d5",
+      "live_html": "<p><a href=\"#1\"><br />\nL1</a><a href=\"#2\">L2<br /></a> <a href=\"#3\"><br />\nL3<br /></a></p>\n<h1><span>H1</span></h1>\n<hr />\n<p>Tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "rc236_02_612_3deep_scored_h1_hr": {
+      "slug": "w100-s3-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-02",
+      "source": "[[a_ href=\"#1\"]]\nL1\n[[a_ href=\"#2\"]]\nL2\n[[a href=\"#3\"]]\nL3\n[[/a]]\n+ H1\n[[/a]]\n----\nTail\n[[/a]]",
+      "source_sha256": "c9949c331b0971626b7478372b812de7669c370f8481cf368daf45d185a8f712",
+      "live_html": "<a href=\"#1\">L1</a><a href=\"#2\">L2<br /></a> <a href=\"#3\"><br />\nL3</a>\n<h1><span>H1</span></h1>\n<hr />\n<p>Tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "rc236_03_612_3deep_h2_quote": {
+      "slug": "w100-s3-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-03",
+      "source": "[[a href=\"#1\"]]\nL1\n[[a_ href=\"#2\"]]\nL2\n[[a href=\"#3\"]]\nL3\n[[/a]]\n++ H2\n[[/a]]\n> Quote\nTail\n[[/a]]",
+      "source_sha256": "bb9ed7a8233233410305fc4a2eddeede4e6e889ca5ea12a36d41b3345e86520f",
+      "live_html": "<p><a href=\"#1\"><br />\nL1</a><a href=\"#2\">L2<br /></a> <a href=\"#3\"><br />\nL3<br /></a></p>\n<h2><span>H2</span></h2>\n<blockquote>\n<p>Quote</p>\n</blockquote>\n<p>Tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "rc236_04_613_unscored_scored_code": {
+      "slug": "w100-s3-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-04",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a_ href=\"#2\"]]\nInner\n[[/a]]\n[[code]]\nx = 1\n[[/code]]\n[[/a]]\nAfter code",
+      "source_sha256": "125f449b7cf178dacb61901f40355864c627209795990e598770e5acd9594542",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter</a><a href=\"#2\">Inner<br /></a></p>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\nAfter code",
+      "saved_source_matches": true
+    },
+    "rc236_05_613_unscored_scored_math": {
+      "slug": "w100-s3-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-05",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a_ href=\"#2\"]]\nInner\n[[/a]]\n[[math]]\nx + 1\n[[/math]]\n[[/a]]\nAfter math",
+      "source_sha256": "dfbb5a2a2732a29dc1932ba55b8334879cb221b10122765fd13c489526fc664e",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter</a><a href=\"#2\">Inner<br /></a></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-143301-1\">\\begin{equation} x + 1 \\end{equation}</div>\nAfter math",
+      "saved_source_matches": true
+    },
+    "rc236_06_613_unscored_scored_html": {
+      "slug": "w100-s3-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-06",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a_ href=\"#2\"]]\nInner\n[[/a]]\n[[html]]\n<b>h</b>\n[[/html]]\n[[/a]]\nAfter html",
+      "source_sha256": "96d60efe8cc7f1ed7b5a926ad45a0a60deb336e7207bbe222b6bce23fda1a90e",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter</a><a href=\"#2\">Inner<br /></a></p>\n<p><iframe src=\"/w100-s3-06/html/8d4b6f861ffd996b8cdb0f623f7c4f9aeff25190-6588487411596868986\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe>After html</p>",
+      "saved_source_matches": true
+    },
+    "rc236_07_613_unscored_scored_note": {
+      "slug": "w100-s3-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-07",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a_ href=\"#2\"]]\nInner\n[[/a]]\n[[note]]\nNote body\n[[/note]]\n[[/a]]\nAfter note",
+      "source_sha256": "cd964426a3a1b0108ed4c49615076f303835e8fd908fa7a8366b17f20a84e392",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter</a><a href=\"#2\">Inner<br /></a></p>\n<div class=\"wiki-note\">\n<p>Note body</p>\n</div>\nAfter note",
+      "saved_source_matches": true
+    },
+    "rc236_08_613_unscored_scored_div_": {
+      "slug": "w100-s3-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-08",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a_ href=\"#2\"]]\nInner\n[[/a]]\n[[div_]]\nDiv body\n[[/div]]\n[[/a]]\nAfter div",
+      "source_sha256": "72a53c2b6cdba0d10ea9c012cc6c3cfb369b01175e673da4e2eb72dc4f97dd3e",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter</a><a href=\"#2\">Inner<br /></a></p>\n<div>Div body</div>\nAfter div",
+      "saved_source_matches": true
+    },
+    "rc236_09_614_unscored_unscored_math_tail": {
+      "slug": "w100-s3-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-09",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a href=\"#2\"]]\nInner\n[[/a]]\n[[math]]\nx + 1\n[[/math]]\n[[/a]]\nAfter math",
+      "source_sha256": "c10619ea5dcc57b82e8086a857ab0687a3ce61c00fb497e4a67709a26467e3cd",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter<br /></a> <a href=\"#2\"><br />\nInner<br /></a></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-419200-1\">\\begin{equation} x + 1 \\end{equation}</div>\n<p><br />\nAfter math</p>",
+      "saved_source_matches": true
+    },
+    "rc236_10_614_unscored_unscored_math_blank": {
+      "slug": "w100-s3-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-10",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a href=\"#2\"]]\nInner\n[[/a]]\n[[math]]\nx + 1\n[[/math]]\n[[/a]]\n\nAfter blank",
+      "source_sha256": "e1149b128bfdfeb7138996d1c895ee4848b6a989dee2addd0fc71c5e7c1ad001",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter<br /></a> <a href=\"#2\"><br />\nInner<br /></a></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-290314-1\">\\begin{equation} x + 1 \\end{equation}</div>\n<p>After blank</p>",
+      "saved_source_matches": true
+    },
+    "rc236_11_615_scored_unscored_toc": {
+      "slug": "w100-s3-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-11",
+      "source": "[[a_ href=\"#1\"]]\nOuter\n[[a href=\"#2\"]]\nInner\n[[/a]]\n[[toc]]\n[[/a]]\n+ Real H",
+      "source_sha256": "4c99fdd1b884f1ab209adbacb3ff88d25830f3e0507d2bcae36ebb8ae18c968c",
+      "live_html": "<a href=\"#1\">Outer<br /></a> <a href=\"#2\"><br />\nInner</a>\n<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">Real H</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<h1><span>Real H</span></h1>",
+      "saved_source_matches": true
+    },
+    "rc236_12_615_scored_unscored_fltoc": {
+      "slug": "w100-s3-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-12",
+      "source": "[[a_ href=\"#1\"]]\nOuter\n[[a href=\"#2\"]]\nInner\n[[/a]]\n[[f<toc]]\n[[/a]]\n+ Real H",
+      "source_sha256": "c4b8e3b85befb68d53259b0d1ed67e9b33eae1c6a7b157255405ea46165f106f",
+      "live_html": "<a href=\"#1\">Outer<br /></a> <a href=\"#2\"><br />\nInner</a>\n<div id=\"toc\" class=\"floatleft\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">Real H</a></div>\n</div>\n</div>\n<h1><span>Real H</span></h1>",
+      "saved_source_matches": true
+    },
+    "rc236_13_619_scored_h1_unscored_code": {
+      "slug": "w100-s3-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-13",
+      "source": "[[a_ href=\"#outer\"]]\n+ H\n[[a href=\"#inner\"]]\nIn\n[[/a]]\n[[code]]\nx = 1\n[[/code]]\n[[/a]]\nAfter",
+      "source_sha256": "535eb0d2d3275454a73773b161a3fe5c8f765c82cbd381650523e6c91f43866e",
+      "live_html": "<h1><a href=\"#outer\"><span>H</span></a></h1>\n<a href=\"#outer\"></a><a href=\"#inner\"><br />\nIn</a>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n<br />\n<br />\nAfter",
+      "saved_source_matches": true
+    },
+    "rc236_14_619_scored_h1_unscored_math": {
+      "slug": "w100-s3-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-14",
+      "source": "[[a_ href=\"#outer\"]]\n+ H\n[[a href=\"#inner\"]]\nIn\n[[/a]]\n[[math]]\nx = 1\n[[/math]]\n[[/a]]\nAfter",
+      "source_sha256": "afa2f0e0d9fa89912ded02b78497352e6a44995e33815a883d03b0f5194da0e2",
+      "live_html": "<h1><a href=\"#outer\"><span>H</span></a></h1>\n<a href=\"#outer\"></a><a href=\"#inner\"><br />\nIn</a><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-18394-1\">\\begin{equation} x = 1 \\end{equation}</div>\n<p><br />\nAfter</p>",
+      "saved_source_matches": true
+    },
+    "rc236_15_620_div_scored_anchor_inner_div": {
+      "slug": "w100-s3-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-15",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n[[div class=\"inner\"]]\nInner unscored\n[[/div]]\n[[/div]]",
+      "source_sha256": "941f8dec222c5e73d8d14aa4f08a47d4396f335fa5869b989dac27aa120ed3cb",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<div class=\"inner\">\n<p>Inner unscored</p>\n</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc236_16_620_div_scored_anchor_blockquote": {
+      "slug": "w100-s3-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-16",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n> Quote inside div\n[[/div]]",
+      "source_sha256": "39ea65c65d645b7208c5f9ba2447072fe583cfd19ac085bff0f9bdaa8b9b559d",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<blockquote>\n<p>Quote inside div</p>\n</blockquote>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc236_17_621_unscored_h1_before_hr": {
+      "slug": "w100-s3-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-17",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a href=\"#2\"]]\nInner\n[[/a]]\n+ H\n[[/a]]\n----",
+      "source_sha256": "3f32f7da605772858aa4bb5657140c1555ae5677be4545ab5144bc8842e31fb4",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter<br /></a> <a href=\"#2\"><br />\nInner<br /></a></p>\n<h1><span>H</span></h1>\n<hr />",
+      "saved_source_matches": true
+    },
+    "rc236_18_621_unscored_h1_before_text": {
+      "slug": "w100-s3-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s3-18",
+      "source": "[[a href=\"#1\"]]\nOuter\n[[a href=\"#2\"]]\nInner\n[[/a]]\n+ H\n[[/a]]\nPlain text",
+      "source_sha256": "ccaaa4a4fe12dc9bcfeeb61ecb975944871ba0a0db3fd1b5ff18b8f8e669f529",
+      "live_html": "<p><a href=\"#1\"><br />\nOuter<br /></a> <a href=\"#2\"><br />\nInner<br /></a></p>\n<h1><span>H</span></h1>\n<p><br />\nPlain text</p>",
+      "saved_source_matches": true
+    }
+  }
+}
