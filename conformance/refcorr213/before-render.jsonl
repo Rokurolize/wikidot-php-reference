@@ -1,0 +1,12 @@
+{"id": "505-witness", "output": "<div class=\"c\"><br />\nline</div>"}
+{"id": "505-var-multi-comment", "output": "<div class=\"c\"><br />\n<br />\nline</div>"}
+{"id": "505-ctrl-blank-around", "output": "<div class=\"c\">line</div>"}
+{"id": "505-var-no-attrs", "output": "<div><br />\nline</div>"}
+{"id": "505-ctrl-unscored", "output": "<div class=\"c\">\n<p><br />\nline</p>\n</div>"}
+{"id": "505-ctrl-mid-body", "output": "<div class=\"c\">line1<br />\n<br />\nline2</div>"}
+{"id": "505-ctrl-unindented", "output": "<div class=\"c\">line</div>"}
+{"id": "507-witness", "output": "<div class=\"shell\">[[tabview]]<br />\n[[tab Crossed]]<br />\n[[div class=&quot;in&quot;]]<span class=\"in2\">mix<br />\n[[/div]]</span>[[/tab]]<br />\n[[/tabview]]</div>"}
+{"id": "507-var-unscored-outer", "output": "<div class=\"shell\">\n<p>[[div class=&quot;in&quot;]]<span class=\"in2\">mix<br />\n[[/div]]</span>[[/tab]]<br />\ntail</p>\n</div>"}
+{"id": "507-var-anchor-collapse", "output": "<div class=\"shell\">[[div class=&quot;in&quot;]]<a href=\"#x\">mix<br />\n[[/div]]</a>[[/note]]<br />\ntail</div>"}
+{"id": "507-ctrl-enough-closers", "output": "<div class=\"shell\">\n<div class=\"in\">\n<p>body</p>\n</div>\n</div>"}
+{"id": "507-ctrl-end-tail", "output": "<div class=\"shell\">[[div class=&quot;in&quot;]]<span class=\"in2\">mix</span></div>\ntail<br />\n[[/div]]"}

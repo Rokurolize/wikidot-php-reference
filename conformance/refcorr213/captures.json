@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "round": "REFCORR213",
+    "date": "2026-12-12",
+    "base_commit": "92385f75f5a38321f8df1e8290ec67d58671c4f5",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w88-s3-",
+    "capture_method": "authenticated AMC list/ListPagesModule STARTM/%%content%%/ENDM + page.source.wiki_text",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "505-witness": {
+      "slug": "w88-s3-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-01",
+      "source": "[[div_ class=\"c\"]]\n   [!-- c --]\nline\n[[/div]]",
+      "live_html": "<div class=\"c\">line</div>",
+      "saved_source_matches": true
+    },
+    "505-var-multi-comment": {
+      "slug": "w88-s3-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-02",
+      "source": "[[div_ class=\"c\"]]\n   [!-- c1 --]\n  [!-- c2 --]\nline\n[[/div]]",
+      "live_html": "<div class=\"c\">line</div>",
+      "saved_source_matches": true
+    },
+    "505-ctrl-blank-around": {
+      "slug": "w88-s3-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-03",
+      "source": "[[div_ class=\"c\"]]\n\n   [!-- c --]\n\nline\n[[/div]]",
+      "live_html": "<div class=\"c\">line</div>",
+      "saved_source_matches": true
+    },
+    "505-var-no-attrs": {
+      "slug": "w88-s3-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-04",
+      "source": "[[div_]]\n  [!-- c --]\nline\n[[/div]]",
+      "live_html": "<div>line</div>",
+      "saved_source_matches": true
+    },
+    "505-ctrl-unscored": {
+      "slug": "w88-s3-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-05",
+      "source": "[[div class=\"c\"]]\n   [!-- c --]\nline\n[[/div]]",
+      "live_html": "<div class=\"c\">\n<p><br />\nline</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "505-ctrl-mid-body": {
+      "slug": "w88-s3-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-06",
+      "source": "[[div_ class=\"c\"]]\nline1\n   [!-- c --]\nline2\n[[/div]]",
+      "live_html": "<div class=\"c\">line1<br />\n<br />\nline2</div>",
+      "saved_source_matches": true
+    },
+    "505-ctrl-unindented": {
+      "slug": "w88-s3-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-07",
+      "source": "[[div_ class=\"c\"]]\n[!-- c --]\nline\n[[/div]]",
+      "live_html": "<div class=\"c\">line</div>",
+      "saved_source_matches": true
+    },
+    "507-witness": {
+      "slug": "w88-s3-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-08",
+      "source": "[[div_ class=\"shell\"]]\n[[tabview]]\n[[tab Crossed]]\n[[div class=\"in\"]]\n[[span_ class=\"in2\"]]\nmix\n[[/div]]\n[[/span]]\n[[/tab]]\n[[/tabview]]\n[[/div]]",
+      "live_html": "<div class=\"shell\">[[tabview]]<br />\n[[tab Crossed]]\n<div class=\"in\">\n<p>[[/tabview]]</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "507-var-unscored-outer": {
+      "slug": "w88-s3-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-09",
+      "source": "[[div class=\"shell\"]]\n[[div class=\"in\"]]\n[[span_ class=\"in2\"]]\nmix\n[[/div]]\n[[/span]]\n[[/tab]]\ntail\n[[/div]]",
+      "live_html": "<div class=\"shell\">\n<div class=\"in\">\n<p>tail</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "507-var-anchor-collapse": {
+      "slug": "w88-s3-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-10",
+      "source": "[[div_ class=\"shell\"]]\n[[div class=\"in\"]]\n[[a_ href=\"#x\"]]\nmix\n[[/div]]\n[[/a]]\n[[/note]]\ntail\n[[/div]]",
+      "live_html": "<div class=\"shell\">\n<div class=\"in\">\n<p>tail</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "507-ctrl-enough-closers": {
+      "slug": "w88-s3-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-11",
+      "source": "[[div_ class=\"shell\"]]\n[[div class=\"in\"]]\n[[span_ class=\"in2\"]]\nmix\n[[/div]]\n[[/span]]\n[[/tab]]\nbody\n[[/div]]\n[[/div]]",
+      "live_html": "<div class=\"shell\">\n<div class=\"in\">\n<p>body</p>\n</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "507-ctrl-end-tail": {
+      "slug": "w88-s3-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s3-12",
+      "source": "[[div_ class=\"shell\"]]\n[[div class=\"in\"]]\n[[span_ class=\"in2\"]]\nmix\n[[/div]]\n[[/span]]\ntail\n[[/div]]",
+      "live_html": "<div class=\"shell\">[[div class=&quot;in&quot;]]<span class=\"in2\">mix</span></div>\ntail<br />\n[[/div]]",
+      "saved_source_matches": true
+    }
+  }
+}
