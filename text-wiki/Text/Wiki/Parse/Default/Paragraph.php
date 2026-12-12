@@ -788,6 +788,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         if ($firstBlockRule === 'list' && $type === 'explicit_list_start') {
                             $firstBlockIsExplicitList = true;
                         }
+                        // REFCORR182 (#406): when a preceding loose-prose run leads into
+                        // an explicit [[li]] whose body had a blank-line split after a
+                        // literal lead segment (e.g. `c\n----\nd`), live Wikidot's
+                        // Paragraph pass splits inside the item and wraps the lead prose
+                        // in <p>, rather than leaving it bare.
+                        if ($firstBlockRule === 'list' && $type === 'explicit_item_start'
+                            && !empty($tok[1]['split_lead'])) {
+                            return false;
+                        }
                     }
                     $seenBlock = true;
                 } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type)

@@ -183,18 +183,26 @@ class Text_Wiki_Internal_ExplicitListParser
                             $delim
                         );
                         $hasLiteral = (trim(preg_replace('/' . $d . '\d+' . $d . '/', '', $chunk)) !== '');
+                        // REFCORR182 (#406): a pre-first-[[li]] chunk starting with a native
+                        // list (`# b` / `* b`) followed by trailing prose must stay bare for
+                        // Stage 2 tidy so tidy emits `<li style="list-style: none; display: inline">`.
+                        $startsWithNativeList = (preg_match('/^\s*' . $d . '(\d+)' . $d . '/', $chunk, $slm) === 1
+                            && ($this->isTok($slm[1], $this->rule, 'bullet_list_start')
+                                || $this->isTok($slm[1], $this->rule, 'number_list_start')));
                         if ($hasBqEnd) {
                             $stack[$depth - 1]['loose_wrapped'] = true;
                             $out .= $this->addListTok('explicit_none_item_start') . rtrim($chunk, "\n") . $this->addListTok('explicit_none_item_end');
-                        } elseif ($hasLiteral) {
+                        } elseif ($hasLiteral && !$startsWithNativeList) {
                             $out .= $this->addListTok('explicit_none_item_start') . rtrim($chunk, "\n") . $this->addListTok('explicit_none_item_end');
                         } else {
                             $out .= rtrim($chunk, "\n");
                         }
                     } else { $out .= $chunk; }
-                    $out .= $this->addListTok('explicit_item_start', array(
+                    $itemStartTok = $this->addListTok('explicit_item_start', array(
                         'attrs' => $this->buildListAttrs($attrStr), 'lead' => '',
                     ));
+                    $out .= $itemStartTok;
+                    $stack[$depth - 1]['li_start_key'] = Text_Wiki_Internal_TokenStream::singlePlaceholderId($itemStartTok, $delim);
                     $stack[$depth - 1]['in_li'] = true;
                     $stack[$depth - 1]['has_li'] = true;
                     $stack[$depth - 1]['li_depth'] = 1;
@@ -257,6 +265,9 @@ class Text_Wiki_Internal_ExplicitListParser
                             $liBodyStart = $opener['li_body_start'];
                             $chunk = substr($out, $liBodyStart) . $chunk;
                             $out = substr($out, 0, $liBodyStart);
+                        }
+                        if (!empty($opener['li_start_key']) && $this->liChunkHasSplitLiteralLead($chunk, $d)) {
+                            $this->wiki->tokens[$opener['li_start_key']][1]['split_lead'] = true;
                         }
                         $chunk = $this->formatLiChunk($chunk, $opener['in_span'], !empty($opener['scored']) && empty($opener['in_container']), !empty($opener['li_leading_nl']) || !empty($opener['in_div']) || !empty($opener['in_container']) || !empty($opener['in_span']) || $this->hasTrailingBlankLineAfterListClose($source, $pos));
                     }
@@ -405,6 +416,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($liScored && !$stack[$liFrameIdx]['in_span'] && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
                         $stack[$liFrameIdx]['scored_li_had_blank'] = true;
                         $stack[0]['scored_li_had_blank'] = true;
+                    }
+                    if (!empty($stack[$liFrameIdx]['li_start_key']) && $this->liChunkHasSplitLiteralLead($chunk, $d)) {
+                        $this->wiki->tokens[$stack[$liFrameIdx]['li_start_key']][1]['split_lead'] = true;
                     }
                     $chunk = $this->formatLiChunk($chunk, $stack[$liFrameIdx]['in_span'], $liScored, $wrapLast, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict);
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
@@ -635,6 +649,22 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         $tail = substr($source, $pos);
         return preg_match('/^(?:[ \t]*\n?[ \t]*\[\[\/(?:li|ul|ol)\]\])+[ \t]*\n(?![ \t]*\n)[ \t]*[^\s\[<]/i', $tail) === 1;
+    }
+    // REFCORR182 (#406): whether an explicit [[li]] body contains a blank-line
+    // split (e.g. from Horiz, Heading, Blockquote, or an authored blank line)
+    // after a non-empty literal lead segment, so Paragraph does not collapse
+    // preceding loose prose as a bare block lead-in into the item.
+    protected function liChunkHasSplitLiteralLead($chunk, $d)
+    {
+        $trimmed = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
+        if (preg_match('/\n[ \t]*\n/', $trimmed) !== 1) {
+            return false;
+        }
+        $segments = $this->splitExplicitItemSegments($trimmed);
+        if (count($segments) <= 1) {
+            return false;
+        }
+        return trim(preg_replace('/' . $d . '\d+' . $d . '/', '', $segments[0])) !== '';
     }
     protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false)
     {
