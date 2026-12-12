@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "round": "REFCORR251",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w111-rc251-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc251-01": {
+      "slug": "w111-rc251-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-01",
+      "source": "[[table class=\"t1\"]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[cell_]]X[[/cell]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "8d9f22f730e3f2f9a0d77c7a8144f73da8fd431d0e5478c8d133b99538b7c25d",
+      "live_html": "[[row]][[cell_]]X[[/cell]][[/row]]\n<table class=\"t1\">\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-02": {
+      "slug": "w111-rc251-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-02",
+      "source": "[[table class=\"t1\"]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[hcell_ style=\"color:red\"]]X[[/hcell]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "1cdf9605ffd83fdecb73009a50123f78244740c60560517e589d9c3b1f8795b5",
+      "live_html": "[[row]][[hcell_ style=&quot;color:red&quot;]]X[[/hcell]][[/row]]\n<table class=\"t1\">\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-03": {
+      "slug": "w111-rc251-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-03",
+      "source": "[[table class=\"t1\"]]\n[[row]][[cell_ style=\"color:red\"]]X[[/cell]][[/row]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "c28fdbad2b656946de831719c3a7209330bd8a1fc5ccef63a100ad2bfc9088bb",
+      "live_html": "<table class=\"t1\">\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-04": {
+      "slug": "w111-rc251-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-04",
+      "source": "[[table class=\"t1\"]]\n[[row]][[cell_]]L[[/cell]][[/row]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[cell_]]M[[/cell]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "cdfdf10eafc8520a152a9f1ebd88f707718f76ae869b3c9a5040e2db6f45db8a",
+      "live_html": "[[row]][[cell_]]M[[/cell]][[/row]]\n<table class=\"t1\">\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-05": {
+      "slug": "w111-rc251-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-05",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell_]]Z[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "383a025a014c71b0f86bc81b80c2dbc93e9be9cac1c5ab34af25160f95aef95d",
+      "live_html": "[[row]][[/row]]<br />\n[[row]][[cell_]]Z[[/cell]][[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-06": {
+      "slug": "w111-rc251-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-06",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]]loose[[/row]]\n[[row]][[hcell_]]Z[[/hcell]][[/row]]\n[[/table]]",
+      "source_sha256": "0133a4fdc2e36ac8bff9fd3f5635e670f0814effe671cec0a8770f4ec698c887",
+      "live_html": "[[row]]loose[[/row]]<br />\n[[row]][[hcell_]]Z[[/hcell]][[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-07": {
+      "slug": "w111-rc251-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-07",
+      "source": "[[table class=\"t1\"]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[/row]]\n[[row]][[cell_]]Z[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "5838b368b8d50c5d212357e50645d6bc0b6371664eea661ae6787bac47f8dd82",
+      "live_html": "[[row]][[/row]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell_]]Z[[/cell]][[/row]]\n<table class=\"t1\">\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-08": {
+      "slug": "w111-rc251-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-08",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row_]]bad[[/row]]\n[[row]][[cell_]]Z[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "961b05863180bf77c4eadc9b384148f2e55603ee8bb9facccff02dae8c2f357c",
+      "live_html": "[[row_]]bad[[/row]]<br />\n[[row]][[cell_]]Z[[/cell]][[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-09": {
+      "slug": "w111-rc251-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-09",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[cell_]]Z[[/cell]][[/row]]\n[[row]][[/row]]\n[[/table]]",
+      "source_sha256": "070c50b35eac6412c9570e35f2f980a934011a9487f52496e5b5de0034e40875",
+      "live_html": "<p>[[table]]<br />\n[[row]][[cell]]A[[/cell]][[/row]]<br />\n[[row]][[cell_]]Z[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc251-10": {
+      "slug": "w111-rc251-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-10",
+      "source": "[[table]]\n[[row]][[/row]]\n[[row]][[cell_]]Z[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "7c9c65b3a2045e44eb6ba63afcdd833b25df420d355c8064e6495dcb6d361344",
+      "live_html": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell_]]Z[[/cell]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc251-11": {
+      "slug": "w111-rc251-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-11",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[row]][[cell]]X[[/cell]][[/row]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "6695f0bb9e5b67f158e8e24d8e6f16d080600e4698dd4ed1094402c066df6339",
+      "live_html": "[[row]][[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<td>X</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-12": {
+      "slug": "w111-rc251-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-12",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]]\n[[row class=\"r2\"]][[cell]]X[[/cell]][[/row]]\n[[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "95c268d52c2fa19c6895cd2203125dc86138847e67c350919a1cce106e88e720",
+      "live_html": "[[row]][[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n<tr class=\"r2\">\n<td>X</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-13": {
+      "slug": "w111-rc251-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-13",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[row]][[row]][[cell]]X[[/cell]][[/row]][[/row]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "f8bd2f0d6802eb702fb54e0a77c1de835ae7c8e9e961b7fea5c279f0ff45ff3a",
+      "live_html": "[[row]][[row]][[/row]][[/row]]\n<table>\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<td>X</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc251-14": {
+      "slug": "w111-rc251-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-14",
+      "source": "[[table]]\n[[row]][[row]][[cell]]X[[/cell]][[/row]][[/row]]\n[[/table]]",
+      "source_sha256": "e9b7b1764faf82f3e0f528217f0ae17b5a06d64b773623710f775a342f437b04",
+      "live_html": "<p>[[table]]<br />\n[[row]][[row]][[cell]]X[[/cell]][[/row]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc251-15": {
+      "slug": "w111-rc251-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-15",
+      "source": "[[table]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row]][[row]][[cell]]X[[/cell]][[/row]][[/row]]\n[[/table]]",
+      "source_sha256": "540b12e7e529b63b00e653636a0088dae7403ea2bdfa68bcaaddccb36d2c2e36",
+      "live_html": "<p>[[table]]<br />\n[[row]][[cell]]A[[/cell]][[/row]]<br />\n[[row]][[row]][[cell]]X[[/cell]][[/row]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc251-16": {
+      "slug": "w111-rc251-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w111-rc251-16",
+      "source": "[[table class=\"t1\"]]\n[[row]][[cell]]A[[/cell]][[/row]]\n[[row class=\"outer\"]][[row]][[hcell]]H[[/hcell]][[cell]]X[[/cell]][[/row]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "73d8999f994a6874817cd1e135394a84b98038abd5ef68f3632d0353137eb828",
+      "live_html": "[[row class=&quot;outer&quot;]][[/row]]\n<table class=\"t1\">\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<th>H</th>\n<td>X</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    }
+  }
+}

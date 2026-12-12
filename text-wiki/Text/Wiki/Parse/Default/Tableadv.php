@@ -127,6 +127,35 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if (count($rows) === 0) {
             return $this->rejectOuterOrFallback($matches, $allowNestedScan);
         }
+        $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
+        // REFCORR251 (#675): when an outer [[row...]] wraps a nested
+        // [[row...]][[cell]]...[[/cell]][[/row]] (so $rowRe captured from the
+        // outer opener to the first [[/row]] and the body is invalid), unwrap
+        // to the inner valid [[row...]]...[[/row]] so the outer [[row...]] and
+        // trailing [[/row]] stay in the surrounding gaps for foster-parenting.
+        foreach ($rows as $rowIdx => $row) {
+            if ($this->isValidRowBody($row[2][0], $cellRe)
+                || stripos($row[2][0], '[[row') === false) {
+                continue;
+            }
+            if (preg_match_all('~\[\[row((?:\s[^\]]*)?)\]\]~si', $row[2][0], $innerOpens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+                $rowEndPos = $row[0][1] + strlen($row[0][0]);
+                $rowBodyEnd = $row[2][1] + strlen($row[2][0]);
+                foreach ($innerOpens as $io) {
+                    $innerStart = $row[2][1] + $io[0][1];
+                    $innerBodyStart = $innerStart + strlen($io[0][0]);
+                    $innerBody = substr($body, $innerBodyStart, $rowBodyEnd - $innerBodyStart);
+                    if ($this->isValidRowBody($innerBody, $cellRe)) {
+                        $rows[$rowIdx] = array(
+                            0 => array(substr($body, $innerStart, $rowEndPos - $innerStart), $innerStart),
+                            1 => array($io[1][0], $row[2][1] + $io[1][1]),
+                            2 => array($innerBody, $innerBodyStart),
+                        );
+                        break;
+                    }
+                }
+            }
+        }
         $rawLeadingRows = substr($body, 0, $rows[0][0][1]);
         $leadingRows = $rawLeadingRows;
         if ($allowNestedScan) {
@@ -144,7 +173,6 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $hasLeadingBacktrack = true;
         }
 
-        $cellRe = '~\[\[(cell|hcell)((?:\s[^\]]*)?)\]\](.*?)\[\[/(cell|hcell)\]\]~si';
         // REFCORR153 (#290): an unclosed [[cell]]/[[hcell]] before [[/row]] can
         // pair across row boundaries with a later [[/cell]]/[[/hcell]] (e.g.
         // inside a following [[row]] containing [[hcell_]]...[[/hcell]]),
@@ -223,9 +251,18 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // still satisfy live's outer table grammar when the final row body ends
         // with `[[/cell]]` or `[[/hcell]]`; peel them off so they stay literal
         // in the trailing gap and get foster-parented before `<table>`.
+        // REFCORR251 (#674): as long as the original final row before [[/table]]
+        // is valid or ends with [[/cell]]/[[/hcell]], peel all trailing invalid
+        // rows (including any preceding empty/non-cell-closer [[row]]...[[/row]]
+        // exposed after popping the final row) into the trailing gap.
+        $lastRowBody = $rows[count($rows) - 1][2][0];
+        $lastRowOk = $this->isValidRowBody($lastRowBody, $cellRe)
+            || preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $lastRowBody) === 1;
+        if (!$lastRowOk) {
+            return $this->rejectOuterOrFallback($matches, $allowNestedScan);
+        }
         while (count($rows) > 1
-            && !$this->isValidRowBody($rows[count($rows) - 1][2][0], $cellRe)
-            && preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $rows[count($rows) - 1][2][0]) === 1) {
+            && !$this->isValidRowBody($rows[count($rows) - 1][2][0], $cellRe)) {
             array_pop($rows);
         }
         // REFCORR248 (#663): the final remaining row must be valid (trailing
@@ -234,6 +271,9 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // (REFCORR148 #271), and any interior invalid [[row]]...[[/row]] between
         // valid rows is dropped from $rows so it falls into the inter-row $gap
         // and gets foster-parented before <table> by Stage 2 Tidy.
+        // REFCORR251 (#673): never backtrack $head past $firstValidRow; an
+        // interior invalid row ending in [[/cell]]/[[/hcell]] on an attributed
+        // table stays in the inter-row $gap instead of swallowing valid row 0.
         if (!$this->isValidRowBody($rows[count($rows) - 1][2][0], $cellRe)) {
             return $this->rejectOuterOrFallback($matches, $allowNestedScan);
         }
@@ -244,8 +284,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 if ($firstValidRow < 0) {
                     $firstValidRow = $rowIdx;
                 }
-            } elseif ($firstValidRow < 0
-                || ($head !== '' && preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $row[2][0]) === 1)) {
+            } elseif ($firstValidRow < 0) {
                 $lastBacktrackInvalidRow = $rowIdx;
             }
         }
@@ -376,10 +415,13 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             // not end with a cell closer (#301), reject the whole table.
             $trailingRowRe = '~\[\[row((?:\s[^\]]*)?|[^\s\]][^\]]*)\]\](.*?)\[\[/row\]\]~si';
             preg_match_all($trailingRowRe, $gap, $trailingRows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
-            $validTrailingRows = (count($trailingRows) > 0);
+            $trailingRowCount = count($trailingRows);
+            $validTrailingRows = ($trailingRowCount > 0);
             $trCursor = 0;
-            foreach ($trailingRows as $tr) {
-                $rowBodyOk = (preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $tr[2][0]) === 1);
+            foreach ($trailingRows as $trIdx => $tr) {
+                $isLastTrailing = ($trIdx === $trailingRowCount - 1);
+                $rowBodyOk = (!$isLastTrailing
+                    || preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $tr[2][0]) === 1);
                 if (trim(substr($gap, $trCursor, $tr[0][1] - $trCursor)) !== ''
                     || !$rowBodyOk) {
                     $validTrailingRows = false;
