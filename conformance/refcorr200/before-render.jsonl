@@ -1,0 +1,12 @@
+{"id": "i462-witness-eof-spaces", "output": "<p><a href=\"#e\">body</a></p>"}
+{"id": "i462-witness-lead-line", "output": "<p>Lead<a href=\"#e\">body</a></p>"}
+{"id": "i462-var-single-line-eof-spaces", "output": "<p><a href=\"#e\">body</a></p>"}
+{"id": "i462-var-eof-tabs", "output": "<p><a href=\"#e\">body</a></p>"}
+{"id": "i462-var-eof-spaces-and-nl", "output": "<p><a href=\"#e\">body</a></p>"}
+{"id": "i462-var-lead-single-line-eof-space", "output": "<p>Lead<a href=\"#e\">body</a></p>"}
+{"id": "i462-var-multiline-no-blank-eof-spaces", "output": "<p><a href=\"#e\">body</a></p>"}
+{"id": "i462-var-bq-eof-spaces", "output": "<blockquote>\n<p><a href=\"#e\">body</a></p>\n</blockquote>"}
+{"id": "i462-ctrl-spaces-before-single-nl-text", "output": "<p><a href=\"#e\">body</a><br />\nAfter</p>"}
+{"id": "i462-ctrl-spaces-before-blank-line-text", "output": "<p><a href=\"#e\">body</a></p>\n<p>After</p>"}
+{"id": "i462-ctrl-unscored-eof-spaces", "output": "<p><a href=\"#e\"><br />\nbody</a></p>\n<p><a href=\"#e\"></a></p>"}
+{"id": "i462-ctrl-collapsible-eof-spaces", "output": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"#e\">body</a></p>\n</div>\n</div>\n</div>"}

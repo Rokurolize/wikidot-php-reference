@@ -544,6 +544,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 if (!$nextIsBlock && preg_match($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                     $scoredCollapsedTrailBreak = true;
+                } elseif (!$nextIsBlock && preg_match($inBqLine ? '/^[ \t]+(?=\n*\z)/' : '/^[ \t]+\n*\z/', $afterScored, $nm)) {
+                    // REFCORR200 (#462): consume trailing horizontal whitespace at EOF
+                    // after scored [[a_ ...]]...[[/a]] so Paragraph leaves it unwrapped
+                    // (matching live Wikidot, which trims trailing whitespace at EOF);
+                    // inside `> ` blockquote lines, preserve the trailing newline for
+                    // Blockquote.
+                    $nextPos += strlen($nm[0]);
+                    if (!$inBqLine) {
+                        $scoredCollapsedTrailBreak = true;
+                    }
                 } elseif ($nextIsBlock
                     && $inBqLine
                     && preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
