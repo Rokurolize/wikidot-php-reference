@@ -142,18 +142,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 continue;
             }
 
-            // Invalid characters in [[# ...]]: if closed by ']]]' and not preceded
-            // by '[', leave literal (so Url does not partially consume it).
-            $precededByBracket = ($fullStart > 0 && $source[$fullStart - 1] === '[');
-            if ($residualCloser && !$precededByBracket) {
-                $tok = $this->wiki->addToken($this->rule, array(
-                    'type' => 'literal',
-                    'text' => $m[0][0]
-                ));
-                $out .= $tok;
-                $cursor = $fullStart + $fullLen;
-                continue;
-            }
+            // REFCORR249 (#665): live Wikidot renders invalid-name [[# ...]]] as
+            // the invalid_named pseudo-link followed by the residual `]`.
 
             // Split leading/trailing horizontal spaces around the invalid name.
             $leadWs = '';

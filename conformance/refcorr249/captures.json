@@ -1,0 +1,145 @@
+{
+  "provenance": {
+    "round": "REFCORR249",
+    "issues": [
+      "#665",
+      "#666"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + edit/PageEditModule saved source verification",
+    "date": "2026-12-13",
+    "base_sha": "b5fea4b7952fbb84f5bc0f7ce8e67c0c1fa6d09b",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc249-01": {
+      "slug": "w109-rc249-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-01",
+      "source": "[[# a b]]]",
+      "source_sha256": "8c67f752efb33b4720a76a149365baa6a943c3d6d6c4ecae05a20b7b9e9784dc",
+      "live_html": "<p>[<a href=\"javascript:;\">a b</a>]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-02": {
+      "slug": "w109-rc249-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-02",
+      "source": "x[[# a b]]]y",
+      "source_sha256": "b21d35794edd96c1c610a132418ab22d6e541cdfbee65945c5b0144cfca1a3a9",
+      "live_html": "<p>x[<a href=\"javascript:;\">a b</a>]]y</p>",
+      "saved_source_matches": true
+    },
+    "rc249-03": {
+      "slug": "w109-rc249-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-03",
+      "source": "[[[# a b]]]",
+      "source_sha256": "8b5f802b1e72a34c34b20ddb14c8200d6c79e2eefe23c1674b9656093f430581",
+      "live_html": "<p>[[<a href=\"javascript:;\">a b</a>]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-04": {
+      "slug": "w109-rc249-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-04",
+      "source": "[[#  spaced  ]]]",
+      "source_sha256": "7a61512a8e195b25ad635d47c35ffc2ffe053f6bff537f3910b6553a4446ddb1",
+      "live_html": "<p>[ <a href=\"javascript:;\">spaced</a> ]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-05": {
+      "slug": "w109-rc249-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-05",
+      "source": "[[# valid-name]]]",
+      "source_sha256": "cf23edd98a6c237cb3de996fb9b0e4ad4dbf34d660f519ed500d9e2d5ebcadcc",
+      "live_html": "<p><a name=\"valid-name\"></a>]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-06": {
+      "slug": "w109-rc249-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-06",
+      "source": "[[# a b]]]]",
+      "source_sha256": "64482ec6f75fe8d5827f01f179e36198a342b43a6038100c2be46c76042475ab",
+      "live_html": "<p>[<a href=\"javascript:;\">a b</a>]]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-07": {
+      "slug": "w109-rc249-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-07",
+      "source": "[[# !@#]]]",
+      "source_sha256": "e4413a1e89a8f51a0a20c8580c1e69d3c3fc4b339dd6b805b719d8213fc6ff06",
+      "live_html": "<p>[<a href=\"javascript:;\">!@#</a>]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-08": {
+      "slug": "w109-rc249-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-08",
+      "source": ": [[# a : b]]] : def",
+      "source_sha256": "8f214df6ed27d25ffeefdcbd5e02d8e62616ce7cea0741f95adafed1c216c38d",
+      "live_html": "<dl>\n<dt>[[# a</dt>\n<dd>b]]] : def</dd>\n</dl>",
+      "saved_source_matches": true
+    },
+    "rc249-09": {
+      "slug": "w109-rc249-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-09",
+      "source": "[[=]]\n[[# x]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\n[[/=]]",
+      "source_sha256": "28b4486233650d820a2010b765820ac7f388cacf48a93df7f0fd6b7a55939a93",
+      "live_html": "<div style=\"text-align: center;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc249-10": {
+      "slug": "w109-rc249-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-10",
+      "source": "[[=]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\n[[/=]]",
+      "source_sha256": "77f56629c36ccfcd2f144c810e958b05a80bc48b9a6d483cd4aab48d919176ae",
+      "live_html": "<p>[[=]]<a href=\"https://example.com\">y</a>[[/=]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-11": {
+      "slug": "w109-rc249-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-11",
+      "source": "[[<]]\n[[# x]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\n[[/<]]",
+      "source_sha256": "75ab11356f8a2dc454bf9d4cbfb7cdd72cdd45efd45104a34572170b88246d90",
+      "live_html": "<div style=\"text-align: left;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc249-12": {
+      "slug": "w109-rc249-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-12",
+      "source": "[[>]]\n[[# x]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\n[[/>]]",
+      "source_sha256": "03b37c86fabde54cc638ac03ab62906cd28a6c9e7797b76903fec0dedf310482",
+      "live_html": "<div style=\"text-align: right;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc249-13": {
+      "slug": "w109-rc249-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-13",
+      "source": "[[==]]\n[[# x]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\n[[/==]]",
+      "source_sha256": "0ed2efaf0b584c20e02214e5c4a783d33876c60c50f4f8ec6dd44b36cbb9a85d",
+      "live_html": "<div style=\"text-align: justify;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a></p>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc249-14": {
+      "slug": "w109-rc249-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-14",
+      "source": "[[=]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\n----\n[[/=]]",
+      "source_sha256": "b8fb5b592ca83b3ab6a39f2a5def4411a109ce3dc3562577c1e4de77894567d1",
+      "live_html": "[[=]]<a href=\"https://example.com\">y</a>\n<hr />\n<p>[[/=]]</p>",
+      "saved_source_matches": true
+    },
+    "rc249-15": {
+      "slug": "w109-rc249-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-15",
+      "source": "[[=]]\n[[# x]]\n[[a_ href=\"https://example.com\"]]y[[/a]]\nAfter\n[[/=]]",
+      "source_sha256": "9e82ecf5d2b62308f40f4d4c25d6c6d5d86e282c5a6f98ab2cb3f0524faf0b0b",
+      "live_html": "<div style=\"text-align: center;\">\n<p><a name=\"x\"></a><a href=\"https://example.com\">y</a>After</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc249-16": {
+      "slug": "w109-rc249-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w109-rc249-16",
+      "source": "[[# x]]\n[[a_ href=\"https://example.com\"]]y[[/a]]",
+      "source_sha256": "9ed998bea9e61e69de1d7193b1c8415152860929d1c6d7491cb939aecf20936c",
+      "live_html": "<a name=\"x\"></a><a href=\"https://example.com\">y</a>",
+      "saved_source_matches": true
+    }
+  }
+}
