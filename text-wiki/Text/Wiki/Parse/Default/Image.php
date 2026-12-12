@@ -73,6 +73,60 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
      * @see parse()
      */
     public $url = '';
+    private $deflistDepthPoints = array();
+    private $currentMatchOffset = 0;
+
+    function parse() {
+        $this->deflistDepthPoints = array();
+        $this->currentMatchOffset = 0;
+        $delim = $this->wiki->delim;
+        $src = $this->wiki->source;
+        if ($src !== '' && strpos($src, $delim) !== false
+            && preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $src, $allToks, PREG_OFFSET_CAPTURE)) {
+            $depth = 0;
+            foreach ($allToks[1] as $idx => $tokMatch) {
+                $tid = (int)$tokMatch[0];
+                $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+                if ($tok && $tok[0] === 'Deflist' && isset($tok[1]['type'])) {
+                    if ($tok[1]['type'] === 'list_start') {
+                        $depth++;
+                        $this->deflistDepthPoints[] = array($allToks[0][$idx][1], $depth);
+                    } elseif ($tok[1]['type'] === 'list_end') {
+                        if ($depth > 0) {
+                            $depth--;
+                        }
+                        $this->deflistDepthPoints[] = array($allToks[0][$idx][1], $depth);
+                    }
+                }
+            }
+        }
+        $this->wiki->source = preg_replace_callback(
+            $this->regex,
+            function ($matches) {
+                $this->currentMatchOffset = $matches[0][1];
+                $plain = array();
+                foreach ($matches as $k => $v) {
+                    $plain[$k] = is_array($v) ? $v[0] : $v;
+                }
+                return $this->process($plain);
+            },
+            $this->wiki->source,
+            -1,
+            $count,
+            PREG_OFFSET_CAPTURE
+        );
+    }
+
+    private function _inDeflistAt($offset) {
+        $depth = 0;
+        foreach ($this->deflistDepthPoints as $pt) {
+            if ($pt[0] >= $offset) {
+                break;
+            }
+            $depth = $pt[1];
+        }
+        return $depth > 0;
+    }
 
     /**
      * Constructor.
@@ -313,6 +367,10 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
         
         // REFCORR6: the alignment newlines are returned outside the
         // token; the claimed source span is the whole [[image ...]].
-        return ($align ? "\n\n" : '') . $this->wiki->addToken($this->rule, $options, false, $matches[0]) . ($align ? "\n\n" : '');
+        // REFCORR230 (#586): inside a Deflist (<dl>/<dd>), do not inject
+        // blank-line paragraph breaks around aligned images, so trailing
+        // text in the final <dd> stays unwrapped on live Wikidot.
+        $wrapBreaks = ($align && !$this->_inDeflistAt($this->currentMatchOffset));
+        return ($wrapBreaks ? "\n\n" : '') . $this->wiki->addToken($this->rule, $options, false, $matches[0]) . ($wrapBreaks ? "\n\n" : '');
     }
 }

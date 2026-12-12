@@ -1,0 +1,125 @@
+{
+  "provenance": {
+    "round": "REFCORR230",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "slug_prefix": "w98-s2-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + PageEditModule saved_source",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc230_01_deflist_fright_img_end": {
+      "slug": "w98-s2-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-01",
+      "source": ": T : [[f>image https://example.com/a.png]] end",
+      "source_sha256": "872b0187dfdf94812d003493965fe39f2d151a8621779e520402495f327ba6bf",
+      "live_html": "<dl>\n<dt>T</dt>\n<dd>\n<div class=\"image-container floatright\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\nend</dd>\n</dl>",
+      "saved_source_matches": true
+    },
+    "rc230_02_deflist_fleft_img_end": {
+      "slug": "w98-s2-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-02",
+      "source": ": T : [[f<image https://example.com/a.png]] end",
+      "source_sha256": "4577cb1b632a4afb3cddaee8511a9b85d15fb7985e8d9cf11e925cc742b32eb8",
+      "live_html": "<dl>\n<dt>T</dt>\n<dd>\n<div class=\"image-container floatleft\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\nend</dd>\n</dl>",
+      "saved_source_matches": true
+    },
+    "rc230_03_deflist_center_img_end": {
+      "slug": "w98-s2-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-03",
+      "source": ": T : [[=image https://example.com/a.png]] end",
+      "source_sha256": "19a012a7dbce2f1e1c37db564a9bedb798448c8504c21a811674485592096113",
+      "live_html": "<dl>\n<dt>T</dt>\n<dd>\n<div class=\"image-container aligncenter\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\nend</dd>\n</dl>",
+      "saved_source_matches": true
+    },
+    "rc230_04_deflist_pre_and_post_img": {
+      "slug": "w98-s2-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-04",
+      "source": ": T : pre [[f>image https://example.com/a.png]] post",
+      "source_sha256": "9b747588eea2475c4d3f4f8c31468838c24a65e0d072d2d84c9b46f98c0e498c",
+      "live_html": "<dl>\n<dt>T</dt>\n<dd>pre\n<div class=\"image-container floatright\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\npost</dd>\n</dl>",
+      "saved_source_matches": true
+    },
+    "rc230_05_deflist_multi_items_img": {
+      "slug": "w98-s2-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-05",
+      "source": ": T1 : [[f<image https://example.com/a.png]] mid\n: T2 : [[f>image https://example.com/b.png]] end",
+      "source_sha256": "2a6b3d18255de65336b8f55c8679d79f17c5dabcb9a24d403ada50c86e484713",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>\n<div class=\"image-container floatleft\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\nmid</dd>\n<dt>T2</dt>\n<dd>\n<div class=\"image-container floatright\"><img src=\"https://example.com/b.png\" alt=\"b.png\" class=\"image\" /></div>\nend</dd>\n</dl>",
+      "saved_source_matches": true
+    },
+    "rc230_06_span_para_divalign": {
+      "slug": "w98-s2-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-06",
+      "source": "[[span style=\"color:navy\"]]\nLead\n\n[[=]]\nAligned\n[[/=]]\n[[/span]]",
+      "source_sha256": "6fc9e4458d45bd08540afd71ed11dc4a5c0efb9c1df3ae7703e961cfc86b030e",
+      "live_html": "<p><span style=\"color:navy\"><br />\nLead</span></p>\n<div style=\"text-align: center;\"><span style=\"color:navy\"><br />\n<br /></span>\n<p><span style=\"color:navy\">Aligned</span></p>\n</div>\n<span style=\"color:navy\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_07_span_bq_divalign_right": {
+      "slug": "w98-s2-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-07",
+      "source": "[[span class=\"box\"]]\n> Q\n\n[[>]]\nRight\n[[/>]]\n[[/span]]",
+      "source_sha256": "297a16b9ed74840b3829a2de3a44598e411fbd3476fe942498ffb2fe469815e4",
+      "live_html": "<blockquote>\n<p><span class=\"box\">Q</span></p>\n</blockquote>\n<div style=\"text-align: right;\"><span class=\"box\"><br />\n<br /></span>\n<p><span class=\"box\">Right</span></p>\n</div>\n<span class=\"box\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_08_span_deflist_divalign_justify": {
+      "slug": "w98-s2-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-08",
+      "source": "[[span id=\"s1\"]]\n: T : D\n\n[[==]]\nJustified\n[[/==]]\n[[/span]]",
+      "source_sha256": "f56de6e07bf9df49cde06ad1c7cf3ca0112c6445f5a724f97f4bbc62ea1b9734",
+      "live_html": "<span id=\"u-s1\"><br /></span>\n<dl>\n<dt><span id=\"u-s1\">T</span></dt>\n<dd><span id=\"u-s1\">D</span></dd>\n</dl>\n<p><span id=\"u-s1\"></span></p>\n<div style=\"text-align: justify;\"><span id=\"u-s1\"><br />\n<br /></span>\n<p><span id=\"u-s1\">Justified</span></p>\n<p><span id=\"u-s1\"></span></p>\n</div>\n<span id=\"u-s1\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_09_ctrl_span_first_divalign": {
+      "slug": "w98-s2-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-09",
+      "source": "[[span style=\"color:navy\"]]\n[[=]]\nFirst\n[[/=]]\n[[/span]]",
+      "source_sha256": "804ee5204b1d2dad39a7db4bdb70f00d106c3486caa52e03e8d3d071d05dada4",
+      "live_html": "<p><span style=\"color:navy\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"color:navy\"><br />\n<br /></span>\n<p><span style=\"color:navy\">First</span></p>\n</div>\n<span style=\"color:navy\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_10_size_consec_center_right": {
+      "slug": "w98-s2-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-10",
+      "source": "[[size 120%]]\n[[=]]\nC1\n[[/=]]\n[[>]]\nR1\n[[/>]]\n[[/size]]",
+      "source_sha256": "1ccb916bd698035aebdbdf22f59bad3994a9b24530dce014534298278d1dfb0a",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">C1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: right;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">R1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_11_size_consec_three_aligns": {
+      "slug": "w98-s2-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-11",
+      "source": "[[size 120%]]\n[[=]]\nC1\n[[/=]]\n[[==]]\nJ1\n[[/==]]\n[[<]]\nL1\n[[/<]]\n[[/size]]",
+      "source_sha256": "32c1fd033c98e4701c872e5641785d92eb48f2cf48837763aa7fbca657ed6712",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">C1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: justify;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">J1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: left;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">L1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_12_size_consec_right_center": {
+      "slug": "w98-s2-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-12",
+      "source": "[[size 120%]]\n[[>]]\nR1\n[[/>]]\n[[=]]\nC1\n[[/=]]\n[[/size]]",
+      "source_sha256": "3b58b18bd8926eee2352aadda63b0942db0272f9f95512a84732d4cae75f028b",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: right;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">R1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">C1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_13_size_consec_center_center": {
+      "slug": "w98-s2-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-13",
+      "source": "[[size 120%]]\n[[=]]\nC1\n[[/=]]\n[[=]]\nC2\n[[/=]]\n[[/size]]",
+      "source_sha256": "47b0aff3a90e10b3687033e9392633fc971d5da4ed76eda4d8048539d935f1c8",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">C1</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">C2</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "rc230_14_span_consec_center_left": {
+      "slug": "w98-s2-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s2-14",
+      "source": "[[span style=\"color:teal\"]]\n[[=]]\nC1\n[[/=]]\n[[<]]\nL1\n[[/<]]\n[[/span]]",
+      "source_sha256": "b18b25f85543c06c6e1f9b669ac68b61d6fa8157cf70729749e78bb1fb5b4d97",
+      "live_html": "<p><span style=\"color:teal\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"color:teal\"><br />\n<br /></span>\n<p><span style=\"color:teal\">C1</span></p>\n</div>\n<span style=\"color:teal\"><br /></span>\n<div style=\"text-align: left;\"><span style=\"color:teal\"><br />\n<br /></span>\n<p><span style=\"color:teal\">L1</span></p>\n</div>\n<span style=\"color:teal\"><br /></span>",
+      "saved_source_matches": true
+    }
+  }
+}

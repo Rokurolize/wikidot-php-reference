@@ -170,15 +170,22 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                             }
                         }
                     }
-                } elseif ($rule === 'Size') {
+                } elseif ($rule === 'Size' || $rule === 'Span') {
+                    // REFCORR230 (#587): track both Size and Span inline scopes.
                     if ($type === 'start') {
                         $openSizes[] = array(
+                            'rule' => $rule,
                             'block_balance0' => $blockBalance,
                             'crossed' => false,
                             'segmented' => false,
                         );
-                    } elseif ($type === 'end' && !empty($openSizes)) {
-                        array_pop($openSizes);
+                    } elseif ($type === 'end') {
+                        for ($k = count($openSizes) - 1; $k >= 0; $k--) {
+                            if ($openSizes[$k]['rule'] === $rule) {
+                                array_splice($openSizes, $k, 1);
+                                break;
+                            }
+                        }
                     }
                 } elseif ($rule === 'Divalign' && $type === 'end') {
                     // Already-processed center Divalign:end segments open sizes.
@@ -244,6 +251,22 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
             }
             $inSize = $this->_needsSizeLeadAtom($src, $cand, $m[1][1]);
             $out .= substr($src, $last, $cand - $last);
+            // REFCORR230 (#588): when an alignment block immediately follows
+            // a previous Divalign:end on the next line (single \n) inside an
+            // open [[size]]/[[span]], split the run with an explicit Newline
+            // token + blank line so Divalign:end keeps its <br /> and the
+            // next Divalign:start still gets wrapped in <p>...</p> by Paragraph.
+            if ($inSize) {
+                $delimQ = preg_quote($this->wiki->delim, '/');
+                if (preg_match('/(' . $delimQ . '(\d+)' . $delimQ . ')\n\z/', $out, $em)) {
+                    $etok = isset($this->wiki->tokens[(int)$em[2]]) ? $this->wiki->tokens[(int)$em[2]] : null;
+                    if ($etok !== null && $etok[0] === 'Divalign'
+                        && isset($etok[1]['type']) && $etok[1]['type'] === 'end') {
+                        $nlTok = $this->wiki->addToken('Newline', array());
+                        $out = substr($out, 0, -1) . $nlTok . "\n\n";
+                    }
+                }
+            }
             $out .= $this->process($m[1], $inSize);
             $last = $m[0];
             $pos = $m[0];
