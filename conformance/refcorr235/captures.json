@@ -1,0 +1,179 @@
+{
+  "provenance": {
+    "round": "REFCORR235",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w100-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "i616-witness-color-ol-eof": {
+      "slug": "w100-s1-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-01",
+      "source": "##green|After[[ol]]\n[[li]]Inside##[[/li]]\n[[/ol]]",
+      "source_sha256": "dd1250033c22c806c4aff65ecaacafd3fe1f867981e7f547bb887d0c96089e04",
+      "live_html": "<span style=\"color: green\">After</span>\n<ol>\n<li><span style=\"color: green\">Inside</span></li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<span style=\"color: green\">After</span>\n<ol>\n<li><span style=\"color: green\">Inside</span></li>\n</ol>\n<br />",
+      "matches_local": true
+    },
+    "i616-witness-ul-scored-then-color-ol": {
+      "slug": "w100-s1-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-02",
+      "source": "[[ul_]]\n[[li]]A[[/li]]\n[[/ul]]\n##green|After[[ol]]\n[[li]]Inside##[[/li]]\n[[/ol]]",
+      "source_sha256": "f7d0d5f7bf1ab1b7f8ecd899cc8016ca400238f6cf790f2abe280dd57a713fc5",
+      "live_html": "<ul>\n<li>A</li>\n</ul>\n<span style=\"color: green\">After</span>\n<ol>\n<li><span style=\"color: green\">Inside</span></li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>A</li>\n</ul>\n<span style=\"color: green\">After</span>\n<ol>\n<li><span style=\"color: green\">Inside</span></li>\n</ol>\n<br />",
+      "matches_local": true
+    },
+    "i616-var-hex-color-ol-eof": {
+      "slug": "w100-s1-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-03",
+      "source": "###ff0088|HexLead[[ol]]\n[[li]]HexBody##[[/li]]\n[[/ol]]",
+      "source_sha256": "96a34aadc33b5c9960351948d1944c5dec3ee0d1d70304dcf8699e41ee9f8f6e",
+      "live_html": "<span style=\"color: #ff0088\">HexLead</span>\n<ol>\n<li><span style=\"color: #ff0088\">HexBody</span></li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<span style=\"color: #ff0088\">HexLead</span>\n<ol>\n<li><span style=\"color: #ff0088\">HexBody</span></li>\n</ol>\n<br />",
+      "matches_local": true
+    },
+    "i616-var-ol-scored-then-color-ul": {
+      "slug": "w100-s1-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-04",
+      "source": "[[ol_]]\n[[li]]One[[/li]]\n[[/ol]]\n##blue|Lead[[ul]]\n[[li]]Body##[[/li]]\n[[/ul]]",
+      "source_sha256": "1cb021f01c39cd6b102492e2a5450cee6dc9e1bd32403a9d77d69d8a55f832f8",
+      "live_html": "<ol>\n<li>One</li>\n</ol>\n<span style=\"color: blue\">Lead</span>\n<ul>\n<li><span style=\"color: blue\">Body</span></li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ol>\n<li>One</li>\n</ol>\n<span style=\"color: blue\">Lead</span>\n<ul>\n<li><span style=\"color: blue\">Body</span></li>\n</ul>\n<br />",
+      "matches_local": true
+    },
+    "i616-ctrl-plain-ol-eof": {
+      "slug": "w100-s1-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-05",
+      "source": "After [[ol]]\n[[li]]Inside[[/li]]\n[[/ol]]",
+      "source_sha256": "1160a7f13a10fd66f87781e7d277def288aff2ae947bcc868995cf3adb34fbe9",
+      "live_html": "After\n<ol>\n<li>Inside</li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "After\n<ol>\n<li>Inside</li>\n</ol>\n<br />",
+      "matches_local": true
+    },
+    "i617-witness-ul-loose-prefix-eof": {
+      "slug": "w100-s1-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-06",
+      "source": "[[Ul]]\nLoose\n[[Li]]Item[[/Li]]\n[[/Ul]]",
+      "source_sha256": "d1c94a4311cfeaca304a9eb3399ab270dc0e91b9ad463517015bd3e0cc3de210",
+      "live_html": "Loose\n<ul>\n<li>Item<br />",
+      "saved_source_matches": true,
+      "local_html": "Loose\n<ul>\n<li>Item<br />",
+      "matches_local": true
+    },
+    "i617-witness-ul-loose-prefix-tail": {
+      "slug": "w100-s1-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-07",
+      "source": "[[Ul]]\nLoose\n[[Li]]Item[[/Li]]\n[[/Ul]]\n\nTail",
+      "source_sha256": "104336f5d31fb1b12db464b4e6052f76096b3d16002cdcfdc941dd8ad73183c2",
+      "live_html": "<p>Loose</p>\n<ul>\n<li>Item<br />\nTail</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<p>Loose</p>\n<ul>\n<li>Item<br />\nTail</li>\n</ul>",
+      "matches_local": true
+    },
+    "i617-witness-ul-loose-before-and-after": {
+      "slug": "w100-s1-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-08",
+      "source": "[[Ul class=\"loose\"]]\nLoose before first Li\n[[Li style=\"font-weight:bold\"]]Middle item[[/Li]]\nLoose after Li\n[[/Ul]]\n\nTrailing paragraph",
+      "source_sha256": "8aeef0803decfd8e325a5f782eca467ef185a0a7a9d6e8d91b6f7f320b67b1b7",
+      "live_html": "<p>Loose before first Li</p>\n<ul>\n<li style=\"font-weight:bold\">Middle itemLoose after Li<br />\nTrailing paragraph</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<p>Loose before first Li</p>\n<ul>\n<li style=\"font-weight:bold\">Middle itemLoose after Li<br />\nTrailing paragraph</li>\n</ul>",
+      "matches_local": true
+    },
+    "i617-var-ol-loose-prefix-eof": {
+      "slug": "w100-s1-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-09",
+      "source": "[[Ol]]\nLoose ol\n[[Li]]Item[[/Li]]\n[[/Ol]]",
+      "source_sha256": "9af7d952b966e7b6869ea36c939eb3f4eeb113cfea564dea9c0dbb7052866003",
+      "live_html": "Loose ol\n<ul>\n<li>Item<br />",
+      "saved_source_matches": true,
+      "local_html": "Loose ol\n<ul>\n<li>Item<br />",
+      "matches_local": true
+    },
+    "i617-var-upper-ul-loose-prefix-two-li": {
+      "slug": "w100-s1-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-10",
+      "source": "[[UL]]\nIntro\n[[LI]]One[[/LI]]\n[[LI]]Two[[/LI]]\n[[/UL]]\n\nEnd",
+      "source_sha256": "39fed7f229156f702e84b50837150f7788c9ee0662d0493277f31b8f9dd84f06",
+      "live_html": "<p>Intro</p>\n<ul>\n<li>One</li>\n<li>Two<br />\nEnd</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<p>Intro</p>\n<ul>\n<li>One</li>\n<li>Two<br />\nEnd</li>\n</ul>",
+      "matches_local": true
+    },
+    "i617-ctrl-lower-ul-loose-prefix": {
+      "slug": "w100-s1-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-11",
+      "source": "[[ul]]\nLoose\n[[li]]Item[[/li]]\n[[/ul]]",
+      "source_sha256": "21777454245244c826d9d4095d7f380977464b76bdd05fdd9088de4aa99c4912",
+      "live_html": "<ul>\n<li style=\"list-style: none\">Loose</li>\n<li>Item</li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li style=\"list-style: none\">Loose</li>\n<li>Item</li>\n</ul>\n<br />",
+      "matches_local": true
+    },
+    "i618-witness-scored-ol-pipe-tail": {
+      "slug": "w100-s1-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-12",
+      "source": "[[ol_]]\n[[li]]First\n\nSecond\n||~ K ||\n|| 1 ||\n\nThird[[/li]]\n[[/ol]]\nTail",
+      "source_sha256": "5865645e201ee28f7211c31b4a0775c412492653610da8bc5600c44b18853d90",
+      "live_html": "<ol>\n<li>FirstSecond<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n</tr>\n<tr>\n<td>1</td>\n</tr>\n</table>\n<p>Third</p>\n</li>\n</ol>\nTail",
+      "saved_source_matches": true,
+      "local_html": "<ol>\n<li>FirstSecond<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n</tr>\n<tr>\n<td>1</td>\n</tr>\n</table>\n<p>Third</p>\n</li>\n</ol>\nTail",
+      "matches_local": true
+    },
+    "i618-witness-scored-ol-pipe-eof": {
+      "slug": "w100-s1-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-13",
+      "source": "[[ol_]]\n[[li]]First\n\nSecond\n||~ K ||\n|| 1 ||\n\nThird[[/li]]\n[[/ol]]",
+      "source_sha256": "c713c28358b7154edbdb909e0c1f6d681d6dbc2bd51fdbc4ff09ff9be813f9a4",
+      "live_html": "<ol>\n<li>FirstSecond<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n</tr>\n<tr>\n<td>1</td>\n</tr>\n</table>\nThird</li>\n</ol>",
+      "saved_source_matches": true,
+      "local_html": "<ol>\n<li>FirstSecond<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n</tr>\n<tr>\n<td>1</td>\n</tr>\n</table>\nThird</li>\n</ol>",
+      "matches_local": true
+    },
+    "i618-var-scored-ul-pipe-eof": {
+      "slug": "w100-s1-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-14",
+      "source": "[[ul_]]\n[[li]]Alpha\n\nBeta\n||~ H ||~ I ||\n|| a || b ||\n\nGamma[[/li]]\n[[/ul]]",
+      "source_sha256": "db727db377a133ae6152efcbecf733b87d2ef0fd97f3e7e9f812d67d47016db0",
+      "live_html": "<ul>\n<li>AlphaBeta<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>H</th>\n<th>I</th>\n</tr>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\nGamma</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>AlphaBeta<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>H</th>\n<th>I</th>\n</tr>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\nGamma</li>\n</ul>",
+      "matches_local": true
+    },
+    "i618-var-scored-ol-footnote-pipe-tail": {
+      "slug": "w100-s1-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-15",
+      "source": "[[ol_ style=\"padding-left:20px\"]]\n[[li]]First para[[footnote]]Fn in scored ol_[[/footnote]]\n\nSecond para\n||~ K ||~ V ||\n|| 1 || 2 ||\n\nThird para after pipe table[[/li]]\n[[/ol]]\nTrailing line after ol_\n\n[[footnoteblock]]",
+      "source_sha256": "7d220d2d97a7af136e82ff39fcb4a7e638b1ee7a6ec78cd2dfbd1de8c807dbe7",
+      "live_html": "<ol style=\"padding-left:20px\">\n<li>First para<sup class=\"footnoteref\"><a id=\"footnoteref-573908-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-573908-1')\">1</a></sup>Second para<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n<th>V</th>\n</tr>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n<p>Third para after pipe table</p>\n</li>\n</ol>\nTrailing line after ol_\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-573908-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-573908-1')\">1</a>. Fn in scored ol_</div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<ol style=\"padding-left:20px\">\n<li>First para<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>Second para<br />\n<table class=\"wiki-content-table\">\n<tr>\n<th>K</th>\n<th>V</th>\n</tr>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n<p>Third para after pipe table</p>\n</li>\n</ol>\nTrailing line after ol_\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. Fn in scored ol_</div>\n</div>",
+      "matches_local": true
+    },
+    "i618-ctrl-scored-ol-three-paras": {
+      "slug": "w100-s1-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s1-16",
+      "source": "[[ol_]]\n[[li]]First\n\nSecond\n\nThird[[/li]]\n[[/ol]]",
+      "source_sha256": "a1ef27f8e714407f0f5c8e4574378f6f0af42b6732e109045c4252da94ef1a7e",
+      "live_html": "<ol>\n<li>First\n<p>Second</p>\nThird</li>\n</ol>",
+      "saved_source_matches": true,
+      "local_html": "<ol>\n<li>First\n<p>Second</p>\nThird</li>\n</ol>",
+      "matches_local": true
+    }
+  }
+}
