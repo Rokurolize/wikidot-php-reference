@@ -217,11 +217,13 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 'Center' => true, 'List' => true, 'Deflist' => true,
                 'Table' => true, 'Tableadv' => true, 'Blockquote' => true,
                 'Heading' => true, 'Div' => true, 'Divalign' => true,
-                'Collapsible' => true,
+                'Collapsible' => true, 'Footnoteblock' => true, 'Footnoteitem' => true,
+                'Bibliography' => true, 'Bibitem' => true,
             );
             static $enclosingBlockRules = array(
                 'Div' => true, 'Divalign' => true, 'Collapsible' => true,
                 'Footnoteitem' => true, 'Footnoteblock' => true,
+                'Bibliography' => true, 'Bibitem' => true,
             );
             static $containerRules = array(
                 'Div' => true, 'Divalign' => true, 'Collapsible' => true, 'Blockquote' => true,
@@ -713,10 +715,62 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 $out .= $m[0][0];
             } else {
                 $out .= $this->process(array($m[0][0], $m[1][0]));
+                if ($this->_afterDivalignSpanEndBeforeScoredBlock($src, $off, $end)) {
+                    $out .= "\n\n";
+                }
             }
             $last = $off + strlen($m[0][0]);
         }
         $this->wiki->source = $out . substr($src, $last);
+    }
+
+    /**
+     * REFCORR241 (#637): when an unscored [[span]] closing after a Divalign:end
+     * is followed on the next line by a scored [[span_]] wrapping a block
+     * ([[footnoteblock]] or [[bibliography]]), Paragraph's Divalign:end+Span:end
+     * <p> wrapper would otherwise cross into the scored span's first block item
+     * and emit spurious trailing <br /> tags via Stage 2 Tidy. Emit a paragraph
+     * break after the <br /> so <p> closes before the scored span.
+     */
+    private function _afterDivalignSpanEndBeforeScoredBlock($src, $off, $end)
+    {
+        $delim = $this->wiki->delim;
+        $q = preg_quote($delim, '/');
+        if (!preg_match('/\G' . $q . '(\d+)' . $q . $q . '(\d+)' . $q . '/', $src, $nm, 0, $end)) {
+            return false;
+        }
+        $t1 = isset($this->wiki->tokens[(int)$nm[1]]) ? $this->wiki->tokens[(int)$nm[1]] : null;
+        $t2 = isset($this->wiki->tokens[(int)$nm[2]]) ? $this->wiki->tokens[(int)$nm[2]] : null;
+        if ($t1 === null || $t2 === null) {
+            return false;
+        }
+        if ($t1[0] !== 'Span' || empty($t1[1]['scored'])
+            || !isset($t1[1]['type']) || $t1[1]['type'] !== 'start') {
+            return false;
+        }
+        if (($t2[0] !== 'Footnoteblock' && $t2[0] !== 'Bibliography')
+            || !isset($t2[1]['type']) || $t2[1]['type'] !== 'start') {
+            return false;
+        }
+        $runStart = strrpos(substr($src, 0, $end), "\n\n");
+        $prefix = ($runStart === false) ? substr($src, 0, $end) : substr($src, $runStart + 2, $end - ($runStart + 2));
+        if (!preg_match_all('/' . $q . '(\d+)' . $q . '/', $prefix, $pm)) {
+            return false;
+        }
+        $hasDivalignEnd = false;
+        $hasSpanEnd = false;
+        foreach ($pm[1] as $tidStr) {
+            $pt = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
+            if ($pt === null || !isset($pt[1]['type'])) {
+                continue;
+            }
+            if ($pt[0] === 'Divalign' && $pt[1]['type'] === 'end') {
+                $hasDivalignEnd = true;
+            } elseif ($pt[0] === 'Span' && $pt[1]['type'] === 'end') {
+                $hasSpanEnd = true;
+            }
+        }
+        return $hasDivalignEnd && $hasSpanEnd;
     }
 
     private function _insertDivalignSegmentBreaks($src)
