@@ -1,0 +1,15 @@
+{"id": "i424-live-witness-root-two-lines", "output": "line1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "i424-live-witness-after-heading", "output": "<h1 id=\"toc0\"><span>H</span></h1>\nline1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "i424-var-two-lines-ol", "output": "line1<br />\nline2<br />\n<ol>\n<li>a</li>\n</ol>\n<br />"}
+{"id": "i424-var-three-lines-ul", "output": "line1<br />\nline2<br />\nline3<br />\n<ul>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "i424-var-one-line-after-heading", "output": "<h1 id=\"toc0\"><span>H</span></h1>\nlead<br />\n<ul>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "i424-var-before-heading", "output": "line1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br />\n<h1 id=\"toc0\"><span>H2</span></h1>"}
+{"id": "ctrl-i424-blank-line-before-ul", "output": "<p>line1<br />\nline2</p>\n<ul>\n<li>a</li>\n</ul>\n<br />"}
+{"id": "ctrl-i424-followed-by-blank-prose", "output": "<p>line1<br />\nline2<br /></p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nafter"}
+{"id": "ctrl-i424-followed-by-1nl-prose", "output": "<p>line1<br />\nline2<br /></p>\n<ul>\n<li>a</li>\n</ul>\nafter"}
+{"id": "ctrl-i424-inside-div", "output": "<div>\n<p>line1<br />\nline2<br /></p>\n<ul>\n<li>a</li>\n</ul>\n</div>"}
+{"id": "ctrl-i424-inside-blockquote", "output": "<blockquote>line1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>"}
+{"id": "i427-live-witness-ul-math-between-li", "output": "<ul>\n<li>A<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>B</li>\n</ul>\n<br />"}
+{"id": "i427-var-ol-math-between-li", "output": "<ol>\n<li>A<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>B</li>\n</ol>\n<br />"}
+{"id": "ctrl-i427-math-blank-before-next-li", "output": "<ul>\n<li>A<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>B</li>\n</ul>\n<br />"}
+{"id": "ctrl-i427-math-before-first-li", "output": "<ul>\n<li style=\"list-style: none\"><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>A</li>\n</ul>\n<br />"}
