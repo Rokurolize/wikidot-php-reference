@@ -84,12 +84,28 @@ def main() -> int:
             failures.append(f"{cid}: captures.json mismatch")
 
     actual = run_batch(ROOT, cases)
+    # REFCORR194 (#431) addendum: live Wikidot saved pages (including `w39-s8-22`,
+    # `w75-s7-min-05`, `w75-s7-min-11`, `w76-s4-c01..c05`) confirm numbered
+    # whitespace-only heading lines emit `<hN id="tocN"></h1>` in the body.
+    # Keep expected.json and after-render.jsonl untouched as historical provenance.
+    superseded_refcorr194 = {
+        "i207-empty-heading-toc": expected["i207-empty-heading-toc"].replace(
+            '<h1><span>Unnumbered</span></h1>\n<h2 id="toc2">',
+            '<h1><span>Unnumbered</span></h1>\n<h1 id="toc1"></h1>\n<h2 id="toc2">',
+        ),
+        "i207-empty-h2-shifts-toc": expected["i207-empty-h2-shifts-toc"].replace(
+            '</table>\n<h3 id="toc1">',
+            '</table>\n<h2 id="toc0"></h2>\n<h3 id="toc1">',
+        ),
+        "i207-ctrl-empty-h2-alone": '<h2 id="toc0"></h2>',
+    }
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
-            failures.append(f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}")
-        if got != after_rec.get(cid):
+        want_cur = superseded_refcorr194.get(cid, expected[cid])
+        if got != want_cur:
+            failures.append(f"{cid}: current render mismatch\n  want: {want_cur!r}\n  got:  {got!r}")
+        if got != superseded_refcorr194.get(cid, after_rec.get(cid)):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:

@@ -171,6 +171,13 @@ def main():
     SUPERSEDED_REFCORR134 = {
         '1966-fn-01-footnote-in-math': '<p><span class="math-inline">$$</span></p>\n\n<div class="footnotes-footer"><div class="title">Footnotes</div><div class="footnote-footer" id="footnote-1"><a href="javascript:;" onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-1\')">1</a>. fn</div></div>',
     }
+    # REFCORR194 addendum: Rokurolize/wikidot-php-reference#431 proves on live
+    # Wikidot saved pages (`w75-s7-min-05`, `w76-s4-p04`) that whitespace-only
+    # `+ ` emits `<h1 id="toc0"></h1>` in the body, restoring all five empty
+    # `<h1>` elements (`toc0`..`toc4`) for `1900-empty-toc-headings`.
+    SUPERSEDED_REFCORR194 = {
+        '1900-empty-toc-headings': '\n<h1 id="toc0"></h1>\n\n<h1 id="toc1"></h1>\n\n<h1 id="toc2"></h1>\n\n<h1 id="toc3"></h1>\n\n<h1 id="toc4"></h1>',
+    }
     SUPERSEDED = {
         **SUPERSEDED_REFCORR87,
         **SUPERSEDED_REFCORR88,
@@ -179,6 +186,7 @@ def main():
         **SUPERSEDED_REFCORR96,
         **SUPERSEDED_REFCORR128,
         **SUPERSEDED_REFCORR134,
+        **SUPERSEDED_REFCORR194,
     }
     SUPERSEDED = purify_stage2_map(ROOT, SUPERSEDED)
     byte_fail = [cid for cid, want in expected.items()

@@ -107,9 +107,17 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			$delim = preg_quote($this->wiki->delim, '/');
     			$content = preg_replace_callback(
     				'/\n[ ]*\n(?=\s*' . $delim . '(\d+)' . $delim . ')?/',
-    				function ($m) use ($fni, &$marked) {
+    				function ($m) use ($fni, &$marked, $content) {
     					if ($marked) {
-    						return $m[0];
+    						return $m[0][0];
+    					}
+    					// REFCORR194 (#440): scored [[span_...]]...[[/span]] and
+    					// [[a_...]]...[[/a]] collapse an adjacent blank line when
+    					// Span/Anchor run after Footnoteblock. Skip inserting
+    					// parabreak at a blank line consumed by a scored inline
+    					// container, leaving $marked false for any later real break.
+    					if ($this->isBlankLineCollapsedByScoredInline($content, $m[0][1], strlen($m[0][0]))) {
+    						return $m[0][0];
     					}
     					$marked = true;
     					// REFCORR128 (#206): Math::process() wraps [[math]] in
@@ -117,16 +125,19 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     					// <span class="equation-number">; inserting a parabreak
     					// newline before a Math token folds into a spurious space
     					// in Stage 2 libtidy.
-    					if (isset($m[1]) && $m[1] !== '') {
-    						$tok = $this->wiki->tokens[(int) $m[1]] ?? null;
+    					if (isset($m[1][0]) && $m[1][0] !== '') {
+    						$tok = $this->wiki->tokens[(int) $m[1][0]] ?? null;
     						if ($tok !== null && $tok[0] === 'Math') {
-    							return $m[0];
+    							return $m[0][0];
     						}
     					}
     					return $this->wiki->addToken(
-    						$fni->rule, array('type' => 'parabreak')) . $m[0];
+    						$fni->rule, array('type' => 'parabreak')) . $m[0][0];
     				},
-    				$content
+    				$content,
+    				-1,
+    				$count,
+    				PREG_OFFSET_CAPTURE
     			);
     			$inside.=$this->wiki->addToken($fni->rule, array('type'=>'start', 'id' => $id+1))
     					.$content."\n\n"
@@ -145,5 +156,62 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
         return "\n".$this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title))
         		.$inside
         		.$this->wiki->addToken($this->rule, array('type'=>'end'))."\n".$trailWs;
+    }
+
+    /**
+     * REFCORR194 (#440): Return true if the blank line at [$offset, $offset + $len)
+     * inside a footnote body is immediately preceded by the closer of a scored
+     * [[span_...]]/[[a_...]] or immediately followed by a closed scored
+     * [[span_...]]/[[a_...]] opener, so Span/Anchor will collapse the blank line.
+     */
+    private function isBlankLineCollapsedByScoredInline($content, $offset, $len)
+    {
+        $before = substr($content, 0, $offset);
+        $after = substr($content, $offset + $len);
+
+        if (preg_match('/\[\[\/(span|a)\]\][ \t]*$/i', $before, $cm)) {
+            $tag = strtolower($cm[1]);
+            if ($this->endsWithClosedScoredTag($before, $tag)) {
+                return true;
+            }
+        }
+
+        if (preg_match('/^[ \t]*\[\[(span|a)_(?:\s[^\]]*)?\]\]/i', $after, $om)) {
+            $tag = strtolower($om[1]);
+            if (stripos($after, '[[/' . $tag . ']]') !== false) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check whether the final [[/span]] or [[/a]] at the end of $before pairs
+     * with a scored [[span_...]] or [[a_...]] opener.
+     */
+    private function endsWithClosedScoredTag($before, $tag)
+    {
+        $pattern = ($tag === 'span')
+            ? '/\[\[span(_?)(?:\s[^\]]*)?\]\]|\[\[\/span\]\]/is'
+            : '/\[\[a(_?)(?:\s[^\]]*)?\]\]|\[\[\/a\]\]/is';
+        if (!preg_match_all($pattern, $before, $all, PREG_SET_ORDER)) {
+            return false;
+        }
+        $stack = array();
+        $lastClosedScored = false;
+        foreach ($all as $tok) {
+            $full = $tok[0];
+            if (strncasecmp($full, '[[/', 3) === 0) {
+                if (!empty($stack)) {
+                    $lastClosedScored = array_pop($stack);
+                } else {
+                    $lastClosedScored = false;
+                }
+            } else {
+                $stack[] = (isset($tok[1]) && $tok[1] === '_');
+            }
+        }
+        return $lastClosedScored;
     }
 }

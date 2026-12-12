@@ -195,7 +195,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         $vanished = (($args === array()) && trim(str_replace("\xFE\xFE", ' ', $content)) === '' && $rawLineRun < 2)
             || $nestedEmptyOuterEndId !== null;
 
-        $startOpts = array('args' => $args, 'type' => 'start');
+        $startOpts = array('args' => $args, 'type' => ($vanished && $score !== '') ? 'start_vanished' : 'start');
         $endOpts = array('type' => 'end');
         if ($vanished) {
             $startOpts['vanished'] = true;
@@ -210,6 +210,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         $end = $this->wiki->addToken($this->rule, $endOpts);
 
         if ($nestedEmptyOuterEndId !== null) {
+            if (!empty($this->wiki->tokens[$nestedEmptyOuterStartId][1]['scored'])) {
+                $this->wiki->tokens[$nestedEmptyOuterStartId][1]['type'] = 'start_vanished';
+            }
             $this->wiki->tokens[$nestedEmptyOuterStartId][1]['vanished'] = true;
             $this->wiki->tokens[$nestedEmptyOuterEndId][1]['vanished'] = true;
         }
