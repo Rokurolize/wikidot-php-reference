@@ -125,9 +125,22 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                         continue;
                     }
-                    // REFCORR123 (#177.3, #178.6): unclosed [[li]] with no [[/li]] before
-                    // the enclosing list closes stays literal on live Wikidot.
-                    if ($this->countLiClosersInScope($matches, $mIdx + 1, $depth) < 1) {
+                    // REFCORR123 (#177.3, #178.6) + REFCORR179 (#398): unclosed [[li]] with
+                    // no available [[/li]] before the enclosing list closes (or when all
+                    // remaining [[/li]] closers in the outer open [[li]]'s scope are already
+                    // needed by enclosing open [[li]] frames) stays literal on live Wikidot.
+                    $openLiCount = 0;
+                    $firstOpenLiDepth = 0;
+                    foreach ($stack as $_sIdx => $_sf) {
+                        if (!empty($_sf['in_li'])) {
+                            if ($firstOpenLiDepth === 0) {
+                                $firstOpenLiDepth = $_sIdx + 1;
+                            }
+                            $openLiCount += max(1, (int)$_sf['li_depth']);
+                        }
+                    }
+                    if ($this->countLiClosersInScope($matches, $mIdx + 1, $depth) < 1
+                        || (!$top['is_upper'] && $openLiCount > 0 && $this->countLiClosersInScope($matches, $mIdx + 1, $firstOpenLiDepth, $depth - $firstOpenLiDepth) <= $openLiCount)) {
                         if (!empty($top['scored']) && empty($top['in_li'])) {
                             $chunk = $this->neutralizeScoredLoosePipes($chunk);
                         }
@@ -470,7 +483,7 @@ class Text_Wiki_Internal_ExplicitListParser
         $out = $this->stripNativeListStartNewline($out . substr($source, $pos), $d);
         $this->wiki->source = $this->finalizeExplicitListBoundaries($out);
     }
-    protected function countLiClosersInScope(array $matches, $startIdx, $outerDepth = 1)
+    protected function countLiClosersInScope(array $matches, $startIdx, $outerDepth = 1, $initialListDepth = 0)
     {
         $remClosers = 0;
         $n = count($matches);
@@ -483,7 +496,7 @@ class Text_Wiki_Internal_ExplicitListParser
             }
         }
         $count = 0;
-        $listDepth = 0;
+        $listDepth = $initialListDepth;
         for ($i = $startIdx; $i < $n; $i++) {
             $m = $matches[$i];
             $isClose = (isset($m[4][0]) && $m[4][0] !== '');
@@ -506,7 +519,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         break;
                     }
                     $listDepth = $newTotal - $outerDepth;
-                } elseif ($ct === 'li' && $listDepth === 0) {
+                } elseif ($ct === 'li') {
+                    // REFCORR179 (#398): [[/li]] inside a nested list without its own
+                    // [[li]] (e.g. literal [[li_]]) still closes an outer [[li]].
                     $count++;
                 }
             }
@@ -619,7 +634,7 @@ class Text_Wiki_Internal_ExplicitListParser
     protected function hasScoredTrailingProseAfterLiClose($source, $pos)
     {
         $tail = substr($source, $pos);
-        return preg_match('/^(?:[ \t]*\n[ \t]*\[\[\/(?:li|ul|ol)\]\])+[ \t]*\n(?![ \t]*\n)[ \t]*[^\s\[<]/i', $tail) === 1;
+        return preg_match('/^(?:[ \t]*\n?[ \t]*\[\[\/(?:li|ul|ol)\]\])+[ \t]*\n(?![ \t]*\n)[ \t]*[^\s\[<]/i', $tail) === 1;
     }
     protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false)
     {

@@ -1119,6 +1119,30 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     // REFCORR87 (#2184): a final blank-line-separated run inside a no-[[li]]
     // explicit list (ending at explicit_none_item_end) stays bare at page root
     // on saved live pages rather than wrapping in <p>.
+    // REFCORR179 (#399): when a blank-line-split run crosses an explicit list
+    // closer (explicit_none_item_end / no_li_root explicit_list_end) and has
+    // trailing literal text after the closer on the same run (e.g. `t5\n[[/ul]]t6`),
+    // live Wikidot wraps the run in <p>...</p> rather than leaving it bare.
+    protected function runHasTrailingTextAfterListEnd(array $segments) {
+        $seenClose = false;
+        foreach ($segments as $seg) {
+            if (isset($seg['token'])) {
+                $tid = $seg['token'];
+                if (isset($this->wiki->tokens[$tid]) && strtolower($this->wiki->tokens[$tid][0]) === 'list') {
+                    $ty = Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$tid]);
+                    if ($ty === 'explicit_list_end') {
+                        $seenClose = true;
+                    }
+                }
+                continue;
+            }
+            if ($seenClose && isset($seg['text']) && trim($seg['text']) !== '') {
+                return true;
+            }
+        }
+        return false;
+    }
+
     protected function runHasExplicitNoneItemEnd($run) {
         return Text_Wiki_Internal_TokenStream::anyToken(
             $run,
@@ -1192,10 +1216,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     $hasBlockquoteStart = true;
                 }
             } elseif ($ruleLower === 'list') {
-                if ($type === 'explicit_none_item_end') {
+                if ($type === 'explicit_none_item_end'
+                    && !$this->runHasTrailingTextAfterListEnd($segments)) {
                     return $run;
                 }
-                if ($type === 'explicit_list_end' && !empty($tok[1]['no_li_root'])) {
+                if ($type === 'explicit_list_end' && !empty($tok[1]['no_li_root'])
+                    && ($hasExplicitListStart || !$this->runHasTrailingTextAfterListEnd($segments))) {
                     return $run;
                 }
                 if ($type === 'explicit_br_no_nl' && !empty($tok[1]['quote_list_lead'])) {
