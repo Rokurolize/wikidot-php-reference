@@ -237,6 +237,42 @@ class Text_Wiki_Internal_TableadvHelper
     }
 
     /**
+     * REFCORR199 (#460) + REFCORR202 (#471): returns true when trailing table
+     * gap consists solely of optional Div/Span/Anchor end tokens and one or
+     * more [[/cell]]/[[/hcell]] + [[/row]] closer runs.
+     *
+     * @param string    $gap
+     * @param Text_Wiki $wiki
+     * @return bool
+     */
+    public static function isTrailingContainerAndCellRowClosers($gap, $wiki)
+    {
+        $stripped = $gap;
+        if (strpos($stripped, $wiki->delim) !== false) {
+            $hasInvalidToken = false;
+            $stripped = preg_replace_callback(
+                Text_Wiki_Internal_TokenStream::pattern($wiki->delim),
+                function ($m) use ($wiki, &$hasInvalidToken) {
+                    $tid = (int)$m[1];
+                    $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
+                    if ($tok !== null
+                        && in_array($tok[0], array('Div', 'Span', 'Anchor'), true)
+                        && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
+                        return '';
+                    }
+                    $hasInvalidToken = true;
+                    return $m[0];
+                },
+                $stripped
+            );
+            if ($hasInvalidToken) {
+                return false;
+            }
+        }
+        return preg_match('~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+\[\[/row\]\]\s*)+\z~i', $stripped) === 1;
+    }
+
+    /**
      * REFCORR95 (#2500 p26): when a [[div]]...[[/div]] spans across
      * [[/cell]][[cell]], close unclosed Div start tokens at the end of the
      * opening cell and drop orphaned Div end tokens in the closing cell.
