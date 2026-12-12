@@ -1,0 +1,12 @@
+{"id": "i451-witness", "output": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a \\end{equation}</div>\n<p>After<span>b</span><span class=\"equation-number\">(2)</span></p>\n<div class=\"math-equation\" id=\"equation-2\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-var-single-math", "output": "<p>After<span>b</span><span class=\"equation-number\">(1)</span></p>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-var-math-align", "output": "<p>After<span>b</span><span class=\"equation-number\">(1)</span></p>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{align} x = y \\end{align}</div>"}
+{"id": "i451-var-math-blank-line", "output": "<p>After<span>b</span><span class=\"equation-number\">(1)</span></p>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-var-code", "output": "<p>After<span>b</span></p>\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-code\">echo 1;</span></pre></div>\n</div>"}
+{"id": "i451-var-horiz", "output": "<p>After<span>b</span></p>\n<hr />"}
+{"id": "i451-var-clearfloat", "output": "<p>After<span>b</span></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>"}
+{"id": "i451-var-trailing-prose", "output": "<p>After<span>b</span><span class=\"equation-number\">(1)</span></p>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>\n<span>d</span>Tail"}
+{"id": "i451-ctrl-plain-prose-math", "output": "<p>After</p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-ctrl-unscored-span-math", "output": "<p>After<br />\n<span>b</span></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-ctrl-divalign", "output": "<p>After<span>b</span>[[=]]<br />\nc<br />\n[[/=]]</p>"}
+{"id": "i451-var-empty-scored-span-math", "output": "<p><span class=\"equation-number\">(1)</span></p>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}

@@ -1,0 +1,12 @@
+{"id": "i451-witness", "output": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a \\end{equation}</div>\nAfter<span>b</span><span class=\"equation-number\">(2)</span>\n<div class=\"math-equation\" id=\"equation-2\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-var-single-math", "output": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-var-math-align", "output": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{align} x = y \\end{align}</div>"}
+{"id": "i451-var-math-blank-line", "output": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-var-code", "output": "After<span>b</span>\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-code\">echo 1;</span></pre></div>\n</div>"}
+{"id": "i451-var-horiz", "output": "After<span>b</span>\n<hr />"}
+{"id": "i451-var-clearfloat", "output": "After<span>b</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>"}
+{"id": "i451-var-trailing-prose", "output": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>\n<span>d</span>Tail"}
+{"id": "i451-ctrl-plain-prose-math", "output": "<p>After</p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-ctrl-unscored-span-math", "output": "<p>After<br />\n<span>b</span></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
+{"id": "i451-ctrl-divalign", "output": "<p>After<span>b</span>[[=]]<br />\nc<br />\n[[/=]]</p>"}
+{"id": "i451-var-empty-scored-span-math", "output": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"}
