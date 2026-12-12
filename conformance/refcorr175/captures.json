@@ -1,0 +1,130 @@
+{
+  "provenance": {
+    "round": "REFCORR175",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account B (new variations/controls w60-s3-p01..p09 via AMC list/ListPagesModule %%content%% and existing Wave 59 Slot 3 witnesses w59-s3-min-01/03/06/09/10)",
+    "saved_source_matches": true,
+    "issues": [
+      "#377",
+      "#378",
+      "#379",
+      "#380",
+      "#381"
+    ]
+  },
+  "cases": {
+    "i377-w59-s3-min-01-prose-before-ul_-li_-blank": {
+      "slug": "w59-s3-min-01",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#377",
+      "source": "After:\n[[ul_]]\n[[li]]a[[/li]]\n[[li_]]b\n\nc[[/li]]\n[[/ul]]\n",
+      "source_sha256": "e435fb08da726960201a67136b0045e48ba64121ea303bd2e603391a5f2c3e7a",
+      "live_html": "<p>After:</p>\n<ul>\n<li>a[[li_]]bc[[/li]]</li>\n</ul>"
+    },
+    "i378-w59-s3-min-03-ul_-li-math-li_-code": {
+      "slug": "w59-s3-min-03",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#378",
+      "source": "[[ul_]]\n[[li]]\n[[math lm]]\ny + 2\n[[/math]]\n[[/li]]\n[[li_]]\n[[code]]\nb = 2\n[[/code]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "a2a72aa4343c9a1fed3d492dbaa3ed45ce9e6d6e6b35539a299207287d20f679",
+      "live_html": "<ul>\n<li><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y + 2 \\end{equation}</div>\n<p>[[li_]]</p>\n<div class=\"code\">\n<pre><code>b = 2</code></pre></div>\n<br />\n[[/li]]</li>\n</ul>"
+    },
+    "i379-w59-s3-min-09-pipe-table-before-ul_-math-code": {
+      "slug": "w59-s3-min-09",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#379",
+      "source": "|| c1 || c2 ||\n\n[[ul_]]\n[[li]]\n[[math lm]]\ny + 2\n[[/math]]\n[[/li]]\n[[li_]]\n[[code]]\nb = 2\n[[/code]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "194560e4f8506c917814b54f72056d0a59cff3dd6dd1c0384890c8fc9353a984",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\n<p>[[li_]]</p>\n<div class=\"code\">\n<pre><code>b = 2</code></pre></div>\n<br />\n[[/li]]"
+    },
+    "i380-w59-s3-min-06-midline-ul-li_-bq-blank": {
+      "slug": "w59-s3-min-06",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#380",
+      "source": "prefix [[ul]]\n[[li]]a[[/li]]\n[[li_]]\n> quote\n\nsecond para\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "c32720de01100e0bcced3f198eb35d42c2403f6f215b312e7aa51c6b7ba64572",
+      "live_html": "<p>prefix</p>\n<ul>\n<li>a[[li_]]\n<blockquote>\n<p>quote</p>\n</blockquote>\nsecond para<br />\n[[/li]]</li>\n</ul>\n<br />"
+    },
+    "i381-w59-s3-min-10-ul-li-native-list-li_-bq-blank": {
+      "slug": "w59-s3-min-10",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#381",
+      "source": "[[ul]]\n[[li]]\n* native 1\n[[/li]]\n[[li_]]\n> quote\n\nsecond para\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "962d7d37d0859db43ef238cd6b241830143c306a7da74ccb92431df1b8caa081",
+      "live_html": "<ul>\n<li>\n<ul>\n<li>native 1</li>\n</ul>\n<p>[[li_]]</p>\n<blockquote>\n<p>quote</p>\n</blockquote>\nsecond para<br />\n[[/li]]</li>\n</ul>\n<br />"
+    },
+    "i377-var-prose-before-ol_-li_-blank": {
+      "slug": "w60-s3-p01",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#377",
+      "source": "After:\n[[ol_]]\n[[li]]a[[/li]]\n[[li_]]b\n\nc[[/li]]\n[[/ol]]\n",
+      "source_sha256": "50d5f008eaad829de3eb1df75e6b77cfe7a26645e4f3c02f56caea388b41e491",
+      "live_html": "<p>After:</p>\n<ol>\n<li>a[[li_]]bc[[/li]]</li>\n</ol>"
+    },
+    "i377-var-prose-before-ul_-li-blank": {
+      "slug": "w60-s3-p02",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#377",
+      "source": "After:\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n",
+      "source_sha256": "59857dadd49dfe7b42e06e844758a9c0c6f1164b92722314892f4227e8ec8ca4",
+      "live_html": "<p>After:</p>\n<ul>\n<li>ab</li>\n</ul>"
+    },
+    "ctrl-i378-ul_-li-code-li_-code": {
+      "slug": "w60-s3-p03",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#378",
+      "source": "[[ul_]]\n[[li]]\n[[code]]\na = 1\n[[/code]]\n[[/li]]\n[[li_]]\n[[code]]\nb = 2\n[[/code]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "36dbd2c5403f2b81cb9e9eb02def6ea7b15811824f0c99b34a5ccccbaa96be17",
+      "live_html": "<ul>\n<li>\n<div class=\"code\">\n<pre><code>a = 1</code></pre></div>\n<br />\n[[li_]]\n<div class=\"code\">\n<pre><code>b = 2</code></pre></div>\n<br />\n[[/li]]</li>\n</ul>"
+    },
+    "i378-var-unscored-ul-li-math-li_-code": {
+      "slug": "w60-s3-p04",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#378",
+      "source": "[[ul]]\n[[li]]\n[[math lm]]\ny + 2\n[[/math]]\n[[/li]]\n[[li_]]\n[[code]]\nb = 2\n[[/code]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "f5ba9f38e30bb197124a15283232a8fd13acc5459de6ba0dd762960276cab406",
+      "live_html": "<ul>\n<li><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y + 2 \\end{equation}</div>\n<p>[[li_]]</p>\n<div class=\"code\">\n<pre><code>b = 2</code></pre></div>\n<br />\n[[/li]]</li>\n</ul>\n<br />"
+    },
+    "i379-var-pipe-table-before-ul_-eof": {
+      "slug": "w60-s3-p05",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#379",
+      "source": "|| c1 || c2 ||\n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n",
+      "source_sha256": "f7af5a0cfe1002f0627d7a332246e073ea5b1cd10d71ef8727777e449ca2efef",
+      "live_html": "|| c1 || c2 ||\n<ul>\n<li>a</li>\n</ul>"
+    },
+    "i379-var-pipe-table-before-unscored-ul-math-code": {
+      "slug": "w60-s3-p06",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#379",
+      "source": "|| c1 || c2 ||\n\n[[ul]]\n[[li]]\n[[math lm]]\ny + 2\n[[/math]]\n[[/li]]\n[[li_]]\n[[code]]\nb = 2\n[[/code]]\n[[/li]]\n[[/ul]]\n",
+      "source_sha256": "f4bccd0cd3fd0deb16f19c2bc886c06af1a21ea17e2de30e60e9157e70a8de5b",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\n<ul>\n<li><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y + 2 \\end{equation}</div>\n<p>[[li_]]</p>\n<div class=\"code\">\n<pre><code>b = 2</code></pre></div>\n<br />\n[[/li]]</li>\n</ul>\n<br />"
+    },
+    "i379-var-pipe-table-before-ul_-after": {
+      "slug": "w60-s3-p09",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#379",
+      "source": "|| c1 || c2 ||\n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n\nafter\n",
+      "source_sha256": "63a0ffe05948a309e468660c055411ccf6ccc9565583c373e2c0040601eb2a99",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>"
+    },
+    "i380-var-midline-ul-li_-blank-no-bq": {
+      "slug": "w60-s3-p07",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#380",
+      "source": "prefix [[ul]]\n[[li]]a[[/li]]\n[[li_]]b\n\nc[[/li]]\n[[/ul]]\n",
+      "source_sha256": "ea7911f05fbefb3199cf8f87ad89c0247c3c7608ee516b291d20aab8ef4cb834",
+      "live_html": "<p>prefix</p>\n<ul>\n<li>a[[li_]]bc[[/li]]</li>\n</ul>\n<br />"
+    },
+    "ctrl-i381-ul-li-native-list-li_-bq-trailing-after": {
+      "slug": "w60-s3-p08",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#381",
+      "source": "[[ul]]\n[[li]]\n* native 1\n[[/li]]\n[[li_]]\n> quote\n\nsecond para\n[[/li]]\n[[/ul]]\n\nafter\n",
+      "source_sha256": "6f12ad50a44ce713a6c41138895e72c482b5197314e97f3d58150cdebd401328",
+      "live_html": "<ul>\n<li>\n<ul>\n<li>native 1</li>\n</ul>\n<p>[[li_]]</p>\n<blockquote>\n<p>quote</p>\n</blockquote>\n<p>second para<br />\n[[/li]]</p>\n</li>\n</ul>\n<br />\nafter"
+    }
+  }
+}
