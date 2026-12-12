@@ -43,11 +43,13 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 	public $regex = null;
     protected $matchedAtEof = false;
     protected $matchedAtBof = false;
+    protected $matchedBofBeforeScoredList = false;
     
     function parse(){
     		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
     		$this->matchedAtEof = false;
     		$this->matchedAtBof = false;
+    		$this->matchedBofBeforeScoredList = false;
     		// REFCORR160 (#317) / REFCORR171 (#363): consume trailing horizontal
 		// whitespace on the [[footnoteblock]] line when followed by EOL or EOF,
 		// and track whether *this* matched [[footnoteblock]] sits at EOF (so a
@@ -59,6 +61,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			$afterMatch = substr($this->wiki->source, $matchEnd);
     			$beforeMatch = substr($this->wiki->source, 0, $matchStart);
     			$this->matchedAtBof = (isset($m[1][0]) && $m[1][0] !== '' && trim($beforeMatch, " \t\r\n") === '');
+    			$this->matchedBofBeforeScoredList = ($this->matchedAtBof && preg_match('/^\n(?:[ \t]*\n)*\[\[(?:ul|ol)_(?:\s[^\]]*)?\]\]/i', $afterMatch) === 1);
     			$this->matchedAtEof = (isset($m[1][0]) && $m[1][0] !== '' && trim($afterMatch, " \t\r\n") === '');
     			$plain = array();
     			foreach ($m as $k => $v) {
@@ -84,7 +87,7 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			// mid-document empty [[footnoteblock]] line so Newline emits <br />
     			// before the following block/heading; keep BOF and EOF trailing
     			// whitespace consumed (REFCORR160 #317 / REFCORR163).
-    			if (!empty($matches[3]) && !$this->matchedAtEof && !$this->matchedAtBof) {
+    			if (!empty($matches[3]) && !$this->matchedAtEof && !$this->matchedBofBeforeScoredList) {
     				return $matches[3];
     			}
     			return '';
@@ -116,7 +119,8 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     					// Span/Anchor run after Footnoteblock. Skip inserting
     					// parabreak at a blank line consumed by a scored inline
     					// container, leaving $marked false for any later real break.
-    					if ($this->isBlankLineCollapsedByScoredInline($content, $m[0][1], strlen($m[0][0]))) {
+    					if ($this->isBlankLineCollapsedByScoredInline($content, $m[0][1], strlen($m[0][0]))
+    					|| $this->isBlankLineInsideExplicitList($content, $m[0][1])) {
     						return $m[0][0];
     					}
     					$marked = true;
@@ -213,5 +217,56 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
             }
         }
         return $lastClosedScored;
+    }
+
+    /**
+     * REFCORR211 (#499): Return true if the blank line at $offset inside a
+     * footnote body sits inside a closed explicit list ([[ul]]/[[ul_]]/[[ol]]/[[ol_]]).
+     * ExplicitListParser owns blank-line collapsing/paragraphing inside [[li]],
+     * so inserting a Footnoteitem parabreak token there would leave a spurious
+     * newline/space after Stage 2 Tidy.
+     */
+    private function isBlankLineInsideExplicitList($content, $offset)
+    {
+        $before = substr($content, 0, $offset);
+        $after = substr($content, $offset);
+        if (stripos($before, '[[ul') === false && stripos($before, '[[ol') === false) {
+            return false;
+        }
+        // Skip if $before ends with [[/ul]]/[[/ol]] closing a scored [[ul_]]/[[ol_]]
+        // (ExplicitListParser collapses the following blank line for scored explicit lists).
+        if (preg_match('/\[\[\/(ul|ol)\]\][ \t]*$/i', $before)) {
+            $stack = array();
+            $lastClosedScored = false;
+            if (preg_match_all('/\[\[(?:ul|ol)(_?)(?:\s[^\]]*)?\]\]|\[\[\/(?:ul|ol)\]\]/i', $before, $all2, PREG_SET_ORDER)) {
+                foreach ($all2 as $tok) {
+                    if (strncasecmp($tok[0], '[[/', 3) === 0) {
+                        $lastClosedScored = !empty($stack) ? array_pop($stack) : false;
+                    } else {
+                        $stack[] = ($tok[1] === '_');
+                    }
+                }
+            }
+            if ($lastClosedScored) {
+                return true;
+            }
+        }
+        if (stripos($after, '[[/ul]]') === false && stripos($after, '[[/ol]]') === false) {
+            return false;
+        }
+        $pattern = '/\[\[(?:ul|ol)_?(?:\s[^\]]*)?\]\]|\[\[\/(?:ul|ol)\]\]/i';
+        $depth = 0;
+        if (preg_match_all($pattern, $before, $all)) {
+            foreach ($all[0] as $tok) {
+                if (strncasecmp($tok, '[[/', 3) === 0) {
+                    if ($depth > 0) {
+                        $depth--;
+                    }
+                } else {
+                    $depth++;
+                }
+            }
+        }
+        return $depth > 0;
     }
 }
