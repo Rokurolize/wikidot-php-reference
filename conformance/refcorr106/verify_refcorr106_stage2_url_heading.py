@@ -102,7 +102,8 @@ CASES = [
     (
         'c08_guard_cluster8_empty_heading',
         'before\n+ \nafter',
-        '<p>before</p>\n<p>after</p>',
+        # REFCORR194 (#431, live w76-s4-c04): empty numbered heading `+ ` emits <h1 id="toc0"></h1>.
+        '<p>before</p>\n<h1 id="toc0"></h1>\n<p>after</p>',
     ),
     (
         'c09_guard_raw_vs_comment',

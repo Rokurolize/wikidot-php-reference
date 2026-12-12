@@ -82,7 +82,8 @@ RENDER_CASES = [
     (
         'ak001_divwrap_control',
         '[[div class="case-ak-001"]]\n+ \n _\n[[/div]]',
-        '<div class="case-ak-001">\n<p><br /></p>\n</div>',
+        # REFCORR194 (#431, live w76-s4-c05): empty numbered heading `+ ` emits <h1 id="toc0"></h1>.
+        '<div class="case-ak-001">\n<h1 id="toc0"></h1>\n<p><br /></p>\n</div>',
     ),
     (
         'ak009_divwrap_control',

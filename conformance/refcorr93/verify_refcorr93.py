@@ -115,7 +115,15 @@ def main():
     SUPERSEDED_REFCORR107 = {
         'var-2401-embed-hex-entity-js': '',
     }
-    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR94, **SUPERSEDED_REFCORR107}
+    # REFCORR194 (#431) addendum: live Wikidot saved pages (`w75-s7-min-05`,
+    # `w76-s4-c01..c05`) confirm numbered whitespace-only heading lines emit
+    # `<hN id="tocN"></h1>` in the body. Keep historical snapshot-116 files
+    # untouched and reconcile `i2396-empty-h2` / `i2396-empty-h6` here.
+    SUPERSEDED_REFCORR194 = {
+        'i2396-empty-h2': '<h2 id="toc0"></h2>',
+        'i2396-empty-h6': '<h6 id="toc0"></h6>',
+    }
+    SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR94, **SUPERSEDED_REFCORR107, **SUPERSEDED_REFCORR194}
     byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     capture_fail = []
@@ -132,7 +140,7 @@ def main():
             capture_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
-        if cid not in SUPERSEDED_REFCORR94 and got.get(cid, '') != purify_stage2_str(ROOT, cap['live_html']):
+        if cid not in SUPERSEDED_REFCORR94 and cid not in SUPERSEDED_REFCORR194 and got.get(cid, '') != purify_stage2_str(ROOT, cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()
@@ -142,7 +150,7 @@ def main():
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
-    correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR94 and baseline.get(cid) == got.get(cid)]
+    correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR94 and cid not in SUPERSEDED_REFCORR194 and baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
