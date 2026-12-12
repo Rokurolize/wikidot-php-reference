@@ -1,0 +1,14 @@
+{"id": "594-witness-heading", "output": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<h1 id=\"toc0\"><span>Heading</span></h1>"}
+{"id": "594-witness-horiz", "output": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<hr />\n<p>Tail<br /></p>"}
+{"id": "594-var-clearfloat", "output": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>Tail<br /></p>"}
+{"id": "594-var-heading-after-line", "output": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<h1 id=\"toc0\"><span>Heading</span></h1>\n<p><br />\nAfter</p>"}
+{"id": "594-var-blockquote", "output": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<blockquote>\n<p>Quote</p>\n</blockquote>"}
+{"id": "594-var-h2-notoc", "output": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<h2><span>NoToc</span></h2>"}
+{"id": "594-ctrl-plain-tail", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>Plain tail<br /></p>"}
+{"id": "595-witness-clearfloat", "output": "<div>Before<a href=\"#x\">Link</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>"}
+{"id": "595-witness-heading", "output": "<div>Before<a href=\"#x\">Link</a>\n<h1 id=\"toc0\"><span>H</span></h1>\n</div>"}
+{"id": "595-witness-horiz", "output": "<div>Before<a href=\"#x\">Link</a>\n<hr /></div>"}
+{"id": "595-var-heading-notoc", "output": "<div>Before<a href=\"#x\">Link</a>\n<h1><span>H</span></h1>\n</div>"}
+{"id": "595-var-code", "output": "<div>Before<a href=\"#x\">Link</a>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n</div>"}
+{"id": "595-var-math", "output": "<div>Before<a href=\"#x\">Link</a><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 2 \\end{equation}</div>\n</div>"}
+{"id": "595-ctrl-unscored-a", "output": "<div>\n<p>Before<br />\n<a href=\"#x\"><br />\nLink<br /></a></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>"}

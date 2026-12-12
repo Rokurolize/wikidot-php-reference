@@ -1,0 +1,14 @@
+{"id": "594-witness-heading", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>+ Heading<br /></p>"}
+{"id": "594-witness-horiz", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>&#8212;&#8212;<br />\nTail<br /></p>"}
+{"id": "594-var-clearfloat", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>~~~~<br />\nTail<br /></p>"}
+{"id": "594-var-heading-after-line", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>+ Heading<br />\n<br />\nAfter</p>"}
+{"id": "594-var-blockquote", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>&gt; Quote<br /></p>"}
+{"id": "594-var-h2-notoc", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>++* NoToc<br /></p>"}
+{"id": "594-ctrl-plain-tail", "output": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>Plain tail<br /></p>"}
+{"id": "595-witness-clearfloat", "output": "<div>\n<p>Before<a href=\"#x\">Link</a></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>"}
+{"id": "595-witness-heading", "output": "<div>\n<p>Before<a href=\"#x\">Link</a></p>\n<h1 id=\"toc0\"><span>H</span></h1>\n</div>"}
+{"id": "595-witness-horiz", "output": "<div>\n<p>Before<a href=\"#x\">Link</a></p>\n<hr /></div>"}
+{"id": "595-var-heading-notoc", "output": "<div>\n<p>Before<a href=\"#x\">Link</a></p>\n<h1><span>H</span></h1>\n</div>"}
+{"id": "595-var-code", "output": "<div>\n<p>Before<a href=\"#x\">Link</a></p>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n</div>"}
+{"id": "595-var-math", "output": "<div>\n<p>Before<a href=\"#x\">Link</a></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 2 \\end{equation}</div>\n</div>"}
+{"id": "595-ctrl-unscored-a", "output": "<div>\n<p>Before<br />\n<a href=\"#x\"><br />\nLink<br /></a></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>"}
