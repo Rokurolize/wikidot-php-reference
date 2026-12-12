@@ -1116,6 +1116,18 @@ class Text_Wiki_Internal_ExplicitListParser
                     $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
                     $prevLine = '';
                 }
+                // REFCORR223 (#565): scored [[ul_]]/[[ol_]] following a native markdown
+                // list (* / #) absorbs the trailing separator newlines emitted by List so
+                // inline formatting can cross from the native list into [[ul_]]/[[ol_]].
+                if ($scored && empty($info['scored_li_had_blank']) && substr($prevLine, -1) === $delim
+                    && preg_match('/' . $d . '(\d+)' . $d . '$/', $prevLine, $nlLead)
+                    && ($this->isTok($nlLead[1], $this->rule, 'bullet_list_end')
+                        || $this->isTok($nlLead[1], $this->rule, 'number_list_end'))) {
+                    $source = substr($source, 0, $prevEnd) . substr($source, $sPos);
+                    $delta = -$leadSepLen;
+                    $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
+                    $prevLine = '';
+                }
                 $prevLineEndsTableClose = $this->prevLineEndsValidTableadv($prevLine, $beforeSpan);
                 $prevLineHasPipe = (strpos($prevLine, '||') !== false);
                 // REFCORR193 (#432): Deflist runs after List; do not glue a `: ` line
