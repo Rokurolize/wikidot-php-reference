@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Offline unit tests for scripts/run_conformance.py and scripts/live_sandbox_harness.py.
+
+Runs strictly offline (zero live Wikidot network calls).
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPTS_DIR.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import live_sandbox_harness as lsh
+import run_conformance as rc
+
+
+class TestRunConformance(unittest.TestCase):
+    def test_discover_and_partition(self) -> None:
+        verifiers = rc.discover_verifiers(repo_root=REPO_ROOT)
+        self.assertGreaterEqual(len(verifiers), 205)
+        parallel_safe, serial_exclusive = rc.partition_suites(verifiers, repo_root=REPO_ROOT)
+        serial_labels = {v.relative_to(REPO_ROOT).as_posix() for v in serial_exclusive}
+        self.assertIn("conformance/refcorr176/verify_refcorr176.py", serial_labels)
+        self.assertEqual(len(parallel_safe) + len(serial_exclusive), len(verifiers))
+
+    def test_offline_env_enforced(self) -> None:
+        env = rc.build_subprocess_env({"PATH": "/usr/bin"}, offline_lock=True)
+        self.assertEqual(env["OFFLINE_LOCK"], "1")
+        self.assertEqual(env["WIKIDOT_LIVE_DISABLED"], "1")
+
+    def test_cli_filtered_json_run(self) -> None:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS_DIR / "run_conformance.py"),
+                "--filter",
+                r"refcorr21[34]/verify_",
+                "--jobs",
+                "2",
+                "--json",
+                "-",
+            ],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["total"], 2)
+        self.assertEqual(data["passed"], 2)
+        self.assertEqual(data["failed"], 0)
+
+
+class TestLiveSandboxHarness(unittest.TestCase):
+    def test_offline_lock_blocks_live(self) -> None:
+        with self.assertRaises(lsh.LiveAccessDisabledError):
+            lsh.assert_live_allowed(local_only=True)
+        with self.assertRaises(lsh.LiveAccessDisabledError):
+            lsh.assert_live_allowed(env={"OFFLINE_LOCK": "1"})
+        with self.assertRaises(lsh.LiveAccessDisabledError):
+            lsh.assert_live_allowed(env={"WIKIDOT_LIVE_DISABLED": "1"})
+
+    def test_source_hash_index_dedup(self) -> None:
+        index = lsh.load_conformance_source_hashes(repo_root=REPO_ROOT)
+        self.assertGreater(index.files_scanned, 100)
+        self.assertGreater(len(index.normalized_hashes), 1000)
+
+        # Known case from conformance/refcorr214/cases.jsonl
+        existing_src = "x[[footnote]]\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n\ntail\n[[/footnote]]"
+        self.assertTrue(index.is_duplicate(existing_src))
+        self.assertTrue(index.is_duplicate(existing_src.replace("\n", "\r\n")))
+
+        novel_src = "wave93-slot7-unique-offline-sentinel-source-9a8b7c6d"
+        self.assertFalse(index.is_duplicate(novel_src))
+
+        novel, dupes = index.filter_novel(
+            [
+                {"id": "dup1", "source": existing_src},
+                {"id": "nov1", "source": novel_src},
+                {"id": "nov1-batch-dup", "source": novel_src},
+            ]
+        )
+        self.assertEqual([c["id"] for c in novel], ["nov1"])
+        self.assertEqual([c["id"] for c in dupes], ["dup1", "nov1-batch-dup"])
+
+    def test_local_batch_and_stage2_tidy(self) -> None:
+        self.assertTrue(lsh.check_stage2_tidy_active(REPO_ROOT))
+        cases = [
+            {"id": "c1", "source": "Hello **bold** world."},
+            {"id": "c2", "source": "[[iftags +alpha]]yes[[/iftags]]", "tags": ["alpha"]},
+        ]
+        rendered = lsh.run_local_batch(cases, mode="render", repo_root=REPO_ROOT)
+        self.assertEqual(rendered["c1"]["output"], "<p>Hello <strong>bold</strong> world.</p>")
+        self.assertEqual(rendered["c2"]["output"], "<p>yes</p>")
+
+        tokens = lsh.run_local_batch([cases[0]], mode="tokens", repo_root=REPO_ROOT)
+        self.assertIn("Strong", tokens["c1"]["output"])
+
+    def test_pacer_enforces_minimum_interval(self) -> None:
+        with self.assertRaises(ValueError):
+            lsh.Pacer(min_interval_sec=1.0)
+
+        now = [100.0]
+        sleeps: list[float] = []
+
+        def fake_clock() -> float:
+            return now[0]
+
+        def fake_sleep(dt: float) -> None:
+            sleeps.append(dt)
+            now[0] += dt
+
+        pacer = lsh.Pacer(min_interval_sec=2.6, clock=fake_clock, sleeper=fake_sleep)
+        self.assertEqual(pacer.wait(), 0.0)
+        now[0] += 0.6
+        slept = pacer.wait()
+        self.assertAlmostEqual(slept, 2.0, places=5)
+        self.assertEqual(len(sleeps), 1)
+
+    def test_account_repr_redacts_password(self) -> None:
+        acct = lsh.SandboxAccount(label="A", username="tester", password="super-secret-value")
+        self.assertNotIn("super-secret-value", repr(acct))
+
+    def test_amc_html_extractors_and_saved_source_check(self) -> None:
+        lp_body = (
+            '<div class="list-pages-box">'
+            '<div class="list-pages-item"><p>Hello <strong>world</strong></p></div>'
+            "</div>"
+        )
+        self.assertEqual(
+            lsh.extract_listpages_content(lp_body),
+            "<p>Hello <strong>world</strong></p>",
+        )
+
+        vs_body = (
+            '<h1>Page source</h1><div class="page-source">\n'
+            "line&nbsp;1<br />\n&lt;tag&gt; &amp; **bold**\n"
+            "</div>"
+        )
+        extracted = lsh.extract_viewsource_text(vs_body)
+        self.assertEqual(extracted, "line 1\n<tag> & **bold**")
+        self.assertTrue(lsh.verify_saved_source_matches("line 1\r\n<tag> & **bold**", extracted))
+
+    def test_normalize_harness_noise(self) -> None:
+        live = (
+            '<a id="footnoteref-721728-1" onclick="scroll(\'footnote-721728-1\')">1</a>'
+            '<span id="bibcite-55123-2-a1b2c3"></span>'
+            '<div id="bibitem-55123-2"></div>'
+            '<div id="wiki-tabview-deadbeef"><script>var tabViewdeadbeef=1;</script></div>'
+            '<img src="https://d3g0gp89917ko0.cloudfront.net/v--abc123/common/x.png" />'
+            '<span id="equation-0123abcd"></span>'
+        )
+        local = (
+            '<a id="footnoteref-1" onclick="scroll(\'footnote-1\')">1</a>'
+            '<span id="bibcite-2-ffffff"></span>'
+            '<div id="bibitem-2"></div>'
+            '<div id="wiki-tabview-00000001"><script>var tabView00000001=1;</script></div>'
+            '<img src="/common/x.png" />'
+            '<span id="equation-fedcba98"></span>'
+        )
+        self.assertTrue(lsh.html_equal_normalized(local, live))
+        self.assertEqual(lsh.unified_html_diff(local, live), "")
+        self.assertNotEqual(lsh.unified_html_diff("<p>a</p>", "<p>b</p>"), "")
+
+    def test_cli_capture_local_only_and_scaffold_end_to_end(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="w93_s7_test_") as td:
+            tmp = Path(td)
+            in_cases = tmp / "in_cases.jsonl"
+            cap_out = tmp / "local_capture.json"
+            cases = [
+                {
+                    "id": "t1",
+                    "role": "correction",
+                    "source": "Hello **offline** test.",
+                },
+                {
+                    "id": "t2",
+                    "role": "control",
+                    "source": "x[[footnote]]note[[/footnote]]",
+                },
+            ]
+            lsh.write_cases_jsonl(in_cases, cases)
+
+            env = os.environ.copy()
+            env["OFFLINE_LOCK"] = "1"
+            env["WIKIDOT_LIVE_DISABLED"] = "1"
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "live_sandbox_harness.py"),
+                    "capture",
+                    "--input",
+                    str(in_cases),
+                    "--local-only",
+                    "--out",
+                    str(cap_out),
+                ],
+                cwd=str(REPO_ROOT),
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            cap_data = json.loads(cap_out.read_text(encoding="utf-8"))
+            self.assertEqual(cap_data["mode"], "local-only")
+            self.assertTrue(cap_data["stage2_tidy_active"])
+            self.assertEqual(cap_data["case_count"], 2)
+
+            # Scaffold a synthetic REFCORR999 inside an isolated fake repo root
+            # with symlinks to text-wiki, wikidot-root, harness and run its verifier!
+            fake_root = tmp / "fake_repo"
+            fake_root.mkdir()
+            for sub in ("text-wiki", "wikidot-root", "harness"):
+                (fake_root / sub).symlink_to(REPO_ROOT / sub)
+            round_dir = fake_root / "conformance" / "refcorr999"
+            expected = {cid: row["local_html"] for cid, row in cap_data["cases"].items()}
+            lsh.scaffold_refcorr(
+                999,
+                cases,
+                expected,
+                out_dir=round_dir,
+                after_renders=expected,
+                summary="offline scaffold smoke test",
+                write_doc=True,
+            )
+            verifier = round_dir / "verify_refcorr999.py"
+            self.assertTrue(verifier.is_file())
+            self.assertTrue((round_dir / "CORRECTION-REFCORR999.md").is_file())
+            vproc = subprocess.run(
+                [sys.executable, str(verifier)],
+                cwd=str(fake_root),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=True,
+            )
+            self.assertIn("PASS: REFCORR999 verified 2/2 cases.", vproc.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
