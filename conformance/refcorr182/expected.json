@@ -1,0 +1,13 @@
+{
+  "i406-min-scored-ul-mdlist-prose-hr": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\n<p>x</p>\n</li>\n<li>c\n<hr />\nd<br /></li>\n</ul>",
+  "i406-min-plain-ul-mdlist-prose-hr": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\n<p>x</p>\n</li>\n<li>c\n<hr />\nd<br /></li>\n</ul>\n<br />",
+  "i406-var-scored-ol-bullet-prose-hr": "<ol>\n<li style=\"list-style: none; display: inline\">\n<ul>\n<li>b</li>\n</ul>\n<p>x</p>\n</li>\n<li>c\n<hr />\nd<br /></li>\n</ol>",
+  "i406-var-scored-ul-mdlist-prose-blank": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\n<p>x</p>\n</li>\n<li>cd<br /></li>\n</ul>",
+  "i406-var-plain-ul-mdlist-prose-blank": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\n<p>x</p>\n</li>\n<li>cd<br /></li>\n</ul>\n<br />",
+  "i406-var-scored-ul-mdlist-prose-bq": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\n<p>x</p>\n</li>\n<li>c\n<blockquote>\n<p>q</p>\n</blockquote>\nd<br /></li>\n</ul>",
+  "i406-var-scored-ul-mdlist-prose-hr-end": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\n<p>x</p>\n</li>\n<li>c\n<hr /></li>\n</ul>",
+  "i406-var-scored-ul-mdlist-prose-no-hr": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\nx</li>\n<li>c<br />\nd<br /></li>\n</ul>",
+  "i406-var-scored-ul-mdlist-prose-hr-start": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>b</li>\n</ol>\nx</li>\n<li>\n<hr />\nd<br /></li>\n</ul>",
+  "i406-ctrl-scored-ul-no-mdlist-hr": "<ul>\n<li style=\"list-style: none\">x</li>\n<li>c\n<hr />\nd<br /></li>\n</ul>",
+  "i406-ctrl-scored-ul-li-prefix-no-hr": "<ul>\n<li style=\"list-style: none\">[[li_]]a\n<ol>\n<li>b</li>\n<li>b2</li>\n</ol>\n[[/li]]</li>\n<li>c<br />\nd<br /></li>\n</ul>"
+}
