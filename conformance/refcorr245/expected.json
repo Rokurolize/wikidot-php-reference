@@ -1,0 +1,16 @@
+{
+  "rc245-01": "before<br />\n<a href=\"\">x</a>",
+  "rc245-02": "before<br />\n<a href=\"https://example.com\">x</a>",
+  "rc245-03": "<p>before<br />\n<a href=\"https://example.com\">x</a><br />\nend</p>",
+  "rc245-04": "before<br />\n<a href=\"https://example.com\">x</a>",
+  "rc245-05": "before<br />\n<a href=\"https://example.com\">x</a>",
+  "rc245-06": "<p>before<br />\n<a href=\"https://example.com\">outer</a><a href=\"https://example.org\">inner</a></p>",
+  "rc245-07": "<a href=\"https://example.com\">x<br /></a>",
+  "rc245-08": "<a href=\"https://example.com\">x<br />\ny</a>",
+  "rc245-09": "<span style=\"font-size:115%;\"><em>c<br />\nd</em></span><br />\n<a href=\"https://example.com\"><span style=\"color: blue\">e<br />\nf</span></a>",
+  "rc245-10": "<p>before<br />\n<a href=\"https://example.com\">x</a></p>",
+  "rc245-11": "before<br />\n<span>x</span>",
+  "rc245-12": "before<br />\n<span>x</span>",
+  "rc245-13": "before<br />\n<div>x</div>",
+  "rc245-14": "before_<a href=\"https://example.com\">x</a>"
+}

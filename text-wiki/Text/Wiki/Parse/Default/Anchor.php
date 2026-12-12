@@ -310,6 +310,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 && strpos($pcm[1], $this->wiki->delim) !== false
                                 && $isCommentOnlyPrev($pcm[1])) {
                                 $out = substr($out, 0, -strlen($pcm[1]));
+                            } elseif (preg_match('/ _(\n{1,2})\z/s', $out, $pm)) {
+                                // REFCORR245 (#654): preserve trailing ` _\n` explicit line break
+                                // before Break rule runs (Anchor runs before Break).
+                                $out = substr($out, 0, -strlen($pm[0])) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
                             } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
                                 $out = substr($out, 0, -strlen($pm[2]));
                             }
@@ -361,15 +365,23 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // with a block line) so the nested scored anchor joins flush.
                             if ($idx < $splitCount && !empty($segScoredFlags[$idx + 1])) {
                                 $segEndsWithBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|>+ [^\n]*)\n{1,2}\z/', $segBody) === 1);
-                                if (!$segEndsWithBlock && preg_match('/([^\n])(\n{1,2})\z/s', $segBody, $snm)) {
-                                    $segBody = substr($segBody, 0, -strlen($snm[2]));
+                                if (!$segEndsWithBlock) {
+                                    if (preg_match('/ _(\n{1,2})\z/s', $segBody, $snm)) {
+                                        $segBody = substr($segBody, 0, -strlen($snm[0])) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
+                                    } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $segBody, $snm)) {
+                                        $segBody = substr($segBody, 0, -strlen($snm[2]));
+                                    }
                                 }
                             }
                             // REFCORR222 (#550): only strip trailing \n before the first [[/a]]
                             // when the outer anchor is scored; an unscored outer [[a]] wrapping
                             // a scored inner [[a_]] preserves the inner trailing <br />.
                             if ($idx === $splitCount && $scored && substr($segBody, -1) === "\n") {
-                                $segBody = substr($segBody, 0, -1);
+                                if (substr($segBody, -3) === " _\n") {
+                                    $segBody = substr($segBody, 0, -3) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
+                                } else {
+                                    $segBody = substr($segBody, 0, -1);
+                                }
                             }
                             $segTrail = '';
                             if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
@@ -740,6 +752,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $out = substr($out, 0, -strlen($pcm[1]));
                         $scoredJoinedPrev = true;
                         $scoredJoinedSingleNl = true;
+                    } elseif (preg_match('/ _(\n{1,2})\z/s', $out, $pm)) {
+                        // REFCORR245 (#654): preserve trailing ` _\n` explicit line break
+                        // before Break rule runs (Anchor runs before Break).
+                        $out = substr($out, 0, -strlen($pm[0])) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
+                        $scoredJoinedPrev = true;
+                        $scoredJoinedSingleNl = (strlen($pm[1]) === 1);
                     } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
                         $out = substr($out, 0, -strlen($pm[2]));
                         $scoredJoinedPrev = true;
@@ -799,6 +817,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         while (preg_match('/\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\z/', $body, $tm)
                             && $isAnchorCommentOnly($tm[0])) {
                             $body = substr($body, 0, strlen($body) - strlen($tm[0]));
+                            if (substr($body, -2) === ' _') {
+                                $body = substr($body, 0, -2) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
+                                break;
+                            }
                         }
                     }
                 }

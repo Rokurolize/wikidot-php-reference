@@ -1,0 +1,14 @@
+{"id": "rc245-01", "source": "before _\n[[a_]]x[[/a]]", "source_sha256": "8c11b121bb5c7ef37c9dac5ee9021a39369c4ae49a30aaa121b34d433a3f3b7d"}
+{"id": "rc245-02", "source": "before _\n[[a_ href=\"https://example.com\"]]x[[/a]]", "source_sha256": "50a2685fda1dc45b2cdbe4365c6c9d36e7cef4a63fc08e2f846e8e1f8a9fdc52"}
+{"id": "rc245-03", "source": "before _\n[[a_ href=\"https://example.com\"]]x[[/a]] _\nend", "source_sha256": "5e457ca55fa9c7e208b7892c0d84664635f47e7693e68c28cb057f73de3476d7"}
+{"id": "rc245-04", "source": "before _\n\n[[a_ href=\"https://example.com\"]]x[[/a]]", "source_sha256": "b310646c14df0dc90f3065de1bdc03326eab72cdbec59e1fd17151b3cfb0b844"}
+{"id": "rc245-05", "source": "before  _\n[[a_ href=\"https://example.com\"]]x[[/a]]", "source_sha256": "0bd2caa23bd7da73136a2d1f9433da9cd910a530bfc93c597b3741e184f4b8c3"}
+{"id": "rc245-06", "source": "before _\n[[a_ href=\"https://example.com\"]]outer[[a href=\"https://example.org\"]]inner[[/a]][[/a]]", "source_sha256": "c595ca3e623036583f589d1d92376177c870396acf9f211bb5947c57c1493812"}
+{"id": "rc245-07", "source": "[[a_ href=\"https://example.com\"]]x _\n[[/a]]", "source_sha256": "9ecafdc7a6f33fb48cd2fcfd30a7bbbb53639ce9f750606d501042f1ad630ef4"}
+{"id": "rc245-08", "source": "[[a_ href=\"https://example.com\"]]x _\ny[[/a]]", "source_sha256": "951c912c47f34d33e61e405e5cee940ab908e8a866d05e3142fdf2345e1e9d6b"}
+{"id": "rc245-09", "source": "[[size 115%]]//c _\nd//[[/size]] _\n[[a_ href=\"https://example.com\"]]##blue|e _\nf##[[/a]]", "source_sha256": "f71fa4520b271c352f0f35734cc6128feeeb559b9670d25d614212aaa4ec51f9"}
+{"id": "rc245-10", "source": "before _\n[[a href=\"https://example.com\"]]x[[/a]]", "source_sha256": "8924c3d19eee3c9e89f5529d32295bb3015e712d560bda509b8a4f96d2cf0ac7"}
+{"id": "rc245-11", "source": "before _\n[[span_]]x[[/span]]", "source_sha256": "b70426d99569d6819baa5c549b6c3ebbe48f97ae3b68479226fc85a71ced9f7d"}
+{"id": "rc245-12", "source": "before _\n\n[[span_]]x[[/span]]", "source_sha256": "a2304a787578ba1a062c36d389107446c8c2d0b6f767d4e1f008896e8ba44a71"}
+{"id": "rc245-13", "source": "before _\n[[div_]]\nx\n[[/div]]", "source_sha256": "4c39c2baa95f54d9f6efa5270260b7ffc68ef22ecf0d9f285e7440399a7bfecb"}
+{"id": "rc245-14", "source": "before_\n[[a_ href=\"https://example.com\"]]x[[/a]]", "source_sha256": "d2f9c2297c309a84f3cee5e03f2b2ffbb8f2560055ac99114016adf583b27b11"}
