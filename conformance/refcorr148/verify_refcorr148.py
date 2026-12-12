@@ -91,17 +91,32 @@ def main() -> int:
             '[[/row]]\n<table style="width:100%">\n<tr>\n<td>y</td>\n</tr>\n</table>'
         ),
     }
+    # REFCORR251 (#673) addendum: live saved-page verification on
+    # sandbox-for-codex.wikidot.com (w111-f102-16, w111-rc251-01, w111-rc251-02)
+    # confirmed that an attributed table with a valid row 0 followed by an
+    # interior invalid [[row]] ending in [[/cell]] keeps row 0 and foster-parents
+    # the interior invalid row instead of backtracking $head past row 0,
+    # superseding REFCORR148's offline-guessed variation. Keep historical
+    # JSON/JSONL untouched.
+    SUPERSEDED = {
+        **REFCORR160_SUPERSEDED,
+        "i271-var-valid-then-invalid-then-valid": (
+            '[[row]]<br />\n[[cell_ class=&quot;r2&quot;]]x[[/cell]]<br />\n'
+            '[[/row]]\n<table style="width:100%">\n<tr>\n<td>a</td>\n</tr>\n'
+            '<tr>\n<td>y</td>\n</tr>\n</table>'
+        ),
+    }
 
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        want_now = REFCORR160_SUPERSEDED.get(cid, expected[cid])
+        want_now = SUPERSEDED.get(cid, expected[cid])
         if got != want_now:
             failures.append(
                 f"{cid}: current render mismatch\n  want: {want_now!r}\n  got:  {got!r}"
             )
-        if cid not in REFCORR160_SUPERSEDED and got != after_rec.get(cid):
+        if cid not in SUPERSEDED and got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:
