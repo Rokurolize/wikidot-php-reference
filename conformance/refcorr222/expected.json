@@ -1,0 +1,23 @@
+{
+  "548-witness": "<a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\">L2</a> <a href=\"http://example.com/3\">L3</a> tail2 tail1<br />\n<a href=\"http://example.com/4\">after</a>",
+  "548-var-plain-after": "<p><a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\">L2</a> <a href=\"http://example.com/3\">L3</a> tail2 tail1<br />\n<br />\nplain</p>",
+  "548-ctrl-unscored-mid": "<p><a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\"><br />\nL2</a> <a href=\"http://example.com/3\">L3</a> tail2<br />\ntail1<br />\n<br />\nplain</p>",
+  "549-witness": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail</p>\n<p><br />\nplain</p>",
+  "549-var-next-scored": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail</p>\n<a href=\"http://example.com/3\">next</a>",
+  "549-ctrl-single-nl": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\nplain</p>",
+  "550-witness": "<a href=\"http://example.com/1\"><br />\nouter</a> <a href=\"http://example.com/2\">inner<br /></a> tail",
+  "550-var-no-tail": "<a href=\"http://example.com/1\"><br />\nouter</a> <a href=\"http://example.com/2\">inner<br /></a>",
+  "550-ctrl-both-scored": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> tail",
+  "551-witness": "<div class=\"ic\">[[div_ class=&quot;ic1&quot;]]one</div>\n<div class=\"ic2\"></div>",
+  "551-var-unscored-outer": "<div class=\"ic\">\n<p><br />\n[[div_ class=&quot;ic1&quot;]]one</p>\n</div>\n<div class=\"ic2\"></div>",
+  "551-ctrl-normal-nested": "<div class=\"ic\">\n<div class=\"ic1\">one</div>\n<div class=\"ic2\">two</div>\n</div>",
+  "552-witness": "<a href=\"http://example.com/adj\">line2</a>",
+  "552-var-multi-comment": "<a href=\"http://example.com/adj\">line1</a>",
+  "552-ctrl-text-before-comment": "<a href=\"http://example.com/adj\">line1<br />\nkeep</a>",
+  "554-witness": "<div class=\"o2\">\n<p>[[div_ class=&quot;i2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a></p>\n</div>\n<br />\n[[/div]]",
+  "554-var-direct-unscored-div": "<p>[[div class=&quot;o2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a>[[/div]]</p>",
+  "554-ctrl-scored-div": "<p>[[div_ class=&quot;o2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a>[[/div]]</p>",
+  "555-witness": "<div class=\"u1\">mixed note<br />\n[[/note]]\n<div class=\"code\">\n<pre><code>mixed code</code></pre></div>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} x+1 \\end{equation}</div>\n</div>",
+  "555-var-single-anchor": "<div class=\"u1\">note body<br />\n[[/note]]</div>",
+  "555-ctrl-no-comment": "<div class=\"u1\">note body<br />\n[[/note]]</div>"
+}

@@ -349,19 +349,26 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 $swallowsClose = ($matchedOp && isset($om[2]) && preg_match('/\]\].*\[\[\/div(?:\]\]|$)/is', $om[2]) === 1);
                 $acceptOp = $matchedOp;
                 if ($swallowsClose) {
-                    $evEndCheck = $opPos + strlen($om[0]);
-                    $neededClosers = $openDepth + 1;
-                    $foundClosers = 0;
-                    $scanClose = $evEndCheck;
-                    while ($foundClosers < $neededClosers) {
-                        $nextClose = stripos($src, '[[/div]]', $scanClose);
-                        if ($nextClose === false) {
-                            break;
+                    if ($openDepth > 0 && preg_match('/\[\[\/div$/i', $om[2]) === 1) {
+                        // REFCORR222 (#551): inside an already-open [[div]]/[[div_]], a nested
+                        // inline opener whose DOTALL scan terminates on [[/div]]\n is rejected
+                        // so the enclosing div pairs with that [[/div]].
+                        $acceptOp = false;
+                    } else {
+                        $evEndCheck = $opPos + strlen($om[0]);
+                        $neededClosers = $openDepth + 1;
+                        $foundClosers = 0;
+                        $scanClose = $evEndCheck;
+                        while ($foundClosers < $neededClosers) {
+                            $nextClose = stripos($src, '[[/div]]', $scanClose);
+                            if ($nextClose === false) {
+                                break;
+                            }
+                            $foundClosers++;
+                            $scanClose = $nextClose + 8;
                         }
-                        $foundClosers++;
-                        $scanClose = $nextClose + 8;
+                        $acceptOp = ($foundClosers >= $neededClosers);
                     }
-                    $acceptOp = ($foundClosers >= $neededClosers);
                 }
                 if ($acceptOp) {
                     $leadNl = ($opPos > $cursor && $src[$opPos - 1] === "\n") ? "\n" : '';
@@ -419,7 +426,26 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 }
             }
             $matches[6] = $openEv['start'];
-            $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);
+            $gap = substr($src, $lastCopied, $openEv['start'] - $lastCopied);
+            // REFCORR222 (#551): on live Wikidot, indented standalone [!-- ... --]
+            // comments between consecutive [[div]] blocks leave only spaces that
+            // Paragraph's inter-block whitespace consumes; strip Comment-token-only
+            // gap lines so Newline does not emit a spurious <br /> between divs.
+            if ($lastCopied > 0 && $openEv['leadNl'] !== '' && strpos($gap, $this->wiki->delim) !== false) {
+                $gapDelimQ = preg_quote($this->wiki->delim, '/');
+                $gapRest = preg_replace_callback(
+                    '/' . $gapDelimQ . '(\d+)' . $gapDelimQ . '/',
+                    function ($m) {
+                        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                        return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+                    },
+                    $gap
+                );
+                if (preg_match('/^[ \t\r\n]*$/', $gapRest) === 1) {
+                    $gap = '';
+                }
+            }
+            $out .= $gap;
             // REFCORR197 (#444): check the post-replacement current line in $out
             // so a second or later scored [[div_]] on the same `||` pipe-table
             // row (whose raw line began with `[[/div]] || `) is still recognized

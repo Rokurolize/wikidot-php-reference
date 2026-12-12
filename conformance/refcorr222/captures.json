@@ -1,0 +1,212 @@
+{
+  "provenance": {
+    "round": "REFCORR222",
+    "date": "2026-12-13",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account C",
+    "slug_prefix": "w95-s3-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes)",
+    "saved_source_matches": true,
+    "base_commit": "ae3141299fe6c3a823259dcfe579a6d65409d94d",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#548",
+      "Rokurolize/wikidot-php-reference#549",
+      "Rokurolize/wikidot-php-reference#550",
+      "Rokurolize/wikidot-php-reference#551",
+      "Rokurolize/wikidot-php-reference#552",
+      "Rokurolize/wikidot-php-reference#554",
+      "Rokurolize/wikidot-php-reference#555"
+    ]
+  },
+  "cases": {
+    "548-witness": {
+      "slug": "w95-s3-01",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#548",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nL1 [[a_ href=\"http://example.com/2\"]]\nL2 [[a href=\"http://example.com/3\"]]L3[[/a]] tail2\n[[/a]] tail1\n[[/a]]\n[[a_ href=\"http://example.com/4\"]]\nafter\n[[/a]]",
+      "source_sha256": "924613bd0b2e11d2b52c63ba30da10bb078f49948a2d0826671b22b724cf260f",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\">L2</a> <a href=\"http://example.com/3\">L3</a> tail2 tail1<br />\n<a href=\"http://example.com/4\">after</a>"
+    },
+    "548-var-plain-after": {
+      "slug": "w95-s3-02",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#548",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nL1 [[a_ href=\"http://example.com/2\"]]\nL2 [[a href=\"http://example.com/3\"]]L3[[/a]] tail2\n[[/a]] tail1\n[[/a]]\nplain",
+      "source_sha256": "5eb5848d697ab098195e2aebba0fe47cddc832f252d3dadcaa646af2a633cdef",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\">L2</a> <a href=\"http://example.com/3\">L3</a> tail2 tail1<br />\n<br />\nplain</p>"
+    },
+    "548-ctrl-unscored-mid": {
+      "slug": "w95-s3-03",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#548",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nL1 [[a href=\"http://example.com/2\"]]\nL2 [[a href=\"http://example.com/3\"]]L3[[/a]] tail2\n[[/a]] tail1\n[[/a]]\nplain",
+      "source_sha256": "49c91aca1936a619356b81c4261906297831ff1933b2dc47c942f19d179564c2",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\"><br />\nL2</a> <a href=\"http://example.com/3\">L3</a> tail2<br />\ntail1<br />\n<br />\nplain</p>"
+    },
+    "549-witness": {
+      "slug": "w95-s3-04",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#549",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nouter [[a href=\"http://example.com/2\"]]in[[/a]] tail\n\n[[/a]]\nplain",
+      "source_sha256": "68275e33e169987436779c9abcd5435de3a6a5f6182a367e07faf2d56c6d3bd1",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail</p>\n<p><br />\nplain</p>"
+    },
+    "549-var-next-scored": {
+      "slug": "w95-s3-05",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#549",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nouter [[a href=\"http://example.com/2\"]]in[[/a]] tail\n\n[[/a]]\n[[a_ href=\"http://example.com/3\"]]\nnext\n[[/a]]",
+      "source_sha256": "57c2b3b1c6afbe50a9be8685c5d2c4d5fe4f505ce3a2698efb218859f81640ce",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail</p>\n<a href=\"http://example.com/3\">next</a>"
+    },
+    "549-ctrl-single-nl": {
+      "slug": "w95-s3-06",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#549",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nouter [[a href=\"http://example.com/2\"]]in[[/a]] tail\n[[/a]]\nplain",
+      "source_sha256": "2b0c56c7d547f7b9662fe0a74d8c084209e1435bc5cf05943ce083247a210a87",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\nplain</p>"
+    },
+    "550-witness": {
+      "slug": "w95-s3-07",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#550",
+      "source": "[[a href=\"http://example.com/1\"]]\nouter [[a_ href=\"http://example.com/2\"]]\ninner\n[[/a]] tail\n[[/a]]",
+      "source_sha256": "22de8b6bf57aebac4cb7b535adb7b8940d5192631c713f44b59eaae1e2adc366",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/1\"><br />\nouter</a> <a href=\"http://example.com/2\">inner<br /></a> tail"
+    },
+    "550-var-no-tail": {
+      "slug": "w95-s3-08",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#550",
+      "source": "[[a href=\"http://example.com/1\"]]\nouter [[a_ href=\"http://example.com/2\"]]\ninner\n[[/a]]\n[[/a]]",
+      "source_sha256": "9b31e2664d90e7bf3e666bac44e2840e040249fa73758ea741afc89f63c397ae",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/1\"><br />\nouter</a> <a href=\"http://example.com/2\">inner<br /></a>"
+    },
+    "550-ctrl-both-scored": {
+      "slug": "w95-s3-09",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#550",
+      "source": "[[a_ href=\"http://example.com/1\"]]\nouter [[a_ href=\"http://example.com/2\"]]\ninner\n[[/a]] tail\n[[/a]]",
+      "source_sha256": "716b5db4f02a906dc0817bcc45fb2d18e946af0c36abf2ee87883d58f2ae3331",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> tail"
+    },
+    "551-witness": {
+      "slug": "w95-s3-10",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#551",
+      "source": "[[div_ class=\"ic\"]]\n    [!-- lead --]\n[[div_ class=\"ic1\"]]one[[/div]]\n  [!-- mid --]\n[[div_ class=\"ic2\"]]two[[/div]]\n[[/div]]",
+      "source_sha256": "ae995e875e0bbdae62fa14716139f56ea3ff883afdeba603b764d571bc67fe4c",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"ic\">[[div_ class=&quot;ic1&quot;]]one</div>\n<div class=\"ic2\"></div>"
+    },
+    "551-var-unscored-outer": {
+      "slug": "w95-s3-11",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#551",
+      "source": "[[div class=\"ic\"]]\n    [!-- lead --]\n[[div_ class=\"ic1\"]]one[[/div]]\n  [!-- mid --]\n[[div_ class=\"ic2\"]]two[[/div]]\n[[/div]]",
+      "source_sha256": "1b9141de7d2adb20c5f505dd2aa8e7a3a6dd1b18c11a018f7176d416a65709bd",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"ic\">\n<p><br />\n[[div_ class=&quot;ic1&quot;]]one</p>\n</div>\n<div class=\"ic2\"></div>"
+    },
+    "551-ctrl-normal-nested": {
+      "slug": "w95-s3-12",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#551",
+      "source": "[[div_ class=\"ic\"]]\n    [!-- lead --]\n[[div_ class=\"ic1\"]]\none\n[[/div]]\n  [!-- mid --]\n[[div_ class=\"ic2\"]]\ntwo\n[[/div]]\n[[/div]]",
+      "source_sha256": "6180bbe7e71a6ee3034e1df845b459bd388854e48e86b49099625d32e9b964e6",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"ic\">\n<div class=\"ic1\">one</div>\n<div class=\"ic2\">two</div>\n</div>"
+    },
+    "552-witness": {
+      "slug": "w95-s3-13",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#552",
+      "source": "[[a_ href=\"http://example.com/adj\"]]\nline2\n  [!-- f --][[/a]]",
+      "source_sha256": "d5921252f8769d079d50668ecca062f7a1dfd26a0557fbf8f6d30f64e744ebe6",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/adj\">line2</a>"
+    },
+    "552-var-multi-comment": {
+      "slug": "w95-s3-14",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#552",
+      "source": "[[a_ href=\"http://example.com/adj\"]]\nline1\n  [!-- c1 --]\n  [!-- c2 --][[/a]]",
+      "source_sha256": "5ffcbee032698413162a5cac99cf45f1350c12dcd4881b8ac4fca27b4c566e62",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/adj\">line1</a>"
+    },
+    "552-ctrl-text-before-comment": {
+      "slug": "w95-s3-15",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#552",
+      "source": "[[a_ href=\"http://example.com/adj\"]]\nline1\nkeep [!-- f --][[/a]]",
+      "source_sha256": "f2dcbedc6e3e9a0b12cc44d67b1a72b252e3862f2cef85fdce8925539e126db5",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com/adj\">line1<br />\nkeep</a>"
+    },
+    "554-witness": {
+      "slug": "w95-s3-16",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#554",
+      "source": "[[div class=\"o2\"]]\n[[div_ class=\"i2\"]]\n[[a_ href=\"http://example.com/p2\"]]\npara3\n\npara4\n[[/a]]\n[[/div]]\n[[/div]]",
+      "source_sha256": "18d05030fc2f9565cb75defe4c3c365af6c3faaa407334840fbbcc2be6e9e1dc",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"o2\">\n<p>[[div_ class=&quot;i2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a></p>\n</div>\n<br />\n[[/div]]"
+    },
+    "554-var-direct-unscored-div": {
+      "slug": "w95-s3-17",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#554",
+      "source": "[[div class=\"o2\"]]\n[[a_ href=\"http://example.com/p2\"]]\npara3\n\npara4\n[[/a]]\n[[/div]]",
+      "source_sha256": "672ddae53b9162c89a55e411c1d5054a6233779e37a72fa3987f9f1835fdc856",
+      "saved_source_matches": true,
+      "live_html": "<p>[[div class=&quot;o2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a>[[/div]]</p>"
+    },
+    "554-ctrl-scored-div": {
+      "slug": "w95-s3-18",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#554",
+      "source": "[[div_ class=\"o2\"]]\n[[a_ href=\"http://example.com/p2\"]]\npara3\n\npara4\n[[/a]]\n[[/div]]",
+      "source_sha256": "098086f96252df74d28eb3b03711c9d0e5d34659b3a2c24ae6e04c4468d90d12",
+      "saved_source_matches": true,
+      "live_html": "<p>[[div_ class=&quot;o2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a>[[/div]]</p>"
+    },
+    "555-witness": {
+      "slug": "w95-s3-19",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#555",
+      "source": "[[DIV_ class=\"u1\"]]\n  [!-- uc --]\n[[A_ href=\"http://example.com/u1\"]]\nupper1 [[A href=\"http://example.com/u2\"]]in[[/a]] tail\n[[/a]]\n[[NoTe]]\nmixed note\n[[/note]]\n[[CoDe]]\nmixed code\n[[/code]]\n[[MaTh]]\nx+1\n[[/math]]\n[[/div]]",
+      "source_sha256": "670c62c9064a0651e779414d9eb341b66cd766960204a2f668d8d92a175e193e",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"u1\">mixed note<br />\n[[/note]]\n<div class=\"code\">\n<pre><code>mixed code</code></pre></div>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-999873-1\">\\begin{equation} x+1 \\end{equation}</div>\n</div>"
+    },
+    "555-var-single-anchor": {
+      "slug": "w95-s3-20",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#555",
+      "source": "[[div_ class=\"u1\"]]\n  [!-- uc --]\n[[a_ href=\"http://example.com/u1\"]]\nsingle\n[[/a]]\n[[note]]\nnote body\n[[/note]]\n[[/div]]",
+      "source_sha256": "9873bacd87f867e6883afde1ff6a3e12111a37b8f757fa9fa92f1a8f1bb12220",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"u1\">note body<br />\n[[/note]]</div>"
+    },
+    "555-ctrl-no-comment": {
+      "slug": "w95-s3-21",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#555",
+      "source": "[[div_ class=\"u1\"]]\n[[a_ href=\"http://example.com/u1\"]]\nupper1 [[a href=\"http://example.com/u2\"]]in[[/a]] tail\n[[/a]]\n[[note]]\nnote body\n[[/note]]\n[[/div]]",
+      "source_sha256": "442fd2d7c74f4a44b3ad8b4436bb60258385e7a564e0211efce286e858ad7767",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"u1\">note body<br />\n[[/note]]</div>"
+    }
+  }
+}
