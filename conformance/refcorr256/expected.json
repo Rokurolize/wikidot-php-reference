@@ -1,0 +1,18 @@
+{
+  "693-witness-scored-ul-span-multi-blank": "<ul>\n<li><span>a</span></li>\n<li><span>b<br />\n<br /></span>\n<p><span>c</span> <span>d</span></p>\n<span>e</span></li>\n</ul>\n<span>tail</span>",
+  "693-var-scored-ol-span-multi-blank": "<ol>\n<li><span>a</span></li>\n<li><span>b<br />\n<br /></span>\n<p><span>c</span> <span>d</span></p>\n<span>e</span></li>\n</ol>\n<span>tail</span>",
+  "693-var-scored-ul-span-triple-blank": "<ul>\n<li><span>a<br />\n<br /></span>\n<p><span>b</span></p>\n<span>c</span></li>\n</ul>\n<span>tail</span>",
+  "693-ctrl-single-blank-scored-span-tail": "<ul>\n<li><span>a<br />\n<br />\nb</span></li>\n</ul>\n<span>tail</span>",
+  "694-witness-divalign-upper-scored-ul-ol": "<div style=\"text-align: left;\">\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>\n<div style=\"text-align: justify;\">\n<ul>\n<li>c\n<ol>\n<li>d</li>\n</ol>\n</li>\n</ul>\n</div>",
+  "694-var-divalign-center-right-upper-scored": "<div style=\"text-align: center;\">\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>\n<div style=\"text-align: right;\">\n<ul>\n<li>c\n<ol>\n<li>d</li>\n</ol>\n</li>\n</ul>\n</div>",
+  "694-var-divalign-left-blank-before-lower-scored": "<div style=\"text-align: left;\">\n<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>b</li>\n</ul>\n</div>",
+  "694-ctrl-divalign-upper-unscored-ul": "<div style=\"text-align: left;\">\n<ul>\n<li>a<br />\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>",
+  "695-witness-cell-prose-newline-scored-ul": "<table>\n<tr>\n<td>lead\n<ul>\n<li>a</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "695-var-hcell-prose-newline-scored-ol": "<table>\n<tr>\n<th>lead\n<ol>\n<li>a</li>\n</ol>\n</th>\n</tr>\n</table>",
+  "695-var-cell-multiline-prose-scored-ul": "<table>\n<tr>\n<td>line1<br />\nline2\n<ul>\n<li>a</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "695-ctrl-cell-pipe-table-before-scored-ul": "[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "696-witness-div-invalid-table-row-trailing-text": "<div>[[table]]<br />\n[[row]][[cell]]\n<ul>\n<li>x</li>\n</ul>\n[[/cell]]aftercell[[/row]]<br />\n[[/table]]</div>",
+  "696-var-div-invalid-table-hcell-trailing-text": "<div>[[table]]<br />\n[[row]][[hcell]]\n<ol>\n<li>x</li>\n</ol>\n[[/hcell]]tail[[/row]]<br />\n[[/table]]</div>",
+  "696-var-bare-invalid-table-row-trailing-text": "<p>[[table]]<br />\n[[row]][[cell]]</p>\n<ul>\n<li>x</li>\n</ul>\n[[/cell]]aftercell[[/row]]<br />\n[[/table]]",
+  "696-ctrl-div-valid-two-cell-row-scored-ul": "<div>\n<table>\n<tr>\n<td>\n<ul>\n<li>x</li>\n</ul>\n</td>\n<td>y</td>\n</tr>\n</table>\n</div>"
+}
