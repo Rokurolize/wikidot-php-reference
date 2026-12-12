@@ -1,0 +1,196 @@
+{
+  "provenance": {
+    "round": "REFCORR259",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "Account A",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%)",
+    "issues": [
+      "#705",
+      "#706",
+      "#707"
+    ]
+  },
+  "cases": [
+    {
+      "id": "w114-rc259-01",
+      "fullname": "w114-rc259-01",
+      "issue": "#705",
+      "kind": "correction",
+      "source_sha256": "8f71bfdd760c828372b691bdb5dfae416d1624ba53eaa7c1656b2bfd4d89f319",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com\">x</a>\n<ul>\n<li>item</li>\n</ul>\n<br />",
+      "live_html_sha256": "38fdb769a26bb0074c12a31c00d8d9bc525a7b36b786f100823261c33a9de566"
+    },
+    {
+      "id": "w114-rc259-02",
+      "fullname": "w114-rc259-02",
+      "issue": "#705",
+      "kind": "variation",
+      "source_sha256": "13299bd93d9ac95a7de1c0fc7c123d51d4a5031fd42e08a48af200f752f984c9",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com\">x</a>\n<ol>\n<li>item</li>\n</ol>\n<br />",
+      "live_html_sha256": "4e332df12be25ee42c1c9e7cb22658273cde69acfeb024beee1327bff4cfab9e"
+    },
+    {
+      "id": "w114-rc259-03",
+      "fullname": "w114-rc259-03",
+      "issue": "#705",
+      "kind": "variation",
+      "source_sha256": "a0fa6e439c7dac7b7db90b58fd977a69efca719e833803245dd028f5125caacd",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"http://example.com\">x</a>\n<ul>\n<li>item</li>\n</ul>",
+      "live_html_sha256": "ad59f1b972a7f0f13f68625bd6a58a3e2bd9147ef3f5169847cfeb5c45291151"
+    },
+    {
+      "id": "w114-rc259-04",
+      "fullname": "w114-rc259-04",
+      "issue": "#705",
+      "kind": "variation",
+      "source_sha256": "bdac7810e016da23a0e91c37481b8166f3de41435640eefc04f97a1d5a618650",
+      "saved_source_matches": true,
+      "live_html": "lead <a href=\"http://example.com\">x</a>\n<ul>\n<li>item</li>\n</ul>\n<br />",
+      "live_html_sha256": "07cfa1f28a6ab6603f55ac47adc8b3fa83e5b9ee00481fa67a9d4ce75598225c"
+    },
+    {
+      "id": "w114-rc259-05",
+      "fullname": "w114-rc259-05",
+      "issue": "#705",
+      "kind": "variation",
+      "source_sha256": "b10faf743de8fbb78cc124f31ce24e836951a1a84d73e1e0526518fdc3e31e29",
+      "saved_source_matches": true,
+      "live_html": "<p>[[div]]<a href=\"http://example.com\">x</a></p>\n<ul>\n<li>item</li>\n</ul>\n[[/div]]",
+      "live_html_sha256": "a064ac90e7ec25df37ce386425cb144accf972367c040618225a5b68327d77e9"
+    },
+    {
+      "id": "w114-rc259-06",
+      "fullname": "w114-rc259-06",
+      "issue": "#705",
+      "kind": "control",
+      "source_sha256": "c52c09ae96328225ef5a9d0099c610f2a867e89dfdfde55e9e69cf9f2bf6762a",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"http://example.com\">x</a></p>\n<ul>\n<li>item</li>\n</ul>\n<br />",
+      "live_html_sha256": "0c42b707589013098c216a4ac3ff6edcddba1b95eae97dc1f9320193b925235b"
+    },
+    {
+      "id": "w114-rc259-07",
+      "fullname": "w114-rc259-07",
+      "issue": "#706",
+      "kind": "correction",
+      "source_sha256": "5c3af7e5b75de26fe3ca14ac1254ee6c77d567791e09fbded552c6592c7d1728",
+      "saved_source_matches": true,
+      "live_html": "<p>[[table]][[row]][[cell]]</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]][[/row]]<br />\nstray<br />\n[[/table]]",
+      "live_html_sha256": "fe3aa820707f8d7823c793e7d6e891d140b7aa608dd09ab39ab3319e3ad106ef"
+    },
+    {
+      "id": "w114-rc259-08",
+      "fullname": "w114-rc259-08",
+      "issue": "#706",
+      "kind": "correction",
+      "source_sha256": "20b15bee6b1984fc7a305c3d4c604adfbbeb95298c0be6733e2571a5b5cf3cc6",
+      "saved_source_matches": true,
+      "live_html": "<p>[[table]][[row]][[cell]]</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]][[/row]]",
+      "live_html_sha256": "cd83fc8fa3650c4d23b1512761d93ecd9c80f222dd1aaf58c65fc2ad48b6a839"
+    },
+    {
+      "id": "w114-rc259-09",
+      "fullname": "w114-rc259-09",
+      "issue": "#706",
+      "kind": "variation",
+      "source_sha256": "6bea0c3467fda0e4f82b9baba3d83dcf0cd3486783b15ca08bff3d09095085b8",
+      "saved_source_matches": true,
+      "live_html": "<p>[[table]][[row]][[cell]]<br />\nlead-prose</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]][[/row]]",
+      "live_html_sha256": "182a1987c63196d53f23cf57f76ee5580051d31c980138952d1197cb654d80e4"
+    },
+    {
+      "id": "w114-rc259-10",
+      "fullname": "w114-rc259-10",
+      "issue": "#706",
+      "kind": "variation",
+      "source_sha256": "918aaaf7ee2926b02471cf269e5ee84d4f0efb2ca9d027607400401ae5c4bb53",
+      "saved_source_matches": true,
+      "live_html": "<p>[[table]][[row]][[hcell]]</p>\n<ol>\n<li>B</li>\n</ol>\n[[/hcell]][[/row]]<br />\nstray<br />\n[[/table]]",
+      "live_html_sha256": "f985159e99d1f59c2147b2ce6521c6fbc4a8ea031bd695e0e464ed06c6c9f0bf"
+    },
+    {
+      "id": "w114-rc259-11",
+      "fullname": "w114-rc259-11",
+      "issue": "#706",
+      "kind": "variation",
+      "source_sha256": "6a2c97d8bb41240dfc4c243ce98671f63d1ce89ec184dfd748b38e653f2bcb4f",
+      "saved_source_matches": true,
+      "live_html": "<p>[[table]][[row]][[cell]]</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]]<br />\n[[/table]]",
+      "live_html_sha256": "9bbac41819e6d8fb39b6a6312fdac65dcaaf45c834e02c32561e7f0b4f395ea4"
+    },
+    {
+      "id": "w114-rc259-12",
+      "fullname": "w114-rc259-12",
+      "issue": "#706",
+      "kind": "control",
+      "source_sha256": "980cd271b395950dad3d703f96064d577be0eff90ff4285d37147ea079cff11c",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<ul>\n<li>A</li>\n</ul>\n</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+      "live_html_sha256": "4a321fffe201a51ee12569287224fd65a4927fc3b65a8643d0757b2083135e64"
+    },
+    {
+      "id": "w114-rc259-13",
+      "fullname": "w114-rc259-13",
+      "issue": "#707",
+      "kind": "correction",
+      "source_sha256": "88b221351e394f8bf2cb0ffec6a812047f5bbcf0d48a8ae86957e86227514a17",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>one\n<p>two[[li_]]three</p>\nfour[[/li]]</li>\n</ul>",
+      "live_html_sha256": "f72e9d97d5b7b3eb344ca4dad922a277cbb44fdea2a0b169b1b06489a91d6a69"
+    },
+    {
+      "id": "w114-rc259-14",
+      "fullname": "w114-rc259-14",
+      "issue": "#707",
+      "kind": "correction",
+      "source_sha256": "b8562520fbcaafc6dc18c7b2243489d936596a4d2c581485dbe547b3ee24d56d",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"dl\">\n<ul>\n<li>one\n<p>two[[li_]]three</p>\nfour[[/li]]</li>\n</ul>\n</div>",
+      "live_html_sha256": "3eaf5c752edaed9b5e20db66c16a87938359ae22cd72b5ccdb2c28454ad83974"
+    },
+    {
+      "id": "w114-rc259-15",
+      "fullname": "w114-rc259-15",
+      "issue": "#707",
+      "kind": "variation",
+      "source_sha256": "2504eae0e649d9eb50f6c5351904158f8dabe27203b06d595c3278ccd48f1510",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>one\n<p>two[[li_]]three</p>\nfour[[/li]]</li>\n</ol>",
+      "live_html_sha256": "1bf4d3a6714177a2a90ad1bc02d75ef70d6dd0fcf33deb4371c47ebd9ee69900"
+    },
+    {
+      "id": "w114-rc259-16",
+      "fullname": "w114-rc259-16",
+      "issue": "#707",
+      "kind": "variation",
+      "source_sha256": "532e9b3ff0a511735df50484a38661be28925464d940237f000b646efeb070fa",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>one\n<p>twoloose-a</p>\nloose-b</li>\n</ul>",
+      "live_html_sha256": "2a404f86c2df4a81407c7a790aead9f0dc7dd71eebfe6052d9980115b5b2f065"
+    },
+    {
+      "id": "w114-rc259-17",
+      "fullname": "w114-rc259-17",
+      "issue": "#707",
+      "kind": "variation",
+      "source_sha256": "f502aeae45a517004555bb22f199e2387d9eafe9ac2f3b8c90c672a1320612eb",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>one\n<p>two[[li_]]three</p>\n<p>four[[/li]]</p>\n</li>\n</ul>\ntrailing-para",
+      "live_html_sha256": "c171d77f4b6f5dfed08d5566937f475a9c97b80d4cea90203ec3c1e9d06f880c"
+    },
+    {
+      "id": "w114-rc259-18",
+      "fullname": "w114-rc259-18",
+      "issue": "#707",
+      "kind": "control",
+      "source_sha256": "8e7daf9a76bde7b12819170acb9dff5fa2bd40b6e2b48cf1a7726a882d209631",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>onetwo</li>\n<li>three</li>\n</ul>",
+      "live_html_sha256": "a241872547370b30b8b3f7dd8e13cf5e75c6bd295bbaf9807ab3febc4d77a72e"
+    }
+  ]
+}

@@ -234,7 +234,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // preceding inline run bare.
         $delimQ = preg_quote($delim, '/');
         $scoredBeforeBlock = array();
-        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true, 'Note' => true, 'Toc' => true, 'Div' => true, 'Blockquote' => true, 'Collapsible' => true);
+        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true, 'Note' => true, 'Toc' => true, 'Div' => true, 'Blockquote' => true, 'Collapsible' => true, 'List' => true);
         foreach ($scoredAnchors as $endTok => $startTok) {
             $followedByBareBlock = false;
             if (preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
@@ -247,6 +247,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                             && ($nextTok[1]['type'] === 'start' || $nextTok[1]['type'] === 'start-notoc');
                     } elseif ($nextRule === 'Note' || $nextRule === 'Div' || $nextRule === 'Blockquote' || $nextRule === 'Collapsible') {
                         $followedByBareBlock = isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start';
+                    } elseif ($nextRule === 'List') {
+                        // REFCORR259 (#705): scored [[a_]] followed across a blank line by an
+                        // explicit [[ul]]/[[ol]] stays bare (no <p> wrapper) on live Wikidot.
+                        $followedByBareBlock = isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'explicit_list_start';
                     } else {
                         $followedByBareBlock = true;
                     }
@@ -1506,6 +1510,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $endLen = strlen($endTok);
                 if ($endLen > 0 && substr($rtrimmedRun, -$endLen) === $endTok) {
                     return $run;
+                }
+                // REFCORR259 (#705): when Anchor collapsed the blank line between a
+                // scored [[a_]] and an immediately following explicit [[ul]]/[[ol]],
+                // keep the combined run bare so live's `<a ...></a>\n<ul>` shape
+                // is not wrapped in `<p>`.
+                if ($endLen > 0 && ($aPos = strpos($rtrimmedRun, $endTok)) !== false) {
+                    $afterAnchor = substr($rtrimmedRun, $aPos + $endLen);
+                    $nextTid = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($afterAnchor, $delim);
+                    if ($nextTid !== null && isset($this->wiki->tokens[$nextTid])
+                        && $this->wiki->tokens[$nextTid][0] === 'List'
+                        && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$nextTid]) === 'explicit_list_start'
+                        && !$this->runHasTrailingTextAfterListEnd($segments)) {
+                        return $run;
+                    }
                 }
                 // REFCORR181 (#404): when a scored [[a_ ...]] wraps a > blockquote,
                 // keep the standalone opener run and any trailing run joined to the

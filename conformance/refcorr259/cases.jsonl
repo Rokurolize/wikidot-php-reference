@@ -1,0 +1,18 @@
+{"id": "w114-rc259-01", "issue": "#705", "kind": "correction", "source": "[[a_ href=\"http://example.com\"]]x[[/a]]\n\n[[ul]][[li]]item[[/li]][[/ul]]"}
+{"id": "w114-rc259-02", "issue": "#705", "kind": "variation", "source": "[[a_ href=\"http://example.com\"]]x[[/a]]\n\n[[ol]][[li]]item[[/li]][[/ol]]"}
+{"id": "w114-rc259-03", "issue": "#705", "kind": "variation", "source": "[[a_ href=\"http://example.com\"]]x[[/a]]\n\n[[ul_]][[li]]item[[/li]][[/ul]]"}
+{"id": "w114-rc259-04", "issue": "#705", "kind": "variation", "source": "lead [[a_ href=\"http://example.com\"]]x[[/a]]\n\n[[ul]][[li]]item[[/li]][[/ul]]"}
+{"id": "w114-rc259-05", "issue": "#705", "kind": "variation", "source": "[[div]]\n[[a_ href=\"http://example.com\"]]x[[/a]]\n\n[[ul]][[li]]item[[/li]][[/ul]]\n[[/div]]"}
+{"id": "w114-rc259-06", "issue": "#705", "kind": "control", "source": "[[a href=\"http://example.com\"]]x[[/a]]\n\n[[ul]][[li]]item[[/li]][[/ul]]"}
+{"id": "w114-rc259-07", "issue": "#706", "kind": "correction", "source": "[[table]][[row]][[cell]]\n[[ul_]][[li]]A[[/li]][[/ul]]\n[[/cell]][[/row]]\nstray\n[[/table]]"}
+{"id": "w114-rc259-08", "issue": "#706", "kind": "correction", "source": "[[table]][[row]][[cell]]\n[[ul_]][[li]]A[[/li]][[/ul]]\n[[/cell]][[/row]]"}
+{"id": "w114-rc259-09", "issue": "#706", "kind": "variation", "source": "[[table]][[row]][[cell]]\nlead-prose\n[[ul_]][[li]]A[[/li]][[/ul]]\n[[/cell]][[/row]]"}
+{"id": "w114-rc259-10", "issue": "#706", "kind": "variation", "source": "[[table]][[row]][[hcell]]\n[[ol_]][[li]]B[[/li]][[/ol]]\n[[/hcell]][[/row]]\nstray\n[[/table]]"}
+{"id": "w114-rc259-11", "issue": "#706", "kind": "variation", "source": "[[table]][[row]][[cell]]\n[[ul_]][[li]]A[[/li]][[/ul]]\n[[/cell]]\n[[/table]]"}
+{"id": "w114-rc259-12", "issue": "#706", "kind": "control", "source": "[[table]][[row]][[cell]]\n[[ul_]][[li]]A[[/li]][[/ul]]\n[[/cell]][[/row]]\n[[row]][[cell]]B[[/cell]][[/row]]\n[[/table]]"}
+{"id": "w114-rc259-13", "issue": "#707", "kind": "correction", "source": "[[ul_]]\n[[li]]one\n\ntwo[[/li]]\n\n[[li_]]three\n\nfour[[/li]]\n[[/ul]]"}
+{"id": "w114-rc259-14", "issue": "#707", "kind": "correction", "source": "[[div_ class=\"dl\"]]\n[[ul_]]\n[[li]]one\n\ntwo[[/li]]\n\n[[li_]]three\n\nfour[[/li]]\n[[/ul]]\n[[/div]]"}
+{"id": "w114-rc259-15", "issue": "#707", "kind": "variation", "source": "[[ol_]]\n[[li]]one\n\ntwo[[/li]]\n\n[[li_]]three\n\nfour[[/li]]\n[[/ol]]"}
+{"id": "w114-rc259-16", "issue": "#707", "kind": "variation", "source": "[[ul_]]\n[[li]]one\n\ntwo[[/li]]\n\nloose-a\n\nloose-b\n[[/ul]]"}
+{"id": "w114-rc259-17", "issue": "#707", "kind": "variation", "source": "[[ul_]]\n[[li]]one\n\ntwo[[/li]]\n\n[[li_]]three\n\nfour[[/li]]\n[[/ul]]\n\ntrailing-para"}
+{"id": "w114-rc259-18", "issue": "#707", "kind": "control", "source": "[[ul_]]\n[[li]]one\n\ntwo[[/li]]\n[[li]]three[[/li]]\n[[/ul]]"}

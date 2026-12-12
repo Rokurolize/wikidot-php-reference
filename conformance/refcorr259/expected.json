@@ -1,0 +1,20 @@
+{
+  "w114-rc259-01": "<a href=\"http://example.com\">x</a>\n<ul>\n<li>item</li>\n</ul>\n<br />",
+  "w114-rc259-02": "<a href=\"http://example.com\">x</a>\n<ol>\n<li>item</li>\n</ol>\n<br />",
+  "w114-rc259-03": "<a href=\"http://example.com\">x</a>\n<ul>\n<li>item</li>\n</ul>",
+  "w114-rc259-04": "lead <a href=\"http://example.com\">x</a>\n<ul>\n<li>item</li>\n</ul>\n<br />",
+  "w114-rc259-05": "<p>[[div]]<a href=\"http://example.com\">x</a></p>\n<ul>\n<li>item</li>\n</ul>\n[[/div]]",
+  "w114-rc259-06": "<p><a href=\"http://example.com\">x</a></p>\n<ul>\n<li>item</li>\n</ul>\n<br />",
+  "w114-rc259-07": "<p>[[table]][[row]][[cell]]</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]][[/row]]<br />\nstray<br />\n[[/table]]",
+  "w114-rc259-08": "<p>[[table]][[row]][[cell]]</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]][[/row]]",
+  "w114-rc259-09": "<p>[[table]][[row]][[cell]]<br />\nlead-prose</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]][[/row]]",
+  "w114-rc259-10": "<p>[[table]][[row]][[hcell]]</p>\n<ol>\n<li>B</li>\n</ol>\n[[/hcell]][[/row]]<br />\nstray<br />\n[[/table]]",
+  "w114-rc259-11": "<p>[[table]][[row]][[cell]]</p>\n<ul>\n<li>A</li>\n</ul>\n[[/cell]]<br />\n[[/table]]",
+  "w114-rc259-12": "<table>\n<tr>\n<td>\n<ul>\n<li>A</li>\n</ul>\n</td>\n</tr>\n<tr>\n<td>B</td>\n</tr>\n</table>",
+  "w114-rc259-13": "<ul>\n<li>one\n<p>two[[li_]]three</p>\nfour[[/li]]</li>\n</ul>",
+  "w114-rc259-14": "<div class=\"dl\">\n<ul>\n<li>one\n<p>two[[li_]]three</p>\nfour[[/li]]</li>\n</ul>\n</div>",
+  "w114-rc259-15": "<ol>\n<li>one\n<p>two[[li_]]three</p>\nfour[[/li]]</li>\n</ol>",
+  "w114-rc259-16": "<ul>\n<li>one\n<p>twoloose-a</p>\nloose-b</li>\n</ul>",
+  "w114-rc259-17": "<ul>\n<li>one\n<p>two[[li_]]three</p>\n<p>four[[/li]]</p>\n</li>\n</ul>\ntrailing-para",
+  "w114-rc259-18": "<ul>\n<li>onetwo</li>\n<li>three</li>\n</ul>"
+}

@@ -668,7 +668,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     $wrapLast = $wrapLastStrict || !empty($stack[$liFrameIdx]['li_leading_nl']);
                     $hasLooseTailBlank = $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
                     $preserveLastBlank = (!$wrapLast && !$liScored && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
-                    if (!$wrapLastStrict && !$liScored && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank) {
+                    // REFCORR259 (#707): also record loose_tail_blank_line for scored [[ul_]]/[[ol_]]
+                    // so the EOF root list close sets no_li_root and keeps the trailing loose segment bare.
+                    if ((!$wrapLastStrict || $liScored) && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank) {
                         $stack[$liFrameIdx]['loose_tail_blank_line'] = true;
                     }
                     // REFCORR170 (#371) + REFCORR177 (#386): scored [[ul_]]/[[ol_]] with horizontal
@@ -684,6 +686,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     $scoredTrailingSpaceBlank = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && ($this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos)
                             || $this->hasScoredTrailingProseAfterLiClose($source, $pos)
+                            || $hasLooseTailBlank
                             || $scoredTrailingPipeBlank
                             || $scoredTrailingFootnoteBlank
                             || $scoredPipeLeadBlank));
@@ -970,6 +973,11 @@ class Text_Wiki_Internal_ExplicitListParser
         if (stripos($after, '[[/cell]]') === false && stripos($after, '[[/hcell]]') === false) {
             return false;
         }
+        // REFCORR259 (#706): require an enclosing [[table]]...[[/table]] pair so an
+        // unclosed [[table]] (rejected by Tableadv) does not trigger cell-mode breaks.
+        if (stripos($before, '[[table') === false || stripos($after, '[[/table]]') === false) {
+            return false;
+        }
         $cellScope = $before;
         if (preg_match_all('/\[\[\/(?:row|table)\]\]/i', $before, $_cm, PREG_OFFSET_CAPTURE)) {
             $lastClose = end($_cm[0]);
@@ -989,6 +997,17 @@ class Text_Wiki_Internal_ExplicitListParser
                 && stripos($afterCell, '[[hcell') === false) {
                 return false;
             }
+        }
+        // REFCORR259 (#706): if stray non-whitespace text appears between [[/row]] and
+        // [[/table]] with no following [[row]] (or [[/row]] is missing before [[/table]]),
+        // Tableadv rejects the table so the [[cell]] tags stay literal.
+        if (preg_match('/\[\[\/row\]\](.*?)\[\[\/table\]\]/si', $after, $tm)) {
+            $afterRow = $tm[1];
+            if (trim($afterRow) !== '' && stripos($afterRow, '[[row') === false) {
+                return false;
+            }
+        } else {
+            return false;
         }
         return true;
     }
