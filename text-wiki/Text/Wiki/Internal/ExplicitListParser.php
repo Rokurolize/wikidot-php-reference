@@ -212,6 +212,10 @@ class Text_Wiki_Internal_ExplicitListParser
                             }
                             $chunk = rtrim($chunk, "\n");
                         }
+                        // REFCORR201 (#465): strip any remaining trailing newlines from
+                        // loose text before [[li]] (e.g. blank lines authored directly or
+                        // left by an empty [[#ifexpr]]/[[#if]] expansion).
+                        $chunk = rtrim($chunk, "\n");
                         $out .= $chunk;
                     }
                     $itemStartTok = $this->addListTok('explicit_item_start', array(
@@ -517,7 +521,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     // does not swallow the tail (or Paragraph wraps the loose tail after native list).
                     // REFCORR193 (#434): also preserve a blank-line boundary after Horiz/Clearfloat
                     // when [[/li]] is followed by a blank line and loose text before a non-EOF closer.
-                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank) || ($endsWithStandaloneBlock && $hadBlankAfterLiClose)) && $pos < $srcLen) {
+                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank) || $endsWithStandaloneBlock) && $pos < $srcLen) {
                         $nextIsListCloseOrValidLi = false;
                         if (isset($matches[$mIdx + 1]) && $matches[$mIdx + 1][0][1] === $pos) {
                             $nm = $matches[$mIdx + 1];
@@ -540,7 +544,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($endsWithPipeRow) {
                                 $stack[$liFrameIdx]['pipe_row_literal_tail'] = true;
                             }
-                            if ($endsWithStandaloneBlock && $hadBlankAfterLiClose) {
+                            if ($endsWithStandaloneBlock) {
                                 $stack[$liFrameIdx]['loose_tail_blank_line'] = true;
                             }
                         }
@@ -746,6 +750,7 @@ class Text_Wiki_Internal_ExplicitListParser
             if (trim($seg) !== '') { $nonEmpty[] = $seg; }
         }
         $lastIdx = count($nonEmpty) - 1;
+        $prevWasDeflist = false;
         foreach ($nonEmpty as $idx => $seg) {
             if ($this->explicitSegmentStartsWithBlock($seg)) {
                 $d = preg_quote($this->wiki->delim, '/');
@@ -754,12 +759,16 @@ class Text_Wiki_Internal_ExplicitListParser
                     && in_array($this->wiki->tokens[(int)$sm[1]][0], array('Math', 'Tabview'), true);
                 $rebuilt .= $inline ? "\n\n" . $seg
                     : $this->addListTok('explicit_raw_nl') . $seg;
+                $prevWasDeflist = false;
                 continue;
             }
             // REFCORR193 (#433): preserve a leading newline before a downstream
             // Deflist segment (`: term : def\n`) so Deflist can match inside [[li]].
-            if (preg_match('/^: [^\n]*\n/', $seg) === 1) {
-                $rebuilt .= "\n\n" . $seg;
+            // REFCORR201 (#463): also match single-line Deflist segments whose trailing
+            // newline was consumed by splitExplicitItemSegments() before a following block.
+            if (strncmp($seg, ': ', 2) === 0 && (strpos($seg, "\n") !== false || $idx < $lastIdx)) {
+                $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
+                $prevWasDeflist = true;
                 continue;
             }
             if ($scored && !$insideSpan) {
@@ -768,6 +777,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 } else {
                     $rebuilt .= $seg;
                 }
+                $prevWasDeflist = false;
                 continue;
             }
             if ($idx === $lastIdx) {
@@ -780,10 +790,12 @@ class Text_Wiki_Internal_ExplicitListParser
                 // trailing blank line, keep that trailing text bare instead of <p>.
                 if ($skipLastAfterBlockquote) {
                     $d = preg_quote($this->wiki->delim, '/');
-                    if (preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $rebuilt, $bqm)
+                    if ($prevWasDeflist
+                        || (preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $rebuilt, $bqm)
                         && ($this->isTok($bqm[1], 'Blockquote', 'end')
-                            || (isset($this->wiki->tokens[(int)$bqm[1]]) && $this->wiki->tokens[(int)$bqm[1]][0] === 'Horiz'))) {
+                            || (isset($this->wiki->tokens[(int)$bqm[1]]) && $this->wiki->tokens[(int)$bqm[1]][0] === 'Horiz')))) {
                         $rebuilt .= $this->addListTok('explicit_raw_nl') . $seg;
+                        $prevWasDeflist = false;
                         continue;
                     }
                 }
@@ -794,6 +806,7 @@ class Text_Wiki_Internal_ExplicitListParser
             $rebuilt .= $this->addListTok('explicit_raw_nl')
                 . $this->wiki->addToken('Paragraph', array('type' => 'start')) . $seg
                 . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+            $prevWasDeflist = false;
         }
         return $rebuilt;
     }
