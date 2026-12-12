@@ -1,0 +1,16 @@
+{
+  "rc248-01": "[[row]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-02": "[[row]][[/row]]\n<table>\n<tr>\n<th class=\"hc\" style=\"width:50%\">H</th>\n</tr>\n<tr>\n<td colspan=\"2\">\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+  "rc248-03": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>",
+  "rc248-04": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[/table]]</p>",
+  "rc248-05": "<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n</table>",
+  "rc248-06": "[[row]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-07": "[[row]][[/row]]<br />\n[[row]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-08": "[[row]]loose[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-09": "[[row style=&quot;color:red&quot;]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-10": "[[row]][[cell_]]c[[/cell]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-11": "[[row]][[/row]]\n<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+  "rc248-12": "<table>\n<tr>\n<td>[[row]][[/row]]\n<table>\n<tr>\n<td>in1</td>\n</tr>\n<tr>\n<td>in2</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+  "rc248-13": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>",
+  "rc248-14": "[[row]][[/row]][[row]][[/row]]\n<table>\n<tr>\n<td>1</td>\n</tr>\n<tr>\n<td>2</td>\n</tr>\n<tr>\n<td>3</td>\n</tr>\n</table>"
+}

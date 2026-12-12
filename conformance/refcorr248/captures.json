@@ -1,0 +1,125 @@
+{
+  "provenance": {
+    "round": "REFCORR248",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w107-rc248-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc248-01": {
+      "slug": "w107-rc248-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-01",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "cef7bccaed9aa6387fecb6cc923b63c5e6d8f7a2269ebeb26f9c5f7354a34f9c",
+      "live_html": "[[row]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-02": {
+      "slug": "w107-rc248-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-02",
+      "source": "[[table]]\n[[row]][[hcell style=\"width:50%\" class=\"hc\"]]H[[/hcell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell colspan=\"2\"]]\n|| a || b ||\n[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "2affb127bfb69d5b88797855d996da37912417ece1ab3195824e1e90b72142d1",
+      "live_html": "[[row]][[/row]]\n<table>\n<tr>\n<th class=\"hc\" style=\"width:50%\">H</th>\n</tr>\n<tr>\n<td colspan=\"2\">\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-03": {
+      "slug": "w107-rc248-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-03",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]][[/row]]\n[[/table]]",
+      "source_sha256": "4252a4c28475be3567d18c6fd70b825b36043746359f042939bff545d3965618",
+      "live_html": "<p>[[table]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc248-04": {
+      "slug": "w107-rc248-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-04",
+      "source": "[[table]]\n[[row]][[/row]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "195bc9bf48227d840b2be0a91fe921512ac171c8333a5dfa1be30d33f04efa26",
+      "live_html": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[row]][[cell]]a[[/cell]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc248-05": {
+      "slug": "w107-rc248-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-05",
+      "source": "[[table class=\"t\"]]\n[[row]][[/row]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "19b951eb5e39b97d06e132a699c5521775d4e8c068ee5ac72e5f98bfab4f3cac",
+      "live_html": "<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-06": {
+      "slug": "w107-rc248-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-06",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]]   \n[[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "5cfc3ccf6cb3924a76ce4195aa8704a296147e703a2f82404d2826d324f2e280",
+      "live_html": "[[row]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-07": {
+      "slug": "w107-rc248-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-07",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "a346a28ecf593c0abb8b35b65443c23874e863b60822a9df488f510958f04857",
+      "live_html": "[[row]][[/row]]<br />\n[[row]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-08": {
+      "slug": "w107-rc248-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-08",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]]loose[[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "136bd15da780d4b739b490e52e9acb8bb30d54770695ab5c5c08508d371b118e",
+      "live_html": "[[row]]loose[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-09": {
+      "slug": "w107-rc248-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-09",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row style=\"color:red\"]][[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "639822488ef86f4e4ce98c6a78e7b73e76a77c94ae8f03504a40439a387c5a92",
+      "live_html": "[[row style=&quot;color:red&quot;]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-10": {
+      "slug": "w107-rc248-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-10",
+      "source": "[[table]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]][[cell_]]c[[/cell]][[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "9bb2d3768e1d7855099c1e43a81f51e0ff0d19105cc90efecd042d9540bda3e1",
+      "live_html": "[[row]][[cell_]]c[[/cell]][[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-11": {
+      "slug": "w107-rc248-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-11",
+      "source": "[[table class=\"t\"]]\n[[row]][[cell]]a[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell]]b[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "50bfe9efe8bf8cb9873f3ec825eeda43da8af3c9c0a7774536114655e9fd2a5e",
+      "live_html": "[[row]][[/row]]\n<table class=\"t\">\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-12": {
+      "slug": "w107-rc248-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-12",
+      "source": "[[table]][[row]][[cell]]\n[[table]]\n[[row]][[cell]]in1[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell]]in2[[/cell]][[/row]]\n[[/table]]\n[[/cell]][[/row]][[/table]]",
+      "source_sha256": "d565cf6af794feeeb0feeaed24dc6240630f3ffd443ca0a211a9e7b9991ee0e4",
+      "live_html": "<table>\n<tr>\n<td>[[row]][[/row]]\n<table>\n<tr>\n<td>in1</td>\n</tr>\n<tr>\n<td>in2</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc248-13": {
+      "slug": "w107-rc248-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-13",
+      "source": "[[table]]\n[[row]][[/row]]\n[[/table]]",
+      "source_sha256": "945fc31089ef2d459b3896ff4eff213022809d9a4147d258eafaba0c18efb999",
+      "live_html": "<p>[[table]]<br />\n[[row]][[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc248-14": {
+      "slug": "w107-rc248-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc248-14",
+      "source": "[[table]]\n[[row]][[cell]]1[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell]]2[[/cell]][[/row]]\n[[row]][[/row]]\n[[row]][[cell]]3[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "6cd6f2a8c3663b1ec62173dfaf77173541aa20a0e62372fe937b969a2c20ff93",
+      "live_html": "[[row]][[/row]][[row]][[/row]]\n<table>\n<tr>\n<td>1</td>\n</tr>\n<tr>\n<td>2</td>\n</tr>\n<tr>\n<td>3</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    }
+  }
+}

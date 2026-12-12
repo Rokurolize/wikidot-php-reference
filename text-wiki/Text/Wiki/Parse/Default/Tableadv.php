@@ -228,14 +228,32 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             && preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $rows[count($rows) - 1][2][0]) === 1) {
             array_pop($rows);
         }
-        $lastInvalidRow = -1;
+        // REFCORR248 (#663): the final remaining row must be valid (trailing
+        // empty/non-cell-closer rows fail live's outer table grammar), leading
+        // invalid rows before the first valid row require $head !== '' backtrack
+        // (REFCORR148 #271), and any interior invalid [[row]]...[[/row]] between
+        // valid rows is dropped from $rows so it falls into the inter-row $gap
+        // and gets foster-parented before <table> by Stage 2 Tidy.
+        if (!$this->isValidRowBody($rows[count($rows) - 1][2][0], $cellRe)) {
+            return $this->rejectOuterOrFallback($matches, $allowNestedScan);
+        }
+        $firstValidRow = -1;
+        $lastBacktrackInvalidRow = -1;
         foreach ($rows as $rowIdx => $row) {
-            if (!$this->isValidRowBody($row[2][0], $cellRe)) {
-                $lastInvalidRow = $rowIdx;
+            if ($this->isValidRowBody($row[2][0], $cellRe)) {
+                if ($firstValidRow < 0) {
+                    $firstValidRow = $rowIdx;
+                }
+            } elseif ($firstValidRow < 0
+                || ($head !== '' && preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $row[2][0]) === 1)) {
+                $lastBacktrackInvalidRow = $rowIdx;
             }
         }
-        if ($lastInvalidRow >= 0 || $hasLeadingBacktrack) {
-            $startRowIdx = ($lastInvalidRow >= 0) ? ($lastInvalidRow + 1) : 0;
+        if ($firstValidRow < 0) {
+            return $this->rejectOuterOrFallback($matches, $allowNestedScan);
+        }
+        if ($lastBacktrackInvalidRow >= 0 || $hasLeadingBacktrack) {
+            $startRowIdx = ($lastBacktrackInvalidRow >= 0) ? ($lastBacktrackInvalidRow + 1) : 0;
             if ($head === '' || $startRowIdx >= count($rows)) {
                 return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
@@ -246,6 +264,13 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $head = $head . ']]' . substr($skippedPrefix, 0, -2);
             $rows = array_slice($rows, $startRowIdx);
         }
+        $validRows = array();
+        foreach ($rows as $row) {
+            if ($this->isValidRowBody($row[2][0], $cellRe)) {
+                $validRows[] = $row;
+            }
+        }
+        $rows = $validRows;
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
         $hasInterRowContent = false;
