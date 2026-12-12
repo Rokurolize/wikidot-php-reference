@@ -1,0 +1,20 @@
+{
+  "rc240_01_i629_div_scored_ol_blank_li": "<div>\n<ol>\n<li>ab<br /></li>\n</ol>\n</div>",
+  "rc240_02_i629_collapsible_div_scored_ul_scored_blank": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">O</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">C</a></div>\n<div class=\"collapsible-block-content\">\n<div>\n<ul>\n<li>aloose</li>\n<li>b1b2<br /></li>\n</ul>\n</div>\n</div>\n</div>\n</div>",
+  "rc240_03_i629_ctrl_div_unscored_ol_blank_li": "<div>\n<ol>\n<li>a\n<p>b<br /></p>\n</li>\n</ol>\n</div>",
+  "rc240_04_i630_ul_scored_deflist_blank_native": "<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>",
+  "rc240_05_i630_div_scored_ul_scored_deflist_native": "<div>\n<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>\n</div>",
+  "rc240_06_i630_ctrl_ul_unscored_deflist_native": "<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>\n<br />",
+  "rc240_07_i631_ul_blockquote_around_li": "<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>before</p>\n</blockquote>\n</li>\n<li>\n<blockquote>\n<p>in</p>\n</blockquote>\n<blockquote>\n<p>after</p>\n</blockquote>\n</li>\n</ul>\n<br />",
+  "rc240_08_i631_var_ol_blockquote_around_li": "<ol>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>before</p>\n</blockquote>\n</li>\n<li>\n<blockquote>\n<p>in</p>\n</blockquote>\n<blockquote>\n<p>after</p>\n</blockquote>\n</li>\n</ol>\n<br />",
+  "rc240_09_i632_ul_scored_ol_nat_loose_post": "<ul>\n<li>lead\n<ol>\n<li>in</li>\n</ol>\n<ul>\n<li>n\n<ol>\n<li>m</li>\n</ol>\n</li>\n</ul>\n<p>loose</p>\n</li>\n<li>b</li>\n</ul>\npost",
+  "rc240_10_i632_ctrl_ul_scored_nat_loose_eof": "<ul>\n<li>\n<ul>\n<li>a</li>\n</ul>\nloose</li>\n<li>b</li>\n</ul>",
+  "rc240_11_i633_div_ul_scored_div_scored_loose_full": "<div id=\"u-d-out\">pre-list\n<ul>\n<li style=\"list-style: none\">loose-before</li>\n<li id=\"u-l-in\" style=\"padding:1px;\">\n<div class=\"d-in\">inside scored divsecond para</div>\n<br />\ntail in li<br />\nloose-after</li>\n</ul>\npost-list</div>",
+  "rc240_12_i633_div_ul_scored_crossed_div_tail_loose": "<div>\n<ul>\n<li>[[div_]]d</li>\n</ul>\n</div>\n<br />\ntail<br />\nloose[[/div]]",
+  "rc240_13_i634_mc_ol_scored_mixed_close_tail": "<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>n</li>\n</ul>\n<ul>\n<li>btail</li>\n</ul>",
+  "rc240_14_i634_mc_ul_then_text_then_ol_scored": "<ul>\n<li>umid</li>\n<li>o",
+  "rc240_15_i635_mc_ul_nested_ol_scored_after": "<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\nafter",
+  "rc240_16_i635_div_mc_ul_unclosed_li": "<div>\n<ul>\n<li>first<br />\n[[LI]]second<br /></li>\n</ul>\n</div>",
+  "rc240_17_i635_collapsible_mc_ol_inline": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">M</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">N</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>x</li>\n</ul>\n</div>\n</div>\n</div>",
+  "rc240_18_i635_ctrl_mc_ul_loose_prefix_tail": "<p>Loose</p>\n<ul>\n<li>Item<br />\nTail</li>\n</ul>"
+}
