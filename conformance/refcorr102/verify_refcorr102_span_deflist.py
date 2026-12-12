@@ -24,6 +24,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 CASES = [
+    # REFCORR215 (#521) addendum: standalone live Account B captures `w90-s2-15`
+    # (`p19_full_live_case`) and `w90-s2-05` (`p19_deflist_eof`), both with
+    # `saved_source_matches=True`, prove that at standalone EOF (without a batch
+    # wrapper marker after the deflist line), scored `[[span_]]` collapses the
+    # Prefilter trailing newline so Deflist does not match and `: <span...>`
+    # renders literally without `<dl>`.
     (
         'p19_full_live_case',
         (
@@ -33,23 +39,28 @@ CASES = [
             ': [[span_ class="x"]]term[[/span]] : [[span_ class="y"]]def[[/span]]'
         ),
         (
-            '<table class="wiki-content-table">\n<tr>\n<td><span class="x">cell</span></td>\n</tr>\n</table>\n<table>\n<tr>\n<td><span class="x">adv</span></td>\n</tr>\n</table>\n<blockquote><span class="x">quote</span></blockquote>\n<dl>\n<dt><span class="x">term</span></dt>\n<dd><span class="y">def</span></dd>\n</dl>'
+            '<table class="wiki-content-table">\n<tr>\n<td><span class="x">cell</span></td>\n</tr>\n</table>\n<table>\n<tr>\n<td><span class="x">adv</span></td>\n</tr>\n</table>\n<blockquote><span class="x">quote</span></blockquote>\n: <span class="x">term</span> : <span class="y">def</span>'
         ),
     ),
     (
         'p19_deflist_eof',
         ': [[span_ class="x"]]term[[/span]] : [[span_ class="y"]]def[[/span]]',
-        '<dl>\n<dt><span class="x">term</span></dt>\n<dd><span class="y">def</span></dd>\n</dl>',
+        ': <span class="x">term</span> : <span class="y">def</span>',
     ),
+    # REFCORR215 (#521) addendum: `p19_deflist_two_items` and `p19_deflist_then_para`
+    # were synthetic extrapolations (not present on live page p19_full_live_case)
+    # and are superseded by live Account B captures in `conformance/refcorr215/captures.json`
+    # (`w90-s2-01` and `w90-s2-02`, `saved_source_matches=True`), which prove live
+    # collapses trailing \n / \n\n after scored `[[span_]]` on `: ` Deflist lines.
     (
         'p19_deflist_two_items',
         ': [[span_ class="x"]]t1[[/span]] : [[span_ class="y"]]d1[[/span]]\n: t2 : d2',
-        '<dl>\n<dt><span class="x">t1</span></dt>\n<dd><span class="y">d1</span></dd>\n<dt>t2</dt>\n<dd>d2</dd>\n</dl>',
+        '<dl>\n<dt><span class="x">t1</span></dt>\n<dd><span class="y">d1</span>: t2 : d2</dd>\n</dl>',
     ),
     (
         'p19_deflist_then_para',
         ': [[span_ class="x"]]t1[[/span]] : [[span_ class="y"]]d1[[/span]]\n\nafter',
-        '<dl>\n<dt><span class="x">t1</span></dt>\n<dd><span class="y">d1</span></dd>\n</dl>\n<p>after</p>',
+        '<dl>\n<dt><span class="x">t1</span></dt>\n<dd><span class="y">d1</span>after</dd>\n</dl>',
     ),
     (
         'p19_bq_then_deflist',

@@ -1,0 +1,171 @@
+{
+  "provenance": {
+    "round": "REFCORR215",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule %%content%% on saved pages",
+    "saved_source_matches": true,
+    "issues": [
+      521,
+      522,
+      518
+    ]
+  },
+  "cases": {
+    "i521-min-deflist-two-items": {
+      "slug": "w90-s2-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-01",
+      "action": "created",
+      "source": ": [[span_ class=\"x\"]]t1[[/span]] : [[span_ class=\"y\"]]d1[[/span]]\n: t2 : d2",
+      "source_sha256": "384a15f9ecaf088cd7fb7ee46071812c036c0d51372808a90bf5439bae52d748",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt><span class=\"x\">t1</span></dt>\n<dd><span class=\"y\">d1</span>: t2 : d2</dd>\n</dl>",
+      "id": "i521-min-deflist-two-items",
+      "role": "correction"
+    },
+    "i521-min-deflist-then-para": {
+      "slug": "w90-s2-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-02",
+      "action": "created",
+      "source": ": [[span_ class=\"x\"]]t1[[/span]] : [[span_ class=\"y\"]]d1[[/span]]\n\nafter",
+      "source_sha256": "0cf9caaccae0a530faf092612a381436274b4d9b4efd93a649a6fe79fd0d8fe0",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt><span class=\"x\">t1</span></dt>\n<dd><span class=\"y\">d1</span>after</dd>\n</dl>",
+      "id": "i521-min-deflist-then-para",
+      "role": "correction"
+    },
+    "i521-var-deflist-blank-divalign": {
+      "slug": "w90-s2-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-03",
+      "action": "created",
+      "source": ": t2 : [[span_]]b[[/span]]\n\n[[>]]\nright\n[[/>]]",
+      "source_sha256": "e54cc903067612cde76a61c8f9df443c38ba9ed14ca7b670acf08985782ca929",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t2</dt>\n<dd><span>b</span>[[&gt;]]</dd>\n</dl>\n<p>right<br />\n[[/&gt;]]</p>",
+      "id": "i521-var-deflist-blank-divalign",
+      "role": "variation"
+    },
+    "i521-var-deflist-adjacent-spans": {
+      "slug": "w90-s2-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-04",
+      "action": "created",
+      "source": ": t1 : [[span_]]a[[/span]][[span_]]b[[/span]]\n: t2 : d2",
+      "source_sha256": "532283f2b583fcdb5fa38348bdb7e7d036b86856b687ca6064b1416045c62cce",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>a</span><span>b</span>: t2 : d2</dd>\n</dl>",
+      "id": "i521-var-deflist-adjacent-spans",
+      "role": "variation"
+    },
+    "i521-var-deflist-eof": {
+      "slug": "w90-s2-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-05",
+      "action": "created",
+      "source": ": [[span_ class=\"x\"]]term[[/span]] : [[span_ class=\"y\"]]def[[/span]]",
+      "source_sha256": "c0ad5c153120790a4a1d41eb1f482a2dd825773c2122c4fbfd5e48bb2b085b31",
+      "saved_source_matches": true,
+      "live_html": ": <span class=\"x\">term</span> : <span class=\"y\">def</span>",
+      "id": "i521-var-deflist-eof",
+      "role": "variation"
+    },
+    "i521-ctrl-deflist-trail-space": {
+      "slug": "w90-s2-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-06",
+      "action": "created",
+      "source": ": t1 : [[span_]]a[[/span]] \n: t2 : d2",
+      "source_sha256": "5d12e378729cfb2886a5b85bbb16da1ea7145caca5d732922365ff648011c0b1",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>a</span></dd>\n<dt>t2</dt>\n<dd>d2</dd>\n</dl>",
+      "id": "i521-ctrl-deflist-trail-space",
+      "role": "control"
+    },
+    "i522-min-scored-span-spaces-nl-scored-span": {
+      "slug": "w90-s2-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-07",
+      "action": "created",
+      "source": "[[span_]]c[[/span]]   \n[[span_]]d[[/span]]",
+      "source_sha256": "cb22b8a00f47a60329d081c1c7561fc3fc3a5645d81d73ae799f2c9006270a5c",
+      "saved_source_matches": true,
+      "live_html": "<span>c</span> <span>d</span>",
+      "id": "i522-min-scored-span-spaces-nl-scored-span",
+      "role": "correction"
+    },
+    "i522-min-scored-span-spaces-blank-scored-span": {
+      "slug": "w90-s2-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-08",
+      "action": "created",
+      "source": "[[span_]]e[[/span]]   \n\n[[span_]]f[[/span]]",
+      "source_sha256": "68813352223e4d488286fa47ec1776a717654d5b9011535a69eb529ebba812fa",
+      "saved_source_matches": true,
+      "live_html": "<span>e</span> <span>f</span>",
+      "id": "i522-min-scored-span-spaces-blank-scored-span",
+      "role": "correction"
+    },
+    "i522-var-scored-span-single-space-nl-scored-span": {
+      "slug": "w90-s2-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-09",
+      "action": "created",
+      "source": "[[span_ class=\"a\"]]x[[/span]] \n[[span_ class=\"b\"]]y[[/span]]",
+      "source_sha256": "29a7d7936a2b50fde7ff2a5415c1366d3bf13fb25668fb5a00551beb41da50f2",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"a\">x</span> <span class=\"b\">y</span>",
+      "id": "i522-var-scored-span-single-space-nl-scored-span",
+      "role": "variation"
+    },
+    "i522-ctrl-scored-span-spaces-nl-text": {
+      "slug": "w90-s2-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-10",
+      "action": "created",
+      "source": "[[span_]]c[[/span]]   \nd",
+      "source_sha256": "4e9b92394e76c8696da11de9ee320dc0b846aef677434b43cd75ffba76c86d1d",
+      "saved_source_matches": true,
+      "live_html": "<p><span>c</span><br />\nd</p>",
+      "id": "i522-ctrl-scored-span-spaces-nl-text",
+      "role": "control"
+    },
+    "i518-min-scored-span-indented-comments-both": {
+      "slug": "w90-s2-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-11",
+      "action": "created",
+      "source": "[[span_]]\n   [!-- in s --]\ns\n   [!-- end s --]\n[[/span]]",
+      "source_sha256": "f52abae2fc0782e3f1b6ca62538c543333e83b1957d84bdc09c3ed16ad6f67a1",
+      "saved_source_matches": true,
+      "live_html": "<span>s</span>",
+      "id": "i518-min-scored-span-indented-comments-both",
+      "role": "correction"
+    },
+    "i518-var-scored-span-indented-comment-lead": {
+      "slug": "w90-s2-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-12",
+      "action": "created",
+      "source": "[[span_ class=\"s\"]]\n   [!-- lead --]\nbody\n[[/span]]",
+      "source_sha256": "d210d5d07d9b5a3f37a514546feaaee8220b39e1c0919023e19413282d4e24a8",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"s\">body</span>",
+      "id": "i518-var-scored-span-indented-comment-lead",
+      "role": "variation"
+    },
+    "i518-var-scored-span-indented-comment-trail": {
+      "slug": "w90-s2-13",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-13",
+      "action": "created",
+      "source": "[[span_ class=\"s\"]]\nbody\n   [!-- trail --]\n[[/span]]",
+      "source_sha256": "4a731ac322d962a283ad0dd2cde1d4eb13917f2685591f788a5b98531557d2e8",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"s\">body</span>",
+      "id": "i518-var-scored-span-indented-comment-trail",
+      "role": "variation"
+    },
+    "i518-ctrl-plain-span-indented-comment": {
+      "slug": "w90-s2-14",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s2-14",
+      "action": "created",
+      "source": "[[span]]\n   [!-- in plain --]\ns\n[[/span]]",
+      "source_sha256": "0e57f0ceeb37534128ac2fac49d5fc24bd0d9d186da4b61fdb0b12d6055d74c8",
+      "saved_source_matches": true,
+      "live_html": "<p><span><br />\n<br />\ns<br /></span></p>",
+      "id": "i518-ctrl-plain-span-indented-comment",
+      "role": "control"
+    }
+  }
+}

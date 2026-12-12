@@ -1,0 +1,14 @@
+{"id": "i521-min-deflist-two-items", "output": "<dl>\n<dt><span class=\"x\">t1</span></dt>\n<dd><span class=\"y\">d1</span></dd>\n<dt>t2</dt>\n<dd>d2</dd>\n</dl>"}
+{"id": "i521-min-deflist-then-para", "output": "<dl>\n<dt><span class=\"x\">t1</span></dt>\n<dd><span class=\"y\">d1</span></dd>\n</dl>\n<p>after</p>"}
+{"id": "i521-var-deflist-blank-divalign", "output": "<dl>\n<dt>t2</dt>\n<dd><span>b</span></dd>\n</dl>\n<div style=\"text-align: right;\">\n<p>right</p>\n</div>"}
+{"id": "i521-var-deflist-adjacent-spans", "output": "<dl>\n<dt>t1</dt>\n<dd><span>a</span><span>b</span></dd>\n<dt>t2</dt>\n<dd>d2</dd>\n</dl>"}
+{"id": "i521-var-deflist-eof", "output": "<dl>\n<dt><span class=\"x\">term</span></dt>\n<dd><span class=\"y\">def</span></dd>\n</dl>"}
+{"id": "i521-ctrl-deflist-trail-space", "output": "<dl>\n<dt>t1</dt>\n<dd><span>a</span></dd>\n<dt>t2</dt>\n<dd>d2</dd>\n</dl>"}
+{"id": "i522-min-scored-span-spaces-nl-scored-span", "output": "<span>c</span><br />\n<span>d</span>"}
+{"id": "i522-min-scored-span-spaces-blank-scored-span", "output": "<p><span>e</span></p>\n<span>f</span>"}
+{"id": "i522-var-scored-span-single-space-nl-scored-span", "output": "<span class=\"a\">x</span><br />\n<span class=\"b\">y</span>"}
+{"id": "i522-ctrl-scored-span-spaces-nl-text", "output": "<p><span>c</span><br />\nd</p>"}
+{"id": "i518-min-scored-span-indented-comments-both", "output": "<span><br />\ns<br /></span>"}
+{"id": "i518-var-scored-span-indented-comment-lead", "output": "<span class=\"s\"><br />\nbody</span>"}
+{"id": "i518-var-scored-span-indented-comment-trail", "output": "<span class=\"s\">body<br /></span>"}
+{"id": "i518-ctrl-plain-span-indented-comment", "output": "<p><span><br />\n<br />\ns<br /></span></p>"}

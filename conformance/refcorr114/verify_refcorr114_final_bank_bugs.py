@@ -68,10 +68,13 @@ CASES = [
         '> # [[span_]]x[[/span]]',
         '<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>',
     ),
+    # REFCORR215 (#521) addendum: superseded synthetic pin; live Account B
+    # capture `conformance/refcorr215/captures.json::i521-min-deflist-two-items`
+    # (`w90-s2-01`) proves live collapses the trailing newline into `<dd>`.
     (
         'ak016_ctrl_deflist_two_items',
         ': [[span_ class="x"]]t1[[/span]] : [[span_ class="y"]]d1[[/span]]\n: t2 : d2',
-        '<dl>\n<dt><span class="x">t1</span></dt>\n<dd><span class="y">d1</span></dd>\n<dt>t2</dt>\n<dd>d2</dd>\n</dl>',
+        '<dl>\n<dt><span class="x">t1</span></dt>\n<dd><span class="y">d1</span>: t2 : d2</dd>\n</dl>',
     ),
     # Audited non-bug guards (9 AO1 cases)
     (
