@@ -1,0 +1,113 @@
+{
+  "provenance": {
+    "round": "REFCORR188",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A (new variations/controls w73-s2-422-v1..v6, w73-s2-422-c1..c2 via AMC list/ListPagesModule %%content%% + saved-source verification, plus Wave 72 Slot 3 witnesses w72-s3-min-01..03)",
+    "saved_source_matches": true,
+    "issues": [
+      "#422"
+    ]
+  },
+  "cases": {
+    "i422-min-03-single-line-trail-space": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s3-min-03",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]after",
+      "source_sha256": "bf55f8c3d5d5dc6a52c078db019107701a6c62834a7690d0b25c531f69a215e7",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+      "live_html_sha256": "eaecd086b0681e9f03b854b67a2b81444c15ac80fdcfc2d6b4248de82380ff15"
+    },
+    "i422-min-02-newline-after-outer-close": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s3-min-02",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]\nafter",
+      "source_sha256": "81c5d569087a8fe87d8c9cbb71bde016e4c8813c7daa8462c8cc85506fb7beff",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+      "live_html_sha256": "eaecd086b0681e9f03b854b67a2b81444c15ac80fdcfc2d6b4248de82380ff15"
+    },
+    "i422-min-01-size-after-newline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s3-min-01",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]\n[[size 80%]]s[[/size]]",
+      "source_sha256": "429b734e4d0553bb0575ccf496ba5d55cb842d95cfb9ccf8ffc7e55b2cdcc5dd",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between<span style=\"font-size:80%;\">s</span></p>",
+      "live_html_sha256": "ece490d6f381d449ed713ffca259a16842909e7e0a1d42abc882dbc0d7a5cc5b"
+    },
+    "i422-var-01-tabs-spaces-before-close": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-v1",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between \t [[/a]]after",
+      "source_sha256": "20d1881939385c61e0ce4b50d342b3aab0f40433ef9a8d524b493e043c5f9a3d",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+      "live_html_sha256": "eaecd086b0681e9f03b854b67a2b81444c15ac80fdcfc2d6b4248de82380ff15"
+    },
+    "i422-var-02-only-horiz-ws-between-closes": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-v2",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]]   [[/a]]after",
+      "source_sha256": "8dc139bb826ab53b00d112a7feb246994a3aa3f2088975fcf48422bb89d5893e",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a>after</p>",
+      "live_html_sha256": "6e6ad34e1e38ea27a81b754a4700995e86cf5a86a77bb803debd44ea952bc188"
+    },
+    "i422-var-03-newline-then-spaces-before-close": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-v3",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between\n  [[/a]]after",
+      "source_sha256": "a35ec44c82e52a048588d4b96eaf32c316ebc9a8055a37b79677b44eb8a2447a",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+      "live_html_sha256": "eaecd086b0681e9f03b854b67a2b81444c15ac80fdcfc2d6b4248de82380ff15"
+    },
+    "i422-var-04-both-outer-inner-scored": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-v4",
+      "source": "[[a_ href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]after",
+      "source_sha256": "ad2d70234abc60d45575ee04f28bc64e01cefecafad9ff1ee89cf7869fb99165",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> betweenafter</p>",
+      "live_html_sha256": "eaecd086b0681e9f03b854b67a2b81444c15ac80fdcfc2d6b4248de82380ff15"
+    },
+    "i422-ctrl-01-space-after-outer-close": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-v5",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between [[/a]] after",
+      "source_sha256": "74510efc0772ab0d75fda17182adcbe54571f7e0664e2b1516af35bc38990eef",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between after</p>",
+      "live_html_sha256": "17d1ac2fc48344fb220fe9a94ce68d4b64e9d9ec219d9d9586f18687424203dd"
+    },
+    "i422-ctrl-02-trail-space-at-eof": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-v6",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a_ href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]",
+      "source_sha256": "a03fd390848412ae622cf0c704ec058b5280e5c16e415d525377f5fdfac00e57",
+      "live_html": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between",
+      "live_html_sha256": "9082ad8355aa3298c295b16884b5609f4eb8ab864756b0343ac710a98cc19be2"
+    },
+    "i422-ctrl-03-both-unscored-nested": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-c1",
+      "source": "[[a href=\"http://example.com/1\"]]outer [[a href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]after",
+      "source_sha256": "11640e01390f208d29f8cd22ffb9fe9e27a91d1dff6316d04a009a9cc14bc914",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between after</p>",
+      "live_html_sha256": "17d1ac2fc48344fb220fe9a94ce68d4b64e9d9ec219d9d9586f18687424203dd"
+    },
+    "i422-ctrl-04-outer-scored-inner-unscored": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#422",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s2-422-c2",
+      "source": "[[a_ href=\"http://example.com/1\"]]outer [[a href=\"http://example.com/2\"]]inner[[/a]] between [[/a]]after",
+      "source_sha256": "602a0f790b19d3408f262f5ff607bfe23d4554c588c330631b33f8bffdf6ff06",
+      "live_html": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> between after</p>",
+      "live_html_sha256": "17d1ac2fc48344fb220fe9a94ce68d4b64e9d9ec219d9d9586f18687424203dd"
+    }
+  }
+}

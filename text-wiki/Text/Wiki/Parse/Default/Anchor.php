@@ -369,12 +369,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $lastSegScored = !empty($segScoredFlags[$splitCount]);
                         // REFCORR158 (#307): strip trailing \n from $consumedText before
                         // an outer scored [[/a]] closer (matching the single-anchor path).
-                        // REFCORR162 (#327): when the innermost split segment is a scored
-                        // [[a_]], strip trailing horizontal whitespace + newlines from
-                        // $consumedText before the outer [[/a]] closer.
+                        // REFCORR162 (#327) / REFCORR188 (#422): when the innermost split
+                        // segment is a scored [[a_]], strip trailing horizontal whitespace
+                        // and/or newlines from $consumedText before the outer [[/a]] closer.
                         $emitConsumed = $consumedText;
                         if ($lastSegScored) {
-                            $emitConsumed = preg_replace('/[ \t]*\n+\z/', '', $emitConsumed);
+                            $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
                         } elseif ($scored && substr($emitConsumed, -1) === "\n") {
                             $emitConsumed = substr($emitConsumed, 0, -1);
                         }
