@@ -1,0 +1,125 @@
+{
+  "provenance": {
+    "round": "REFCORR198",
+    "wave": "Wave 79 Slot 5",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A",
+    "base_commit": "6d552c7a82d84fb8c149b3ee652da1c947ffc04f",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#451"
+    ],
+    "capture_route": "authenticated AMC list/ListPagesModule %%content%% (random equation prefix normalized) + saved page source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "i451-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-w1",
+      "source": "[[math]]\na\n[[/math]]\nAfter\n[[span_]]b[[/span]]\n[[math]]\nc\n[[/math]]",
+      "source_sha256": "c801e94dd061f659b0fb457278e0de56db66d9a3b571d34b112f0bb40e634c23",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a \\end{equation}</div>\nAfter<span>b</span><span class=\"equation-number\">(2)</span>\n<div class=\"math-equation\" id=\"equation-2\">\\begin{equation} c \\end{equation}</div>",
+      "expected_html_sha256": "7085ae7bdc4bf291bbe20135ed196b43d74b9553165fd02a37db5d9fb9a5e8ec"
+    },
+    "i451-var-single-math": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v1",
+      "source": "After\n[[span_]]b[[/span]]\n[[math]]\nc\n[[/math]]",
+      "source_sha256": "3db22851175059ae673b0d230917162f75f686d148d3a3cb6e6f831900e28392",
+      "expected_html": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+      "expected_html_sha256": "acdf0710ba05f84b9cbada25a93f8533c88cf5e64482c59ff93f10703737f117"
+    },
+    "i451-var-math-align": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v2",
+      "source": "After\n[[span_]]b[[/span]]\n[[math type=\"align\"]]\nx = y\n[[/math]]",
+      "source_sha256": "58472b0b9fb327a798517e8778256a16e69d1fb9a3dd3ddc92742a7f612bafe3",
+      "expected_html": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{align} x = y \\end{align}</div>",
+      "expected_html_sha256": "670bb76bac48331d07013f4a9700db9a4ada3122601865cfd769f6cb2ef57d34"
+    },
+    "i451-var-math-blank-line": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v3",
+      "source": "After\n[[span_]]b[[/span]]\n\n[[math]]\nc\n[[/math]]",
+      "source_sha256": "512c9dcde0b3f7a4c114cbc7aa9cab447b95adf9a44a91c4c8503a92cca21e29",
+      "expected_html": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+      "expected_html_sha256": "acdf0710ba05f84b9cbada25a93f8533c88cf5e64482c59ff93f10703737f117"
+    },
+    "i451-var-code": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v4",
+      "source": "After\n[[span_]]b[[/span]]\n[[code type=\"php\"]]\necho 1;\n[[/code]]",
+      "source_sha256": "29557be44b0e49ff072c25383f95c3547e1aaae32a1146993650bf2153cf0f61",
+      "expected_html": "After<span>b</span>\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-code\">echo 1;</span></pre></div>\n</div>",
+      "expected_html_sha256": "957fdd9629cca64eb6ea6222a8d595f4e994590e3fde2ea48ee2a91cd9db5686"
+    },
+    "i451-var-horiz": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v5",
+      "source": "After\n[[span_]]b[[/span]]\n----",
+      "source_sha256": "c8e4cf677751d193daf2c6be908a35b5b33603b41f206164d722ce81eba72766",
+      "expected_html": "After<span>b</span>\n<hr />",
+      "expected_html_sha256": "eb20b4756dc790e5212d4fb889bfa7ffe508f366ac90aa23035f48e63d1b7cb1"
+    },
+    "i451-var-clearfloat": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v6",
+      "source": "After\n[[span_]]b[[/span]]\n~~~~",
+      "source_sha256": "6ad410213068a0b00e158b5c4062ae1076670a8c5873272547772a7d5a3bc7a9",
+      "expected_html": "After<span>b</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+      "expected_html_sha256": "323a80fe7aabce8dd6600cb00ad84d11bfdf43b16147a5991a01cca2389b211d"
+    },
+    "i451-var-trailing-prose": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-v7",
+      "source": "After\n[[span_]]b[[/span]]\n[[math]]\nc\n[[/math]]\n[[span_]]d[[/span]]\nTail",
+      "source_sha256": "eac476e8f8c4fd08cd7dcc2256404f53fc8406548533b192d37763608c0bb0c8",
+      "expected_html": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>\n<span>d</span>Tail",
+      "expected_html_sha256": "daec81e055276026a204b2aca22a695e77567cf20f11ed392424343ec4484d07"
+    },
+    "i451-ctrl-plain-prose-math": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-c1",
+      "source": "After\n[[math]]\nc\n[[/math]]",
+      "source_sha256": "2eb8d9e7b127cd210df99f4487a4ecd1771d710560275b32d7be450551791e91",
+      "expected_html": "<p>After</p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+      "expected_html_sha256": "98c5ff51f4f23cd65af2fcd3f9abacb6fa75c52ab03cd3313f8827a2dcad0c44"
+    },
+    "i451-ctrl-unscored-span-math": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-c2",
+      "source": "After\n[[span]]b[[/span]]\n[[math]]\nc\n[[/math]]",
+      "source_sha256": "bdaab3c71afb6531ac40cf365354b8a39f8bc1c2ea949a320e2e550018468e2d",
+      "expected_html": "<p>After<br />\n<span>b</span></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+      "expected_html_sha256": "61a3f2340d513a83a2f4072c50e218489808bca633cb8025a7eaac1128728b47"
+    },
+    "i451-ctrl-divalign": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-c3",
+      "source": "After\n[[span_]]b[[/span]]\n[[=]]\nc\n[[/=]]",
+      "source_sha256": "641aee226af10ace2c70730ae52da0ccede67baf72a0180bd4dc14a83891575b",
+      "expected_html": "<p>After<span>b</span>[[=]]<br />\nc<br />\n[[/=]]</p>",
+      "expected_html_sha256": "a9f4cfc88f780620beecf8e6336eaf8b1e30a22a091566a614690685afab2c84"
+    },
+    "i451-var-empty-scored-span-math": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#451",
+      "slug": "w79-s5-451-c4",
+      "source": "[[span_]][[/span]]\n[[math]]\nc\n[[/math]]",
+      "source_sha256": "f48f4fb700c13f5998510655f914ba2167e676f38b4fcbaceebe4c10f64d412d",
+      "expected_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+      "expected_html_sha256": "f2cea9eec3824de68b4a9e15251b8a2085eea4b2a458b790dfc9e7d71a65eac9"
+    }
+  }
+}

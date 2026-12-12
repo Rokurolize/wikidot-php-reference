@@ -777,6 +777,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenScoredListLead = false;
         $seenExplicitListEndBeforeBlock = false;
         $seenSplitLeadInsideExplicitList = false;
+        $seenStandaloneBlock = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -859,6 +860,24 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     if ($depth > 0) {
                         $depth--;
                     }
+                } elseif ($depth === 0
+                    && ($ruleLower === 'math'
+                        || $ruleLower === 'code'
+                        || $ruleLower === 'clearfloat'
+                        || $ruleLower === 'horiz'
+                        || $ruleLower === 'toc'
+                        || $ruleLower === 'gallery'
+                        || $ruleLower === 'module'
+                        || $ruleLower === 'module654')) {
+                    // REFCORR198 (#451): standalone skip-listed block tokens
+                    // (whose `type` is absent or holds a non-structural value
+                    // such as Math's environment or Code's language) qualify
+                    // as block-lead targets at depth 0.
+                    if (!$seenBlock) {
+                        $firstBlockRule = $ruleLower;
+                        $seenBlock = true;
+                        $seenStandaloneBlock = true;
+                    }
                 }
                 continue;
             }
@@ -867,7 +886,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 continue;
             }
             if ($seenBlock && $depth === 0) {
-                if ($seenCodeInsideExplicitList) {
+                if ($seenCodeInsideExplicitList || $seenStandaloneBlock) {
                     continue;
                 }
                 return false;
@@ -1001,7 +1020,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         continue;
                     }
                     if (($rule === 'anchor' || $rule === 'span' || $rule === 'size')
-                        && ($sub === 'start' || $sub === 'end')) {
+                        && ($sub === 'start' || $sub === 'end' || ($rule === 'span' && $sub === 'empty'))) {
                         if (($rule === 'anchor' || $rule === 'size') && $sub === 'start') {
                             $seenAnchorOrSizeStart = true;
                         }
@@ -1009,7 +1028,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     }
                     if (isset($skipMap[$rule])
                         && !isset($excludedMap[$rule])
-                        && Text_Wiki_Internal_TokenTraits::isStandaloneOrStartType($sub)) {
+                        && (Text_Wiki_Internal_TokenTraits::isStandaloneOrStartType($sub)
+                            || $rule === 'math'
+                            || $rule === 'code')) {
                         // REFCORR123 (#181) / REFCORR124 (#192): [[a]] or [[size]]
                         // leading into [[ul]]/[[ol]] wraps its lead in <p> on live Wikidot.
                         if ($seenAnchorOrSizeStart && $rule === 'list' && $sub === 'explicit_list_start') {

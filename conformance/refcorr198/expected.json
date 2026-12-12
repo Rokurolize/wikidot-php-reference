@@ -1,0 +1,14 @@
+{
+  "i451-witness": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a \\end{equation}</div>\nAfter<span>b</span><span class=\"equation-number\">(2)</span>\n<div class=\"math-equation\" id=\"equation-2\">\\begin{equation} c \\end{equation}</div>",
+  "i451-var-single-math": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+  "i451-var-math-align": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{align} x = y \\end{align}</div>",
+  "i451-var-math-blank-line": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+  "i451-var-code": "After<span>b</span>\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-code\">echo 1;</span></pre></div>\n</div>",
+  "i451-var-horiz": "After<span>b</span>\n<hr />",
+  "i451-var-clearfloat": "After<span>b</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "i451-var-trailing-prose": "After<span>b</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>\n<span>d</span>Tail",
+  "i451-ctrl-plain-prose-math": "<p>After</p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+  "i451-ctrl-unscored-span-math": "<p>After<br />\n<span>b</span></p>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>",
+  "i451-ctrl-divalign": "<p>After<span>b</span>[[=]]<br />\nc<br />\n[[/=]]</p>",
+  "i451-var-empty-scored-span-math": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} c \\end{equation}</div>"
+}
