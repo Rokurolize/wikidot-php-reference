@@ -1,0 +1,169 @@
+{
+  "provenance": {
+    "round": "REFCORR234",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w99-s1-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "i607-witness-mixed-ul-attrs": {
+      "slug": "w99-s1-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-01",
+      "source": "[[Ul class=\"outer\"]]\n[[Li]]Item 1[[/Li]]\n[[/Ul]]",
+      "source_sha256": "190e9a9b1b1fe15a8c919a0268eaa09eeea75dc8d77d2e1af5aaafab639144fd",
+      "live_html": "<ul>\n<li>Item 1<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Item 1<br />",
+      "matches_local": true
+    },
+    "i607-witness-upper-ul-attrs": {
+      "slug": "w99-s1-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-02",
+      "source": "[[UL class=\"outer\"]]\n[[LI]]Item 1[[/LI]]\n[[/UL]]",
+      "source_sha256": "87d0f5ac9348bc9c8e506a1511596ab1cbdea295cc0bf4f30696364b6fd2f147",
+      "live_html": "<ul>\n<li>Item 1<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Item 1<br />",
+      "matches_local": true
+    },
+    "i607-var-mixed-ol-style-id": {
+      "slug": "w99-s1-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-03",
+      "source": "[[Ol style=\"color:red\" id=\"ol1\"]]\n[[Li]]Item A[[/Li]]\n[[/Ol]]",
+      "source_sha256": "c187b16b813d585f65c75f436f07c4b86b16fe8095f010a830e8c5cbdde88018",
+      "live_html": "<ul>\n<li>Item A<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Item A<br />",
+      "matches_local": true
+    },
+    "i607-var-upper-ol-scored-attrs": {
+      "slug": "w99-s1-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-04",
+      "source": "[[OL_ class=\"scored\"]]\n[[LI]]Scored A[[/LI]]\n[[/OL]]",
+      "source_sha256": "a6928ea0c347bea67e20384b4cde3dbc58fe5670cb224eb9365e05b13039b3e4",
+      "live_html": "<ul>\n<li>Scored A",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Scored A",
+      "matches_local": true
+    },
+    "i607-var-upper-ul-scored-sibling-attrs": {
+      "slug": "w99-s1-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-05",
+      "source": "[[UL_ class=\"first\"]]\n[[LI]]First[[/LI]]\n[[/UL]]\n\n[[ul class=\"second\"]]\n[[li]]Second[[/li]]\n[[/ul]]",
+      "source_sha256": "4e5927b97f9b85fb8858dbaae2fa69b7631781a40a50712943ca35d65c70529a",
+      "live_html": "<ul>\n<li>First</li>\n</ul>\n<ul class=\"second\">\n<li>Second</li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>First</li>\n</ul>\n<ul class=\"second\">\n<li>Second</li>\n</ul>\n<br />",
+      "matches_local": true
+    },
+    "i607-var-mixed-ul-li-attrs": {
+      "slug": "w99-s1-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-06",
+      "source": "[[Ul class=\"outer\"]]\n[[Li class=\"inner\"]]Item 1[[/Li]]\n[[/Ul]]",
+      "source_sha256": "dac73a64bacd64002a638fc587b9e93ac999747a4cd31649c174f71541fbc489",
+      "live_html": "<ul>\n<li class=\"inner\">Item 1<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li class=\"inner\">Item 1<br />",
+      "matches_local": true
+    },
+    "i607-ctrl-lower-ul-attrs": {
+      "slug": "w99-s1-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-07",
+      "source": "[[ul class=\"outer\"]]\n[[li class=\"inner\"]]Item 1[[/li]]\n[[/ul]]",
+      "source_sha256": "f6e86e7b075a240309618bdce36c240d845b371cf46fa515d092a310634cfaa8",
+      "live_html": "<ul class=\"outer\">\n<li class=\"inner\">Item 1</li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul class=\"outer\">\n<li class=\"inner\">Item 1</li>\n</ul>\n<br />",
+      "matches_local": true
+    },
+    "i608-witness-ul-li-native-bullet": {
+      "slug": "w99-s1-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-08",
+      "source": "[[Ul]]\n[[Li]]A\n* Native\n[[LI]]B[[/LI]]\n[[/Li]]\n[[/Ul]]",
+      "source_sha256": "bbbfa760907a10982b58429a36062886b9198e4d1fc20462b75f28c70dfcc4ad",
+      "live_html": "<ul>\n<li>A</li>\n</ul>\n<ul>\n<li>Native</li>\n</ul>\n[[LI]]B[[/LI]]<br />\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>A</li>\n</ul>\n<ul>\n<li>Native</li>\n</ul>\n[[LI]]B[[/LI]]<br />\n<br />",
+      "matches_local": true
+    },
+    "i608-witness-ul-li-unclosed-ol-scored": {
+      "slug": "w99-s1-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-09",
+      "source": "[[Ul class=\"outer\"]]\n[[Li]]Outer\n[[ol_]]\n[[li_]]Sub[[/li_]]\n[[/ol_]]\n[[/Li]]\n[[/Ul]]",
+      "source_sha256": "cb2d59304165af7c85b2cf71e21c2f3275a56e660fda3a950b3f9e065197ce31",
+      "live_html": "<ul>\n<li>Outer<br />\n[[ol_]]<br />\n[[li_]]Sub[[/li_]]<br />\n[[/ol_]]<br />\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Outer<br />\n[[ol_]]<br />\n[[li_]]Sub[[/li_]]<br />\n[[/ol_]]<br />\n<br />",
+      "matches_local": true
+    },
+    "i608-witness-full-nested-mixed-native": {
+      "slug": "w99-s1-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-10",
+      "source": "[[Ul class=\"outer\"]]\n[[Li]]Outer item 1\n[[ol_ style=\"color:red\"]]\n[[li_]]Scored sub 1\n* Native inside li_\n # Nested native\n[[/li_]]\n[[LI]]Unscored sub 2\n[[ul_]]\n[[li]]Deepest item[[/li]]\n[[/ul_]]\n[[/LI]]\n[[/ol_]]\n[[/Li]]\n[[/Ul]]",
+      "source_sha256": "b6488531b0f1af03de655d97f8596fd108b33b7f067ae7422cdfcd8a3679cd89",
+      "live_html": "<ul>\n<li>Outer item 1<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Scored sub 1</li>\n</ul>\n<ul>\n<li>Native inside li_\n<ol>\n<li>Nested native</li>\n</ol>\n</li>\n</ul>\n[[/li_]]<br />\n[[LI]]Unscored sub 2<br />\n[[ul_]]<br />\n[[li]]Deepest item[[/li]]<br />\n[[/ul_]]<br />\n[[/LI]]<br />\n[[/ol_]]<br />\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Outer item 1<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Scored sub 1</li>\n</ul>\n<ul>\n<li>Native inside li_\n<ol>\n<li>Nested native</li>\n</ol>\n</li>\n</ul>\n[[/li_]]<br />\n[[LI]]Unscored sub 2<br />\n[[ul_]]<br />\n[[li]]Deepest item[[/li]]<br />\n[[/ul_]]<br />\n[[/LI]]<br />\n[[/ol_]]<br />\n<br />",
+      "matches_local": true
+    },
+    "i608-var-ol-li-native-number": {
+      "slug": "w99-s1-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-11",
+      "source": "[[Ol]]\n[[Li]]Lead\n# One\n # Two\n[[/Li]]\n[[/Ol]]",
+      "source_sha256": "71f63bc5b4e1d330c53851ddddb6755bee95983a03c608e289d3a6e3bd73f786",
+      "live_html": "<ul>\n<li>Lead</li>\n</ul>\n<ol>\n<li>One\n<ol>\n<li>Two</li>\n</ol>\n</li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Lead</li>\n</ul>\n<ol>\n<li>One\n<ol>\n<li>Two</li>\n</ol>\n</li>\n</ol>\n<br />",
+      "matches_local": true
+    },
+    "i608-var-upper-ul-scored-native-bullet": {
+      "slug": "w99-s1-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-12",
+      "source": "[[UL_]]\n[[LI]]Lead\n* Native\n[[/LI]]\n[[/UL]]",
+      "source_sha256": "f8a57be6ec65eba5dd56bbd01225a4e138882983167be74dc8320ea656247d99",
+      "live_html": "<ul>\n<li>Lead</li>\n</ul>\n<ul>\n<li>Native</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Lead</li>\n</ul>\n<ul>\n<li>Native</li>\n</ul>",
+      "matches_local": true
+    },
+    "i608-var-upper-ul-nested-closed-lower-ol": {
+      "slug": "w99-s1-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-13",
+      "source": "[[Ul class=\"outer\"]]\n[[Li]]Outer\n[[ol]]\n[[li]]Inner[[/li]]\n[[/ol]]\n[[/Li]]\n[[/Ul]]",
+      "source_sha256": "20efc5ff66109887724875e9df15d94c7e697132174390b5830b8654109d4a9d",
+      "live_html": "<ul>\n<li>Outer<br /></li>\n</ul>\n<ol>\n<li>Inner</li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Outer<br /></li>\n</ul>\n<ol>\n<li>Inner</li>\n</ol>\n<br />",
+      "matches_local": true
+    },
+    "i608-ctrl-lower-ul-li-native-bullet": {
+      "slug": "w99-s1-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-14",
+      "source": "[[ul]]\n[[li]]Outer\n* Native\n[[li]]Next[[/li]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "1c23883e04c7c69fac8d0407d41e96a1619aa99e6f676a4e66bfce1858e3cc4d",
+      "live_html": "<ul>\n<li>Outer\n<ul>\n<li>Native</li>\n</ul>\n[[li]]Next[[/li]]<br /></li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>Outer\n<ul>\n<li>Native</li>\n</ul>\n[[li]]Next[[/li]]<br /></li>\n</ul>\n<br />",
+      "matches_local": true
+    },
+    "i608-ctrl-lower-ul-unclosed-ol-scored-native": {
+      "slug": "w99-s1-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w99-s1-15",
+      "source": "[[ul class=\"outer\"]]\n[[li]]Outer\n[[ol_ style=\"color:red\"]]\n[[li_]]Sub\n* Native\n[[/li_]]\n[[li]]Next[[/li]]\n[[/ol_]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "9b7827353e223f68e9d32160e20d410dc63f1c74945391ccc1f83f2b11799ee1",
+      "live_html": "<ul class=\"outer\">\n<li>Outer<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Sub\n<ul>\n<li>Native</li>\n</ul>\n[[/li_]]<br />\n[[li]]Next[[/li]]<br />\n[[/ol_]]<br /></li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul class=\"outer\">\n<li>Outer<br />\n[[ol_ style=&quot;color:red&quot;]]<br />\n[[li_]]Sub\n<ul>\n<li>Native</li>\n</ul>\n[[/li_]]<br />\n[[li]]Next[[/li]]<br />\n[[/ol_]]<br /></li>\n</ul>\n<br />",
+      "matches_local": true
+    }
+  }
+}
