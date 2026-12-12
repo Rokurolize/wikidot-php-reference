@@ -219,15 +219,36 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
 
         if ($score !== '') {
             $body = ltrim($content, "\r\n");
-            // REFCORR213 (#505): strip leading empty-rendering Comment tokens
-            // (indented standalone [!-- ... --] lines) and their trailing
-            // newlines at the start of scored [[div_]] so Newline does not
-            // emit a spurious leading <br />.
+            // REFCORR213 (#505) + REFCORR216 (#517): strip leading and trailing
+            // lines consisting solely of horizontal whitespace and/or empty-
+            // rendering Comment tokens inside scored [[div_]] so Newline does
+            // not emit a spurious leading or trailing <br />.
             $commentDelimQ = preg_quote($this->wiki->delim, '/');
-            while (preg_match('/\A' . $commentDelimQ . '(\d+)' . $commentDelimQ . '[\r\n]*/', $body, $cm)
-                && isset($this->wiki->tokens[(int)$cm[1]])
-                && $this->wiki->tokens[(int)$cm[1]][0] === 'Comment') {
+            $commentOrSpaceLine = '(?:[ \t]|' . $commentDelimQ . '\d+' . $commentDelimQ . ')*';
+            $isCommentOnlySegment = function ($seg) use ($commentDelimQ) {
+                $rest = preg_replace_callback(
+                    '/' . $commentDelimQ . '(\d+)' . $commentDelimQ . '/',
+                    function ($m) {
+                        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                        return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+                    },
+                    $seg
+                );
+                return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+            };
+            while (preg_match('/\A(' . $commentOrSpaceLine . ')([\r\n]+|\z)/', $body, $cm)
+                && ($cm[1] !== '' || $cm[2] !== '')
+                && $isCommentOnlySegment($cm[1])) {
+                if ($cm[2] === '' && strpos($cm[1], $this->wiki->delim) === false) {
+                    break;
+                }
                 $body = substr($body, strlen($cm[0]));
+            }
+            $hadTrailingNl = (preg_match('/[\r\n]+$/', $body) === 1);
+            while (preg_match('/([\r\n]+)(' . $commentOrSpaceLine . ')([\r\n]*)\z/', $body, $tcm)
+                && $tcm[2] !== ''
+                && $isCommentOnlySegment($tcm[2])) {
+                $body = substr($body, 0, strlen($body) - strlen($tcm[0])) . ($hadTrailingNl ? "\n" : '');
             }
             if (preg_match('/[\r\n]+$/', $body)) {
                 // #2625: a scored [[div_]] inline inside a `||` simple table row

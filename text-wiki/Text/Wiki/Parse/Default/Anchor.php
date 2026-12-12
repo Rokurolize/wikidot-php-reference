@@ -474,8 +474,24 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // EXCEPT preserve a single leading/trailing newline around > blockquote
                 // (REFCORR181 #404), + heading, ---- horiz, ~~~~ clearfloat, and [[toc]]
                 // lines so those line-anchored rules still match (REFCORR185 #415).
-                if (preg_match('/^(?:[ \t]*\n)+/', $body, $lm)) {
+                $isAnchorCommentOnly = function ($seg) use ($delimQ) {
+                    $rest = preg_replace_callback(
+                        '/' . $delimQ . '(\d+)' . $delimQ . '/',
+                        function ($m) {
+                            $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                            return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+                        },
+                        $seg
+                    );
+                    return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+                };
+                $strippedLead = false;
+                while (preg_match('/\A((?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\n+)/', $body, $lm)
+                    && $isAnchorCommentOnly($lm[1])) {
                     $body = substr($body, strlen($lm[0]));
+                    $strippedLead = true;
+                }
+                if ($strippedLead) {
                     $bodyStartIsSourceLineStart = true;
                     if (preg_match('/^(?:>+ |\+{1,6}\*?[ \t]+)/', $body) === 1) {
                         $body = "\n" . $body;
@@ -497,10 +513,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n\z/', $body) === 1) {
                         $scoredBqWrap = true;
                     } else {
-                        // REFCORR195 (#448): strip all trailing blank lines inside
-                        // scored [[a_]] before [[/a]], matching [[span_]] and live
-                        // Wikidot (no spurious <br /> inside <a>).
-                        $body = preg_replace('/(?:\n[ \t]*)+\z/', '', $body);
+                        // REFCORR195 (#448) + REFCORR216 (#518): strip all trailing
+                        // blank lines and indented standalone Comment lines inside
+                        // scored [[a_]] before [[/a]], matching live Wikidot.
+                        while (preg_match('/(\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+\z/', $body, $tm)
+                            && $isAnchorCommentOnly($tm[0])) {
+                            $body = substr($body, 0, strlen($body) - strlen($tm[0]));
+                        }
                     }
                 }
             }
@@ -520,6 +539,25 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $leadSpace = ($edge['lead'] !== '');
             $trailSpace = ($edge['trail'] !== '');
             $body = $edge['body'];
+
+            // REFCORR216 (#519): on live Wikidot, empty `@@@@` renders an empty
+            // `<span style="white-space: pre-wrap;"></span>` in Stage 1, which
+            // prevents libtidy from trimming a following space inside `<a>` when
+            // the anchor follows a block element (e.g. `[[note]]...[[/note]]`).
+            // Replace the leading empty non-angle Raw token with an empty Span
+            // pair so Tighten does not strip it and Stage 2 libtidy preserves the
+            // space after block elements while still trimming it at BOF.
+            if ($scored
+                && preg_match('/\A' . $delimQ . '(\d+)' . $delimQ . '([ \t]+)(?=\S)/', $body, $erawm)
+                && isset($this->wiki->tokens[(int)$erawm[1]])
+                && $this->wiki->tokens[(int)$erawm[1]][0] === 'Raw'
+                && isset($this->wiki->tokens[(int)$erawm[1]][1]['text'])
+                && $this->wiki->tokens[(int)$erawm[1]][1]['text'] === ''
+                && empty($this->wiki->tokens[(int)$erawm[1]][1]['angle'])) {
+                $emptySpanS = $this->wiki->addToken('Span', array('type' => 'start', 'args' => array('style' => 'white-space: pre-wrap;')));
+                $emptySpanE = $this->wiki->addToken('Span', array('type' => 'end'));
+                $body = $emptySpanS . $emptySpanE . substr($body, strlen($erawm[0]) - strlen($erawm[2]));
+            }
 
             $nextPos = $fullEnd;
             $bqScoredJoin = false;
@@ -546,6 +584,19 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // REFCORR209 (#487): Bibliography runs before Anchor; do not pull
                     // an already-tokenized Bibliography block onto a preceding scored [[a_]].
                     $nextIsBlock = true;
+                }
+                // REFCORR216 (#520): `[[note]]` only forms a block if it has a
+                // newline after `[[note]]`, a matching `[[/note]]`, and its opener
+                // newline will not be collapsed by an immediately following scored
+                // `[[a_]]` or `[[span_]]` (which leaves `[[note]]` literal).
+                if ($nextIsBlock
+                    && preg_match('/^\n{1,2}[ \t]*\[\[note\]\](.*)$/si', $afterScored, $nmNote)) {
+                    $noteRest = $nmNote[1];
+                    $noteValid = (preg_match('/\A\n(?!\[\[(?:a_|span_)(?:\s[^\]]*)?\]\])/i', $noteRest) === 1
+                        && stripos($noteRest, '[[/note]]') !== false);
+                    if (!$noteValid) {
+                        $nextIsBlock = false;
+                    }
                 }
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
