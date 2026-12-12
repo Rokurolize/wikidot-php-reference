@@ -382,6 +382,16 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             $matches[6] = $openEv['start'];
             $out .= substr($src, $lastCopied, $openEv['start'] - $lastCopied);
             $out .= $this->process($matches);
+            // REFCORR178 (#389): a scored explicit list ([[ul_]]/[[ol_]]) immediately
+            // following [[/div]] on the next line (at top level or inside a blockquote)
+            // suppresses the inter-block newline on live Wikidot so Newline does not
+            // emit a spurious <br />. Pad the single newline to \n\n when a list closer
+            // exists downstream.
+            $afterClose = substr($src, $closeEv['end']);
+            if (preg_match('/^\n[ \t]*\[\[(?:ul|ol)_(?:\s+[^\s\]][^\]]*)?\]\]/i', $afterClose) === 1
+                && (stripos($afterClose, '[[/ul]]') !== false || stripos($afterClose, '[[/ol]]') !== false)) {
+                $out .= "\n";
+            }
             $lastCopied = $closeEv['end'];
         }
         if ($lastCopied === 0) {
