@@ -94,7 +94,24 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                     && isset($t1[1]['type']) && $t1[1]['type'] === 'explicit_raw_nl'
                     && $t2 !== null && $t2[0] === 'List'
                     && isset($t2[1]['type']) && $t2[1]['type'] === 'explicit_list_start') {
-                    return $matches[0];
+                    // REFCORR208 (#492): only leave literal when nothing follows the
+                    // closing explicit_list_end on the same line (REFCORR193 #432);
+                    // when trailing content follows (e.g. `: c : d`), live Wikidot
+                    // parses the whole glued span into <dl>.
+                    $lastListEndPos = null;
+                    if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $matches[1], $endMatches, PREG_OFFSET_CAPTURE)) {
+                        foreach ($endMatches[0] as $idx => $em) {
+                            $etid = (int)$endMatches[1][$idx][0];
+                            $etok = isset($this->wiki->tokens[$etid]) ? $this->wiki->tokens[$etid] : null;
+                            if ($etok !== null && $etok[0] === 'List'
+                                && isset($etok[1]['type']) && $etok[1]['type'] === 'explicit_list_end') {
+                                $lastListEndPos = $em[1] + strlen($em[0]);
+                            }
+                        }
+                    }
+                    if ($lastListEndPos === null || trim(substr($matches[1], $lastListEndPos)) === '') {
+                        return $matches[0];
+                    }
                 }
             }
         }

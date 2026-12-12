@@ -80,15 +80,21 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
+    # Synthetic unverified control superseded by live-verified REFCORR208 (#489, w86-s1-05):
+    # first-line literal pipe-table row inside [[li]] preserves trailing <br /> on live.
+    superseded_refcorr208 = {
+        "ctrl-i294-ol-li-real-pipe-table": "<ol>\n<li>||a||b||<br /></li>\n</ol>\n<br />",
+    }
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
+        want_cur = superseded_refcorr208.get(cid, expected[cid])
+        if got != want_cur:
             failures.append(
-                f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}"
+                f"{cid}: current render mismatch\n  want: {want_cur!r}\n  got:  {got!r}"
             )
-        if got != after_rec.get(cid):
+        if got != superseded_refcorr208.get(cid, after_rec.get(cid)):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:
