@@ -1,0 +1,16 @@
+{"id": "rc244-01", "output": "<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>"}
+{"id": "rc244-02", "output": "<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\n<br />"}
+{"id": "rc244-03", "output": "<ol>\n<li style=\"list-style: none\">[[li_]]\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br />\n[[/li]]</p>\n</li>\n</ol>"}
+{"id": "rc244-04", "output": "<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\nafter"}
+{"id": "rc244-05", "output": "<p>[[blockquote]]</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]</li>\n</ul>\n[[/blockquote]]<br />\n<ul>\n<li>y</li>\n</ul>\n<br />"}
+{"id": "rc244-06", "output": "<p>[[blockquote]]</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]</li>\n</ul>\n[[/blockquote]]"}
+{"id": "rc244-07", "output": "<p>lead</p>\n<ol>\n<li>x</li>\n</ol>\nmid<br />\n<ol>\n<li>y</li>\n</ol>\n<br />"}
+{"id": "rc244-08", "output": "<p>lead</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]</li>\n</ul>\nmid<br />\n<ul>\n<li>y</li>\n</ul>\n<br />\nafter"}
+{"id": "rc244-09", "output": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ul>\n</div>\n[[/li]]<br />\n[[li]]u [[/li]]<br />\n[[/div]]"}
+{"id": "rc244-10", "output": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n[[/li]]<br />\n[[li]]u [[/li]]<br />\n[[/div]]"}
+{"id": "rc244-11", "output": "<ul>\n<li style=\"list-style: none\">[[li_]]d[[/li]]<br />\n[[li]]u</li>\n</ul>\n[[/li]]"}
+{"id": "rc244-12", "output": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ul>\n</div>\n[[/li]]<br />\n[[li]]u tail<br />\n[[/div]]"}
+{"id": "rc244-13", "output": "[[LI_]]x[[/lI]]<br />"}
+{"id": "rc244-14", "output": "[[LI_]]x[[/lI]]<br />"}
+{"id": "rc244-15", "output": "[[LI_]]x[[/lI]]<br />"}
+{"id": "rc244-16", "output": "<ul>\n<li>x"}
