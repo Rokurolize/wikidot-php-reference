@@ -129,6 +129,33 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $merged = false;
             $startPos = $rows[$i][0][1];
             $bodyStart = $rows[$i][2][1];
+            // REFCORR176 (#387): an unclosed [[cell]]/[[hcell]] before [[/row]]
+            // can also pair with a later [[/cell]]/[[/hcell]] followed by an
+            // unmatched [[/row]] (e.g. crossed [[cell]]...[[/row]][[/table]]
+            // [[/cell]][[/row]][[/table]]) before the next [[row]] opener.
+            $gapStart = $rows[$i][0][1] + strlen($rows[$i][0][0]);
+            $gapLimit = ($i + 1 < $rowCount) ? $rows[$i + 1][0][1] : strlen($body);
+            if ($gapLimit > $gapStart
+                && preg_match_all('~\[\[/row\]\]~i', substr($body, $gapStart, $gapLimit - $gapStart), $extraCloses, PREG_OFFSET_CAPTURE)) {
+                foreach ($extraCloses[0] as $ec) {
+                    $bodyEnd = $gapStart + $ec[1];
+                    $endPos = $bodyEnd + strlen($ec[0]);
+                    $candidateBody = substr($body, $bodyStart, $bodyEnd - $bodyStart);
+                    if ($this->isValidRowBody($candidateBody, $cellRe)) {
+                        $mergedRows[] = array(
+                            0 => array(substr($body, $startPos, $endPos - $startPos), $startPos),
+                            1 => $rows[$i][1],
+                            2 => array($candidateBody, $bodyStart),
+                        );
+                        $i++;
+                        $merged = true;
+                        break;
+                    }
+                }
+            }
+            if ($merged) {
+                continue;
+            }
             for ($j = $i + 1; $j < $rowCount; $j++) {
                 $endPos = $rows[$j][0][1] + strlen($rows[$j][0][0]);
                 $bodyEnd = $rows[$j][2][1] + strlen($rows[$j][2][0]);
@@ -382,6 +409,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         if ($replaced !== null) {
             $this->wiki->source = $replaced;
+            $this->extendCrossedTableClosers();
             return;
         }
         // Retain the linear scanner solely as a last-resort fallback if PCRE
@@ -407,12 +435,117 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         foreach ($matches as $k => $m) {
             $plain[$k] = $m[0];
         }
+        $processed = $this->process($plain);
+        if ($processed !== $full) {
+            $this->clearPrecedingScoredAnchor($this->wiki->source, $offset);
+        }
         return Text_Wiki_Internal_TableadvHelper::applyOuterBoundary(
-            $this->process($plain),
+            $processed,
             $full,
             $this->wiki->source,
             $offset
         );
+    }
+
+    /**
+     * REFCORR176 (#387): when an advanced table's non-greedy regex stops at an
+     * inner literal `[[/table]]` inside a crossed `[[cell]]...[[/row]][[/table]]
+     * [[/cell]][[/row]][[/table]]`, pass 1 leaves it literal. Retry remaining
+     * `[[table...]]` openers against subsequent `[[/table]]` closers so PCRE
+     * backtracking across crossed closers is preserved.
+     */
+    private function extendCrossedTableClosers()
+    {
+        $source = $this->wiki->source;
+        if (stripos($source, '[[table') === false || stripos($source, '[[/table]]') === false) {
+            return;
+        }
+        $openRe = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]~si';
+        if (!preg_match_all($openRe, $source, $opens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+            return;
+        }
+        if (!preg_match_all('~\[\[/table\]\]~i', $source, $closes, PREG_OFFSET_CAPTURE)
+            || count($closes[0]) < 2) {
+            return;
+        }
+        $out = '';
+        $cursor = 0;
+        $changed = false;
+        foreach ($opens as $op) {
+            $openStart = $op[0][1];
+            if ($openStart < $cursor) {
+                continue;
+            }
+            $head = $op[1][0];
+            $bodyStart = $openStart + strlen($op[0][0]);
+            $matched = false;
+            $seenCloses = 0;
+            foreach ($closes[0] as $cl) {
+                $closeStart = $cl[1];
+                if ($closeStart < $bodyStart) {
+                    continue;
+                }
+                $seenCloses++;
+                if ($seenCloses === 1) {
+                    $firstBody = substr($source, $bodyStart, $closeStart - $bodyStart);
+                    if (stripos($firstBody, '[[table') !== false
+                        || preg_match('~\[\[(?:cell|hcell)(?:\s[^\]]*)?\]\](?:(?!\[\[/(?:cell|hcell)\]\]).)*\z~si', $firstBody) !== 1) {
+                        break;
+                    }
+                    continue;
+                }
+                $closeEnd = $closeStart + strlen($cl[0]);
+                $candidateFull = substr($source, $openStart, $closeEnd - $openStart);
+                $candidateBody = substr($source, $bodyStart, $closeStart - $bodyStart);
+                $processed = $this->process(array($candidateFull, $head, $candidateBody));
+                if ($processed !== $candidateFull) {
+                    $this->clearPrecedingScoredAnchor($source, $openStart);
+                    $framed = Text_Wiki_Internal_TableadvHelper::applyOuterBoundary(
+                        $processed,
+                        $candidateFull,
+                        $source,
+                        $openStart
+                    );
+                    $out .= substr($source, $cursor, $openStart - $cursor) . $framed;
+                    $cursor = $closeEnd;
+                    $changed = true;
+                    $matched = true;
+                    break;
+                }
+            }
+            if (!$matched) {
+                continue;
+            }
+        }
+        if ($changed) {
+            $out .= substr($source, $cursor);
+            $this->wiki->source = $out;
+        }
+    }
+
+    /**
+     * REFCORR176 (#388): live Wikidot wraps a preceding line ending with a
+     * scored `[[a_ ...]]...[[/a]]` in `<p>...</p>` when immediately followed
+     * by a parsed `[[table]]`. Remove that end token from `scored_anchors` so
+     * Paragraph does not suppress the `<p>` wrapper.
+     */
+    private function clearPrecedingScoredAnchor($source, $offset)
+    {
+        if ($offset <= 0 || empty($this->wiki->vars['scored_anchors']) || !is_array($this->wiki->vars['scored_anchors'])) {
+            return;
+        }
+        $before = rtrim(substr($source, 0, $offset), "
+");
+        if ($before === '') {
+            return;
+        }
+        foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
+            $endLen = strlen($endTok);
+            if ($endLen > 0 && substr($before, -$endLen) === $endTok) {
+                unset($this->wiki->vars['scored_anchors'][$endTok]);
+                break;
+            }
+        }
     }
 
     private function _scanTableadv($src, $insideTable = false) {

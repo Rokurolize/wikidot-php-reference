@@ -1,0 +1,128 @@
+{
+  "provenance": {
+    "round": "REFCORR176",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A (new variations/controls w62-s2-p01..p06, p08..p12 via AMC list/ListPagesModule %%content%% and existing Wave 61 witnesses w61-s3-min-03, w61-s3-min-04, w61-s1-min-03)",
+    "saved_source_matches": true,
+    "issues": [
+      "#387",
+      "#388",
+      "#392"
+    ]
+  },
+  "cases": {
+    "i387-w61-s3-min-03-crossed-cell-row-table-close": {
+      "slug": "w61-s3-min-03",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#387",
+      "source": "[[table]]\n[[row]]\n[[cell]]in1[[/row]]\n[[/table]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2b1591c9f949f0e897f662aa129ae4fd401248e73e3214523e410cfec8d03897",
+      "live_html": "<table>\n<tr>\n<td>in1[[/row]]<br />\n[[/table]]</td>\n</tr>\n</table>"
+    },
+    "i387-var-crossed-cell-then-second-row": {
+      "slug": "w62-s2-p01",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#387",
+      "source": "[[table]]\n[[row]]\n[[cell]]in1[[/row]]\n[[/table]]\n[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]in2[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "06652d376e4dafcea749eb1996e510a99962fd10c3737c80fb88d7e4788f6e36",
+      "live_html": "<table>\n<tr>\n<td>in1[[/row]]<br />\n[[/table]]</td>\n</tr>\n<tr>\n<td>in2</td>\n</tr>\n</table>"
+    },
+    "i387-var-crossed-cell-row-single-table": {
+      "slug": "w62-s2-p02",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#387",
+      "source": "[[table]]\n[[row]]\n[[cell]]in1[[/row]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "64a6e8bc1712526d514160a7703b132c952e8460ff36edcf25c6f595dfea821a",
+      "live_html": "<table>\n<tr>\n<td>in1[[/row]]</td>\n</tr>\n</table>"
+    },
+    "i387-var-crossed-hcell-row-table-close": {
+      "slug": "w62-s2-p03",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#387",
+      "source": "[[table]]\n[[row]]\n[[hcell]]hdr[[/row]]\n[[/table]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "1e51af76b2fe0b093faeeec3d09293ed553171b58b254ba2678660cb42b65f62",
+      "live_html": "<table>\n<tr>\n<th>hdr[[/row]]<br />\n[[/table]]</th>\n</tr>\n</table>"
+    },
+    "ctrl-i387-missing-outer-table-close": {
+      "slug": "w62-s2-p04",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#387",
+      "source": "[[table]]\n[[row]]\n[[cell]]in1[[/row]]\n[[/table]]\n[[/cell]]\n[[/row]]",
+      "source_sha256": "43c6b12e578b8608027a0203cf817b801c5ba4e7f9504b28a268bec347714c97",
+      "live_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]in1[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]</p>"
+    },
+    "i388-w61-s3-min-04-scored-anchor-before-table": {
+      "slug": "w61-s3-min-04",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#388",
+      "source": "hello[[a_ href=\"#1\"]]g[[/a]]\n[[table]][[row]][[cell]]i[[/cell]][[/row]][[/table]]",
+      "source_sha256": "fcd6fcc6bd56bad972f6697f5cc699459d32cac3473887aa5e0f62ecb475991c",
+      "live_html": "<p>hello<a href=\"#1\">g</a></p>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>"
+    },
+    "i388-var-standalone-scored-anchor-before-table": {
+      "slug": "w62-s2-p05",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#388",
+      "source": "[[a_ href=\"#1\"]]g[[/a]]\n[[table]][[row]][[cell]]i[[/cell]][[/row]][[/table]]",
+      "source_sha256": "60fbab365742e774b466666d0d112b0514f9b1a3ddc52b78ef58a751cacb675b",
+      "live_html": "<p><a href=\"#1\">g</a></p>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>"
+    },
+    "i388-var-scored-anchor-blank-line-before-table": {
+      "slug": "w62-s2-p06",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#388",
+      "source": "hello[[a_ href=\"#1\"]]g[[/a]]\n\n[[table]][[row]][[cell]]i[[/cell]][[/row]][[/table]]",
+      "source_sha256": "e9468697ce9591bdf44674aed0679f744fe65c414e62014a26080fa5f49b57e1",
+      "live_html": "<p>hello<a href=\"#1\">g</a></p>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>"
+    },
+    "ctrl-i388-scored-anchor-eof-no-table": {
+      "slug": "w62-s2-p08",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#388",
+      "source": "hello[[a_ href=\"#1\"]]g[[/a]]",
+      "source_sha256": "061ae6d0b93edf49ad3f02787d79f9f4ca221b0fb4d10247c8791b38f116fa6d",
+      "live_html": "hello<a href=\"#1\">g</a>"
+    },
+    "i392-w61-s1-min-03-unclosed-scored-span-before-plain-span": {
+      "slug": "w61-s1-min-03",
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#392",
+      "source": "[[span_ class=\"s1\"]]\na\n[[span class=\"s2\"]]\nb\n[[/span]]",
+      "source_sha256": "196f29125422e83ac5f9957aa7c20e2bfb707916bd33b7e2a8fdf7dc5edee122",
+      "live_html": "<span class=\"s1\">a<br />\n[[span class=&quot;s2&quot;]]<br />\nb</span>"
+    },
+    "i392-var-inline-unclosed-scored-span-before-plain-span": {
+      "slug": "w62-s2-p09",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#392",
+      "source": "[[span_ class=\"s1\"]]a [[span class=\"s2\"]]b[[/span]]",
+      "source_sha256": "1161183bfd4aa8773ecb8092eaa9f6cd56f43f70ee07f268884b178e0a1784b1",
+      "live_html": "<span class=\"s1\">a [[span class=&quot;s2&quot;]]b</span>"
+    },
+    "i392-var-two-scored-spans-single-close": {
+      "slug": "w62-s2-p10",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#392",
+      "source": "[[span_ class=\"s1\"]]\na\n[[span_ class=\"s2\"]]\nb\n[[/span]]",
+      "source_sha256": "1342260baffaef81c4b6b2305fb254b1fb04b7f3e843aa6bb2b2ead8c3872db6",
+      "live_html": "<span class=\"s1\">a<br />\n[[span_ class=&quot;s2&quot;]]<br />\nb</span>"
+    },
+    "i392-var-plain-span-before-scored-span-single-close": {
+      "slug": "w62-s2-p11",
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#392",
+      "source": "[[span class=\"s1\"]]\na\n[[span_ class=\"s2\"]]\nb\n[[/span]]",
+      "source_sha256": "46c41fb8c953cabc38650ff8de93fbd608b23c303c0f4139b6e9a8d92576050a",
+      "live_html": "<p><span class=\"s1\"><br />\na<br />\n[[span_ class=&quot;s2&quot;]]<br />\nb<br /></span></p>"
+    },
+    "ctrl-i392-balanced-scored-span-nested-plain-span": {
+      "slug": "w62-s2-p12",
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#392",
+      "source": "[[span_ class=\"s1\"]]\na\n[[span class=\"s2\"]]\nb\n[[/span]]\nc\n[[/span]]",
+      "source_sha256": "83e684ad98e2f70429f79c1ee7601f7ba501bbf7ed83a2fe1ae4b4ec4919a4c2",
+      "live_html": "<span class=\"s1\">a<br />\n<span class=\"s2\"><br />\nb<br /></span><br />\nc</span>"
+    }
+  }
+}

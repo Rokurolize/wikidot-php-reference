@@ -1,0 +1,16 @@
+{
+  "i387-w61-s3-min-03-crossed-cell-row-table-close": "<table>\n<tr>\n<td>in1[[/row]]<br />\n[[/table]]</td>\n</tr>\n</table>",
+  "i387-var-crossed-cell-then-second-row": "<table>\n<tr>\n<td>in1[[/row]]<br />\n[[/table]]</td>\n</tr>\n<tr>\n<td>in2</td>\n</tr>\n</table>",
+  "i387-var-crossed-cell-row-single-table": "<table>\n<tr>\n<td>in1[[/row]]</td>\n</tr>\n</table>",
+  "i387-var-crossed-hcell-row-table-close": "<table>\n<tr>\n<th>hdr[[/row]]<br />\n[[/table]]</th>\n</tr>\n</table>",
+  "ctrl-i387-missing-outer-table-close": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]in1[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]</p>",
+  "i388-w61-s3-min-04-scored-anchor-before-table": "<p>hello<a href=\"#1\">g</a></p>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>",
+  "i388-var-standalone-scored-anchor-before-table": "<p><a href=\"#1\">g</a></p>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>",
+  "i388-var-scored-anchor-blank-line-before-table": "<p>hello<a href=\"#1\">g</a></p>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>",
+  "ctrl-i388-scored-anchor-eof-no-table": "hello<a href=\"#1\">g</a>",
+  "i392-w61-s1-min-03-unclosed-scored-span-before-plain-span": "<span class=\"s1\">a<br />\n[[span class=&quot;s2&quot;]]<br />\nb</span>",
+  "i392-var-inline-unclosed-scored-span-before-plain-span": "<span class=\"s1\">a [[span class=&quot;s2&quot;]]b</span>",
+  "i392-var-two-scored-spans-single-close": "<span class=\"s1\">a<br />\n[[span_ class=&quot;s2&quot;]]<br />\nb</span>",
+  "i392-var-plain-span-before-scored-span-single-close": "<p><span class=\"s1\"><br />\na<br />\n[[span_ class=&quot;s2&quot;]]<br />\nb<br /></span></p>",
+  "ctrl-i392-balanced-scored-span-nested-plain-span": "<span class=\"s1\">a<br />\n<span class=\"s2\"><br />\nb<br /></span><br />\nc</span>"
+}

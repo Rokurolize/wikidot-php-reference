@@ -1,0 +1,14 @@
+{"id": "i387-w61-s3-min-03-crossed-cell-row-table-close", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]in1[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i387-var-crossed-cell-then-second-row", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]in1[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]in2[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i387-var-crossed-cell-row-single-table", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]in1[[/row]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i387-var-crossed-hcell-row-table-close", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]hdr[[/row]]<br />\n[[/table]]<br />\n[[/hcell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "ctrl-i387-missing-outer-table-close", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]in1[[/row]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]</p>"}
+{"id": "i388-w61-s3-min-04-scored-anchor-before-table", "output": "hello<a href=\"#1\">g</a>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>"}
+{"id": "i388-var-standalone-scored-anchor-before-table", "output": "<a href=\"#1\">g</a>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>"}
+{"id": "i388-var-scored-anchor-blank-line-before-table", "output": "hello<a href=\"#1\">g</a>\n<table>\n<tr>\n<td>i</td>\n</tr>\n</table>"}
+{"id": "ctrl-i388-scored-anchor-eof-no-table", "output": "hello<a href=\"#1\">g</a>"}
+{"id": "i392-w61-s1-min-03-unclosed-scored-span-before-plain-span", "output": "<p>[[span_ class=&quot;s1&quot;]]<br />\na<br />\n<span class=\"s2\"><br />\nb<br /></span></p>"}
+{"id": "i392-var-inline-unclosed-scored-span-before-plain-span", "output": "<p>[[span_ class=&quot;s1&quot;]]a <span class=\"s2\">b</span></p>"}
+{"id": "i392-var-two-scored-spans-single-close", "output": "[[span_ class=&quot;s1&quot;]]<br />\na<span class=\"s2\">b</span>"}
+{"id": "i392-var-plain-span-before-scored-span-single-close", "output": "[[span class=&quot;s1&quot;]]<br />\na<span class=\"s2\">b</span>"}
+{"id": "ctrl-i392-balanced-scored-span-nested-plain-span", "output": "<span class=\"s1\">a<br />\n<span class=\"s2\"><br />\nb<br /></span><br />\nc</span>"}
