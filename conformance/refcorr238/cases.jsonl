@@ -1,0 +1,12 @@
+{"id": "rc238-01", "source": "[[span]]\n[[# a]]\n[[=]]\nX\n[[/=]]\n[[/span]]", "source_sha256": "76a484c79592edabc4bf86137d0de150168179974d9acbf974dc592f540b3a98", "role": "correction"}
+{"id": "rc238-02", "source": "[[size 120%]]\n[[# a]]\n[[=]]\nX\n[[/=]]\n[[/size]]", "source_sha256": "bb58cac2648c5ca8e4982befc7900f1eac03cb4f8653ef0955fac9a5b79d72d0", "role": "correction"}
+{"id": "rc238-03", "source": "[[span class=\"sp-lnk\"]]\n[[# sp-anc]]\n[[=]]\n[https://example.com/1 Link One]\n[[/=]]\n[[>]]\n[[[page-two|Link Two]]]\n[[/>]]\n[[/span]]", "source_sha256": "2e91af1691dc8a034a9822315ca652db1b696f1f57cca2a809eb5f674471044c", "role": "correction"}
+{"id": "rc238-04", "source": "[[span]]\n[[# a]]\n[[<]]\nX\n[[/<]]\n[[/span]]", "source_sha256": "f53581ce04d083b0529c79119d06d75a155a62ca19798d395a75858f4e02ba2a", "role": "correction"}
+{"id": "rc238-05", "source": "[[span]]\n[[# a]]\n[[>]]\nX\n[[/>]]\n[[/span]]", "source_sha256": "1f68979403792df7f3e245dec2d0e73bda0e46798f5e6ca399ac0a75f09125b5", "role": "correction"}
+{"id": "rc238-06", "source": "[[span]]\n[[# a]]\n[[==]]\nX\n[[/==]]\n[[/span]]", "source_sha256": "2ac6cc2cea9f718e07d61a1581e9e1ee147c6d0dc421938ea309ed1c47ea90d4", "role": "correction"}
+{"id": "rc238-07", "source": "[[size 120%]]\n[[# a]]\n[[<]]\nX\n[[/<]]\n[[/size]]", "source_sha256": "97180ddc5fed321e908726e376cbdebbbbdb185e2293ce021b470686f605b93f", "role": "correction"}
+{"id": "rc238-08", "source": "[[span]]\n[[=]]\nX\n[[/=]]\n[[/span]]", "source_sha256": "1146c96d822dc399f35764672f6049c254e668f8b87d345ad8ef2892a199831a", "role": "correction"}
+{"id": "rc238-09", "source": "[[span]]\n[[# a]]\n\n[[=]]\nX\n[[/=]]\n[[/span]]", "source_sha256": "3716a234825e4bb57d0c8f8b694dd9850b104baa646e166f753cc9d22f42d0a3", "role": "correction"}
+{"id": "rc238-10", "source": "[[span]]\n[[[page]]]\n[[=]]\nX\n[[/=]]\n[[/span]]", "source_sha256": "41a7a6cee06fceead14fe3b454b46c79ef4f595c9a1e16c29adb5aa2dbdb357e", "role": "correction"}
+{"id": "rc238-11", "source": "[[size 120%]]\n[https://example.com Link]\n[[=]]\nX\n[[/=]]\n[[/size]]", "source_sha256": "0bf97bf26b8b1d562e942022c01e2123ab681b5662c3a9c402d6b1bd50448026", "role": "correction"}
+{"id": "rc238-12", "source": "[[div]]\n[[span]]\n[[# a]]\n[[=]]\nX\n[[/=]]\n[[/span]]\n[[/div]]", "source_sha256": "fcd2d3b40583f8387816d3750bea5f6e7c1d48bc2c88401e79114da1a362aa4b", "role": "correction"}

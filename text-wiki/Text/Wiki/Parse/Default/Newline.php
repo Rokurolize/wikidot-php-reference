@@ -510,6 +510,17 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                         $hasBlockquote = true;
                                     } elseif ($btok[0] === 'Horiz') {
                                         $scopeHasHorizBeforeEdge = true;
+                                    } elseif (($btok[0] === 'Anchor' && isset($btok[1]['name']))
+                                        || in_array($btok[0], array(
+                                            'Freelink', 'Wikilink', 'Url', 'Interwiki', 'Image',
+                                            'Footnote', 'Bibcite', 'Eref', 'Mathinline', 'User',
+                                        ), true)) {
+                                        // REFCORR238 (#626): self-contained inline tokens (such as
+                                        // named [[# anchor]] or [[[wikilink]]]) occupy a real inline
+                                        // line before [[=]] just like ordinary text, so Paragraph
+                                        // already wraps the leading run in <p>...</p> and Stage 2
+                                        // Tidy supplies the two <br /> elements.
+                                        $hasOrdinaryText = true;
                                     }
                                 }
                             }

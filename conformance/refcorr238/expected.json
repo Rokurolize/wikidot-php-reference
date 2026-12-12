@@ -1,0 +1,14 @@
+{
+  "rc238-01": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-02": "<p><span style=\"font-size:120%;\"><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+  "rc238-03": "<p><span class=\"sp-lnk\"><br />\n<a name=\"sp-anc\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span class=\"sp-lnk\"><br />\n<br /></span>\n<p><span class=\"sp-lnk\"><a href=\"https://example.com/1\">Link One</a></span></p>\n</div>\n<span class=\"sp-lnk\"><br /></span>\n<div style=\"text-align: right;\"><span class=\"sp-lnk\"><br />\n<br /></span>\n<p><span class=\"sp-lnk\"><a class=\"newpage\" href=\"/page-two\">Link Two</a></span></p>\n</div>\n<span class=\"sp-lnk\"><br /></span>",
+  "rc238-04": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-05": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-06": "<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: justify;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-07": "<p><span style=\"font-size:120%;\"><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: left;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+  "rc238-08": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-09": "<p><span><br />\n<a name=\"a\"></a></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-10": "<p><span><br />\n<a class=\"newpage\" href=\"/page\">page</a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span>",
+  "rc238-11": "<p><span style=\"font-size:120%;\"><br />\n<a href=\"https://example.com\">Link</a><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">X</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+  "rc238-12": "<div>\n<p><span><br />\n<a name=\"a\"></a><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>X</span></p>\n</div>\n<span><br /></span></div>"
+}
