@@ -117,7 +117,14 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                 }
             }
             $this->insideExplicitLi = (!$matchClosesLi && !$matchClosesList
-                && ($liDepthBefore > 0 || $listDepthBefore > 0));
+                && ($liDepthBefore > 0 || $listDepthBefore > 0)
+                && !$this->explicitListHasTrailingContent(
+                    $source,
+                    $matchPos + strlen($matchStr),
+                    $listDepth,
+                    $delim,
+                    $d
+                ));
             $plainMatches = array();
             foreach ($matches as $k => $v) {
                 $plainMatches[$k] = $v[0];
@@ -145,6 +152,59 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         }
         $this->insideExplicitLi = false;
         $this->wiki->source = $out . substr($source, $offset);
+    }
+
+    /**
+     * REFCORR179 (#397): check whether the enclosing explicit list's closing
+     * explicit_list_end is immediately followed on the same line by non-whitespace
+     * trailing content (e.g. spliced prose after [[/ul]]). When trailing content
+     * follows, live Wikidot's Table::process() trailing \n\n splits the post-table
+     * tail into a <p>-wrapped run instead of leaving it bare.
+     */
+    protected function explicitListHasTrailingContent($source, $startOffset, $listDepth, $delim, $d)
+    {
+        if ($listDepth <= 0) {
+            return false;
+        }
+        $pos = $startOffset;
+        $len = strlen($source);
+        $depth = $listDepth;
+        $endPos = null;
+        while ($pos < $len) {
+            $nextDelim = strpos($source, $delim, $pos);
+            if ($nextDelim === false) {
+                return false;
+            }
+            $closeDelim = strpos($source, $delim, $nextDelim + 1);
+            if ($closeDelim === false) {
+                return false;
+            }
+            $idStr = substr($source, $nextDelim + 1, $closeDelim - $nextDelim - 1);
+            $pos = $closeDelim + 1;
+            if (!ctype_digit($idStr) || !isset($this->wiki->tokens[(int)$idStr])) {
+                continue;
+            }
+            $tok = $this->wiki->tokens[(int)$idStr];
+            if ($tok[0] === 'List' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'explicit_list_start') {
+                    $depth++;
+                } elseif ($tok[1]['type'] === 'explicit_list_end') {
+                    $depth--;
+                    if ($depth <= 0) {
+                        $endPos = $pos;
+                        break;
+                    }
+                }
+            }
+        }
+        if ($endPos === null || $endPos >= $len) {
+            return false;
+        }
+        $nlPos = strpos($source, "
+", $endPos);
+        $lineTail = ($nlPos === false) ? substr($source, $endPos) : substr($source, $endPos, $nlPos - $endPos);
+        $stripped = preg_replace('/' . $d . '\d+' . $d . '/', '', $lineTail);
+        return (trim($stripped) !== '');
     }
 
     /**
