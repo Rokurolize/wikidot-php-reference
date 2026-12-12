@@ -1,0 +1,16 @@
+{"id":"rc253-01","output":"<p><a href=\"http:\/\/example.com\/a]]b\">foo$<\/a><\/p>"}
+{"id":"rc253-02","output":"<p><a href=\"http:\/\/example.com\/a]]b\">foo$<\/a>]<\/p>"}
+{"id":"rc253-03","output":"<p><a href=\"\/a]]b\" target=\"_blank\">foo$<\/a><\/p>"}
+{"id":"rc253-04","output":"<p><span class=\"math-inline\">$[http:\/\/example.com\/a]]b foo$<\/span><\/p>"}
+{"id":"rc253-05","output":"<p><a href=\"http:\/\/example.com\/a\">foo$<\/a><\/p>"}
+{"id":"rc253-06","output":"<p><span style=\"white-space: pre-wrap;\">x<\/span><\/p>"}
+{"id":"rc253-07","output":"<p><span style=\"white-space: pre-wrap;\">x&lt;y<\/span>z@@@<\/p>"}
+{"id":"rc253-08","output":"<p><span style=\"white-space: pre-wrap;\">a<\/span> <span style=\"white-space: pre-wrap;\">x<\/span><\/p>"}
+{"id":"rc253-09","output":"<p><span style=\"white-space: pre-wrap;\">x<\/span><\/p>"}
+{"id":"rc253-10","output":"<p>@<span style=\"white-space: pre-wrap;\">x<\/span><\/p>"}
+{"id":"rc253-11","output":"<p><span style=\"white-space: pre-wrap;\">a<\/span> @&lt;x<\/p>"}
+{"id":"rc253-12","output":"<p><strong><span style=\"white-space: pre-wrap;\">a<\/span><\/strong><\/p>"}
+{"id":"rc253-13","output":""}
+{"id":"rc253-14","output":"<p><strong><span style=\"white-space: pre-wrap;\">a<\/span><\/strong> x<\/p>"}
+{"id":"rc253-15","output":"<p><span style=\"text-decoration: underline;\"><span style=\"white-space: pre-wrap;\">a<\/span><\/span> <span style=\"text-decoration: line-through;\"><span style=\"white-space: pre-wrap;\">b<\/span><\/span> <sup><span style=\"white-space: pre-wrap;\">c<\/span><\/sup> <sub><span style=\"white-space: pre-wrap;\">d<\/span><\/sub><\/p>"}
+{"id":"rc253-16","output":"<p>x y<\/p>\n<p>x y<\/p>"}

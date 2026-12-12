@@ -1,0 +1,16 @@
+{"id":"rc253-01","output":"<p>[<a href=\"http:\/\/example.com\/a]]b\">http:\/\/example.com\/a]]b<\/a> foo$]<\/p>"}
+{"id":"rc253-02","output":"<p>[<a href=\"http:\/\/example.com\/a]]b\">http:\/\/example.com\/a]]b<\/a> foo$]]<\/p>"}
+{"id":"rc253-03","output":"<p>[*\/a]]b foo$]<\/p>"}
+{"id":"rc253-04","output":"<p><span class=\"math-inline\">$[http:\/\/example.com\/a]]b foo$<\/span><\/p>"}
+{"id":"rc253-05","output":"<p><a href=\"http:\/\/example.com\/a\">foo$<\/a><\/p>"}
+{"id":"rc253-06","output":"<p>@&lt;x&gt;@<\/p>"}
+{"id":"rc253-07","output":"<p>@&lt;x&amp;lt;y&gt;@z@@@<\/p>"}
+{"id":"rc253-08","output":"<p><span style=\"white-space: pre-wrap;\">a<\/span> @&lt;x&gt;@<\/p>"}
+{"id":"rc253-09","output":"<p>@&lt;x&gt;@<\/p>"}
+{"id":"rc253-10","output":"<p>@@&lt;x&gt;@<\/p>"}
+{"id":"rc253-11","output":"<p><span style=\"white-space: pre-wrap;\">a<\/span> @&lt;x<\/p>"}
+{"id":"rc253-12","output":"<p>**<span style=\"white-space: pre-wrap;\">a<\/span> **<\/p>"}
+{"id":"rc253-13","output":"<p>\/\/ \/\/<\/p>"}
+{"id":"rc253-14","output":"<p>**<span style=\"white-space: pre-wrap;\">a<\/span> **x<\/p>"}
+{"id":"rc253-15","output":"<p>__<span style=\"white-space: pre-wrap;\">a<\/span> __ &#8212;<span style=\"white-space: pre-wrap;\">b<\/span> &#8212; ^^<span style=\"white-space: pre-wrap;\">c<\/span> ^^ ,,<span style=\"white-space: pre-wrap;\">d<\/span> ,,<\/p>"}
+{"id":"rc253-16","output":"<p>x \/\/ \/\/ y<\/p>\n<p>x** **y<\/p>"}

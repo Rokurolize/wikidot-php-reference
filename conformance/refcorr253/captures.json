@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "round": "REFCORR253",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w112-rc253-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc253-01": {
+      "slug": "w112-rc253-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-01",
+      "source": "[http://example.com/a]]b foo$]",
+      "source_sha256": "0a407ef1db7f2b5d05d0047ec46fad68ac27fce874a2833b526c6c0ba61e08c0",
+      "live_html": "<p><a href=\"http://example.com/a]]b\">foo$</a></p>",
+      "saved_source_matches": true
+    },
+    "rc253-02": {
+      "slug": "w112-rc253-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-02",
+      "source": "[http://example.com/a]]b foo$]]",
+      "source_sha256": "0b8f8fa40a15eadac20ec2a4bf0da952ee85f14c1d197c93ed59f2bd8af5d851",
+      "live_html": "<p><a href=\"http://example.com/a]]b\">foo$</a>]</p>",
+      "saved_source_matches": true
+    },
+    "rc253-03": {
+      "slug": "w112-rc253-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-03",
+      "source": "[*/a]]b foo$]",
+      "source_sha256": "f0410e40c657d85211e209c7eed19b94af7d641a83a4309b3cf1fa322103ec63",
+      "live_html": "<p><a href=\"/a]]b\" target=\"_blank\">foo$</a></p>",
+      "saved_source_matches": true
+    },
+    "rc253-04": {
+      "slug": "w112-rc253-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-04",
+      "source": "[[$ [http://example.com/a]]b foo$]]",
+      "source_sha256": "51da59c048bdafaf82a9d1869cff726dedc0d93a2a92d4141c181b0c8ce42131",
+      "live_html": "<p><span class=\"math-inline\">$[http://example.com/a]]b foo$</span></p>",
+      "saved_source_matches": true
+    },
+    "rc253-05": {
+      "slug": "w112-rc253-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-05",
+      "source": "[http://example.com/a foo$]",
+      "source_sha256": "191fc985b8cbea308b3b0222a64215937ced4954386f92bf9dce677fb959c8e6",
+      "live_html": "<p><a href=\"http://example.com/a\">foo$</a></p>",
+      "saved_source_matches": true
+    },
+    "rc253-06": {
+      "slug": "w112-rc253-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-06",
+      "source": "@@a@@<b>@\n@@@<x>@",
+      "source_sha256": "c128e608f96221c6886e0664acb9e506b4620e906cdc775872b343a915ccbf54",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">x</span></p>",
+      "saved_source_matches": true
+    },
+    "rc253-07": {
+      "slug": "w112-rc253-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-07",
+      "source": "@@a@@<b&amp;c>@\n@@@<x&lt;y>@z@@@",
+      "source_sha256": "676db5500b8d21157135cb7ad435235845c0506affd7c54e7f46a5b4e29dd51f",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">x&lt;y</span>z@@@</p>",
+      "saved_source_matches": true
+    },
+    "rc253-08": {
+      "slug": "w112-rc253-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-08",
+      "source": "@@a\n@@@<x>@",
+      "source_sha256": "de5b13e075106cca8074f360b1e97072d096f2e6d4bc386ef089da8a67a6f1ce",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">a</span> <span style=\"white-space: pre-wrap;\">x</span></p>",
+      "saved_source_matches": true
+    },
+    "rc253-09": {
+      "slug": "w112-rc253-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-09",
+      "source": "@@\n@@@<x>@",
+      "source_sha256": "c3eed464c275ddb3cb505f7c345a2cf950424589cab109fd70c065a7ae2eff7c",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">x</span></p>",
+      "saved_source_matches": true
+    },
+    "rc253-10": {
+      "slug": "w112-rc253-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-10",
+      "source": "@@a@@<b>@\n@@@@<x>@",
+      "source_sha256": "ca8df94940db3b48cbe6791d00463acd60dfb2ff3c89d933d6708cd09b31fa4c",
+      "live_html": "<p>@<span style=\"white-space: pre-wrap;\">x</span></p>",
+      "saved_source_matches": true
+    },
+    "rc253-11": {
+      "slug": "w112-rc253-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-11",
+      "source": "@@a\n@@@<x",
+      "source_sha256": "2e74191de2942554033c7c675a96facb433b54310103798958ae4703f5812c7b",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">a</span> @&lt;x</p>",
+      "saved_source_matches": true
+    },
+    "rc253-12": {
+      "slug": "w112-rc253-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-12",
+      "source": "**@@a\n@@**",
+      "source_sha256": "561a0d94bd4dcc901ea00647e06ccd8b79f2f19c7453d5f4ec2f1909c1af2069",
+      "live_html": "<p><strong><span style=\"white-space: pre-wrap;\">a</span></strong></p>",
+      "saved_source_matches": true
+    },
+    "rc253-13": {
+      "slug": "w112-rc253-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-13",
+      "source": "//@@\n@@//",
+      "source_sha256": "a21507f8e41e2cc659241107b97c029a7c4aaa2609591b466f8dc77e53d27c45",
+      "live_html": "",
+      "saved_source_matches": true
+    },
+    "rc253-14": {
+      "slug": "w112-rc253-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-14",
+      "source": "**@@a\n@@**x",
+      "source_sha256": "9ff05a64478b861c1dc0eac036aeb113b304b4c9a7bbf6808b5361539e144dab",
+      "live_html": "<p><strong><span style=\"white-space: pre-wrap;\">a</span></strong> x</p>",
+      "saved_source_matches": true
+    },
+    "rc253-15": {
+      "slug": "w112-rc253-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-15",
+      "source": "__@@a\n@@__ --@@b\n@@-- ^^@@c\n@@^^ ,,@@d\n@@,,",
+      "source_sha256": "bc18bc7394d0cbb99d676444faa35b1925eb4410e88f12a7ee7aa859591e8370",
+      "live_html": "<p><span style=\"text-decoration: underline;\"><span style=\"white-space: pre-wrap;\">a</span></span> <span style=\"text-decoration: line-through;\"><span style=\"white-space: pre-wrap;\">b</span></span> <sup><span style=\"white-space: pre-wrap;\">c</span></sup> <sub><span style=\"white-space: pre-wrap;\">d</span></sub></p>",
+      "saved_source_matches": true
+    },
+    "rc253-16": {
+      "slug": "w112-rc253-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w112-rc253-16",
+      "source": "x //@@\n@@// y\n\nx**@@\n@@**y",
+      "source_sha256": "756a3e8027d9ab2c64f69c6386c08cc5aa1f5c6874e7100a0e96a21edf951643",
+      "live_html": "<p>x y</p>\n<p>x y</p>",
+      "saved_source_matches": true
+    }
+  }
+}
