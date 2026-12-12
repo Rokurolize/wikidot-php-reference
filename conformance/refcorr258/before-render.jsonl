@@ -1,0 +1,18 @@
+{"id": "rc258-01", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>]]</p>"}
+{"id": "rc258-02", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>] tail]</p>"}
+{"id": "rc258-03", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[ xiferp</span>]]</p>"}
+{"id": "rc258-04", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[ a</span>] b]</p>"}
+{"id": "rc258-05", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$a$[[</span>] <span class=\"math-inline\">$b$</span>]</p>"}
+{"id": "rc258-06", "output": "<p><a href=\"http://example.com\">http://example.com</a> and <span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>]]</p>"}
+{"id": "rc258-07", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|a#tsrif</span> and <span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>]]</p>"}
+{"id": "rc258-08", "output": "<p><span style=\"white-space: pre-wrap;\">raw</span> <span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>]]</p>"}
+{"id": "rc258-09", "output": "<p>p1</p>\n<p><span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>]]</p>"}
+{"id": "rc258-10", "output": "<p><strong>bold</strong> <span class=\"wiki-email\">moc.elpmaxe|resu#$x$[[</span>]]</p>"}
+{"id": "rc258-11", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$a$[[</span>]] and <span class=\"math-inline\">$b$</span></p>"}
+{"id": "rc258-12", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#$b + a$[[</span>]]</p>"}
+{"id": "rc258-13", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#x$[[</span>]</p>"}
+{"id": "rc258-14", "output": "<p><span class=\"math-inline\">$user@example.com$</span></p>"}
+{"id": "rc258-15", "output": "<p><span class=\"math-inline\">$[user@example.com label]$</span></p>"}
+{"id": "rc258-16", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�1�</span></p>"}
+{"id": "rc258-17", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#b[[</span>]]</p>"}
+{"id": "rc258-18", "output": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#moc.elpmaxe|resu</span> <span class=\"math-inline\">$x$</span> and <span class=\"wiki-email\">moc.elpmaxe|resu#lebal</span></p>"}

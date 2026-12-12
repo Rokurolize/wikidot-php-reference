@@ -1,0 +1,20 @@
+{
+  "rc258-01": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+  "rc258-02": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#liat �3�</span></p>",
+  "rc258-03": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3� xiferp</span></p>",
+  "rc258-04": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#b �3� a</span></p>",
+  "rc258-05": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�4� �3�</span></p>",
+  "rc258-06": "<p><a href=\"http://example.com\">http://example.com</a> and <span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+  "rc258-07": "<p><span class=\"wiki-email\">moc.elpmaxe|a#tsrif</span> and <span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+  "rc258-08": "<p><span style=\"white-space: pre-wrap;\">raw</span> <span class=\"wiki-email\">moc.elpmaxe|resu#�4�</span></p>",
+  "rc258-09": "<p>p1</p>\n<p><span class=\"wiki-email\">moc.elpmaxe|resu#�5�</span></p>",
+  "rc258-10": "<p><strong>bold</strong> <span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+  "rc258-11": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span> and <span class=\"math-inline\">$b$</span></p>",
+  "rc258-12": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+  "rc258-13": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#x$[[</span>]</p>",
+  "rc258-14": "<p><span class=\"math-inline\">$user@example.com$</span></p>",
+  "rc258-15": "<p><span class=\"math-inline\">$[user@example.com label]$</span></p>",
+  "rc258-16": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�1�</span></p>",
+  "rc258-17": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#b[[</span>]]</p>",
+  "rc258-18": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#moc.elpmaxe|resu</span> <span class=\"math-inline\">$x$</span> and <span class=\"wiki-email\">moc.elpmaxe|resu#lebal</span></p>"
+}
