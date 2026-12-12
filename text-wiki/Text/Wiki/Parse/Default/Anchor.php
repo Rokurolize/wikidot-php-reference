@@ -421,8 +421,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $lastSegScored = ($splitCount > 0) ? !empty($segScoredFlags[$splitCount]) : $scored;
                     if ($lastSegScored) {
                         $afterScored = substr($source, $nextPos);
-                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
-                        if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
+                        $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out) === 1);
+                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                        if (!$nextIsBlock && preg_match($nestedInBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         }
                     }
@@ -512,11 +513,15 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
                 $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
-                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|>+ )/i', $afterScored) === 1);
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
-                if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $afterScored, $nm)) {
+                // REFCORR184 (#413): outside `> ` blockquote lines (where Blockquote
+                // requires a trailing newline to match), also consume trailing \n{1,2}
+                // at EOF so a final `* item` / `# item` line inside scored `[[a_ ...]]`
+                // is not matched by List as a separate <ul>/<ol>.
+                if (!$nextIsBlock && preg_match($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                 } elseif ($nextIsBlock
                     && $inBqLine
