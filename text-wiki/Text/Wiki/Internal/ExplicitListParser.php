@@ -290,6 +290,76 @@ class Text_Wiki_Internal_ExplicitListParser
                         array_splice($stack, $foundIdx + 1);
                     }
                     if ($stack[$foundIdx]['is_upper']) {
+                        // REFCORR220 (#544): root-level scored uppercase [[UL_]]/[[OL_]] followed by
+                        // a blank line and another explicit list closes cleanly into a sibling list.
+                        $closeUpperAsSibling = ($foundIdx === 0
+                            && !empty($stack[$foundIdx]['scored'])
+                            && empty($stack[$foundIdx]['in_footnote'])
+                            && empty($stack[$foundIdx]['in_container'])
+                            && $pos < $srcLen
+                            && preg_match('/^\n[ \t]*\n\[\[(?:ul|ol)_?(?:\s[^\]]*)?\]\]/i', substr($source, $pos)) === 1);
+                        // REFCORR220 (#542): scored uppercase [[Ul_]]/[[Ol_]] inside [[table]][[cell]]
+                        // with a blank-line paragraph inside [[Li]] closes </ul> before that paragraph
+                        // and registers in explicitBlocks so inline cell lead wraps in <p>lead</p>.
+                        $closeUpperInCellBlank = ($foundIdx === 0
+                            && !empty($stack[$foundIdx]['scored'])
+                            && !empty($stack[$foundIdx]['in_container'])
+                            && $stack[$foundIdx]['has_li']
+                            && Text_Wiki_Internal_TokenStream::anyToken(
+                                substr($out, $stack[$foundIdx]['start_out']) . $chunk,
+                                $this->wiki->tokens,
+                                function ($tk) { return $tk[0] === 'Paragraph'; },
+                                $delim
+                            ));
+                        if ($closeUpperAsSibling || $closeUpperInCellBlank) {
+                            $opener = $stack[$foundIdx];
+                            array_splice($stack, $foundIdx);
+                            $out .= $chunk;
+                            $startTok = $this->addListTok('explicit_list_start', array(
+                                'list_type' => $opener['emit_type'], 'attrs' => $opener['attrs'],
+                            ));
+                            $endTok = $this->addListTok('explicit_list_end', array(
+                                'list_type' => $opener['emit_type'], 'trail' => "\n",
+                            ));
+                            $out = substr($out, 0, $opener['start_out']) . $startTok . substr($out, $opener['start_out']);
+                            if ($closeUpperInCellBlank) {
+                                $listBody = substr($out, $opener['start_out'] + strlen($startTok));
+                                $paraPos = false;
+                                if (preg_match('/' . $d . '(\d+)' . $d . '/', $listBody, $pmAll, PREG_OFFSET_CAPTURE)) {
+                                    // Find first Paragraph:start token inside the list body
+                                    if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $listBody, $allToks, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+                                        foreach ($allToks as $at) {
+                                            if ($this->isTok($at[1][0], 'Paragraph', 'start')) {
+                                                $paraPos = $at[0][1];
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                if ($paraPos !== false) {
+                                    $insAt = $opener['start_out'] + strlen($startTok) + $paraPos;
+                                    $out = substr($out, 0, $insAt) . $endTok . substr($out, $insAt);
+                                } else {
+                                    $out .= $endTok;
+                                }
+                            } else {
+                                $out .= $endTok;
+                            }
+                            $this->explicitBlocks[$startTok] = array(
+                                'end_tok' => $endTok,
+                                'end_key' => Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $delim),
+                                'scored' => true,
+                                'list_type' => $opener['emit_type'],
+                                'pipe_row_literal_tail' => false,
+                                'scored_li_had_blank' => !empty($opener['scored_li_had_blank']) || $closeUpperInCellBlank,
+                            );
+                            if ($closeUpperAsSibling) {
+                                while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
+                            } elseif ($pos < $srcLen && $source[$pos] === "\n") {
+                                $pos++;
+                            }
+                            continue;
+                        }
                         $stack[$foundIdx]['absorbed_close'] = true; $out .= $chunk;
                         if ($pos < $srcLen && $source[$pos] === "\n") {
                             if (empty($stack[$foundIdx]['scored'])) {
@@ -408,7 +478,17 @@ class Text_Wiki_Internal_ExplicitListParser
                 } else {
                     // [[/li]] — omit </li> (omit_close => true) for uniform Stage 2 libtidy repair.
                     $depth = count($stack);
-                    if ($depth > 0 && !$stack[$depth - 1]['in_li'] && !empty($stack[$depth - 1]['flatten_tail'])) { $stack[$depth - 1]['flatten_tail'] = false; $out .= $chunk; continue; } // REFCORR12: outer [[/li]] after flattened closer is consumed
+                    if ($depth > 0 && !$stack[$depth - 1]['in_li'] && !empty($stack[$depth - 1]['flatten_tail'])) {
+                        $stack[$depth - 1]['flatten_tail'] = false;
+                        // REFCORR220 (#547): drop whitespace-only newline between swallowed flattened
+                        // uppercase closer and outer [[/li]] inside a scored list so no spurious <br /> emits.
+                        if (!empty($stack[$depth - 1]['scored']) && trim($chunk) === '') {
+                            if ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
+                        } else {
+                            $out .= $chunk;
+                        }
+                        continue;
+                    } // REFCORR12: outer [[/li]] after flattened closer is consumed
                     $liFrameIdx = $depth - 1;
                     // REFCORR151 (#282) + REFCORR157 (#310) + REFCORR170 (#362): when a nested
                     // list is not currently inside a [[li]] (e.g. literal [[li_]]), [[/li]]
@@ -512,7 +592,12 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->isTok($cdm[2], 'Div', 'end')) {
                         $chunk = substr($chunk, 0, -1) . $this->wiki->addToken('Newline', array());
                     }
-                    $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivClose && !($liFrameIdx < $depth - 1 && !empty($stack[$depth - 1]['in_container']));
+                    // REFCORR220 (#543): when [[/li]] crosses an enclosing [[/table]], emit a real
+                    // </li> so Stage 2 libtidy reproduces the live <ul><li style="list-style: none">
+                    // repair for crossed [[ol]] while keeping crossed [[ul]] unchanged.
+                    $crossedTableClose = !empty($stack[$liFrameIdx]['in_container'])
+                        && stripos($chunk, '[[/table]]') !== false;
+                    $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivClose && !$crossedTableClose && !($liFrameIdx < $depth - 1 && !empty($stack[$depth - 1]['in_container']));
                     $liEndOpts = array('omit_close' => $omitClose);
                     $nextPosAfterNl = $pos;
                     if ($nextPosAfterNl < $srcLen && $source[$nextPosAfterNl] === "\n") {
@@ -603,7 +688,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 : $stack[$i]['raw'];
             $out = substr($out, 0, $stack[$i]['start_out']) . $st . substr($out, $stack[$i]['start_out']);
         }
-        $eofUpper = false; foreach ($stack as $stDead) { if ($stDead['is_upper'] && !empty($stDead['absorbed_close']) && $stDead['has_li']) { $eofUpper = true; break; } }
+        $eofUpper = false; foreach ($stack as $stDead) { if ($stDead['is_upper'] && empty($stDead['scored']) && !empty($stDead['absorbed_close']) && $stDead['has_li']) { $eofUpper = true; break; } }
         if ($eofUpper && trim(substr($source, $pos)) === '' && !(preg_match('/' . $d . '(\d+)' . $d . '$/', $out, $em4) && $this->isTok($em4[1], 'Newline', ''))) { $out .= $this->wiki->addToken('Newline', array()); } // s129 unclosed uppercase EOF trailing break
         $out = $this->stripNativeListStartNewline($out . substr($source, $pos), $d);
         $this->wiki->source = $this->finalizeExplicitListBoundaries($out);
@@ -1202,8 +1287,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     $source = substr($source, 0, $afterEnd) . substr($rest, 1);
                 } elseif (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                    // REFCORR220 (#546): allow Strikethrough to cross the post-<br />
+                    // formatting newline between an unscored list and a following explicit list.
                     $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
-                        . $this->addListTok('explicit_raw_nl') . substr($rest, strlen($rm[1]));
+                        . $this->addListTok('explicit_raw_nl', array('allow_strike' => true)) . substr($rest, strlen($rm[1]));
                 } else {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                     $source = substr($source, 0, $afterEnd) . substr($rest, strlen($rm[1]));
