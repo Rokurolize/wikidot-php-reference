@@ -1,0 +1,122 @@
+{
+  "provenance": {
+    "round": "REFCORR187",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A (new variations/controls w72-s2-419-v1..v7, w72-s2-419-c1..c3 via AMC list/ListPagesModule %%content%% + saved-source verification, plus Wave 71 Slot 3 witnesses w71-s3-min-1..2)",
+    "saved_source_matches": true,
+    "issues": [
+      "#419"
+    ]
+  },
+  "cases": {
+    "i419-min-01-bq-end-between-li": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s3-min-1",
+      "source": "> [[ul]]\n> [[li]] item 1 [[/li]]\n[[li]] outside bq [[/li]]\n[[/ul]]",
+      "source_sha256": "eaa49579a195e4593444949ce2c8849bb1bee46e04c4ade0b7e501629fa236c9",
+      "live_html": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>\n<br />",
+      "live_html_sha256": "8ca0cfc59fcf446b85176b6accb77c5aa36f8069ec6dc0023620b83febff1f53"
+    },
+    "i419-min-02-bq-start-between-li": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w71-s3-min-2",
+      "source": "[[ol]]\n[[li]] before bq [[/li]]\n> [[li]] inside bq [[/li]]\n> [[/ol]]",
+      "source_sha256": "1bd00f35b7e6af7f32d72525091c7bce315ba41237b6153130b0f3ef0917cc93",
+      "live_html": "<ol>\n<li>before bq\n<blockquote>\n<ul>\n<li>inside bq</li>\n</ul>\n</blockquote>\n</li>\n</ol>\n<br />",
+      "live_html_sha256": "52e2192a7221811d279dc749000e3f3942c99ab9d815ef871969476e48742f9c"
+    },
+    "i419-var-01-ol-bq-end": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v1",
+      "source": "> [[ol]]\n> [[li]] item 1 [[/li]]\n[[li]] outside bq [[/li]]\n[[/ol]]",
+      "source_sha256": "b1bc5ce6a385e70687d5d0fadd9d9d45e3fed19c792ccba87edddaf93a1dbef4",
+      "live_html": "<blockquote>\n<ol>\n<li>item 1</li>\n</ol>\n</blockquote>\n<ul>\n<li>outside bq</li>\n<li style=\"list-style: none\"><br />",
+      "live_html_sha256": "02e4d4c05e45967dc5cbd30e46fd2ab796e0b3eeed102a3f5f17b1fe85df3b14"
+    },
+    "i419-var-02-ul-bq-start": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v2",
+      "source": "[[ul]]\n[[li]] before bq [[/li]]\n> [[li]] inside bq [[/li]]\n> [[/ul]]",
+      "source_sha256": "e0bad49622939161439afc00ed67afa1f82c9836db1585ff84ad92697d70bfee",
+      "live_html": "<ul>\n<li>before bq\n<blockquote>\n<ul>\n<li>inside bq</li>\n</ul>\n<br /></blockquote>",
+      "live_html_sha256": "f81f708e77a9216026c70a273e97aa9782995d5129f3a759b442e385cf67b791"
+    },
+    "i419-var-03-nested-bq-step-down": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v3",
+      "source": ">> [[ul]]\n>> [[li]] deep [[/li]]\n> [[li]] shallow [[/li]]\n> [[/ul]]",
+      "source_sha256": "c61c7a2bbdc08f5eaa99d0f98666a4c30130bd332e6f5afb68dbc0cfd3870791",
+      "live_html": "<blockquote>\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n</blockquote>\n<ul>\n<li>shallow</li>\n</ul>\n<br /></blockquote>",
+      "live_html_sha256": "a7b325990a7d9a1c4193634b4e5ae9c8c7b9c0f7d1b560a259934f017da1fd9c"
+    },
+    "i419-var-04-nested-bq-step-up": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v4",
+      "source": "> [[ul]]\n> [[li]] shallow [[/li]]\n>> [[li]] deep [[/li]]\n>> [[/ul]]",
+      "source_sha256": "515da8ab528a9b6efa1105d2555743a8a999e155b425d1bb4349d676799c6314",
+      "live_html": "<blockquote>\n<ul>\n<li>shallow\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n<br /></blockquote>\n</li>\n</ul>\n</blockquote>",
+      "live_html_sha256": "8899388beb866052154ef833ee0dfe7ca5dbb3ccc3d4dcaef3aaf1e347c6e519"
+    },
+    "i419-var-05-double-bq-exit": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v5",
+      "source": ">> [[ul]]\n>> [[li]] deep [[/li]]\n[[li]] outside [[/li]]\n[[/ul]]",
+      "source_sha256": "565fa76a124c570a94ada9fe5ee801fc3942e15177bdd80d9181897b38e79262",
+      "live_html": "<blockquote>\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n</blockquote>\n</blockquote>\n<ul>\n<li>outside</li>\n</ul>\n<br />",
+      "live_html_sha256": "23ff2d6c1105eaaa8dcd8fac923ba63ab8adceffd4046ba569892933d3cf791c"
+    },
+    "ctrl-i419-bq-end-blank-line": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v6",
+      "source": "> [[ul]]\n> [[li]] item 1 [[/li]]\n\n[[li]] outside bq [[/li]]\n[[/ul]]",
+      "source_sha256": "fb11f7d916fc9a95fafecbebe4b205af41687c290a38fbcaa3917e8cf7735836",
+      "live_html": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>\n<br />",
+      "live_html_sha256": "8ca0cfc59fcf446b85176b6accb77c5aa36f8069ec6dc0023620b83febff1f53"
+    },
+    "i419-var-06-bq-start-blank-line": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-v7",
+      "source": "[[ol]]\n[[li]] before bq [[/li]]\n\n> [[li]] inside bq [[/li]]\n> [[/ol]]",
+      "source_sha256": "f1b536c5ff5e6096fd11b2f1816028d953807e0c1717e98f38dfbefc31230a90",
+      "live_html": "<ol>\n<li>before bq\n<blockquote>\n<ul>\n<li>inside bq</li>\n</ul>\n</blockquote>\n</li>\n</ol>\n<br />",
+      "live_html_sha256": "52e2192a7221811d279dc749000e3f3942c99ab9d815ef871969476e48742f9c"
+    },
+    "ctrl-i419-scored-ul-bq-end": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-c1",
+      "source": "> [[ul_]]\n> [[li]] item 1 [[/li]]\n[[li]] outside bq [[/li]]\n[[/ul]]",
+      "source_sha256": "bd838760a512ecd0cceac60d9b2a638c59cf733de9b26ee198b0677deb651311",
+      "live_html": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>",
+      "live_html_sha256": "e7799b9d19906d0f0235b9cff626618b6624530082b0dde3cbcb57193298cd9e"
+    },
+    "ctrl-i419-loose-text-after-bq-end": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-c2",
+      "source": "> [[ul]]\n> [[li]] item 1 [[/li]]\nloose text\n[[li]] outside bq [[/li]]\n[[/ul]]",
+      "source_sha256": "01c914e5bf0b2700e4c96e938de90a21edabf139f347a38b78ef9bec0c6ae49f",
+      "live_html": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\nloose text\n<ul>\n<li>outside bq</li>\n</ul>\n<br />",
+      "live_html_sha256": "3a4d5be1d25dcb633296b0f671cee6633f2065195204ad629de3070d8a975034"
+    },
+    "ctrl-i419-ul-inside-bq-no-cross": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#419",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w72-s2-419-c3",
+      "source": "> [[ul]]\n> [[li]] item 1 [[/li]]\n> [[li]] item 2 [[/li]]\n> [[/ul]]",
+      "source_sha256": "c0eeff3114bd6aa44a588c5b3df87208999225ca5ace75ad15754a19eb3267d9",
+      "live_html": "<blockquote>\n<ul>\n<li>item 1</li>\n<li>item 2</li>\n</ul>\n<br /></blockquote>",
+      "live_html_sha256": "bd6033329d0a4654db575d78cbc36104c6d2b0584bd19b96c66f7d554275d20b"
+    }
+  }
+}

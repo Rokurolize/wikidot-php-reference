@@ -1,0 +1,14 @@
+{
+  "i419-min-01-bq-end-between-li": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>\n<br />",
+  "i419-min-02-bq-start-between-li": "<ol>\n<li>before bq\n<blockquote>\n<ul>\n<li>inside bq</li>\n</ul>\n</blockquote>\n</li>\n</ol>\n<br />",
+  "i419-var-01-ol-bq-end": "<blockquote>\n<ol>\n<li>item 1</li>\n</ol>\n</blockquote>\n<ul>\n<li>outside bq</li>\n<li style=\"list-style: none\"><br />",
+  "i419-var-02-ul-bq-start": "<ul>\n<li>before bq\n<blockquote>\n<ul>\n<li>inside bq</li>\n</ul>\n<br /></blockquote>",
+  "i419-var-03-nested-bq-step-down": "<blockquote>\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n</blockquote>\n<ul>\n<li>shallow</li>\n</ul>\n<br /></blockquote>",
+  "i419-var-04-nested-bq-step-up": "<blockquote>\n<ul>\n<li>shallow\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n<br /></blockquote>\n</li>\n</ul>\n</blockquote>",
+  "i419-var-05-double-bq-exit": "<blockquote>\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n</blockquote>\n</blockquote>\n<ul>\n<li>outside</li>\n</ul>\n<br />",
+  "ctrl-i419-bq-end-blank-line": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>\n<br />",
+  "i419-var-06-bq-start-blank-line": "<ol>\n<li>before bq\n<blockquote>\n<ul>\n<li>inside bq</li>\n</ul>\n</blockquote>\n</li>\n</ol>\n<br />",
+  "ctrl-i419-scored-ul-bq-end": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>",
+  "ctrl-i419-loose-text-after-bq-end": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\nloose text\n<ul>\n<li>outside bq</li>\n</ul>\n<br />",
+  "ctrl-i419-ul-inside-bq-no-cross": "<blockquote>\n<ul>\n<li>item 1</li>\n<li>item 2</li>\n</ul>\n<br /></blockquote>"
+}
