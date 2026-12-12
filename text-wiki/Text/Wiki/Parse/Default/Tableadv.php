@@ -60,16 +60,37 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $closerLen = strlen('[[/table]]');
             $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
             $closer = substr($matches[0], -$closerLen);
-            $trimmedBody = ltrim($body, " \t\n");
+            // REFCORR202 (#470): consume all consecutive leading plain
+            // [[table]] openers separated by horizontal spaces or at most one
+            // newline so 3+ openers stay in one leading paragraph and the last
+            // opener parses the inner table.
+            $prefix = $opener;
+            $rest = $body;
+            $lastSeam = '';
+            while (preg_match('/^([ \t]*(?:\n[ \t]*)*)(\[\[table\]\])/i', $rest, $dm)) {
+                $nextRest = substr($rest, strlen($dm[0]));
+                if (preg_match('/^[ \t]*(?:\n[ \t]*)*\[\[table\]\]/i', $nextRest)) {
+                    $prefix .= $dm[1] . $dm[2];
+                    $rest = $nextRest;
+                } else {
+                    $lastSeam = $dm[1];
+                    $rest = substr($rest, strlen($dm[1]));
+                    break;
+                }
+            }
+            $trimmedBody = $rest;
             $inner = $this->_scanTableadv($trimmedBody);
-            if ($trimmedBody !== $body && $inner !== $trimmedBody) {
+            if ($inner === $trimmedBody) {
+                return $matches[0];
+            }
+            if ($lastSeam !== '') {
                 // REFCORR199 (#461): only separate $closer with "\n\n" when
                 // $inner ends directly at the inner table token (no trailing
                 // content or newline before the outer [[/table]]).
                 $closerSep = (substr($inner, -1) === $this->wiki->delim) ? "\n\n" : '';
-                return $opener . "\n\n" . $inner . $closerSep . $closer;
+                return $prefix . "\n\n" . $inner . $closerSep . $closer;
             }
-            return $opener . $inner . $closer;
+            return $prefix . $inner . $closer;
         }
         // REFCORR27 C1: comments are invisible to the advanced-table grammar.
         $body = Text_Wiki_Internal_TableadvHelper::stripCommentTokens($body, $this->wiki);
@@ -340,13 +361,14 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $rowsOut .= $gap;
                     $hasInterRowContent = true;
                 }
-            } elseif (preg_match('~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+\[\[/row\]\]\s*)+\z~i', $gap) === 1) {
-                // REFCORR199 (#460): when an unclosed nested [[table]] (or
-                // nested [[row]]/[[cell]]) inside a cell lets the non-greedy
-                // row/cell regexes close on the inner [[/cell]][[/row]], the
-                // outer [[/cell]]/[[/hcell]] and [[/row]] remain in $gap. Live
-                // still accepts the table and lets Stage 2 Tidy foster-parent
-                // those trailing closers before <table>.
+            } elseif (Text_Wiki_Internal_TableadvHelper::isTrailingContainerAndCellRowClosers($gap, $this->wiki)) {
+                // REFCORR199 (#460) + REFCORR202 (#471): when an unclosed nested
+                // [[table]] (or nested [[row]]/[[cell]]) inside a cell (optionally
+                // wrapped in [[div]]/[[div_]]/[[span_]]/[[a_]]) lets the non-greedy
+                // row/cell regexes close on the inner [[/cell]][[/row]], the outer
+                // container closer and [[/cell]]/[[/hcell]] + [[/row]] remain in
+                // $gap. Live still accepts the table and lets Stage 2 Tidy
+                // foster-parent those trailing closers before <table>.
                 $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
                 if (trim($gap) !== '') {
                     $rowsOut .= $gap;

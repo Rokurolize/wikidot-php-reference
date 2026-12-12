@@ -1,0 +1,8 @@
+# CORRECTION-REFCORR202: Wave 82 Slot 1 live-parity fixes (#470, #471)
+
+REFCORR202 resolves two live-verified `Tableadv::process()` divergences filed from Wave 81 Slot 1 differential fuzzing (`seed=8101`) against `sandbox-for-codex.wikidot.com` (`Rokurolize/wikidot-php-reference#470` witness `w81-s1-min-1` and `Rokurolize/wikidot-php-reference#471` witness `w81-s1-min-2`), backed by 15 live-verified saved-page captures (`w82-s1-01` through `w82-s1-13`, `w82-s1-15`, `w82-s1-16` via Account A authenticated AMC `list/ListPagesModule` `%%content%%` + saved-source verification) and an offline self-contained verifier.
+
+## Summary of fixes
+
+- `#470` (`text-wiki/Text/Wiki/Parse/Default/Tableadv.php`): Extend the duplicate plain `[[table]]` opener branch in `process()` to consume all consecutive leading plain `[[table]]` openers (retaining the entry guard of horizontal whitespace or at most one newline so two-newline seams remain untouched), keeping all earlier openers in one leading `<p>` while letting the final opener parse the inner table (`w82-s1-01` through `w82-s1-06`, with controls `w82-s1-05`, `w82-s1-07`, `w82-s1-15`).
+- `#471` (`text-wiki/Text/Wiki/Parse/Default/Tableadv.php`, `text-wiki/Text/Wiki/Internal/TableadvHelper.php`): Add `TableadvHelper::isTrailingContainerAndCellRowClosers()` so trailing table gaps containing `Div`/`Span`/`Anchor` end tokens alongside `[[/cell]]`/`[[/hcell]]` + `[[/row]]` closer runs are preserved in the table token stream for Stage 2 Tidy foster-parenting instead of rejecting the outer and middle tables (`w82-s1-08` through `w82-s1-12`, with controls `w82-s1-13`, `w82-s1-16`).

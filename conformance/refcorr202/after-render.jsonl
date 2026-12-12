@@ -1,0 +1,15 @@
+{"id": "i470-triple-opener-witness", "output": "<p>[[table]]<br />\n[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]]<br />\n[[/table]]</p>"}
+{"id": "i470-var-triple-with-trailing-text", "output": "<p>[[table]]<br />\n[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b<br />\n[[/table]]<br />\nc<br />\n[[/table]]</p>"}
+{"id": "i470-var-quadruple-openers", "output": "<p>[[table]]<br />\n[[table]]<br />\n[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]]<br />\n[[/table]]<br />\n[[/table]]</p>"}
+{"id": "i470-var-spaced-triple-openers", "output": "<p>[[table]] [[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]][[/table]]</p>"}
+{"id": "i470-var-blank-line-in-triple", "output": "<p>[[table]]<br />\n[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]]<br />\n[[/table]]</p>"}
+{"id": "i470-ctrl-adjacent-triple-openers", "output": "<p>[[table]][[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]][[/table]]</p>"}
+{"id": "i470-ctrl-double-opener-trailing", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b<br />\n[[/table]]</p>"}
+{"id": "i470-ctrl-attributed-outer-triple", "output": "<table class=\"x\">\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]]<br />\n[[/table]]</p>"}
+{"id": "i471-unclosed-middle-div-witness", "output": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div>\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]][[cell]]a</td>\n</tr>\n</table>\n</div>\n</td>\n</tr>\n</table>"}
+{"id": "i471-var-unscored-div", "output": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div>\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]][[cell]]a</td>\n</tr>\n</table>\n</div>\n</td>\n</tr>\n</table>"}
+{"id": "i471-var-span-around-unclosed", "output": "[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]][[cell]]a</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>"}
+{"id": "i471-var-two-level-div-unclosed", "output": "<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div>[[table]]<br />\n[[row]]<br />\n[[cell]]a</div>\n</td>\n</tr>\n</table>"}
+{"id": "i471-var-hcell-div-unclosed", "output": "<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>\n<div>\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]][[cell]]a</td>\n</tr>\n</table>\n</div>\n</td>\n</tr>\n</table>"}
+{"id": "i471-ctrl-closed-middle-div", "output": "<table>\n<tr>\n<td>\n<div>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n</div>\n</td>\n</tr>\n</table>"}
+{"id": "i471-ctrl-div-trailing-row-only", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]</p>\n<div>a<br />\n[[/cell]]<br />\n[[/row]]</div>\n<br />\n[[/row]]<br />\n[[/table]]"}
