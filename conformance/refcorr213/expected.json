@@ -1,0 +1,14 @@
+{
+  "505-witness": "<div class=\"c\">line</div>",
+  "505-var-multi-comment": "<div class=\"c\">line</div>",
+  "505-ctrl-blank-around": "<div class=\"c\">line</div>",
+  "505-var-no-attrs": "<div>line</div>",
+  "505-ctrl-unscored": "<div class=\"c\">\n<p><br />\nline</p>\n</div>",
+  "505-ctrl-mid-body": "<div class=\"c\">line1<br />\n<br />\nline2</div>",
+  "505-ctrl-unindented": "<div class=\"c\">line</div>",
+  "507-witness": "<div class=\"shell\">[[tabview]]<br />\n[[tab Crossed]]\n<div class=\"in\">\n<p>[[/tabview]]</p>\n</div>",
+  "507-var-unscored-outer": "<div class=\"shell\">\n<div class=\"in\">\n<p>tail</p>\n</div>",
+  "507-var-anchor-collapse": "<div class=\"shell\">\n<div class=\"in\">\n<p>tail</p>\n</div>",
+  "507-ctrl-enough-closers": "<div class=\"shell\">\n<div class=\"in\">\n<p>body</p>\n</div>\n</div>",
+  "507-ctrl-end-tail": "<div class=\"shell\">[[div class=&quot;in&quot;]]<span class=\"in2\">mix</span></div>\ntail<br />\n[[/div]]"
+}

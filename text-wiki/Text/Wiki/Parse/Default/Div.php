@@ -219,6 +219,16 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
 
         if ($score !== '') {
             $body = ltrim($content, "\r\n");
+            // REFCORR213 (#505): strip leading empty-rendering Comment tokens
+            // (indented standalone [!-- ... --] lines) and their trailing
+            // newlines at the start of scored [[div_]] so Newline does not
+            // emit a spurious leading <br />.
+            $commentDelimQ = preg_quote($this->wiki->delim, '/');
+            while (preg_match('/\A' . $commentDelimQ . '(\d+)' . $commentDelimQ . '[\r\n]*/', $body, $cm)
+                && isset($this->wiki->tokens[(int)$cm[1]])
+                && $this->wiki->tokens[(int)$cm[1]][0] === 'Comment') {
+                $body = substr($body, strlen($cm[0]));
+            }
             if (preg_match('/[\r\n]+$/', $body)) {
                 // #2625: a scored [[div_]] inline inside a `||` simple table row
                 // must not retain a trailing newline before the Div end token, or
@@ -314,7 +324,8 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // (`>= $openDepth + 1`); otherwise reject it so the enclosing
                 // `[[div]]` pairs with the swallowed `[[/div]]`.
                 $matchedOp = (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos) === 1);
-                $swallowsClose = ($matchedOp && isset($om[2]) && preg_match('/\]\].*\[\[\/div$/is', $om[2]) === 1);
+                // REFCORR213 (#507): also detect [[/div]] swallowed mid-tail before a later `]]`.
+                $swallowsClose = ($matchedOp && isset($om[2]) && preg_match('/\]\].*\[\[\/div(?:\]\]|$)/is', $om[2]) === 1);
                 $acceptOp = $matchedOp;
                 if ($swallowsClose) {
                     $evEndCheck = $opPos + strlen($om[0]);
