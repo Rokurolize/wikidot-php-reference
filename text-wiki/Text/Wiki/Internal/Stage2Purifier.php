@@ -204,7 +204,27 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
     public static function redistributeAnchorAcrossOpaqueConstructs($html)
     {
-        $html = preg_replace('/(<a\b[^>]*>)(\s+)(<div class="code">)/', '$3$1$2', $html);
+        // REFCORR61 / REFCORR191 (#426): Only move a reopened anchor inside
+        // <div class="code"> when Stage 1 already split an unscored [[a]]
+        // across a preceding </p>; a fresh anchor (e.g. scored [[a_]]) stays
+        // before <div class="code"> as libtidy closes it natively on live.
+        if (strpos($html, '<div class="code">') !== false && strpos($html, '</a></p>') !== false) {
+            if (preg_match_all('/(<\/a><\/p>\s*(?:<p>)?)(<a\b[^>]*>)(\s+)(<div class="code">)/', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+                for ($i = count($matches) - 1; $i >= 0; $i--) {
+                    $m = $matches[$i];
+                    $closePos = $m[0][1];
+                    $atag = $m[2][0];
+                    $prefix = substr($html, 0, $closePos);
+                    $pOpen = strrpos($prefix, '<p>');
+                    $lastAOpen = strrpos($prefix, '<a');
+                    if ($pOpen !== false && $lastAOpen !== false && $lastAOpen > $pOpen
+                        && substr($prefix, $lastAOpen, strlen($atag)) === $atag) {
+                        $replacement = $m[1][0] . $m[4][0] . $atag . $m[3][0];
+                        $html = substr_replace($html, $replacement, $closePos, strlen($m[0][0]));
+                    }
+                }
+            }
+        }
         $html = preg_replace_callback('/(?<atag><a\b[^>]*>)<div class="error-block">(?<first>\[\[module <em>.*?)<\/div><\/a>(?<middle>(?:\s*(?P=atag)<div class="error-block">\[\[module <em>.*?<\/div><\/a>)+)\s*<p>(?P=atag)(?<trail>.*?)<\/a><\/p>/s',
             function ($m) {
                 $atag = $m['atag'];
