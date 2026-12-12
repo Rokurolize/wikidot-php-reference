@@ -1,0 +1,109 @@
+{
+  "provenance": {
+    "round": "REFCORR237",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "slug_prefix": "w100-s2-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + PageEditModule source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "w100-s2-01": {
+      "slug": "w100-s2-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-01",
+      "source": "[[span]]\n[[=]]\n[[<]]\nB\n[[/<]]\nC\n[[/=]]\n[[/span]]",
+      "source_sha256": "e4d531c9928be2bf8d70d86fd5188f1eaa6a94a433fb5b42e3495539769702fa",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>B</span></p>\n</div>\n<span><br />\nC<br />\n<br /></span></div>\n<span><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-02": {
+      "slug": "w100-s2-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-02",
+      "source": "[[size 120%]]\n[[=]]\n[[<]]\nB\n[[/<]]\nC\n[[/=]]\n[[/size]]",
+      "source_sha256": "8c245d94ab65e9931834823a829190b0b3ef103c70659322c4503377633cb414",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<div style=\"text-align: left;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">B</span></p>\n</div>\n<span style=\"font-size:120%;\"><br />\nC<br />\n<br /></span></div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-03": {
+      "slug": "w100-s2-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-03",
+      "source": "[[span class=\"outer\" style=\"color:navy\"]]\n[[=]]\nCenter top\n[[<]]\nLeft mid\n[[>]]\nRight inner\n[[/>]]\n[[/<]]\nCenter bottom\n[[/=]]\n[[/span]]",
+      "source_sha256": "11c9b4ef30b7d93e00a79b22bf7bcd7240bae6c2265ae0281da6e711f3d8974b",
+      "live_html": "<p><span class=\"outer\" style=\"color:navy\"><br /></span></p>\n<div style=\"text-align: center;\"><span class=\"outer\" style=\"color:navy\"><br />\n<br /></span>\n<p><span class=\"outer\" style=\"color:navy\">Center top<br /></span></p>\n<div style=\"text-align: left;\"><span class=\"outer\" style=\"color:navy\"><br />\n<br /></span>\n<p><span class=\"outer\" style=\"color:navy\">Left mid<br /></span></p>\n<div style=\"text-align: right;\"><span class=\"outer\" style=\"color:navy\"><br />\n<br /></span>\n<p><span class=\"outer\" style=\"color:navy\">Right inner</span></p>\n</div>\n</div>\n<span class=\"outer\" style=\"color:navy\"><br />\nCenter bottom<br />\n<br /></span></div>\n<span class=\"outer\" style=\"color:navy\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-04": {
+      "slug": "w100-s2-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-04",
+      "source": "[[span id=\"s1\" class=\"c1\"]]\n[[>]]\n[[==]]\nInner justify\n[[/==]]\nTail right\n[[/>]]\n[[/span]]",
+      "source_sha256": "56c0a925832587a80cd6b5f2c9409723dd86694a886faa271dc5fe214ed4b8e1",
+      "live_html": "<p><span id=\"u-s1\" class=\"c1\"><br /></span></p>\n<div style=\"text-align: right;\"><span id=\"u-s1\" class=\"c1\"><br />\n<br /></span>\n<p><span id=\"u-s1\" class=\"c1\"></span></p>\n<div style=\"text-align: justify;\"><span id=\"u-s1\" class=\"c1\"><br />\n<br /></span>\n<p><span id=\"u-s1\" class=\"c1\">Inner justify</span></p>\n<p><span id=\"u-s1\" class=\"c1\"></span></p>\n</div>\n<span id=\"u-s1\" class=\"c1\"><br />\nTail right<br />\n<br /></span>\n<p><span id=\"u-s1\" class=\"c1\"></span></p>\n</div>\n<span id=\"u-s1\" class=\"c1\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-05": {
+      "slug": "w100-s2-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-05",
+      "source": "[[size 1.5em]]\n[[<]]\n[[=]]\nInner center\n[[/=]]\nAfter center\n[[/<]]\n[[/size]]",
+      "source_sha256": "3806c80ac499321db5efaa6b830674250181c003142e3efba0a76ce617e1faf9",
+      "live_html": "<p><span style=\"font-size:1.5em;\"><br /></span></p>\n<div style=\"text-align: left;\"><span style=\"font-size:1.5em;\"><br />\n<br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:1.5em;\"><br />\n<br /></span>\n<p><span style=\"font-size:1.5em;\">Inner center</span></p>\n</div>\n<span style=\"font-size:1.5em;\"><br />\nAfter center<br />\n<br /></span></div>\n<span style=\"font-size:1.5em;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-06": {
+      "slug": "w100-s2-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-06",
+      "source": "[[span]]\n[[=]]\n[[=]]\nInner center\n[[/=]]\nAfter inner center\n[[/=]]\n[[/span]]",
+      "source_sha256": "9d7707b38997df8a562acd6d9613023afe56de682e4cb9a564ed6288753a42c2",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>Inner center</span></p>\n</div>\n<span><br />\nAfter inner center<br />\n<br /></span></div>\n<span><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-07": {
+      "slug": "w100-s2-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-07",
+      "source": "[[span]]\n[[==]]\n[[>]]\nRight\n[[/>]]\nTail 1\nTail 2\n[[/==]]\n[[/span]]",
+      "source_sha256": "1777ee834b3d42368c945a46c26d005f945e5edd8e6453716b0152b2558be4e9",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: justify;\"><span><br />\n<br /></span>\n<div style=\"text-align: right;\"><span><br />\n<br /></span>\n<p><span>Right</span></p>\n</div>\n<span><br />\nTail 1<br />\nTail 2<br />\n<br /></span></div>\n<span><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-08": {
+      "slug": "w100-s2-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-08",
+      "source": "[[size 90%]]\n[[<]]\n[[>]]\n[[==]]\nDeep\n[[/==]]\nMid tail\n[[/>]]\nOuter tail\n[[/<]]\n[[/size]]",
+      "source_sha256": "a6c6c32e05b10a69ce889426e51b748d3095a01c563fa6389252a2d400b06648",
+      "live_html": "<p><span style=\"font-size:90%;\"><br /></span></p>\n<div style=\"text-align: left;\"><span style=\"font-size:90%;\"><br />\n<br /></span>\n<div style=\"text-align: right;\"><span style=\"font-size:90%;\"><br />\n<br /></span>\n<div style=\"text-align: justify;\"><span style=\"font-size:90%;\"><br />\n<br /></span>\n<p><span style=\"font-size:90%;\">Deep</span></p>\n</div>\n<span style=\"font-size:90%;\"><br />\nMid tail<br />\n<br /></span></div>\n<span style=\"font-size:90%;\"><br />\nOuter tail<br />\n<br /></span></div>\n<span style=\"font-size:90%;\"><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-09": {
+      "slug": "w100-s2-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-09",
+      "source": "[[=]]\n[[<]]\nB\n[[/<]]\nC\n[[/=]]",
+      "source_sha256": "fbe93fbfa18f2f10521ba8da54e0be60a445ea72d54a04f8a1baf516890019ff",
+      "live_html": "<div style=\"text-align: center;\">\n<div style=\"text-align: left;\">\n<p>B</p>\n</div>\n<br />\nC</div>",
+      "saved_source_matches": true
+    },
+    "w100-s2-10": {
+      "slug": "w100-s2-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-10",
+      "source": "[[span]]\n[[=]]\nB\n[[/=]]\n[[/span]]",
+      "source_sha256": "aedbfca35236b1c59373fe1109e7d06a633737561132b73515158030821bd423",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>B</span></p>\n</div>\n<span><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-11": {
+      "slug": "w100-s2-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-11",
+      "source": "[[span]]\n[[=]]\nA\n[[/=]]\n[[<]]\nB\n[[/<]]\n[[/span]]",
+      "source_sha256": "bd968406482e93630432f10c16bdd829975455414b0af80956c4bd6bb77f9156",
+      "live_html": "<p><span><br /></span></p>\n<div style=\"text-align: center;\"><span><br />\n<br /></span>\n<p><span>A</span></p>\n</div>\n<span><br /></span>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>B</span></p>\n</div>\n<span><br /></span>",
+      "saved_source_matches": true
+    },
+    "w100-s2-12": {
+      "slug": "w100-s2-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w100-s2-12",
+      "source": "[[span_]]\n[[=]]\n[[<]]\nB\n[[/<]]\nC\n[[/=]]\n[[/span]]",
+      "source_sha256": "cf4f375f697fc923c94eb2250750cb3be2e9a0ccc767dd36bba9d87c7161f51f",
+      "live_html": "<p><span>[[=]]<br /></span></p>\n<div style=\"text-align: left;\"><span><br />\n<br /></span>\n<p><span>B</span></p>\n</div>\n<span><br />\nC<br />\n[[/=]]</span>",
+      "saved_source_matches": true
+    }
+  }
+}
