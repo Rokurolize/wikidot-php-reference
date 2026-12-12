@@ -56,7 +56,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      *
      */
     
-    function process($matches, $inSize = false) {
+    function process($matches, $inSize = false, $endMode = 'none') {
         $align = $matches[1];
         $content = $matches[2];
         
@@ -108,7 +108,24 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         $leadAtom = $inSize
             ? $this->wiki->addToken('Size', array('type' => 'empty'))
             : '';
-        return $leadAtom . $start . "\n\n" . $content . "\n\n" . $end;
+        // REFCORR232 (#599): when Divalign:end inside an open [[size]]/[[span]]
+        // sits in a standalone paragraph run (followed by blank line \n\n) or
+        // immediately precedes a consecutive alignment block (single \n),
+        // Stage 1 HTML wraps the run starting at </div> in <p>...</p> so Stage 2
+        // Tidy places <p><span id="u-..."></span></p> inside the closing <div>.
+        // When the following block is a segmented center [[=]] (where Newline's
+        // _insertDivalignSegmentBreaks() already supplies the two <br />s),
+        // emit an empty <p></p> before Divalign:end so Paragraph does not also
+        // wrap the following Divalign:start in an orphan </p>.
+        $endAtom = '';
+        if ($endMode === 'size_atom') {
+            $endAtom = $this->wiki->addToken('Size', array('type' => 'empty'));
+        } elseif ($endMode === 'empty_p') {
+            $endAtom = $this->wiki->addToken('Span', array('type' => 'start', 'args' => array()))
+                . $this->wiki->addToken('Span', array('type' => 'end'))
+                . "\n\n";
+        }
+        return $leadAtom . $start . "\n\n" . $content . "\n\n" . $endAtom . $end;
     
     }
 
@@ -250,24 +267,20 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                 continue;
             }
             $inSize = $this->_needsSizeLeadAtom($src, $cand, $m[1][1]);
+            $inInlineScope = $inSize || $this->_needsSizeLeadAtom($src, $cand, '>');
             $out .= substr($src, $last, $cand - $last);
-            // REFCORR230 (#588): when an alignment block immediately follows
-            // a previous Divalign:end on the next line (single \n) inside an
-            // open [[size]]/[[span]], split the run with an explicit Newline
-            // token + blank line so Divalign:end keeps its <br /> and the
-            // next Divalign:start still gets wrapped in <p>...</p> by Paragraph.
-            if ($inSize) {
-                $delimQ = preg_quote($this->wiki->delim, '/');
-                if (preg_match('/(' . $delimQ . '(\d+)' . $delimQ . ')\n\z/', $out, $em)) {
-                    $etok = isset($this->wiki->tokens[(int)$em[2]]) ? $this->wiki->tokens[(int)$em[2]] : null;
-                    if ($etok !== null && $etok[0] === 'Divalign'
-                        && isset($etok[1]['type']) && $etok[1]['type'] === 'end') {
-                        $nlTok = $this->wiki->addToken('Newline', array());
-                        $out = substr($out, 0, -1) . $nlTok . "\n\n";
-                    }
+            $afterEnd = $m[0];
+            $endMode = 'none';
+            if ($inInlineScope && $afterEnd < $n && $src[$afterEnd] === "\n") {
+                if ($afterEnd + 1 < $n && $src[$afterEnd + 1] === "\n") {
+                    $endMode = 'size_atom';
+                } elseif (preg_match('/\G\[\[(=|<|>|==)\]\]\n/', $src, $nextM, 0, $afterEnd + 1)) {
+                    $nextMarker = $nextM[1];
+                    $nextSegmentedCenter = ($nextMarker === '=' && ($m[1][1] === '=' || !$inSize));
+                    $endMode = $nextSegmentedCenter ? 'empty_p' : 'size_atom';
                 }
             }
-            $out .= $this->process($m[1], $inSize);
+            $out .= $this->process($m[1], $inSize, $endMode);
             $last = $m[0];
             $pos = $m[0];
         }
