@@ -1,0 +1,143 @@
+{
+  "provenance": {
+    "round": "REFCORR212",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule %%content%% on saved pages",
+    "saved_source_matches": true,
+    "issues": [
+      504,
+      506,
+      508
+    ]
+  },
+  "cases": {
+    "i504-min-deflist-ml-span-next-deflist": {
+      "slug": "w88-s2-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-01",
+      "action": "created",
+      "source": ": t1 : [[span_]]\na\n[[/span]]\n: t2 : d2",
+      "source_sha256": "f79db536aa1cf07e1a2a4da47cf06986fce710d09f9cc94ebe0ece36eab82af3",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>a</span>: t2 : d2</dd>\n</dl>"
+    },
+    "i504-var-deflist-ml-span-attr-next-deflist": {
+      "slug": "w88-s2-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-02",
+      "action": "created",
+      "source": ": t1 : [[span_ class=\"x\"]]\nline1\n[[/span]]\n: t2 : d2",
+      "source_sha256": "288661b55227be4b424df9920e74db99e2c4ae332e5e8bbc8c857b3282e4bb1e",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span class=\"x\">line1</span>: t2 : d2</dd>\n</dl>"
+    },
+    "i504-var-deflist-ml-span-blank-next-deflist": {
+      "slug": "w88-s2-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-03",
+      "action": "created",
+      "source": ": t1 : [[span_]]\na\n[[/span]]\n\n: t2 : d2",
+      "source_sha256": "53483579f0da26c14ca0d6475012a408c597a65d6e33b1d77e579107e84ed2fe",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>a</span>: t2 : d2</dd>\n</dl>"
+    },
+    "i504-ctrl-standalone-ml-span-next-deflist": {
+      "slug": "w88-s2-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-05",
+      "action": "created",
+      "source": "[[span_]]\na\n[[/span]]\n: t2 : d2",
+      "source_sha256": "b0536d25aad7402b8059ca1eacc94cbc36d62aa827021f46ca3528a01890d2fb",
+      "saved_source_matches": true,
+      "live_html": "<p><span>a</span>: t2 : d2</p>"
+    },
+    "i506-min-plain-span-spaces-nl-scored-span": {
+      "slug": "w88-s2-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-06",
+      "action": "created",
+      "source": "[[span]]a[[/span]]   \n[[span_]]b[[/span]]",
+      "source_sha256": "dbd1dea2b50ba62b85f14f04bf2e8fa9da34c6b06218501729424b4397f5871b",
+      "saved_source_matches": true,
+      "live_html": "<span>a</span> <span>b</span>"
+    },
+    "i506-var-plain-span-single-space-nl-scored-span": {
+      "slug": "w88-s2-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-07",
+      "action": "created",
+      "source": "[[span class=\"a\"]]p1[[/span]] \n[[span_ class=\"b\"]]p2[[/span]]",
+      "source_sha256": "9fe565057dcdf3d7ccbc6e34d3d168aae8d9447e01323118748ee0c1496fbfcb",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"a\">p1</span> <span class=\"b\">p2</span>"
+    },
+    "i506-var-plain-span-spaces-blank-scored-span": {
+      "slug": "w88-s2-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-08",
+      "action": "created",
+      "source": "[[span]]a[[/span]]   \n\n[[span_]]b[[/span]]",
+      "source_sha256": "743da0bcd22b7b3dcfc8b9b27cb75c09ede81fcb2bcb8572c61ea284e39d24fd",
+      "saved_source_matches": true,
+      "live_html": "<span>a</span> <span>b</span>"
+    },
+    "i506-ctrl-plain-span-nl-scored-span": {
+      "slug": "w88-s2-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-09",
+      "action": "created",
+      "source": "[[span]]a[[/span]]\n[[span_]]b[[/span]]",
+      "source_sha256": "4cf7fe503ad529cd4a8be1859eb4c26f3e30fb589b24390f6e3cfa1a39988d41",
+      "saved_source_matches": true,
+      "live_html": "<span>a</span><br />\n<span>b</span>"
+    },
+    "i506-ctrl-plain-span-blank-scored-span": {
+      "slug": "w88-s2-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-10",
+      "action": "created",
+      "source": "[[span]]a[[/span]]\n\n[[span_]]b[[/span]]",
+      "source_sha256": "1c83d16b578025c12475e784daf39d7cc92d4b788abf75d3434c78978949e114",
+      "saved_source_matches": true,
+      "live_html": "<p><span>a</span></p>\n<span>b</span>"
+    },
+    "i508-min-note-deflist-span-bq-collapsible": {
+      "slug": "w88-s2-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-11",
+      "action": "created",
+      "source": "[[note]]\n: Key : [[span_ class=\"val\"]]Value   [[/span]]\n> [[collapsible show=\"More\"]]\n> > nested quote @@[[/collapsible]]@@\n> [!-- indented --]\n> [[/collapsible]]\n[[/note]]",
+      "source_sha256": "b1abdc7252da3eb91ed2015076bf718d1524b3ebdba2ae46ed17a155996a9f20",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<dl>\n<dt>Key</dt>\n<dd><span class=\"val\">Value</span></dd>\n</dl>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">More</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>&gt; nested quote <span style=\"white-space: pre-wrap;\">[[/collapsible]]</span></p>\n</div>\n</div>\n</div>\n</div>"
+    },
+    "i508-var-deflist-span-bq-collapsible": {
+      "slug": "w88-s2-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-12",
+      "action": "created",
+      "source": ": Key : [[span_]]Value[[/span]]\n> [[collapsible show=\"Open\"]]\n> body\n> [[/collapsible]]",
+      "source_sha256": "ace74712ca013e77407d8af8ed585c3287536a07e59bbaf1bede27485038fa3a",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>Key</dt>\n<dd><span>Value</span></dd>\n</dl>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Open</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>body</p>\n</div>\n</div>\n</div>"
+    },
+    "i508-var-deflist-span-bq-plain": {
+      "slug": "w88-s2-13",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-13",
+      "action": "created",
+      "source": ": Key : [[span_]]Value[[/span]]\n> quoted line",
+      "source_sha256": "cf667a884b564501cdda7fa5b8d651084b41ce3f2272d633221a1c78bfeb5f09",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>Key</dt>\n<dd><span>Value</span></dd>\n</dl>\n<p>quoted line</p>"
+    },
+    "i508-var-deflist-span-blank-bq-collapsible": {
+      "slug": "w88-s2-14",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-14",
+      "action": "created",
+      "source": ": Key : [[span_]]Value[[/span]]\n\n> [[collapsible show=\"Open\"]]\n> body\n> [[/collapsible]]",
+      "source_sha256": "a03059d6d53c9b315c3a317f9fcc5f2355540c03ba919599a01795899f13f8c1",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>Key</dt>\n<dd><span>Value</span></dd>\n</dl>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Open</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>body</p>\n</div>\n</div>\n</div>"
+    },
+    "i508-ctrl-note-deflist-plain-bq-collapsible": {
+      "slug": "w88-s2-15",
+      "url": "http://sandbox-for-codex.wikidot.com/w88-s2-15",
+      "action": "created",
+      "source": "[[note]]\n: Key : Value\n> [[collapsible show=\"More\"]]\n> > nested quote @@[[/collapsible]]@@\n> [!-- indented --]\n> [[/collapsible]]\n[[/note]]",
+      "source_sha256": "84ced1922f3de1e5fc01b68e167f1716426a4d405be1ead0d4d29451ec88af5d",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<dl>\n<dt>Key</dt>\n<dd>Value</dd>\n</dl>\n<blockquote>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">More</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>&gt; nested quote <span style=\"white-space: pre-wrap;\">[[/collapsible]]</span></p>\n</div>\n</div>\n</div>\n</blockquote>\n</div>"
+    }
+  }
+}
