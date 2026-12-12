@@ -116,48 +116,65 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
             }
         }
 
-        // REFCORR221 (#541): plain (unscored) [[span]] hoists inner horizontal
-        // edge spaces outside its tokens at parse time, which can hide a
-        // literal ` : ` separator inside `[[span ...]] : [[/span]]` from
+        // REFCORR221 (#541) & REFCORR224 (#559): plain (unscored) [[span]] and
+        // [[size]] hoist inner horizontal edge spaces outside their tokens at
+        // parse time, which can hide a literal ` : ` separator inside
+        // `[[span ...]] : [[/span]]` or `[[size ...]] : [[/size]]` from
         // Deflist. Restore hoisted edge spaces adjacent to `:` back inside
-        // unscored Span tokens before matching ` : `.
+        // unscored Span and Size tokens before matching ` : `.
         $block = $matches[1];
         if (strpos($block, $delim) !== false && strpos($block, ':') !== false) {
             $self = $this;
-            $block = preg_replace_callback(
-                '/([ \t]+)(' . $d . '(\d+)' . $d . ')(?=:)/',
-                function ($m) use ($self) {
-                    $tok = isset($self->wiki->tokens[(int)$m[3]]) ? $self->wiki->tokens[(int)$m[3]] : null;
-                    if ($tok !== null && $tok[0] === 'Span'
-                        && isset($tok[1]['type']) && $tok[1]['type'] === 'start'
-                        && empty($tok[1]['scored']) && !empty($tok[1]['edge_lead'])) {
-                        $lead = $tok[1]['edge_lead'];
-                        $len = strlen($lead);
-                        if (strlen($m[1]) >= $len && substr($m[1], -$len) === $lead) {
-                            return substr($m[1], 0, -$len) . $m[2] . $lead;
+            $restored = array();
+            do {
+                $prev = $block;
+                $block = preg_replace_callback(
+                    '/([ \t]+)(' . $d . '(\d+)' . $d . ')(?=(?:' . $d . '\d+' . $d . ')*:)/',
+                    function ($m) use ($self, &$restored) {
+                        $tid = (int)$m[3];
+                        if (isset($restored['L' . $tid])) {
+                            return $m[0];
                         }
-                    }
-                    return $m[0];
-                },
-                $block
-            );
-            $block = preg_replace_callback(
-                '/(?<=:)(' . $d . '(\d+)' . $d . ')([ \t]+)/',
-                function ($m) use ($self) {
-                    $tok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
-                    if ($tok !== null && $tok[0] === 'Span'
-                        && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
-                        && empty($tok[1]['scored']) && !empty($tok[1]['edge_trail'])) {
-                        $trail = $tok[1]['edge_trail'];
-                        $len = strlen($trail);
-                        if (strlen($m[3]) >= $len && substr($m[3], 0, $len) === $trail) {
-                            return $trail . $m[1] . substr($m[3], $len);
+                        $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
+                        if ($tok !== null
+                            && (($tok[0] === 'Span' && empty($tok[1]['scored'])) || $tok[0] === 'Size')
+                            && isset($tok[1]['type']) && $tok[1]['type'] === 'start'
+                            && !empty($tok[1]['edge_lead'])) {
+                            $lead = $tok[1]['edge_lead'];
+                            $len = strlen($lead);
+                            if (strlen($m[1]) >= $len && substr($m[1], -$len) === $lead) {
+                                $restored['L' . $tid] = true;
+                                return substr($m[1], 0, -$len) . $m[2] . $lead;
+                            }
                         }
-                    }
-                    return $m[0];
-                },
-                $block
-            );
+                        return $m[0];
+                    },
+                    $block
+                );
+                $block = preg_replace_callback(
+                    '/(:(?:' . $d . '\d+' . $d . ')*)(' . $d . '(\d+)' . $d . ')([ \t]+)/',
+                    function ($m) use ($self, &$restored) {
+                        $tid = (int)$m[3];
+                        if (isset($restored['R' . $tid])) {
+                            return $m[0];
+                        }
+                        $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
+                        if ($tok !== null
+                            && (($tok[0] === 'Span' && empty($tok[1]['scored'])) || $tok[0] === 'Size')
+                            && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
+                            && !empty($tok[1]['edge_trail'])) {
+                            $trail = $tok[1]['edge_trail'];
+                            $len = strlen($trail);
+                            if (strlen($m[4]) >= $len && substr($m[4], 0, $len) === $trail) {
+                                $restored['R' . $tid] = true;
+                                return $m[1] . $trail . $m[2] . substr($m[4], $len);
+                            }
+                        }
+                        return $m[0];
+                    },
+                    $block
+                );
+            } while ($block !== $prev);
         }
 
         // create an array called $list that contains a new set of

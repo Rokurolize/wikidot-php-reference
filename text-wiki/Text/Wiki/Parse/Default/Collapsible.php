@@ -31,11 +31,64 @@
 class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
 
     private $collapsibleCount = 0;
+    private $sizeDepthPoints = array();
+    private $currentMatchOffset = 0;
 
     function parse()
     {
         $this->collapsibleCount = 0;
-        parent::parse();
+        $this->sizeDepthPoints = array();
+        $this->currentMatchOffset = 0;
+
+        $delim = $this->wiki->delim;
+        $q = preg_quote($delim, '/');
+        if ($this->wiki->source !== '' && strpos($this->wiki->source, $delim) !== false
+            && preg_match_all('/' . $q . '(\d+)' . $q . '/', $this->wiki->source, $allToks, PREG_OFFSET_CAPTURE)) {
+            $depth = 0;
+            foreach ($allToks[1] as $idx => $tokMatch) {
+                $tid = (int)$tokMatch[0];
+                $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+                if ($tok && $tok[0] === 'Size' && isset($tok[1]['type'])) {
+                    if ($tok[1]['type'] === 'start') {
+                        $depth++;
+                        $this->sizeDepthPoints[] = array($allToks[0][$idx][1], $depth);
+                    } elseif ($tok[1]['type'] === 'end') {
+                        if ($depth > 0) {
+                            $depth--;
+                        }
+                        $this->sizeDepthPoints[] = array($allToks[0][$idx][1], $depth);
+                    }
+                }
+            }
+        }
+
+        $this->wiki->source = preg_replace_callback(
+            $this->regex,
+            function ($matches) {
+                $this->currentMatchOffset = $matches[0][1];
+                $plain = array();
+                foreach ($matches as $k => $v) {
+                    $plain[$k] = is_array($v) ? $v[0] : $v;
+                }
+                return $this->process($plain);
+            },
+            $this->wiki->source,
+            -1,
+            $count,
+            PREG_OFFSET_CAPTURE
+        );
+    }
+
+    private function _outerSizeDepthBefore($offset)
+    {
+        $depth = 0;
+        foreach ($this->sizeDepthPoints as $pt) {
+            if ($pt[0] >= $offset) {
+                break;
+            }
+            $depth = $pt[1];
+        }
+        return $depth;
     }
     
     /**
@@ -82,11 +135,13 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
         $sid = null;
         $outerStart = '';
         $removedSuppressedEnd = false;
-        // REFCORR221 (#540): inspect trailing run of Size:start tokens in
-        // $matches[1]. When exactly one Size:start immediately precedes
-        // [[collapsible]], transfer font-size as before. When 2+ nested
-        // Size:start tokens wrap [[collapsible]], leave $sid = null so Stage 2
-        // libtidy applies live Wikidot's native outer-Size repair.
+        // REFCORR221 (#540) & REFCORR224 (#560): inspect trailing run of
+        // Size:start tokens in $matches[1] and any already-open outer Size
+        // tokens before this match. Transfer font-size only when exactly one
+        // Size:start wraps [[collapsible]] with no outer Size already open;
+        // when 2+ nested Size:start tokens wrap [[collapsible]] (adjacent or
+        // separated by newlines/content), leave $sid = null so Stage 2 libtidy
+        // applies live Wikidot's native outer-Size repair.
         $leadSizeIds = array();
         if ($matches[1] !== ''
             && preg_match_all('/' . $q . '(\d+)' . $q . '/', $matches[1], $smAll)) {
@@ -100,7 +155,8 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
                 }
             }
         }
-        if (count($leadSizeIds) === 1) {
+        if (count($leadSizeIds) === 1
+            && $this->_outerSizeDepthBefore($this->currentMatchOffset) === 0) {
             $sid = $leadSizeIds[0];
         }
         $trailingSizeEnd = '';

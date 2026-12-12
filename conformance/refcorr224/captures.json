@@ -1,0 +1,113 @@
+{
+  "provenance": {
+    "round": "REFCORR224",
+    "wave": "Wave 96 Slot 2",
+    "date": "2026-12-13",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account B",
+    "slug_prefix": "w96-s2-",
+    "method": "authenticated AMC list/ListPagesModule %%content%% + PageEditModule saved_source_matches=True",
+    "base_commit": "0b84bf749e532c821dc9eb02d7326a17812533fb",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc224-01-size-deflist-colon-only": {
+      "slug": "w96-s2-01",
+      "issue": 559,
+      "source": ": c [[size 120%]] : [[/size]] d : def1",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>c</dt>\n<dd>d : def1</dd>\n</dl>"
+    },
+    "rc224-02-size-deflist-colon-lead-text": {
+      "slug": "w96-s2-02",
+      "issue": 559,
+      "source": ": c [[size 120%]] : bar[[/size]] d : def2",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>c</dt>\n<dd><span style=\"font-size:120%;\">bar</span> d : def2</dd>\n</dl>"
+    },
+    "rc224-03-size-deflist-colon-trail-text": {
+      "slug": "w96-s2-03",
+      "issue": 559,
+      "source": ": c [[size 120%]]foo : [[/size]] d : def3",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>c <span style=\"font-size:120%;\">foo</span></dt>\n<dd>d : def3</dd>\n</dl>"
+    },
+    "rc224-04-size-deflist-keyword-size": {
+      "slug": "w96-s2-04",
+      "issue": 559,
+      "source": ": a [[size larger]]  :  [[/size]] b : def4",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>a</dt>\n<dd>b : def4</dd>\n</dl>"
+    },
+    "rc224-05-size-deflist-multiline": {
+      "slug": "w96-s2-05",
+      "issue": 559,
+      "source": ": term1 [[size 90%]] : [[/size]] rest : d1\n: term2 : d2",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>term1</dt>\n<dd>rest : d1</dd>\n<dt>term2</dt>\n<dd>d2</dd>\n</dl>"
+    },
+    "rc224-06-size-deflist-nested-span-size": {
+      "slug": "w96-s2-06",
+      "issue": 559,
+      "source": ": x [[size 110%]][[span]] : [[/span]][[/size]] y : def6",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>x</dt>\n<dd>y : def6</dd>\n</dl>"
+    },
+    "rc224-07-size-deflist-control-no-colon": {
+      "slug": "w96-s2-07",
+      "issue": 559,
+      "source": ": [[size 120%]]term[[/size]] : def7",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt><span style=\"font-size:120%;\">term</span></dt>\n<dd>def7</dd>\n</dl>"
+    },
+    "rc224-08-nested-size-nl-collapsible": {
+      "slug": "w96-s2-08",
+      "issue": 560,
+      "source": "[[size 120%]]\n[[size 80%]]\n[[collapsible]]body[[/collapsible]]\n[[/size]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />"
+    },
+    "rc224-09-nested-size-nl-hide-both": {
+      "slug": "w96-s2-09",
+      "issue": 560,
+      "source": "[[size 120%]]\n[[size 80%]]\n[[collapsible show=\"Open\" hide=\"Close\" hideLocation=\"both\"]]body[[/collapsible]]\n[[/size]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Open</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Close</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Close</a></span></div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />"
+    },
+    "rc224-10-nested-size-text-before-inner": {
+      "slug": "w96-s2-10",
+      "issue": 560,
+      "source": "[[size 120%]]intro\n[[size 80%]]\n[[collapsible]]body[[/collapsible]]\n[[/size]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:120%;\">intro<br /></span></p>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />"
+    },
+    "rc224-11-triple-nested-size-nl": {
+      "slug": "w96-s2-11",
+      "issue": 560,
+      "source": "[[size 130%]]\n[[size 110%]]\n[[size 80%]]\n[[collapsible]]body[[/collapsible]]\n[[/size]]\n[[/size]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:130%;\"><br />\n<span style=\"font-size:110%;\"><br /></span></span></p>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:130%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:130%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:130%;\">body</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:130%;\"><br /></span><br />\n<br />"
+    },
+    "rc224-12-nested-size-inline-col": {
+      "slug": "w96-s2-12",
+      "issue": 560,
+      "source": "[[size 120%]]\n[[size 80%]][[collapsible]]body[[/collapsible]][[/size]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<span style=\"font-size:120%;\"><br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n</div>\n</div>\n<br />"
+    },
+    "rc224-13-control-single-size-nl-col": {
+      "slug": "w96-s2-13",
+      "issue": 560,
+      "source": "[[size 120%]]\n[[collapsible]]body[[/collapsible]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">body</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span>"
+    },
+    "rc224-14-control-prior-closed-size": {
+      "slug": "w96-s2-14",
+      "issue": 560,
+      "source": "[[size 150%]]head[[/size]]\n\n[[size 80%]]\n[[collapsible]]body[[/collapsible]]\n[[/size]]",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:150%;\">head</span></p>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:80%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:80%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:80%;\">body</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:80%;\"><br /></span>"
+    }
+  }
+}
