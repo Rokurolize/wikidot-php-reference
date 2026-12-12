@@ -310,15 +310,25 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 $out .= substr($oldSource, $cursor, $leadStart - $cursor);
                 $prevCollapsedIntoHere = ($prevTrailCollapsed && $leadStart === $cursor && $leadRaw === '');
                 $trailCollapsedHere = false;
-                $out .= $this->replaceScoredSpanEarly(array(
+                $replaced = $this->replaceScoredSpanEarly(array(
                     array($full, $leadStart),
                     array($leadRaw, $leadStart),
                     array($pair['attr'], $pair['open_start'] + 7),
                     array($bodyRaw, $pair['body_start']),
                     array($trailRaw, $pair['close_end']),
                 ), $oldSource, !empty($plainSpanCloseEnds[$leadStart]), $prevCollapsedIntoHere, $trailCollapsedHere);
+                // REFCORR215 (#522): when $trailRaw was preserved (not collapsed),
+                // leave it in the unconsumed tail at $pair['close_end'] so an
+                // immediately following [[span_]] still sees it as $leadRaw and
+                // collapses any line break while keeping leading horizontal space.
+                if (!$trailCollapsedHere && $trailRaw !== '') {
+                    $out .= substr($replaced, 0, strlen($replaced) - strlen($trailRaw));
+                    $cursor = $pair['close_end'];
+                } else {
+                    $out .= $replaced;
+                    $cursor = $trailEnd;
+                }
                 $prevTrailCollapsed = $trailCollapsedHere;
-                $cursor = $trailEnd;
             }
             $out .= substr($oldSource, $cursor);
             $this->wiki->source = $out;
@@ -424,15 +434,15 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             // following `: ` line or blank line, and a following Blockquote
             // start token (whose own leading `\n\n` inflates `$trailRaw`)
             // never qualifies as a preserved blank-line Deflist boundary.
-            $bodyIsMultiline = $this->earlyRunHasBreak($bodyRaw);
-            $nextIsDeflistLine = (!$bodyIsMultiline
-                && $afterOffset < strlen($source)
-                && substr($source, $afterOffset, 2) === ': ');
-            $trailHasBlankLine = (!$bodyIsMultiline
-                && !$afterIsBqStart
-                && substr_count($trailRaw, "\n") >= 2);
-            $onLineFramedBlock = ((strpos($lineBeforeSpan, ': ') === 0
-                    && ($listLineBoundary || $nextIsDeflistLine || $trailHasBlankLine))
+            // REFCORR215 (#521): live collapses trailing \n / \n\n after scored
+            // [[span_]] on `: ` Deflist lines just as on native `* ` / `# ` list
+            // lines, preserving only `$listLineBoundary` (superseding synthetic
+            // refcorr102::p19_deflist_two_items / p19_deflist_then_para and
+            // refcorr114::ak016_ctrl_deflist_two_items).
+            $tokenBoundary = ($afterOffset < strlen($source)
+                && $source[$afterOffset] === $this->wiki->delim
+                && !$afterIsBqStart);
+            $onLineFramedBlock = (($tokenBoundary && strpos($lineBeforeSpan, ': ') === 0)
                 || ($listLineBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
         // REFCORR142 (#255): do not collapse a trailing line break before an
@@ -449,6 +459,22 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // scored opener and its immediate line break so `[[span_ ...]] \n...`
         // does not leave a leading newline that Newline renders as `<br />`.
         $inner = trim(preg_replace('/\A[ \t]*(?=\r|\n)/', '', $bodyRaw), "\r\n");
+        // REFCORR215 (#518): strip leading/trailing empty-rendering Comment
+        // tokens (indented standalone [!-- ... --] lines) and their adjacent
+        // line breaks at the edges of scored [[span_]] so Newline does not
+        // emit spurious <br /> tags.
+        $commentDelimQ = preg_quote($this->wiki->delim, '/');
+        while (preg_match('/\A' . $commentDelimQ . '(\d+)' . $commentDelimQ . '[ \t]*[\r\n]+/', $inner, $cm)
+            && isset($this->wiki->tokens[(int)$cm[1]])
+            && $this->wiki->tokens[(int)$cm[1]][0] === 'Comment') {
+            $inner = substr($inner, strlen($cm[0]));
+        }
+        while (preg_match('/[\r\n]+' . $commentDelimQ . '(\d+)' . $commentDelimQ . '[ \t]*\z/', $inner, $cm)
+            && isset($this->wiki->tokens[(int)$cm[1]])
+            && $this->wiki->tokens[(int)$cm[1]][0] === 'Comment') {
+            $inner = substr($inner, 0, strlen($inner) - strlen($cm[0]));
+        }
+        $inner = trim($inner, "\r\n");
         $span = $this->process(array(
             $full,
             $attrRaw,
