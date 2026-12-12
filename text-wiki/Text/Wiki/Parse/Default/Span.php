@@ -96,7 +96,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
      *
      */
 
-    function process($matches, $scored = false) {
+    function process($matches, $scored = false, $suppressTrailHoist = false) {
 
         // Live trims edge spaces of the span body on the same physical
         // line (probes p35/p36) but keeps them in the text flow outside
@@ -108,8 +108,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $matches[2],
             array('preserve_block_markers' => 'span')
         );
+        // REFCORR190 (#425): when a scored [[span_]] collapses a trailing line
+        // break, do not hoist trailing inner horizontal whitespace outside </span>.
         $leadSpace = $edge['lead'];
-        $trailSpace = $edge['trail'];
+        $trailSpace = $suppressTrailHoist ? '' : $edge['trail'];
         $content = $edge['body'];
         $preservesBlockMarkerEdge = $edge['preserves_block_marker_edge'];
 
@@ -390,9 +392,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 }
             }
         }
-        $trail = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeadingOrHoriz
-            && $this->earlyRunHasBreak($trailRaw))
-            ? '' : $trailRaw;
+        $trailCollapsed = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeadingOrHoriz
+            && $this->earlyRunHasBreak($trailRaw));
+        $trail = $trailCollapsed ? '' : $trailRaw;
         // REFCORR146 (#268): strip trailing horizontal whitespace between the
         // scored opener and its immediate line break so `[[span_ ...]] \n...`
         // does not leave a leading newline that Newline renders as `<br />`.
@@ -401,7 +403,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $full,
             $attrRaw,
             $inner
-        ), true);
+        ), true, $trailCollapsed);
         return $lead . $span . $trail;
     }
 

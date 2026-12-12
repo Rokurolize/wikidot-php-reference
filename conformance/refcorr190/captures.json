@@ -1,0 +1,131 @@
+{
+  "provenance": {
+    "round": "REFCORR190",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account B (new variations/controls w74-s3-425-p07..p16 via AMC list/ListPagesModule %%content%% + saved-source verification, plus Wave 73 Slot 7 witnesses w73-s7-min-03..05)",
+    "saved_source_matches": true,
+    "issues": [
+      "#425"
+    ]
+  },
+  "cases": {
+    "i425-min-01-scored-span-before-newline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s7-min-03",
+      "source": "[[div_ class=\"a\"]]\nd\n[[/div]]\n[[span_ class=\"b\"]]  span inner  [[/span]]\nafter",
+      "source_sha256": "8aef3dc76bb762f7463b0052c304887e839538f6dad681b9e87d89a8de01cd9c",
+      "live_html": "<div class=\"a\">d</div>\n<span class=\"b\">span inner</span>after",
+      "live_html_sha256": "ed1c7cc98fcc1e42135bd57d58b8fd068fd4b7dbb5154da3f5256639330a4328"
+    },
+    "i425-min-02-scored-anchor-before-newline": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s7-min-04",
+      "source": "[[div_ class=\"a\"]]\nd\n[[/div]]\n[[a_ href=\"http://example.com\"]]  link inner  [[/a]]\nafter",
+      "source_sha256": "ae18c58deb5d124e44393b863b3849d0d58bbd705e3c7f86a83001bc12bb2665",
+      "live_html": "<div class=\"a\">d</div>\n<a href=\"http://example.com\">link inner</a>after",
+      "live_html_sha256": "a6fa23bd077830f1d3b23d7409b816fbc61f171e119b08aee11ae2e9cfe936c5"
+    },
+    "i425-min-03-scored-span-blank-line-math": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w73-s7-min-05",
+      "source": "[[code]]\nx\n[[/code]]\n\n[[span_ class=\"rs\"]]s [[/span]]\n\n[[math]]\ny = 1\n[[/math]]",
+      "source_sha256": "530aaf7294bf785aaca726d05d7f6bc556ca0afc58fa2d5bb9c7beae4362bb5c",
+      "live_html": "<div class=\"code\">\n<pre><code>x</code></pre></div>\n<span class=\"rs\">s</span><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 1 \\end{equation}</div>",
+      "live_html_sha256": "3a84edbcea4d7b648a18694277465f896e71766635f87d46ef0c807b2c85a610"
+    },
+    "i425-var-01-scored-span-tabs-blank-line": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p11",
+      "source": "[[span_ class=\"b\"]]\tspan inner\t[[/span]]\n\nafter",
+      "source_sha256": "42d7fe00c3f056baea96031c92061691b924a4ae07953f788d9f2be8e3cebcf2",
+      "live_html": "<p><span class=\"b\">span inner</span>after</p>",
+      "live_html_sha256": "ae47ca9025ee130eeec036660478ff12113215deaa1b932f641622b2d27bd7a3"
+    },
+    "i425-var-02-scored-anchor-tabs-blank-line": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p12",
+      "source": "[[a_ href=\"http://example.com\"]]\tlink inner\t[[/a]]\n\nafter",
+      "source_sha256": "28b5864b23830b645782ed3f08963f35924d4b2ddc8586bc30ad2660f9044892",
+      "live_html": "<p><a href=\"http://example.com\">link inner</a>after</p>",
+      "live_html_sha256": "c4bb040dbad37ced786d28290960f26e9c5a13bd9180d9c37ed2074359d80e0f"
+    },
+    "i425-var-03-scored-span-unattributed-newline": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p14",
+      "source": "[[span_]]inner [[/span]]\nafter",
+      "source_sha256": "2a59a576ef29b71342be11a5809d6d32efb025f27f16844d8705b8f2be81291b",
+      "live_html": "<p><span>inner</span>after</p>",
+      "live_html_sha256": "b723b342a7df70c24958d9cbe6d9a8e0369081d20af7863fe33ebc5ec1724f69"
+    },
+    "i425-var-04-scored-span-newline-strong": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p15",
+      "source": "[[span_ class=\"b\"]]inner [[/span]]\n**after**",
+      "source_sha256": "2730759d470b93944c5e93822111cee89b7e15559daef037dea412b91551ec3b",
+      "live_html": "<p><span class=\"b\">inner</span><strong>after</strong></p>",
+      "live_html_sha256": "ac0b1f4bd9da3baea4ae9e0ba35655942e3ea180b3edff28a41466ecfefb9ae9"
+    },
+    "i425-var-05-scored-anchor-newline-strong": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p16",
+      "source": "[[a_ href=\"http://example.com\"]]inner [[/a]]\n**after**",
+      "source_sha256": "ff7b9bba195f02ad280364192f3f2d2cf332d46288142c0c15bff671bc409113",
+      "live_html": "<p><a href=\"http://example.com\">inner</a><strong>after</strong></p>",
+      "live_html_sha256": "1114d2607f9bfcd37a0c38181c0f059b7d4f637554bdd907e4adb31f3794a5a0"
+    },
+    "i425-ctrl-01-unscored-span-before-newline": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p07",
+      "source": "[[div_ class=\"a\"]]\nd\n[[/div]]\n[[span class=\"b\"]]  span inner  [[/span]]\nafter",
+      "source_sha256": "7d260c3115742542140df6e3ba189d7b037eb6c6bb1c63313fdc035c348bf0e6",
+      "live_html": "<div class=\"a\">d</div>\n<br />\n<span class=\"b\">span inner</span><br />\nafter",
+      "live_html_sha256": "adc617529aa32053ae9216ed926ed3a8e00ead8897e7a97dd4ac58dc3db70409"
+    },
+    "i425-ctrl-02-unscored-anchor-before-newline": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p08",
+      "source": "[[div_ class=\"a\"]]\nd\n[[/div]]\n[[a href=\"http://example.com\"]]  link inner  [[/a]]\nafter",
+      "source_sha256": "f70a5eaaa0d8ed585bf81693da72af38a1dbbc50771dc9d09b47df721abb8f81",
+      "live_html": "<div class=\"a\">d</div>\n<br />\n<a href=\"http://example.com\">link inner</a><br />\nafter",
+      "live_html_sha256": "ee6365eac38762d8d0ffa213d6c42893d8c0dbe5a6484e57b978481401ebfa0a"
+    },
+    "i425-ctrl-03-scored-span-outer-space-before-newline": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p09",
+      "source": "[[div_ class=\"a\"]]\nd\n[[/div]]\n[[span_ class=\"b\"]]  span inner  [[/span]] \nafter",
+      "source_sha256": "62f12993505b73be6cf119e50cc154ae4b04aeb65bc8ad8dcc0ad06409725031",
+      "live_html": "<div class=\"a\">d</div>\n<span class=\"b\">span inner</span><br />\nafter",
+      "live_html_sha256": "bbd2a2cfe9b535c4f436cd9248fe4edb4cab146c7179dc105ee60dcfaf45b530"
+    },
+    "i425-ctrl-04-scored-anchor-outer-space-before-newline": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p10",
+      "source": "[[div_ class=\"a\"]]\nd\n[[/div]]\n[[a_ href=\"http://example.com\"]]  link inner  [[/a]] \nafter",
+      "source_sha256": "d1fdd26740197ce5cbd202feac510d0ba257641520774ced8c1c5be4d715be85",
+      "live_html": "<div class=\"a\">d</div>\n<a href=\"http://example.com\">link inner</a><br />\nafter",
+      "live_html_sha256": "80f5608fd619d24cbe97a2ee1f5661964f15deb27a273938a6755283786210e5"
+    },
+    "i425-ctrl-05-scored-anchor-blank-line-math": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#425",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w74-s3-425-p13",
+      "source": "[[code]]\nx\n[[/code]]\n\n[[a_ href=\"http://example.com\"]]s [[/a]]\n\n[[math]]\ny = 1\n[[/math]]",
+      "source_sha256": "ce7f3ebefc0244808e564d0d024fdb541ab0868cf416641d2abfa8d459e54231",
+      "live_html": "<div class=\"code\">\n<pre><code>x</code></pre></div>\n<a href=\"http://example.com\">s</a><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} y = 1 \\end{equation}</div>",
+      "live_html_sha256": "2b67f72f21d2d5bad25bf21830b4597afac23f4812bbf68ff861feb84059f884"
+    }
+  }
+}
