@@ -1,0 +1,199 @@
+{
+  "provenance": {
+    "round": "REFCORR240",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "w102-rc240-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + PageEditModule source verify",
+    "saved_source_matches": true
+  },
+  "summary": {
+    "total": 18,
+    "matches": 18,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "rc240_01_i629_div_scored_ol_blank_li": {
+      "slug": "w102-rc240-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-01",
+      "source": "[[div_]]\n[[ol]]\n[[li]]\na\n\nb\n[[/li]]\n[[/ol]]\n[[/div]]",
+      "source_sha256": "969e88678c4b9968f6c33c874605fd557964e50944035f0423e0c5c4c113d026",
+      "live_html": "<div>\n<ol>\n<li>ab<br /></li>\n</ol>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div>\n<ol>\n<li>ab<br /></li>\n</ol>\n</div>",
+      "local_matches_live": true
+    },
+    "rc240_02_i629_collapsible_div_scored_ul_scored_blank": {
+      "slug": "w102-rc240-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-02",
+      "source": "[[collapsible show=\"O\" hide=\"C\"]]\n[[div_]]\n[[ul_]]\n[[li]]a[[/li]]\nloose\n[[li]]\nb1\n\nb2\n[[/li]]\n[[/ul]]\n[[/div]]\n[[/collapsible]]",
+      "source_sha256": "a0eb9c8106e128c8cb113bba2371dbc1242be8e24cf5300019fb8b3029ea2154",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">O</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">C</a></div>\n<div class=\"collapsible-block-content\">\n<div>\n<ul>\n<li>aloose</li>\n<li>b1b2<br /></li>\n</ul>\n</div>\n</div>\n</div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">O</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">C</a></div>\n<div class=\"collapsible-block-content\">\n<div>\n<ul>\n<li>aloose</li>\n<li>b1b2<br /></li>\n</ul>\n</div>\n</div>\n</div>\n</div>",
+      "local_matches_live": true
+    },
+    "rc240_03_i629_ctrl_div_unscored_ol_blank_li": {
+      "slug": "w102-rc240-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-03",
+      "source": "[[div]]\n[[ol]]\n[[li]]\na\n\nb\n[[/li]]\n[[/ol]]\n[[/div]]",
+      "source_sha256": "ac7c0b3be51808e0ddfce8fa9bd515683202d3259c6bc65fd10c677f4e64adc4",
+      "live_html": "<div>\n<ol>\n<li>a\n<p>b<br /></p>\n</li>\n</ol>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div>\n<ol>\n<li>a\n<p>b<br /></p>\n</li>\n</ol>\n</div>",
+      "local_matches_live": true
+    },
+    "rc240_04_i630_ul_scored_deflist_blank_native": {
+      "slug": "w102-rc240-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-04",
+      "source": "[[ul_]]\n[[li]]\n: a : 1\n: b : 2\n\n* n\n[[/li]]\n[[/ul]]",
+      "source_sha256": "e8bcc7d449199fd971ef1b335244fb0fed2251032ef88f96c3e5052bbcb1a9ed",
+      "live_html": "<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>",
+      "local_matches_live": true
+    },
+    "rc240_05_i630_div_scored_ul_scored_deflist_native": {
+      "slug": "w102-rc240-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-05",
+      "source": "[[div_]]\n[[ul_]]\n[[li]]\n: a : 1\n: b : 2\n\n* n\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "606ac846caff6d42c1d91f2c1b9fca66ea3ced2f7049c24c9d4d12f04b6d74e6",
+      "live_html": "<div>\n<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div>\n<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>\n</div>",
+      "local_matches_live": true
+    },
+    "rc240_06_i630_ctrl_ul_unscored_deflist_native": {
+      "slug": "w102-rc240-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-06",
+      "source": "[[ul]]\n[[li]]\n: a : 1\n: b : 2\n\n* n\n[[/li]]\n[[/ul]]",
+      "source_sha256": "ee8c62172a586f52343c4c7eb1ad1b9d246fe922a2748e1b4a432657348892ed",
+      "live_html": "<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>: a : 1<br />\n<dl>\n<dt>b</dt>\n<dd>2</dd>\n</dl>\n<ul>\n<li>n</li>\n</ul>\n</li>\n</ul>\n<br />",
+      "local_matches_live": true
+    },
+    "rc240_07_i631_ul_blockquote_around_li": {
+      "slug": "w102-rc240-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-07",
+      "source": "[[ul]]\n> before\n[[li]]\n> in\n[[/li]]\n> after\n[[/ul]]",
+      "source_sha256": "6caa5dba65289aa0a76531b0cd12057426dbc65b1523f1576ea0d0405767d6f4",
+      "live_html": "<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>before</p>\n</blockquote>\n</li>\n<li>\n<blockquote>\n<p>in</p>\n</blockquote>\n<blockquote>\n<p>after</p>\n</blockquote>\n</li>\n</ul>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>before</p>\n</blockquote>\n</li>\n<li>\n<blockquote>\n<p>in</p>\n</blockquote>\n<blockquote>\n<p>after</p>\n</blockquote>\n</li>\n</ul>\n<br />",
+      "local_matches_live": true
+    },
+    "rc240_08_i631_var_ol_blockquote_around_li": {
+      "slug": "w102-rc240-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-08",
+      "source": "[[ol]]\n> before\n[[li]]\n> in\n[[/li]]\n> after\n[[/ol]]",
+      "source_sha256": "33be49692d0a16a8f54211539868320c29cd7930b6adba6d449ed72c9d449184",
+      "live_html": "<ol>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>before</p>\n</blockquote>\n</li>\n<li>\n<blockquote>\n<p>in</p>\n</blockquote>\n<blockquote>\n<p>after</p>\n</blockquote>\n</li>\n</ol>\n<br />",
+      "saved_source_matches": true,
+      "local_html": "<ol>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>before</p>\n</blockquote>\n</li>\n<li>\n<blockquote>\n<p>in</p>\n</blockquote>\n<blockquote>\n<p>after</p>\n</blockquote>\n</li>\n</ol>\n<br />",
+      "local_matches_live": true
+    },
+    "rc240_09_i632_ul_scored_ol_nat_loose_post": {
+      "slug": "w102-rc240-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-09",
+      "source": "[[ul_]]\n[[li]]\nlead\n\n[[ol]]\n[[li]]in[[/li]]\n[[/ol]]\n* n\n # m\n[[/li]]\nloose\n[[li]]b[[/li]]\n[[/ul]]\npost",
+      "source_sha256": "5413879cbcae96e25949616afe47290975589ae44b0a28f782230948c0ba55b4",
+      "live_html": "<ul>\n<li>lead\n<ol>\n<li>in</li>\n</ol>\n<ul>\n<li>n\n<ol>\n<li>m</li>\n</ol>\n</li>\n</ul>\n<p>loose</p>\n</li>\n<li>b</li>\n</ul>\npost",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>lead\n<ol>\n<li>in</li>\n</ol>\n<ul>\n<li>n\n<ol>\n<li>m</li>\n</ol>\n</li>\n</ul>\n<p>loose</p>\n</li>\n<li>b</li>\n</ul>\npost",
+      "local_matches_live": true
+    },
+    "rc240_10_i632_ctrl_ul_scored_nat_loose_eof": {
+      "slug": "w102-rc240-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-10",
+      "source": "[[ul_]]\n[[li]]\n* a\n[[/li]]\nloose\n[[li]]b[[/li]]\n[[/ul]]",
+      "source_sha256": "603a4eb58d72b04f22230550af293fe7b5a1fa744f14a33aec95c0579bda4f3f",
+      "live_html": "<ul>\n<li>\n<ul>\n<li>a</li>\n</ul>\nloose</li>\n<li>b</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>\n<ul>\n<li>a</li>\n</ul>\nloose</li>\n<li>b</li>\n</ul>",
+      "local_matches_live": true
+    },
+    "rc240_11_i633_div_ul_scored_div_scored_loose_full": {
+      "slug": "w102-rc240-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-11",
+      "source": "[[div id=\"d-out\"]]\npre-list\n[[ul_]]\nloose-before\n[[li id=\"l-in\" style=\"padding:1px;\"]]\n[[div_ class=\"d-in\"]]\ninside scored div\n\nsecond para\n[[/div]]\ntail in li\n[[/li]]\nloose-after\n[[/ul]]\npost-list\n[[/div]]",
+      "source_sha256": "bf02f0fd2ec0ea431703e42ed151c4c8d0aad5f4951085aa52e4dcc2628a3a80",
+      "live_html": "<div id=\"u-d-out\">pre-list\n<ul>\n<li style=\"list-style: none\">loose-before</li>\n<li id=\"u-l-in\" style=\"padding:1px;\">\n<div class=\"d-in\">inside scored divsecond para</div>\n<br />\ntail in li<br />\nloose-after</li>\n</ul>\npost-list</div>",
+      "saved_source_matches": true,
+      "local_html": "<div id=\"u-d-out\">pre-list\n<ul>\n<li style=\"list-style: none\">loose-before</li>\n<li id=\"u-l-in\" style=\"padding:1px;\">\n<div class=\"d-in\">inside scored divsecond para</div>\n<br />\ntail in li<br />\nloose-after</li>\n</ul>\npost-list</div>",
+      "local_matches_live": true
+    },
+    "rc240_12_i633_div_ul_scored_crossed_div_tail_loose": {
+      "slug": "w102-rc240-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-12",
+      "source": "[[div]]\n[[ul_]]\n[[li]]\n[[div_]]d[[/div]]\ntail\n[[/li]]\nloose\n[[/ul]]\n[[/div]]",
+      "source_sha256": "982a6975edfd51b6230addb1b59bc6d9e632ae27656b042ea2d882593831806c",
+      "live_html": "<div>\n<ul>\n<li>[[div_]]d</li>\n</ul>\n</div>\n<br />\ntail<br />\nloose[[/div]]",
+      "saved_source_matches": true,
+      "local_html": "<div>\n<ul>\n<li>[[div_]]d</li>\n</ul>\n</div>\n<br />\ntail<br />\nloose[[/div]]",
+      "local_matches_live": true
+    },
+    "rc240_13_i634_mc_ol_scored_mixed_close_tail": {
+      "slug": "w102-rc240-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-13",
+      "source": "[[Ol_]]\n[[Li]]a\n* n\n[[/Li]]\n[[li]]b[[/li]]\n[[/oL]]\ntail",
+      "source_sha256": "900c25c64de71734618f39d122ba8b058c673c29e6aee46b0c1cf39016b72664",
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>n</li>\n</ul>\n<ul>\n<li>btail</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>n</li>\n</ul>\n<ul>\n<li>btail</li>\n</ul>",
+      "local_matches_live": true
+    },
+    "rc240_14_i634_mc_ul_then_text_then_ol_scored": {
+      "slug": "w102-rc240-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-14",
+      "source": "[[Ul]][[Li]]u[[/Li]][[/Ul]]\nmid\n[[Ol_]][[Li]]o[[/Li]][[/Ol]]",
+      "source_sha256": "1df70d470f63dc7ea889741511abb338b26bfc6f55ee92e284d27f26cb2e76c8",
+      "live_html": "<ul>\n<li>umid</li>\n<li>o",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>umid</li>\n<li>o",
+      "local_matches_live": true
+    },
+    "rc240_15_i635_mc_ul_nested_ol_scored_after": {
+      "slug": "w102-rc240-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-15",
+      "source": "[[Ul]]\n[[Li]]a\n[[ol_]]\n[[Li]]b[[/Li]]\n[[/ol]]\n[[/Li]]\n[[/Ul]]\nafter",
+      "source_sha256": "0d9fa5bb3c0e1c5a95c52f5686ff647128041e1615766bf18773dad8f755bf15",
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\nafter",
+      "saved_source_matches": true,
+      "local_html": "<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>\nafter",
+      "local_matches_live": true
+    },
+    "rc240_16_i635_div_mc_ul_unclosed_li": {
+      "slug": "w102-rc240-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-16",
+      "source": "[[div]]\n[[UL]]\n[[LI]]first\n[[LI]]second\n[[/LI]]\n[[/UL]]\n[[/div]]",
+      "source_sha256": "e5cb50595333df5e01883b1ec309afdf52f0127e8bcbe3fe1dafb6bde251b947",
+      "live_html": "<div>\n<ul>\n<li>first<br />\n[[LI]]second<br /></li>\n</ul>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div>\n<ul>\n<li>first<br />\n[[LI]]second<br /></li>\n</ul>\n</div>",
+      "local_matches_live": true
+    },
+    "rc240_17_i635_collapsible_mc_ol_inline": {
+      "slug": "w102-rc240-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-17",
+      "source": "[[collapsible show=\"M\" hide=\"N\"]]\n[[Ol]] [[Li]]x[[/Li]] [[/Ol]]\n[[/collapsible]]",
+      "source_sha256": "a1d2c1098cc63e4496a0aec3229259d554bd8c527006fab983c482f992c64573",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">M</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">N</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>x</li>\n</ul>\n</div>\n</div>\n</div>",
+      "saved_source_matches": true,
+      "local_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">M</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">N</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>x</li>\n</ul>\n</div>\n</div>\n</div>",
+      "local_matches_live": true
+    },
+    "rc240_18_i635_ctrl_mc_ul_loose_prefix_tail": {
+      "slug": "w102-rc240-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w102-rc240-18",
+      "source": "[[Ul]]\nLoose\n[[Li]]Item[[/Li]]\n[[/Ul]]\n\nTail",
+      "source_sha256": "104336f5d31fb1b12db464b4e6052f76096b3d16002cdcfdc941dd8ad73183c2",
+      "live_html": "<p>Loose</p>\n<ul>\n<li>Item<br />\nTail</li>\n</ul>",
+      "saved_source_matches": true,
+      "local_html": "<p>Loose</p>\n<ul>\n<li>Item<br />\nTail</li>\n</ul>",
+      "local_matches_live": true
+    }
+  }
+}
