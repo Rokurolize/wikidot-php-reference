@@ -308,23 +308,21 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $gap = substr($body, $rowCursor);
         $innerCloseTail = null;
         if (trim($gap) !== '') {
-            // REFCORR153 (#289) + REFCORR156 (#301): when trailing non-row
-            // content after the final valid [[row]]...[[/row]] consists of one
-            // or more invalid-head row blocks (e.g. scored [[row_]]...[[/row]])
-            // whose inner bodies each satisfy isValidRowBody(), live's outer
-            // table grammar still accepts the table and lets Stage 2 Tidy
-            // foster-parent the trailing raw text before <table>. If any
-            // trailing [[row_]] block has an invalid or unclosed cell body
-            // (#301), reject the whole table.
+            // REFCORR153 (#289) + REFCORR156 (#301) + REFCORR160 (#320, #326) +
+            // REFCORR186 (#417): when trailing non-row content after the final
+            // valid [[row]]...[[/row]] consists of one or more trailing row
+            // blocks (including scored [[row_]]...[[/row]] containing scored
+            // [[cell_]]/[[hcell_]] or arbitrary text) whose inner bodies each
+            // end with [[/cell]] or [[/hcell]], live's outer table grammar
+            // still accepts the table and lets Stage 2 Tidy foster-parent the
+            // trailing raw text before <table>. If any trailing row block does
+            // not end with a cell closer (#301), reject the whole table.
             $trailingRowRe = '~\[\[row((?:\s[^\]]*)?|[^\s\]][^\]]*)\]\](.*?)\[\[/row\]\]~si';
             preg_match_all($trailingRowRe, $gap, $trailingRows, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             $validTrailingRows = (count($trailingRows) > 0);
             $trCursor = 0;
             foreach ($trailingRows as $tr) {
-                $isScoredRow = ($tr[1][0] !== '' && !preg_match('/^\s/', $tr[1][0]));
-                $rowBodyOk = $isScoredRow
-                    ? $this->isValidRowBody($tr[2][0], $cellRe)
-                    : (preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $tr[2][0]) === 1);
+                $rowBodyOk = (preg_match('~\[\[/(?:cell|hcell)\]\]\s*\z~i', $tr[2][0]) === 1);
                 if (trim(substr($gap, $trCursor, $tr[0][1] - $trCursor)) !== ''
                     || !$rowBodyOk) {
                     $validTrailingRows = false;
