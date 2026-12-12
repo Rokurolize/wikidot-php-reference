@@ -115,8 +115,11 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // REFCORR195 (#447, #449): scored [[span_]] never hoists trailing inner
         // horizontal whitespace outside </span>, and a whitespace-only scored
         // [[span_]] after a collapsed line break drops its hoisted lead space.
+        // REFCORR218 (#526): scored [[span_]] never hoists leading inner
+        // horizontal whitespace outside <span> either (attributed, unattributed,
+        // or whitespace-only).
         $content = $edge['body'];
-        $leadSpace = $suppressLeadHoist ? '' : $edge['lead'];
+        $leadSpace = ($scored || $suppressLeadHoist) ? '' : $edge['lead'];
         $trailSpace = ($scored || $suppressTrailHoist) ? '' : $edge['trail'];
         $preservesBlockMarkerEdge = $edge['preserves_block_marker_edge'];
 
