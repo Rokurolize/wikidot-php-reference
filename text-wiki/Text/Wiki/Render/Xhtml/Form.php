@@ -20,21 +20,13 @@ class Text_Wiki_Render_Xhtml_Form extends Text_Wiki_Render {
         }
         if (isset($options['text'])) {
             $line = Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($options['text']);
-            // Live Form's literal lines indent with a Wikidot nbsp/space
-            // alternation: each leading pair of spaces is &nbsp;&#32;, with
-            // a trailing single space rendered as &#32; (probes
-            // muse-probe-r2formraw-form-basic, -formindent1).
-            $prefix = '';
-            while (substr($line, 0, 10) === '&#32;&#32;') {
-                $prefix .= '&nbsp;&#32;';
-                $line = substr($line, 10);
-            }
-            if (substr($line, 0, 5) === '&#32;') {
-                $prefix .= '&#32;';
-                $line = substr($line, 5);
-            }
+            // REFCORR183 (#409): live Form converts every consecutive pair of
+            // spaces anywhere on the line (leading, mid-line, or trailing)
+            // left-to-right into &nbsp;&#32;, leaving an odd space as &#32;
+            // (probes muse-probe-r2formraw-form-basic, -formindent1, w67-s3-min-04/10).
+            $line = str_replace('&#32;&#32;', '&nbsp;&#32;', $line);
             return '<span style="white-space: pre-wrap;">'
-                . $prefix . $line
+                . $line
                 . '</span>';
         }
         // Kept for compatibility with original Wikidot's begin/field/end token

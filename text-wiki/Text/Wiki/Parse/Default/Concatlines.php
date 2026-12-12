@@ -55,7 +55,9 @@ class Text_Wiki_Parse_Concatlines extends Text_Wiki_Parse {
                     ? substr($source, $index + 2)
                     : substr($source, $index + 2, $lineEnd - $index - 2);
                 $marker = trim($line, " \t");
-                if (preg_match('/^\[\[div_?(?:[ \t].*)?\]\]$/i', $marker)) {
+                // REFCORR183 (#410): do not allow attribute tail to span across `]]`,
+                // so single-line `[[div ...]]...[[/div]]` is not treated as a standalone opener.
+                if (preg_match('/^\[\[div_?(?:[ \t](?:(?!\]\]).)*)?\]\]$/i', $marker)) {
                     $lineStart = strrpos($out, "\n");
                     $lead = ($lineStart === false)
                         ? $out : substr($out, $lineStart + 1);
