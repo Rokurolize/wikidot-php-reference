@@ -1232,6 +1232,29 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return false;
     }
 
+    // REFCORR209 (#493): check whether a scored Anchor token follows an
+    // explicit_list_end in the same run (e.g. `[[/ol]]\n[[a_ ...]]a2[[/a]]\ntail`).
+    protected function runHasScoredAnchorAfterListEnd(array $segments) {
+        $seenClose = false;
+        foreach ($segments as $seg) {
+            if (!isset($seg['token'])) {
+                continue;
+            }
+            $tid = $seg['token'];
+            if (!isset($this->wiki->tokens[$tid])) {
+                continue;
+            }
+            $tok = $this->wiki->tokens[$tid];
+            $ruleLower = strtolower($tok[0]);
+            if ($ruleLower === 'list' && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'explicit_list_end') {
+                $seenClose = true;
+            } elseif ($seenClose && $ruleLower === 'anchor' && !empty($tok[1]['scored'])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     protected function runHasExplicitNoneItemEnd($run) {
         return Text_Wiki_Internal_TokenStream::anyToken(
             $run,
@@ -1310,7 +1333,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     return $run;
                 }
                 if ($type === 'explicit_list_end' && !empty($tok[1]['no_li_root'])
-                    && ($hasExplicitListStart || !$this->runHasTrailingTextAfterListEnd($segments))) {
+                    && (($hasExplicitListStart && !$this->runHasScoredAnchorAfterListEnd($segments))
+                        || !$this->runHasTrailingTextAfterListEnd($segments))) {
                     return $run;
                 }
                 if ($type === 'explicit_br_no_nl'

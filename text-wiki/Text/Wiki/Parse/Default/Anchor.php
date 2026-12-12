@@ -454,11 +454,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 }
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,3})\z/', $out, $fbm)
                     && isset($this->wiki->tokens[(int)$fbm[1]])
-                    && $this->wiki->tokens[(int)$fbm[1]][0] === 'Footnoteblock'
+                    && ($this->wiki->tokens[(int)$fbm[1]][0] === 'Footnoteblock'
+                        || $this->wiki->tokens[(int)$fbm[1]][0] === 'Bibliography')
                     && isset($this->wiki->tokens[(int)$fbm[1]][1]['type'])
                     && $this->wiki->tokens[(int)$fbm[1]][1]['type'] === 'end') {
-                    // REFCORR169 (#351): Footnoteblock::process() appends a synthetic
-                    // trailing \n, so a blank line after [[footnoteblock]] leaves \n\n\n;
+                    // REFCORR169 (#351) / REFCORR209 (#487): Footnoteblock::process() and
+                    // Bibliography::process() append a synthetic trailing \n, so a blank line
+                    // after [[footnoteblock]] or [[/bibliography]] leaves \n\n\n;
                     // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
                     $out = substr($out, 0, -strlen($fbm[2]));
                     $scoredJoinedPrev = true;
@@ -534,7 +536,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
                 $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
-                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note|=|>|<|==|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                if (!$nextIsBlock
+                    && preg_match('/^\n{1,2}' . $delimQ . '(\d+)' . $delimQ . '/', $afterScored, $nbm)
+                    && isset($this->wiki->tokens[(int)$nbm[1]])
+                    && $this->wiki->tokens[(int)$nbm[1]][0] === 'Bibliography'
+                    && isset($this->wiki->tokens[(int)$nbm[1]][1]['type'])
+                    && $this->wiki->tokens[(int)$nbm[1]][1]['type'] === 'start') {
+                    // REFCORR209 (#487): Bibliography runs before Anchor; do not pull
+                    // an already-tokenized Bibliography block onto a preceding scored [[a_]].
+                    $nextIsBlock = true;
+                }
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
