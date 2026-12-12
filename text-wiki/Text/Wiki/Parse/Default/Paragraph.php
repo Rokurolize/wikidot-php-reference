@@ -234,7 +234,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // preceding inline run bare.
         $delimQ = preg_quote($delim, '/');
         $scoredBeforeBlock = array();
-        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true, 'Note' => true, 'Toc' => true, 'Div' => true);
+        $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true, 'Note' => true, 'Toc' => true, 'Div' => true, 'Blockquote' => true);
         foreach ($scoredAnchors as $endTok => $startTok) {
             $followedByBareBlock = false;
             if (preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
@@ -245,11 +245,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     if ($nextRule === 'Heading') {
                         $followedByBareBlock = isset($nextTok[1]['type'])
                             && ($nextTok[1]['type'] === 'start' || $nextTok[1]['type'] === 'start-notoc');
-                    } elseif ($nextRule === 'Note') {
+                    } elseif ($nextRule === 'Note' || $nextRule === 'Div' || $nextRule === 'Blockquote') {
                         $followedByBareBlock = isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start';
-                    } elseif ($nextRule === 'Div') {
-                        $followedByBareBlock = !empty($nextTok[1]['scored'])
-                            && isset($nextTok[1]['type']) && $nextTok[1]['type'] === 'start';
                     } else {
                         $followedByBareBlock = true;
                     }
