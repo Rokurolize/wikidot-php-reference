@@ -185,17 +185,26 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
         if ($sid !== null && $labelSize === null) {
             $endPos = null;
             $endId = null;
+            $hasNestedSpanOrSize = false;
             if (preg_match_all('/' . $q . '(\d+)' . $q . '/', $content, $ms, PREG_OFFSET_CAPTURE)) {
                 $sizeDepth = 1;
                 foreach ($ms[1] as $mi => $candidate) {
                     $eid = (int)$candidate[0];
                     $pos = $ms[0][$mi][1];
                     $et = isset($this->wiki->tokens[$eid]) ? $this->wiki->tokens[$eid] : null;
-                    if (!$et || $et[0] !== 'Size' || !isset($et[1]['type'])) {
+                    if (!$et || !isset($et[1]['type'])) {
+                        continue;
+                    }
+                    if ($et[0] === 'Span' && $et[1]['type'] === 'end') {
+                        $hasNestedSpanOrSize = true;
+                        continue;
+                    }
+                    if ($et[0] !== 'Size') {
                         continue;
                     }
                     if ($et[1]['type'] === 'start') {
                         $sizeDepth++;
+                        $hasNestedSpanOrSize = true;
                         continue;
                     }
                     if ($et[1]['type'] !== 'end') {
@@ -228,7 +237,13 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
                 } elseif ($simpleBody) {
                     $rescopeBody = true;
                 }
-            } elseif ($simpleBody) {
+            } elseif ($simpleBody && !$hasNestedSpanOrSize) {
+                // REFCORR242 (#641): when a single-line collapsible body
+                // contains a nested [[size]] or [[span]] closer while the outer
+                // [[size]] stays open past [[/collapsible]], do not manually
+                // rescope or re-open $outerStart after [[/collapsible]]; leave
+                // the original outer Size:start intact so Stage 2 libtidy
+                // terminates outer-span propagation at the inner </span>.
                 $rescopeBody = true;
             }
 
