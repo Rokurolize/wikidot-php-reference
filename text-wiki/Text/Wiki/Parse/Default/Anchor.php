@@ -341,8 +341,29 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // REFCORR154 (#286): strip all leading blank lines ([ \t]*\n+)
                             // after a scored [[a_]] opener in split nested anchors.
                             $segIsScored = !empty($segScoredFlags[$idx]);
+                            $segHeadingLead = false;
+                            $segBqWrap = false;
                             if ($segIsScored && preg_match('/^[ \t]*\n+/', $segBody, $lm)) {
                                 $segBody = substr($segBody, strlen($lm[0]));
+                                // REFCORR225 (#562): preserve a single leading newline before a
+                                // + heading or > blockquote inside a split scored [[a_]] so
+                                // line-anchored Heading/Blockquote rules still match.
+                                if (preg_match('/^(?:>+ |\+{1,6}\*?[ \t]+)/', $segBody) === 1) {
+                                    $segBody = "\n" . $segBody;
+                                    $segBqWrap = true;
+                                    if (preg_match('/^\n\+{1,6}\*?[ \t]+/', $segBody) === 1) {
+                                        $segHeadingLead = true;
+                                    }
+                                }
+                            }
+                            // REFCORR225 (#561): when the next split segment is a scored [[a_]],
+                            // strip 1-2 trailing newlines from the current segment (unless it ends
+                            // with a block line) so the nested scored anchor joins flush.
+                            if ($idx < $splitCount && !empty($segScoredFlags[$idx + 1])) {
+                                $segEndsWithBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|>+ [^\n]*)\n{1,2}\z/', $segBody) === 1);
+                                if (!$segEndsWithBlock && preg_match('/([^\n])(\n{1,2})\z/s', $segBody, $snm)) {
+                                    $segBody = substr($segBody, 0, -strlen($snm[2]));
+                                }
                             }
                             // REFCORR222 (#550): only strip trailing \n before the first [[/a]]
                             // when the outer anchor is scored; an unscored outer [[a]] wrapping
@@ -379,11 +400,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             if ($segScored) {
                                 $sOpts['scored'] = true;
                                 $eOpts['scored'] = true;
+                                if ($segBqWrap) {
+                                    $sOpts['scored_bq_wrap'] = true;
+                                }
                             }
                             $sTok = $this->wiki->addToken($this->rule, $sOpts);
                             $eTok = $this->wiki->addToken($this->rule, $eOpts);
                             if ($segScored) {
                                 $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                                if ($segBqWrap) {
+                                    $this->wiki->vars['scored_anchors'][$sTok] = $sTok;
+                                }
                                 if ($idx === 0) {
                                     $firstStartTok = $sTok;
                                 }
@@ -412,8 +439,18 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $emitConsumed .= $part;
                         }
                         if ($lastSegScored) {
+                            // REFCORR225 (#561): strip 1-2 leading newlines after a scored inner
+                            // [[a_]]'s [[/a]] closer before non-block tail text.
+                            $consumedStartsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $emitConsumed) === 1);
+                            if (!$consumedStartsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
+                                $emitConsumed = substr($emitConsumed, strlen($clm[0]));
+                            }
                             $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
-                        } elseif ($scored && substr($emitConsumed, -1) === "\n") {
+                        } elseif ($scored) {
+                            if (substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
+                                $emitConsumed = substr($emitConsumed, 1);
+                            }
+                            if (substr($emitConsumed, -1) === "\n") {
                             if (trim($emitConsumed, " \t\n") === '') {
                                 $emitConsumed = substr($emitConsumed, 0, -1);
                             } elseif (substr($emitConsumed, -2) !== "\n\n") {
@@ -424,6 +461,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
                                 $emitConsumed = substr($emitConsumed, 0, -1)
                                     . $this->wiki->addToken('Newline', array());
+                            }
                             }
                         }
                         // REFCORR158 (#306): when an unscored nested anchor's $consumedText
@@ -511,11 +549,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // [[a]]\n\n[[/a]] anchor across a blank line (REFCORR125 #195).
                 $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|>+ [^\n]*)\n{1,2}$/', $out) === 1);
                 $prevIsAnchor = false;
+                $prevCollapsedTrailBreak = false;
                 $delimQ = preg_quote($this->wiki->delim, '/');
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{1,2}$/', $out, $am)) {
                     $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
                     if ($atok !== null && $atok[0] === 'Anchor') {
                         $prevIsAnchor = true;
+                    }
+                } elseif (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $out, $ctm)) {
+                    $ctok = isset($this->wiki->tokens[(int)$ctm[1]]) ? $this->wiki->tokens[(int)$ctm[1]] : null;
+                    if ($ctok !== null && $ctok[0] === 'Anchor' && !empty($ctok[1]['scored'])) {
+                        $prevCollapsedTrailBreak = true;
                     }
                 }
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,3})\z/', $out, $fbm)
@@ -604,7 +648,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         // REFCORR195 (#448) + REFCORR216 (#518): strip all trailing
                         // blank lines and indented standalone Comment lines inside
                         // scored [[a_]] before [[/a]], matching live Wikidot.
-                        while (preg_match('/(\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+\z/', $body, $tm)
+                        while (preg_match('/\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\z/', $body, $tm)
                             && $isAnchorCommentOnly($tm[0])) {
                             $body = substr($body, 0, strlen($body) - strlen($tm[0]));
                         }
@@ -722,7 +766,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             // REFCORR147 (#269) & REFCORR192 (#438): do not hoist leading inner
             // horizontal whitespace outside <a> when scored [[a_]] collapsed a
             // preceding single line break (or is whitespace-only after joining).
-            if ($leadSpace && !($scoredJoinedPrev && ($body === '' || $scoredJoinedSingleNl))) {
+            if ($leadSpace && !(($scoredJoinedPrev && ($body === '' || $scoredJoinedSingleNl)) || ($scored && !empty($prevCollapsedTrailBreak)))) {
                 $prevChar = ($out !== '') ? substr($out, -1) : '';
                 if ($prevChar !== '' && $prevChar !== "\n" && $prevChar !== ' ' && $prevChar !== "\t") {
                     $prefix = ' ';

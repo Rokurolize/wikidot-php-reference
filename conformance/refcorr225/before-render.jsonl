@@ -1,0 +1,16 @@
+{"id": "561-witness", "output": "<a href=\"https://example.com/a1\">outer1<br /></a> <a href=\"https://example.com/a2\">inner2</a><br />\nouter-tail"}
+{"id": "561-var-blank-tail", "output": "<a href=\"https://example.com/a1\">outer1<br /></a> <a href=\"https://example.com/a2\">inner2</a>outer-tail"}
+{"id": "561-var-block-tail", "output": "<a href=\"https://example.com/a1\">outer1<br /></a> <a href=\"https://example.com/a2\">inner2</a>\n<hr />\nouter-tail"}
+{"id": "561-ctrl-unscored-inner", "output": "<p><a href=\"https://example.com/a1\">outer1<br /></a> <a href=\"https://example.com/a2\"><br />\ninner2</a><br />\nouter-tail<br /></p>"}
+{"id": "562-witness", "output": "<p><a href=\"https://example.com/a3\">+ Heading inside a_<br /></a> <a href=\"https://example.com/a4\">nested unscored</a></p>"}
+{"id": "562-var-h2-star", "output": "<p><a href=\"https://example.com/a3\">++* Sub Heading<br /></a> <a href=\"https://example.com/a4\">nested unscored</a></p>"}
+{"id": "562-var-bq-nested-a", "output": "<p><a href=\"https://example.com/a3\">&gt; Quoted line<br /></a> <a href=\"https://example.com/a4\">nested unscored</a></p>"}
+{"id": "562-ctrl-heading-only", "output": "<h1 id=\"toc0\"><a href=\"https://example.com/a3\"><span>Heading inside a_</span></a></h1>"}
+{"id": "563-witness", "output": "<a href=\"#e2\"></a> <a href=\"#e3\"></a>"}
+{"id": "563-var-nonempty-lead-space", "output": "<a href=\"#e2\">foo</a> <a href=\"#e3\">bar</a>"}
+{"id": "563-var-three-chained", "output": "<a href=\"#e1\"></a> <a href=\"#e2\"></a> <a href=\"#e3\">tail</a>"}
+{"id": "563-ctrl-same-line-space", "output": "<a href=\"#e2\">foo</a> <a href=\"#e3\">bar</a>"}
+{"id": "564-witness", "output": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span><br /></p>\n<hr /></div>"}
+{"id": "564-var-plain-text-hr", "output": "<div class=\"inner\">\n<p>hello</p>\n<hr /></div>"}
+{"id": "564-var-raw-no-hr", "output": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span><br /></p>\n</div>"}
+{"id": "564-ctrl-no-swallow-hr", "output": "<div class=\"inner\">\n<p><span style=\"white-space: pre-wrap;\">[[/a]]&#32;----&#32;~~~~</span></p>\n<hr /></div>"}

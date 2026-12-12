@@ -227,9 +227,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         foreach ($matches[1] as $tidStr) {
             $presentTokens[$delim . $tidStr . $delim] = true;
         }
+        // REFCORR225 (#564): when an unscored [[div]] swallows a scored [[a_]]
+        // opener and its orphaned closing token is immediately followed by a
+        // horizontal rule (----), live keeps the preceding inline run bare.
+        $delimQ = preg_quote($delim, '/');
+        $orphanedBeforeHoriz = array();
         foreach ($scoredAnchors as $endTok => $startTok) {
             if (!isset($presentTokens[$startTok])) {
-                $this->scopedScoredAnchors[$endTok] = true;
+                if (preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
+                    && isset($this->wiki->tokens[(int)$hm[1]])
+                    && $this->wiki->tokens[(int)$hm[1]][0] === 'Horiz') {
+                    $orphanedBeforeHoriz[$endTok] = true;
+                } else {
+                    $this->scopedScoredAnchors[$endTok] = true;
+                }
             }
         }
         $tabDepth = 0;
@@ -262,7 +273,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
-                    $this->scopedScoredAnchors[$lit] = true;
+                    if ($tabDepth > 0 || $collapsibleDepth > 0 || empty($orphanedBeforeHoriz[$lit])) {
+                        $this->scopedScoredAnchors[$lit] = true;
+                    }
                 } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
                     && isset($tok[1]['type']) && $tok[1]['type'] === 'start') {
                     // REFCORR162 (#328): Tabview::_handleTab() and Collapsible::process()
