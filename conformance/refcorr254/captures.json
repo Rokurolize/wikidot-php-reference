@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "round": "REFCORR254",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "slug_range": "w112-rc254-01..w112-rc254-18",
+    "base_commit": "f553ee5e08aa018e4ca682571729d9d127363f19",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "w112-rc254-01": {
+      "slug": "w112-rc254-01",
+      "issue": "#684",
+      "description": "#684 witness: flatten_tail blank line after swallowed [[/ul]] in [[ol]]",
+      "source": "[[ol]]\n[[li]]outer\n[[UL_]]\n[[li]]u1[[/li]]\n[[/ul]]\n\nafter\n[[/li]]\n[[/ol]]",
+      "source_sha256": "c96c866513aa253487ecf2d4b6b713a5531e12a11d10a840dc628c3e6a47b3bc",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>outer</li>\n<li>u1after<br /></li>\n</ol>\n<br />"
+    },
+    "w112-rc254-02": {
+      "slug": "w112-rc254-02",
+      "issue": "#684",
+      "description": "#684 variant: flatten_tail blank line after swallowed [[/ol]] in [[ul]]",
+      "source": "[[ul]]\n[[li]]outer\n[[OL_]]\n[[li]]o1[[/li]]\n[[/ol]]\n\nafter\n[[/li]]\n[[/ul]]",
+      "source_sha256": "df9a79a2af6f78c15b234218057a9809696b2f1442e4fd79856ae7366c513141",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>outer</li>\n<li>o1after<br /></li>\n</ul>\n<br />"
+    },
+    "w112-rc254-03": {
+      "slug": "w112-rc254-03",
+      "issue": "#684",
+      "description": "#684 variant: flatten_tail blank line after swallowed unscored [[UL]] closer",
+      "source": "[[ol]]\n[[li]]outer\n[[UL]]\n[[li]]u1[[/li]]\n[[/ul]]\n\nafter\n[[/li]]\n[[/ol]]",
+      "source_sha256": "5d7e1e09d35221cb1736eb170b1637f54efc9d48d919cd1c89c8cb8041b628b8",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>outer<br /></li>\n<li>u1<br />\nafter<br /></li>\n</ol>\n<br />"
+    },
+    "w112-rc254-04": {
+      "slug": "w112-rc254-04",
+      "issue": "#685",
+      "description": "#685 witness: scored uppercase [[UL_]] inside [[=]] followed by blank line and [[ul]]",
+      "source": "[[=]]\n[[UL_]]\n[[li]]a[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]b[[/li]]\n[[/ul]]\n[[/=]]",
+      "source_sha256": "f042c4d7e0834e2cdde2fd29c417f5df2c89abea367a5c7951dde602f8ebe427",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: center;\">\n<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n</div>"
+    },
+    "w112-rc254-05": {
+      "slug": "w112-rc254-05",
+      "issue": "#685",
+      "description": "#685 variant: scored uppercase [[OL_]] inside [[>]] followed by blank line and [[ol]]",
+      "source": "[[>]]\n[[OL_]]\n[[li]]a[[/li]]\n[[/ol]]\n\n[[ol]]\n[[li]]b[[/li]]\n[[/ol]]\n[[/>]]",
+      "source_sha256": "85cad81c86a2343729397f1c89c6ae0cde2fa7862feae8cf2cee67ea824d576b",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: right;\">\n<ul>\n<li>a\n<ol>\n<li>b</li>\n</ol>\n</li>\n</ul>\n</div>"
+    },
+    "w112-rc254-06": {
+      "slug": "w112-rc254-06",
+      "issue": "#685",
+      "description": "#685 control: root-level scored uppercase [[UL_]] followed by blank line and [[ul]] closes as sibling",
+      "source": "[[UL_]]\n[[li]]a[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]b[[/li]]\n[[/ul]]",
+      "source_sha256": "3a3de388564aff5c0fc8d7e8ce245f916d22636acb78cad715774581515c30f6",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>b</li>\n</ul>\n<br />"
+    },
+    "w112-rc254-07": {
+      "slug": "w112-rc254-07",
+      "issue": "#686",
+      "description": "#686 minimal witness: [[span]] opened inside [[li]] of [[ul_]] crossing [[/li]]/[[/ul]] with blank line",
+      "source": "[[ul_]]\n[[li]][[span]]b\n\nc[[/li]]\n[[/ul]]\ntail[[/span]]",
+      "source_sha256": "6cd321e723967fe676fba99e453d78fe0cf50d693425590c35c06b64d17a1f2b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li><span>b<br />\n<br /></span>\n<p><span>c</span></p>\n</li>\n</ul>\n<span>tail</span>"
+    },
+    "w112-rc254-08": {
+      "slug": "w112-rc254-08",
+      "issue": "#686",
+      "description": "#686 witness: [[span_]] closes in [[li]] 1, new [[span]] opens in [[li]] 2 and crosses [[/ul]]",
+      "source": "[[span_]]lead\n[[ul_]]\n[[li]]a[[/span]][[/li]]\n[[li]][[span]]b\n\nc[[/li]]\n[[/ul]]\ntail[[/span]]",
+      "source_sha256": "6fa16cba5dc55734333f607b6b311626c3d08c2a5d88eccbcbb906295a77e375",
+      "saved_source_matches": true,
+      "live_html": "<p><span>lead</span></p>\n<ul>\n<li><span>a</span></li>\n<li><span>b<br />\n<br /></span>\n<p><span>c</span></p>\n</li>\n</ul>\n<span>tail</span>"
+    },
+    "w112-rc254-09": {
+      "slug": "w112-rc254-09",
+      "issue": "#686",
+      "description": "#686 control: [[span]] opened and closed within same [[li]] before blank line",
+      "source": "[[ul_]]\n[[li]][[span]]b[[/span]]\n\nc[[/li]]\n[[/ul]]",
+      "source_sha256": "0788d0c79e8c90391935d9d0b514603dfbddd27315fead473ef91d3b29e9fa6d",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li><span>b</span>c</li>\n</ul>"
+    },
+    "w112-rc254-10": {
+      "slug": "w112-rc254-10",
+      "issue": "#687",
+      "description": "#687 minimal witness: unscored [[span]] crossing [[ul_]] with blank-line [[li]]",
+      "source": "[[span]]lead\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\ntail[[/span]]",
+      "source_sha256": "9003526f38004c6961ee69504c32dd45db99979d6ea81cc67584a62169e664cf",
+      "saved_source_matches": true,
+      "live_html": "<p><span>lead</span></p>\n<ul>\n<li><span>a<br />\n<br /></span>\n<p><span>b</span></p>\n</li>\n</ul>\n<span>tail</span>"
+    },
+    "w112-rc254-11": {
+      "slug": "w112-rc254-11",
+      "issue": "#687",
+      "description": "#687 witness: unscored [[span]] crossing [[ul_]] with 2 blank-line [[li]] items",
+      "source": "[[span]]lead\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[li]]c\n\nd[[/li]]\n[[/ul]]\ntail[[/span]]",
+      "source_sha256": "b3b1fe5fec9791711195d5027ea82009571f3219e40e83655ddd056dae2c2027",
+      "saved_source_matches": true,
+      "live_html": "<p><span>lead</span></p>\n<ul>\n<li><span>a<br />\n<br /></span>\n<p><span>b</span></p>\n</li>\n<li><span>c<br />\n<br /></span>\n<p><span>d</span></p>\n</li>\n</ul>\n<span>tail</span>"
+    },
+    "w112-rc254-12": {
+      "slug": "w112-rc254-12",
+      "issue": "#687",
+      "description": "#687 control: scored [[span_]] crossing [[ul_]] keeps trailing blank-line segment bare",
+      "source": "[[span_]]lead\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\ntail[[/span]]",
+      "source_sha256": "424fad75675b5f4470d1304babc83b2801ae7441b5f4bbaa33d0422a6c645a15",
+      "saved_source_matches": true,
+      "live_html": "<p><span>lead</span></p>\n<ul>\n<li><span>a<br />\n<br />\nb</span></li>\n</ul>\n<span>tail</span>"
+    },
+    "w112-rc254-13": {
+      "slug": "w112-rc254-13",
+      "issue": "#688",
+      "description": "#688 witness: literal [[=]] + lead text before [[ul]] with blank-line [[li]]",
+      "source": "[[=]]\nlead\n[[ul]]\n[[li]]a[[/=]][[/li]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]",
+      "source_sha256": "73a4a1169c6a5790b7de5ea35f995291a4703f306119c951e621870f9389c124",
+      "saved_source_matches": true,
+      "live_html": "<p>[[=]]<br />\nlead<br /></p>\n<ul>\n<li>a[[/=]]</li>\n<li>bc</li>\n</ul>\n<br />"
+    },
+    "w112-rc254-14": {
+      "slug": "w112-rc254-14",
+      "issue": "#688",
+      "description": "#688 variant: 2-line prose lead before [[ul]] with blank-line [[li]] wraps in <p>",
+      "source": "line1\nline2\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]",
+      "source_sha256": "636e4831f448b4b19445f2a625ef976a9cbc3a7896715d57205a318e55890949",
+      "saved_source_matches": true,
+      "live_html": "<p>line1<br />\nline2<br /></p>\n<ul>\n<li>ab</li>\n</ul>\n<br />"
+    },
+    "w112-rc254-15": {
+      "slug": "w112-rc254-15",
+      "issue": "#688",
+      "description": "#688 control: literal [[=]] + lead text before [[ul]] without blank line in [[li]] stays bare",
+      "source": "[[=]]\nlead\n[[ul]]\n[[li]]a[[/=]][[/li]]\n[[/ul]]",
+      "source_sha256": "56197d7f22c6e11f5b04fc8c3ce4bcc779d61d2a62dbbdefb26bbb7766be9442",
+      "saved_source_matches": true,
+      "live_html": "[[=]]<br />\nlead<br />\n<ul>\n<li>a[[/=]]</li>\n</ul>\n<br />"
+    },
+    "w112-rc254-16": {
+      "slug": "w112-rc254-16",
+      "issue": "#689",
+      "description": "#689 minimal witness: [[ul_]] with blank-line [[li]] inside [[table]][[row]][[cell]] after separate-line prose",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nlead\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "e5cbcad1aaa95402e75c9fdddf492ede2b10dd9df04ca766cea6d90a9b00d843",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>lead</p>\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n</td>\n</tr>\n</table>"
+    },
+    "w112-rc254-17": {
+      "slug": "w112-rc254-17",
+      "issue": "#689",
+      "description": "#689 witness: [[ul_]] with blank-line [[li]] inside [[cell]] with leading and trailing prose",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nlead\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\ntail\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "b48dff7b20d1bf60bd50fdc13e308070d830d11376d1cd9300fe299d427e0af8",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>lead</p>\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\ntail</td>\n</tr>\n</table>"
+    },
+    "w112-rc254-18": {
+      "slug": "w112-rc254-18",
+      "issue": "#689",
+      "description": "#689 variant: [[ol_]] with blank-line [[li]] inside [[hcell]] after separate-line prose",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\nlead\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "d100b5613a3b93fbc21a344fef92a0a3be5807ebbc58447bae0e2d80b4049861",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>\n<p>lead</p>\n<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n</th>\n</tr>\n</table>"
+    }
+  }
+}
