@@ -1,0 +1,12 @@
+{"id": "i419-min-01-bq-end-between-li", "output": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<br />\n<ul>\n<li>outside bq</li>\n</ul>\n<br />"}
+{"id": "i419-min-02-bq-start-between-li", "output": "<ol>\n<li>before bq\n<blockquote><br />\n<ul>\n<li>inside bq</li>\n</ul>\n</blockquote>\n</li>\n</ol>\n<br />"}
+{"id": "i419-var-01-ol-bq-end", "output": "<blockquote>\n<ol>\n<li>item 1</li>\n</ol>\n</blockquote>\n<br />\n<ul>\n<li>outside bq<br />"}
+{"id": "i419-var-02-ul-bq-start", "output": "<ul>\n<li>before bq\n<blockquote><br />\n<ul>\n<li>inside bq</li>\n</ul>\n<br /></blockquote>"}
+{"id": "i419-var-03-nested-bq-step-down", "output": "<blockquote>\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n</blockquote>\n<br />\n<ul>\n<li>shallow</li>\n</ul>\n<br /></blockquote>"}
+{"id": "i419-var-04-nested-bq-step-up", "output": "<blockquote>\n<ul>\n<li>shallow\n<blockquote><br />\n<ul>\n<li>deep</li>\n</ul>\n<br /></blockquote>\n</li>\n</ul>\n</blockquote>"}
+{"id": "i419-var-05-double-bq-exit", "output": "<blockquote>\n<blockquote>\n<ul>\n<li>deep</li>\n</ul>\n</blockquote>\n</blockquote>\n<br />\n<ul>\n<li>outside</li>\n</ul>\n<br />"}
+{"id": "ctrl-i419-bq-end-blank-line", "output": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>\n<br />"}
+{"id": "i419-var-06-bq-start-blank-line", "output": "<ol>\n<li>before bq\n<blockquote><br />\n<ul>\n<li>inside bq</li>\n</ul>\n</blockquote>\n</li>\n</ol>\n<br />"}
+{"id": "ctrl-i419-scored-ul-bq-end", "output": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\n<ul>\n<li>outside bq</li>\n</ul>"}
+{"id": "ctrl-i419-loose-text-after-bq-end", "output": "<blockquote>\n<ul>\n<li>item 1</li>\n</ul>\n</blockquote>\nloose text\n<ul>\n<li>outside bq</li>\n</ul>\n<br />"}
+{"id": "ctrl-i419-ul-inside-bq-no-cross", "output": "<blockquote>\n<ul>\n<li>item 1</li>\n<li>item 2</li>\n</ul>\n<br /></blockquote>"}

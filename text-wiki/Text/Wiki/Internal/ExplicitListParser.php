@@ -197,7 +197,22 @@ class Text_Wiki_Internal_ExplicitListParser
                         } else {
                             $out .= rtrim($chunk, "\n");
                         }
-                    } else { $out .= $chunk; }
+                    } else {
+                        // REFCORR187 (#419): Blockquote wraps start/end tokens in \n\n, so
+                        // stripping only one trailing \n above leaves a single \n between
+                        // Blockquote:start/Blockquote:end and explicit_item_start, causing
+                        // Newline to emit a spurious <br />. Also mark loose_wrapped when
+                        // exiting a blockquote so hoisted [[ol]] items emit explicit </li>.
+                        if (preg_match('/' . $d . '(\d+)' . $d . '\n+$/', $chunk, $bqm)
+                            && ($this->isTok($bqm[1], 'Blockquote', 'start')
+                                || $this->isTok($bqm[1], 'Blockquote', 'end'))) {
+                            if ($this->isTok($bqm[1], 'Blockquote', 'end')) {
+                                $stack[$depth - 1]['loose_wrapped'] = true;
+                            }
+                            $chunk = rtrim($chunk, "\n");
+                        }
+                        $out .= $chunk;
+                    }
                     $itemStartTok = $this->addListTok('explicit_item_start', array(
                         'attrs' => $this->buildListAttrs($attrStr), 'lead' => '',
                     ));
