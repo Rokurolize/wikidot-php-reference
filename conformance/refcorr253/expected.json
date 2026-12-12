@@ -1,0 +1,18 @@
+{
+  "rc253-01": "<p><a href=\"http://example.com/a]]b\">foo$</a></p>",
+  "rc253-02": "<p><a href=\"http://example.com/a]]b\">foo$</a>]</p>",
+  "rc253-03": "<p><a href=\"/a]]b\" target=\"_blank\">foo$</a></p>",
+  "rc253-04": "<p><span class=\"math-inline\">$[http://example.com/a]]b foo$</span></p>",
+  "rc253-05": "<p><a href=\"http://example.com/a\">foo$</a></p>",
+  "rc253-06": "<p><span style=\"white-space: pre-wrap;\">x</span></p>",
+  "rc253-07": "<p><span style=\"white-space: pre-wrap;\">x&lt;y</span>z@@@</p>",
+  "rc253-08": "<p><span style=\"white-space: pre-wrap;\">a</span> <span style=\"white-space: pre-wrap;\">x</span></p>",
+  "rc253-09": "<p><span style=\"white-space: pre-wrap;\">x</span></p>",
+  "rc253-10": "<p>@<span style=\"white-space: pre-wrap;\">x</span></p>",
+  "rc253-11": "<p><span style=\"white-space: pre-wrap;\">a</span> @&lt;x</p>",
+  "rc253-12": "<p><strong><span style=\"white-space: pre-wrap;\">a</span></strong></p>",
+  "rc253-13": "",
+  "rc253-14": "<p><strong><span style=\"white-space: pre-wrap;\">a</span></strong> x</p>",
+  "rc253-15": "<p><span style=\"text-decoration: underline;\"><span style=\"white-space: pre-wrap;\">a</span></span> <span style=\"text-decoration: line-through;\"><span style=\"white-space: pre-wrap;\">b</span></span> <sup><span style=\"white-space: pre-wrap;\">c</span></sup> <sub><span style=\"white-space: pre-wrap;\">d</span></sub></p>",
+  "rc253-16": "<p>x y</p>\n<p>x y</p>"
+}

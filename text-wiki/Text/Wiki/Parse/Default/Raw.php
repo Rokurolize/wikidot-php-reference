@@ -234,30 +234,53 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
             if (substr($body, -1) === "\n" && substr_count($body, "\n") === 1
                 && $closeRun >= 2) {
                 $trimmed = substr($body, 0, -1);
+                $hasTrailingAngle = ($closeRun > 2 && $this->completeAngleRawAt($src, $n, $k - 1));
+                $afterClose = $hasTrailingAngle ? ($k - 1) : $k;
+                // REFCORR253 (#683): emit a Delimiter(' ') token instead of the
+                // raw "\xFE\xFE" space sentinel when the cross-line raw sits
+                // immediately adjacent to an inline formatting delimiter, so
+                // Newline does not materialize a literal space before inline
+                // rules run while Stage 2 Tidy still hoists/drops the rendered
+                // space identically to live Wikidot.
+                $inlineDelims = array('**', '//', '__', '--', '^^', ',,');
+                $adjInline = ($i >= 2 && in_array(substr($src, $i - 2, 2), $inlineDelims, true))
+                    || ($afterClose + 2 <= $n && in_array(substr($src, $afterClose, 2), $inlineDelims, true));
+                $spaceToken = $adjInline
+                    ? $this->wiki->addToken('Delimiter', array('text' => ' '))
+                    : "\xFE\xFE";
                 // REFCORR167 (#347): only a 2-@ opener with empty trimmed body
                 // (`@@\n@@`) is a pure cross-line space; a 3-@ opener (`@@@\n@@`)
                 // carries its extra `@` as the raw body (`@`) before the space.
                 if ($trimmed === '' && $run === 2) {
-                    $out .= "\xFE\xFE";
+                    $out .= $spaceToken;
                 } elseif (($run === 2 || $run === 3) && preg_match('/@<[^\n]*?>@/', $trimmed)) {
                     // REFCORR152 (#288): cross-line @@...\n@@ whose body
                     // contains a complete @<...>@ discards the raw payload just
                     // like same-line REFCORR85/90 while still consuming to the
                     // next-line closer and emitting the cross-line space.
-                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $k - $i));
-                    $out .= "\xFE\xFE";
+                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $afterClose - $i));
+                    $out .= $spaceToken;
                 } else {
                     // $lead is assigned below the cross-line branch in the
                     // original scanner; recompute the opener's extra @ here.
                     $text = (($run - 2) === 1 ? '@' : '') . $trimmed;
                     // REFCORR6: exact consumed source span of the scanner.
-                    $out .= $this->wiki->addToken($this->rule, array('text' => $text), false, substr($src, $i, $k - $i));
-                    $out .= "\xFE\xFE";
+                    $out .= $this->wiki->addToken($this->rule, array('text' => $text), false, substr($src, $i, $afterClose - $i));
+                    $out .= $spaceToken;
                 }
-                if ($closeRun > 2) {
-                    $out .= str_repeat('@', $closeRun - 2);
+                // REFCORR253 (#682): match same-line REFCORR160 (#319) so a
+                // trailing `@` of a 3+-`@` cross-line closer that opens a
+                // complete same-line `@<...>@` is left for the angle-raw pass.
+                if ($hasTrailingAngle) {
+                    $out .= str_repeat('@', $closeRun - 3);
+                    $i = $k - 1;
+                    $atRawBoundary = true;
+                } else {
+                    if ($closeRun > 2) {
+                        $out .= str_repeat('@', $closeRun - 2);
+                    }
+                    $i = $k;
                 }
-                $i = $k;
                 continue;
             }
             // A newline anywhere else in the body aborts the construct.

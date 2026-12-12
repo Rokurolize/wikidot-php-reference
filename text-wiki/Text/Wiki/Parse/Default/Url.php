@@ -165,10 +165,24 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         
         // use a custom callback processing method to generate
         // the replacement text for matches.
+        // REFCORR253 (#681): capture match offsets so processDescr() can check
+        // whether a trailing `$]` actually closes an unclosed `[[$` on the same
+        // line instead of rejecting standalone described URLs containing `]]`.
+        $src = $this->wiki->source;
         $this->wiki->source = preg_replace_callback(
             $tmp_regex,
-            array(&$this, 'processDescr'),
-            $this->wiki->source
+            function ($m) use ($src) {
+                $offset = $m[0][1];
+                $plain = array();
+                foreach ($m as $k => $v) {
+                    $plain[$k] = $v[0];
+                }
+                return $this->processDescr($plain, $src, $offset);
+            },
+            $src,
+            -1,
+            $count,
+            PREG_OFFSET_CAPTURE
         );
         
         $postVars = $this->getConf("post_vars");
@@ -281,7 +295,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     * 
     */ 
     
-    function processDescr($matches)
+    function processDescr($matches, $src = null, $matchOffset = null)
     {
         // C5 (reference bug, live-settled by muse-probe-r2in1-x-x02): a
         // described URL whose label contains an inline-math opener is not
@@ -302,7 +316,25 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         // the math closer's `$]]` tail (the doubled `]]` before `$]`),
         // as in the m1-code pin. A plain described link ending in `$`
         // has no doubled closer and must be claimed normally.
-        if (strpos($matches[0], '$]') !== false &&
+        // REFCORR253 (#681): only yield when the match actually swallows a
+        // `$]]` closer for an unclosed `[[$` earlier on the same line, so a
+        // standalone described URL whose href contains `]]` and whose label
+        // ends in `$` (e.g. `[http://example.com/a]]b foo$]`) is still claimed.
+        if ($src !== null && $matchOffset !== null) {
+            $len = strlen($matches[0]);
+            $afterIsBracket = ($matchOffset + $len < strlen($src) && $src[$matchOffset + $len] === ']');
+            $swallowedCloser = (substr($matches[0], -2) === '$]' && $afterIsBracket)
+                || strpos($matches[0], '$]]') !== false;
+            if ($swallowedCloser) {
+                $lineStart = strrpos(substr($src, 0, $matchOffset), "\n");
+                $lineStart = ($lineStart === false) ? 0 : $lineStart + 1;
+                $linePrefix = substr($src, $lineStart, $matchOffset - $lineStart);
+                $mathOpen = strrpos($linePrefix, '[[$');
+                if ($mathOpen !== false && strpos($linePrefix, '$]]', $mathOpen + 3) === false) {
+                    return $matches[0];
+                }
+            }
+        } elseif (strpos($matches[0], '$]') !== false &&
                 strpos($matches[0], ']]') !== false) {
             return $matches[0];
         }
