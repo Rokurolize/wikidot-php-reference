@@ -1,0 +1,20 @@
+{
+  "i445-list-scored-anchor-empty-bq": "<ul>\n<li>Bullet<a href=\"https://example.com\"></a></li>\n</ul>\n<p>Blockquote line</p>",
+  "i445-list-scored-anchor-nonempty-bq": "<ul>\n<li>Bullet<a href=\"https://example.com\">X</a></li>\n</ul>\n<p>Blockquote line</p>",
+  "i445-ol-scored-anchor-bq": "<ol>\n<li>Numbered<a href=\"https://example.com\">X</a></li>\n</ol>\n<p>Blockquote line</p>",
+  "i445-ctrl-para-scored-anchor-bq": "Para<a href=\"https://example.com\"></a>\n<blockquote>\n<p>Blockquote line</p>\n</blockquote>",
+  "i446-deflist-scored-span-prose": "<dl>\n<dt>k2</dt>\n<dd>v2Plain after deflist</dd>\n</dl>",
+  "i446-deflist-scored-span-nonempty-prose": "<dl>\n<dt>k2</dt>\n<dd>v2<span>x</span>Plain after deflist</dd>\n</dl>",
+  "i446-ctrl-deflist-unscored-span-prose": "<dl>\n<dt>k2</dt>\n<dd>v2<span>x</span></dd>\n</dl>\n<p>Plain after deflist</p>",
+  "i447-scored-span-trail-space-inline": "<p><span>b</span>c</p>",
+  "i447-scored-span-emdash-trail-space": "<p><span>b&#8212;</span>c</p>",
+  "i447-ctrl-unscored-span-trail-space": "<p><span>b</span> c</p>",
+  "i448-scored-anchor-trail-blank-prose": "<p><a href=\"https://example.com/b2\">x</a>y</p>",
+  "i448-scored-anchor-multi-trail-blanks": "<p><a href=\"https://example.com/b2\">x</a>y</p>",
+  "i448-ctrl-scored-anchor-internal-nl": "<p><a href=\"https://example.com/b2\">x<br />\nz</a>y</p>",
+  "i449-ws-only-scored-span-between-nl": "<p>ab</p>",
+  "i449-tab-only-scored-span-between-nl": "<p>ab</p>",
+  "i449-ctrl-ws-only-unscored-span-inline": "<p>a b</p>",
+  "i450-list-scored-span-bq": "<ul>\n<li>a <span>b</span></li>\n</ul>\n<p>q</p>",
+  "i450-ctrl-para-scored-span-bq": "a <span>b</span>\n<blockquote>\n<p>q</p>\n</blockquote>"
+}

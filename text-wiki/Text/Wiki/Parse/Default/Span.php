@@ -112,9 +112,12 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // break, do not hoist leading inner horizontal whitespace outside <span>.
         // REFCORR190 (#425): when a scored [[span_]] collapses a trailing line
         // break, do not hoist trailing inner horizontal whitespace outside </span>.
+        // REFCORR195 (#447, #449): scored [[span_]] never hoists trailing inner
+        // horizontal whitespace outside </span>, and a whitespace-only scored
+        // [[span_]] after a collapsed line break drops its hoisted lead space.
         $content = $edge['body'];
-        $leadSpace = ($suppressLeadHoist && $content !== '') ? '' : $edge['lead'];
-        $trailSpace = $suppressTrailHoist ? '' : $edge['trail'];
+        $leadSpace = $suppressLeadHoist ? '' : $edge['lead'];
+        $trailSpace = ($scored || $suppressTrailHoist) ? '' : $edge['trail'];
         $preservesBlockMarkerEdge = $edge['preserves_block_marker_edge'];
 
         $attrText = isset($matches[1]) ? $matches[1] : '';
@@ -364,8 +367,23 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // (and paragraph/list terminator) rather than collapsing it.
         $trailHasLeadSpace = (strlen($trailRaw) > 0 && ($trailRaw[0] === ' ' || $trailRaw[0] === "\t"));
         $afterOffset = $fullOffset + strlen($full);
+        $afterRule = null;
+        $afterType = null;
+        if ($afterOffset < strlen($source) && $source[$afterOffset] === $this->wiki->delim) {
+            $parsedAfter = Text_Wiki_Internal_TokenStream::placeholderAt(
+                $source, $afterOffset, $this->wiki->delim
+            );
+            if ($parsedAfter !== null && isset($this->wiki->tokens[$parsedAfter[0]])) {
+                $afterTok = $this->wiki->tokens[$parsedAfter[0]];
+                $afterRule = $afterTok[0];
+                $afterType = isset($afterTok[1]['type']) ? $afterTok[1]['type'] : null;
+            }
+        }
+        // REFCORR195 (#450): do not treat a Blockquote start token as a preserved
+        // native-list boundary; live collapses the break so List swallows <blockquote>.
         $listLineBoundary = ($afterOffset === strlen($source)
-            || $source[$afterOffset] === $this->wiki->delim);
+            || ($source[$afterOffset] === $this->wiki->delim
+                && !($afterRule === 'Blockquote' && $afterType === 'start')));
         $onLineFramedBlock = false;
         if (!$this->earlyRunHasBreak($leadRaw)) {
             $lineStart = ($fullOffset > 0)
@@ -392,25 +410,23 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                     $afterScoredAnchor = true;
                 }
             }
-            $onLineFramedBlock = (strpos($lineBeforeSpan, ': ') === 0
+            // REFCORR195 (#446): on Deflist (`: `) lines, only preserve the
+            // trailing newline at EOF, before an already-tokenized block
+            // boundary, across a blank line (\n\n, pinned by REFCORR102), or
+            // before another `: ` deflist line; single-newline plain prose on
+            // the following line joins into <dd>, matching live Wikidot.
+            $nextIsDeflistLine = ($afterOffset < strlen($source)
+                && substr($source, $afterOffset, 2) === ': ');
+            $trailHasBlankLine = (substr_count($trailRaw, "\n") >= 2);
+            $onLineFramedBlock = ((strpos($lineBeforeSpan, ': ') === 0
+                    && ($listLineBoundary || $nextIsDeflistLine || $trailHasBlankLine))
                 || ($listLineBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
         // REFCORR142 (#255): do not collapse a trailing line break before an
         // already-tokenized Heading or Horiz block token, so a leading scored
         // [[span_]] stays in its own paragraph run instead of fusing across
         // Heading/Horiz into later prose runs.
-        $beforeHeadingOrHoriz = false;
-        if ($afterOffset < strlen($source) && $source[$afterOffset] === $this->wiki->delim) {
-            $parsedAfter = Text_Wiki_Internal_TokenStream::placeholderAt(
-                $source, $afterOffset, $this->wiki->delim
-            );
-            if ($parsedAfter !== null && isset($this->wiki->tokens[$parsedAfter[0]])) {
-                $afterRule = $this->wiki->tokens[$parsedAfter[0]][0];
-                if ($afterRule === 'Heading' || $afterRule === 'Horiz') {
-                    $beforeHeadingOrHoriz = true;
-                }
-            }
-        }
+        $beforeHeadingOrHoriz = ($afterRule === 'Heading' || $afterRule === 'Horiz');
         $trailCollapsed = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeadingOrHoriz
             && $this->earlyRunHasBreak($trailRaw));
         $trailCollapsedOut = $trailCollapsed;

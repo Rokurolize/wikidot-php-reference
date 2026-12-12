@@ -1,0 +1,18 @@
+{"id": "i445-list-scored-anchor-empty-bq", "output": "<ul>\n<li>Bullet<a href=\"https://example.com\"></a></li>\n</ul>\n<blockquote>\n<p>Blockquote line</p>\n</blockquote>"}
+{"id": "i445-list-scored-anchor-nonempty-bq", "output": "<ul>\n<li>Bullet<a href=\"https://example.com\">X</a></li>\n</ul>\n<blockquote>\n<p>Blockquote line</p>\n</blockquote>"}
+{"id": "i445-ol-scored-anchor-bq", "output": "<ol>\n<li>Numbered<a href=\"https://example.com\">X</a></li>\n</ol>\n<blockquote>\n<p>Blockquote line</p>\n</blockquote>"}
+{"id": "i445-ctrl-para-scored-anchor-bq", "output": "Para<a href=\"https://example.com\"></a>\n<blockquote>\n<p>Blockquote line</p>\n</blockquote>"}
+{"id": "i446-deflist-scored-span-prose", "output": "<dl>\n<dt>k2</dt>\n<dd>v2</dd>\n</dl>\n<p>Plain after deflist</p>"}
+{"id": "i446-deflist-scored-span-nonempty-prose", "output": "<dl>\n<dt>k2</dt>\n<dd>v2<span>x</span></dd>\n</dl>\n<p>Plain after deflist</p>"}
+{"id": "i446-ctrl-deflist-unscored-span-prose", "output": "<dl>\n<dt>k2</dt>\n<dd>v2<span>x</span></dd>\n</dl>\n<p>Plain after deflist</p>"}
+{"id": "i447-scored-span-trail-space-inline", "output": "<p><span>b</span> c</p>"}
+{"id": "i447-scored-span-emdash-trail-space", "output": "<p><span>b&#8212;</span> c</p>"}
+{"id": "i447-ctrl-unscored-span-trail-space", "output": "<p><span>b</span> c</p>"}
+{"id": "i448-scored-anchor-trail-blank-prose", "output": "<p><a href=\"https://example.com/b2\">x<br /></a> y</p>"}
+{"id": "i448-scored-anchor-multi-trail-blanks", "output": "<p><a href=\"https://example.com/b2\">x<br /></a> y</p>"}
+{"id": "i448-ctrl-scored-anchor-internal-nl", "output": "<p><a href=\"https://example.com/b2\">x<br />\nz</a>y</p>"}
+{"id": "i449-ws-only-scored-span-between-nl", "output": "<p>a b</p>"}
+{"id": "i449-tab-only-scored-span-between-nl", "output": "<p>a b</p>"}
+{"id": "i449-ctrl-ws-only-unscored-span-inline", "output": "<p>a b</p>"}
+{"id": "i450-list-scored-span-bq", "output": "<ul>\n<li>a <span>b</span></li>\n</ul>\n<blockquote>\n<p>q</p>\n</blockquote>"}
+{"id": "i450-ctrl-para-scored-span-bq", "output": "a <span>b</span>\n<blockquote>\n<p>q</p>\n</blockquote>"}

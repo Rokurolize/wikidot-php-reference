@@ -494,7 +494,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n\z/', $body) === 1) {
                         $scoredBqWrap = true;
                     } else {
-                        $body = substr($body, 0, -1);
+                        // REFCORR195 (#448): strip all trailing blank lines inside
+                        // scored [[a_]] before [[/a]], matching [[span_]] and live
+                        // Wikidot (no spurious <br /> inside <a>).
+                        $body = preg_replace('/(?:\n[ \t]*)+\z/', '', $body);
                     }
                 }
             }
