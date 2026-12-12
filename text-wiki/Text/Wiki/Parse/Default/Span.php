@@ -96,7 +96,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
      *
      */
 
-    function process($matches, $scored = false, $suppressTrailHoist = false) {
+    function process($matches, $scored = false, $suppressTrailHoist = false, $suppressLeadHoist = false) {
 
         // Live trims edge spaces of the span body on the same physical
         // line (probes p35/p36) but keeps them in the text flow outside
@@ -108,11 +108,13 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $matches[2],
             array('preserve_block_markers' => 'span')
         );
+        // REFCORR192 (#438): when a scored [[span_]] follows a collapsed line
+        // break, do not hoist leading inner horizontal whitespace outside <span>.
         // REFCORR190 (#425): when a scored [[span_]] collapses a trailing line
         // break, do not hoist trailing inner horizontal whitespace outside </span>.
-        $leadSpace = $edge['lead'];
-        $trailSpace = $suppressTrailHoist ? '' : $edge['trail'];
         $content = $edge['body'];
+        $leadSpace = ($suppressLeadHoist && $content !== '') ? '' : $edge['lead'];
+        $trailSpace = $suppressTrailHoist ? '' : $edge['trail'];
         $preservesBlockMarkerEdge = $edge['preserves_block_marker_edge'];
 
         $attrText = isset($matches[1]) ? $matches[1] : '';
@@ -278,6 +280,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $out = '';
             $cursor = 0;
             $srcLen = strlen($oldSource);
+            $prevTrailCollapsed = false;
             foreach ($innermost as $pair) {
                 $leadStart = $pair['open_start'];
                 while ($leadStart > $cursor) {
@@ -302,13 +305,16 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 $bodyRaw = substr($oldSource, $pair['body_start'], $pair['close_start'] - $pair['body_start']);
                 $trailRaw = substr($oldSource, $pair['close_end'], $trailEnd - $pair['close_end']);
                 $out .= substr($oldSource, $cursor, $leadStart - $cursor);
+                $prevCollapsedIntoHere = ($prevTrailCollapsed && $leadStart === $cursor && $leadRaw === '');
+                $trailCollapsedHere = false;
                 $out .= $this->replaceScoredSpanEarly(array(
                     array($full, $leadStart),
                     array($leadRaw, $leadStart),
                     array($pair['attr'], $pair['open_start'] + 7),
                     array($bodyRaw, $pair['body_start']),
                     array($trailRaw, $pair['close_end']),
-                ), $oldSource, !empty($plainSpanCloseEnds[$leadStart]));
+                ), $oldSource, !empty($plainSpanCloseEnds[$leadStart]), $prevCollapsedIntoHere, $trailCollapsedHere);
+                $prevTrailCollapsed = $trailCollapsedHere;
                 $cursor = $trailEnd;
             }
             $out .= substr($oldSource, $cursor);
@@ -320,7 +326,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         return (strpos($run, "\n") !== false || strpos($run, "\r") !== false);
     }
 
-    protected function replaceScoredSpanEarly($matches, $source, $afterPlainSpanClose = false) {
+    protected function replaceScoredSpanEarly($matches, $source, $afterPlainSpanClose = false, $prevCollapsedIntoHere = false, &$trailCollapsedOut = false) {
         $full = $matches[0][0];
         $fullOffset = $matches[0][1];
         $leadRaw = $matches[1][0];
@@ -334,11 +340,24 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // REFCORR181 (#405): when immediately preceded by a matched plain
         // [[span]]...[[/span]] closer, preserve the line break so the preceding
         // plain span retains its <p> or <br /> separation on live Wikidot.
+        $leadCollapsed = false;
         if ($this->earlyRunHasBreak($leadRaw) && !$afterPlainSpanClose) {
             $firstBreak = strcspn($leadRaw, "\r\n");
             $lead = ($firstBreak > 0) ? substr($leadRaw, 0, $firstBreak) : '';
+            $leadCollapsed = true;
         } else {
             $lead = $leadRaw;
+            if ($prevCollapsedIntoHere) {
+                $leadCollapsed = true;
+            } elseif ($leadRaw === '' && $fullOffset > 0 && $source[$fullOffset - 1] === $this->wiki->delim) {
+                $delimQ = preg_quote($this->wiki->delim, '/');
+                if (preg_match('/' . $delimQ . '([0-9]+)' . $delimQ . '\z/', substr($source, 0, $fullOffset), $pm) === 1) {
+                    $ptok = isset($this->wiki->tokens[(int)$pm[1]]) ? $this->wiki->tokens[(int)$pm[1]] : null;
+                    if ($ptok !== null && $ptok[0] === 'Anchor' && !empty($ptok[1]['scored_collapsed_trail_break'])) {
+                        $leadCollapsed = true;
+                    }
+                }
+            }
         }
         // REFCORR97 (U1 p01a/b/c, p10): when horizontal whitespace follows
         // `[[/span]]` before the line break, live preserves the line break
@@ -394,6 +413,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         }
         $trailCollapsed = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeadingOrHoriz
             && $this->earlyRunHasBreak($trailRaw));
+        $trailCollapsedOut = $trailCollapsed;
         $trail = $trailCollapsed ? '' : $trailRaw;
         // REFCORR146 (#268): strip trailing horizontal whitespace between the
         // scored opener and its immediate line break so `[[span_ ...]] \n...`
@@ -403,7 +423,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $full,
             $attrRaw,
             $inner
-        ), true, $trailCollapsed);
+        ), true, $trailCollapsed, $leadCollapsed);
         return $lead . $span . $trail;
     }
 

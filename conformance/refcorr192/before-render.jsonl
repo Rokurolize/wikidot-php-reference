@@ -1,0 +1,16 @@
+{"id": "i435-min-01-a-span-size-ws-b", "output": "<p>ab</p>"}
+{"id": "i435-min-02-div-span-size-ws-anchor", "output": "[[div_]]x[[/div]]<a href=\"https://example.com\">y</a>"}
+{"id": "i435-var-01-unscored-span-size-ws", "output": "<p>ab</p>"}
+{"id": "i435-ctrl-01-standalone-span-size-ws", "output": ""}
+{"id": "i436-min-01-scored-anchor-oneline-div-scored", "output": "<p><a href=\"https://example.com\">c</a><br />\n[[div_]]d[[/div]]</p>"}
+{"id": "i436-var-01-scored-anchor-oneline-div-plain", "output": "<p><a href=\"https://example.com\">c</a><br />\n[[div]]d[[/div]]</p>"}
+{"id": "i436-var-02-scored-anchor-blank-oneline-div", "output": "<a href=\"https://example.com\">c</a>\n<p>[[div_]]d[[/div]]</p>"}
+{"id": "i436-ctrl-01-scored-anchor-multiline-div", "output": "<a href=\"https://example.com\">c</a>\n<div>d</div>"}
+{"id": "i438-min-01-span-nl-scored-anchor-lead-ws", "output": "<span>a</span> <a href=\"https://example.com\">x</a>"}
+{"id": "i438-min-02-span-nl-scored-span-lead-ws", "output": "<span>a</span> <span>x</span>"}
+{"id": "i438-var-01-text-nl-scored-anchor-lead-ws", "output": "a <a href=\"https://example.com\">x</a>"}
+{"id": "i438-var-02-text-nl-scored-span-lead-ws", "output": "a <span>x</span>"}
+{"id": "i438-ctrl-01-unscored-anchor-lead-ws", "output": "<p>a <a href=\"https://example.com\">x</a></p>"}
+{"id": "i438-ctrl-02-unscored-span-lead-ws", "output": "<p>a <span>x</span></p>"}
+{"id": "i439-min-01-scored-anchor-blank-tabview", "output": "<a href=\"https://example.com\">Link</a>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>Body</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"}
+{"id": "i439-ctrl-01-plain-anchor-blank-tabview", "output": "<p><a href=\"https://example.com\">Link</a></p>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>Body</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"}

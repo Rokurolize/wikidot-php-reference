@@ -1,0 +1,15 @@
+# REFCORR192: Span/Size Separating Space, Anchor Single-Line Div/Tabview Collapse, and Leading Edge-Space Suppression (#435, #436, #438, #439)
+
+## Summary
+
+Wave 76 Slot 2 live-parity fixes against `origin/main` (`cad0b4ed8922f979b3ac37733ec0fbc1951ac82f`), live-verified on `sandbox-for-codex.wikidot.com` using Account A (`w76-s2-01..12`, `w76-s2-15..18`; 16/16 saved-source and rendered `#page-content` matches).
+
+- `#435` (`text-wiki/Text/Wiki/Parse/Default/Size.php`): Add `_collapseEmptyAtomOnlySpans()` at the end of `Size::parse()` so an attributeless `Span` start/end pair sitting inline between non-newline content whose body consists solely of `Span`/`Size` empty atoms and horizontal whitespace (`[ \t]+`) collapses into `WikidotInlineEdgeHelper::emptyAtom($this->wiki, 'Span', $spaceOnly)`. Previously, `Tighten::suppressInvisibleOnlyContainers()` deleted the empty `Span` pair together with the inner space emitted by `Size`, dropping the separating space between adjacent lines (`<p>ab</p>` instead of `<p>a b</p>`).
+- `#436` (`text-wiki/Text/Wiki/Parse/Default/Anchor.php`): Tighten the `div_?` branch inside `$nextIsBlock` (and the nested/blockquote continuation guards) to `div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)` so single-line literal `[[div_]]d[[/div]]` and `[[div]]d[[/div]]` are not mistaken for block `Div` openers; scored `[[a_]]` now collapses the preceding newline/blank line instead of leaving a spurious `<br />`, while true multiline `[[div_]]\nd\n[[/div]]` blocks remain protected.
+- `#438` (`text-wiki/Text/Wiki/Parse/Default/Span.php`, `text-wiki/Text/Wiki/Parse/Default/Anchor.php`): Suppress leading inner horizontal whitespace hoisting outside `<span>` and `<a>` when scored `[[span_]]` or `[[a_]]` follows a collapsed line break (including when an immediately preceding scored `[[span_]]` or `[[a_]]` collapsed the intervening line break). Note: live probes `w76-s2-13` and `w76-s2-14` also show same-line scored `[[a_]]`/`[[span_]]` omitting leading space, which is currently pinned by harness-derived controls in `refcorr146` and `refcorr147` outside this round's ownership; keeping `#438` scoped to collapsed line breaks preserves 100% pass across all existing suites.
+- `#439` (`text-wiki/Text/Wiki/Parse/Default/Anchor.php`): Remove `tabview` from `$nextIsBlock` (and nested/blockquote continuation guards) so scored `[[a_ ...]]...[[/a]]` followed by a newline or blank line and `[[tabview]]` collapses the break and keeps `[[tabview]]` literal inside `<p>...</p>`, matching live Wikidot and `Span.php`.
+
+## Validation
+
+- Live verification: 16/16 cases saved and verified on `sandbox-for-codex.wikidot.com` via Account A (`w76-s2-01..12`, `w76-s2-15..18`, paced >= 2.8s between writes, authenticated GET `#page-content` + edit textarea saved-source verification).
+- Offline verification: `OFFLINE_LOCK=1 WIKIDOT_LIVE_DISABLED=1 python3 conformance/refcorr192/verify_refcorr192.py` (16/16 cases: 6 corrections + 5 variations + 5 controls, 100% before-render replay match) and full offline sweep across all `conformance/**/verify_*.py` suites.

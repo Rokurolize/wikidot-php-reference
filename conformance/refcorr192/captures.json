@@ -1,0 +1,161 @@
+{
+  "provenance": {
+    "round": "REFCORR192",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A (w76-s2-01..12 and w76-s2-15..18 via authenticated GET #page-content + edit textarea saved-source verification)",
+    "saved_source_matches": true,
+    "issues": [
+      "#435",
+      "#436",
+      "#438",
+      "#439"
+    ]
+  },
+  "cases": {
+    "i435-min-01-a-span-size-ws-b": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#435",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-01",
+      "source": "a\n[[span_]][[size 120%]]  [[/size]][[/span]]\nb",
+      "source_sha256": "bf70932c1cf9cc2b8ca617c1f24c7e98c6f33857ccf3e5da927d6fa6dffe86fd",
+      "live_html": "<p>a b</p>",
+      "live_html_sha256": "c0404946a2faae16136c44e6f88d6fd7c6093a745921b2848695b0c564e1aa1f"
+    },
+    "i435-min-02-div-span-size-ws-anchor": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#435",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-02",
+      "source": "[[div_]]x[[/div]]\n[[span_]][[size 120%]]  [[/size]][[/span]]\n[[a_ href=\"https://example.com\"]]y[[/a]]",
+      "source_sha256": "1f4fe7770d5c7fe80bfa141e09afe2a8782c80c2f63428d6e280d4c7ab4f16b8",
+      "live_html": "[[div_]]x[[/div]] <a href=\"https://example.com\">y</a>",
+      "live_html_sha256": "c275126e96ba9a1ed7b197ea48d89e6ef2d9d01a32a64efa5f93619d368a9758"
+    },
+    "i435-var-01-unscored-span-size-ws": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#435",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-03",
+      "source": "a[[span]][[size 120%]]  [[/size]][[/span]]b",
+      "source_sha256": "4e4b290a7f1de83a8103953e2a766f88c056c3f40e88c1223836b93462e4552e",
+      "live_html": "<p>a b</p>",
+      "live_html_sha256": "c0404946a2faae16136c44e6f88d6fd7c6093a745921b2848695b0c564e1aa1f"
+    },
+    "i435-ctrl-01-standalone-span-size-ws": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#435",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-04",
+      "source": "[[span_]][[size 120%]]  [[/size]][[/span]]",
+      "source_sha256": "59b6c65449ba7e628d73c0af7dba75dbf40f5953284ae197320d3eeaf4fe168a",
+      "live_html": "",
+      "live_html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "i436-min-01-scored-anchor-oneline-div-scored": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#436",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-05",
+      "source": "[[a_ href=\"https://example.com\"]]c[[/a]]\n[[div_]]d[[/div]]",
+      "source_sha256": "61ee3e6d84499916d35332fd776edf812d137bb6db0528a98516581126dd5e35",
+      "live_html": "<p><a href=\"https://example.com\">c</a>[[div_]]d[[/div]]</p>",
+      "live_html_sha256": "dca795329360fea55423fec25c740da4ceaf4910c867ac0b108ad3869ec4d89a"
+    },
+    "i436-var-01-scored-anchor-oneline-div-plain": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#436",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-06",
+      "source": "[[a_ href=\"https://example.com\"]]c[[/a]]\n[[div]]d[[/div]]",
+      "source_sha256": "d393d6132ea7358377898207743cf56f8987dba3b88d59ae6766dc7552614385",
+      "live_html": "<p><a href=\"https://example.com\">c</a>[[div]]d[[/div]]</p>",
+      "live_html_sha256": "28528dfe66de4da5bd66cc5d3df3fce3faec469fcc6e3faad9d5f5f9f8ec838d"
+    },
+    "i436-var-02-scored-anchor-blank-oneline-div": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#436",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-07",
+      "source": "[[a_ href=\"https://example.com\"]]c[[/a]]\n\n[[div_]]d[[/div]]",
+      "source_sha256": "be7ca804f2e7a8cdde6353d6005f617adcab543831515c4d76826934bbd98187",
+      "live_html": "<p><a href=\"https://example.com\">c</a>[[div_]]d[[/div]]</p>",
+      "live_html_sha256": "dca795329360fea55423fec25c740da4ceaf4910c867ac0b108ad3869ec4d89a"
+    },
+    "i436-ctrl-01-scored-anchor-multiline-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#436",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-08",
+      "source": "[[a_ href=\"https://example.com\"]]c[[/a]]\n[[div_]]\nd\n[[/div]]",
+      "source_sha256": "971f43e45aee36b4a935ea66fc11dca1d264d5402aa093fd062f07132cf39392",
+      "live_html": "<a href=\"https://example.com\">c</a>\n<div>d</div>",
+      "live_html_sha256": "27012cbef8463239ade6b2e71cd0741785c67ccd9a81225005d4e0de01dd5468"
+    },
+    "i438-min-01-span-nl-scored-anchor-lead-ws": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-09",
+      "source": "[[span_]]a[[/span]]\n[[a_ href=\"https://example.com\"]]  x  [[/a]]",
+      "source_sha256": "8570172eb5184ed28d6e655854ae7b487090ff84d70d3585c928d0ae701f5e5d",
+      "live_html": "<span>a</span><a href=\"https://example.com\">x</a>",
+      "live_html_sha256": "7b13a5e95d4dd946c1a7273bee4cc198cbd991488037c242ef3dddc05975c059"
+    },
+    "i438-min-02-span-nl-scored-span-lead-ws": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-10",
+      "source": "[[span_]]a[[/span]]\n[[span_]]  x  [[/span]]",
+      "source_sha256": "e38fedc75ff71e55a741f7af19fd0733adc2c55362656b821f4b0d33ca47ac43",
+      "live_html": "<span>a</span><span>x</span>",
+      "live_html_sha256": "de73feafa124c31d7b60afab639eeba202373ff0d33cb2b5eebccc2cf3361156"
+    },
+    "i438-var-01-text-nl-scored-anchor-lead-ws": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-11",
+      "source": "a\n[[a_ href=\"https://example.com\"]]  x  [[/a]]",
+      "source_sha256": "a1cb570ccef8c66b8aaa5ea51f8b5b04fd7eb7751e1479604304e1eebf8ed9fb",
+      "live_html": "a<a href=\"https://example.com\">x</a>",
+      "live_html_sha256": "144ee7f89afd5bc3f8c6d4bc4537e79a9244a111f62c34a06a5b4cd781b82ce7"
+    },
+    "i438-var-02-text-nl-scored-span-lead-ws": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-12",
+      "source": "a\n[[span_]]  x  [[/span]]",
+      "source_sha256": "7da270d07bc43c0e37a12dc9a997aea05f01ba4ae92309215d84b1cb4cd8ec07",
+      "live_html": "a<span>x</span>",
+      "live_html_sha256": "db672e762051d4eb6aca0828c40870dab7a0ce562afc67e98328b19aa3f87858"
+    },
+    "i438-ctrl-01-unscored-anchor-lead-ws": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-17",
+      "source": "a[[a href=\"https://example.com\"]]  x  [[/a]]",
+      "source_sha256": "a441f1c4ff438189db427a2a0eb58542293e4c7e381734574d343bb1959ba2e4",
+      "live_html": "<p>a <a href=\"https://example.com\">x</a></p>",
+      "live_html_sha256": "6148284a388727ab70ccec0f7d656dad24c32778878c529e239302ae19b39990"
+    },
+    "i438-ctrl-02-unscored-span-lead-ws": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#438",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-18",
+      "source": "a[[span]]  x  [[/span]]",
+      "source_sha256": "4825cac6e79c552bbaebaa8e57a2abfaa39a9041bfb04cb4521e485a3043e204",
+      "live_html": "<p>a <span>x</span></p>",
+      "live_html_sha256": "21336fb1c6eb0ee819d6c396901d4506e0c8deb9c51991888053e3f8d2449d99"
+    },
+    "i439-min-01-scored-anchor-blank-tabview": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#439",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-15",
+      "source": "[[a_ href=\"https://example.com\"]]\nLink\n[[/a]]\n\n[[tabview]]\n[[tab T1]]\nBody\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "7d906fed460b307b1227a223f0a5b9a4e7b9de262bd2271f5028b6c4cd664148",
+      "live_html": "<p><a href=\"https://example.com\">Link</a>[[tabview]]<br />\n[[tab T1]]<br />\nBody<br />\n[[/tab]]<br />\n[[/tabview]]</p>",
+      "live_html_sha256": "e8cfad8de952c2a7f3412938246a0a364e5c3989a90434ac625cc0da86d6f017"
+    },
+    "i439-ctrl-01-plain-anchor-blank-tabview": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#439",
+      "live_page": "http://sandbox-for-codex.wikidot.com/w76-s2-16",
+      "source": "[[a href=\"https://example.com\"]]Link[[/a]]\n\n[[tabview]]\n[[tab T1]]\nBody\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "c4a49bfd685bc7aa950d49aa52febbd5fac9f4a6eee691913907e267add8e706",
+      "live_html": "<p><a href=\"https://example.com\">Link</a></p>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-2d6f2208c3b523e7cccd19871e92d2f2\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>Body</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView2d6f2208c3b523e7cccd19871e92d2f2 = new YAHOO.widget.TabView('wiki-tabview-2d6f2208c3b523e7cccd19871e92d2f2');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "67e05c62aa1c5be88e74d1e2773318098e40f596d3a74b81396b3bb3fcaca38e"
+    }
+  }
+}
