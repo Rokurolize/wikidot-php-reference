@@ -1,0 +1,14 @@
+{
+  "i526-scored-span-inline-lead-trail-ws": "<p>a<span class=\"s\">foo</span>b</p>",
+  "i526-scored-span-ws-only-attr": "<p>ab</p>",
+  "i526-scored-span-unattr-lead-trail-ws": "<p>a<span>foo</span>b</p>",
+  "i526-scored-span-ws-only-unattr": "<p>ab</p>",
+  "i526-scored-span-multiline-lead-space": "x<span class=\"sp\">a<br />\nb</span>",
+  "i526-scored-span-ws-only-refcorr146": "<p>ab</p>",
+  "i526-var-scored-span-tab-lead-trail": "<p>a<span class=\"s\">foo</span>b</p>",
+  "i526-var-scored-span-bq-and-deflist": "<blockquote>\n<p>a<span class=\"s1\">foo</span>b</p>\n</blockquote>\n<dl>\n<dt>k</dt>\n<dd>cd</dd>\n</dl>",
+  "i526-ctrl-plain-span-lead-trail-ws": "<p>a <span class=\"p\">foo</span> b</p>",
+  "i526-ctrl-plain-span-ws-only-attr": "<p>a b</p>",
+  "i526-ctrl-plain-span-unattr-lead-ws": "<p>a <span>foo</span> b</p>",
+  "i526-ctrl-scored-span-outer-space-kept": "<p>a <span class=\"s\">foo</span>b</p>"
+}

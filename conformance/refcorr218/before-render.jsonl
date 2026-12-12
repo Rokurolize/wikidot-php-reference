@@ -1,0 +1,12 @@
+{"id": "i526-scored-span-inline-lead-trail-ws", "output": "<p>a <span class=\"s\">foo</span>b</p>"}
+{"id": "i526-scored-span-ws-only-attr", "output": "<p>a b</p>"}
+{"id": "i526-scored-span-unattr-lead-trail-ws", "output": "<p>a <span>foo</span>b</p>"}
+{"id": "i526-scored-span-ws-only-unattr", "output": "<p>a b</p>"}
+{"id": "i526-scored-span-multiline-lead-space", "output": "x <span class=\"sp\">a<br />\nb</span>"}
+{"id": "i526-scored-span-ws-only-refcorr146", "output": "<p>a b</p>"}
+{"id": "i526-var-scored-span-tab-lead-trail", "output": "<p>a <span class=\"s\">foo</span>b</p>"}
+{"id": "i526-var-scored-span-bq-and-deflist", "output": "<blockquote>\n<p>a <span class=\"s1\">foo</span>b</p>\n</blockquote>\n<dl>\n<dt>k</dt>\n<dd>c d</dd>\n</dl>"}
+{"id": "i526-ctrl-plain-span-lead-trail-ws", "output": "<p>a <span class=\"p\">foo</span> b</p>"}
+{"id": "i526-ctrl-plain-span-ws-only-attr", "output": "<p>a b</p>"}
+{"id": "i526-ctrl-plain-span-unattr-lead-ws", "output": "<p>a <span>foo</span> b</p>"}
+{"id": "i526-ctrl-scored-span-outer-space-kept", "output": "<p>a <span class=\"s\">foo</span>b</p>"}

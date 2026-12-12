@@ -1,0 +1,150 @@
+{
+  "provenance": {
+    "round": "REFCORR218",
+    "wave": "Wave 93 Slot 2",
+    "date": "2026-12-13",
+    "captured_at_utc": "2026-12-12T15:37:04Z",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account B",
+    "method": "authenticated AMC savePage + PageEditModule saved_source verification + ListPagesModule %%content%%",
+    "saved_source_matches": true,
+    "base_commit": "34a06ae2191f3c5c6f374fc7e67bb9d1ad6930dd",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#526"
+    ]
+  },
+  "cases": {
+    "i526-scored-span-inline-lead-trail-ws": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-01",
+      "source": "a[[span_ class=\"s\"]]  foo  [[/span]]b",
+      "source_sha256": "e690bf24dcbff4976359a320206dfc46938422d14eb4124fe00fc015375c3767",
+      "saved_source_matches": true,
+      "live_html": "<p>a<span class=\"s\">foo</span>b</p>",
+      "live_html_sha256": "e487080ee3c5268937347f22ea547acffbb8a8fac622f589541fb127d91b4bae"
+    },
+    "i526-scored-span-ws-only-attr": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-02",
+      "source": "a[[span_ class=\"w\"]]   [[/span]]b",
+      "source_sha256": "6ec548e02c70d5c9bfc6e1ae812513ff32557a88a4bf89f96e2b35fcc6e2fd79",
+      "saved_source_matches": true,
+      "live_html": "<p>ab</p>",
+      "live_html_sha256": "6b8d75974208a43e5c2ddd5916023f1e0996f1ffa8278ffc2451e1c070901b4c"
+    },
+    "i526-scored-span-unattr-lead-trail-ws": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-03",
+      "source": "a[[span_]]  foo  [[/span]]b",
+      "source_sha256": "690cdf8d1833f2d34c634803bbc67d5a6e8215d3e2c3c04c375535c5f4a5c421",
+      "saved_source_matches": true,
+      "live_html": "<p>a<span>foo</span>b</p>",
+      "live_html_sha256": "d85dc546e28a043ea01257356c12e1962952afd9f1183be7f292ca71a01ad11d"
+    },
+    "i526-scored-span-ws-only-unattr": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-04",
+      "source": "a[[span_]]   [[/span]]b",
+      "source_sha256": "39552a329ebaba71f518fad69e2dd833cdfb8a6d45dae22a479a9507238b67c5",
+      "saved_source_matches": true,
+      "live_html": "<p>ab</p>",
+      "live_html_sha256": "6b8d75974208a43e5c2ddd5916023f1e0996f1ffa8278ffc2451e1c070901b4c"
+    },
+    "i526-scored-span-multiline-lead-space": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-05",
+      "source": "x[[span_ class=\"sp\"]] a\nb\n[[/span]]",
+      "source_sha256": "91e143d9fc8c6f2f20aca90ae52fb2c3dee65d5f083fc2a071271abf8d748f60",
+      "saved_source_matches": true,
+      "live_html": "x<span class=\"sp\">a<br />\nb</span>",
+      "live_html_sha256": "b68a51e8f2da31b5bf6e575aac5624dc7458f8051b197e2cf35fbafeb7336f0b"
+    },
+    "i526-scored-span-ws-only-refcorr146": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-06",
+      "source": "a[[span_ class=\"sp\"]]   [[/span]]b",
+      "source_sha256": "7c69ce55572d04b8cbcc2818c92ab6ebc0f4eb4f600736487157c7199b1c45e0",
+      "saved_source_matches": true,
+      "live_html": "<p>ab</p>",
+      "live_html_sha256": "6b8d75974208a43e5c2ddd5916023f1e0996f1ffa8278ffc2451e1c070901b4c"
+    },
+    "i526-var-scored-span-tab-lead-trail": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-07",
+      "source": "a[[span_ class=\"s\"]]\tfoo\t[[/span]]b",
+      "source_sha256": "d1fedbd4bda5cbef1e1eafe7056b6c3ed8434c9a626cc64bf72ec7259d45ee30",
+      "saved_source_matches": true,
+      "live_html": "<p>a<span class=\"s\">foo</span>b</p>",
+      "live_html_sha256": "e487080ee3c5268937347f22ea547acffbb8a8fac622f589541fb127d91b4bae"
+    },
+    "i526-var-scored-span-bq-and-deflist": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-08",
+      "source": "> a[[span_ class=\"s1\"]]  foo  [[/span]]b\n\n: k : c[[span_ class=\"w1\"]]   [[/span]]d",
+      "source_sha256": "219e851173e5edb14461e8261a5f2068fdec47ae61a66cf33bbf6ccc947fe376",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<p>a<span class=\"s1\">foo</span>b</p>\n</blockquote>\n<dl>\n<dt>k</dt>\n<dd>cd</dd>\n</dl>",
+      "live_html_sha256": "7673469240f5d170baf81b88e1aed288f647f0238daac17915f5b336f4316227"
+    },
+    "i526-ctrl-plain-span-lead-trail-ws": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-09",
+      "source": "a[[span class=\"p\"]]  foo  [[/span]]b",
+      "source_sha256": "4078f2fa0cb01dd58831b05852ff562379d4917693a9499544934896cf74f1b0",
+      "saved_source_matches": true,
+      "live_html": "<p>a <span class=\"p\">foo</span> b</p>",
+      "live_html_sha256": "617a27d8fcbc2e8d7aa005c57a7e8ef1f836ec014a60d477c04365cac445895c"
+    },
+    "i526-ctrl-plain-span-ws-only-attr": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-10",
+      "source": "a[[span class=\"w\"]]   [[/span]]b",
+      "source_sha256": "0fe12b787ec571ecdf906908ce11a96e553cb81b9a576cd71749b694533b5f57",
+      "saved_source_matches": true,
+      "live_html": "<p>a b</p>",
+      "live_html_sha256": "c0404946a2faae16136c44e6f88d6fd7c6093a745921b2848695b0c564e1aa1f"
+    },
+    "i526-ctrl-plain-span-unattr-lead-ws": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-11",
+      "source": "a[[span]]  foo  [[/span]]b",
+      "source_sha256": "b0ea4ccdb4999d035f18f9f7bdedb62873d8784765b42a78c940fca76c6c9eeb",
+      "saved_source_matches": true,
+      "live_html": "<p>a <span>foo</span> b</p>",
+      "live_html_sha256": "1deb434d02421d13f655653efaf52efe763b6ea04348227ac27c4f9c9ad8cb0b"
+    },
+    "i526-ctrl-scored-span-outer-space-kept": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#526",
+      "slug": "w93-s2-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w93-s2-12",
+      "source": "a [[span_ class=\"s\"]]  foo  [[/span]]b",
+      "source_sha256": "05d6ced0d114e9f6b0996d172d8181265046bdd0185e42fd164f06138a09c354",
+      "saved_source_matches": true,
+      "live_html": "<p>a <span class=\"s\">foo</span>b</p>",
+      "live_html_sha256": "a845a3bc96306afb64798a602a348a183b5b4f5b2ac5d1fffc8b536509eb1f79"
+    }
+  }
+}

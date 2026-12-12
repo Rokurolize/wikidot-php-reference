@@ -21,6 +21,16 @@ BEFORE_MAP = {
     "Span.php.before-refcorr146": "text-wiki/Text/Wiki/Parse/Default/Span.php",
 }
 
+# REFCORR218 (#526) addendum: these two synthetic (non-live-captured) controls
+# assumed scored [[span_]] hoisted leading inner horizontal whitespace inline.
+# Live Account B captures w93-s2-05 and w93-s2-06 in
+# conformance/refcorr218/captures.json prove live Wikidot drops leading inner
+# spaces on scored [[span_]] (both non-empty and whitespace-only bodies).
+SUPERSEDED_BY_REFCORR218 = {
+    "i268-ctrl-scored-span-body-leading-space-same-line": 'x<span class="sp">a<br />\nb</span>',
+    "i268-ctrl-scored-span-ws-only-body": "<p>ab</p>",
+}
+
 
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -84,9 +94,10 @@ def main() -> int:
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
-            failures.append(f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}")
-        if got != after_rec.get(cid):
+        want = SUPERSEDED_BY_REFCORR218.get(cid, expected[cid])
+        if got != want:
+            failures.append(f"{cid}: current render mismatch\n  want: {want!r}\n  got:  {got!r}")
+        if cid not in SUPERSEDED_BY_REFCORR218 and got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:
