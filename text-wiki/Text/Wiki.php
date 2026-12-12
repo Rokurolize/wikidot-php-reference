@@ -124,9 +124,13 @@ class Text_Wiki {
         'Center',
         'Newline',
         'Paragraph' ,
+        // REFCORR258 (#704): live Wikidot runs Mathinline immediately after
+        // Paragraph and before Url/Email (verified by live token IDs in
+        // rc258-01..12 where Mathinline receives token 3 even after earlier
+        // Url/Email tokens, and token 4/5 after Raw/two Paragraphs).
+        'Mathinline',
         'Url',
         'Email',
-        'Mathinline',
         'Interwiki',
       //  'Wikilink',
         'Colortext',

@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "round": "REFCORR258",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "slug_prefix": "w114-rc258-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + edit/PageEditModule saved_source_matches",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc258-01": {
+      "slug": "w114-rc258-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-01",
+      "source": "[user@example.com [[$x$]]]",
+      "source_sha256": "c974737d87d3241fef29874253c86a9f49deaf0c771baf202fa2de59d73d7f1f",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-02": {
+      "slug": "w114-rc258-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-02",
+      "source": "[user@example.com [[$x$]] tail]",
+      "source_sha256": "cf825c868648adce1a0af3867b6461c0b4b512fc0687e9d934e17c113e3a4fc4",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#liat �3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-03": {
+      "slug": "w114-rc258-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-03",
+      "source": "[user@example.com prefix [[$x$]]]",
+      "source_sha256": "b56c71840324eca9c44eb8c2ae2d3d0bdaca96cc9bd1e63ebc7e16f424d58763",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3� xiferp</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-04": {
+      "slug": "w114-rc258-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-04",
+      "source": "[user@example.com a [[$x$]] b]",
+      "source_sha256": "d20135ba132ca85087e3f06a45bc58c4ac0bb0a9e0774c5fe799c2267de5addb",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#b �3� a</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-05": {
+      "slug": "w114-rc258-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-05",
+      "source": "[user@example.com [[$a$]] [[$b$]]]",
+      "source_sha256": "cdef48d08dd48e44505a5e96999433f37a1614409444a9ad06045c13aa36cc97",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�4� �3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-06": {
+      "slug": "w114-rc258-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-06",
+      "source": "http://example.com and [user@example.com [[$x$]]]",
+      "source_sha256": "2e27348e6c7f1650dd95a1ac2fface75821642bce3d9c4bc2a54de508df11fd1",
+      "live_html": "<p><a href=\"http://example.com\">http://example.com</a> and <span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-07": {
+      "slug": "w114-rc258-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-07",
+      "source": "[a@example.com first] and [user@example.com [[$x$]]]",
+      "source_sha256": "ff82e37f234ac474a3faadd4ec3609bde11ae61c8ebe0dab85831060ac5b7e92",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|a#tsrif</span> and <span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-08": {
+      "slug": "w114-rc258-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-08",
+      "source": "@@raw@@ [user@example.com [[$x$]]]",
+      "source_sha256": "211c9457d628db3e8ec3eec7ca1a4b80edf5099b3dca6780c0c1d80eedd0c50d",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">raw</span> <span class=\"wiki-email\">moc.elpmaxe|resu#�4�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-09": {
+      "slug": "w114-rc258-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-09",
+      "source": "p1\n\n[user@example.com [[$x$]]]",
+      "source_sha256": "9f10ce4d7c7955e43326be8c7f4763980892f652c4d4b4828a98a0dbed6c36c0",
+      "live_html": "<p>p1</p>\n<p><span class=\"wiki-email\">moc.elpmaxe|resu#�5�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-10": {
+      "slug": "w114-rc258-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-10",
+      "source": "**bold** [user@example.com [[$x$]]]",
+      "source_sha256": "ec8f42a56a21b379c9b1a84c42d11d11d9b16b8f009404e70efd9f497168b6d6",
+      "live_html": "<p><strong>bold</strong> <span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-11": {
+      "slug": "w114-rc258-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-11",
+      "source": "[user@example.com [[$a$]]] and [[$b$]]",
+      "source_sha256": "9a33f77100183e634d01f13779c8f366c188a7b895c6ab5753570cc92db4b6c8",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span> and <span class=\"math-inline\">$b$</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-12": {
+      "slug": "w114-rc258-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-12",
+      "source": "[user@example.com [[$a + b$]]]",
+      "source_sha256": "b3a3a05f350894a4a0f536c355012a0045e67f73fc928d67ad5f677f3fa9ce04",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�3�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-13": {
+      "slug": "w114-rc258-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-13",
+      "source": "[user@example.com [[$x]]",
+      "source_sha256": "81bb40e3b8ca6a5f84d8378c1127c683b4d01232549832a067a920bee9ad2bff",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#x$[[</span>]</p>",
+      "saved_source_matches": true
+    },
+    "rc258-14": {
+      "slug": "w114-rc258-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-14",
+      "source": "[[$user@example.com$]]",
+      "source_sha256": "d57a5a753958dd796ac60f1ea6a94726e8207965914dcb0d9500514f26f958b6",
+      "live_html": "<p><span class=\"math-inline\">$user@example.com$</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-15": {
+      "slug": "w114-rc258-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-15",
+      "source": "[[$[user@example.com label]$]]",
+      "source_sha256": "4d6639ccb4059410fa2ed99ca4ce21be439e0bb9d7259e1e06187c952fc85b61",
+      "live_html": "<p><span class=\"math-inline\">$[user@example.com label]$</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-16": {
+      "slug": "w114-rc258-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-16",
+      "source": "[user@example.com @@a]b@@]",
+      "source_sha256": "a0c9295cc9374d767eda652f45b7eccec6aa894d7c1320376726c2d22f59c113",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#�1�</span></p>",
+      "saved_source_matches": true
+    },
+    "rc258-17": {
+      "slug": "w114-rc258-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-17",
+      "source": "[user@example.com [[b]]]",
+      "source_sha256": "d0b417964c2b057e51861ae9c52636cbca3598313333b598ae43ca45d6ab56cb",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#b[[</span>]]</p>",
+      "saved_source_matches": true
+    },
+    "rc258-18": {
+      "slug": "w114-rc258-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w114-rc258-18",
+      "source": "user@example.com [[$x$]] and [user@example.com label]",
+      "source_sha256": "3bdfa3f4413444377d714e2c3d3c80c13687b5b69a6a2ed2c84fc434de3d26c5",
+      "live_html": "<p><span class=\"wiki-email\">moc.elpmaxe|resu#moc.elpmaxe|resu</span> <span class=\"math-inline\">$x$</span> and <span class=\"wiki-email\">moc.elpmaxe|resu#lebal</span></p>",
+      "saved_source_matches": true
+    }
+  }
+}
