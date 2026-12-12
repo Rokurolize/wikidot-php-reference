@@ -1,0 +1,146 @@
+{
+  "provenance": {
+    "round": "REFCORR247",
+    "issues": [
+      "#659",
+      "#660",
+      "#661"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "method": "authenticated AMC list/ListPagesModule %%content%% (separate=yes) + edit/PageEditModule saved source verification",
+    "date": "2026-12-13",
+    "base_sha": "9116ab4b68215e57ceb07afd2bd5fd90d34f93e4",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc247-01": {
+      "slug": "w107-rc247-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-01",
+      "source": "[[div]]\n[[ul_]]\n[[li]]\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]\ntail\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "6db17d7bac228ac854227444782951cf94c5d1da858706368275fd9bc24a52b4",
+      "live_html": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc247-02": {
+      "slug": "w107-rc247-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-02",
+      "source": "[[div_]]\n[[ul_]]\n[[li]]\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]\ntail\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "6de64a5c8b33eead29cb7f542f2ef42435f4e52879db0174e2580986ab83b95b",
+      "live_html": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc247-03": {
+      "slug": "w107-rc247-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-03",
+      "source": "[[div]]\n[[ol_]]\n[[li]]\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]\ntail\n[[/li]]\n[[/ol]]\n[[/div]]",
+      "source_sha256": "b1a138cc09c58a03ab5fd6db67cf9e35891b6f8ae2f5268eb2ce2cbea31371f1",
+      "live_html": "<div>\n<ol>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ol>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc247-04": {
+      "slug": "w107-rc247-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-04",
+      "source": "[[div]]\n[[ul]]\n[[li]]\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]\ntail\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "75e6c35302af9ff58aeec4d5dbc3ac5110c5e2dae0c47c195bf4747ec6782d6e",
+      "live_html": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc247-05": {
+      "slug": "w107-rc247-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-05",
+      "source": "[[div]]\n[[ul_]]\n[[li]]\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]\ntail\n[[/li]]\n[[/ul]]\nafter-ul\n[[/div]]",
+      "source_sha256": "59629e5e4fc313531643f8be99619193511bfa615054044fa1b31ed2d7b098d8",
+      "live_html": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\nafter-ul</div>",
+      "saved_source_matches": true
+    },
+    "rc247-06": {
+      "slug": "w107-rc247-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-06",
+      "source": "[[div]]\n[[ul_]]\n[[li]]\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]\n\ntail\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "bf3c012fbd8392d9524224a928f1c2a83edaeb683cffabf81e388dee3c2dda8e",
+      "live_html": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n</div>",
+      "saved_source_matches": true
+    },
+    "rc247-07": {
+      "slug": "w107-rc247-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-07",
+      "source": "[[div_]]\n[[ol]]\n[[li_]][[div]]d[[/div]]\n[[/li]]\n[[/ol]]\n[[/div]]",
+      "source_sha256": "25fca035bda4c0f39e5bf6e79772dec0a2a1607e197293c759dd705f03e91c11",
+      "live_html": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<br />\n[[/li]]\n<ul>\n<li style=\"list-style: none\">[[/div]]",
+      "saved_source_matches": true
+    },
+    "rc247-08": {
+      "slug": "w107-rc247-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-08",
+      "source": "[[div_]]\n[[ol]]\n[[li_]][[div]]d[[/div]]\n[[/li]]\n[[li]]u\n[[/ol]]\n[[/li]]\n[[/div]]",
+      "source_sha256": "2f86a278d15de3b5816e6314e100716565773b1020a12dd5d5baf915c5f84c0f",
+      "live_html": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<br />\n[[/li]]<br />\n[[li]]u\n<ul>\n<li style=\"list-style: none\">[[/li]]<br />\n[[/div]]",
+      "saved_source_matches": true
+    },
+    "rc247-09": {
+      "slug": "w107-rc247-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-09",
+      "source": "[[div_]]\n[[ul]]\n[[li_]][[div]]d[[/div]]\n[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "81a4c16b9e3ffed20f9017992b2c432e15e1a048daba7ed7622b8ba8b79ad93f",
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ul>\n</div>\n<br />\n[[/li]][[/div]]",
+      "saved_source_matches": true
+    },
+    "rc247-10": {
+      "slug": "w107-rc247-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-10",
+      "source": "[[div_]]\n[[ol]]\n[[li_]][[div]]d[[/div]]\n\n[[/li]]\n[[/ol]]\n[[/div]]",
+      "source_sha256": "db9ba2592c46fae58aa89b0106303d7791698d99d4b88ac1b0f2a6641eef09fe",
+      "live_html": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<p>[[/li]] [[/div]]</p>",
+      "saved_source_matches": true
+    },
+    "rc247-11": {
+      "slug": "w107-rc247-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-11",
+      "source": "[[div]]\n[[ol]]\n[[li_]][[div]]d[[/div]]\n[[/li]]\n[[/ol]]\n[[/div]]",
+      "source_sha256": "9dbc9ce590dba5822913dd10132ef81d424f6496137195b9c96effe2398cec26",
+      "live_html": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<br />\n[[/li]]\n<ul>\n<li style=\"list-style: none\">[[/div]]",
+      "saved_source_matches": true
+    },
+    "rc247-12": {
+      "slug": "w107-rc247-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-12",
+      "source": "[[UL_]]\n[[li]]a[[/li]]\n[[LI_]]b[[/lI]]\n[[/uL]]",
+      "source_sha256": "cdb3bd8d49831a7c523ea9e39a3629674f0553437704cfaf07b648870f864107",
+      "live_html": "<ul>\n<li>a[[LI_]]b[[/lI]]",
+      "saved_source_matches": true
+    },
+    "rc247-13": {
+      "slug": "w107-rc247-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-13",
+      "source": "[[OL_]]\n[[li]]a[[/li]]\n[[LI_]]b[[/lI]]\n[[/oL]]",
+      "source_sha256": "1c22194c65e52ec74ca08f5371658c4ae9698d4582af06f529c6452a5089caeb",
+      "live_html": "<ul>\n<li>a[[LI_]]b[[/lI]]",
+      "saved_source_matches": true
+    },
+    "rc247-14": {
+      "slug": "w107-rc247-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-14",
+      "source": "[[UL_]]\n[[Li]]a[[/Li]]\n[[LI_]]b[[/lI]]\n[[/uL]]",
+      "source_sha256": "9a965a48ca1f66e8ecdec26aa5dc4cb8022a05395881525175c3c05787403d59",
+      "live_html": "<ul>\n<li>a[[LI_]]b[[/lI]]",
+      "saved_source_matches": true
+    },
+    "rc247-15": {
+      "slug": "w107-rc247-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-15",
+      "source": "[[UL_]]\n[[li]]a[[/li]]\nplain-tail\n[[/uL]]",
+      "source_sha256": "5d93a301e7d9ae93fc06a48bc04b02011885218326dff54ac7bcefc9a06fad44",
+      "live_html": "<ul>\n<li>aplain-tail",
+      "saved_source_matches": true
+    },
+    "rc247-16": {
+      "slug": "w107-rc247-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w107-rc247-16",
+      "source": "[[UL]]\n[[li]]a[[/li]]\n[[LI_]]b[[/lI]]\n[[/uL]]",
+      "source_sha256": "bce84f1b57be90aba15890d56bf105732e068415aee0d615c32943384855a2aa",
+      "live_html": "<ul>\n<li>a[[LI_]]b[[/lI]]<br />",
+      "saved_source_matches": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "rc247-01": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n</div>",
+  "rc247-02": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n</div>",
+  "rc247-03": "<div>\n<ol>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ol>\n</div>",
+  "rc247-04": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\n</div>",
+  "rc247-05": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>tail<br /></p>\n</li>\n</ul>\nafter-ul</div>",
+  "rc247-06": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\ntail<br /></li>\n</ul>\n</div>",
+  "rc247-07": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<br />\n[[/li]]\n<ul>\n<li style=\"list-style: none\">[[/div]]",
+  "rc247-08": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<br />\n[[/li]]<br />\n[[li]]u\n<ul>\n<li style=\"list-style: none\">[[/li]]<br />\n[[/div]]",
+  "rc247-09": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ul>\n</div>\n<br />\n[[/li]][[/div]]",
+  "rc247-10": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<p>[[/li]] [[/div]]</p>",
+  "rc247-11": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]][[div]]d</li>\n</ol>\n</div>\n<br />\n[[/li]]\n<ul>\n<li style=\"list-style: none\">[[/div]]",
+  "rc247-12": "<ul>\n<li>a[[LI_]]b[[/lI]]",
+  "rc247-13": "<ul>\n<li>a[[LI_]]b[[/lI]]",
+  "rc247-14": "<ul>\n<li>a[[LI_]]b[[/lI]]",
+  "rc247-15": "<ul>\n<li>aplain-tail",
+  "rc247-16": "<ul>\n<li>a[[LI_]]b[[/lI]]<br />"
+}
