@@ -1,0 +1,9 @@
+{"id": "rc204-473-witness", "output": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter"}
+{"id": "rc204-473-var-ol", "output": "<p>Before</p>\n<ol>\n<li>a</li>\n</ol>\nAfter"}
+{"id": "rc204-473-var-scored-li-literal", "output": "<p>Before</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ul>\nAfter"}
+{"id": "rc204-473-var-single-nl-after", "output": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter"}
+{"id": "rc204-473-var-single-nl-before", "output": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter"}
+{"id": "rc204-473-var-trailing-spaces", "output": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter"}
+{"id": "rc204-473-ctrl-after-horiz", "output": "Before\n<ul>\n<li>a</li>\n</ul>\n<hr />"}
+{"id": "rc204-473-ctrl-eof", "output": "Before\n<ul>\n<li>a</li>\n</ul>"}
+{"id": "rc204-473-ctrl-unscored", "output": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nAfter"}

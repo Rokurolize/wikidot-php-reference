@@ -882,6 +882,7 @@ class Text_Wiki_Internal_ExplicitListParser
             }
             $afterEnd = $ePos + strlen($eTok);
             $beforeSpan = substr($source, 0, $sPos);
+            $scoredLeadNoLiRoot = false;
             // Preceding prose line before root explicit list -> \n\n paragraph signal
             // (REFCORR143 #259 + REFCORR155 #295: bare lead without <p>/<br /> when scored,
             // including across trailing horizontal spaces + blank lines).
@@ -937,6 +938,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         } else {
                             if (empty($info['scored_li_had_blank']) || $prevLineHasPipe) {
                                 $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
+                                if (!$prevLineHasPipe) {
+                                    $scoredLeadNoLiRoot = true;
+                                }
                             }
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
@@ -1092,6 +1096,10 @@ class Text_Wiki_Internal_ExplicitListParser
                 && !$this->isMatchedTableadvCloser(substr($rest, 1), $beforeSpan)) {
                 if (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                } elseif ($scoredLeadNoLiRoot) {
+                    // REFCORR204 (#473): when trailing prose joins after a scored list,
+                    // allow Paragraph to wrap the preceding prose lead in <p>...</p>.
+                    unset($this->wiki->tokens[$endKey][1]['no_li_root']);
                 }
                 $tail = substr($rest, 1);
                 if (preg_match('/^[^\n]+\n(?=\n)/', $tail, $pm)) {
@@ -1162,6 +1170,9 @@ class Text_Wiki_Internal_ExplicitListParser
                             . $this->addListTok('explicit_raw_nl') . substr($rest, $nlLen);
                     } else {
                         $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                        if ($scoredLeadNoLiRoot) {
+                            unset($this->wiki->tokens[$endKey][1]['no_li_root']);
+                        }
                         $source = substr($source, 0, $afterEnd) . substr($rest, $nlLen);
                     }
                 }

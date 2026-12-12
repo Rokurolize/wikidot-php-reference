@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "round": "REFCORR204",
+    "wave": "Wave 82 Slot 3",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account C",
+    "base_commit": "c0d445daa9f140ad55969fd8fbba1d5657463413",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#473"
+    ],
+    "capture_route": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule saved source verification",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc204-473-witness": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-01",
+      "source": "Before\n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n\nAfter",
+      "source_sha256": "50b082ad7a17c079427467106ce48bd2459bf1ed7890a06801602ff72d6570d1",
+      "expected_html": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+      "expected_html_sha256": "f1914d1a2add1ede1a824f9c103674460cfe25278aa320d839127296aa18a932"
+    },
+    "rc204-473-var-ol": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-02",
+      "source": "Before\n\n[[ol_]]\n[[li]]a[[/li]]\n[[/ol]]\n\nAfter",
+      "source_sha256": "1522ef47b151cc073429695e368b45763a8398348968f6bd6f829ac61b5ce11a",
+      "expected_html": "<p>Before</p>\n<ol>\n<li>a</li>\n</ol>\nAfter",
+      "expected_html_sha256": "540a33c134f5b2344b35416d129e9a0e2d57c24528356fa71c230c5319be551f"
+    },
+    "rc204-473-var-scored-li-literal": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-03",
+      "source": "Before\n\n[[ul_]]\n[[li_]]a[[/li]]\n[[/ul]]\n\nAfter",
+      "source_sha256": "d647990d6b52b2d04160afc891feea9532f6650f536f30037d35ff69cff4c520",
+      "expected_html": "<p>Before</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ul>\nAfter",
+      "expected_html_sha256": "31eaad13b2c240f7e6606639076dff37b50a813783ac2d3fcbb180dee1d8b8ea"
+    },
+    "rc204-473-var-single-nl-after": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-04",
+      "source": "Before\n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\nAfter",
+      "source_sha256": "46efab8ee3f8b287e616705cdae902ee0673585c48058b928d38a511beb822b2",
+      "expected_html": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+      "expected_html_sha256": "f1914d1a2add1ede1a824f9c103674460cfe25278aa320d839127296aa18a932"
+    },
+    "rc204-473-var-single-nl-before": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-05",
+      "source": "Before\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n\nAfter",
+      "source_sha256": "9d6074c26b4898584fd99189dad076b16ca507bc8785233ab34247de5aebe18e",
+      "expected_html": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+      "expected_html_sha256": "f1914d1a2add1ede1a824f9c103674460cfe25278aa320d839127296aa18a932"
+    },
+    "rc204-473-var-trailing-spaces": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-08",
+      "source": "Before   \n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n\nAfter",
+      "source_sha256": "dc4c0790b1ea6de008aba8084cbf03aad7d20598165afccb6bb42c6b57ee9828",
+      "expected_html": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+      "expected_html_sha256": "f1914d1a2add1ede1a824f9c103674460cfe25278aa320d839127296aa18a932"
+    },
+    "rc204-473-ctrl-after-horiz": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-07",
+      "source": "Before\n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n\n----",
+      "source_sha256": "79ecb84f16719b0ba7943e7f20a23d9148a4f040d34bcf1da42bbd6a86b9097b",
+      "expected_html": "Before\n<ul>\n<li>a</li>\n</ul>\n<hr />",
+      "expected_html_sha256": "c08852116c9ad26bc59106af005f5039515e0a38ad9bf0b48a05f2a4bfd509f6"
+    },
+    "rc204-473-ctrl-eof": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-09",
+      "source": "Before\n\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "source_sha256": "95dd032c22a1323e812039342b7b3f862daa5031172002e5b42c84d08eff2d0f",
+      "expected_html": "Before\n<ul>\n<li>a</li>\n</ul>",
+      "expected_html_sha256": "2c947f11077638390b8d470bdd133d44b7e24240169315ae2d75d89f8e68ddde"
+    },
+    "rc204-473-ctrl-unscored": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#473",
+      "slug": "w82-s3-10",
+      "source": "Before\n\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n\nAfter",
+      "source_sha256": "12c9c59a0b4dc207fae582b3f6b389fabb246e055afbb5dedfc48d9db1fc51bc",
+      "expected_html": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nAfter",
+      "expected_html_sha256": "86ae62ca571b0699237c5557b682a91d68b78fd4160035defab2d564291c3c2a"
+    }
+  }
+}

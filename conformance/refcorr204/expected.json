@@ -1,0 +1,11 @@
+{
+  "rc204-473-witness": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+  "rc204-473-var-ol": "<p>Before</p>\n<ol>\n<li>a</li>\n</ol>\nAfter",
+  "rc204-473-var-scored-li-literal": "<p>Before</p>\n<ul>\n<li style=\"list-style: none\">[[li_]]a[[/li]]</li>\n</ul>\nAfter",
+  "rc204-473-var-single-nl-after": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+  "rc204-473-var-single-nl-before": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+  "rc204-473-var-trailing-spaces": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\nAfter",
+  "rc204-473-ctrl-after-horiz": "Before\n<ul>\n<li>a</li>\n</ul>\n<hr />",
+  "rc204-473-ctrl-eof": "Before\n<ul>\n<li>a</li>\n</ul>",
+  "rc204-473-ctrl-unscored": "<p>Before</p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nAfter"
+}
