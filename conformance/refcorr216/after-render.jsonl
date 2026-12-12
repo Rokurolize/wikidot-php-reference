@@ -1,0 +1,16 @@
+{"id": "517-witness-trail-comment", "output": "<div class=\"a\">line</div>"}
+{"id": "517-var-lead-trail-spaces", "output": "<div class=\"b\">line2</div>"}
+{"id": "517-var-two-comments-line", "output": "<div class=\"c\">line3</div>"}
+{"id": "517-var-both-ends", "output": "<div class=\"d\">mid</div>"}
+{"id": "517-ctrl-unscored-two-comments", "output": "<div class=\"u\">\n<p><br />\nline</p>\n</div>"}
+{"id": "517-ctrl-mid-body-comment", "output": "<div class=\"m\">line1<br />\n<br />\nline2</div>"}
+{"id": "518-witness-a-lead", "output": "<a href=\"#x\">a</a>"}
+{"id": "518-var-a-trail", "output": "<a href=\"#x\">a</a>"}
+{"id": "518-var-a-both", "output": "<a href=\"#x\">a</a>"}
+{"id": "518-ctrl-unscored-a", "output": "<p><a href=\"#x\"><br />\n<br />\na<br /></a></p>"}
+{"id": "519-witness-note-empty-raw", "output": "<div class=\"wiki-note\">\n<p>x</p>\n</div>\n<a href=\"#r\"> <span style=\"white-space: pre-wrap;\">a</span></a>"}
+{"id": "519-var-div-empty-raw", "output": "<div class=\"d\">\n<p>x</p>\n</div>\n<a href=\"#r\"> <span style=\"white-space: pre-wrap;\">a</span></a>"}
+{"id": "519-ctrl-bof-empty-raw", "output": "<a href=\"#r\"><span style=\"white-space: pre-wrap;\">a</span></a>"}
+{"id": "520-witness-invalid-note-a", "output": "<a href=\"#1\"></a>\n<div class=\"wiki-note\">\n<p>in</p>\n</div>\n[[note]]<a href=\"#2\">b</a>[[/note]]"}
+{"id": "520-var-invalid-note-unclosed", "output": "<a href=\"#1\"></a>\n<div class=\"wiki-note\">\n<p>in</p>\n</div>\n[[note]]<br />\nno close"}
+{"id": "520-ctrl-valid-second-note", "output": "<a href=\"#1\"></a>\n<div class=\"wiki-note\">\n<p>in</p>\n</div>\n<div class=\"wiki-note\">\n<p>valid</p>\n</div>"}

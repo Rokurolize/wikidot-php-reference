@@ -1,0 +1,126 @@
+{
+  "provenance": {
+    "round": "REFCORR216",
+    "date": "2026-12-12",
+    "base_commit": "1e51ed0a6e4ed6822076ad44fca268eab1e3a4d7",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w90-s3-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + page.source.wiki_text",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "517-witness-trail-comment": {
+      "slug": "w90-s3-01",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-01",
+      "source": "[[div_ class=\"a\"]]\nline\n   [!-- end --]\n[[/div]]",
+      "live_html": "<div class=\"a\">line</div>",
+      "saved_source_matches": true
+    },
+    "517-var-lead-trail-spaces": {
+      "slug": "w90-s3-02",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-02",
+      "source": "[[div_ class=\"b\"]]\n   [!-- trail --]   \nline2\n[[/div]]",
+      "live_html": "<div class=\"b\">line2</div>",
+      "saved_source_matches": true
+    },
+    "517-var-two-comments-line": {
+      "slug": "w90-s3-03",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-03",
+      "source": "[[div_ class=\"c\"]]\n   [!-- c1 --]   [!-- c2 --]\nline3\n[[/div]]",
+      "live_html": "<div class=\"c\">line3</div>",
+      "saved_source_matches": true
+    },
+    "517-var-both-ends": {
+      "slug": "w90-s3-04",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-04",
+      "source": "[[div_ class=\"d\"]]\n   [!-- s --]\nmid\n   [!-- e --]\n[[/div]]",
+      "live_html": "<div class=\"d\">mid</div>",
+      "saved_source_matches": true
+    },
+    "517-ctrl-unscored-two-comments": {
+      "slug": "w90-s3-05",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-05",
+      "source": "[[div class=\"u\"]]\n   [!-- c1 --]   [!-- c2 --]\nline\n[[/div]]",
+      "live_html": "<div class=\"u\">\n<p><br />\nline</p>\n</div>",
+      "saved_source_matches": true
+    },
+    "517-ctrl-mid-body-comment": {
+      "slug": "w90-s3-06",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-06",
+      "source": "[[div_ class=\"m\"]]\nline1\n   [!-- mid --]\nline2\n[[/div]]",
+      "live_html": "<div class=\"m\">line1<br />\n<br />\nline2</div>",
+      "saved_source_matches": true
+    },
+    "518-witness-a-lead": {
+      "slug": "w90-s3-07",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-07",
+      "source": "[[a_ href=\"#x\"]]\n   [!-- in a --]\na\n[[/a]]",
+      "live_html": "<a href=\"#x\">a</a>",
+      "saved_source_matches": true
+    },
+    "518-var-a-trail": {
+      "slug": "w90-s3-08",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-08",
+      "source": "[[a_ href=\"#x\"]]\na\n   [!-- end a --]\n[[/a]]",
+      "live_html": "<a href=\"#x\">a</a>",
+      "saved_source_matches": true
+    },
+    "518-var-a-both": {
+      "slug": "w90-s3-09",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-09",
+      "source": "[[a_ href=\"#x\"]]\n   [!-- s --]\na\n   [!-- e --]\n[[/a]]",
+      "live_html": "<a href=\"#x\">a</a>",
+      "saved_source_matches": true
+    },
+    "518-ctrl-unscored-a": {
+      "slug": "w90-s3-10",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-10",
+      "source": "[[a href=\"#x\"]]\n   [!-- in a --]\na\n[[/a]]",
+      "live_html": "<p><a href=\"#x\"><br />\n<br />\na<br /></a></p>",
+      "saved_source_matches": true
+    },
+    "519-witness-note-empty-raw": {
+      "slug": "w90-s3-11",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-11",
+      "source": "[[note]]\nx\n[[/note]]\n[[a_ href=\"#r\"]]\n@@@@ @@a@@\n[[/a]]",
+      "live_html": "<div class=\"wiki-note\">\n<p>x</p>\n</div>\n<a href=\"#r\"> <span style=\"white-space: pre-wrap;\">a</span></a>",
+      "saved_source_matches": true
+    },
+    "519-var-div-empty-raw": {
+      "slug": "w90-s3-12",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-12",
+      "source": "[[div class=\"d\"]]\nx\n[[/div]]\n[[a_ href=\"#r\"]]\n@@@@ @@a@@\n[[/a]]",
+      "live_html": "<div class=\"d\">\n<p>x</p>\n</div>\n<a href=\"#r\"> <span style=\"white-space: pre-wrap;\">a</span></a>",
+      "saved_source_matches": true
+    },
+    "519-ctrl-bof-empty-raw": {
+      "slug": "w90-s3-13",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-13",
+      "source": "[[a_ href=\"#r\"]]\n@@@@ @@a@@\n[[/a]]",
+      "live_html": "<a href=\"#r\"><span style=\"white-space: pre-wrap;\">a</span></a>",
+      "saved_source_matches": true
+    },
+    "520-witness-invalid-note-a": {
+      "slug": "w90-s3-14",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-14",
+      "source": "[[a_ href=\"#1\"]]\n[[note]]\nin\n[[/note]]\n[[/a]]\n[[note]]\n[[a_ href=\"#2\"]]b[[/a]]\n[[/note]]",
+      "live_html": "<a href=\"#1\"></a>\n<div class=\"wiki-note\">\n<p>in</p>\n</div>\n[[note]]<a href=\"#2\">b</a>[[/note]]",
+      "saved_source_matches": true
+    },
+    "520-var-invalid-note-unclosed": {
+      "slug": "w90-s3-15",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-15",
+      "source": "[[a_ href=\"#1\"]]\n[[note]]\nin\n[[/note]]\n[[/a]]\n[[note]]\nno close",
+      "live_html": "<a href=\"#1\"></a>\n<div class=\"wiki-note\">\n<p>in</p>\n</div>\n[[note]]<br />\nno close",
+      "saved_source_matches": true
+    },
+    "520-ctrl-valid-second-note": {
+      "slug": "w90-s3-16",
+      "url": "http://sandbox-for-codex.wikidot.com/w90-s3-16",
+      "source": "[[a_ href=\"#1\"]]\n[[note]]\nin\n[[/note]]\n[[/a]]\n[[note]]\nvalid\n[[/note]]",
+      "live_html": "<a href=\"#1\"></a>\n<div class=\"wiki-note\">\n<p>in</p>\n</div>\n<div class=\"wiki-note\">\n<p>valid</p>\n</div>",
+      "saved_source_matches": true
+    }
+  }
+}
