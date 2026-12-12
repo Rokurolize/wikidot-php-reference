@@ -82,8 +82,12 @@ def main() -> int:
 
     # Synthetic unverified control superseded by live-verified REFCORR208 (#489, w86-s1-05):
     # first-line literal pipe-table row inside [[li]] preserves trailing <br /> on live.
+    # Synthetic unverified control ctrl-i295-valid-table-cell-scored-ul_ superseded by
+    # live-verified REFCORR256 (#695, w113-f111-06, w113-rc256-09): separate-line cell
+    # prose before scored [[ul_]] joins with no <br /> on live Wikidot.
     superseded_refcorr208 = {
         "ctrl-i294-ol-li-real-pipe-table": "<ol>\n<li>||a||b||<br /></li>\n</ol>\n<br />",
+        "ctrl-i295-valid-table-cell-scored-ul_": "<table>\n<tr>\n<td>lead\n<ul>\n<li>x</li>\n</ul>\n</td>\n</tr>\n</table>",
     }
     actual = run_batch(ROOT, cases)
     for c in cases:

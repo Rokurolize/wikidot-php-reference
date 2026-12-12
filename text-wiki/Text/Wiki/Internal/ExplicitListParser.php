@@ -922,6 +922,13 @@ class Text_Wiki_Internal_ExplicitListParser
     protected function processBeforeNestedList($chunk, $inLi, $outSoFar, $parentScored = false, $childScored = false)
     {
         if (!$inLi) {
+            // REFCORR256 (#694): when $chunk ends in Divalign:start + \n\n, stripping one \n
+            // would leave a single \n that Newline turns into a spurious <br />; keep \n\n intact.
+            $d = preg_quote($this->wiki->delim, '/');
+            if ($childScored && preg_match('/' . $d . '(\d+)' . $d . '\n{2,}$/', $chunk, $dam)
+                && $this->isTok($dam[1], 'Divalign', 'start')) {
+                return $chunk;
+            }
             // REFCORR168 (#343, #354): preserve trailing newline after non-empty loose text before unscored nested list.
             if (substr($chunk, -1) === "\n" && ($childScored || trim($chunk) === '')) {
                 return substr($chunk, 0, -1);
@@ -968,8 +975,22 @@ class Text_Wiki_Internal_ExplicitListParser
             $lastClose = end($_cm[0]);
             $cellScope = substr($before, $lastClose[1] + strlen($lastClose[0]));
         }
-        return preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
-            > preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2);
+        if (preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
+            <= preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2)) {
+            return false;
+        }
+        // REFCORR256 (#696): if the cell closes before stray non-whitespace text with no
+        // following [[cell]]/[[hcell]] before [[/row]], Tableadv rejects the table so the
+        // [[cell]] tags stay literal rather than forming a real table cell.
+        if (preg_match('/\[\[\/(?:h)?cell\]\](.*?)\[\[\/row\]\]/si', $after, $rm)) {
+            $afterCell = $rm[1];
+            if (trim($afterCell) !== ''
+                && stripos($afterCell, '[[cell') === false
+                && stripos($afterCell, '[[hcell') === false) {
+                return false;
+            }
+        }
+        return true;
     }
     protected function hasTrailingBlankLineAfterLiClose($source, $pos, $scored = false)
     {
@@ -1144,12 +1165,17 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
             }
             if ($insideSpan) {
-                $rebuilt .= $this->addListTok('explicit_br_no_nl') . $this->addListTok('explicit_raw_nl') . $this->addListTok('explicit_br_no_nl');
                 if ($insideSpanOnly && $scored && $idx === $lastIdx && !$preserveLastBlank) {
+                    // REFCORR256 (#693): when a prior segment already emitted <p>...</p>
+                    // ($idx > 0), do not inject <br /><br /> inside the trailing scored [[span_]].
+                    if ($idx === 0) {
+                        $rebuilt .= $this->addListTok('explicit_br_no_nl') . $this->addListTok('explicit_raw_nl') . $this->addListTok('explicit_br_no_nl');
+                    }
                     $rebuilt .= $this->addListTok('explicit_raw_nl') . $seg;
                     $prevWasDeflist = false; $prevWasTable = false;
                     continue;
                 }
+                $rebuilt .= $this->addListTok('explicit_br_no_nl') . $this->addListTok('explicit_raw_nl') . $this->addListTok('explicit_br_no_nl');
             }
             // REFCORR214 (#516): emit a blank_sep line barrier after synthetic
             // Paragraph:end inside [[li]] (matching Paragraph::parse()'s trailing \n\n)
@@ -1276,13 +1302,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 $prevEnd = $sPos - $leadSepLen;
                 $ls = strrpos(substr($source, 0, $prevEnd), "\n");
                 $prevLine = substr($source, ($ls === false) ? 0 : $ls + 1, $prevEnd - (($ls === false) ? 0 : $ls + 1));
-                $cellScope = $beforeSpan;
-                if (preg_match_all('/\[\[\/(?:row|table)\]\]/i', $beforeSpan, $_cm, PREG_OFFSET_CAPTURE)) {
-                    $lastClose = end($_cm[0]);
-                    $cellScope = substr($beforeSpan, $lastClose[1] + strlen($lastClose[0]));
-                }
-                $insideCell = (preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
-                    > preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2));
+                $insideCell = $this->isInsideOpenTableCell($beforeSpan, substr($source, $afterEnd));
                 // REFCORR159 (#303): scored root [[ul_]]/[[ol_]] joins a preceding line ending
                 // in an inline Size/Span/Anchor closing token just like plain prose.
                 $prevLineEndsInline = ($scored && substr($prevLine, -1) === $delim
@@ -1323,7 +1343,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 // also joins a preceding prose line on the same/prior line (emitting
                 // explicit_raw_nl when no blank line in [[li]], or \n\n for <p> when
                 // scored_li_had_blank is set).
-                if ($scored && $insideCell) {
+                if ($scored && $insideCell && !$prevLineHasPipe) {
                     $cellSameLineMatch = (preg_match('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]((?:(?!\[\[\/?(?:h)?cell\b).)+)$/i', $prevLine, $cellLeadM) === 1);
                     $cellPrevProse = $cellSameLineMatch ? $cellLeadM[1] : (preg_match('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $prevLine) === 1 ? '' : $prevLine);
                     if ($cellPrevProse !== '' && $cellPrevProse !== '--'
@@ -1335,14 +1355,14 @@ class Text_Wiki_Internal_ExplicitListParser
                                 function ($tk) { return $tk[0] === 'Paragraph'; },
                                 $delim
                             );
-                        if ($cellSameLineMatch || $cellListHasPara) {
-                            $cellSep = $cellListHasPara
-                                ? "\n\n"
-                                : $this->addListTok('explicit_raw_nl', array('allow_strike' => true));
-                            $source = substr($source, 0, $prevEnd) . $cellSep . substr($source, $sPos);
-                            $delta = strlen($cellSep) - $leadSepLen;
-                            $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
-                        }
+                        // REFCORR256 (#695): separate-line cell prose before scored [[ul_]]/[[ol_]]
+                        // also joins with explicit_raw_nl when !$cellListHasPara (no spurious <br />).
+                        $cellSep = $cellListHasPara
+                            ? "\n\n"
+                            : $this->addListTok('explicit_raw_nl', array('allow_strike' => true));
+                        $source = substr($source, 0, $prevEnd) . $cellSep . substr($source, $sPos);
+                        $delta = strlen($cellSep) - $leadSepLen;
+                        $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
                     }
                 }
                 if ($prevLine !== '' && $prevLine !== '--' && ($scored || (!$prevLineHasPipe && !$prevLineIsDeflist))
@@ -1782,8 +1802,7 @@ class Text_Wiki_Internal_ExplicitListParser
             return $this->openTokenDepth($beforeSpan, 'Tabview') > 0;
         }
         if ($tag === 'cell' || $tag === 'hcell') {
-            $openPat = '/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i';
-            $closePat = '/\[\[\/(?:h)?cell\]\]/i';
+            return $this->isInsideOpenTableCell($beforeSpan, $text);
         } else {
             $openPat = '/\[\[' . $tag . '(?:\s[^\]]*)?\]\]/i';
             $closePat = '/\[\[\/' . $tag . '\]\]/i';
