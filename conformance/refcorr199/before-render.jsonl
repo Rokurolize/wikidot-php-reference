@@ -1,0 +1,14 @@
+{"id": "i460-unclosed-nested-table", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i460-var-hcell", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[hcell]]a[[/hcell]]<br />\n[[/row]]<br />\n[[/hcell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i460-var-no-inner-table", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i460-var-inline-closers", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/cell]][[/row]]<br />\n[[/table]]</p>"}
+{"id": "i460-var-two-rows-then-unclosed", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]x[[/cell]]<br />\n[[/row]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/cell]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i460-ctrl-extra-row-only", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i460-ctrl-trailing-cell-only", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[/cell]]<br />\n[[/table]]</p>"}
+{"id": "i460-ctrl-closed-nested-table", "output": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>"}
+{"id": "i461-dup-opener-trailing-text", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b</p>\n<p>[[/table]]</p>"}
+{"id": "i461-var-spaced-dup-trailing-text", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b</p>\n<p>[[/table]]</p>"}
+{"id": "i461-var-trailing-same-line", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b</p>\n<p>[[/table]]</p>"}
+{"id": "i461-var-multiline-trailing", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b<br />\nc</p>\n<p>[[/table]]</p>"}
+{"id": "i461-ctrl-blank-line-before-closer", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>b</p>\n<p>[[/table]]</p>"}
+{"id": "i461-ctrl-no-trailing-text", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
