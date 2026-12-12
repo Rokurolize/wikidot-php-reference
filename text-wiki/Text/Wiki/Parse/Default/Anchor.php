@@ -244,6 +244,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 $numInner = count($innerMs);
                 $restAfter = substr($source, $fullEnd);
                 $consumedText = '';
+                $consumedParts = array();
                 $consumedLen = 0;
                 $closeCount = 0;
                 $scanOff = 0;
@@ -253,6 +254,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         break;
                     }
                     $consumedText .= $cm[1];
+                    $consumedParts[] = $cm[1];
                     $scanOff += strlen($cm[0]);
                     $consumedLen = $scanOff;
                     $closeCount++;
@@ -290,8 +292,27 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // trailing \n, so a blank line after [[footnoteblock]] leaves \n\n\n;
                             // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
                             $out = substr($out, 0, -strlen($fbm[2]));
-                        } elseif (!$prevIsBlock && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
-                            $out = substr($out, 0, -strlen($pm[2]));
+                        } elseif (!$prevIsBlock) {
+                            $isCommentOnlyPrev = function ($seg) use ($delimQ) {
+                                $rest = preg_replace_callback(
+                                    '/' . $delimQ . '(\d+)' . $delimQ . '/',
+                                    function ($m) {
+                                        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                                        return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+                                    },
+                                    $seg
+                                );
+                                return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+                            };
+                            // REFCORR222 (#555): strip trailing comment-only lines before scored [[a_]]
+                            // so preceding newline stripping reaches the actual preceding non-comment line.
+                            if (preg_match('/((?:\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+)\z/', $out, $pcm)
+                                && strpos($pcm[1], $this->wiki->delim) !== false
+                                && $isCommentOnlyPrev($pcm[1])) {
+                                $out = substr($out, 0, -strlen($pcm[1]));
+                            } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
+                                $out = substr($out, 0, -strlen($pm[2]));
+                            }
                         }
                     }
                     $afterExplicitListClose = ($scored && preg_match('/\[\[\/(?:ol|ul)\]\]$/i', $out) === 1);
@@ -323,7 +344,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             if ($segIsScored && preg_match('/^[ \t]*\n+/', $segBody, $lm)) {
                                 $segBody = substr($segBody, strlen($lm[0]));
                             }
-                            if ($idx === $splitCount && ($scored || $segIsScored) && substr($segBody, -1) === "\n") {
+                            // REFCORR222 (#550): only strip trailing \n before the first [[/a]]
+                            // when the outer anchor is scored; an unscored outer [[a]] wrapping
+                            // a scored inner [[a_]] preserves the inner trailing <br />.
+                            if ($idx === $splitCount && $scored && substr($segBody, -1) === "\n") {
                                 $segBody = substr($segBody, 0, -1);
                             }
                             $segTrail = '';
@@ -372,19 +396,32 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         // REFCORR162 (#327) / REFCORR188 (#422): when the innermost split
                         // segment is a scored [[a_]], strip trailing horizontal whitespace
                         // and/or newlines from $consumedText before the outer [[/a]] closer.
-                        $emitConsumed = $consumedText;
+                        // REFCORR222 (#548): in 3+ deep nested anchors, when an intermediate
+                        // [[/a]] closes an intermediate scored [[a_]], strip its trailing \n
+                        // so adjacent tail text joins onto the same line.
+                        $emitConsumed = '';
+                        $numParts = count($consumedParts);
+                        for ($ci = 0; $ci < $numParts; $ci++) {
+                            $part = $consumedParts[$ci];
+                            if ($ci < $numParts - 1
+                                && !empty($segScoredFlags[$splitCount - 1 - $ci])
+                                && substr($part, -1) === "\n"
+                                && substr($part, -2) !== "\n\n") {
+                                $part = substr($part, 0, -1);
+                            }
+                            $emitConsumed .= $part;
+                        }
                         if ($lastSegScored) {
                             $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
                         } elseif ($scored && substr($emitConsumed, -1) === "\n") {
                             if (trim($emitConsumed, " \t\n") === '') {
                                 $emitConsumed = substr($emitConsumed, 0, -1);
-                            } else {
-                                // REFCORR219 (#533): when a scored [[a_]] splits around an
-                                // unscored nested [[a]]...[[/a]] and has non-whitespace tail
-                                // text before a newline + outer [[/a]], live preserves that
-                                // trailing newline as a <br /> (Newline token) regardless of
-                                // what follows (next [[a_]], plain text, blank line, EOF, or
-                                // a following block closer).
+                            } elseif (substr($emitConsumed, -2) !== "\n\n") {
+                                // REFCORR219 (#533) + REFCORR222 (#549): when a scored [[a_]] splits
+                                // around an unscored nested [[a]]...[[/a]] and has non-whitespace tail
+                                // text before a single newline + outer [[/a]], live preserves that
+                                // trailing newline as a <br /> (Newline token). When terminated by a
+                                // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
                                 $emitConsumed = substr($emitConsumed, 0, -1)
                                     . $this->wiki->addToken('Newline', array());
                             }
@@ -394,6 +431,18 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         // the outer [[/a]], emit a Newline token so the two newlines do not
                         // fuse into a synthetic blank line (\n\n) that splits into a new <p>.
                         $nextPos = $fullEnd + $consumedLen;
+                        // REFCORR222 (#549): when a scored [[a_]] with nested [[a]] ends its
+                        // consumed tail with a blank line (\n\n) followed by a single \n +
+                        // non-[[a_]] text after the outer [[/a]], live keeps the outer </a> on
+                        // the new paragraph's first line so that single \n renders as <br />\n.
+                        if ($scored && !$lastSegScored && substr($emitConsumed, -2) === "\n\n"
+                            && $nextPos < $srcLen && $source[$nextPos] === "\n"
+                            && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
+                            && !preg_match('/^\[\[a_/i', substr($source, $nextPos + 1))) {
+                            $emitConsumed .= $this->wiki->addToken('Newline', array());
+                            $consumedLen++;
+                            $nextPos++;
+                        }
                         if (!$scored && !$lastSegScored && substr($emitConsumed, -1) === "\n"
                             && substr($emitConsumed, -2) !== "\n\n"
                             && $nextPos < $srcLen && $source[$nextPos] === "\n"
@@ -481,10 +530,29 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
                     $out = substr($out, 0, -strlen($fbm[2]));
                     $scoredJoinedPrev = true;
-                } elseif (!$prevIsBlock && !$prevIsAnchor && preg_match('/([^\n])(\n{1,2})$/s', $out, $pm)) {
-                    $out = substr($out, 0, -strlen($pm[2]));
-                    $scoredJoinedPrev = true;
-                    $scoredJoinedSingleNl = (strlen($pm[2]) === 1);
+                } elseif (!$prevIsBlock && !$prevIsAnchor) {
+                    $isCommentOnlyPrev = function ($seg) use ($delimQ) {
+                        $rest = preg_replace_callback(
+                            '/' . $delimQ . '(\d+)' . $delimQ . '/',
+                            function ($m) {
+                                $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                                return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+                            },
+                            $seg
+                        );
+                        return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+                    };
+                    if (preg_match('/((?:\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+)\z/', $out, $pcm)
+                        && strpos($pcm[1], $this->wiki->delim) !== false
+                        && $isCommentOnlyPrev($pcm[1])) {
+                        $out = substr($out, 0, -strlen($pcm[1]));
+                        $scoredJoinedPrev = true;
+                        $scoredJoinedSingleNl = true;
+                    } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
+                        $out = substr($out, 0, -strlen($pm[2]));
+                        $scoredJoinedPrev = true;
+                        $scoredJoinedSingleNl = (strlen($pm[2]) === 1);
+                    }
                 }
                 // Strip leading blank lines ([ \t]*\n+, REFCORR147 #269 / REFCORR158 #309)
                 // and a single trailing newline inside the scored anchor body,
@@ -526,7 +594,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         }
                     }
                 }
-                if (!$scoredVoidBlockBody && substr($body, -1) === "\n") {
+                if (!$scoredVoidBlockBody
+                    && (substr($body, -1) === "\n"
+                        || (preg_match('/\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\z/', $body, $tcm)
+                            && $isAnchorCommentOnly($tcm[0])))) {
                     if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n\z/', $body) === 1) {
                         $scoredBqWrap = true;
                     } else {

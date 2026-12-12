@@ -1,0 +1,21 @@
+{"id": "548-witness", "output": "<a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\">L2</a> <a href=\"http://example.com/3\">L3</a> tail2 tail1<br />\n<a href=\"http://example.com/4\">after</a>"}
+{"id": "548-var-plain-after", "output": "<p><a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\">L2</a> <a href=\"http://example.com/3\">L3</a> tail2 tail1<br />\n<br />\nplain</p>"}
+{"id": "548-ctrl-unscored-mid", "output": "<p><a href=\"http://example.com/1\">L1</a> <a href=\"http://example.com/2\"><br />\nL2</a> <a href=\"http://example.com/3\">L3</a> tail2<br />\ntail1<br />\n<br />\nplain</p>"}
+{"id": "549-witness", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail</p>\n<p><br />\nplain</p>"}
+{"id": "549-var-next-scored", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail</p>\n<a href=\"http://example.com/3\">next</a>"}
+{"id": "549-ctrl-single-nl", "output": "<p><a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">in</a> tail<br />\n<br />\nplain</p>"}
+{"id": "550-witness", "output": "<a href=\"http://example.com/1\"><br />\nouter</a> <a href=\"http://example.com/2\">inner<br /></a> tail"}
+{"id": "550-var-no-tail", "output": "<a href=\"http://example.com/1\"><br />\nouter</a> <a href=\"http://example.com/2\">inner<br /></a>"}
+{"id": "550-ctrl-both-scored", "output": "<a href=\"http://example.com/1\">outer</a> <a href=\"http://example.com/2\">inner</a> tail"}
+{"id": "551-witness", "output": "<div class=\"ic\">[[div_ class=&quot;ic1&quot;]]one</div>\n<div class=\"ic2\"></div>"}
+{"id": "551-var-unscored-outer", "output": "<div class=\"ic\">\n<p><br />\n[[div_ class=&quot;ic1&quot;]]one</p>\n</div>\n<div class=\"ic2\"></div>"}
+{"id": "551-ctrl-normal-nested", "output": "<div class=\"ic\">\n<div class=\"ic1\">one</div>\n<div class=\"ic2\">two</div>\n</div>"}
+{"id": "552-witness", "output": "<a href=\"http://example.com/adj\">line2</a>"}
+{"id": "552-var-multi-comment", "output": "<a href=\"http://example.com/adj\">line1</a>"}
+{"id": "552-ctrl-text-before-comment", "output": "<a href=\"http://example.com/adj\">line1<br />\nkeep</a>"}
+{"id": "554-witness", "output": "<div class=\"o2\">\n<p>[[div_ class=&quot;i2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a></p>\n</div>\n<br />\n[[/div]]"}
+{"id": "554-var-direct-unscored-div", "output": "<p>[[div class=&quot;o2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a>[[/div]]</p>"}
+{"id": "554-ctrl-scored-div", "output": "<p>[[div_ class=&quot;o2&quot;]]<a href=\"http://example.com/p2\">para3</a></p>\n<p><a href=\"http://example.com/p2\">para4</a>[[/div]]</p>"}
+{"id": "555-witness", "output": "<div class=\"u1\">mixed note<br />\n[[/note]]\n<div class=\"code\">\n<pre><code>mixed code</code></pre></div>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} x+1 \\end{equation}</div>\n</div>"}
+{"id": "555-var-single-anchor", "output": "<div class=\"u1\">note body<br />\n[[/note]]</div>"}
+{"id": "555-ctrl-no-comment", "output": "<div class=\"u1\">note body<br />\n[[/note]]</div>"}
