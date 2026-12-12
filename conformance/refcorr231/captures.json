@@ -1,0 +1,125 @@
+{
+  "provenance": {
+    "round": "REFCORR231",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w98-s3-",
+    "capture_method": "authenticated AMC list/ListPagesModule %%content%% + edit/PageEditModule saved_source_matches",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "594-witness-heading": {
+      "slug": "w98-s3-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-01",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\n+ Heading\n[[/a]]",
+      "source_sha256": "0f543bc3216348a4a5a7d863c24e827fb15b060b547f8b8de4e6479e65ca4d01",
+      "live_html": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<h1><span>Heading</span></h1>",
+      "saved_source_matches": true
+    },
+    "594-witness-horiz": {
+      "slug": "w98-s3-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-02",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\n----\nTail\n[[/a]]",
+      "source_sha256": "207b4a219c8f9b5df5aec0d264742f33ef446e096cbda5e022c83b47a1bd8e08",
+      "live_html": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<hr />\n<p>Tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "594-var-clearfloat": {
+      "slug": "w98-s3-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-03",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\n~~~~\nTail\n[[/a]]",
+      "source_sha256": "c59951c31629346be63026db5fedf529327ee8103420bfd1a3b003740a3498ac",
+      "live_html": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>Tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "594-var-heading-after-line": {
+      "slug": "w98-s3-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-04",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\n+ Heading\n[[/a]]\nAfter",
+      "source_sha256": "3992765799fc5ae6f6565292813659bd76adf83b28136ead7cc6c8d84925b98d",
+      "live_html": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<h1><span>Heading</span></h1>\n<p><br />\nAfter</p>",
+      "saved_source_matches": true
+    },
+    "594-var-blockquote": {
+      "slug": "w98-s3-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-05",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\n> Quote\n[[/a]]",
+      "source_sha256": "fcf5350455ac8e382ed4a2d089d903b716762c9dc7f8792012e7bdee8f9a58b4",
+      "live_html": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<blockquote>\n<p>Quote</p>\n</blockquote>",
+      "saved_source_matches": true
+    },
+    "594-var-h2-notoc": {
+      "slug": "w98-s3-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-06",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\n++* NoToc\n[[/a]]",
+      "source_sha256": "62003c3992c3ff52b632fcc2a01874bfee7ff6c5f32008c26469072185df5066",
+      "live_html": "<a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>\n<h2><span>NoToc</span></h2>",
+      "saved_source_matches": true
+    },
+    "594-ctrl-plain-tail": {
+      "slug": "w98-s3-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-07",
+      "source": "[[a_ href=\"#outer\"]]\nOuter\n[[a href=\"#mid\"]]\nMid\n[[/a]]\nPlain tail\n[[/a]]",
+      "source_sha256": "5c25f5a6ebe67d9b94ff5b12924e3819367c469663483c2bfea4b0054eb1a4f1",
+      "live_html": "<p><a href=\"#outer\">Outer<br /></a> <a href=\"#mid\"><br />\nMid</a>Plain tail<br /></p>",
+      "saved_source_matches": true
+    },
+    "595-witness-clearfloat": {
+      "slug": "w98-s3-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-08",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n~~~~\n[[/div]]",
+      "source_sha256": "087602f83368c9fc088e697ed4651c4c5243a4f3c7c32fc0ca37780a6f4d451a",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>",
+      "saved_source_matches": true
+    },
+    "595-witness-heading": {
+      "slug": "w98-s3-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-09",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n+ H\n[[/div]]",
+      "source_sha256": "5c51ec521f2d9c1480b247bd4728d54de686369b2033f270231d31443f369592",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<h1><span>H</span></h1>\n</div>",
+      "saved_source_matches": true
+    },
+    "595-witness-horiz": {
+      "slug": "w98-s3-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-10",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n----\n[[/div]]",
+      "source_sha256": "6933fd29e5baec4006741b97b7fcc43a9ecb63e1b0fc32abbd08a63cce13c2d0",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<hr /></div>",
+      "saved_source_matches": true
+    },
+    "595-var-heading-notoc": {
+      "slug": "w98-s3-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-11",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n+* H\n[[/div]]",
+      "source_sha256": "b3f0470e3905220369e1bc7d93c84423583bc982a017ccca5003bbc2adec1749",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<h1><span>H</span></h1>\n</div>",
+      "saved_source_matches": true
+    },
+    "595-var-code": {
+      "slug": "w98-s3-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-12",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n[[code]]\nx = 1\n[[/code]]\n[[/div]]",
+      "source_sha256": "6f67486dfdf08f9fd84eb7691f2547d566ae4cb782418face344b814cb587e3f",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<div class=\"code\">\n<pre><code>x = 1</code></pre></div>\n</div>",
+      "saved_source_matches": true
+    },
+    "595-var-math": {
+      "slug": "w98-s3-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-13",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n[[math]]\ny = 2\n[[/math]]\n[[/div]]",
+      "source_sha256": "c8d19b1bdb44e8abc59a4cbfa5966a13a08805c67dcb0af154cbcd961e8dc3ef",
+      "live_html": "<div>Before<a href=\"#x\">Link</a><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-650241-1\">\\begin{equation} y = 2 \\end{equation}</div>\n</div>",
+      "saved_source_matches": true
+    },
+    "595-ctrl-unscored-a": {
+      "slug": "w98-s3-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w98-s3-14",
+      "source": "[[div]]\nBefore\n[[a href=\"#x\"]]\nLink\n[[/a]]\n~~~~\n[[/div]]",
+      "source_sha256": "50a9f7f64097d389ab7af14ac569e92e385831a82e90c3827817c29e856d71fa",
+      "live_html": "<div>\n<p>Before<br />\n<a href=\"#x\"><br />\nLink<br /></a></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</div>",
+      "saved_source_matches": true
+    }
+  }
+}

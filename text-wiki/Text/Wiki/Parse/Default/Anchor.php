@@ -406,6 +406,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             }
                             $sTok = $this->wiki->addToken($this->rule, $sOpts);
                             $eTok = $this->wiki->addToken($this->rule, $eOpts);
+                            $lastSegEndTok = $eTok;
                             if ($segScored) {
                                 $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
                                 if ($segBqWrap) {
@@ -484,21 +485,39 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
                             }
                         } elseif ($scored) {
-                            if (substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
+                            // REFCORR231 (#594): preserve leading newline before a block line
+                            // (+ heading, ----, ~~~~, > blockquote, block tag) after an inner
+                            // unscored [[/a]] so line-anchored block rules still match, and keep
+                            // the preceding split-anchor run bare (no <p> wrapper).
+                            $consumedStartsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $emitConsumed) === 1);
+                            if ($consumedStartsBlock && isset($lastSegEndTok) && $firstStartTok !== null) {
+                                $this->wiki->vars['scored_anchors'][$lastSegEndTok] = $firstStartTok;
+                            }
+                            if (!$consumedStartsBlock && substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
                                 $emitConsumed = substr($emitConsumed, 1);
                             }
                             if (substr($emitConsumed, -1) === "\n") {
-                            if (trim($emitConsumed, " \t\n") === '') {
-                                $emitConsumed = substr($emitConsumed, 0, -1);
-                            } elseif (substr($emitConsumed, -2) !== "\n\n") {
-                                // REFCORR219 (#533) + REFCORR222 (#549): when a scored [[a_]] splits
-                                // around an unscored nested [[a]]...[[/a]] and has non-whitespace tail
-                                // text before a single newline + outer [[/a]], live preserves that
-                                // trailing newline as a <br /> (Newline token). When terminated by a
-                                // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
-                                $emitConsumed = substr($emitConsumed, 0, -1)
-                                    . $this->wiki->addToken('Newline', array());
-                            }
+                                if (trim($emitConsumed, " \t\n") === '') {
+                                    $emitConsumed = substr($emitConsumed, 0, -1);
+                                } elseif (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
+                                    // Keep trailing newline after a block line so Heading/Horiz/etc.
+                                    // are not polluted; if a single newline + text follows the outer
+                                    // [[/a]], preserve that break as a Newline (<br />) token.
+                                    $afterOuterPos = $fullEnd + $consumedLen;
+                                    if ($afterOuterPos < $srcLen && $source[$afterOuterPos] === "\n"
+                                        && ($afterOuterPos + 1 >= $srcLen || $source[$afterOuterPos + 1] !== "\n")) {
+                                        $emitConsumed .= $this->wiki->addToken('Newline', array());
+                                        $consumedLen++;
+                                    }
+                                } elseif (substr($emitConsumed, -2) !== "\n\n") {
+                                    // REFCORR219 (#533) + REFCORR222 (#549): when a scored [[a_]] splits
+                                    // around an unscored nested [[a]]...[[/a]] and has non-whitespace tail
+                                    // text before a single newline + outer [[/a]], live preserves that
+                                    // trailing newline as a <br /> (Newline token). When terminated by a
+                                    // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
+                                    $emitConsumed = substr($emitConsumed, 0, -1)
+                                        . $this->wiki->addToken('Newline', array());
+                                }
                             }
                         }
                         // REFCORR158 (#306): when an unscored nested anchor's $consumedText
