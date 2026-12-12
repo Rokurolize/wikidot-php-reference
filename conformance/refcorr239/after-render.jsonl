@@ -1,0 +1,12 @@
+{"id": "rc239-01", "output": "<p>[[table]]<br />\nstray</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-02", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "rc239-03", "output": "<table>\n<tr>\n<td>[[table]][[row]][[cell]]x</td>\n</tr>\n</table>\n<p>[[/hcell]]<br />\n[[cell]]unclosed<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc239-04", "output": "<p>[[table]]<br />\nstray-top<br />\n[[row]]<br />\nstray-row<br />\n[[hcell]]</p>\n<table>\n<tr>\n<td>nested</td>\n</tr>\n</table>\n<p>[[/hcell]]<br />\n[[cell]]unclosed-cell<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc239-05", "output": "<p>[[table]]<br />\nstray</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>"}
+{"id": "rc239-06", "output": "<table class=\"outer\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-07", "output": "<table>\n<tr>\n<th>[[table]][[row]][[hcell]]x</th>\n</tr>\n</table>\n<p>[[/cell]]<br />\n[[cell]]unclosed<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc239-08", "output": "[[table]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>b</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-09", "output": "<p>[[table]]<br />\nstray1</p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p>stray2</p>\n<table>\n<tr>\n<td>b</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-10", "output": "<p>[[table]]<br />\nstray</p>\n<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>deep</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-11", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-12", "output": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>"}

@@ -1,0 +1,12 @@
+{"id": "rc239-01", "output": "<p>[[table]]<br />\nstray<br />\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]<br />\n[[/table]]</p>"}
+{"id": "rc239-02", "output": "<p>[[table]]<br />\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]</p>"}
+{"id": "rc239-03", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]<br />\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]<br />\n[[/hcell]]<br />\n[[cell]]unclosed<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc239-04", "output": "<p>[[table]]<br />\nstray-top<br />\n[[row]]<br />\nstray-row<br />\n[[hcell]]<br />\n[[table]][[row]][[cell]]nested[[/cell]][[/row]][[/table]]<br />\n[[/hcell]]<br />\n[[cell]]unclosed-cell<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc239-05", "output": "<p>[[table]]<br />\nstray<br />\n[[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]]</p>"}
+{"id": "rc239-06", "output": "<p>[[table class=&quot;outer&quot;]]<br />\nstray<br />\n[[table class=&quot;inner&quot;]][[row]][[cell]]x[[/cell]][[/row]][[/table]]<br />\n[[/table]]</p>"}
+{"id": "rc239-07", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[table]][[row]][[hcell]]x[[/hcell]][[/row]][[/table]]<br />\n[[/cell]]<br />\n[[cell]]unclosed<br />\n[[/row]]<br />\n[[/table]]</p>"}
+{"id": "rc239-08", "output": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]a[[/cell]]<br />\n[[/row]]<br />\n[[table]][[row]][[cell]]b[[/cell]][[/row]][[/table]]<br />\n[[/table]]</p>"}
+{"id": "rc239-09", "output": "<p>[[table]]<br />\nstray1<br />\n[[table]][[row]][[cell]]a[[/cell]][[/row]][[/table]]<br />\nstray2<br />\n[[table]][[row]][[cell]]b[[/cell]][[/row]][[/table]]<br />\n[[/table]]</p>"}
+{"id": "rc239-10", "output": "<p>[[table]]<br />\nstray<br />\n[[table]][[row]][[cell]][[table]][[row]][[cell]]deep[[/cell]][[/row]][[/table]][[/cell]][[/row]][[/table]]<br />\n[[/table]]</p>"}
+{"id": "rc239-11", "output": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"}
+{"id": "rc239-12", "output": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>"}
