@@ -1,0 +1,152 @@
+{
+  "provenance": {
+    "round": "REFCORR189",
+    "wave": "Wave 74 Slot 2",
+    "date": "2026-12-12",
+    "site": "sandbox-for-codex.wikidot.com",
+    "account": "Account A",
+    "base_commit": "fc08f24cefaedc90378fc8dc5e8400a24b779c86",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#424",
+      "Rokurolize/wikidot-php-reference#427"
+    ],
+    "saved_source_matches": true
+  },
+  "cases": {
+    "i424-live-witness-root-two-lines": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w73-s7-min-01",
+      "source": "line1\nline2\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "source_sha256": "cd127de51afde888dcb42e67322168fb873f658af8d087db52b792d7b64dc240",
+      "expected_html": "line1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "expected_html_sha256": "ac6363b12672a86cd25760327e2034066b33582ebbc79560eb877b0c1237b66b"
+    },
+    "i424-live-witness-after-heading": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w73-s7-min-02",
+      "source": "+ H\nline1\nline2\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "source_sha256": "f12376f6e562246173a5a35a66a1fdcec5cf5a2c03847d77a12d4c0d0f99384f",
+      "expected_html": "<h1 id=\"toc0\"><span>H</span></h1>\nline1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "expected_html_sha256": "4440966f747a489d7a8d90a32ec8e18e00810219ad66cac59fbae3ed90aae6df"
+    },
+    "i424-var-two-lines-ol": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-2lines-ol",
+      "source": "line1\nline2\n[[ol]]\n[[li]]a[[/li]]\n[[/ol]]",
+      "source_sha256": "a2c2f89e5962922df9373a753fc63cef43e19037c39b267bb3607ccdb0dda94f",
+      "expected_html": "line1<br />\nline2<br />\n<ol>\n<li>a</li>\n</ol>\n<br />",
+      "expected_html_sha256": "eb921e26545bc860bc787f9d37cb5ba905d4f1abbb189c4c89d07bd2d2b4598b"
+    },
+    "i424-var-three-lines-ul": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-3lines",
+      "source": "line1\nline2\nline3\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "source_sha256": "71fae3dc710584bcb824cca9bc9a9215b081c8640d206e6e6e80a40fd7db8a4d",
+      "expected_html": "line1<br />\nline2<br />\nline3<br />\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "expected_html_sha256": "0a51a63fc5fb3a3ac3a0fca1792f73b8c7b06fe10404a31ff469ae8d3628ad41"
+    },
+    "i424-var-one-line-after-heading": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-1line-after-h",
+      "source": "+ H\nlead\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "source_sha256": "9dc84682c897967fca68567750a8124b59dc4f29dc26ed9d7df17e8062f93a27",
+      "expected_html": "<h1 id=\"toc0\"><span>H</span></h1>\nlead<br />\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "expected_html_sha256": "a3c11888684b2e4be23126dd672f9256bf4f0e01b6bbface10d0bbc14f927e85"
+    },
+    "i424-var-before-heading": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-after-h2",
+      "source": "line1\nline2\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n+ H2",
+      "source_sha256": "f24a13bbca2721de4b83be9618fa1323077c58b8469f28f78cfa6ccc81c17367",
+      "expected_html": "line1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br />\n<h1 id=\"toc0\"><span>H2</span></h1>",
+      "expected_html_sha256": "3188703eab33dc07c054f6bf27bac70f7192f825deeb0e08b0ee2866af034530"
+    },
+    "ctrl-i424-blank-line-before-ul": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-2lines-blank",
+      "source": "line1\nline2\n\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]",
+      "source_sha256": "7b3033dbdf61067d1a2c0b0340bb080a3547c9677687628811c38618a1e4d3ac",
+      "expected_html": "<p>line1<br />\nline2</p>\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "expected_html_sha256": "772d0aab3d7b0f03e42423ca0e41aaee4f95a65523477f20d01d57fd54df8df3"
+    },
+    "ctrl-i424-followed-by-blank-prose": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-2lines-after",
+      "source": "line1\nline2\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n\nafter",
+      "source_sha256": "1267f08e6a9f5c7cbea109ef1406e7009570eac33e5839fd6482cf5af4ee52c6",
+      "expected_html": "<p>line1<br />\nline2<br /></p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nafter",
+      "expected_html_sha256": "8c7062edc6e13333bb67e8ab008d500def740ebf705d38bad2b3d5e440f6a0f8"
+    },
+    "ctrl-i424-followed-by-1nl-prose": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-after-1nl",
+      "source": "line1\nline2\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\nafter",
+      "source_sha256": "b5ca93dcf151c95391c6202055f1ca9e0d4f0e2c5fd64aa201389c2963606f33",
+      "expected_html": "<p>line1<br />\nline2<br /></p>\n<ul>\n<li>a</li>\n</ul>\nafter",
+      "expected_html_sha256": "215907ced6210ccabf871aa76119f1574391d601fc8d1ec1a4103c7ccd32f019"
+    },
+    "ctrl-i424-inside-div": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-2lines-div",
+      "source": "[[div]]\nline1\nline2\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "aba5799ee3ae6315b702abf48fdcd6ab12a71114d3b402c6ed64f5fc12b86d78",
+      "expected_html": "<div>\n<p>line1<br />\nline2<br /></p>\n<ul>\n<li>a</li>\n</ul>\n</div>",
+      "expected_html_sha256": "da647fa1e835868a2e71bf777f63b5ca1002174be4fb06264b71d19dda67d6b7"
+    },
+    "ctrl-i424-inside-blockquote": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#424",
+      "slug": "w74-s2-424-2lines-bq",
+      "source": "> line1\n> line2\n> [[ul]]\n> [[li]]a[[/li]]\n> [[/ul]]",
+      "source_sha256": "8282b8d4631a50588f43970e62311d4b07d4e172956c8cbadcb695d9de9a90f5",
+      "expected_html": "<blockquote>line1<br />\nline2<br />\n<ul>\n<li>a</li>\n</ul>\n<br /></blockquote>",
+      "expected_html_sha256": "3c148d270b85a7fd99eea264043d7c0f55f1879d5595ce86c6bde69853aa94ad"
+    },
+    "i427-live-witness-ul-math-between-li": {
+      "role": "correction",
+      "issue": "Rokurolize/wikidot-php-reference#427",
+      "slug": "w73-s7-min-08",
+      "source": "[[ul]]\n[[li]]A[[/li]]\n[[math]]\na=b\n[[/math]]\n[[li]]B[[/li]]\n[[/ul]]",
+      "source_sha256": "8e2ac74b657a3d2058118a63c2d5401762077c29b283c32ef9e8de0e1a3fee2c",
+      "expected_html": "<ul>\n<li>A<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>B</li>\n</ul>\n<br />",
+      "expected_html_sha256": "ed48e9fb992547045d70f4f736903269b13043571b6a6974c553712006b4aa97"
+    },
+    "i427-var-ol-math-between-li": {
+      "role": "variation",
+      "issue": "Rokurolize/wikidot-php-reference#427",
+      "slug": "w74-s2-427-ol",
+      "source": "[[ol]]\n[[li]]A[[/li]]\n[[math]]\na=b\n[[/math]]\n[[li]]B[[/li]]\n[[/ol]]",
+      "source_sha256": "753ffcecdadfe1176d1b1e973b931629ca8ab2b11bad6ae75682775fc7c546f2",
+      "expected_html": "<ol>\n<li>A<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>B</li>\n</ol>\n<br />",
+      "expected_html_sha256": "938d04e0ceff83aeb2725a752e5b5a44221909bea232cdfce4a6e62d43e9f86e"
+    },
+    "ctrl-i427-math-blank-before-next-li": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#427",
+      "slug": "w74-s2-427-blank-after",
+      "source": "[[ul]]\n[[li]]A[[/li]]\n[[math]]\na=b\n[[/math]]\n\n[[li]]B[[/li]]\n[[/ul]]",
+      "source_sha256": "19d66365d65a88ade8ce2b02fdba72376a219d3c0c26e339a94ce1c884759315",
+      "expected_html": "<ul>\n<li>A<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>B</li>\n</ul>\n<br />",
+      "expected_html_sha256": "ed48e9fb992547045d70f4f736903269b13043571b6a6974c553712006b4aa97"
+    },
+    "ctrl-i427-math-before-first-li": {
+      "role": "control",
+      "issue": "Rokurolize/wikidot-php-reference#427",
+      "slug": "w74-s2-427-before-first",
+      "source": "[[ul]]\n[[math]]\na=b\n[[/math]]\n[[li]]A[[/li]]\n[[/ul]]",
+      "source_sha256": "6cec7ce0bd27a74cccc1427b931bf7934cf2baaeca9196c8fbdca756c229f20e",
+      "expected_html": "<ul>\n<li style=\"list-style: none\"><span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a=b \\end{equation}</div>\n</li>\n<li>A</li>\n</ul>\n<br />",
+      "expected_html_sha256": "cbdfdf5519404926d1b83b4e4a93c894b7fa551149c3b8574b53bad8689836c0"
+    }
+  }
+}

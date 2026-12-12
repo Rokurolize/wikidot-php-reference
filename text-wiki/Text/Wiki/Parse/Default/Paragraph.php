@@ -1276,7 +1276,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     && ($hasExplicitListStart || !$this->runHasTrailingTextAfterListEnd($segments))) {
                     return $run;
                 }
-                if ($type === 'explicit_br_no_nl' && !empty($tok[1]['quote_list_lead'])) {
+                if ($type === 'explicit_br_no_nl'
+                    && (!empty($tok[1]['quote_list_lead']) || !empty($tok[1]['bare_list_lead']))) {
                     return $run;
                 }
                 if ($type === 'explicit_list_start') {

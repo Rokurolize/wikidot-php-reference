@@ -205,7 +205,8 @@ class Text_Wiki_Internal_ExplicitListParser
                         // exiting a blockquote so hoisted [[ol]] items emit explicit </li>.
                         if (preg_match('/' . $d . '(\d+)' . $d . '\n+$/', $chunk, $bqm)
                             && ($this->isTok($bqm[1], 'Blockquote', 'start')
-                                || $this->isTok($bqm[1], 'Blockquote', 'end'))) {
+                                || $this->isTok($bqm[1], 'Blockquote', 'end')
+                                || (isset($this->wiki->tokens[(int)$bqm[1]]) && $this->wiki->tokens[(int)$bqm[1]][0] === 'Math'))) {
                             if ($this->isTok($bqm[1], 'Blockquote', 'end')) {
                                 $stack[$depth - 1]['loose_wrapped'] = true;
                             }
@@ -878,10 +879,25 @@ class Text_Wiki_Internal_ExplicitListParser
                             function ($tk) { return $tk[0] === 'Blockquote' && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'start'; },
                             $delim
                         );
-                        $brTok = $this->addListTok('explicit_br_no_nl', $hasQuote
-                            ? array('inline_list_lead' => true, 'quote_list_lead' => true)
-                            : array('inline_list_lead' => true));
-                        $sep = ($this->openTokenDepth($beforeSpan, 'Anchor') > 0) ? '' : "\n\n";
+                        $restAfter = substr($source, $afterEnd);
+                        // REFCORR189 (#424): prose lines immediately preceding an unscored
+                        // [[ul]]/[[ol]] at EOF or before Heading/Horiz stay bare on live
+                        // Wikidot (no <p> wrapper). Require $ls !== false so single-line
+                        // root `lead\n[[ul]]...` stays aligned with refcorr143's pinned control.
+                        $bareAtBoundary = ($ls !== false && trim(substr($source, 0, $ls)) !== '')
+                            && ((preg_match('/^\n*$/', $restAfter) === 1)
+                                || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $restAfter, $hmLead)
+                                    && isset($this->wiki->tokens[(int)$hmLead[2]])
+                                    && in_array($this->wiki->tokens[(int)$hmLead[2]][0], array('Heading', 'Horiz'), true)));
+                        $brOpts = array('inline_list_lead' => true);
+                        if ($hasQuote) {
+                            $brOpts['quote_list_lead'] = true;
+                        }
+                        if ($bareAtBoundary) {
+                            $brOpts['bare_list_lead'] = true;
+                        }
+                        $brTok = $this->addListTok('explicit_br_no_nl', $brOpts);
+                        $sep = ($bareAtBoundary || $this->openTokenDepth($beforeSpan, 'Anchor') > 0) ? '' : "\n\n";
                         $source = substr($source, 0, $sPos - 1) . $brTok . $sep . substr($source, $sPos);
                         $delta = strlen($brTok) + strlen($sep) - 1;
                         $sPos += $delta; $ePos += $delta; $afterEnd += $delta;
