@@ -713,7 +713,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 $delimQ = preg_quote($this->wiki->delim, '/');
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{1,2}$/', $out, $am)) {
                     $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
-                    if ($atok !== null && $atok[0] === 'Anchor') {
+                    // REFCORR246 (#657): named anchors ([[# name]]) are not [[a]]...[[/a]]
+                    // elements; allow scored [[a_]] to strip the intervening newline after [[# name]].
+                    if ($atok !== null && $atok[0] === 'Anchor' && !isset($atok[1]['name'])) {
                         $prevIsAnchor = true;
                     }
                 } elseif (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $out, $ctm)) {

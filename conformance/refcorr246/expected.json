@@ -1,0 +1,18 @@
+{
+  "rc246-01": "<a name=\"a1\"></a><a href=\"#a1\">link1</a>",
+  "rc246-02": "before<br />\n<a name=\"a1\"></a><a href=\"#a1\">link1</a>",
+  "rc246-03": "<a name=\"a1\"></a><a href=\"#a1\">link1</a>",
+  "rc246-04": "<a name=\"a1\"></a><br />\n<a href=\"#a1\">link1</a>",
+  "rc246-05": "<p><a name=\"a1\"></a><br />\n<a href=\"#a1\">link1</a></p>",
+  "rc246-06": "<a href=\"#a1\">first</a><br />\n<a href=\"#a2\">second</a>",
+  "rc246-07": "<p><a name=\"a1\"></a><a href=\"#a1\">outer</a><a href=\"#a2\">inner</a></p>",
+  "rc246-08": "before<br />\n<a name=\"a1\"></a><a href=\"#a1\">link1</a><br />\n<div class=\"wiki-note\">\n<div>inside<br />\nline2</div>\n</div>",
+  "rc246-09": "<ul>\n<li>second",
+  "rc246-10": "[[LI_]]first<br />\n<ul>\n<li>second[[/LI]]",
+  "rc246-11": "<ul>\n<li>item",
+  "rc246-12": "<ul>\n<li>second<br />",
+  "rc246-13": "<ul>\n<li>second<br />",
+  "rc246-14": "<ul>\n<li>secondafter",
+  "rc246-15": "<ul>\n<li>second",
+  "rc246-16": "<ul>\n<li style=\"list-style: none; display: inline\">\n<ol>\n<li>second</li>\n</ol>\n</li>\n</ul>"
+}

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Verify REFCORR246: Issues #657 (Anchor) & #658 (ExplicitList) live-parity fixes.
+
+Offline verifier (zero live HTTP calls): validates cases.jsonl SHA-256 pins,
+expected.json normalized renders against the current tree, and captures.json provenance.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def norm_html(html: str) -> str:
+    s = html.strip()
+    s = re.sub(r"https?://d3g0gp89917ko0\.cloudfront\.net/v--[0-9a-f]+/", "/", s)
+    return s
+
+
+def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
+    payload = "".join(
+        json.dumps(
+            {k: c[k] for k in ("id", "source", "tags", "page") if k in c},
+            ensure_ascii=False,
+        )
+        + "\n"
+        for c in cases
+    )
+    proc = subprocess.run(
+        ["php", str(repo_root / "harness" / "batch.php"), "render"],
+        input=payload,
+        text=True,
+        capture_output=True,
+        cwd=repo_root,
+        timeout=60,
+        check=True,
+    )
+    out: dict[str, str] = {}
+    for line in proc.stdout.splitlines():
+        if line.strip():
+            row = json.loads(line)
+            out[row["id"]] = row.get("output", "").strip()
+    return out
+
+
+def main() -> int:
+    cases = [
+        json.loads(line)
+        for line in (HERE / "cases.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
+    assert len(cases) == 16, f"expected 16 cases, got {len(cases)}"
+
+    captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
+    prov = captures.get("provenance", {})
+    assert prov.get("round") == "REFCORR246", f"unexpected round: {prov.get('round')}"
+    assert prov.get("saved_source_matches") is True
+    cap_cases = captures.get("cases", {})
+
+    for c in cases:
+        cid = c["id"]
+        assert sha256(c["source"]) == c["source_sha256"], f"sha256 mismatch for {cid}"
+        assert cid in expected, f"missing expected for {cid}"
+        assert cid in cap_cases, f"missing capture for {cid}"
+        assert cap_cases[cid]["source"] == c["source"], f"capture source mismatch for {cid}"
+        assert cap_cases[cid]["saved_source_matches"] is True, f"saved_source_matches false for {cid}"
+        assert norm_html(cap_cases[cid]["live_html"]) == norm_html(expected[cid]), (
+            f"live != expected for {cid}"
+        )
+
+    current = run_batch(ROOT, cases)
+    for c in cases:
+        cid = c["id"]
+        assert norm_html(current[cid]) == norm_html(expected[cid]), (
+            f"current != expected for {cid}:\n  got={current[cid]!r}\n  exp={expected[cid]!r}"
+        )
+
+    print(f"PASS: REFCORR246 verified {len(cases)}/{len(cases)} cases.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
