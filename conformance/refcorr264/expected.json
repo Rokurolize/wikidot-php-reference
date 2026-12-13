@@ -1,0 +1,18 @@
+{
+  "rc264-01": "stray[[/table]]<br />\n[[/cell]][[/row]]\n<table>\n<tr>\n<td>[[table]][[row]][[cell]]inner</td>\n</tr>\n</table>",
+  "rc264-02": "stray[[/table]]<br />\n[[/cell]][[/row]]\n<table>\n<tr>\n<td>[[table]][[row]][[cell]]\n<ul>\n<li>inner</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "rc264-03": "stray[[/table]]<br />\n[[/hcell]][[/row]]\n<table class=\"outer\">\n<tr>\n<td>[[table]][[row]][[cell]]inner</td>\n</tr>\n</table>",
+  "rc264-04": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+  "rc264-05": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na\n<p>b</p>\n<p>c<br />\n[[/li]]</p>\n<ul>\n<li>de</li>\n</ul>\n</li>\n</ol>",
+  "rc264-06": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na\n<p>b<br />\n[[/li]]</p>\n<ul>\n<li>c\n<p>d</p>\n</li>\n</ul>\n<ul>\n<li>ef</li>\n</ul>\n</li>\n</ol>",
+  "rc264-07": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na\n<p>b<br />\n[[/li]]</p>\n<ul>\n<li>cd</li>\n</ul>\n<ul>\n<li>e</li>\n</ul>\n</li>\n</ol>",
+  "rc264-08": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na\n<p>b</p>\nc<br />\n[[/li]]\n<ul>\n<li>d</li>\n</ul>\n</li>\n</ol>",
+  "rc264-09": "<ul>\n<li>outer\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\n<p>looseB</p>\nlooseC</li>\n</ol>\n</li>\n</ul>\n<br />",
+  "rc264-10": "<div class=\"w\">\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ol>\n</div>",
+  "rc264-11": "<div class=\"wiki-note\">\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ol>\n</div>",
+  "rc264-12": "<div class=\"w\">\n<ul>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\n<p>looseB</p>\nlooseC</li>\n</ul>\n</div>",
+  "rc264-13": "<blockquote>\n<blockquote>\n<ol>\n<li>x</li>\n</ol>\n</blockquote>\n</blockquote>\n<ul>\n<li style=\"list-style: none\">after",
+  "rc264-14": "<blockquote>\n<blockquote>\n<ol>\n<li>one</li>\n<li>two</li>\n</ol>\n</blockquote>\n</blockquote>\n<ul>\n<li style=\"list-style: none\">after",
+  "rc264-15": "<blockquote>\n<blockquote>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>\n</blockquote>\nafter",
+  "rc264-16": "<blockquote>\n<blockquote>\n<ol>\n<li>x</li>\n</ol>\n</blockquote>\n<p>after1</p>\n</blockquote>\n<p>after0</p>"
+}
