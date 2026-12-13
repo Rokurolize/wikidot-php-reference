@@ -27,11 +27,10 @@ class Text_Wiki_Parse_Date extends Text_Wiki_Parse {
  
 	
  
-    // Three patterns are used: the first requires a (possibly negative) Unix timestamp; the second matches a blank value followed by whitespace or the closer, which live renders as nothing whether or not attributes follow; the third is a no-attribute blank with a single space. A non-numeric value with no leading blank stays literal, as live does.
+    // Two patterns are used: the first requires a (possibly negative) Unix timestamp; the second matches a blank value followed by whitespace or the closer (including the no-attribute blank `[[date ]]`, which it subsumes), which live renders as nothing whether or not attributes follow. A non-numeric value with no leading blank stays literal, as live does.
 	public $regex = array(
         ';\[\[date\s+(-?[0-9]+)(\s+.*?)?\]\];',
-        ';\[\[date\s+(?=\s|\]\])\s*(.*?)\]\];',
-        ';\[\[date\s+\]\];'
+        ';\[\[date\s+(?=\s|\]\])\s*(.*?)\]\];'
     );
      /**
      * 
