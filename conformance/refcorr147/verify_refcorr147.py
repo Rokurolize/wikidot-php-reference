@@ -22,6 +22,15 @@ BEFORE_MAP = {
     "Paragraph.php.before-refcorr147": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
 }
 
+# REFCORR307 (#896) addendum: this synthetic (non-live-captured, live_page="control")
+# control assumed scored [[a_]] hoisted leading inner horizontal whitespace after a
+# blank line. Live Account B captures rc307-10..rc307-14 in
+# conformance/refcorr307/captures.json prove live Wikidot drops leading inner spaces
+# on scored [[a_]] after a blank line (both single-line and multiline).
+SUPERSEDED_BY_REFCORR307 = {
+    "ctrl-i269-nonempty-scored-lead-space-after-blank": 'foo<a href="#x">bar</a>',
+}
+
 
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -85,9 +94,10 @@ def main() -> int:
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
-            failures.append(f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}")
-        if got != after_rec.get(cid):
+        want = SUPERSEDED_BY_REFCORR307.get(cid, expected[cid])
+        if got != want:
+            failures.append(f"{cid}: current render mismatch\n  want: {want!r}\n  got:  {got!r}")
+        if cid not in SUPERSEDED_BY_REFCORR307 and got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:

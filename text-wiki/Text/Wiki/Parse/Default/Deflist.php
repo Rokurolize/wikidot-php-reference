@@ -78,13 +78,14 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                     $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
                     if ($aTok === null || $bTok === null
                         || $aTok[0] !== 'Anchor'
-                        || !isset($aTok[1]['type']) || $aTok[1]['type'] !== 'end'
+                        || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
                         || empty($aTok[1]['scored'])
                         || !empty($aTok[1]['scored_bq_wrap'])) {
                         return $m[0];
                     }
-                    if (in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
-                        && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start') {
+                    if ((in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
+                            && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start')
+                        || in_array($bTok[0], array('Clearfloat', 'Horiz'), true)) {
                         return $m[1] . $m[3];
                     }
                     return $m[0];
