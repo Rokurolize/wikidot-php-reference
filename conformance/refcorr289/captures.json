@@ -1,0 +1,158 @@
+{
+  "round": "REFCORR289",
+  "issues": [
+    825,
+    826,
+    827,
+    828,
+    829
+  ],
+  "account": "A",
+  "site_url": "https://sandbox-for-codex.wikidot.com",
+  "cases": [
+    {
+      "id": "01_825_scored_upper_ul_li_blank_para",
+      "slug": "w148-fix825-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-01",
+      "source": "[[UL_]][[LI]]a\n\nb[[/LI]][[LI]]c[[/LI]][[/UL]]\n\npara",
+      "source_sha256": "149b30ddae85b3106f034e364f01d89d5322f6b6aef28c58eef079085678e7ba",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<p>b</p>\n<ul>\n<li>cpara</li>\n</ul>"
+    },
+    {
+      "id": "02_825_scored_upper_ul_li_blank_eof_ctrl",
+      "slug": "w148-fix825-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-02",
+      "source": "[[UL_]][[LI]]a\n\nb[[/LI]][[LI]]c[[/LI]][[/UL]]",
+      "source_sha256": "8259d3c830487d5195a73a320812e35d788140fa1c31954588e5c4ead9f27b2c",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\nb\n<ul>\n<li>c"
+    },
+    {
+      "id": "03_825_upper_ul_nested_ol_blank_para",
+      "slug": "w148-fix825-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-03",
+      "source": "[[UL]][[LI]]a[[ol]][[li]]b\n\nc[[/li]][[/ol]][[/LI]][[LI]]d[[/LI]][[/UL]]\n\npara",
+      "source_sha256": "edba1455bef3cd34152eca1990624f6e35944fca5537ec991e9702934163972c",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b\n<p>c</p>\n</li>\n</ol>\n<ul>\n<li>d<br />\npara</li>\n</ul>"
+    },
+    {
+      "id": "04_826_span_scored_ol_3seg_li_tail",
+      "slug": "w148-fix825-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-04",
+      "source": "[[span]]\n[[ol_]][[li]]s1\n\ns2\n\ns3[[/li]]\n\ntail1[[/ol]]\n[[/span]]\n\npara",
+      "source_sha256": "ad5c747973f99c8ae13608904040deb584e24151e8fe41427f4f0ade839e4b3b",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li><span>s1<br />\n<br /></span>\n<p><span>s2</span></p>\n<p><span>s3tail1</span></p>\n</li>\n</ol>\n<p>para</p>"
+    },
+    {
+      "id": "05_826_scored_span_scored_ul_nl_tail",
+      "slug": "w148-fix825-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-05",
+      "source": "[[span_]]\n[[ul_]][[li]]s1\n\ns2[[/li]]\ntail1[[/ul]]\n[[/span]]\n\npara",
+      "source_sha256": "74c34f907487adc8d52c31de7166c4f8c68888e124940be078acc00446ed92cc",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li><span>s1<br />\n<br /></span>\n<p><span>s2tail1</span></p>\n</li>\n</ul>\npara"
+    },
+    {
+      "id": "06_826_scored_span_scored_ol_nested_ul_tail",
+      "slug": "w148-fix825-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-06",
+      "source": "[[span_]]\n[[ol_]][[li]]s1[[ul]][[li]]n1\n\nn2[[/li]][[/ul]][[/li]]\n\ntail1[[/ol]]\n[[/span]]\n\npara",
+      "source_sha256": "566e70304778df30b30794c968b6a0c3cbd6c460f395c58daee048184b63f414",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li><span>s1</span>\n<ul>\n<li><span>n1<br />\n<br /></span>\n<p><span>n2</span></p>\n</li>\n</ul>\n<span>tail1</span></li>\n</ol>\npara"
+    },
+    {
+      "id": "07_826_span_scored_ol_3seg_no_tail_ctrl",
+      "slug": "w148-fix825-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-07",
+      "source": "[[span]]\n[[ol_]][[li]]s1\n\ns2\n\ns3[[/li]][[/ol]]\n[[/span]]\n\npara",
+      "source_sha256": "85df2bb4041dbee352bda91f02cdbada3f1278b4dbadbab3d7068d6393dcedd7",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li><span>s1<br />\n<br /></span>\n<p><span>s2</span></p>\n<p><span>s3</span></p>\n</li>\n</ol>\n<p>para</p>"
+    },
+    {
+      "id": "08_827_crossed_note_sibling_li_tail",
+      "slug": "w148-fix825-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-08",
+      "source": "[[note]]\n[[ol_]][[li]][[note]]n1[[/note]][[/li]][[li]]i2[[/li]]\n\ntail1[[/ol]]\n[[/note]]\n\npara",
+      "source_sha256": "784dda22168a4743812c6de94b4419b50ccb3a83864b96b9f1ffb993efb603ab",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ol>\n<li>[[note]]n1</li>\n</ol>\n</div>\n<ul>\n<li>i2tail1</li>\n<li style=\"list-style: none\">[[/note]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "09_827_crossed_collapsible_sibling_li_tail",
+      "slug": "w148-fix825-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-09",
+      "source": "[[collapsible]]\n[[ol_]][[li]][[collapsible]]c1[[/collapsible]][[/li]][[li]]i2[[/li]]\n\ntail1[[/ol]]\n[[/collapsible]]\n\npara",
+      "source_sha256": "a66e94c75f59bf0f556ffd6ad6766ba1714c41c110eb0e01ef7d640facef5bde",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>[[collapsible]]c1</li>\n</ol>\n</div>\n</div>\n</div>\n<ul>\n<li>i2tail1</li>\n<li style=\"list-style: none\">[[/collapsible]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "10_827_crossed_note_sibling_li_no_tail_ctrl",
+      "slug": "w148-fix825-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-10",
+      "source": "[[note]]\n[[ol_]][[li]][[note]]n1[[/note]][[/li]][[li]]i2[[/li]][[/ol]]\n[[/note]]\n\npara",
+      "source_sha256": "212f01ead3a7191e04c0ae5be4d1a8b9124d20463319218974a59454b3303e05",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ol>\n<li>[[note]]n1</li>\n</ol>\n</div>\n<ul>\n<li>i2</li>\n<li style=\"list-style: none\">[[/note]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "11_828_table_crossed_div_scored_ol",
+      "slug": "w148-fix825-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-11",
+      "source": "[[div]]\n[[ol_]][[li]][[table]][[row]][[cell]]t1[[/cell]][[/row]][[/table]][[div]]d1[[/div]][[/li]]\n\ntail1[[/ol]]\n[[/div]]\n\npara",
+      "source_sha256": "c8d0e52eaff63de3e46db822804d3b95888e599ef725c21a56be813e737dbc19",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>\n<p>[[div]]d1</p>\n</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "12_828_table_crossed_div_scored_ul",
+      "slug": "w148-fix825-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-12",
+      "source": "[[div]]\n[[ul_]][[li]][[table]][[row]][[cell]]t1[[/cell]][[/row]][[/table]][[div]]d1[[/div]][[/li]]\n\ntail1[[/ul]]\n[[/div]]\n\npara",
+      "source_sha256": "6fe76307b0bb119c4f3f57bf44a650f48c5f7bb4ec2b34f688c31024ce88bfd0",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>\n<p>[[div]]d1</p>\n</li>\n</ul>\n</div>\ntail1[[/div]]\n<p>para</p>"
+    },
+    {
+      "id": "13_829_noli_break_2tails_in_note",
+      "slug": "w148-fix825-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-13",
+      "source": "[[note]]\n[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1\n\ntail2[[/ol]]\n[[/note]]\n\npara",
+      "source_sha256": "423acbf21ab091780fe483ebb5e5f10f99a3a213f3a1777c9d2b7cd443bc4fbf",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\ntail2</li>\n</ol>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "14_829_noli_break_2tails_in_collapsible",
+      "slug": "w148-fix825-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-14",
+      "source": "[[collapsible]]\n[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1\n\ntail2[[/ul]]\n[[/collapsible]]\n\npara",
+      "source_sha256": "04e0a370473d98e9a54eba857e01f45b8c0e0ba4d8435b67f26c0ddcfb8b2909",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\ntail2</li>\n</ul>\n</div>\n</div>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "15_829_noli_break_2tails_in_scored_div",
+      "slug": "w148-fix825-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-15",
+      "source": "[[div_]]\n[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1\n\ntail2[[/ul]]\n[[/div]]\n\npara",
+      "source_sha256": "9e9e1577f8807fac66128591182ca0980c54ae1b2d2a70808cdc17e72a08b256",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\ntail2</li>\n</ul>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "16_829_noli_break_2tails_in_div_ctrl",
+      "slug": "w148-fix825-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w148-fix825-16",
+      "source": "[[div]]\n[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1\n\ntail2[[/ol]]\n[[/div]]\n\npara",
+      "source_sha256": "4248269c5e3fc7a63d630117fa05fc2ab0865ef21a533c623769a566737d4b77",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\ntail2</li>\n</ol>\n</div>\n<p>para</p>"
+    }
+  ]
+}
