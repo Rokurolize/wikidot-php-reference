@@ -160,9 +160,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
             // the empty atom so inline `a[[size 120%]]   [[/size]]b` preserves
             // its separating space (`a b`), while Tighten trims paragraph-edge
             // spaces when standalone.
-            return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
-                $this->wiki, $this->rule, $leadSpace, $trailSpace
-            );
+            return $this->emitEmptyAtom($this->rule, $leadSpace, $trailSpace);
         }
 
         $split = null;
@@ -370,7 +368,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
                     continue;
                 }
                 $out .= substr($src, $cursor, $startOff - $cursor);
-                $out .= Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom($this->wiki, 'Span', $spaceOnly);
+                $out .= $this->emitEmptyAtom('Span', $spaceOnly);
                 $cursor = $afterOff;
                 $changed = true;
             }
@@ -403,5 +401,20 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
         // can still tell a raw-derived space from source whitespace.
         // The sentinel is deliberately left in the source here.
     }
-    
+
+    private function emitEmptyAtom($rule, $leadSpace = '', $trailSpace = '') {
+        $atom = Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
+            $this->wiki, $rule, $leadSpace, $trailSpace
+        );
+        if ($leadSpace !== '' || $trailSpace !== '') {
+            $d = preg_quote($this->wiki->delim, '/');
+            if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $atom, $m)) {
+                foreach ($m[1] as $tid) {
+                    $this->wiki->tokens[(int)$tid][1]['ws_pair'] = true;
+                }
+            }
+        }
+        return $atom;
+    }
+
 }
