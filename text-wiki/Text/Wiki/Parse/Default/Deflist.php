@@ -209,6 +209,28 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
         // Deflist. Restore hoisted edge spaces adjacent to `:` back inside
         // unscored Span and Size tokens before matching ` : `.
         $block = $matches[1];
+        // REFCORR343: ExplicitListParser eagerly emits a synthetic EOF Newline
+        // token after explicit_list_end before Deflist runs. On live Wikidot,
+        // Deflist runs before Newline and consumes the trailing newline after
+        // </ul>, so no trailing <br /> is emitted.
+        if (strpos($block, $delim) !== false) {
+            $selfEof = $this;
+            $block = preg_replace_callback(
+                '/(' . $d . '(\d+)' . $d . ')' . $d . '(\d+)' . $d . '/',
+                function ($m) use ($selfEof) {
+                    $t1 = isset($selfEof->wiki->tokens[(int)$m[2]]) ? $selfEof->wiki->tokens[(int)$m[2]] : null;
+                    $t2 = isset($selfEof->wiki->tokens[(int)$m[3]]) ? $selfEof->wiki->tokens[(int)$m[3]] : null;
+                    if ($t1 !== null && $t1[0] === 'List'
+                        && isset($t1[1]['type']) && $t1[1]['type'] === 'explicit_list_end'
+                        && $t2 !== null && $t2[0] === 'Newline'
+                        && !empty($t2[1]['explist_eof'])) {
+                        return $m[1];
+                    }
+                    return $m[0];
+                },
+                $block
+            );
+        }
         if (strpos($block, $delim) !== false && strpos($block, ':') !== false) {
             $self = $this;
             $restored = array();

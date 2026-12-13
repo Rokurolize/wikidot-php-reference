@@ -352,7 +352,12 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 if ($p >= 7) {
                     $tail7 = strtolower(substr($src, $p - 7, 7));
                     if ($tail7 === '[[/ul]]' || $tail7 === '[[/ol]]') {
-                        $matches[5] = true;
+                        $beforeClose = substr($src, 0, $p - 7);
+                        $ulOlOpens = preg_match_all('/\[\[(?:ul|ol)_?(?:\s[^\]]*)?\]\]/i', $beforeClose, $_mOpen);
+                        $ulOlCloses = preg_match_all('/\[\[\/(?:ul|ol)\]\]/i', $beforeClose, $_mClose);
+                        if ($ulOlOpens > $ulOlCloses) {
+                            $matches[5] = true;
+                        }
                     }
                 }
             }
