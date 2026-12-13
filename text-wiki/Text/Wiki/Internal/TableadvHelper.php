@@ -273,8 +273,21 @@ class Text_Wiki_Internal_TableadvHelper
                 return false;
             }
         }
-        return preg_match(
+        if (preg_match(
             '~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+(?:\[\[(?:cell|hcell)(?:\s[^\]]*)?\]\](?:(?!\[\[(?:row|table)\b).)*?\[\[/(?:cell|hcell)\]\]\s*)*\[\[/row\]\]\s*)+\z~si',
+            $stripped
+        ) === 1) {
+            return true;
+        }
+        // REFCORR292 (#841): when a stray [[row]][[cell]]...[[/cell]][[/row]]
+        // inside a cell lets the non-greedy row/cell regexes close early,
+        // arbitrary trailing text before the outer [[/cell]]/[[/hcell]] +
+        // [[/row]] remains in $gap. Live still accepts the table (when $gap
+        // has no [[table]]/[[/table]]/[[row]] tags and ends with a cell/hcell
+        // closer followed by [[/row]]) and lets Stage 2 Tidy foster-parent
+        // the trailing text and closers before <table>.
+        return preg_match(
+            '~^(?:(?!\[\[(?:/?table|row|/collapsible)(?:\s|\]\]|_)).)*\[\[/(?:cell|hcell)\]\]\s*\[\[/row\]\]\s*\z~si',
             $stripped
         ) === 1;
     }
