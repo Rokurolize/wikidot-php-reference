@@ -217,16 +217,19 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 'Center' => true, 'List' => true, 'Deflist' => true,
                 'Table' => true, 'Tableadv' => true, 'Blockquote' => true,
                 'Heading' => true, 'Div' => true, 'Divalign' => true,
-                'Collapsible' => true, 'Footnoteblock' => true, 'Footnoteitem' => true,
+                'Collapsible' => true, 'Tabview' => true,
+                'Footnoteblock' => true, 'Footnoteitem' => true,
                 'Bibliography' => true, 'Bibitem' => true, 'Note' => true,
             );
             static $enclosingBlockRules = array(
                 'Div' => true, 'Divalign' => true, 'Collapsible' => true,
+                'Tabview' => true,
                 'Footnoteitem' => true, 'Footnoteblock' => true,
                 'Bibliography' => true, 'Bibitem' => true, 'Note' => true,
             );
             static $containerRules = array(
-                'Div' => true, 'Divalign' => true, 'Collapsible' => true, 'Blockquote' => true,
+                'Div' => true, 'Divalign' => true, 'Collapsible' => true,
+                'Tabview' => true, 'Blockquote' => true,
             );
             static $nextBlockStartRules = array(
                 'Collapsible' => true, 'Div' => true, 'Divalign' => true,
@@ -331,12 +334,27 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             ? $this->wiki->tokens[$tokId[$supLast]] : null;
                         $supPrev = isset($this->wiki->tokens[$tokId[$supLast - 1]])
                             ? $this->wiki->tokens[$tokId[$supLast - 1]] : null;
+                        $supAfterDivalignEnd = false;
+                        if ($supPrev !== null
+                            && preg_match('/\A\n[ \t]*\z/', substr($src, $tokEnd[$supLast - 1], $tokStart[$supLast] - $tokEnd[$supLast - 1])) === 1
+                            && isset($supPrev[1]['type']) && $supPrev[1]['type'] === 'end') {
+                            if ($supPrev[0] === 'Divalign') {
+                                $supAfterDivalignEnd = true;
+                            } elseif ($supPrev[0] === 'Size' && $supLast > 1) {
+                                // REFCORR325 (#948): Size:end-bridged Divalign:end before suppressed Size.
+                                $supPrev2 = isset($this->wiki->tokens[$tokId[$supLast - 2]])
+                                    ? $this->wiki->tokens[$tokId[$supLast - 2]] : null;
+                                if ($supPrev2 !== null && $supPrev2[0] === 'Divalign'
+                                    && isset($supPrev2[1]['type']) && $supPrev2[1]['type'] === 'end'
+                                    && preg_match('/\A\n[ \t]*\z/', substr($src, $tokEnd[$supLast - 2], $tokStart[$supLast - 1] - $tokEnd[$supLast - 2])) === 1) {
+                                    $supAfterDivalignEnd = true;
+                                }
+                            }
+                        }
                         if ($supTok !== null && $supTok[0] === 'Size'
                             && isset($supTok[1]['type']) && $supTok[1]['type'] === 'suppressed'
                             && isset($supTok[1]['size'])
-                            && $supPrev !== null && $supPrev[0] === 'Divalign'
-                            && isset($supPrev[1]['type']) && $supPrev[1]['type'] === 'end'
-                            && preg_match('/\A\n[ \t]*\z/', substr($src, $tokEnd[$supLast - 1], $tokStart[$supLast] - $tokEnd[$supLast - 1])) === 1) {
+                            && $supAfterDivalignEnd) {
                             $supAfter = substr($src, $fullPos + $fullLen, 200);
                             if (preg_match('/\A' . $delimQuoted . '(\d+)' . $delimQuoted . '/', $supAfter, $cm)) {
                                 $colTok = isset($this->wiki->tokens[(int)$cm[1]])
@@ -384,7 +402,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             && isset($blockLeadRules[$scopePrevTok[0]]);
                         if ($scopeAfterBlockEnd) {
                             $scopePrevBlockRule = $scopePrevTok[0];
-                        } elseif ($scopeTok !== null && isset($spanSizeRules[$scopeTok[0]])) {
+                        } elseif ($scopeTok !== null && isset($inlineScopeRules[$scopeTok[0]])) {
                             // REFCORR324 (#946): nested [[size]]/[[span]] openers separated
                             // only by single newlines inherit an enclosing Divalign:end lead.
                             $walkPi = $scopePi;
@@ -448,12 +466,13 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             if ($prevTok[0] === 'Divalign') {
                                 $directLeadAfterDivalignEnd = true;
                             }
-                        } elseif ($edgeIsSpanSize && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'
+                        } elseif ($scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'
                             && $prevTok !== null
                             && preg_match('/\A\n[ \t]*\z/', $between) === 1
                             && isset($spanSizeRules[$prevTok[0]])
                             && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'start') {
-                            // REFCORR324 (#946): nested [[size]]/[[span]] after Divalign:end.
+                            // REFCORR324 (#946) + REFCORR325 (#948): nested [[size]]/[[span]]/[[a]]
+                            // inside [[size]]/[[span]] after Divalign:end.
                             $directInlineLead = true;
                             $directLeadAfterDivalignEnd = true;
                         } elseif ($edgeIsSpanSize && $prevTok !== null
@@ -461,9 +480,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             && $prevTok[0] === 'Size'
                             && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
                             && $lastIndex > 1) {
-                            // REFCORR243 (#646): [[size]] wrapping [[=]]...[[/=]] followed
-                            // by [[span]]/[[size]] wrapping [[bibliography]] has Size:end
-                            // between Divalign:end and the new Span/Size opener.
+                            // REFCORR243 (#646) + REFCORR325 (#948): [[size]] wrapping [[=]]...[[/=]]
+                            // followed by [[span]]/[[size]] has Size:end between Divalign:end
+                            // and the new Span/Size opener.
                             $prev2Tok = isset($this->wiki->tokens[$tokId[$lastIndex - 2]])
                                 ? $this->wiki->tokens[$tokId[$lastIndex - 2]] : null;
                             $between2 = substr($src, $tokEnd[$lastIndex - 2], $tokStart[$lastIndex - 1] - $tokEnd[$lastIndex - 2]);
@@ -472,6 +491,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                 && isset($prev2Tok[1]['type']) && $prev2Tok[1]['type'] === 'end'
                                 && preg_match('/\A\n[ \t]*\z/', $between2) === 1) {
                                 $directInlineLead = true;
+                                $directLeadAfterDivalignEnd = true;
                             }
                         }
                         if ($directInlineLead) {
