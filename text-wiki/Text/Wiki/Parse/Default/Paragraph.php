@@ -121,7 +121,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $this->scopedScoredAnchors = array();
         $this->tableadvCellScoredAnchors = array();
         $this->scopedScoredSpans = array();
-        $this->wiki->vars['scoped_scored_anchors'] = array();
         $this->initSkipMaps();
         $hasTableadv = false;
         $hasInlineListLead = false;
@@ -144,8 +143,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             $this->isolateAdvancedTableBoundaries();
         }
         if ($hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
+            // The scoped set is consumed only via $this->scopedScoredAnchors in
+            // process() below. Publishing it in $this->wiki->vars as
+            // 'scoped_scored_anchors' was dead: its sole reader (Colortext's
+            // bq_scored_join branch) is gated on a flag no rule sets since the
+            // Anchorlink split removed the bq_scored_join setter.
             $this->collectScopedScoredAnchors();
-            $this->wiki->vars['scoped_scored_anchors'] = $this->scopedScoredAnchors;
         }
         parent::parse();
         if ($hasInlineListLead) {

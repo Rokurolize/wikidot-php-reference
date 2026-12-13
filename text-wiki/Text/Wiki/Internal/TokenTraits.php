@@ -90,22 +90,6 @@ class Text_Wiki_Internal_TokenTraits
     );
 
     /**
-     * Explicit closer allowlist (canonical case) for List::explicitBodyEndsWithBlock().
-     * REFCORR94 (#2456): [[note]], [[=]] (Divalign), and [[collapsible]] as final
-     * children of [[li]] still emit a trailing <br /> inside <li> before </li>.
-     */
-    const EXPLICIT_LIST_CLOSER_ALLOWLIST = array(
-        'Blockquote',
-        'Center',
-        'Deflist',
-        'Gallery',
-        'Heading',
-        'Table',
-        'Tableadv',
-        'Toc',
-    );
-
-    /**
      * List token `type` values that open any list (explicit or native).
      */
     const LIST_START_TYPES = array(
@@ -260,30 +244,6 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
-     * Whether a token is an empty inline atom suppressed in REFCORR88
-     * (empty Size/Span atom or empty angle-raw `@<>@`).
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isEmptyInlineAtomToken($tok)
-    {
-        if (!is_array($tok) || !isset($tok[0])) {
-            return false;
-        }
-        $opts = self::tokenOpts($tok);
-        if (($tok[0] === 'Size' || $tok[0] === 'Span')
-            && isset($opts['type']) && $opts['type'] === 'empty') {
-            return true;
-        }
-        if ($tok[0] === 'Raw' && !empty($opts['angle'])
-            && isset($opts['text']) && $opts['text'] === '') {
-            return true;
-        }
-        return false;
-    }
-
-    /**
      * Whether a token is known to render zero bytes directly (Tighten REFCORR84).
      *
      * @param mixed $tok
@@ -351,43 +311,6 @@ class Text_Wiki_Internal_TokenTraits
         return self::tokenType($tok) === 'end'
             && ($tok[0] !== 'Anchor' || !empty($tok[1]['edge_trail']))
             && empty($tok[1]['preserve_trailing_edge']);
-    }
-
-    /**
-     * Whether a token is an explicit-list tracked block rule.
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isExplicitListBlockRule($tok)
-    {
-        return is_array($tok) && isset($tok[0])
-            && in_array($tok[0], self::EXPLICIT_LIST_BLOCK_RULES, true);
-    }
-
-    /**
-     * Whether a token is a standalone (non-paired) explicit-list block rule.
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isExplicitListStandaloneBlockRule($tok)
-    {
-        return is_array($tok) && isset($tok[0])
-            && in_array($tok[0], self::EXPLICIT_LIST_STANDALONE_BLOCK_RULES, true);
-    }
-
-    /**
-     * Whether a token is an explicit-list block closer in the REFCORR94 allowlist.
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isExplicitListCloserToken($tok)
-    {
-        return is_array($tok) && isset($tok[0])
-            && self::tokenType($tok) === 'end'
-            && in_array($tok[0], self::EXPLICIT_LIST_CLOSER_ALLOWLIST, true);
     }
 
     /**
