@@ -347,6 +347,24 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                         break;
                     }
                 }
+                // REFCORR333 (#974): when a scored [[div_]] ends with a native list item
+                // and is immediately followed on the next line by another native list
+                // (no blank line), attach <Div:end,scored> to the preceding list item so
+                // the native list run spans the div closer and Stage 2 libtidy splits the
+                // post-div items cleanly (matching live Wikidot).
+                $this->wiki->source = preg_replace_callback(
+                    '/^([ ]*[*#] [^\n]*)\n(' . $d . '(\d+)' . $d . ')(?=\n[*#] )/m',
+                    function ($m) use ($self) {
+                        $tok = isset($self->wiki->tokens[(int)$m[3]]) ? $self->wiki->tokens[(int)$m[3]] : null;
+                        if ($tok !== null && $tok[0] === 'Div'
+                            && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
+                            && !empty($tok[1]['scored'])) {
+                            return $m[1] . $m[2];
+                        }
+                        return $m[0];
+                    },
+                    $this->wiki->source
+                );
             }
             parent::parse();
         }

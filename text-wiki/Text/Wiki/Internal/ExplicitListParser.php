@@ -126,10 +126,6 @@ class Text_Wiki_Internal_ExplicitListParser
                         'in_divalign' => ($this->openTokenDepth($out, 'Divalign') > 0),
                         'in_scored_div' => $this->inScoredDiv($out),
                         'in_table_cell' => $this->isInsideOpenTableCell($out, substr($source, $pos)),
-                        'in_note_or_collapsible_first' => (
-                            preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $out, $ncFirstM) === 1
-                            && ($this->isTok($ncFirstM[1], 'Note', 'start') || $this->isTok($ncFirstM[1], 'Collapsible', 'start'))
-                        ),
                         'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0 || $this->openTabviewDepth($out) > 0 || $this->isInsideOpenTableCell($out, substr($source, $pos))),
                         'in_footnote' => ($this->openTokenDepth($out, 'Footnoteitem') > 0),
                         'pipe_lead' => ($scored && preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?[ \t]*\n(?:[ \t]*\n)*[ \t]*$/', $out) === 1),
@@ -1053,8 +1049,13 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     $liHasLooseTailBlankPre = !empty($stack[$liFrameIdx]['scored']) && !empty($stack[$liFrameIdx]['in_container'])
                         && $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
-                    $liScoredInNoteOrCollapsible = (!empty($stack[$liFrameIdx]['in_note_or_collapsible_first']) && empty($stack[$liFrameIdx]['in_table_cell']));
-                    $liScored = (!empty($stack[$liFrameIdx]['scored']) && (empty($stack[$liFrameIdx]['in_container']) || $liScoredInNoteOrCollapsible || $liHasLooseTailBlankPre)) || !empty($stack[$liFrameIdx]['in_scored_div']);
+                    // REFCORR331 (#965) + REFCORR333 (#972): scored [[ol_]]/[[ul_]] inside
+                    // [[note]], [[collapsible]], or [[tabview]] stays scored when [[li]] has
+                    // no leading newline (preserving #279/refcorr151 where [[li]]\n wraps <p>).
+                    $liScoredInContainer = (!empty($stack[$liFrameIdx]['in_container'])
+                        && empty($stack[$liFrameIdx]['in_table_cell'])
+                        && empty($stack[$liFrameIdx]['li_leading_nl']));
+                    $liScored = (!empty($stack[$liFrameIdx]['scored']) && (empty($stack[$liFrameIdx]['in_container']) || $liScoredInContainer || $liHasLooseTailBlankPre)) || !empty($stack[$liFrameIdx]['in_scored_div']);
                     // REFCORR250 (#672): re-check whether the enclosing Span/Size is still open
                     // at this [[li]] rather than keeping in_span latched after [[/span]] closed.
                     // REFCORR254 (#686, #687): also detect a [[span]] opened inside $chunk
@@ -1103,13 +1104,28 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->hasTrailingBlankLineAfterLiClose($source, $pos, true));
                     $scoredPipeLeadBlank = ($liScored && empty($stack[$liFrameIdx]['is_upper']) && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && !empty($stack[$liFrameIdx]['pipe_lead']));
+                    // REFCORR333 (#973): root scored [[ul_]]/[[ol_]] with a pipe table + tail
+                    // followed by a trailing blank line (e.g. \n\npara or \n[[>]]/[[=]]) wraps
+                    // the post-table tail in <p>...</p> on live Wikidot.
+                    $scoredTrailingTableDivalign = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['is_upper'])
+                        && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_scored_div'])
+                        && empty($stack[$liFrameIdx]['in_container']) && empty($stack[$liFrameIdx]['loose_wrapped'])
+                        && preg_match('/\n\|\|[^\n]*\|\|[ \t]*\n[ \t]*\n/', $chunk) === 1
+                        && preg_match('/^\[\[\/(?:ul|ol)\]\][ \t]*\n' . $d . '(\d+)' . $d . '/i', substr($source, $pos), $dtM) === 1
+                        && $this->isTok($dtM[1], 'Divalign', 'start'));
+                    $scoredTrailingTableBlank = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['is_upper'])
+                        && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_scored_div'])
+                        && empty($stack[$liFrameIdx]['in_container']) && empty($stack[$liFrameIdx]['loose_wrapped'])
+                        && $wrapLastStrict
+                        && preg_match('/\n\|\|[^\n]*\|\|[ \t]*\n[ \t]*\n/', $chunk) === 1);
                     $scoredTrailingSpaceBlank = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && ($this->hasScoredTrailingSpaceBlankLineAfterLiClose($source, $pos)
                             || $this->hasScoredTrailingProseAfterLiClose($source, $pos)
                             || $hasLooseTailBlank
                             || $scoredTrailingPipeBlank
                             || $scoredTrailingFootnoteBlank
-                            || $scoredPipeLeadBlank));
+                            || $scoredPipeLeadBlank
+                            || $scoredTrailingTableBlank));
                     if ($liScored && preg_match('/\n[ \t]*\n/', preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk)) === 1) {
                         $stack[$liFrameIdx]['scored_li_had_blank'] = true;
                         $stack[0]['scored_li_had_blank'] = true;
@@ -1164,7 +1180,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             . implode("
 ", $upperSplitBareSegs);
                     } else {
-                        $chunk = $this->formatLiChunk($chunk, $liInSpan, $liScored && !$scoredNonFinalWrap && !$upperFollowLiTrailing, $wrapLast, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi, ($liOpenScoredSpan && !$liOpenSize) && !$spanBlankLooseTail);
+                        $chunk = $this->formatLiChunk($chunk, $liInSpan, $liScored && !$scoredNonFinalWrap && !$upperFollowLiTrailing && !$scoredTrailingTableDivalign, $wrapLast || $scoredTrailingTableDivalign, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi, ($liOpenScoredSpan && !$liOpenSize) && !$spanBlankLooseTail);
                     }
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
                     // inside the item), emit a real </li> and preserve any newline right after
@@ -2149,6 +2165,14 @@ class Text_Wiki_Internal_ExplicitListParser
                 && isset($this->wiki->tokens[(int)$dm[2]]) && $this->wiki->tokens[(int)$dm[2]][0] === 'Newline'
                 && $this->isTok($dm[4], 'Div', 'start')) {
                 $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, strlen($dm[0]) - strlen($dm[3]));
+                continue;
+            }
+            // REFCORR333: scored [[ul_]]/[[ol_]] followed by single \n + [[div]] drops
+            // Div::process()'s synthetic leading Newline token so no <br /> emits before <div>.
+            if ($scored && preg_match('/^(' . $d . '(\d+)' . $d . ')(' . $d . '(\d+)' . $d . ')/', $rest, $dm2)
+                && isset($this->wiki->tokens[(int)$dm2[2]]) && $this->wiki->tokens[(int)$dm2[2]][0] === 'Newline'
+                && $this->isTok($dm2[4], 'Div', 'start')) {
+                $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, strlen($dm2[1]));
                 continue;
             }
             // REFCORR226 (#571): scored [[ul_]]/[[ol_]] immediately followed by a native
