@@ -390,7 +390,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     if (!empty($opener['scored']) && !$opener['in_li']) {
                         $chunk = $this->neutralizeScoredLoosePipes($chunk);
-                        $chunk = $this->neutralizeBlockBoundaryDeflistSeparator($chunk);
+                        if (!$this->explicitSegmentStartsWithBlock($chunk)) {
+                            $chunk = $this->neutralizeBlockBoundaryDeflistSeparator($chunk);
+                        }
                     }
                     $out .= $chunk;
                     array_splice($stack, $foundIdx);
@@ -1456,7 +1458,12 @@ class Text_Wiki_Internal_ExplicitListParser
                             },
                             $delim
                         );
+                        $followedByDivBreak = (!$listHasBlankSep
+                            && preg_match('/^' . $d . '(\d+)' . $d . $d . '(\d+)' . $d . '/', $restAfter, $dmLead) === 1
+                            && $this->isTok($dmLead[1], 'Newline', '')
+                            && $this->isTok($dmLead[2], 'Div', 'start'));
                         $bareAtBoundary = ($wsOnlyAtBof && !$wsBofFollowedByTable)
+                            || $followedByDivBreak
                             || ($hasPriorLineOrList
                                 && !$listHasBlankSep
                                 && ((preg_match('/^\n*$/', $restAfter) === 1)

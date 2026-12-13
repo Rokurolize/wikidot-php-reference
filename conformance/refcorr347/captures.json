@@ -1,0 +1,69 @@
+{
+  "suite": "REFCORR347",
+  "issues": [],
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A single-threaded >=15.5s paced save + authenticated GET #page-content + ViewSourceModule verification",
+  "provenance": "Independent Gemini Oracle-Freeze Phase 4 OOD confirmation batch (6 live-verified probes gem-ood4-01..06)",
+  "cases": [
+    {
+      "id": "refcorr347-01",
+      "slug": "gem-ood4-01",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[/ul]]\n[[ol]]\n[[li]]a[[/li]]\n[[/ol]]\n[[div]]\nb\n[[/div]]",
+      "source_sha256": "062e3fac346028c2c7a4dedb010d51ef5cc5739e3323b493a5f1e78f17ff297b",
+      "saved_source_matches": true,
+      "live_html": "[[/ul]]<br />\n<ol>\n<li>a</li>\n</ol>\n<br />\n<div>\n<p>b</p>\n</div>"
+    },
+    {
+      "id": "refcorr347-02",
+      "slug": "gem-ood4-02",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[size 110%]] [[/size]] [[a href=\"#x\"]][[/a]]\n[[/div]]\n\n[[div]]\n[[size 110%]] [[/size]] @<>@\n[[/div]]",
+      "source_sha256": "58556da515b9a5686ba489e644954711d32fc91b47c3b406412ad2d1f66c5973",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><a href=\"#x\"></a></p>\n</div>\n<div>\n<p></p>\n</div>"
+    },
+    {
+      "id": "refcorr347-03",
+      "slug": "gem-ood4-03",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[span]] [[/span]] [[span]] [[/span]]\n[[/div]]\n\n[[div]]\n[[span]] [[/span]]\n[[/div]]",
+      "source_sha256": "c1a6796383f4238feee7de03eabd0811d8c8a343dce8e317f03e318d5b6f0aec",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p></p>\n</div>"
+    },
+    {
+      "id": "refcorr347-04",
+      "slug": "gem-ood4-04",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[div]]\n[[ul_]]\n> q\n: a : b\n[[/ul]]\n[[/div]]",
+      "source_sha256": "56f7c745659e306d48ae021d731ff0c8a4d1d48d7b8f2af19fdc37b7e000588f",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr347-05",
+      "slug": "gem-ood4-05",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[ul]]\n[[li]]\n[[ol_]]\n> q\n: a : b\n[[/ol]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "fe3d494d28966d6c9f1a74f9a1cf85f2a072160b5de01082dc4e6277ade661d5",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>\n<ol>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ol>\n</li>\n</ul>"
+    },
+    {
+      "id": "refcorr347-06",
+      "slug": "gem-ood4-06",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[table]][[table class=\"x\"]][[row]][[cell]]\n> q\n: a : b\n[[/cell]][[/row]][[/table]]\n[[/div]]",
+      "source_sha256": "8fab4b8ed22c64737d7cf6137e34e562dd865663d92be73d463ee980aa8fff3a",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p>[[table]]</p>\n<table class=\"x\">\n<tr>\n<td>\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</td>\n</tr>\n</table>\n</div>"
+    }
+  ]
+}
