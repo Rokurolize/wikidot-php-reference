@@ -1,0 +1,156 @@
+{
+  "provenance": {
+    "round": "REFCORR305",
+    "issues": [
+      "#889"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "module": "list/ListPagesModule",
+    "separate": "yes",
+    "saved_source_matches": true,
+    "captured_at_utc": "2026-12-13T07:02:13Z"
+  },
+  "cases": {
+    "rc305-01": {
+      "slug": "rc305-01",
+      "issue": "#889",
+      "desc": "minimal [[span_]]@<x>@[[/span]] before blank-line [[code]]",
+      "source": "[[span_]]@<x>@[[/span]]\n\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "48f085ec8abb7cbd7dfeff68fb69922b9485258ce6ffa36807402217932f0f95",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "e317201ab8e78faf7519847a2f5b56cc9732b1f891f9eb6200b7b39fceef8dc7"
+    },
+    "rc305-02": {
+      "slug": "rc305-02",
+      "issue": "#889",
+      "desc": "minimal [[span_]]@@x@@[[/span]] before blank-line [[code]]",
+      "source": "[[span_]]@@x@@[[/span]]\n\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "31e20fc233695457288f01768f4e6fa32ecdc8206637b05cc0bab77d490a0a07",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "e317201ab8e78faf7519847a2f5b56cc9732b1f891f9eb6200b7b39fceef8dc7"
+    },
+    "rc305-03": {
+      "slug": "rc305-03",
+      "issue": "#889",
+      "desc": "[[span_]]@<x>@[[/span]] before blank-line [[div]]",
+      "source": "[[span_]]@<x>@[[/span]]\n\n[[div]]\ny\n[[/div]]",
+      "source_sha256": "a28a8fca5b5f1e60a1d220e42a54f9a05eb7d910735ca907299f49b449338089",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div>\n<p>y</p>\n</div>",
+      "live_html_sha256": "49e84b6c0572350cc882896881c1d7e6e08ad0bc229ce4bda42dd9ead74f0756"
+    },
+    "rc305-04": {
+      "slug": "rc305-04",
+      "issue": "#889",
+      "desc": "[[span_]]@<x>@[[/span]] before blank-line [[note]]",
+      "source": "[[span_]]@<x>@[[/span]]\n\n[[note]]\ny\n[[/note]]",
+      "source_sha256": "86c0fbcf9681430c85d4f537f14b3a5d9388d6c69d7dbd955d05db8d0eb77b25",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"wiki-note\">\n<p>y</p>\n</div>",
+      "live_html_sha256": "278a8b180c2a88eaaf45510df6e7fe41fe5747e9a669b79af70f2120f1e66e91"
+    },
+    "rc305-05": {
+      "slug": "rc305-05",
+      "issue": "#889",
+      "desc": "[[span_]]@<x>@[[/span]] before blank-line > blockquote",
+      "source": "[[span_]]@<x>@[[/span]]\n\n> y",
+      "source_sha256": "644fc7fd6dc613d5d986858501a642d1c6e81848613e25ba2f7d359771d63285",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<blockquote>\n<p>y</p>\n</blockquote>",
+      "live_html_sha256": "65dd1bbb7a3411cb3b762334993478064d996442bcfd2c794f37a6fd91a4a552"
+    },
+    "rc305-06": {
+      "slug": "rc305-06",
+      "issue": "#889",
+      "desc": "multiline [[span_]]@<x>@[[/span]] before single-newline [[code]]",
+      "source": "[[span_]]\n@<x>@\n[[/span]]\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "899d58b7160add061dc341efb4d9874d6e7fc1c8fcdabf16290ac4fa73cc4626",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "e317201ab8e78faf7519847a2f5b56cc9732b1f891f9eb6200b7b39fceef8dc7"
+    },
+    "rc305-07": {
+      "slug": "rc305-07",
+      "issue": "#889",
+      "desc": "[[span_]] containing only [[date ...]] before [[code]]",
+      "source": "[[span_]][[date 1700000000]][[/span]]\n\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "348fa83157ffccebe383013a0d3d3cc578dd852f92dce62eaff7fa5bf5b935b2",
+      "saved_source_matches": true,
+      "live_html": "<span><span class=\"odate time_1700000000\">14 Nov 2023 22:13</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "4b63e54f19bc0bc5e2a208ca7a9d705fdfb14815da152bda8d528301aad8ed07"
+    },
+    "rc305-08": {
+      "slug": "rc305-08",
+      "issue": "#889",
+      "desc": "[[span_]] containing only [[button ...]] before [[code]]",
+      "source": "[[span_]][[button edit text=\"e\"]][[/span]]\n\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "f715f04c5f22229ea50bf7884c7330403d1a351755d31ae7b0a645773a53abe7",
+      "saved_source_matches": true,
+      "live_html": "<span><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.editClick(event)\">e</a></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "97fedfb3b4fc1c53421197d40be2c76562b24f59b898176e8ff984418d5dc1f8"
+    },
+    "rc305-09": {
+      "slug": "rc305-09",
+      "issue": "#889",
+      "desc": "[[a_]]@<x>@[[/a]] before blank-line [[code]]",
+      "source": "[[a_ href=\"https://example.com\"]]@<x>@[[/a]]\n\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "92d2acc5886bae70c2114b7c0e23e41e23785b971a496ddce4b1d12e802f9a95",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com\"><span style=\"white-space: pre-wrap;\">x</span></a>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "03da8f2c461070d21070e096a5b8c23fc7093a0ddcf576c0984582fc2418387a"
+    },
+    "rc305-10": {
+      "slug": "rc305-10",
+      "issue": "#889",
+      "desc": "[[a_]]@@x@@[[/a]] before blank-line [[div]]",
+      "source": "[[a_ href=\"https://example.com\"]]@@x@@[[/a]]\n\n[[div]]\ny\n[[/div]]",
+      "source_sha256": "347816b03c29788037ee50ac0a88b1604b94ee8e60c098089d9b15c0e0f04c5f",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com\"><span style=\"white-space: pre-wrap;\">x</span></a>\n<div>\n<p>y</p>\n</div>",
+      "live_html_sha256": "70aa3adbb900b49cb6c2565f557c1ae83f55cad7f513b24c3fdbde29dcd2ff8b"
+    },
+    "rc305-11": {
+      "slug": "rc305-11",
+      "issue": "#889",
+      "desc": "[[span_]] with post-Paragraph inline marks (**x**, {{x}}, [url]) before [[code]]",
+      "source": "[[span_]]**x** {{y}} [https://example.com z][[/span]]\n\n[[code]]\nc\n[[/code]]",
+      "source_sha256": "7ff82b886ec04c8368cbc6a8b0929732a4301a362d8a45228fd105adf8b4870f",
+      "saved_source_matches": true,
+      "live_html": "<span><strong>x</strong> <tt>y</tt> <a href=\"https://example.com\">z</a></span>\n<div class=\"code\">\n<pre><code>c</code></pre></div>",
+      "live_html_sha256": "3ac3b053c66c342d490520aa612dc4d58f7a42158137f9f45beb35c4745596f4"
+    },
+    "rc305-12": {
+      "slug": "rc305-12",
+      "issue": "control",
+      "desc": "control: unscored [[span]]@<x>@[[/span]] before [[code]] keeps <p>",
+      "source": "[[span]]@<x>@[[/span]]\n\n[[code]]\ny\n[[/code]]",
+      "source_sha256": "646a8a4467f6b10b541910a7a5e6154db20349a4401780808d6d6ef1b33b31a1",
+      "saved_source_matches": true,
+      "live_html": "<p><span><span style=\"white-space: pre-wrap;\">x</span></span></p>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+      "live_html_sha256": "2b2e2b0a16d36edd9e09547d1168beee061ec4b1521966f86a0044fb3714c8f5"
+    },
+    "rc305-13": {
+      "slug": "rc305-13",
+      "issue": "control",
+      "desc": "control: [[span_]]@<x>@[[/span]] before blank-line prose joins into <p>",
+      "source": "[[span_]]@<x>@[[/span]]\n\npara",
+      "source_sha256": "57b5fee0a9d27244c976cae7837addb000569f138628785e41ae3335f7b9df3b",
+      "saved_source_matches": true,
+      "live_html": "<p><span><span style=\"white-space: pre-wrap;\">x</span></span>para</p>",
+      "live_html_sha256": "5f2ed87361ca0e36d1f6960c76e04875a3e615aaf3ec84a415bdd9b9637f0d75"
+    },
+    "rc305-14": {
+      "slug": "rc305-14",
+      "issue": "#889",
+      "desc": "full Wave 199 f205-18 combinatorial trigger",
+      "source": "[[span_ class=\"\" CLASS=\"upper\"]]\n@<[[div]] || y>@ @<[[div]] || y>@\n[[/span]]\n\n[[code]]\n**not bold** && a < b\n[[/code]]\n[[div]]\n||~ head ||< left ||> right ||= center ||\n|||| @@**raw** || x@@ [[size 150%]]big __u__[[/size]] || [[a_ href=\"mailto:user@example.com\"]]slnk[[/a]] [[span class=\"\" style=\"font-weight:bold;\"]]sp[[/span]] || @@**raw** || x@@ [[size 150%]]big __u__[[/size]] ||\n[[/div]]\n|| [[size 0.9em]]sm[[/size]] ||\\\n**bold //both** end// ||\n||~ h || __under--strike__end-- ||\n[[div title=\"a & b\" style=\"color:red; margin:0\"]]\n^^sup,,sub^^end,,\n[[/div]]",
+      "source_sha256": "f66db24e58e3f4f817c20b2ee556bdb854e13a5893044b3c61c5af8f8897d226",
+      "saved_source_matches": true,
+      "live_html": "<span><span style=\"white-space: pre-wrap;\">[[div]]&#32;||&#32;y</span> <span style=\"white-space: pre-wrap;\">[[div]]&#32;||&#32;y</span></span>\n<div class=\"code\">\n<pre><code>**not bold** &amp;&amp; a &lt; b</code></pre></div>\n<div>\n<table class=\"wiki-content-table\">\n<tr>\n<th>head</th>\n<td style=\"text-align: left;\">left</td>\n<td style=\"text-align: right;\">right</td>\n<td style=\"text-align: center;\">center</td>\n</tr>\n<tr>\n<td colspan=\"2\"><span style=\"white-space: pre-wrap;\">**raw**&#32;||&#32;x</span> <span style=\"font-size:150%;\">big <span style=\"text-decoration: underline;\">u</span></span></td>\n<td><a href=\"mailto:user@example.com\">slnk</a> <span style=\"font-weight:bold;\">sp</span></td>\n<td><span style=\"white-space: pre-wrap;\">**raw**&#32;||&#32;x</span> <span style=\"font-size:150%;\">big <span style=\"text-decoration: underline;\">u</span></span></td>\n</tr>\n</table>\n</div>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td><span style=\"font-size:0.9em;\">sm</span></td>\n<td><strong>bold <em>both</em></strong> <em>end</em></td>\n</tr>\n<tr>\n<th>h</th>\n<td><span style=\"text-decoration: underline;\">under<span style=\"text-decoration: line-through;\">strike</span>end</span></td>\n</tr>\n</table>\n<div style=\"color:red; margin:0\">\n<p><sup>sup<sub>sub</sub></sup><sub>end</sub></p>\n</div>",
+      "live_html_sha256": "cd4d9a4d58b6f0f051c49e2a2960c769d90b943d377e9afcba65d88b64dc4467"
+    }
+  }
+}
