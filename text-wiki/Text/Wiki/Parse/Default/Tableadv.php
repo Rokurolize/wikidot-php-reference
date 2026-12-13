@@ -67,7 +67,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $isSeam = method_exists('Text_Wiki_Internal_TableadvHelper', 'isConsecutiveOpenerSeam')
             ? Text_Wiki_Internal_TableadvHelper::isConsecutiveOpenerSeam($head, $body)
             : (($head === '' && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body) === 1)
-                || preg_match('/^(?:\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]|[ \t]*\n[ \t]*\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\])/i', $body) === 1);
+                || preg_match('/^(?:[ \t]*\n[ \t]*)?\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i', $body) === 1);
         if ($allowNestedScan && $isSeam) {
             $closerLen = strlen('[[/table]]');
             $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
@@ -79,9 +79,10 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $prefix = $opener;
             $rest = $body;
             $lastSeam = '';
-            while (preg_match('/^([ \t]*(?:\n[ \t]*)*)(\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\])/i', $rest, $dm)) {
+            $openerRunRe = '/^([ \t]*(?:\n[ \t]*)*)(\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\])/i';
+            while (preg_match($openerRunRe, $rest, $dm)) {
                 $nextRest = substr($rest, strlen($dm[0]));
-                if (preg_match('/^[ \t]*(?:\n[ \t]*)*\[\[table(?:\s(?:"[^"]*""|"[^"]*"|[^\]])*)?\]\]/i', $nextRest)) {
+                if (preg_match($openerRunRe, $nextRest)) {
                     $prefix .= $dm[1] . $dm[2];
                     $rest = $nextRest;
                 } else {

@@ -964,7 +964,6 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             if (($rule === 'Span' || $rule === 'Size') && $type === 'start') {
                 $inlineOpen[$id] = array(
                     'rule' => $rule,
-                    'base_depth' => count($divaligns),
                     'block_balance0' => $blockBalance,
                     'crossed_enclosing_block' => false,
                     'segmented' => false,
