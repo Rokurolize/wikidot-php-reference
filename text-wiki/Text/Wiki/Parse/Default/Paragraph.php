@@ -270,16 +270,30 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $this->scopedScoredAnchors[$endTok] = true;
             }
         }
-        $tabDepth = 0;
-        $collapsibleDepth = 0;
-        $unscoredDivDepth = 0;
-        $divalignDepth = 0;
-        $noteDepth = 0;
-        $bqDepth = 0;
-        $tableadvCellDepth = 0;
         // REFCORR301 (#874): track innermost container kind ('scoped' vs 'bq')
         // so [[collapsible]]/[[tab]]/[[div]] nested *inside* `>` still scopes
         // scored `[[a_]]` to `<p>`, while `>` nested *inside* them stays bare.
+        // General invariant: every container kind tracked here (tab,
+        // collapsible, unscored div, divalign, note, blockquote, advanced-
+        // table cell) follows the same open/close stack discipline; only the
+        // token-type spellings and the stack kind differ. A closing token
+        // pops the stack only when a matching opener of the same rule is
+        // still open (per-rule depth), closing a blockquote marks its parent
+        // container as holding a block, and only scoped/cell containers (not
+        // a bare blockquote) enable the scored-token handling below. Scored
+        // [[div_]] tokens and non-cell Tableadv tokens are not container
+        // tokens here and fall through to that same handling, as before.
+        $containerSpecs = array(
+            'Tabview' => array('tabStart', 'tabEnd', 'scoped'),
+            'Collapsible' => array('start', 'end', 'scoped'),
+            'Div' => array('start', 'end', 'scoped'),
+            'Divalign' => array('start', 'end', 'scoped'),
+            'Note' => array('start', 'end', 'scoped'),
+            'Blockquote' => array('start', 'end', 'bq'),
+            'Tableadv' => array('cellStart', 'cellEnd', 'cell'),
+        );
+        $depthByRule = array();
+        $scopedDepth = 0;
         $containerStack = array();
         $containerHasBlock = array();
         foreach ($matches[1] as $tidStr) {
@@ -288,81 +302,34 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 continue;
             }
             $tok = $this->wiki->tokens[$tid];
-            if ($tok[0] === 'Tabview' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'tabStart') {
-                    $tabDepth++;
-                    $containerStack[] = 'scoped';
+            $tokType = isset($tok[1]['type']) ? $tok[1]['type'] : null;
+            $spec = isset($containerSpecs[$tok[0]]) ? $containerSpecs[$tok[0]] : null;
+            $isContainerToken = $spec !== null && $tokType !== null
+                && !($tok[0] === 'Div' && !empty($tok[1]['scored']))
+                && !($tok[0] === 'Tableadv' && $tokType !== $spec[0] && $tokType !== $spec[1]);
+            if ($isContainerToken) {
+                list($openType, $closeType, $kind) = $spec;
+                if ($tokType === $openType) {
+                    $depthByRule[$tok[0]] = isset($depthByRule[$tok[0]]) ? $depthByRule[$tok[0]] + 1 : 1;
+                    if ($kind !== 'bq') {
+                        $scopedDepth++;
+                    }
+                    $containerStack[] = $kind;
                     $containerHasBlock[] = false;
-                } elseif ($tok[1]['type'] === 'tabEnd' && $tabDepth > 0) {
-                    $tabDepth--;
+                } elseif ($tokType === $closeType && !empty($depthByRule[$tok[0]])) {
+                    $depthByRule[$tok[0]]--;
+                    if ($kind !== 'bq') {
+                        $scopedDepth--;
+                    }
                     array_pop($containerStack);
                     array_pop($containerHasBlock);
-                }
-            } elseif ($tok[0] === 'Collapsible' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $collapsibleDepth++;
-                    $containerStack[] = 'scoped';
-                    $containerHasBlock[] = false;
-                } elseif ($tok[1]['type'] === 'end' && $collapsibleDepth > 0) {
-                    $collapsibleDepth--;
-                    array_pop($containerStack);
-                    array_pop($containerHasBlock);
-                }
-            } elseif ($tok[0] === 'Div' && empty($tok[1]['scored']) && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $unscoredDivDepth++;
-                    $containerStack[] = 'scoped';
-                    $containerHasBlock[] = false;
-                } elseif ($tok[1]['type'] === 'end' && $unscoredDivDepth > 0) {
-                    $unscoredDivDepth--;
-                    array_pop($containerStack);
-                    array_pop($containerHasBlock);
-                }
-            } elseif ($tok[0] === 'Divalign' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $divalignDepth++;
-                    $containerStack[] = 'scoped';
-                    $containerHasBlock[] = false;
-                } elseif ($tok[1]['type'] === 'end' && $divalignDepth > 0) {
-                    $divalignDepth--;
-                    array_pop($containerStack);
-                    array_pop($containerHasBlock);
-                }
-            } elseif ($tok[0] === 'Note' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $noteDepth++;
-                    $containerStack[] = 'scoped';
-                    $containerHasBlock[] = false;
-                } elseif ($tok[1]['type'] === 'end' && $noteDepth > 0) {
-                    $noteDepth--;
-                    array_pop($containerStack);
-                    array_pop($containerHasBlock);
-                }
-            } elseif ($tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $bqDepth++;
-                    $containerStack[] = 'bq';
-                    $containerHasBlock[] = false;
-                } elseif ($tok[1]['type'] === 'end' && $bqDepth > 0) {
-                    $bqDepth--;
-                    array_pop($containerStack);
-                    array_pop($containerHasBlock);
-                    if (!empty($containerHasBlock)) {
+                    if ($kind === 'bq' && !empty($containerHasBlock)) {
                         $containerHasBlock[count($containerHasBlock) - 1] = true;
                     }
                 }
-            } elseif ($tok[0] === 'Tableadv' && isset($tok[1]['type'])
-                && ($tok[1]['type'] === 'cellStart' || $tok[1]['type'] === 'cellEnd')) {
-                if ($tok[1]['type'] === 'cellStart') {
-                    $tableadvCellDepth++;
-                    $containerStack[] = 'cell';
-                    $containerHasBlock[] = false;
-                } elseif ($tableadvCellDepth > 0) {
-                    $tableadvCellDepth--;
-                    array_pop($containerStack);
-                    array_pop($containerHasBlock);
-                }
-            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0 || $noteDepth > 0 || $tableadvCellDepth > 0) {
+                continue;
+            }
+            if ($scopedDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 $innermost = !empty($containerStack) ? $containerStack[count($containerStack) - 1] : '';
                 if ($tok[0] === 'Horiz' || $tok[0] === 'Clearfloat'
@@ -406,94 +373,81 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     // REFCORR265 (#724): check whether a run starts with a balanced scored
     // [[span_]] pair immediately followed by List:explicit_list_start.
-    protected function runIsScoredSpanBeforeExplicitList(array $segments) {
+    /**
+     * Locate the outer close of a balanced scored Span pair that opens at
+     * segment 0, or null when the run is not exactly such a pair up to its
+     * close. This single scan backs both scored-span run checks below; they
+     * differ only in what must follow the outer close. $rejectWsTextAtDepth0
+     * preserves the standalone check's refusal of any depth-0 text segment
+     * (the before-list check tolerates whitespace there).
+     *
+     * @return array|null array(segment index, end token) of the outer close
+     */
+    protected function scoredSpanOuterClose(array $segments, $rejectWsTextAtDepth0) {
         $depth = 0;
-        foreach ($segments as $i => $seg) {
+        foreach ($segments as $idx => $seg) {
             if (isset($seg['token'])) {
                 $tok = isset($this->wiki->tokens[$seg['token']])
                     ? $this->wiki->tokens[$seg['token']] : null;
                 if ($tok !== null && $tok[0] === 'Span' && isset($tok[1]['type'])) {
                     if ($tok[1]['type'] === 'start') {
-                        if ($i === 0) {
+                        if ($idx === 0) {
                             if (empty($tok[1]['scored'])) {
-                                return false;
+                                return null;
                             }
                             $depth = 1;
                         } elseif ($depth > 0) {
                             $depth++;
                         } else {
-                            return false;
+                            return null;
                         }
                     } elseif ($tok[1]['type'] === 'end') {
                         if ($depth <= 0) {
-                            return false;
+                            return null;
                         }
                         $depth--;
                         if ($depth === 0) {
-                            $next = isset($segments[$i + 1]) ? $segments[$i + 1] : null;
-                            if ($next !== null && isset($next['token'])
-                                && isset($this->wiki->tokens[$next['token']])
-                                && $this->wiki->tokens[$next['token']][0] === 'List'
-                                && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$next['token']]) === 'explicit_list_start') {
-                                return true;
-                            }
-                            return false;
+                            return array($idx, $tok);
                         }
+                    } elseif ($depth === 0) {
+                        return null;
                     }
                 } elseif ($depth === 0) {
-                    return false;
+                    return null;
                 }
-            } elseif ($depth === 0 && trim($seg['text']) !== '') {
-                return false;
+                continue;
+            }
+            if ($depth === 0 && ($rejectWsTextAtDepth0 || trim($seg['text']) !== '')) {
+                return null;
             }
         }
-        return false;
+        return null;
     }
 
+    // REFCORR142 (#255): whether a run consists solely of a single balanced
+    // early-tokenized scored Span pair.
     protected function runIsStandaloneScoredSpan($rtrimmedRun, $delim) {
         $len = strlen($rtrimmedRun);
         if ($len === 0 || $rtrimmedRun[0] !== $delim || $rtrimmedRun[$len - 1] !== $delim) {
             return false;
         }
         $segs = $this->splitRunSegments($rtrimmedRun, $delim);
-        $lastIdx = count($segs) - 1;
-        $depth = 0;
-        foreach ($segs as $i => $seg) {
-            if (isset($seg['token'])) {
-                $tok = isset($this->wiki->tokens[$seg['token']])
-                    ? $this->wiki->tokens[$seg['token']] : null;
-                if ($tok !== null && $tok[0] === 'Span' && isset($tok[1]['type'])) {
-                    $t = $tok[1]['type'];
-                    if ($t === 'start') {
-                        if ($i === 0) {
-                            if (empty($tok[1]['scored'])) {
-                                return false;
-                            }
-                            $depth = 1;
-                        } else {
-                            if ($depth === 0) {
-                                return false;
-                            }
-                            $depth++;
-                        }
-                        continue;
-                    } elseif ($t === 'end') {
-                        $depth--;
-                        if ($depth < 0) {
-                            return false;
-                        }
-                        if ($depth === 0) {
-                            return ($i === $lastIdx && !empty($tok[1]['scored']));
-                        }
-                        continue;
-                    }
-                }
-            }
-            if ($depth === 0) {
-                return false;
-            }
+        $close = $this->scoredSpanOuterClose($segs, true);
+        return $close !== null && $close[0] === count($segs) - 1 && !empty($close[1][1]['scored']);
+    }
+
+    // REFCORR265 (#724): check whether a run starts with a balanced scored
+    // [[span_]] pair immediately followed by List:explicit_list_start.
+    protected function runIsScoredSpanBeforeExplicitList(array $segments) {
+        $close = $this->scoredSpanOuterClose($segments, false);
+        if ($close === null) {
+            return false;
         }
-        return false;
+        $next = isset($segments[$close[0] + 1]) ? $segments[$close[0] + 1] : null;
+        return $next !== null && isset($next['token'])
+            && isset($this->wiki->tokens[$next['token']])
+            && $this->wiki->tokens[$next['token']][0] === 'List'
+            && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$next['token']]) === 'explicit_list_start';
     }
 
     /**
@@ -1119,6 +1073,19 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return !$seenItemEnd;
     }
 
+    /**
+     * Wrap a trimmed paragraph run in start/end tokens. Every wrapping
+     * site in process() emits the identical token pair and "\n\n" trailer;
+     * $extraOpts carries the rare site-specific flag (divalign shell).
+     */
+    protected function wrapParagraphRun($trimmedRun, array $extraOpts = array()) {
+        $opts = array_merge(array('type' => 'start'), $extraOpts);
+        $start = $this->wiki->addToken($this->rule, $opts);
+        $opts['type'] = 'end';
+        $end = $this->wiki->addToken($this->rule, $opts);
+        return $start . $trimmedRun . $end . "\n\n";
+    }
+
     function process($matches) {
         $run = $matches[0];
         $delim = $this->wiki->delim;
@@ -1130,11 +1097,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             if ($trimmed == '') {
                 return '';
             }
-            $start = $this->wiki->addToken($this->rule, array(
-                'type' => 'start'));
-            $end = $this->wiki->addToken($this->rule, array(
-                'type' => 'end'));
-            return $start . $trimmed . $end . "\n\n";
+            return $this->wrapParagraphRun($trimmed);
         }
 
         if ($this->skipMap === null) {
@@ -1373,15 +1336,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // does the match start with a delimiter?
         if ($run[0] !== $delim) {
             // no.
-             
-
-            $start = $this->wiki->addToken($this->rule, array(
-                'type' => 'start'));
-            
-            $end = $this->wiki->addToken($this->rule, array(
-                'type' => 'end'));
-            
-            return $start . $trimmedRun . $end . "\n\n";
+            return $this->wrapParagraphRun($trimmedRun);
         }
         
         // the line starts with a delimiter.  read in the delimited
@@ -1389,11 +1344,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // skip it.
         $key = isset($segments[0]['token']) ? $segments[0]['token'] : null;
         if ($key === null) {
-            $start = $this->wiki->addToken($this->rule, array(
-                'type' => 'start'));
-            $end = $this->wiki->addToken($this->rule, array(
-                'type' => 'end'));
-            return $start . $trimmedRun . $end . "\n\n";
+            return $this->wrapParagraphRun($trimmedRun);
         }
         
         if ($this->wiki->tokens[$key][0] === 'Span'
@@ -1416,11 +1367,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if (isset($this->skipMap[$token_type])) {
             if ($token_type === 'divalign') {
                 if ($trimmedRun === $delim . $key . $delim) {
-                    $start = $this->wiki->addToken($this->rule, array(
-                        'type' => 'start', 'divalign_shell' => true));
-                    $end = $this->wiki->addToken($this->rule, array(
-                        'type' => 'end', 'divalign_shell' => true));
-                    return $start . $trimmedRun . $end . "\n\n";
+                    return $this->wrapParagraphRun($trimmedRun, array('divalign_shell' => true));
                 }
                 // REFCORR91 (#2343) / REFCORR180 (#400): when a Divalign end
                 // token shares a run with a closing Span token (e.g.
@@ -1432,25 +1379,14 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if (isset($this->wiki->tokens[$key][1]['type'])
                     && $this->wiki->tokens[$key][1]['type'] === 'end'
                     && ($hasSpanEnd || !empty($this->wiki->tokens[$key][1]['crossed_blockquote']))) {
-                    $start = $this->wiki->addToken($this->rule, array(
-                        'type' => 'start'));
-                    $end = $this->wiki->addToken($this->rule, array(
-                        'type' => 'end'));
-                    return $start . $trimmedRun . $end . "\n\n";
+                    return $this->wrapParagraphRun($trimmedRun);
                 }
             }
             // this type of token should not have paragraphs applied to it.
             // return the entire matched text.
             return $run;
         } else {
-            
-            $start = $this->wiki->addToken($this->rule, array(
-                'type' => 'start'));
-            
-            $end = $this->wiki->addToken($this->rule, array(
-                'type' => 'end'));
-            
-            return $start . $trimmedRun . $end . "\n\n";
+            return $this->wrapParagraphRun($trimmedRun);
         }
     }
 }
