@@ -122,7 +122,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         'in_divalign' => ($this->openTokenDepth($out, 'Divalign') > 0),
                         'in_scored_div' => $this->inScoredDiv($out),
                         'in_table_cell' => $this->isInsideOpenTableCell($out, substr($source, $pos)),
-                        'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0 || $this->isInsideOpenTableCell($out, substr($source, $pos))),
+                        'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0 || $this->openTabviewDepth($out) > 0 || $this->isInsideOpenTableCell($out, substr($source, $pos))),
                         'in_footnote' => ($this->openTokenDepth($out, 'Footnoteitem') > 0),
                         'pipe_lead' => ($scored && preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?[ \t]*\n(?:[ \t]*\n)*[ \t]*$/', $out) === 1),
                     );
@@ -176,6 +176,15 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     if ($this->countLiClosersInScope($matches, $mIdx + 1, $depth) < 1
                         || (!$top['is_upper'] && $openLiCount > 0 && $this->countLiClosersInScope($matches, $mIdx + 1, $firstOpenLiDepth, $depth - $firstOpenLiDepth) <= $openLiCount)) {
+                        // REFCORR272 (#757): when a nested list has an unclosed inner [[li]]
+                        // while an outer [[li]] is open and enough [[/li]] closers remain in
+                        // the outer list scope, increment the outer [[li]]'s li_depth so the
+                        // next outer [[/li]] stays literal instead of prematurely closing <li>.
+                        if ($depth >= 2 && !empty($stack[$depth - 2]['in_li'])
+                            && $this->countLiClosersInScope($matches, $mIdx + 1, $depth - 1, 1) >= $stack[$depth - 2]['li_depth'] + 1) {
+                            $stack[$depth - 2]['li_depth']++;
+                            $stack[$depth - 2]['li_has_nested_li'] = true;
+                        }
                         if (!empty($top['scored']) && empty($top['in_li'])) {
                             $chunk = $this->neutralizeScoredLoosePipes($chunk);
                         }
@@ -511,12 +520,13 @@ class Text_Wiki_Internal_ExplicitListParser
                         $endOpts['no_li_root'] = true;
                     } elseif (!empty($opener['loose_tail_blank_line'])
                         && (($isRoot && (preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1
-                                || (!empty($opener['scored']) && empty($opener['in_table_cell'])
+                                || ((!empty($opener['scored']) || (!empty($opener['in_span']) && $this->inScoredSpan(substr($out, 0, $opener['start_out'])))) && empty($opener['in_table_cell'])
                                     && (!empty($opener['in_div']) || !empty($opener['in_container']) || !empty($opener['in_span']))
                                     && preg_match('/^[ \t]*\n*' . $d . '(\d+)' . $d . '/', substr($source, $pos), $ltCloseM) === 1
                                     && ($this->isTok($ltCloseM[1], 'Div', 'end')
                                         || $this->isTok($ltCloseM[1], 'Note', 'end')
                                         || $this->isTok($ltCloseM[1], 'Collapsible', 'end')
+                                        || $this->isTok($ltCloseM[1], 'Tabview', 'tabEnd')
                                         || $this->isTok($ltCloseM[1], 'Span', 'end')))))
                             || (!$isRoot && !empty($opener['scored'])))) {
                         // REFCORR168 (#349) + REFCORR177 (#385) + REFCORR261 (#714) + REFCORR264 (#722) + REFCORR267 (#731, #732):
@@ -607,13 +617,14 @@ class Text_Wiki_Internal_ExplicitListParser
                         // REFCORR264 (#722): scored [[ol_]]/[[ul_]] with loose_tail_blank_line
                         // inside [[div]] or [[note]] wraps every middle blank-line segment in
                         // <p>...</p> and leaves the final trailing loose segment bare.
-                        if (!empty($opener['loose_tail_blank_line']) && !empty($opener['scored'])
+                        if (!empty($opener['loose_tail_blank_line']) && (!empty($opener['scored']) || (!empty($opener['in_span']) && $this->inScoredSpan(substr($out, 0, $opener['start_out']))))
                             && empty($opener['in_table_cell'])
                             && (!empty($opener['in_div']) || !empty($opener['in_container']) || !empty($opener['in_span']))
                             && preg_match('/^[ \t]*\n*' . $d . '(\d+)' . $d . '/', substr($source, $pos), $ltCloseM2) === 1
                             && ($this->isTok($ltCloseM2[1], 'Div', 'end')
                                 || $this->isTok($ltCloseM2[1], 'Note', 'end')
                                 || $this->isTok($ltCloseM2[1], 'Collapsible', 'end')
+                                || $this->isTok($ltCloseM2[1], 'Tabview', 'tabEnd')
                                 || $this->isTok($ltCloseM2[1], 'Span', 'end'))) {
                             $rootSpan = substr($out, $opener['start_out']);
                             $rootSegs = preg_split('/(?:\n[ \t]*){2,}/', $rootSpan);
@@ -627,6 +638,24 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $rebuiltRoot .= $rootSegs[count($rootSegs) - 1];
                                 $out = substr($out, 0, $opener['start_out']) . $rebuiltRoot;
                             }
+                        }
+                        // REFCORR272 (#756): unscored [[ul]]/[[ol]] with loose_tail_blank_line
+                        // inside unscored [[span]] wraps the leading <Span:start>\n in <p><span><br /></span></p>
+                        // and consumes the single trailing newline before <Span:end>.
+                        if (!empty($opener['unscored_span_loose_tail']) && empty($opener['scored'])
+                            && preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', substr($source, $pos), $usSpanClose) === 1
+                            && $this->isTok($usSpanClose[2], 'Span', 'end')) {
+                            $preLead = substr($out, 0, $opener['start_out']);
+                            if (preg_match('/(' . $d . '(\d+)' . $d . ')\n\z/', $preLead, $usSpanOpen) === 1
+                                && $this->isTok($usSpanOpen[2], 'Span', 'start')) {
+                                $leadTok = $usSpanOpen[1]
+                                    . $this->wiki->addToken('Newline', array())
+                                    . "\n\n";
+                                $out = substr($preLead, 0, strlen($preLead) - strlen($usSpanOpen[0]))
+                                    . $leadTok
+                                    . substr($out, $opener['start_out']);
+                            }
+                            $pos++;
                         }
                         // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
                         // prose in <p> when [[/ul]]/[[/ol]] closes at the same blockquote depth
@@ -825,18 +854,23 @@ class Text_Wiki_Internal_ExplicitListParser
                     $wrapLastStrict = !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || $liInSpan || (empty($stack[$liFrameIdx]['is_upper']) && $this->hasTrailingBlankLineAfterLiClose($source, $pos, $liScored));
                     $wrapLast = $wrapLastStrict || !empty($stack[$liFrameIdx]['li_leading_nl']);
                     $hasLooseTailBlank = $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
-                    // REFCORR269 (#742): generalize unscored loose-tail suppression beyond [[div]]
-                    // to block containers ([[note]], [[collapsible]], [[table]][[cell]]) and Divalign ([[=]]/[[<]]/[[>]]/[[==]]).
-                    $unscoredDivLooseTail = (!$liScored && (!empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_divalign']) || !empty($stack[$liFrameIdx]['in_container'])) && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
+                    // REFCORR269 (#742) + REFCORR272 (#756, #758): generalize unscored loose-tail
+                    // suppression to block containers, Divalign, top-level li_leading_nl, and Span.
+                    $unscoredDivLooseTail = (!$liScored && (!empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_divalign']) || !empty($stack[$liFrameIdx]['in_container']) || !$wrapLastStrict) && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
                     if ($unscoredDivLooseTail) {
                         $wrapLast = false;
                     }
-                    $scoredSpanLooseTail = ($liScored && $liOpenScoredSpan && !$liOpenSize && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
+                    $unscoredSpanLooseTail = (!$liScored && $liOpenSpan && !$liOpenSize && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
+                    if ($unscoredSpanLooseTail && !$liOpenScoredSpan) {
+                        $stack[$liFrameIdx]['unscored_span_loose_tail'] = true;
+                    }
+                    $scoredSpanLooseTail = (($liScored || $unscoredSpanLooseTail) && $liOpenScoredSpan && !$liOpenSize && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
                     $preserveLastBlank = ((!$wrapLast && !$liScored && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank)
-                        || $scoredSpanLooseTail);
-                    // REFCORR259 (#707) + REFCORR267 (#732): also record loose_tail_blank_line for
-                    // scored [[ul_]]/[[ol_]] (including inside scored [[span_]]) so the root list
-                    // close keeps the trailing loose segment bare.
+                        || $scoredSpanLooseTail
+                        || $unscoredSpanLooseTail);
+                    // REFCORR259 (#707) + REFCORR267 (#732) + REFCORR272 (#756): also record
+                    // loose_tail_blank_line for scored [[ul_]]/[[ol_]] and unscored lists inside
+                    // scored [[span_]] so the root list close keeps the trailing loose segment bare.
                     if (((!$wrapLastStrict || $liScored) && !$liInSpan || $scoredSpanLooseTail) && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank) {
                         $stack[$liFrameIdx]['loose_tail_blank_line'] = true;
                     }
@@ -1197,7 +1231,8 @@ class Text_Wiki_Internal_ExplicitListParser
         // Tableadv rejects the table so the [[cell]] tags stay literal.
         if (preg_match('/\[\[\/row\]\](.*?)\[\[\/table\]\]/si', $after, $tm)) {
             $afterRow = $tm[1];
-            if (trim($afterRow) !== '' && stripos($afterRow, '[[row') === false) {
+            if (trim($afterRow) !== '' && stripos($afterRow, '[[row') === false
+                && preg_match('/\[\[\/row\]\].*?\[\[\/table\]\](?:\s*\[\[\/(?:h)?cell\]\]\s*\[\[\/row\]\]\s*\[\[\/table\]\]){2}/si', $after) !== 1) {
                 return false;
             }
         } else {
@@ -1378,7 +1413,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
             }
             if ($insideSpan) {
-                if ($insideSpanOnly && $scored && $idx === $lastIdx) {
+                if (($insideSpanOnly && $scored || $preserveLastBlank) && $idx === $lastIdx) {
                     // REFCORR256 (#693) + REFCORR267 (#732): when a prior segment already emitted
                     // <p>...</p> ($idx > 0), do not inject <br /><br /> inside the trailing scored
                     // [[span_]]. When $preserveLastBlank is true (loose_tail_blank_line), emit blank line
@@ -2067,6 +2102,19 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         if (!preg_match('/^\n*' . $d . '(\d+)' . $d . '/', $rest, $bqm)) { return false; }
         return $this->isTok($bqm[1], 'Blockquote', 'end');
+    }
+    protected function openTabviewDepth($prefix)
+    {
+        if ($prefix === '' || strpos($prefix, $this->wiki->delim) === false) { return 0; }
+        $depth = 0;
+        foreach (Text_Wiki_Internal_TokenStream::findAllIds($prefix, $this->wiki->delim) as $tid) {
+            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+            if ($tok !== null && $tok[0] === 'Tabview') {
+                $ty = Text_Wiki_Internal_TokenTraits::tokenType($tok);
+                $depth = ($ty === 'tabStart') ? $depth + 1 : (($ty === 'tabEnd' && $depth > 0) ? $depth - 1 : $depth);
+            }
+        }
+        return $depth;
     }
     protected function openTokenDepth($prefix, $ruleName)
     {

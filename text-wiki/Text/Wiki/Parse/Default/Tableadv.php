@@ -394,7 +394,27 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                         if ($afterPh !== '') {
                             $nestedTableMap[$nm[1]] = substr($nestedTableMap[$nm[1]], 0, -strlen($tm[1]));
                             $prefixBeforePh = substr($trimmedContent, 0, strlen($trimmedContent) - strlen($nm[0]));
-                            $trimmedContent = $prefixBeforePh . $nm[1] . $afterPh . "\n" . $tm[1];
+                            // REFCORR272 (#753): do not insert "\n" before [[/cell]][[/row]] when
+                            // $afterPh ends with a scored Span end token or a sibling nested Tableadv
+                            // placeholder/end token, avoiding a spurious <br />.
+                            $tailNl = "\n";
+                            $d = preg_quote($this->wiki->delim, '/');
+                            if (preg_match('/__TW_TADV_NESTED_\d+X*__\z/', $afterPh) === 1) {
+                                $tailNl = '';
+                            } elseif (preg_match('/' . $d . '(\d+)' . $d . '\z/', $afterPh, $em) === 1) {
+                                $etid = (int) $em[1];
+                                if (isset($this->wiki->tokens[$etid])) {
+                                    $erule = $this->wiki->tokens[$etid][0];
+                                    $eopts = isset($this->wiki->tokens[$etid][1]) ? $this->wiki->tokens[$etid][1] : array();
+                                    $etype = isset($eopts['type']) ? $eopts['type'] : '';
+                                    if ($erule === $this->rule && $etype === 'end') {
+                                        $tailNl = '';
+                                    } elseif ($erule === 'Span' && $etype === 'end' && !empty($eopts['scored'])) {
+                                        $tailNl = '';
+                                    }
+                                }
+                            }
+                            $trimmedContent = $prefixBeforePh . $nm[1] . $afterPh . $tailNl . $tm[1];
                         }
                         $trailSep = '';
                     }
@@ -583,6 +603,17 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                         $nlCount = strspn($body, "\n", $spanEnd);
                         if ($nlCount > 0 && preg_match('~^\[\[/(?:h)?cell\]\]~i', substr($body, $spanEnd + $nlCount)) === 1) {
                             $body = substr($body, 0, $spanEnd) . substr($body, $spanEnd + $nlCount);
+                        }
+                        // REFCORR272 (#754): when the nested table's [[/cell]][[/row]] tail is
+                        // immediately followed by a sibling [[/cell]][[cell/hcell]]...[[/cell]][[/row]]
+                        // in the same outer row, keep that sibling cell markup literal inside
+                        // cell 1 and close the outer row/cell with one [[/cell]][[/row]].
+                        if (preg_match('~^(\[\[/(?:h)?cell\]\]\s*\[\[(?:h)?cell(?:\s[^\]]*)?\]\](?:(?!\[\[/row\]\]).)*\[\[/(?:h)?cell\]\]\[\[/row\]\])~si', substr($body, $spanEnd), $sibM) === 1) {
+                            $body = substr($body, 0, $spanEnd - strlen($tailM[0]))
+                                . $sibM[1]
+                                . $tailM[0]
+                                . substr($body, $spanEnd + strlen($sibM[1]));
+                            $spanEnd = ($spanEnd - strlen($tailM[0])) + strlen($sibM[1]);
                         }
                         if ($spanStart >= 2 && substr($body, $spanStart - 2, 2) === "\n\n") {
                             $spanStart--;
