@@ -80,9 +80,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
     *
     * Scans for [[# ...]] named anchors on a single line.
     * Valid names (^[-_A-Za-z0-9.%]+$) emit a named Anchor token (<a name="..."></a>).
-    * Non-empty invalid names emit the javascript:; pseudo-link form with
-    * leading/trailing spaces hoisted outside the inner <a> tag, unless closed
-    * by a residual ']]]' outside a triple-bracket wrapper.
+    * Invalid names are left literal so downstream rules (Anchor [[a]], Div, Span,
+    * Size, Deflist, and Url's [# ...] -> javascript:; handling) run in pass order.
     *
     */
     function parseNamedAnchors()
@@ -130,43 +129,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 continue;
             }
 
-            // REFCORR93 (#2398): on live Wikidot, invalid-name [[# ...]] is not
-            // claimed by Anchor before Deflist; on a definition-list line (`: ...`),
-            // keep an interior ` : ` separator visible so Deflist splits <dt>/<dd>.
-            $srcLen = strlen($source);
-            $lineBreak = ($fullStart > 0) ? strrpos($source, "\n", $fullStart - $srcLen - 1) : false;
-            $lineStart = ($lineBreak === false) ? 0 : $lineBreak + 1;
-            if (substr($source, $lineStart, 2) === ': ' && strpos($name, ' : ') !== false) {
-                $out .= $m[0][0];
-                $cursor = $fullStart + $fullLen;
-                continue;
-            }
-
-            // REFCORR249 (#665): live Wikidot renders invalid-name [[# ...]]] as
-            // the invalid_named pseudo-link followed by the residual `]`.
-
-            // Split leading/trailing horizontal spaces around the invalid name.
-            $leadWs = '';
-            $trailWs = '';
-            $trimmed = $name;
-            if (preg_match('/^([ \t]+)(.*)$/s', $trimmed, $lm)) {
-                $leadWs = $lm[1];
-                $trimmed = $lm[2];
-            }
-            if (preg_match('/^(.*?)([ \t]+)$/s', $trimmed, $tm)) {
-                $trimmed = $tm[1];
-                // REFCORR95 (#2519): live collapses hoisted trailing space runs
-                // on invalid named anchors (`[[#  spaced  ]]`) to a single space.
-                $trailWs = ' ';
-            }
-
-            $tok = $this->wiki->addToken($this->rule, array(
-                'type' => 'invalid_named',
-                'lead' => $leadWs,
-                'text' => $trimmed,
-                'trail' => $trailWs
-            ));
-            $out .= $tok . ($residualCloser ? ']' : '');
+            // REFCORR281 (#792): leave invalid-name [[# ...]] literal at pass 32
+            // so downstream rules (Span at pass 41, Url at pass 63, Deflist, etc.)
+            // see the raw bracket text in live Wikidot's natural pass order.
+            $out .= $m[0][0];
             $cursor = $fullStart + $fullLen;
         }
 

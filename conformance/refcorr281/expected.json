@@ -1,0 +1,16 @@
+{
+  "rc281-01": "<p>[[# <span>x</span>]]</p>",
+  "rc281-02": "<p><a href=\"/foo\">| [[# a b</a>]</p>",
+  "rc281-03": "<p>[<a href=\"/span]]\">| [[# a b</a>]</p>",
+  "rc281-04": "<p><a href=\"https://example.com\">| [[# a b</a>]</p>",
+  "rc281-05": "<p>[[# <a href=\"/x\">link</a>]]</p>",
+  "rc281-06": "<p>[[# <span style=\"font-size:120%;\">big</span>]]</p>",
+  "rc281-07": "<p>[<a href=\"javascript:;\">##red|hi##</a>]</p>",
+  "rc281-08": "<p>[<a href=\"javascript:;\">**bold**</a>] | [[# <span style=\"white-space: pre-wrap;\">raw</span>]] | [ <a href=\"javascript:;\">a</a>]</p>",
+  "rc281-09": "<p><a name=\"valid-anchor_1.0%20\"></a></p>",
+  "rc281-10": "<p>[/foo | <a name=\"valid-anchor\"></a></p>",
+  "rc281-11": "<p>[ <a href=\"javascript:;\">spaced</a> ] | [<a href=\"javascript:;\">a b</a>]]</p>",
+  "rc281-12": "<dl>\n<dt>[[# a</dt>\n<dd>b]]</dd>\n</dl>",
+  "rc281-13": "<p><strong>a​b</strong> <em>c­d</em><br />\n​&#8212;&#8212;<br />\n[[span​]]x[<a href=\"/span]]\">| [[# a​b</a>]</p>",
+  "rc281-14": "<p>[<a href=\"javascript:;\">[[div</a>]inner[[/div]]]]</p>"
+}
