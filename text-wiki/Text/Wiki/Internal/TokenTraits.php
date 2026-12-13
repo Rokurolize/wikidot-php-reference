@@ -269,6 +269,25 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
+     * Whether a token represents a standalone empty inline HTML element
+     * (e.g. `[[span]][[/span]]`, `[[size 120%]][[/size]]`) rather than a
+     * paired whitespace-only wrapper (`ws_pair`).
+     *
+     * @param mixed $tok
+     * @return bool
+     */
+    public static function isStandaloneEmptyInlineElement($tok)
+    {
+        if (!is_array($tok) || !isset($tok[0])) {
+            return false;
+        }
+        $opts = self::tokenOpts($tok);
+        return ($tok[0] === 'Span' || $tok[0] === 'Size' || $tok[0] === 'Anchor')
+            && isset($opts['type']) && $opts['type'] === 'empty'
+            && empty($opts['ws_pair']);
+    }
+
+    /**
      * Whether a rule participates in Tighten's edge-space hoisting/ejection.
      *
      * @param string $rule

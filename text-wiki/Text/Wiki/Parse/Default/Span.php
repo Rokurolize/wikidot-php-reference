@@ -118,17 +118,13 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // carry an `id` attribute (`<span id="u-..."></span>`), so do not elide
         // horizontal-whitespace-only spans with `id` into an emptyAtom.
         if (preg_match('/\A[ \t]+\z/', $matches[2]) === 1 && !empty($args) && !isset($args['id'])) {
-            return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
-                $this->wiki, $this->rule, $leadSpace
-            );
+            return $this->emitEmptyAtom($leadSpace);
         }
         if (trim($content) === '' && $content !== "\n" && empty($args)) {
             if (preg_match('/\A\n{2,}\z/', $content) === 1) {
                 return $content;
             }
-            return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
-                $this->wiki, $this->rule, $leadSpace, $trailSpace
-            );
+            return $this->emitEmptyAtom($leadSpace, $trailSpace);
         }
         $options = array('args' => $args, 'type' => 'start');
         if ($leadSpace !== '') {
@@ -386,6 +382,21 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $inner
         ), true, $trailCollapsed, $leadCollapsed);
         return $lead . $span . $trail;
+    }
+
+    private function emitEmptyAtom($leadSpace = '', $trailSpace = '') {
+        $atom = Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
+            $this->wiki, $this->rule, $leadSpace, $trailSpace
+        );
+        if ($leadSpace !== '' || $trailSpace !== '') {
+            $d = preg_quote($this->wiki->delim, '/');
+            if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $atom, $m)) {
+                foreach ($m[1] as $tid) {
+                    $this->wiki->tokens[(int)$tid][1]['ws_pair'] = true;
+                }
+            }
+        }
+        return $atom;
     }
 
 }
