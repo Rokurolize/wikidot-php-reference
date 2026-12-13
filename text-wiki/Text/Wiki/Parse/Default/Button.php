@@ -32,13 +32,16 @@ class Text_Wiki_Parse_Button extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        $type = str_replace("_", "-", $matches[1]);
+        $rawType = $matches[1];
+        $type = str_replace("_", "-", $rawType);
         $attrString = trim($matches[2] ?? '');
         $options = array();
-        // REFCORR124 (#189) / REFCORR139 (#249): `[[button set-tags +a -b text="..."]]`
-        // carries positional +/- tag modifiers before standard key="value" attributes,
-        // rejecting HTML/JS metacharacters (<, >, &, ') in tag tokens.
-        if (strtolower($type) === 'set-tags' && $attrString !== '') {
+        // REFCORR124 (#189) / REFCORR139 (#249) / REFCORR296 (#857):
+        // `[[button set-tags +a -b text="..."]]` carries positional +/- tag
+        // modifiers before standard key="value" attributes, rejecting HTML/JS
+        // metacharacters (<, >, &, ') in tag tokens. Live only applies this
+        // branch to the hyphenated `set-tags` spelling, not `set_tags`.
+        if (strtolower($rawType) === 'set-tags' && $attrString !== '') {
             if (preg_match('/^((?:[+-][^\s="\'&<>]+(?:\s+|$))+)(.*)$/s', $attrString, $tagMatch)) {
                 $options['set_tags'] = trim($tagMatch[1]);
                 $attrString = trim($tagMatch[2]);

@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "round": "REFCORR296",
+    "issues": [
+      "#855",
+      "#856",
+      "#857"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea readback",
+    "saved_source_matches": true,
+    "case_count": 14
+  },
+  "cases": {
+    "rc296-01-855-span-in-foster-gap": {
+      "id": "rc296-01-855-span-in-foster-gap",
+      "issue": "Rokurolize/wikidot-php-reference#855",
+      "slug": "w173-rc296-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-01",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nTop\n[[row]][[cell]]Mid[[/cell]][[/row]]\n[[span style=\"color:red\"]]red[[/span]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "312ea9c993703f61696e8a98bd4eef621106c5a06d51356467395cabae3bb237",
+      "live_html": "<span style=\"color:red\">red</span><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>Top<br />\n[[row]][[cell]]Mid</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-02-855-ital-span-expr-in-foster-gap": {
+      "id": "rc296-02-855-ital-span-expr-in-foster-gap",
+      "issue": "Rokurolize/wikidot-php-reference#855",
+      "slug": "w173-rc296-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-02",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nTop\n[[row]][[cell]]Mid[[/cell]][[/row]]\n//ital// [[span style=\"color:red\"]]red[[/span]] [[#expr 2+3]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "f867dedef138000f40097a2ff102abdce39d8ba368c5535d7683c06d9dddef8d",
+      "live_html": "<em>ital</em><span style=\"color:red\">red</span>5<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>Top<br />\n[[row]][[cell]]Mid</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-03-855-size-and-button-in-foster-gap": {
+      "id": "rc296-03-855-size-and-button-in-foster-gap",
+      "issue": "Rokurolize/wikidot-php-reference#855",
+      "slug": "w173-rc296-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-03",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nTopS\n[[row]][[cell]]MidS[[/cell]][[/row]]\n[[size 80%]]small[[/size]] [[button print text=\"P\"]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2715cda26b8e6ebc40bbfd5b505d1482ceede48e4f3fa12bcf93a48d8f44b37b",
+      "live_html": "<span style=\"font-size:80%;\">small</span><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.printClick(event)\">P</a><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>TopS<br />\n[[row]][[cell]]MidS</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-04-855-span-in-nested-table-foster-gap": {
+      "id": "rc296-04-855-span-in-nested-table-foster-gap",
+      "issue": "Rokurolize/wikidot-php-reference#855",
+      "slug": "w173-rc296-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-04",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]\nInTop\n[[row]][[cell]]InMid[[/cell]][[/row]]\n[[span class=\"hi\"]]InSpan[[/span]]\n[[/cell]]\n[[/row]]\n[[/table]]\nOutTail\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "94d159fc967858249d79c63c628f6f2bdaee72c6964f24aa86f1b8b104b0a669",
+      "live_html": "<table>\n<tr>\n<td><span class=\"hi\">InSpan</span>\n<table>\n<tr>\n<td>InTop<br />\n[[row]][[cell]]InMid</td>\n</tr>\n</table>\nOutTail<br />\n[[/cell]]<br />\n[[/row]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-05-855-div-in-foster-gap": {
+      "id": "rc296-05-855-div-in-foster-gap",
+      "issue": "Rokurolize/wikidot-php-reference#855",
+      "slug": "w173-rc296-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-05",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nTopD\n[[row]][[cell]]MidD[[/cell]][[/row]]\n[[div class=\"d\"]]blk[[/div]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "9cd47e751ceb68515af3890950d39f64278212a60c3625d2063b53ad505db5f5",
+      "live_html": "[[div class=&quot;d&quot;]]blk[[/div]]<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>TopD<br />\n[[row]][[cell]]MidD</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-06-856-stray-closers-midtext-blank": {
+      "id": "rc296-06-856-stray-closers-midtext-blank",
+      "issue": "Rokurolize/wikidot-php-reference#856",
+      "slug": "w173-rc296-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-06",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\nMidBetween\n\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterMid\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "23fad129022114d873a8c9e10c8e54ed3e300a30270b45782fe956698adf6dfd",
+      "live_html": "<table>\n<tr>\n<td>MidBetween[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterMid<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-07-856-stray-closers-midtext-single-nl": {
+      "id": "rc296-07-856-stray-closers-midtext-single-nl",
+      "issue": "Rokurolize/wikidot-php-reference#856",
+      "slug": "w173-rc296-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-07",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\nMidLine\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterLine\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "bfcb3ce7803f568818fe2c92d11838d2b17838cc36eda9b2ab95948ed8e935e0",
+      "live_html": "<table>\n<tr>\n<td>MidLine<br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterLine<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-08-856-stray-hcell-closers-midtext-blank": {
+      "id": "rc296-08-856-stray-hcell-closers-midtext-blank",
+      "issue": "Rokurolize/wikidot-php-reference#856",
+      "slug": "w173-rc296-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-08",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n[[table]]\n[[row]]\n[[hcell]]InnerH[[/hcell]]\n[[/hcell]]\nMidH\n\n[[/hcell]]\n[[/row]]\n[[/table]]\nAfterH\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "9365495cf243817755d87dd48c248dd5279225560149e1f25e593f50badeebce",
+      "live_html": "<table>\n<tr>\n<th>MidH[[/hcell]]\n<table>\n<tr>\n<th>InnerH</th>\n</tr>\n</table>\nAfterH<br />\n[[/hcell]]</th>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-09-856-stray-closers-no-midtext-control": {
+      "id": "rc296-09-856-stray-closers-no-midtext-control",
+      "issue": "Rokurolize/wikidot-php-reference#856",
+      "slug": "w173-rc296-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-09",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterCtrl\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "6e2b521549c8e9ea5f0c34d44eddf4f8ca18f8cc2a92b267d4abf90ed06ace91",
+      "live_html": "<table>\n<tr>\n<td><br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterCtrl<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc296-10-857-set-tags-underscore-with-mod": {
+      "id": "rc296-10-857-set-tags-underscore-with-mod",
+      "issue": "Rokurolize/wikidot-php-reference#857",
+      "slug": "w173-rc296-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-10",
+      "source": "[[button set_tags +tag1 text=\"TagIt\"]]",
+      "source_sha256": "6ef6030429bf74181d64b90d29df95d13f10c262c46502854b7b563231b37641",
+      "live_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "saved_source_matches": true
+    },
+    "rc296-11-857-set-tags-underscore-multi-mod": {
+      "id": "rc296-11-857-set-tags-underscore-multi-mod",
+      "issue": "Rokurolize/wikidot-php-reference#857",
+      "slug": "w173-rc296-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-11",
+      "source": "[[button set_tags +a -b text=\"Multi\"]]",
+      "source_sha256": "88fb5e570fda4ab5e9cde06fc0db525e1b1396cee30086791e62d4e638034638",
+      "live_html": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "saved_source_matches": true
+    },
+    "rc296-12-857-set-tags-underscore-no-mod": {
+      "id": "rc296-12-857-set-tags-underscore-no-mod",
+      "issue": "Rokurolize/wikidot-php-reference#857",
+      "slug": "w173-rc296-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-12",
+      "source": "[[button set_tags text=\"PlainTag\"]]",
+      "source_sha256": "84f1e5ed0c243a3deb7f32f0faee1f5fa96988a63f4800ce1559e12799192e95",
+      "live_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '')\">PlainTag</a></p>",
+      "saved_source_matches": true
+    },
+    "rc296-13-857-set-tags-hyphen-control": {
+      "id": "rc296-13-857-set-tags-hyphen-control",
+      "issue": "Rokurolize/wikidot-php-reference#857",
+      "slug": "w173-rc296-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-13",
+      "source": "[[button set-tags +alpha -beta text=\"Ok\"]]",
+      "source_sha256": "0af049c6a43be1dfa4836a1560ef855310a5f7de5170719393a09641c1b8aaa0",
+      "live_html": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+alpha -beta')\">Ok</a></p>",
+      "saved_source_matches": true
+    },
+    "rc296-14-857-set-tags-uppercase-variants": {
+      "id": "rc296-14-857-set-tags-uppercase-variants",
+      "issue": "Rokurolize/wikidot-php-reference#857",
+      "slug": "w173-rc296-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w173-rc296-14",
+      "source": "A: [[button SET-TAGS +up text=\"Up\"]]\nB: [[button SET_TAGS +up text=\"Up\"]]",
+      "source_sha256": "6b9f4345509c5b9007e79d785684f1f614afd594a0a6b7ac4f3300cd377507cc",
+      "live_html": "<p>A: <a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+up')\">Up</a><br />\nB:</p>\n<div class=\"error-block\">You need to set text for set-tags button.</div>",
+      "saved_source_matches": true
+    }
+  }
+}
