@@ -57,7 +57,15 @@ class Text_Wiki_Parse_Concatlines extends Text_Wiki_Parse {
                 $marker = trim($line, " \t");
                 // REFCORR183 (#410): do not allow attribute tail to span across `]]`,
                 // so single-line `[[div ...]]...[[/div]]` is not treated as a standalone opener.
-                if (preg_match('/^\[\[div_?(?:[ \t](?:(?!\]\]).)*)?\]\]$/i', $marker)) {
+                // REFCORR303 (#883): only treat the following standalone [[div...]] line as a
+                // real block opener (inserting the R11-CONCAT space) when it is not demoted to
+                // literal text by an immediately following scored [[a_]]/[[span_]] or missing
+                // matching [[/div]].
+                $afterDivLine = ($lineEnd === false) ? '' : substr($source, $lineEnd + 1);
+                $divDemoted = ($lineEnd === false)
+                    || (preg_match('/^\[\[(?:a_|span_)(?:\s.[^\]]*)?\]\]/is', $afterDivLine) === 1)
+                    || (stripos($afterDivLine, '[[/div]]') === false);
+                if (!$divDemoted && preg_match('/^\[\[div_?(?:[ \t](?:(?!\]\]).)*)?\]\]$/i', $marker)) {
                     $lineStart = strrpos($out, "\n");
                     $lead = ($lineStart === false)
                         ? $out : substr($out, $lineStart + 1);
