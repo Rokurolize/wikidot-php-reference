@@ -51,26 +51,6 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
     public $regex = '/(\n)?\[\[div(_?)(\s.*?)?\]\] *\n((?:(?R)|.)*?)\[\[\/div\]\] */msi';
 
     /**
-     * Wikidot normalizes every HTML attribute value by dropping control
-     * characters and collapsing runs of whitespace to one space, with any
-     * leading whitespace removed. This mirrors ftml's
-     * normalize_wikidot_html_attribute_value.
-     */
-    function normalizeValue($value) {
-        return Text_Wiki_Internal_WikidotAttrNormalizer::normalizeValue($value);
-    }
-
-    /**
-     * Live user-id isolation collapses ASCII whitespace and prefixes "u-"
-     * unless the value already begins with it; Unicode separator characters
-     * are literal id characters, not whitespace; VT and FF are discarded
-     * control bytes rather than whitespace.
-     */
-    function isolateId($value) {
-        return Text_Wiki_Internal_WikidotAttrNormalizer::isolateId($value);
-    }
-
-    /**
      *
      * Generates a token entry for the matched text.  Token options are:
      *
@@ -225,20 +205,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             // not emit a spurious leading or trailing <br />.
             $commentDelimQ = preg_quote($this->wiki->delim, '/');
             $commentOrSpaceLine = '(?:[ \t]|' . $commentDelimQ . '\d+' . $commentDelimQ . ')*';
-            $isCommentOnlySegment = function ($seg) use ($commentDelimQ) {
-                $rest = preg_replace_callback(
-                    '/' . $commentDelimQ . '(\d+)' . $commentDelimQ . '/',
-                    function ($m) {
-                        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-                        return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
-                    },
-                    $seg
-                );
-                return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
-            };
             while (preg_match('/\A(' . $commentOrSpaceLine . ')([\r\n]+|\z)/', $body, $cm)
                 && ($cm[1] !== '' || $cm[2] !== '')
-                && $isCommentOnlySegment($cm[1])) {
+                && $this->isCommentOrSpaceOnly($cm[1])) {
                 if ($cm[2] === '' && strpos($cm[1], $this->wiki->delim) === false) {
                     break;
                 }
@@ -247,7 +216,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             $hadTrailingNl = (preg_match('/[\r\n]+$/', $body) === 1);
             while (preg_match('/([\r\n]+)(' . $commentOrSpaceLine . ')([\r\n]*)\z/', $body, $tcm)
                 && $tcm[2] !== ''
-                && $isCommentOnlySegment($tcm[2])) {
+                && $this->isCommentOrSpaceOnly($tcm[2])) {
                 $body = substr($body, 0, strlen($body) - strlen($tcm[0])) . ($hadTrailingNl ? "\n" : '');
             }
             if (preg_match('/[\r\n]+$/', $body)) {
@@ -448,19 +417,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             // comments between consecutive [[div]] blocks leave only spaces that
             // Paragraph's inter-block whitespace consumes; strip Comment-token-only
             // gap lines so Newline does not emit a spurious <br /> between divs.
-            if ($lastCopied > 0 && $openEv['leadNl'] !== '' && strpos($gap, $this->wiki->delim) !== false) {
-                $gapDelimQ = preg_quote($this->wiki->delim, '/');
-                $gapRest = preg_replace_callback(
-                    '/' . $gapDelimQ . '(\d+)' . $gapDelimQ . '/',
-                    function ($m) {
-                        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-                        return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
-                    },
-                    $gap
-                );
-                if (preg_match('/^[ \t\r\n]*$/', $gapRest) === 1) {
-                    $gap = '';
-                }
+            if ($lastCopied > 0 && $openEv['leadNl'] !== '' && strpos($gap, $this->wiki->delim) !== false
+                && $this->isCommentOrSpaceOnly($gap)) {
+                $gap = '';
             }
             $out .= $gap;
             // REFCORR197 (#444): check the post-replacement current line in $out
@@ -492,4 +451,17 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         return $out . substr($src, $lastCopied);
     }
 
+
+    private function isCommentOrSpaceOnly($seg) {
+        $dq = preg_quote($this->wiki->delim, '/');
+        $rest = preg_replace_callback(
+            '/' . $dq . '(\d+)' . $dq . '/',
+            function ($m) {
+                $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+            },
+            $seg
+        );
+        return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+    }
 }
