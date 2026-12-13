@@ -549,6 +549,14 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 $this->wiki->vars['scored_anchors'][$dupE] = $dupS;
                                 $out .= $dupS . $dupE;
                             }
+                            if (!$segScored && !$segDeferClose && $idx < $splitCount
+                                && preg_match('/\[\[\/table\]\][ \t]*\n*\z/i', $segBody) === 1
+                                && isset($segments[$idx + 1])
+                                && preg_match('/\n(?:[ \t]*:[^\n:]+: |[ \t]*[*#] |\+{1,6}\*?[ \t]+|>+ |-{4,}|~{4,}[><]?|[ \t]*\|\|)/', $segments[$idx + 1]) === 1) {
+                                $dupS = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $segAttrs[$idx]));
+                                $dupE = $this->wiki->addToken($this->rule, array('type' => 'end'));
+                                $out .= $dupS . $dupE;
+                            }
                         }
                         $lastSegScored = !empty($segScoredFlags[$splitCount]);
                         // REFCORR158 (#307): strip trailing \n from $consumedText before
@@ -789,7 +797,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         if ($scored && $emitConsumed !== '' && $firstStartTok !== null
                             && ($hasUnscoredInterBreak
                                 || $consumedEndsWithBlock
-                                || preg_match('/\[\[(?:table|div_?|ul_?|ol_?|collapsible|note|tabview)\b/i', $body) === 1)) {
+                                || ($lastSegScored && preg_match('/\[\[(?:table|div_?|ul_?|ol_?|collapsible|note|tabview)\b/i', $body) === 1))) {
                             $outerEndOpts = array('type' => 'end', 'scored' => true);
                             if ($consumedEndsWithBlock) {
                                 $outerEndOpts['scored_bq_wrap'] = true;
@@ -797,6 +805,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $outerEndTok = $this->wiki->addToken($this->rule, $outerEndOpts);
                             $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
                             $out .= $outerEndTok;
+                        } elseif ($scored && $emitConsumed !== ''
+                            && preg_match('/\[\[\/(?:=|>|<|==)\]\]\z/', $emitConsumed) === 1) {
+                            $out .= $this->wiki->addToken($this->rule, array('type' => 'end'));
                         } elseif (!$scored && $lastSegScored && ($consumedEndsWithBlock || $consumedStartsBlock || substr($emitConsumed, 0, 2) === "\n\n")
                             && $emitConsumed !== '' && isset($lastSegStartTok) && isset($lastSegEndTok)) {
                             // REFCORR233 (#602) + REFCORR236 (#613): when an unscored outer [[a]] wraps

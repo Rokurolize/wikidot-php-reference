@@ -134,10 +134,12 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                         $isScoredWrapStart = ($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
                             && !empty($sTok[1]['scored_bq_wrap'])
                             && isset($sTok[1]['type']) && $sTok[1]['type'] === 'start');
-                        $isScoredPlainEnd = ($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
+                        $isScoredPlainEnd = ((($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
                             && empty($sTok[1]['scored_bq_wrap'])
                             && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end'
-                            && isset($self->wiki->vars['scored_anchors'][$delim . $m[2] . $delim]));
+                            && isset($self->wiki->vars['scored_anchors'][$delim . $m[2] . $delim]))
+                            || ($sTok[0] === 'Span' && !empty($sTok[1]['scored'])
+                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')));
                         if (!$isScoredWrapStart && !$isScoredPlainEnd) {
                             return $m[0];
                         }
