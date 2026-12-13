@@ -86,12 +86,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
 
         , 'clear' => array('div'));
 
-    /**
-     * Replacement strings of scored-span token pairs, keyed by the id of
-     * their start token. Populated at parse time and read by process() so a
-     * run consisting only of a scored span keeps its bare-element shape.
-     */
-    protected $scoredSpans = array();
     protected $scopedScoredAnchors = array();
     protected $tableadvCellScoredAnchors = array();
     protected $scopedScoredSpans = array();
@@ -124,22 +118,18 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * joins change which source runs exist at all.
      */
     function parse() {
-        $this->scoredSpans = array();
         $this->scopedScoredAnchors = array();
         $this->tableadvCellScoredAnchors = array();
         $this->scopedScoredSpans = array();
         $this->wiki->vars['scoped_scored_anchors'] = array();
         $this->initSkipMaps();
-        $hasHoriz = false;
         $hasTableadv = false;
         $hasInlineListLead = false;
         $hasScopedAnchorContainer = false;
         $hasFootnoteParabreak = false;
         foreach ($this->wiki->tokens as $tok) {
             $r = isset($tok[0]) ? $tok[0] : '';
-            if ($r === 'Horiz') {
-                $hasHoriz = true;
-            } elseif ($r === 'Tableadv') {
+            if ($r === 'Tableadv') {
                 $hasTableadv = true;
             } elseif ($r === 'List' && !empty($tok[1]['inline_list_lead'])) {
                 $hasInlineListLead = true;
@@ -150,14 +140,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $hasFootnoteParabreak = true;
             }
         }
-        if ($hasHoriz) {
-            $this->suppressEmptyRawLinesBeforeHoriz();
-        }
         if ($hasTableadv) {
             $this->isolateAdvancedTableBoundaries();
-        }
-        if (stripos($this->wiki->source, '[[span_') !== false) {
-            $this->tokenizeScoredSpans();
         }
         if ($hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
             $this->collectScopedScoredAnchors();
@@ -537,97 +521,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     }
 
     /**
-     * Empty-Raw-only line residue immediately ahead of a horizontal rule
-     * is layout on live, not an empty paragraph. The Horiz rule has
-     * already isolated its token behind a blank line when Paragraph runs,
-     * so the ordinary empty-lead/block-lead logic cannot see the rule inside
-     * this run. Remove only the invisible empty-Raw placeholders; their token
-     * numbers remain allocated, while the newline framing and the Horiz token
-     * stay in place.
-     */
-    protected function suppressEmptyRawLinesBeforeHoriz() {
-        // Scan line positions instead of using one whole-document nested
-        // regex: very large real pages can otherwise exceed PCRE's backtrack
-        // or JIT limits, in which case preg_replace_callback returns null
-        // and would wipe the parse stream.
-        $lines = explode("\n", $this->wiki->source);
-        $count = count($lines);
-        $remove = array();
-        for ($i = 2; $i < $count; $i++) {
-            if ($lines[$i - 1] !== '') {
-                continue;
-            }
-            $horizId = $this->singlePlaceholderLineId($lines[$i]);
-            if ($horizId === null) {
-                continue;
-            }
-            $horiz = isset($this->wiki->tokens[$horizId])
-                ? $this->wiki->tokens[$horizId] : null;
-            if ($horiz === null || $horiz[0] !== 'Horiz') {
-                continue;
-            }
-            $j = $i - 2;
-            while ($j >= 0 && $this->isEmptyRawPlaceholderLine($lines[$j])) {
-                $remove[$j] = true;
-                $j--;
-            }
-        }
-        if (empty($remove)) {
-            return;
-        }
-        $kept = array();
-        foreach ($lines as $i => $line) {
-            if (!isset($remove[$i])) {
-                $kept[] = $line;
-            }
-        }
-        $this->wiki->source = implode("\n", $kept);
-    }
-
-    /**
-     * Return the token id when a line consists of exactly one placeholder,
-     * or null otherwise.
-     */
-    protected function singlePlaceholderLineId($line) {
-        return Text_Wiki_Internal_TokenStream::singlePlaceholderId($line, $this->wiki->delim);
-    }
-
-    /**
-     * Whether a line consists only of empty Raw placeholders, each followed
-     * by optional ASCII horizontal whitespace.
-     */
-    protected function isEmptyRawPlaceholderLine($line) {
-        $pos = 0;
-        $len = strlen($line);
-        $seen = false;
-        while ($pos < $len) {
-            $parsed = Text_Wiki_Internal_TokenStream::placeholderAt($line, $pos, $this->wiki->delim);
-            if ($parsed === null) {
-                return false;
-            }
-            $tok = isset($this->wiki->tokens[$parsed[0]])
-                ? $this->wiki->tokens[$parsed[0]] : null;
-            if (!Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)) {
-                return false;
-            }
-            $pos += $parsed[1];
-            while ($pos < $len && ($line[$pos] === ' ' || $line[$pos] === "\t")) {
-                $pos++;
-            }
-            $seen = true;
-        }
-        return $seen;
-    }
-
-    /**
-     * Parse one token placeholder at a byte offset. Returns
-     * array(token-id, byte-length), or null when no placeholder starts there.
-     */
-    protected function placeholderAt($text, $offset) {
-        return Text_Wiki_Internal_TokenStream::placeholderAt($text, $offset, $this->wiki->delim);
-    }
-
-    /**
      * Advanced-table tokens are hard paragraph boundaries on live even when
      * inline bytes are glued to the token. Newline has already run, so raw
      * blank lines inserted here are paragraph layout only: they cannot become
@@ -702,199 +595,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $this->wiki->source = $out;
     }
 
-    /**
-     * Replace paired scored span openers with Span tokens and remove the
-     * line-break runs adjacent to them. Horizontal spaces on the same line
-     * are kept, so `lead [[span_]]X[[/span]] tail` stays one paragraph with
-     * its surrounding spaces. An unpaired opener is left literal, exactly as
-     * ftml leaves it. The existing Span rule constructs the tokens, so this
-     * rule owns only the paragraph-side behavior.
-     */
-    protected function tokenizeScoredSpans() {
-        $delim = preg_quote($this->wiki->delim, '/');
-        $unit = '(?:[ \t\r\n]|' . $delim . '[0-9]+' . $delim . ')';
-        // REFCORR90 (#2299, #2300): require either `]]` or ASCII whitespace
-        // immediately after `[[span_` (rejecting non-space/Unicode suffixes),
-        // and match innermost-first in a loop so nested `[[span_]]` pairs
-        // cleanly into nested <span> elements.
-        // REFCORR273 (#761): require at least one char after whitespace in scored
-        // [[span_...]] (matching Span.php), so single-space [[span_ ]] stays literal.
-        $pattern = '/(' . $unit . '*)\[\[span_((?:\s.[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s.[^\]]*)?\]\]).)*?)\[\[\/span\]\]('
-            . $unit . '*)/is';
-        do {
-            $oldSource = $this->wiki->source;
-            $this->wiki->source = preg_replace_callback(
-                $pattern, array(&$this, 'replaceScoredSpan'), $oldSource);
-        } while ($oldSource !== $this->wiki->source);
-    }
-
-    /**
-     * Whether an adjacent run contains a line boundary, literal or already
-     * tokenized by the Newline rule (which runs just before Paragraph).
-     */
-    protected function runHasBreak($run) {
-        if (strpos($run, "\n") !== false || strpos($run, "\r") !== false) {
-            return true;
-        }
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'Newline';
-            },
-            $this->wiki->delim
-        );
-    }
-
-    /**
-     * Keep the non-break tokens of an adjacent run. A run that also holds a
-     * block or inline token (for example a `[[div]]` opener immediately
-     * above a scored span) must keep that token: only the whitespace and the
-     * Newline rule's break tokens are dropped.
-     */
-    protected function filterBreakRun($run) {
-        $kept = '';
-        foreach (Text_Wiki_Internal_TokenStream::findAll($run, $this->wiki->delim) as $m) {
-            $type = isset($this->wiki->tokens[$m['id']])
-                ? $this->wiki->tokens[$m['id']][0] : '';
-            if ($type !== 'Newline') {
-                $kept .= $m['raw'];
-            }
-        }
-        return $kept;
-    }
-
-    /**
-     * In an unscored anchor, line breaks inside the anchor join into the
-     * scored span, but blank lines outside the anchor still own paragraph
-     * separation. The regex capture cannot tell those positions apart once
-     * Anchor has become a token, so preserve the outside side of the anchor
-     * boundary and filter only the inside side.
-     */
-    protected function filterScoredLeadRun($run) {
-        $lastStart = null;
-        foreach (Text_Wiki_Internal_TokenStream::findAll($run, $this->wiki->delim) as $m) {
-            $tok = isset($this->wiki->tokens[$m['id']]) ? $this->wiki->tokens[$m['id']] : null;
-            if ($tok !== null && $tok[0] === 'Anchor' && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'start') {
-                $lastStart = $m['offset'] + $m['length'];
-            }
-        }
-        if ($lastStart !== null) {
-            return substr($run, 0, $lastStart) . $this->filterBreakRun(substr($run, $lastStart));
-        }
-        return $this->filterBreakRun($run);
-    }
-
-    protected function filterScoredTrailRun($run) {
-        foreach (Text_Wiki_Internal_TokenStream::findAll($run, $this->wiki->delim) as $m) {
-            $tok = isset($this->wiki->tokens[$m['id']]) ? $this->wiki->tokens[$m['id']] : null;
-            if ($tok !== null && $tok[0] === 'Anchor' && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'end') {
-                $split = $m['offset'] + $m['length'];
-                return $this->filterBreakRun(substr($run, 0, $split)) . substr($run, $split);
-            }
-        }
-        return $this->filterBreakRun($run);
-    }
-
-    /**
-     * Callback for tokenizeScoredSpans(): the break-bearing lead/trail runs
-     * are reduced to their non-break tokens and the Span token pair is
-     * inserted in their place.
-     */
-    protected function replaceScoredSpan($matches) {
-        if (! isset($this->wiki->parseObj['Span'])
-            || ! is_object($this->wiki->parseObj['Span'])) {
-            return $matches[0];
-        }
-        $lead = $this->runHasBreak($matches[1])
-            ? $this->filterScoredLeadRun($matches[1]) : $matches[1];
-        $trail = $this->runHasBreak($matches[4])
-            ? $this->filterScoredTrailRun($matches[4]) : $matches[4];
-        // Span::process expects the attribute capture with its leading
-        // whitespace; the scored underscore is not part of that grammar.
-        // Live joins leading/trailing line-break runs inside scored spans too,
-        // so strip leading/trailing CR/LF and Newline tokens from the body.
-        $inner = $matches[3];
-        $delimQ = preg_quote($this->wiki->delim, '/');
-        while (preg_match('/^(' . $delimQ . '([0-9]+)' . $delimQ . '|[\r\n])/', $inner, $em)) {
-            if (isset($em[2]) && $em[2] !== '') {
-                $id = (int)$em[2];
-                if (!isset($this->wiki->tokens[$id]) || $this->wiki->tokens[$id][0] !== 'Newline') {
-                    break;
-                }
-            }
-            $inner = substr($inner, strlen($em[0]));
-        }
-        while (preg_match('/(' . $delimQ . '([0-9]+)' . $delimQ . '|[\r\n])$/', $inner, $em)) {
-            if (isset($em[2]) && $em[2] !== '') {
-                $id = (int)$em[2];
-                if (!isset($this->wiki->tokens[$id]) || $this->wiki->tokens[$id][0] !== 'Newline') {
-                    break;
-                }
-            }
-            $inner = substr($inner, 0, -strlen($em[0]));
-        }
-        $pair = $this->wiki->parseObj['Span']->process(
-            array('', ' ' . $matches[2], $inner));
-        $leadId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($pair, $this->wiki->delim);
-        if ($leadId !== null) {
-            $this->scoredSpans[$leadId] = $pair;
-        }
-        return $lead . $pair . $trail;
-    }
-     
-    /**
-     * 
-     * Generates a token entry for the matched text.  Token options are:
-     * 
-     * 'start' => The starting point of the paragraph.
-     * 
-     * 'end' => The ending point of the paragraph.
-     * 
-     * @access public
-     *
-     * @param array &$matches The array of matches from parse().
-     *
-     * @return A delimited token number to be used as a placeholder in
-     * the source text.
-     *
-     */
-     
-    /**
-     * R11-CONCAT: whether a paragraph run holds a div opener token.
-     * Combined with the recorded continued-div lead, this identifies the
-     * one run whose preceding text must stay bare on live.
-     */
-    protected function runHasBlockStart($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'Div';
-            },
-            $this->wiki->delim
-        );
-    }
-
-    protected function runHasExplicitQuoteListLead($run) {
-        $hasQuoteListLead = Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($qtok) {
-                return strtolower($qtok[0]) === 'list'
-                    && Text_Wiki_Internal_TokenTraits::tokenType($qtok) === 'explicit_br_no_nl'
-                    && !empty($qtok[1]['quote_list_lead']);
-            },
-            $this->wiki->delim
-        );
-        if ($hasQuoteListLead) {
-            return true;
-        }
-        return $this->runHasExplicitQuoteListLeadSegments(
-            $this->splitRunSegments($run, $this->wiki->delim)
-        );
-    }
-
     protected function splitRunSegments($run, $delim) {
         $parts = explode($delim, $run);
         $count = count($parts);
@@ -956,17 +656,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             }
         }
         return $seenLead && $sawQuote;
-    }
-
-    /**
-     * Whether a paragraph run is a block lead-in: it holds at least one
-     * token of a skipped block rule, and no literal text segment sits
-     * at block depth zero after the first such token.
-     */
-    protected function runIsBlockLead($run) {
-        return $this->runIsBlockLeadSegments(
-            $this->splitRunSegments($run, $this->wiki->delim)
-        );
     }
 
     protected function runIsBlockLeadSegments(array $segments) {
@@ -1162,63 +851,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             || ($seenFootnoteLead && $firstBlockRule === 'footnoteblock'));
     }
 
-    /**
-     * Live Wikidot unwraps any paragraph run containing an unaligned
-     * [[image ...]] token (see ftml wikidot_element_contains_unaligned_image).
-     * Aligned images carry an 'align' option and keep block separation.
-     */
-    protected function runHasUnalignedImage($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return strtolower($tok[0]) === 'image' && empty($tok[1]['align']);
-            },
-            $this->wiki->delim
-        );
-    }
-
-    /**
-     * R-BR-BLOCK: a run with no literal text at depth zero before a
-     * non-divalign skipped block opener is layout (empty @@@@ Raw tokens and
-     * Newline break tokens leading into [[tabview]]/[[div]] etc.), not a <p>.
-     * REFCORR17: explicit Break tokens (` _` lines) are layout in the lead
-     * too. A run whose only depth-zero content ahead of the block opener is
-     * break lines is left bare by live Wikidot (fresh holdout h257, a break
-     * line between an opening [[div]] and a nested [[div]]; h273, break
-     * lines running into the footnoteblock at page end), where the original Wikidot
-     * wrapped the breaks in a paragraph. A break-only run with no block
-     * opener inside the run still wraps (corpus page file-scp-9224-194b,
-     * whose blank-line-bounded break live serves as <p><br /></p>), so the
-     * block-opener requirement stands; only the lead's token class widens.
-     * The qualifying block token is any non-divalign skipped token that is
-     * not end-typed and not an image: a start-typed opener, or a standalone
-     * block token such as a horizontal rule (probe V3, where live serves
-     * the breaks bare ahead of the rule) or a module. A break run ahead of
-     * a bare block end still wraps (probe V1).
-     * REFCORR18: the type-absent standalone class was enumerated over the
-     * whole skip list after the REFCORR17 adjudication found the Separator
-     * token unmeasured. Among run-joining tokens (whose replacement does
-     * not isolate them behind a blank line) exactly two are type-absent:
-     * the horizontal rule and the separator. Live bares a break lead ahead
-     * of a horizontal rule (probe V3) but WRAPS it ahead of a separator:
-     * the raw live capture of muse-probe-refcorr17-sep serves
-     * <p><br /><br /><br /></p> ahead of the content-separator div, where
-     * snapshot-42 left the breaks bare. The separator is therefore
-     * excluded by name beside the image exclusion below. Every other skip
-     * kind is either start-typed (the measured opener class), isolated
-     * behind "\n\n" by its own process() replacement so it can never
-     * share a run with a break lead (code, math, module, module654,
-     * clearfloat, toc, gallery, center), or not yet tokenized when the
-     * Paragraph rule runs (plain tables, definition lists, bullet lists),
-     * so no other kind can reach this test in the lead position.
-     */
-    protected function runIsEmptyLeadBlockLead($run) {
-        return $this->runIsEmptyLeadBlockLeadSegments(
-            $this->splitRunSegments($run, $this->wiki->delim)
-        );
-    }
-
     protected function runIsEmptyLeadBlockLeadSegments(array $segments) {
         if ($this->blockLeadSkipMap === null) {
             $this->initSkipMaps();
@@ -1323,15 +955,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return $seenBlockStart;
     }
 
-
-
-
-    protected function runHasTextBreakHorizLead($run) {
-        return $this->runHasTextBreakHorizLeadSegments(
-            $this->splitRunSegments($run, $this->wiki->delim)
-        );
-    }
-
     protected function runHasTextBreakHorizLeadSegments(array $segments) {
         $seenText = false;
         $seenBreak = false;
@@ -1360,12 +983,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             }
         }
         return false;
-    }
-
-    protected function runHasDirectNamedAnchorContainerLead($run) {
-        return $this->runHasDirectNamedAnchorContainerLeadSegments(
-            $this->splitRunSegments($run, $this->wiki->delim)
-        );
     }
 
     protected function runHasDirectNamedAnchorContainerLeadSegments(array $segments) {
@@ -1401,59 +1018,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return false;
     }
 
-    protected function runHasCollapsibleHeadingEnd($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'Heading'
-                    && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'end'
-                    && !empty($tok[1]['collapsible_crossing']);
-            },
-            $this->wiki->delim
-        );
-    }
-
-    protected function runHasScoredDivEnd($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'Div'
-                    && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'end'
-                    && !empty($tok[1]['scored']);
-            },
-            $this->wiki->delim
-        );
-    }
-
     // REFCORR85: when a trailing ` _` break consumes the newline before a
     // Blockquote end token, the run includes that end token; do not wrap it
     // in <p>...</p>.
-    protected function runHasBlockquoteEnd($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'Blockquote'
-                    && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'end';
-            },
-            $this->wiki->delim
-        );
-    }
 
     // REFCORR91 (#2343): whether a paragraph run contains a Span end token.
-    protected function runHasSpanEnd($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'Span'
-                    && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'end';
-            },
-            $this->wiki->delim
-        );
-    }
 
     // REFCORR87 (#2184): a final blank-line-separated run inside a no-[[li]]
     // explicit list (ending at explicit_none_item_end) stays bare at page root
@@ -1545,18 +1114,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             }
         }
         return !$seenItemEnd;
-    }
-
-    protected function runHasExplicitNoneItemEnd($run) {
-        return Text_Wiki_Internal_TokenStream::anyToken(
-            $run,
-            $this->wiki->tokens,
-            function ($tok) {
-                return $tok[0] === 'List'
-                    && Text_Wiki_Internal_TokenTraits::tokenType($tok) === 'explicit_none_item_end';
-            },
-            $this->wiki->delim
-        );
     }
 
     function process($matches) {
@@ -1836,14 +1393,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             return $start . $trimmedRun . $end . "\n\n";
         }
         
-        // A run that is exactly one scored span keeps the bare <span> that
-        // live emits: the scored opener owns the root paragraph. A plain
-        // span still gets its wrapper, so only the recorded scored pair is
-        // excepted here.
-        if (isset($this->scoredSpans[$key])
-            && $trimmedRun === trim($this->scoredSpans[$key])) {
-            return $run;
-        }
         if ($this->wiki->tokens[$key][0] === 'Span'
             && !empty($this->wiki->tokens[$key][1]['scored'])
             && empty($this->scopedScoredSpans[$key])) {
