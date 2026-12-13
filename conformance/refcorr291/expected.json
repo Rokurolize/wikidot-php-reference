@@ -1,0 +1,17 @@
+{
+  "refcorr291-01": "<p>a=0&#160;b=0 c=0 d=0 e=-0 f=0</p>",
+  "refcorr291-02": "<p>a=run-time error: too few parameters for operator &quot;+&quot; (2 -&gt; 1) b=run-time error: too few parameters for operator &quot;+&quot; (2 -&gt; 1) c=run-time error: too few parameters for operator &quot;+&quot; (2 -&gt; 1) d=-1 e=0</p>",
+  "refcorr291-03": "<p>-5</p>",
+  "refcorr291-04": "<p>a=0&#160;b=0 c=0 d=0 e=0 f=-1</p>",
+  "refcorr291-05": "<p>a=0&#160;b=-2 c=0 d=-2</p>",
+  "refcorr291-06": "<p>a=F b=T c=F</p>",
+  "refcorr291-07": "[[/row]]<br />\n[[/table]]<br />\n[[/table]]<br />\nAfterRow<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]Inner</td>\n</tr>\n</table>",
+  "refcorr291-08": "[[/row]]<br />\n[[/table]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]Inner</td>\n</tr>\n</table>",
+  "refcorr291-09": "[[/row]]<br />\n[[/table]]<br />\n[[/table]]<br />\nAfterH<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]Inner</td>\n</tr>\n</table>",
+  "refcorr291-10": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n<table>\n<tr>\n<td>Second</td>\n</tr>\n</table>",
+  "refcorr291-11": "<table>\n<tr>\n<td>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterTwo<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "refcorr291-12": "<table>\n<tr>\n<td>[[/cell]]<br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterThree<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "refcorr291-13": "<table>\n<tr>\n<td>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterSame<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "refcorr291-14": "<table>\n<tr>\n<th>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterHC<br />\n[[/cell]]</th>\n</tr>\n</table>",
+  "refcorr291-15": "[[/cell]]<br />\n[[/cell]]\n<table>\n<tr>\n<td>Top</td>\n</tr>\n</table>"
+}
