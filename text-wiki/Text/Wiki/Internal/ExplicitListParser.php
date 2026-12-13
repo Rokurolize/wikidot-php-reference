@@ -890,9 +890,13 @@ class Text_Wiki_Internal_ExplicitListParser
                                     if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*(\S+)/', $afterClose, $snm) === 1) {
                                         $isBreakBlock = false;
                                         if (preg_match('/^' . $d . '(\d+)' . $d . '/', $snm[1], $sbm) === 1
-                                            && isset($this->wiki->tokens[(int)$sbm[1]])
-                                            && in_array($this->wiki->tokens[(int)$sbm[1]][0], array('Heading', 'Horiz', 'Blockquote'), true)) {
-                                            $isBreakBlock = true;
+                                            && isset($this->wiki->tokens[(int)$sbm[1]])) {
+                                            $sbTok = $this->wiki->tokens[(int)$sbm[1]];
+                                            if (in_array($sbTok[0], array('Heading', 'Horiz', 'Blockquote'), true)
+                                                || (in_array($sbTok[0], array('Div', 'Note', 'Collapsible', 'Divalign', 'Footnoteitem'), true)
+                                                    && isset($sbTok[1]['type']) && $sbTok[1]['type'] === 'end')) {
+                                                $isBreakBlock = true;
+                                            }
                                         } elseif (preg_match('/^\[\[(?:ul|ol)(?:_)?(?:\s|\t|\]\])\[\[li(?:\s|\t|\]\])/i', $snm[1]) === 1) {
                                             $isBreakBlock = true;
                                         }
@@ -1029,10 +1033,11 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->isTok($cdm[2], 'Div', 'end')) {
                         $chunk = substr($chunk, 0, -1) . $this->wiki->addToken('Newline', array());
                     }
-                    // REFCORR280 (#789): in scored [[div_]] with loose tail text after [[/li]],
-                    // keep omit_close=true so Stage 2 libtidy does not emit a stray <ul><li style="list-style: none">tail</li></ul>.
+                    // REFCORR280 (#789) + REFCORR284 (#805): in scored [[div_]] or scored [[ul_]]/[[ol_]]
+                    // with loose tail text after [[/li]], keep omit_close=true so Stage 2 libtidy does not
+                    // emit a stray <ul><li style="list-style: none">tail</li></ul>.
                     $crossedDivEmitClose = $crossedDivClose
-                        && !(!empty($stack[$liFrameIdx]['in_scored_div'])
+                        && !((!empty($stack[$liFrameIdx]['in_scored_div']) || !empty($stack[$liFrameIdx]['scored']))
                             && preg_match('/^[ \t]*\n*(?!\[\[\/(?:ul|ol)\]\])\S/i', substr($source, $pos)) === 1);
                     // REFCORR220 (#543): when [[/li]] crosses an enclosing [[/table]], emit a real
                     // </li> so Stage 2 libtidy reproduces the live <ul><li style="list-style: none">
@@ -1364,16 +1369,24 @@ class Text_Wiki_Internal_ExplicitListParser
         $tail = substr($source, $pos);
         $d = preg_quote($this->wiki->delim, '/');
         if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', $tail) === 1) { return true; }
-        if (preg_match('/^[ \t]*\n?\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*(\S[^\n]*)/i', $tail, $m) === 1) {
-            if (!$scored && strncmp($m[1], '||', 2) === 0) {
-                return false;
-            }
-            // REFCORR211 (#499): Footnoteblock appends "\n\n" . Footnoteitem:end
-            // after every footnote body; do not mistake that synthetic closer for
-            // authored trailing content after [[/ul]]/[[/ol]].
-            if (preg_match('/^' . $d . '(\d+)' . $d . '/', $m[1], $fnm)
-                && $this->isTok($fnm[1], 'Footnoteitem', 'end')) {
-                return false;
+        // REFCORR284 (#803): when [[/li]] is followed by a real list tag (sibling [[li]],
+        // nested list, or [[/ul]]/[[/ol]]/[[/li]] closer chain — not loose tail text handled by
+        // hasLooseTailBlankLineAfterLiClose), scan forward to the first blank line + non-whitespace.
+        if (preg_match('/^[ \t]*\n?\[\[(?:\/(?:ul|ol|li)\]\]|li(?![_a-z0-9])|(?:ul|ol)_?[ \t\]])/i', $tail) === 1
+            && preg_match('/\n[ \t]*\n(?:[ \t]*\n)*[ \t]*(\S[^\n]*)/', $tail, $m, PREG_OFFSET_CAPTURE) === 1) {
+            $beforeBlank = substr($tail, 0, $m[0][1]);
+            $afterBlankLine = $m[1][0];
+            if (preg_match('/\[\[\/(?:ul|ol)\]\]/i', $beforeBlank) === 1) {
+                if (!$scored && strncmp($afterBlankLine, '||', 2) === 0) {
+                    return false;
+                }
+                // REFCORR211 (#499): Footnoteblock appends "\n\n" . Footnoteitem:end
+                // after every footnote body; do not mistake that synthetic closer for
+                // authored trailing content after [[/ul]]/[[/ol]].
+                if (preg_match('/^' . $d . '(\d+)' . $d . '/', $afterBlankLine, $fnm)
+                    && $this->isTok($fnm[1], 'Footnoteitem', 'end')) {
+                    return false;
+                }
             }
             return true;
         }

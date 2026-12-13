@@ -1,0 +1,18 @@
+{
+  "01_803_nonfinal_li_blank_trailing_para": "<ul>\n<li>p1\n<p>p2</p>\n</li>\n<li>p3</li>\n</ul>\n<br />\npara",
+  "02_803_nonfinal_li_blank_no_trailing": "<ul>\n<li>p1p2</li>\n<li>p3</li>\n</ul>\n<br />",
+  "03_803_two_li_both_blank_no_trailing": "<ul>\n<li>p1\n<p>p2</p>\n</li>\n<li>p3p4</li>\n</ul>\n<br />",
+  "04_803_nested_ol_in_ul_scored_trailing_para": "<ul>\n<li>outer<br />\no2\n<ol>\n<li>in1<br />\nin2\n<p>in3</p>\n</li>\n</ol>\n</li>\n</ul>\npara",
+  "05_803_li_with_table_before_sibling_li": "<ul>\n<li>a\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>\n<p>b</p>\n</li>\n<li>c</li>\n</ul>\n<br />\npara",
+  "06_803_nonfinal_li_blank_trailing_pipe": "<ul>\n<li>p1p2</li>\n<li>p3</li>\n</ul>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "07_804_scored_ol_noli_break_in_div": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ol>\n</div>\n<p>para</p>",
+  "08_804_scored_ul_noli_break_in_note": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ul>\n</div>\n<p>para</p>",
+  "09_804_scored_ol_noli_break_in_collapsible": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ol>\n</div>\n</div>\n</div>\n<p>para</p>",
+  "10_804_scored_ol_noli_break_in_div_inside_para": "<div>\n<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\ninside</div>\n<p>para</p>",
+  "11_804_scored_ol_noli_break_toplevel_ctrl": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\npara",
+  "12_805_scored_ol_crossed_div_blank_tail": "<div>\n<ol>\n<li>[[div]]d1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>",
+  "13_805_scored_ul_crossed_div_blank_tail": "<div>\n<ul>\n<li>[[div]]d1</li>\n</ul>\n</div>\ntail1[[/div]]\n<p>para</p>",
+  "14_805_scored_ol_crossed_div_nl_tail": "<div>\n<ol>\n<li>[[div]]d1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>",
+  "15_805_unscored_ol_crossed_div_blank_tail_ctrl": "<div>\n<ol>\n<li>[[div]]d1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>",
+  "16_805_scored_ol_crossed_div_no_tail_ctrl": "<div>\n<ol>\n<li>[[div]]d1</li>\n</ol>\n</div>\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>"
+}
