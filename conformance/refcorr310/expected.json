@@ -1,0 +1,16 @@
+{
+  "rc310-01": "<ul>\n<li>a <a href=\"https://example.com\">b</a>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\"></div>\n</div>\n</div>\n</li>\n</ul>\n<hr />",
+  "rc310-02": "<ul>\n<li>a <a href=\"https://example.com\">b</a></li>\n</ul>\n<p>x</p>",
+  "rc310-03": "<ol>\n<li>a <a href=\"https://example.com\">b</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</li>\n</ol>",
+  "rc310-04": "<ul>\n<li>a <a href=\"https://example.com\">b</a>\n<hr /></li>\n</ul>",
+  "rc310-05": "<ol>\n<li>a <a href=\"https://example.com\">b</a>\n<div class=\"wiki-note\"></div>\n</li>\n</ol>\n<p>x</p>",
+  "rc310-06": "<ul>\n<li>a <a href=\"https://example.com\">b</a>\n<div>x</div>\n</li>\n</ul>",
+  "rc310-07": "<ul>\n<li>a\n<ul>\n<li>b <a href=\"https://example.com\">c</a>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\"></div>\n</div>\n</div>\n</li>\n</ul>\n</li>\n</ul>\n<p>x</p>",
+  "rc310-08": "<ul>\n<li>a<a href=\"https://example.com\">b</a>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\"></div>\n</div>\n</div>\n</li>\n</ul>\n<hr />",
+  "rc310-09": "<ul>\n<li>a<a href=\"https://example.com\"></a><a href=\"https://example.com\">b</a> x</li>\n</ul>\n<p>y</p>",
+  "rc310-10": "<ol>\n<li>a<a href=\"https://example.com\"></a><a href=\"https://example.com\">b</a> x\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</li>\n</ol>",
+  "rc310-11": "<ul>\n<li>a <a href=\"https://example.com\">b</a></li>\n</ul>\n<div>\n<p>x</p>\n</div>",
+  "rc310-12": "<ul>\n<li>a <a href=\"https://example.com\">b</a></li>\n</ul>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "rc310-13": "<ul>\n<li>a <a href=\"https://example.com\">b</a> x</li>\n</ul>\n<div>\n<p>y</p>\n</div>",
+  "rc310-14": "<ul>\n<li>a <a href=\"https://example.com\">b</a>* c</li>\n</ul>"
+}
