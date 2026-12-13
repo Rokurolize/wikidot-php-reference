@@ -144,14 +144,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         // the raw span and the literal [[/module]] into #page-content, which
         // live never does. Re-emit only when the body holds a Code token, and
         // leave a Raw-token body to the module token.
-        $reemit = false;
-        foreach ($this->wiki->tokens as $tid => $tok) {
-            if ($tok[0] === 'Code'
-                && strpos($body, $this->wiki->delim . $tid . $this->wiki->delim) !== false) {
-                $reemit = true;
-                break;
-            }
-        }
+        $reemit = $this->textHasTokenRule($body, 'Code');
         if ($reemit) {
             // REFCORR9 C-R5B-P3-3: the opener/closer regex is case-insensitive
             // (/ism), so the authored closer spelling must survive the Code-
