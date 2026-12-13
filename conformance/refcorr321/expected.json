@@ -1,0 +1,21 @@
+{
+  "rc321-01": "<table>\n<tr>\n<td>\n<h1><span>H1</span></h1>\n<ul>\n<li>li1</li>\n</ul>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</td>\n<td>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>p1</td>\n<td>p2</td>\n</tr>\n</table>\n<p>[[div_ class=&quot;d&quot;]]dv[[/div]]<a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+  "rc321-02": "<table>\n<tr>\n<td><a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+  "rc321-03": "<table>\n<tr>\n<td>hello <a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+  "rc321-04": "[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>p1</td>\n<td>p2</td>\n</tr>\n</table>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc321-05": "<table>\n<tr>\n<td>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<p>text <a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+  "rc321-06": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]</p>\n<ul>\n<li>li1</li>\n<li>li2<a href=\"https://example.com\">lk</a>[[/cell]]</li>\n</ul>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc321-07": "[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\">lk</a>[[/cell]]</dd>\n</dl>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc321-08": "<table>\n<tr>\n<td>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+  "rc321-09": "<table>\n<tr>\n<td>\n<hr />\n<a href=\"https://example.com/1\">a1</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+  "rc321-10": "<table>\n<tr>\n<td>\n<div>\n<p>dbody</p>\n</div>\n<a href=\"https://example.com/1\">a1</a></td>\n<td>\n<div class=\"wiki-note\">\n<p>nbody</p>\n</div>\n<a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+  "rc321-11": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]</p>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>p1</td>\n<td>p2</td>\n</tr>\n</table>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc321-12": "<table>\n<tr>\n<td><a href=\"https://example.com/1\">a1</a>||p1||p2||<a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+  "rc321-13": "<table>\n<tr>\n<td>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/1\">a1</a><a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+  "rc321-14": "<table>\n<tr>\n<td>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com\">lk</a> tail</td>\n</tr>\n<tr>\n<td>r2</td>\n</tr>\n</table>\n<p>end</p>",
+  "rc321-15": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+  "rc321-16": "<table>\n<tr>\n<td>\n<h2><span>H2</span></h2>\n<p>text <a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+  "rc321-17": "<table>\n<tr>\n<td>\n<hr />\n<p>text <a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+  "rc321-18": "<table>\n<tr>\n<td>\n<div>\n<p>d</p>\n</div>\n<br />\ntext <a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+  "rc321-19": "<table>\n<tr>\n<th>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<p>text <a href=\"https://example.com\">lk</a></p>\n</th>\n</tr>\n</table>"
+}
