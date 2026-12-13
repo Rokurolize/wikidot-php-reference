@@ -1,0 +1,18 @@
+{
+  "rc311-01": "<h1><span>Head 1</span></h1>\nplain\n<h1><span>Head 2</span></h1>",
+  "rc311-02": "<h1><span>Head 1</span></h1>\nplain\n<h1><span>Head 2</span></h1>",
+  "rc311-03": "<h1><span>Head 1</span></h1>\nline 1<br />\nline 2\n<h1><span>Head 2</span></h1>",
+  "rc311-04": "<h1><span>Head 1</span></h1>\nplain\n<hr />",
+  "rc311-05": "<h1><span>Head 1</span></h1>\nplain\n<div>\n<p>box</p>\n</div>",
+  "rc311-06": "<h1><span>Head 1</span></h1>\nplain",
+  "rc311-07": "<h1><span>Head 1</span></h1>\n<p>plainbar</p>",
+  "rc311-08": "<h1><span>Head 1</span></h1>\n<p>plain</p>\n<h1><span>Head 2</span></h1>",
+  "rc311-09": "<blockquote>a<a href=\"https://example.com\"></a></blockquote>\n<a href=\"https://example.com\">b</a>",
+  "rc311-10": "<blockquote>\n<blockquote>a <a href=\"https://example.com\"></a></blockquote>\n</blockquote>\n<a href=\"https://example.com\">b</a>",
+  "rc311-11": "<blockquote>a <a href=\"https://example.com\"></a></blockquote>\n<a href=\"https://example.com\">b</a>",
+  "rc311-12": "<blockquote>\n<blockquote>a <a href=\"https://example.com\"></a></blockquote>\n</blockquote>\n<a href=\"https://example.com\">b</a>",
+  "rc311-13": "<blockquote>a<a href=\"https://example.com\"></a></blockquote>\n<a href=\"https://example.com\">b<br />\nc</a>",
+  "rc311-14": "<blockquote>\n<p>a<a href=\"https://example.com\">b</a></p>\n</blockquote>",
+  "rc311-15": "<blockquote>\n<p>a<a href=\"https://example.com\"></a></p>\n</blockquote>\n<p><a href=\"https://example.com\">b<br /></a></p>",
+  "rc311-16": "<blockquote>a<a href=\"https://example.com\">b</a></blockquote>"
+}

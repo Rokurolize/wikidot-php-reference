@@ -463,13 +463,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $onLineFramedBlock = (($tokenBoundary && strpos($lineBeforeSpan, ': ') === 0)
                 || ($tokenBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
-        // REFCORR142 (#255): do not collapse a trailing line break before an
-        // already-tokenized Heading block token, so a leading scored
-        // [[span_]] stays in its own paragraph run instead of fusing across
-        // Heading into later prose runs. (Horiz is handled by Paragraph's
-        // standalone block-lead check as of REFCORR198/#451.)
-        $beforeHeading = ($afterRule === 'Heading');
-        $trailCollapsed = (!$trailHasLeadSpace && !$onLineFramedBlock && !$beforeHeading
+        // REFCORR198 (#451) + REFCORR311 (#908): Horiz and Heading are both
+        // handled by Paragraph's block-lead check, so scored [[span_]] collapses
+        // trailing line breaks before Heading just as on live Wikidot.
+        $trailCollapsed = (!$trailHasLeadSpace && !$onLineFramedBlock
             && $this->earlyRunHasBreak($trailRaw));
         $trailCollapsedOut = $trailCollapsed;
         $trail = $trailCollapsed ? '' : $trailRaw;
