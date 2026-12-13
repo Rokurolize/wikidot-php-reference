@@ -1,0 +1,18 @@
+{
+  "rc298-01": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>deeper</p>\n</blockquote>",
+  "rc298-02": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>deeper</p>\n</blockquote>\n<p>back</p>",
+  "rc298-03": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>",
+  "rc298-04": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>\n</blockquote>",
+  "rc298-05": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc298-06": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n[[div_]]d1[[/div]]<a href=\"https://example.com\">a1</a></blockquote>",
+  "rc298-07": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>After no-blank</p>",
+  "rc298-08": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<ul>\n<li>item</li>\n</ul>",
+  "rc298-09": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<dl>\n<dt>term</dt>\n<dd>def</dd>\n</dl>",
+  "rc298-10": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\nline2</blockquote>",
+  "rc298-11": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\nline2<br />\nline3</blockquote>",
+  "rc298-12": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\nline2</blockquote>\n<blockquote>\n<p>next</p>\n</blockquote>",
+  "rc298-13": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\nline2",
+  "rc298-14": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lk</a></p>\n<blockquote>\n<p>deeper</p>\n</blockquote>\n</blockquote>",
+  "rc298-15": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lk</a></p>\n</blockquote>\n<p>After no-blank</p>",
+  "rc298-16": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>deeper</p>\n</blockquote>"
+}
