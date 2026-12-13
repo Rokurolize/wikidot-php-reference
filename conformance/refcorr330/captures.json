@@ -1,0 +1,160 @@
+{
+  "provenance": {
+    "round": "REFCORR330",
+    "issues": [
+      962,
+      963,
+      964
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr330-01": {
+      "slug": "refcorr330-01",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-01",
+      "source": ": t1 : [[span_]]x[[/span]]\n+* H\n: t2 : y",
+      "source_sha256": "ba5aa8c1a5b9b95251e4220e99c7ac36d282ee06baba7957e2dad7b94e670f1e",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<h1><span>H</span></h1>\n</dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+      "live_html_sha256": "038d9416573628ee09fb31774ded5e4d5082bcc7e38a4bf2a4739e5b3a3cc84b",
+      "saved_source_matches": true
+    },
+    "refcorr330-02": {
+      "slug": "refcorr330-02",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-02",
+      "source": "* item1 [[span_]]x[[/span]]\n+* H\n* item2",
+      "source_sha256": "9dbc5b71a95a3c3e9098f11a5735ea48ad3f434ee4fa27653d267880d2a38655",
+      "live_html": "<ul>\n<li>item1 <span>x</span>\n<h1><span>H</span></h1>\n</li>\n</ul>\n<ul>\n<li>item2</li>\n</ul>",
+      "live_html_sha256": "f1d6eb3dc5ab2531063991c450d12759d0b5a6e9db4ae377dc19c1eb5c8a3e45",
+      "saved_source_matches": true
+    },
+    "refcorr330-03": {
+      "slug": "refcorr330-03",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-03",
+      "source": "# item1 [[span_ class=\"c\"]]x[[/span]]\n++* H2\n# item2",
+      "source_sha256": "eb9ba5dbc4df849b9a329aeae4ffc3c2fe8924f16527f3f8f955f5b2f0eb911d",
+      "live_html": "<ol>\n<li>item1 <span class=\"c\">x</span>\n<h2><span>H2</span></h2>\n</li>\n</ol>\n<ol>\n<li>item2</li>\n</ol>",
+      "live_html_sha256": "c6fad596845218182f93007c36c051d671104a543698de2db0417155510e857d",
+      "saved_source_matches": true
+    },
+    "refcorr330-04": {
+      "slug": "refcorr330-04",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-04",
+      "source": ": t1 : [[span_]]x[[/span]]\n\n+* H\n: t2 : y",
+      "source_sha256": "07038bbd1b4f551d3abe39acea49dfc2aa9eee913ed242f03aada326f8590fa8",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<h1><span>H</span></h1>\n</dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+      "live_html_sha256": "038d9416573628ee09fb31774ded5e4d5082bcc7e38a4bf2a4739e5b3a3cc84b",
+      "saved_source_matches": true
+    },
+    "refcorr330-05": {
+      "slug": "refcorr330-05",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-05",
+      "source": "* item1 [[span_]]x[[/span]]\n\n+* H\n* item2",
+      "source_sha256": "b1511fedb18c8a947bd2b368c7801ace06e108994a4f61c24b2d254872bc1512",
+      "live_html": "<ul>\n<li>item1 <span>x</span>\n<h1><span>H</span></h1>\n</li>\n</ul>\n<ul>\n<li>item2</li>\n</ul>",
+      "live_html_sha256": "f1d6eb3dc5ab2531063991c450d12759d0b5a6e9db4ae377dc19c1eb5c8a3e45",
+      "saved_source_matches": true
+    },
+    "refcorr330-06": {
+      "slug": "refcorr330-06",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-06",
+      "source": ": t1 : [[span]]x[[/span]]\n+* H\n* item1 [[span]]y[[/span]]\n++* H2",
+      "source_sha256": "03cb3f9b5d20c715b8b1f4cfb06c38ca840f09ea78d7ac42225166c432a2fdda",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>x</span></dd>\n</dl>\n<h1><span>H</span></h1>\n<ul>\n<li>item1 <span>y</span></li>\n</ul>\n<h2><span>H2</span></h2>",
+      "live_html_sha256": "9cd20967bc5a696d90b30bf91d353ed1ce37b71bb82d5bc4d2fa8a68d1313d5c",
+      "saved_source_matches": true
+    },
+    "refcorr330-07": {
+      "slug": "refcorr330-07",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-07",
+      "source": "[[a_]][[div class=\"b\"]]\n,,sub,,\n[[/div]]\n\n[[tabview]]\n[[tab A]]\n[[a href=\"#a\"]]lk[[/a]]\n[[/tab]]\n[[tab B]]\n[[raw]]//raw//[[/raw]]\n[[/tab]]\n[[/tabview]]\n\n[[=]]\n--strike--\n[[/=]][[/a]]",
+      "source_sha256": "01348906837b67b7a7fd18298b47da32151c0a535d8849abf641983b20a00299",
+      "live_html": "<a href=\"\"></a>\n<div class=\"b\">\n<p><sub>sub</sub></p>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-5cc99e849a36bf0555ebdeab56af3342\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n<li><a href=\"javascript:;\"><em>B</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><a href=\"#a\">lk</a></p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p>[[raw]]<em>raw</em>[[/raw]]</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView5cc99e849a36bf0555ebdeab56af3342 = new YAHOO.widget.TabView('wiki-tabview-5cc99e849a36bf0555ebdeab56af3342');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>\n<p>[[=]]<br />\n<span style=\"text-decoration: line-through;\">strike</span><br />\n[[/=]]</p>",
+      "live_html_sha256": "b209b94e59e9a58aa6bb66907ed41fa31a42405fc930f77e1b9144b7af35acd0",
+      "saved_source_matches": true
+    },
+    "refcorr330-08": {
+      "slug": "refcorr330-08",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-08",
+      "source": "[[a_]][[tabview]]\n[[tab A]]\n[[a href=\"#a\"]]lk[[/a]]\n[[/tab]]\n[[/tabview]]\n\ntrail[[/a]]",
+      "source_sha256": "9e2a34946f115035f3debeed0cfe1eb5eff70c4a49535a69350d50ab38f192c5",
+      "live_html": "<p><a href=\"\">[[tabview]]<br />\n[[tab A]]<br /></a> <a href=\"#a\">lk</a>[[/tab]]<br />\n[[/tabview]]</p>\n<p>trail</p>",
+      "live_html_sha256": "0ef9586de94adbfb84c127686d6eae453863f4e7c1f7cd4c7d1d697104288b2c",
+      "saved_source_matches": true
+    },
+    "refcorr330-09": {
+      "slug": "refcorr330-09",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-09",
+      "source": "[[a_]][[tabview]]\n[[tab A]]\n[[a href=\"#a\"]]lk[[/a]]\n[[/tab]]\n[[/tabview]]\ntrail[[/a]]",
+      "source_sha256": "203c560d919eabe17aea22bea6d26cffc487a81b6c21ae04efb3a6a34373eded",
+      "live_html": "<p><a href=\"\">[[tabview]]<br />\n[[tab A]]<br /></a> <a href=\"#a\">lk</a>[[/tab]]<br />\n[[/tabview]]<br />\ntrail</p>",
+      "live_html_sha256": "c938d9d703c15a264ed0c05420b05ad1cf84bed29c024a6c1d969820bfa6f4e0",
+      "saved_source_matches": true
+    },
+    "refcorr330-10": {
+      "slug": "refcorr330-10",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-10",
+      "source": "[[a_]][[table]][[row]][[cell]][[a href=\"#a\"]]lk[[/a]][[/cell]][[/row]][[/table]]\n\ntrail[[/a]]",
+      "source_sha256": "5f899cd2c686f9309465450ac7bd78755e00e0f58de0c2eaa9d3b9350550f98d",
+      "live_html": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td><a href=\"#a\">lk</a></td>\n</tr>\n</table>\n<p>trail</p>",
+      "live_html_sha256": "e2c13b93e6ec76e8e52ee9bb2cacb74ca9b96567f224a08527942a3577a456c5",
+      "saved_source_matches": true
+    },
+    "refcorr330-11": {
+      "slug": "refcorr330-11",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-11",
+      "source": "[[a]][[tabview]]\n[[tab A]]\n[[a href=\"#a\"]]lk[[/a]]\n[[/tab]]\n[[/tabview]]\n\ntrail[[/a]]",
+      "source_sha256": "f807cdf9b623803997a93e54025d7fe61bb970486a004c8145760abba87a6176",
+      "live_html": "<p><a href=\"\">[[tabview]]<br />\n[[tab A]]<br /></a> <a href=\"#a\">lk</a><br />\n[[/tab]]<br />\n[[/tabview]]</p>\n<p>trail</p>",
+      "live_html_sha256": "e548a3e7cfbf9a936b1ab3077dbc3f333dae9dd162fb35ef4bb6abb636b8bab6",
+      "saved_source_matches": true
+    },
+    "refcorr330-12": {
+      "slug": "refcorr330-12",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-12",
+      "source": "[[a]][[table]]\n[[row]]\n[[cell]]__under__[[/cell]]\n[[hcell]][[span class=\"c\"]]sp[[/span]][[/hcell]]\n[[/row]]\n[[/table]]\n\n[[a]]##blue|col##\n: k : v\n[[/a]]\n[[note]]\n**bold**\n[[/note]][[/a]]",
+      "source_sha256": "b6cd2a53d4dea41fbab6b467f55a9fc2dd216d53a2cc6fb25d242a1e6b480aa4",
+      "live_html": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td><span style=\"text-decoration: underline;\">under</span></td>\n<th><span class=\"c\">sp</span></th>\n</tr>\n</table>\n<a href=\"\"></a><a href=\"\"><span style=\"color: blue\">col</span><br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<div class=\"wiki-note\">\n<p><strong>bold</strong></p>\n</div>",
+      "live_html_sha256": "8917cdd973bdcde2692bf7c642b793d71227e1d857b2d663ec28f06b726b157a",
+      "saved_source_matches": true
+    },
+    "refcorr330-13": {
+      "slug": "refcorr330-13",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-13",
+      "source": "[[a]][[table]][[row]][[cell]]c[[/cell]][[/row]][[/table]]\n\n[[a]]x\n: k : v\n[[/a]]\npost[[/a]]",
+      "source_sha256": "b778039866c71fb87722c87a7ee37ebedefae2023aa4d756f01f5b83ca08bca5",
+      "live_html": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<a href=\"\"></a><a href=\"\">x<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<p><br />\npost</p>",
+      "live_html_sha256": "cd1317204d4cfbd324175374b04263d1efcc018c5c8dfcfa287dda2d938b2df5",
+      "saved_source_matches": true
+    },
+    "refcorr330-14": {
+      "slug": "refcorr330-14",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-14",
+      "source": "[[a]][[table]][[row]][[cell]]c[[/cell]][[/row]][[/table]]\n[[a]]x\n: k : v\n[[/a]]\n[[note]]\nb\n[[/note]][[/a]]",
+      "source_sha256": "e5b5ef80bc3c5aa6a2cddc65fae629ae3d88846ea2dfa19918a9c0039020de9d",
+      "live_html": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<a href=\"\"></a><a href=\"\">x<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<div class=\"wiki-note\">\n<p>b</p>\n</div>",
+      "live_html_sha256": "e64466072e43e4fa42ad470617fc6ec4b5c63faeeaa8254d62770ad8fe3c96f6",
+      "saved_source_matches": true
+    },
+    "refcorr330-15": {
+      "slug": "refcorr330-15",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-15",
+      "source": "[[a]][[div]]\nd\n[[/div]]\n\n[[a]]x\n: k : v\n[[/a]]\n[[note]]\nb\n[[/note]][[/a]]",
+      "source_sha256": "099b7adb69adb7f81cd0d48a17f4536ebe5aa7b2d57acc477c32e9763c321e32",
+      "live_html": "<a href=\"\"></a>\n<div>\n<p>d</p>\n</div>\n<a href=\"\">x<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<div class=\"wiki-note\">\n<p>b</p>\n</div>",
+      "live_html_sha256": "43972c335fd84513aeceb1ee2dab2317b564ef871e241488faec64b7a342e734",
+      "saved_source_matches": true
+    },
+    "refcorr330-16": {
+      "slug": "refcorr330-16",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr330-16",
+      "source": "[[a]][[table]][[row]][[cell]]c[[/cell]][[/row]][[/table]]\n\n[[a]]x[[/a]]\n[[note]]\nb\n[[/note]][[/a]]",
+      "source_sha256": "7169594a017952906bf484eb401df70246310c817a4470eda0ab4f0f4ea7371a",
+      "live_html": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<p><a href=\"\"></a><a href=\"\">x</a></p>\n<div class=\"wiki-note\">\n<p>b</p>\n</div>",
+      "live_html_sha256": "cb1260471e13014e043b35d2d65ff26f8abe4e4473316013b26157e3ac5fbd49",
+      "saved_source_matches": true
+    }
+  }
+}

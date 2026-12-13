@@ -1,0 +1,18 @@
+{
+  "refcorr330-01": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<h1><span>H</span></h1>\n</dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+  "refcorr330-02": "<ul>\n<li>item1 <span>x</span>\n<h1><span>H</span></h1>\n</li>\n</ul>\n<ul>\n<li>item2</li>\n</ul>",
+  "refcorr330-03": "<ol>\n<li>item1 <span class=\"c\">x</span>\n<h2><span>H2</span></h2>\n</li>\n</ol>\n<ol>\n<li>item2</li>\n</ol>",
+  "refcorr330-04": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<h1><span>H</span></h1>\n</dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+  "refcorr330-05": "<ul>\n<li>item1 <span>x</span>\n<h1><span>H</span></h1>\n</li>\n</ul>\n<ul>\n<li>item2</li>\n</ul>",
+  "refcorr330-06": "<dl>\n<dt>t1</dt>\n<dd><span>x</span></dd>\n</dl>\n<h1><span>H</span></h1>\n<ul>\n<li>item1 <span>y</span></li>\n</ul>\n<h2><span>H2</span></h2>",
+  "refcorr330-07": "<a href=\"\"></a>\n<div class=\"b\">\n<p><sub>sub</sub></p>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-5cc99e849a36bf0555ebdeab56af3342\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n<li><a href=\"javascript:;\"><em>B</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><a href=\"#a\">lk</a></p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p>[[raw]]<em>raw</em>[[/raw]]</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView5cc99e849a36bf0555ebdeab56af3342 = new YAHOO.widget.TabView('wiki-tabview-5cc99e849a36bf0555ebdeab56af3342');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>\n<p>[[=]]<br />\n<span style=\"text-decoration: line-through;\">strike</span><br />\n[[/=]]</p>",
+  "refcorr330-08": "<p><a href=\"\">[[tabview]]<br />\n[[tab A]]<br /></a> <a href=\"#a\">lk</a>[[/tab]]<br />\n[[/tabview]]</p>\n<p>trail</p>",
+  "refcorr330-09": "<p><a href=\"\">[[tabview]]<br />\n[[tab A]]<br /></a> <a href=\"#a\">lk</a>[[/tab]]<br />\n[[/tabview]]<br />\ntrail</p>",
+  "refcorr330-10": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td><a href=\"#a\">lk</a></td>\n</tr>\n</table>\n<p>trail</p>",
+  "refcorr330-11": "<p><a href=\"\">[[tabview]]<br />\n[[tab A]]<br /></a> <a href=\"#a\">lk</a><br />\n[[/tab]]<br />\n[[/tabview]]</p>\n<p>trail</p>",
+  "refcorr330-12": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td><span style=\"text-decoration: underline;\">under</span></td>\n<th><span class=\"c\">sp</span></th>\n</tr>\n</table>\n<a href=\"\"></a><a href=\"\"><span style=\"color: blue\">col</span><br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<div class=\"wiki-note\">\n<p><strong>bold</strong></p>\n</div>",
+  "refcorr330-13": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<a href=\"\"></a><a href=\"\">x<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<p><br />\npost</p>",
+  "refcorr330-14": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<a href=\"\"></a><a href=\"\">x<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<div class=\"wiki-note\">\n<p>b</p>\n</div>",
+  "refcorr330-15": "<a href=\"\"></a>\n<div>\n<p>d</p>\n</div>\n<a href=\"\">x<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n<div class=\"wiki-note\">\n<p>b</p>\n</div>",
+  "refcorr330-16": "<p><a href=\"\"></a></p>\n<table>\n<tr>\n<td>c</td>\n</tr>\n</table>\n<p><a href=\"\"></a><a href=\"\">x</a></p>\n<div class=\"wiki-note\">\n<p>b</p>\n</div>"
+}
