@@ -280,6 +280,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $collapsibleDepth = 0;
         $unscoredDivDepth = 0;
         $divalignDepth = 0;
+        $noteDepth = 0;
         $bqDepth = 0;
         // REFCORR301 (#874): track innermost container kind ('scoped' vs 'bq')
         // so [[collapsible]]/[[tab]]/[[div]] nested *inside* `>` still scopes
@@ -323,6 +324,14 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     $divalignDepth--;
                     array_pop($containerStack);
                 }
+            } elseif ($tok[0] === 'Note' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'start') {
+                    $noteDepth++;
+                    $containerStack[] = 'scoped';
+                } elseif ($tok[1]['type'] === 'end' && $noteDepth > 0) {
+                    $noteDepth--;
+                    array_pop($containerStack);
+                }
             } elseif ($tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $bqDepth++;
@@ -331,7 +340,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     $bqDepth--;
                     array_pop($containerStack);
                 }
-            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0) {
+            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0 || $noteDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
                     $innermost = !empty($containerStack) ? $containerStack[count($containerStack) - 1] : '';

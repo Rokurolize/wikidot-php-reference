@@ -260,9 +260,13 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // trailing text into `<br />` instead of `<p>`).
                 $inlineTableCell = false;
                 $inlineDeflist = false;
+                $inlineList = false;
                 if ($matches[1] === '') {
                     if (isset($matches[7])) {
                         $inlineTableCell = (bool)$matches[7];
+                    }
+                    if (isset($matches[8])) {
+                        $inlineList = (bool)$matches[8];
                     }
                     if (isset($matches[6])) {
                         $openStart = intval($matches[6]);
@@ -277,6 +281,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                                 $inlineTableCell = true;
                             } elseif ($lineLead === ': ') {
                                 $inlineDeflist = true;
+                            } elseif (!isset($matches[8])
+                                && preg_match('/^ *[\*#] /', substr($this->wiki->source, $lineStartPos, $openStart - $lineStartPos)) === 1) {
+                                $inlineList = true;
                             }
                         }
                     }
@@ -287,7 +294,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // consumes the end token in the trailing cell and leaves <div>
                 // unclosed.
                 $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\r?\n$/', $body) === 1);
-                $body = rtrim($body, "\r\n") . (($inlineTableCell || $inlineDeflist || $endsWithPipeRow) ? '' : "\n");
+                $body = rtrim($body, "\r\n") . (($inlineTableCell || $inlineDeflist || $inlineList || $endsWithPipeRow) ? '' : "\n");
             }
             return $matches[1] . $matches[1] . $start . $body . $end;
         }
@@ -462,8 +469,10 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             // as an inline table cell.
             $outLineStart = strrpos($out, "\n");
             $outLinePos = ($outLineStart === false) ? 0 : $outLineStart + 1;
-            $matches[7] = (strlen($out) - $outLinePos >= 2
-                && substr($out, $outLinePos, 2) === '||');
+            $outLinePrefix = substr($out, $outLinePos);
+            $matches[7] = (strlen($outLinePrefix) >= 2
+                && substr($outLinePrefix, 0, 2) === '||');
+            $matches[8] = (preg_match('/^ *[\*#] /', $outLinePrefix) === 1);
             $out .= $this->process($matches);
             // REFCORR178 (#389): a scored explicit list ([[ul_]]/[[ol_]]) immediately
             // following [[/div]] on the next line (at top level or inside a blockquote)

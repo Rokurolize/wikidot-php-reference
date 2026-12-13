@@ -1,0 +1,22 @@
+{
+  "rc307-01": "<dl>\n<dt>t1</dt>\n<dd><a href=\"https://example.com\">sa1</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</dd>\n</dl>",
+  "rc307-02": "<dl>\n<dt>t1</dt>\n<dd><a href=\"https://example.com\">sa1</a>\n<hr /></dd>\n</dl>",
+  "rc307-03": "<dl>\n<dt>t1</dt>\n<dd><a href=\"https://example.com\">sa1</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</dd>\n</dl>",
+  "rc307-04": "<dl>\n<dt>t1</dt>\n<dd><a href=\"https://example.com\">a1</a></dd>\n</dl>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "rc307-05": "<dl>\n<dt>t1</dt>\n<dd><a href=\"https://example.com\">sa1</a>[[=]]</dd>\n</dl>\n<p>z<br />\n[[/=]]</p>",
+  "rc307-06": "<div class=\"wiki-note\">\n<p><a name=\"a1\"></a> <a href=\"https://example.com\">sa1</a></p>\n</div>",
+  "rc307-07": "<p>[[note]]<a href=\"https://example.com\">sa1</a>[[/note]]</p>",
+  "rc307-08": "<p>[[note]]<span>sp1</span>[[/note]]</p>",
+  "rc307-09": "<div class=\"wiki-note\">\n<blockquote><a href=\"https://example.com\">sa1</a></blockquote>\n</div>",
+  "rc307-10": "foo<a href=\"https://example.com\">x</a>",
+  "rc307-11": "<div>\n<p>x</p>\n</div>\n&#8212;&#8212;<a href=\"https://example.com\"></a><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.editClick(event)\">e</a>",
+  "rc307-12": "foo<a href=\"https://example.com\">x</a>",
+  "rc307-13": "foo<a href=\"https://example.com\">x</a>",
+  "rc307-14": "foo<a href=\"https://example.com\">x</a>",
+  "rc307-15": "<ol>\n<li>a<span>b</span>\n<div>c</div>\n</li>\n</ol>\n<p>d</p>",
+  "rc307-16": "<ul>\n<li>a<span>b</span>\n<div>c</div>\n</li>\n</ul>\n<p>d</p>",
+  "rc307-17": "<ol>\n<li>a\n<div>c</div>\n</li>\n<li>b</li>\n</ol>",
+  "rc307-18": "<dl>\n<dt>t1</dt>\n<dd>a<a href=\"https://example.com\"></a><a href=\"https://example.com\">sa1</a> x</dd>\n</dl>\n<p>y</p>",
+  "rc307-19": "<dl>\n<dt>t1</dt>\n<dd>a <a href=\"https://example.com\">sa1</a> x</dd>\n</dl>\n<div>\n<p>y</p>\n</div>",
+  "rc307-20": "<dl>\n<dt>t1</dt>\n<dd>a<a href=\"https://example.com\"></a><a href=\"https://example.com\">sa1</a> x\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</dd>\n</dl>"
+}

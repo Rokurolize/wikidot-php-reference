@@ -750,6 +750,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 $this->wiki->vars['scored_anchors'][$outerEndTok] = $lastSegStartTok;
                                 $out .= $outerEndTok;
                             }
+                        } elseif ($scored && $emitConsumed !== '' && !empty($segScoredFlags[$splitCount])
+                            && preg_match('/(?:^|\n)[ \t]*: [^\n]*$/', $out) === 1
+                            && preg_match('/^\n{1,2}(?:[ \t]*\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|collapsible\b|note\b)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z))/i', substr($source, $fullEnd + $consumedLen)) === 1) {
+                            // REFCORR307 (#898): mark the outer scored [[/a]] boundary after
+                            // trailing text on a `: ` deflist line so Deflist::parse() collapses
+                            // newlines before an immediately following Div/Collapsible/Note/Clearfloat/Horiz.
+                            $out .= $this->wiki->addToken($this->rule, array(
+                                'type' => 'scored_tail_end',
+                                'scored' => true,
+                            ));
                         }
                     } else {
                         $sOpts = array('type' => 'start', 'attrs' => $attrs);
@@ -1081,10 +1091,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $prefix = '';
-            // REFCORR147 (#269) & REFCORR192 (#438): do not hoist leading inner
-            // horizontal whitespace outside <a> when scored [[a_]] collapsed a
-            // preceding single line break (or is whitespace-only after joining).
-            if ($leadSpace && !(($scoredJoinedPrev && ($body === '' || $scoredJoinedSingleNl)) || ($scored && !empty($prevCollapsedTrailBreak)))) {
+            // REFCORR147 (#269), REFCORR192 (#438) & REFCORR307 (#896): do not
+            // hoist leading inner horizontal whitespace outside <a> when scored
+            // [[a_]] joined onto a preceding line across 1-2 line breaks.
+            if ($leadSpace && !($scoredJoinedPrev || ($scored && !empty($prevCollapsedTrailBreak)))) {
                 $prevChar = ($out !== '') ? substr($out, -1) : '';
                 if ($prevChar !== '' && $prevChar !== "\n" && $prevChar !== ' ' && $prevChar !== "\t") {
                     $prefix = ' ';
