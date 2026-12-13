@@ -15,7 +15,7 @@
 {"id": "i2500-p03-li-tadv", "output": "<div class=\"case-p03\"><ul>\n<li><table>\n<tr>\n<td>in-li</td>\n</tr>\n</table></li>\n</ul></div>"}
 {"id": "i2500-p13-li-simple-table", "output": "<div class=\"case-p13\"><ul>\n<li>|| A || B ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>C</td>\n<td>D</td>\n</tr>\n</table></li>\n</ul></div>"}
 {"id": "i2500-p26-crossed-div-cells", "output": "<table>\n<tr>\n<td><div class=\"x\"><p>A</p>\n\n</div></td>\n<td><p>B</p>\n\n</td>\n</tr>\n</table>"}
-{"id": "i2493-bq-tadv-unprefixed", "output": "<blockquote><table>\n<tr>\n<td>A</td>\n</tr>\n</table></blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>"}
+{"id": "i2493-bq-tadv-unprefixed", "output": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]A[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>"}
 {"id": "i2498-nested-tadv-bq-list", "output": "<table>\n<tr>\n<td><blockquote><p>q</p>\n\n</blockquote>\n[[table]]<br />\n[[row]]</td>\n<td><p>inner</p>\n\n</td>\n</tr>\n</table><ul>\n<li>li1</li>\n</ul>"}
 {"id": "i2525-hash-if-wrong-case", "output": "<p>A: B: C: D: E:[[#if<br />\n1 | T | F]] F:[[#ifexpr<br />\n1 | T | F]]</p>"}
 {"id": "i2526-expr-mod-sub1", "output": "<p>A:512&#160;B:NAN C:INF D:-1&#160;E:1&#160;F:false</p>"}

@@ -1,0 +1,18 @@
+{
+  "rc260-01": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]A[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc260-02": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]c1[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]<br />\nafter</p>",
+  "rc260-03": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]H[[/hcell]]<br />\n[[cell]]C[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc260-04": "<blockquote>\n<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]deep[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>\n</blockquote>",
+  "rc260-05": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]A[[/cell]]<br />\n[[/row]]</p>\n</blockquote>\n<p>[[/table]]<br />\nafter</p>",
+  "rc260-06": "<blockquote>\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>\n</blockquote>\n<p>after</p>",
+  "rc260-07": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n[[div class=&quot;d&quot;]]inner[[/div]]<br />\n[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+  "rc260-08": "<blockquote>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>\n<p>after</p>",
+  "rc260-09": "<blockquote>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n</blockquote>\n<p>after</p>",
+  "rc260-10": "<blockquote>\n<ol>\n<li>one</li>\n<li>two</li>\n</ol>\n</blockquote>\n<p>after</p>",
+  "rc260-11": "<blockquote>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n</blockquote>\n<p>after</p>",
+  "rc260-12": "<blockquote>\n<ul>\n<li>one</li>\n</ul>\n</blockquote>\nafter",
+  "rc260-13": "<blockquote>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>\n<p><br />\nafter</p>",
+  "rc260-14": "<blockquote>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>\n<br />",
+  "rc260-15": "<blockquote>\n<ul>\n<li>x</li>\n</ul>\n<br /></blockquote>\n<p>after</p>",
+  "rc260-16": "<ul>\n<li>x</li>\n</ul>\nafter"
+}

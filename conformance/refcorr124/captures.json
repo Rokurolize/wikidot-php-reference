@@ -89,7 +89,9 @@
       "source": "> [[table]]\n> [[row]]\n> [[cell]]A[[/cell]]\n[[/row]]\n[[/table]]",
       "source_sha256": "0609cbbb6abe96789e3f916b2e2c8060619a5376db94b02473dddfabc2a689af",
       "expected_html": "<blockquote>\n<table>\n<tr>\n<td>A</td>\n</tr>\n</table>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
-      "expected_html_sha256": "6045c61366902c6592271a2995fb5a1e07807e6f90505c31fc9c8ff548a1c30c"
+      "expected_html_sha256": "6045c61366902c6592271a2995fb5a1e07807e6f90505c31fc9c8ff548a1c30c",
+      "live_html": "<blockquote>\n<p>[[table]]<br />\n[[row]]<br />\n[[cell]]A[[/cell]]</p>\n</blockquote>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "superseded_by": "REFCORR260 (#710, standalone live-verified on w115-fix710-r95)"
     },
     "i191-ctrl-size-table-newline-close": {
       "role": "control",
