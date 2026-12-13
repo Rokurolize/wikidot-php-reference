@@ -938,6 +938,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $body = "\n" . $body;
                             $scoredBqWrap = true;
                         }
+                    } elseif (preg_match('/(?:^|\n)>+ [^\n]*$/', $out) === 1) {
+                        // REFCORR311 (#909): when a multiline scored [[a_]] opens on a
+                        // `>+ ` blockquote line and its body begins with a newline
+                        // followed by non-blockquote content, preserve the leading newline
+                        // so Blockquote closes before the body rather than pulling it
+                        // inside <blockquote>.
+                        $body = "\n" . $body;
                     }
                 }
                 if (!$scoredVoidBlockBody

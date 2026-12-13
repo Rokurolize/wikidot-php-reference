@@ -382,6 +382,20 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 $swallowFinalEnd = true;
             }
         }
+        if (!$swallowFinalEnd
+            && preg_match('/' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n+)\z/', $return, $sem)) {
+            $setok = isset($this->wiki->tokens[(int)$sem[1]]) ? $this->wiki->tokens[(int)$sem[1]] : null;
+            if ($setok !== null
+                && $setok[0] === 'Anchor'
+                && isset($setok[1]['type']) && $setok[1]['type'] === 'start'
+                && !empty($setok[1]['scored'])) {
+                // REFCORR311 (#909): at depth >= 2, live Wikidot's original Blockquote
+                // renderer pads nested </blockquote> with spaces inside the unclosed <a>,
+                // which Stage 2 Tidy hoists to a single space before <a></a>.
+                $return = substr($return, 0, -strlen($sem[2])) . (count($stack) > 1 ? ' ' : '');
+                $swallowFinalEnd = true;
+            }
+        }
         if (!$swallowFinalEnd) {
             $return .= "\n";
         }

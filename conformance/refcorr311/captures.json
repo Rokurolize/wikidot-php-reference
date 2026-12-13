@@ -1,0 +1,192 @@
+{
+  "provenance": {
+    "round": "REFCORR311",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T08:11:15.026927+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#908",
+      "#909"
+    ]
+  },
+  "cases": {
+    "rc311-01": {
+      "slug": "rc311-01",
+      "issue": "#908",
+      "desc": "minimal reproducer: +* Head 1\\ + [[span_]]\\nplain\\n[[/span]] before +* Head 2",
+      "source": "+* Head 1\\\n[[span_]]\nplain\n[[/span]]\n\n+* Head 2",
+      "source_sha256": "8b557b757d81c10be17df606aa5dc3e12ebf8604954b9256f12d18c172074987",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:28.185865+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\nplain\n<h1><span>Head 2</span></h1>",
+      "live_html_sha256": "c7a56528f5f7d94a225ea34522e5bf26cbea6619495f5aad5b88a4e74b393518"
+    },
+    "rc311-02": {
+      "slug": "rc311-02",
+      "issue": "#908",
+      "desc": "regular + Head 1\\ + [[span_]]\\nplain\\n[[/span]] before + Head 2",
+      "source": "+ Head 1\\\n[[span_]]\nplain\n[[/span]]\n\n+ Head 2",
+      "source_sha256": "d2538002a1fe939f368ff4cb2b7b6fb9d4b36146f03277c866a64ca883e611a1",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:31.458206+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\nplain\n<h1><span>Head 2</span></h1>",
+      "live_html_sha256": "c7a56528f5f7d94a225ea34522e5bf26cbea6619495f5aad5b88a4e74b393518"
+    },
+    "rc311-03": {
+      "slug": "rc311-03",
+      "issue": "#908",
+      "desc": "multiline body in scored [[span_]] crossing +* Head 1 to +* Head 2",
+      "source": "+* Head 1\\\n[[span_]]\nline 1\nline 2\n[[/span]]\n\n+* Head 2",
+      "source_sha256": "c4b92ce03293fa3cae41c7663f4d154fe47e1ce367f06ec0db4ed40dd9b79369",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:34.684461+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\nline 1<br />\nline 2\n<h1><span>Head 2</span></h1>",
+      "live_html_sha256": "1c9cb2fcec000c8c8a4508016fab3a703d7f708d6a9c31f15d0c09d1d01f36d6"
+    },
+    "rc311-04": {
+      "slug": "rc311-04",
+      "issue": "#908",
+      "desc": "+* Head 1\\ + [[span_]]\\nplain\\n[[/span]] before ---- horiz",
+      "source": "+* Head 1\\\n[[span_]]\nplain\n[[/span]]\n\n----",
+      "source_sha256": "2b21da18a91b154cc912427e88ded5f53f933fd5320d939d596eac66ba62d405",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:38.024368+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\nplain\n<hr />",
+      "live_html_sha256": "e3b3937235f567863fb19c67f97bd856dbe623658a0d9c826c06a3bb865cd423"
+    },
+    "rc311-05": {
+      "slug": "rc311-05",
+      "issue": "#908",
+      "desc": "+* Head 1\\ + [[span_]]\\nplain\\n[[/span]] before [[div]]",
+      "source": "+* Head 1\\\n[[span_]]\nplain\n[[/span]]\n\n[[div]]\nbox\n[[/div]]",
+      "source_sha256": "661be52e57d4a5f3973e41b56b44ab07d597d4201d37540442250e747d8ca7dc",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:41.384441+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\nplain\n<div>\n<p>box</p>\n</div>",
+      "live_html_sha256": "b4fc3afb5ca700d0b8a39998b32a158590cb174c1ff95fed85dab603ff854966"
+    },
+    "rc311-06": {
+      "slug": "rc311-06",
+      "issue": "#908",
+      "desc": "control: +* Head 1\\ + [[span_]]\\nplain\\n[[/span]] at EOF",
+      "source": "+* Head 1\\\n[[span_]]\nplain\n[[/span]]",
+      "source_sha256": "31bd037804ae66bc2cf9ab94034d83e48b97ff5c600a4da7d371633007378eff",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:44.559960+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\nplain",
+      "live_html_sha256": "12f3e41b6fe4cee076b4dfe7f04022f14cec92f149639cd7930451386c4ed70e"
+    },
+    "rc311-07": {
+      "slug": "rc311-07",
+      "issue": "#908",
+      "desc": "control: +* Head 1\\ + [[span_]]\\nplain\\n[[/span]] before paragraph",
+      "source": "+* Head 1\\\n[[span_]]\nplain\n[[/span]]\n\nbar",
+      "source_sha256": "55763f8e247112d4a1003aace14f4ccd4bb6eefc23dd83281180829d25137aa7",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:47.797985+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\n<p>plainbar</p>",
+      "live_html_sha256": "36c25b4e59399260fa0e3c8e508e2be7c31fc1eda9c54d7d3904751211e86b0d"
+    },
+    "rc311-08": {
+      "slug": "rc311-08",
+      "issue": "#908",
+      "desc": "control: +* Head 1\\ + [[span_]]\\nplain\\n[[/span]] + trailing space before +* Head 2",
+      "source": "+* Head 1\\\n[[span_]]\nplain\n[[/span]] \n\n+* Head 2",
+      "source_sha256": "b2b19558c51ceec48ba54fa0d0aed1ba34bab9a1df6790d4837b08d84d4ef263",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:50.972606+00:00",
+      "live_html": "<h1><span>Head 1</span></h1>\n<p>plain</p>\n<h1><span>Head 2</span></h1>",
+      "live_html_sha256": "e9a13feff69f291a70afd301e04a78950519fac8fcb53a2eeb2e75d9976edf2b"
+    },
+    "rc311-09": {
+      "slug": "rc311-09",
+      "issue": "#909",
+      "desc": "minimal reproducer depth 1: > a\\ + multiline scored [[a_]] exiting blockquote",
+      "source": "> a\\\n[[a_ href=\"https://example.com\"]]\nb\n[[/a]]",
+      "source_sha256": "9889ace71374e3c956dcad95c6582a73ea87a861d0836d9cd8b5a236db9ee1a5",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:52.285117+00:00",
+      "live_html": "<blockquote>a<a href=\"https://example.com\"></a></blockquote>\n<a href=\"https://example.com\">b</a>",
+      "live_html_sha256": "ec859415057a2d368f5fd5bac279444a188fea027ed97256356fcfdb9cc72ea3"
+    },
+    "rc311-10": {
+      "slug": "rc311-10",
+      "issue": "#909",
+      "desc": "minimal reproducer depth 2: >> a\\ + multiline scored [[a_]] exiting blockquote",
+      "source": ">> a\\\n[[a_ href=\"https://example.com\"]]\nb\n[[/a]]",
+      "source_sha256": "d09af67dc4b3edcff364052feb03916cbd6ed251a12c499d4d815f0bb9b112a1",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:55.637800+00:00",
+      "live_html": "<blockquote>\n<blockquote>a <a href=\"https://example.com\"></a></blockquote>\n</blockquote>\n<a href=\"https://example.com\">b</a>",
+      "live_html_sha256": "b5b584f67fb161bf5854f5494e98d0c34d6a963a2d4ec6265f6d39225306f7f4"
+    },
+    "rc311-11": {
+      "slug": "rc311-11",
+      "issue": "#909",
+      "desc": "inline depth 1: > a [[a_]]\\nb\\n[[/a]] without backslash continuation",
+      "source": "> a [[a_ href=\"https://example.com\"]]\nb\n[[/a]]",
+      "source_sha256": "b5fa97a280447f749719e1feb3f7e19f7d44700e62a3a0197bd8a58ecd8b5b87",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:10:58.870844+00:00",
+      "live_html": "<blockquote>a <a href=\"https://example.com\"></a></blockquote>\n<a href=\"https://example.com\">b</a>",
+      "live_html_sha256": "03c335ed4bdeb79cfbbf7b730b0ef09229bb50f4a26ca541a7d87e3e1f2d4a79"
+    },
+    "rc311-12": {
+      "slug": "rc311-12",
+      "issue": "#909",
+      "desc": "inline depth 2: >> a [[a_]]\\nb\\n[[/a]] without backslash continuation",
+      "source": ">> a [[a_ href=\"https://example.com\"]]\nb\n[[/a]]",
+      "source_sha256": "f3e6ea2c7b8593ba813aab465f6843063846c37b5e180aeadb1eaab60fabf343",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:11:02.091734+00:00",
+      "live_html": "<blockquote>\n<blockquote>a <a href=\"https://example.com\"></a></blockquote>\n</blockquote>\n<a href=\"https://example.com\">b</a>",
+      "live_html_sha256": "b5b584f67fb161bf5854f5494e98d0c34d6a963a2d4ec6265f6d39225306f7f4"
+    },
+    "rc311-13": {
+      "slug": "rc311-13",
+      "issue": "#909",
+      "desc": "depth 1 > a\\ + multiline scored [[a_]] with two body lines outside blockquote",
+      "source": "> a\\\n[[a_ href=\"https://example.com\"]]\nb\nc\n[[/a]]",
+      "source_sha256": "2d35de3f0c037aeee8b01c26e24732e1092906d6b5880edddb8774e25cdc534c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:11:05.275995+00:00",
+      "live_html": "<blockquote>a<a href=\"https://example.com\"></a></blockquote>\n<a href=\"https://example.com\">b<br />\nc</a>",
+      "live_html_sha256": "0289974609fc6c39c7744ef3b116b1449f883341afd7836003ccb1cf4e080444"
+    },
+    "rc311-14": {
+      "slug": "rc311-14",
+      "issue": "#909",
+      "desc": "control: > a\\ + multiline scored [[a_]] continuing inside > b blockquote",
+      "source": "> a\\\n[[a_ href=\"https://example.com\"]]\n> b\n[[/a]]",
+      "source_sha256": "719a594895bb11c98b566376313e871400811989b9dbedd587cdca34db8ad489",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:11:08.426914+00:00",
+      "live_html": "<blockquote>\n<p>a<a href=\"https://example.com\">b</a></p>\n</blockquote>",
+      "live_html_sha256": "be4f1c9b3a408bb31f96e9403236a5826940b880ccc8400e9df3b1f0a1371388"
+    },
+    "rc311-15": {
+      "slug": "rc311-15",
+      "issue": "#909",
+      "desc": "control: > a\\ + multiline unscored [[a]] exiting blockquote",
+      "source": "> a\\\n[[a href=\"https://example.com\"]]\nb\n[[/a]]",
+      "source_sha256": "be224530e14da6f8ca0055aabb623af0bde51b3ce3a8a097285a8a56eadcf892",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:11:11.730139+00:00",
+      "live_html": "<blockquote>\n<p>a<a href=\"https://example.com\"></a></p>\n</blockquote>\n<p><a href=\"https://example.com\">b<br /></a></p>",
+      "live_html_sha256": "4d1621bc8c333cc28ffcb3bf56e3ebecf4ea0b40696676a509a2b7bfef03459b"
+    },
+    "rc311-16": {
+      "slug": "rc311-16",
+      "issue": "#909",
+      "desc": "control: > a\\ + single-line scored [[a_]]b[[/a]]",
+      "source": "> a\\\n[[a_ href=\"https://example.com\"]]b[[/a]]",
+      "source_sha256": "a42d7f678c39e26f7ddd69d74f428d6797dcb8016541a9eb074b7904b4077e85",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:11:15.026392+00:00",
+      "live_html": "<blockquote>a<a href=\"https://example.com\">b</a></blockquote>",
+      "live_html_sha256": "cea62446cff9676d1bfe1273ede9462d65a4df3bd8103ba7d961f9ac258a2941"
+    }
+  }
+}

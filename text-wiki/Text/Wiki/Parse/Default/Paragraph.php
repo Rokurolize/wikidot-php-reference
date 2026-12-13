@@ -938,6 +938,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenSplitLeadInsideExplicitList = false;
         $seenStandaloneBlock = false;
         $seenTextBetweenNativeLists = false;
+        $seenTextAfterHeading = false;
         $depth = 0;
         foreach ($segments as $seg) {
             if (isset($seg['token'])) {
@@ -1027,6 +1028,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         // REFCORR233 (#589): depth-0 inline text between chained native
                         // lists is the lead-in for the next native list, not trailing prose.
                         $seenTextBetweenNativeLists = false;
+                    } elseif ($seenTextAfterHeading && $depth === 1) {
+                        // REFCORR311 (#908): depth-0 inline text after a Heading that leads
+                        // into a subsequent block (e.g. scored [[span_]] before Heading and
+                        // another block) is a block lead-in, not trailing prose.
+                        $seenTextAfterHeading = false;
                     }
                     $seenBlock = true;
                 } elseif (Text_Wiki_Internal_TokenTraits::isEndType($type)
@@ -1054,6 +1060,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                         $firstBlockRule = $ruleLower;
                         $seenBlock = true;
                         $seenStandaloneBlock = true;
+                    } elseif ($seenTextAfterHeading) {
+                        $seenTextAfterHeading = false;
+                        $seenStandaloneBlock = true;
                     }
                 }
                 continue;
@@ -1068,6 +1077,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 }
                 if ($firstBlockRule === 'list' && !$firstBlockIsExplicitList) {
                     $seenTextBetweenNativeLists = true;
+                    continue;
+                }
+                if ($firstBlockRule === 'heading') {
+                    $seenTextAfterHeading = true;
                     continue;
                 }
                 return false;
@@ -1089,7 +1102,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
             return false;
         }
-        if ($seenTextBetweenNativeLists) {
+        if ($seenTextBetweenNativeLists || $seenTextAfterHeading) {
             return false;
         }
         return $seenBlock && ($seenLead
