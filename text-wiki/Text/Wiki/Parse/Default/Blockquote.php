@@ -51,7 +51,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
     * 
     */
     
-    public $regex = '/\n((\>).*\n)(?!(\>))/Us';
+    public $regex = '/\n(>.*\n)(?!>)/Us';
 
     /**
     * 
@@ -92,12 +92,12 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             PREG_SET_ORDER
         );
         
-        // a stack of starts and ends; we keep this so that we know what
-        // indent level we're at.
-        $stack = array();
+        // the number of currently open levels; only this count is ever
+        // read, so the dummy values the old stack pushed were dead.
+        $depth = 0;
         
         // loop through each list-item element.
-        foreach ($list as $key => $val) {
+        foreach ($list as $val) {
             
             // $val[0] is the full matched list-item line
             // $val[1] is the number of initial '>' chars (indent level)
@@ -110,13 +110,12 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             $text = $val[2];
             
             // add a level to the list?
-            while ($level > count($stack)) {
+            while ($level > $depth) {
                 
                 // the current indent level is greater than the number
-                // of stack elements, so we must be starting a new
-                // level.  push the new level onto the stack with a 
-                // dummy value (boolean true)...
-                array_push($stack, true);
+                // of open levels, so we must be starting a new
+                // level...
+                $depth++;
                 
                 $return .= "\n";
                 
@@ -133,13 +132,13 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             }
             
             // remove a level?
-            while (count($stack) > $level) {
+            while ($depth > $level) {
                 
-                // as long as the stack count is greater than the
+                // as long as the open-level count is greater than the
                 // current indent level, we need to end list types.
-                // continue adding end-list tokens until the stack count
+                // continue adding end-list tokens until the open count
                 // and the indent level are the same.
-                array_pop($stack);
+                $depth--;
                 
                 $return .= "\n\n";
                 
@@ -147,7 +146,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                     $this->rule, 
                     array (
                         'type' => 'end',
-                        'level' => count($stack)
+                        'level' => $depth
                     )
                 );
                 
@@ -165,17 +164,17 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             $return .= $text;
         }
         
-        // the last line may have been indented.  go through the stack
-        // and create end-tokens until the stack is empty.
+        // the last line may have been indented.  create end-tokens
+        // until no levels remain open.
         $return .= "\n";
         
-        while (count($stack) > 0) {
-            array_pop($stack);
+        while ($depth > 0) {
+            $depth--;
             $return .= $this->wiki->addToken(
                 $this->rule, 
                 array (
                     'type' => 'end',
-                    'level' => count($stack)
+                    'level' => $depth
                 )
             );
         }

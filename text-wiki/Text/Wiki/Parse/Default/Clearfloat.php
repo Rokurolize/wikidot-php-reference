@@ -43,7 +43,7 @@ class Text_Wiki_Parse_Clearfloat extends Text_Wiki_Parse {
      * 
      */
     
-    public $regex = '/^([~]{4,})(>|<)?$/m';
+    public $regex = '/^(?:~{4,})(>|<)?$/m';
 
     /**
      * 
@@ -58,7 +58,7 @@ class Text_Wiki_Parse_Clearfloat extends Text_Wiki_Parse {
      */
     
     function process($matches) {
-        $side = $matches[2] ?? null;
+        $side = $matches[1] ?? null;
         $options = array('side' => $side);
         return "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n";
     }
