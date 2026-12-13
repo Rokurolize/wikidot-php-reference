@@ -1,0 +1,18 @@
+{
+  "rc263-01": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"inlist\" class=\"image\" /></div>\ntext</li>\n</ul>",
+  "rc263-02": "<ul>\n<li>\n<div class=\"image-container floatright\"><img src=\"http://example.com/a.png\" alt=\"r\" class=\"image\" /></div>\ntext</li>\n</ul>",
+  "rc263-03": "<ol>\n<li>\n<div class=\"image-container aligncenter\"><img src=\"http://example.com/a.png\" alt=\"c\" class=\"image\" /></div>\ntext</li>\n</ol>",
+  "rc263-04": "<ul>\n<li>\n<div class=\"image-container alignleft\"><img src=\"http://example.com/a.png\" alt=\"l\" class=\"image\" /></div>\ntext</li>\n</ul>",
+  "rc263-05": "<ol>\n<li>\n<div class=\"image-container alignright\"><img src=\"http://example.com/a.png\" alt=\"r\" class=\"image\" /></div>\ntext</li>\n</ol>",
+  "rc263-06": "<ul>\n<li>lead\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"m\" class=\"image\" /></div>\ntail</li>\n</ul>",
+  "rc263-07": "<ul>\n<li>a\n<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"n\" class=\"image\" /></div>\nnested-tail</li>\n</ul>\n</li>\n</ul>",
+  "rc263-08": "<ul>\n<li>a\n<ol>\n<li>\n<div class=\"image-container aligncenter\"><img src=\"http://example.com/a.png\" alt=\"n2\" class=\"image\" /></div>\nnested-num-tail</li>\n</ol>\n</li>\n</ul>",
+  "rc263-09": "<ul>\n<li>a\n<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"n3\" class=\"image\" /></div>\nsub-tail</li>\n</ul>\n</li>\n<li>outer-next</li>\n</ul>",
+  "rc263-10": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\ntext</li>\n<li>second</li>\n</ul>",
+  "rc263-11": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\n<p>mid</p>\n<div class=\"image-container floatright\"><img src=\"http://example.com/b.png\" alt=\"i2\" class=\"image\" /></div>\nend</li>\n</ul>",
+  "rc263-12": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\ntext<br />\ncont</li>\n</ul>",
+  "rc263-13": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\ntext</li>\n</ul>\n<p>para-after</p>",
+  "rc263-14": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\n<strong>bold</strong> and <em>ital</em></li>\n</ul>",
+  "rc263-15": "<ul>\n<li><img src=\"http://example.com/a.png\" alt=\"inline\" class=\"image\" /> text</li>\n</ul>",
+  "rc263-16": "<blockquote>\n<div class=\"image-container floatright\"><img src=\"http://example.com/b.png\" alt=\"q\" class=\"image\" /></div>\n<p>qtext</p>\n</blockquote>"
+}
