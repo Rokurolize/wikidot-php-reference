@@ -1,0 +1,20 @@
+{
+  "rc268-01": "<ol>\n<li><a href=\"https://example.com/1\">O1</a> <a href=\"https://example.com/2\">O2</a> <a href=\"https://example.com/3\">O3</a></li>\n</ol>",
+  "rc268-02": "<ul>\n<li><a href=\"https://example.com/1\">U1</a> <a href=\"https://example.com/2\">U2</a> <a href=\"https://example.com/3\">U3</a></li>\n</ul>",
+  "rc268-03": "<ul>\n<li><a href=\"https://example.com/1\">U1</a> <a href=\"https://example.com/2\">U2</a> <a href=\"https://example.com/3\">U3</a></li>\n</ul>\n<ol>\n<li><a href=\"https://example.com/4\">O1</a> <a href=\"https://example.com/5\">O2</a> <a href=\"https://example.com/6\">O3</a></li>\n</ol>",
+  "rc268-04": "# <a href=\"https://example.com/1\">A</a># <a href=\"https://example.com/2\">B</a>",
+  "rc268-05": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">C1</a> <a href=\"https://example.com/3\">Uncl [[a href=&quot;</a><a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C2 End</p>",
+  "rc268-06": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">C1</a> <a href=\"https://example.com/3\">U1 [[a href=&quot;</a><a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/5\">https://example.com/5</a>&quot;]]C2 End</p>",
+  "rc268-07": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">C1</a> <a href=\"https://example.com/3\">C2</a> <a href=\"https://example.com/4\">Uncl [[a href=&quot;</a><a href=\"https://example.com/5\">https://example.com/5</a>&quot;]]C3 End</p>",
+  "rc268-08": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]C1 <a href=\"https://example.com/3\">Uncl [[a href=&quot;</a><a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C2 End</p>",
+  "rc268-09": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>\n<p>After<br /></p>\n<p>Next</p>",
+  "rc268-10": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a><br />\nAfter<br />\n<br />\nNext</p>",
+  "rc268-11": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a><br />\nAfter<br /></p>",
+  "rc268-12": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a></p>\n<p>After<br /></p>\n<p>Next</p>",
+  "rc268-13": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>",
+  "rc268-14": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>\n<div>\n<p>AfterDiv</p>\n</div>",
+  "rc268-15": "<p><a href=\"https://example.com/1\">One</a><a href=\"https://example.com/2\">Two</a><a href=\"https://example.com/3\">Three</a></p>",
+  "rc268-16": "<p><a href=\"https://example.com/1\">One</a><a href=\"https://example.com/2\">Two</a><a href=\"https://example.com/3\">Three</a></p>",
+  "rc268-17": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+  "rc268-18": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a>"
+}
