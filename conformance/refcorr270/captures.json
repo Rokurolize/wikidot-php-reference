@@ -1,0 +1,161 @@
+{
+  "provenance": {
+    "round": "REFCORR270",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) with PageEditModule textarea saved_source_matches=true",
+    "issues": [
+      "Rokurolize/wikidot-php-reference#744",
+      "Rokurolize/wikidot-php-reference#745",
+      "Rokurolize/wikidot-php-reference#746"
+    ],
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc270-01": {
+      "slug": "w125-fix744-01",
+      "issue": "Rokurolize/wikidot-php-reference#744",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]U1 [[a href=\"https://example.com/3\"]]U2 [[a href=\"https://example.com/4\"]]C1[[/a]] Mid [[a href=\"https://example.com/5\"]]C2[[/a]] End[[/a]]",
+      "source_sha256": "da837645d95937db3ba476648d6ad57789109707a1640f0e72517ceaa1d58eb6",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">U1 [[a href=&quot;</a><a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C1 Mid <a href=\"https://example.com/5\">C2</a> End</p>",
+      "live_html_sha256": "44049ba03370b60b673c65ca4ff8109eb810f4782e5946e9fffb3b8c0f92fb5e"
+    },
+    "rc270-02": {
+      "slug": "w125-fix744-02",
+      "issue": "Rokurolize/wikidot-php-reference#744",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]U1 [[a href=\"https://example.com/3\"]]U2 [[a href=\"https://example.com/4\"]]U3 [[a href=\"https://example.com/5\"]]C1[[/a]] Mid [[a href=\"https://example.com/6\"]]C2[[/a]] End[[/a]]",
+      "source_sha256": "8a7666ac099e87939ad83845494ffa5a78364e152ac61088a937f91c3d0d2dc0",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">U1 [[a href=&quot;</a><a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]U3 [[a href=&quot;<a href=\"https://example.com/5\">https://example.com/5</a>&quot;]]C1 Mid <a href=\"https://example.com/6\">C2</a> End</p>",
+      "live_html_sha256": "35d9e3dad65fc52a09db9dec7e302ccc37789828a334f5f0b3725606131b2179"
+    },
+    "rc270-03": {
+      "slug": "w125-fix744-03",
+      "issue": "Rokurolize/wikidot-php-reference#744",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]U1 [[a href=\"https://example.com/3\"]]U2 [[a href=\"https://example.com/4\"]]C1[[/a]] M1 [[a href=\"https://example.com/5\"]]C2[[/a]] M2 [[a href=\"https://example.com/6\"]]C3[[/a]] End[[/a]]",
+      "source_sha256": "2d4a25817f2be66fd21ebd7d43056b70e051a6e4cf6fc4791832c49a6a94d16e",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">U1 [[a href=&quot;</a><a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C1 M1 <a href=\"https://example.com/5\">C2</a> M2 <a href=\"https://example.com/6\">C3</a> End</p>",
+      "live_html_sha256": "fc8eb566136789b5f0ea616fc061aafebafe1dfcb200d6260e0b57f887b0ebda"
+    },
+    "rc270-04": {
+      "slug": "w125-fix744-04",
+      "issue": "Rokurolize/wikidot-php-reference#744",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]U1 [[a href=\"https://example.com/3\"]]U2 [[a href=\"https://example.com/4\"]]C1[[/a]] Mid [[a href=\"https://example.com/5\"]]C2[[/a]] End",
+      "source_sha256": "c1ffa1548988d6ee02cd9edda904f21ba0d7e8394ee7a91a6f79f8e211f3374b",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]U1 [[a href=&quot;<a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C1 Mid <a href=\"https://example.com/5\">C2</a> End</p>",
+      "live_html_sha256": "9a5e6919fadd900e0e0391b8512cb14eda6a2ef96d9379f632e85e49f41cc3f7"
+    },
+    "rc270-05": {
+      "slug": "w125-fix744-05",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n----\nAfter[[/a]]",
+      "source_sha256": "42c20d22f6cf2bccf55058c36201bb6487b2463bed72faa3e9f8d2621c8d7a02",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>\n<hr />\n<p>After</p>",
+      "live_html_sha256": "7f9021905c77013636e87783993a0ed9cad8c6f32960f73977d5a00d80836df3"
+    },
+    "rc270-06": {
+      "slug": "w125-fix744-06",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n> Quoted line\n[[/a]]",
+      "source_sha256": "86d7689f803d9e0cf198d16c3525521cf572e146bec9099e0f8827b130ff4986",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>\n<blockquote>\n<p>Quoted line</p>\n</blockquote>",
+      "live_html_sha256": "e552d245d887d3733c4cbeb48b9dd684a9485603be665334abc61640f6e9500e"
+    },
+    "rc270-07": {
+      "slug": "w125-fix744-07",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n* Item1\n* Item2\n[[/a]]",
+      "source_sha256": "96932656ee1668e805afe7c88b8ebdba41dc11f80ac8daecf086f932262ad42b",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>* Item1</p>\n<ul>\n<li>Item2</li>\n</ul>",
+      "live_html_sha256": "f50c817724ab325b362215845dd814c06b7cde8c39ab8e0a1a29542dfdb2cc39"
+    },
+    "rc270-08": {
+      "slug": "w125-fix744-08",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n# Item1\n# Item2\n[[/a]]",
+      "source_sha256": "1029a2a453d1c3659382b9e5aab0e438dffc1d1fae07e8345d6441ce0c169513",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a># Item1</p>\n<ol>\n<li>Item2</li>\n</ol>",
+      "live_html_sha256": "fea356d2c06f605234ce49e0bbb51bd99b3f1b61129f6203d6192bd67123e8c6"
+    },
+    "rc270-09": {
+      "slug": "w125-fix744-09",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n: Term : Def\n[[/a]]",
+      "source_sha256": "b9a63f0dfcb15856c79a4161b844e7635b98ae5a51a0324b34f4a371c1eac128",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>: Term : Def<br /></p>",
+      "live_html_sha256": "3112c4198981125181b6746beb7e7195bae0883aaadafe8b2bf642a9af3af1c3"
+    },
+    "rc270-10": {
+      "slug": "w125-fix744-10",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n+* Heading\n[[/a]]",
+      "source_sha256": "8e042306be61b7bfc696e6f22a328fb798d1b9204108937798c4ec66dedb8c2d",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>\n<h1><span>Heading</span></h1>",
+      "live_html_sha256": "534782cc7fb0060e1991b11e7a0c8074c2e78a0fcf5caf535ba6925d11152a03"
+    },
+    "rc270-11": {
+      "slug": "w125-fix744-11",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "# [[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]][[/a]]\n# Next",
+      "source_sha256": "23e7b25e25ef5b8e33ab85cc39d3dfeb91a1b291dbce98c9f2dc247fa866946c",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></li>\n<li>Next</li>\n</ol>",
+      "live_html_sha256": "5ca7e73bb1ac1d6a506f16c60933feb137fe0d91c221c39c276157bdfc210a37"
+    },
+    "rc270-12": {
+      "slug": "w125-fix744-12",
+      "issue": "Rokurolize/wikidot-php-reference#745",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n[[/a]]\n[[div]]\nAfterDiv\n[[/div]]",
+      "source_sha256": "f790b1448d6dd6d027867a323c9828b47e7670f11420648b641e6fe68daf04c9",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>\n<div>\n<p>AfterDiv</p>\n</div>",
+      "live_html_sha256": "b52345161efdb307fcddecfda4c3b1ac9880b3efe65e4cd9fe3153b5f91a1a3f"
+    },
+    "rc270-13": {
+      "slug": "w125-fix744-13",
+      "issue": "Rokurolize/wikidot-php-reference#746",
+      "source": "[[note]]\n[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a href=\"https://example.com/3\"]]In2[[/a]]\n[[/a]]\n\nNext\n[[/note]]",
+      "source_sha256": "06eb28ff24ef3968b6dc1df1956cf80e8d9ff5a501edd7000b0fe12aa9f0fd23",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a><br /></p>\n<p>Next</p>\n</div>",
+      "live_html_sha256": "df4a282512a1febee746d40adb027a0770cd14c9dcd1c990a40eed53180d097b"
+    },
+    "rc270-14": {
+      "slug": "w125-fix744-14",
+      "issue": "Rokurolize/wikidot-php-reference#746",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a href=\"https://example.com/3\"]]In2[[/a]]\n[[/a]]\n\nNext",
+      "source_sha256": "0bc9fd0d73c9053bd1b373ab77a0f342c0fe634a3a827b4f381efaf999109339",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a><br /></p>\n<p>Next</p>",
+      "live_html_sha256": "f8db1f9cddcd6668dd43ec81b57a3d311c4768fa45c87a95edceacfdea308d1a"
+    },
+    "rc270-15": {
+      "slug": "w125-fix744-15",
+      "issue": "Rokurolize/wikidot-php-reference#746",
+      "source": "[[div]]\n[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]]\n\nMid [[a href=\"https://example.com/3\"]]In2[[/a]]\n[[/a]]\n\nNext\n[[/div]]",
+      "source_sha256": "34c4aa21ca262ccdeff3af73a01d23b74886834472068f869870143cfb35002b",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a></p>\n<p>Mid <a href=\"https://example.com/3\">In2</a><br /></p>\n<p>Next</p>\n</div>",
+      "live_html_sha256": "1d7c8933cd783fc99d99c14aa24b2888823d3de8a84f941e78ef6b851dc3ba45"
+    },
+    "rc270-16": {
+      "slug": "w125-fix744-16",
+      "issue": "Rokurolize/wikidot-php-reference#746",
+      "source": "[[note]]\n[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] [[a href=\"https://example.com/3\"]]In2[[/a]][[/a]]\n\nNext\n[[/note]]",
+      "source_sha256": "60478451fd170de4b78c9b3e7b9c66cfdf1f36f83e777cd37cdbbecb285932a3",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>\n<p>Next</p>\n</div>",
+      "live_html_sha256": "2228fb9f036242c692743d799d6797c5680a07e28dada1819cf7f11a843769d1"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "rc270-01": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">U1 [[a href=&quot;</a><a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C1 Mid <a href=\"https://example.com/5\">C2</a> End</p>",
+  "rc270-02": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">U1 [[a href=&quot;</a><a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]U3 [[a href=&quot;<a href=\"https://example.com/5\">https://example.com/5</a>&quot;]]C1 Mid <a href=\"https://example.com/6\">C2</a> End</p>",
+  "rc270-03": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">U1 [[a href=&quot;</a><a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C1 M1 <a href=\"https://example.com/5\">C2</a> M2 <a href=\"https://example.com/6\">C3</a> End</p>",
+  "rc270-04": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]U1 [[a href=&quot;<a href=\"https://example.com/3\">https://example.com/3</a>&quot;]]U2 [[a href=&quot;<a href=\"https://example.com/4\">https://example.com/4</a>&quot;]]C1 Mid <a href=\"https://example.com/5\">C2</a> End</p>",
+  "rc270-05": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>\n<hr />\n<p>After</p>",
+  "rc270-06": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>\n<blockquote>\n<p>Quoted line</p>\n</blockquote>",
+  "rc270-07": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>* Item1</p>\n<ul>\n<li>Item2</li>\n</ul>",
+  "rc270-08": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a># Item1</p>\n<ol>\n<li>Item2</li>\n</ol>",
+  "rc270-09": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>: Term : Def<br /></p>",
+  "rc270-10": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a>\n<h1><span>Heading</span></h1>",
+  "rc270-11": "<ol>\n<li><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></li>\n<li>Next</li>\n</ol>",
+  "rc270-12": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>\n<div>\n<p>AfterDiv</p>\n</div>",
+  "rc270-13": "<div class=\"wiki-note\">\n<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a><br /></p>\n<p>Next</p>\n</div>",
+  "rc270-14": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a><br /></p>\n<p>Next</p>",
+  "rc270-15": "<div>\n<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a></p>\n<p>Mid <a href=\"https://example.com/3\">In2</a><br /></p>\n<p>Next</p>\n</div>",
+  "rc270-16": "<div class=\"wiki-note\">\n<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> <a href=\"https://example.com/3\">In2</a></p>\n<p>Next</p>\n</div>"
+}
