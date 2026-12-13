@@ -18,8 +18,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
+# REFCORR258 (#704, merged before REFCORR257 landed on main) reordered
+# Mathinline before Url/Email in text-wiki/Text/Wiki.php, which also causes
+# inline math inside URL hrefs to be claimed before Url::processDescr().
+# Replay the pre-REFCORR257 baseline with both Url.php.before-refcorr257 and
+# the pre-REFCORR258 Text/Wiki.php snapshot.
 BEFORE_MAP: dict[str, str] = {
     "Url.php.before-refcorr257": "text-wiki/Text/Wiki/Parse/Default/Url.php",
+    "../refcorr258/Wiki.php.before-refcorr258": "text-wiki/Text/Wiki.php",
 }
 
 
