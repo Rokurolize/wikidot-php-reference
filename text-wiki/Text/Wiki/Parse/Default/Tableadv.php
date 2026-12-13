@@ -715,10 +715,10 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($firstClosePos !== false) {
             $afterFirstClose = substr($rawBody, $firstClosePos + $closerLen);
             // Do not split glued `[[/table]][[/table]]` (REFCORR85/118 controls).
-            if ($afterFirstClose === '') {
+            if ($afterFirstClose === '' && ($head === '' || preg_match('~\[\[table\s~i', $rawBody) !== 1)) {
                 return $full;
             }
-            if ($afterFirstClose[0] === "\n") {
+            if ($afterFirstClose === '' || $afterFirstClose[0] === "\n" || stripos($afterFirstClose, '[[/table]]') !== false) {
                 $innerCloser = substr($rawBody, $firstClosePos, $closerLen);
                 $candBody = substr($rawBody, 0, $firstClosePos);
                 $candFull = $opener . $candBody . $innerCloser;

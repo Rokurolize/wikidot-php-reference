@@ -1,0 +1,5 @@
+{
+  "ood2-01-table-attr-outer-attr-inner-lf": "<table class=\"a\">\n<tr>\n<td>y</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+  "ood2-03-image-vt-and-ff-links": "<a href=\"//v\"><img src=\"/local--files//a.png\" alt=\"a.png\" class=\"image\" /></a> <a href=\"//f\"><img src=\"/local--files//b.png\" alt=\"b.png\" class=\"image\" /></a>",
+  "ood2-05-unwrapped-ol-horiz-deflist-and-closed-li": "<ol>\n<li style=\"list-style: none\">[[li]]open\n<hr />\n<dl>\n<dt>k1</dt>\n<dd>v1</dd>\n</dl>\n</li>\n</ol>\n<ol>\n<li>closed\n<hr />\n<dl>\n<dt>k2</dt>\n<dd>v2</dd>\n</dl>\n</li>\n</ol>"
+}

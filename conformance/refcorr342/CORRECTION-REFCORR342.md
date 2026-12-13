@@ -33,3 +33,6 @@ Live-captured correction case `refcorr342-01` is pinned to the supplied live cap
 - **Before refinement**: `refcorr342-12` rendered `: k : v` literal inside the closed item; **after refinement**: `12/12 PASS, 0/12 FAIL` in `verify_refcorr342.py`, matching the supplied live HTML for both correction cases (after the verifier's normalization). `refcorr342-01` (unwrapped path) is unchanged and still matches its live capture.
 - After the cleanup/generalization: `18/18 PASS, 0/18 FAIL` in `verify_refcorr342.py`; cases `13`–`18` are harness-derived controls/variations with no live claim, and no expectation in cases `01`–`12` changed.
 - Full validation: `php -l` on the modified PHP file, `python3 scripts/run_conformance.py --jobs 4`, and `python3 -m unittest scripts/test_fleet_tools.py` (see commit message for counts).
+
+
+Note: Synthetic unmeasured case(s) refcorr342-15 reconciled/superseded by live-verified REFCORR346.

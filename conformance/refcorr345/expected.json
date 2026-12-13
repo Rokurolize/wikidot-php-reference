@@ -1,6 +1,6 @@
 {
   "refcorr345-01": "<a href=\"#top\">top</a><a href=\"//dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a><br />\nnext",
-  "refcorr345-02": "<a href=\"/dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
+  "refcorr345-02": "<a href=\"//dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
   "refcorr345-03": "<a href=\"/x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
   "refcorr345-04": "<a href=\"/x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
   "refcorr345-05": "<a href=\"/dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",

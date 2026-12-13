@@ -1,0 +1,34 @@
+{
+  "round": "REFCORR346",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "live_access": true,
+  "cases": [
+    {
+      "id": "ood2-01-table-attr-outer-attr-inner-lf",
+      "page": "oc-ood2-20261214-01",
+      "classification": "correction",
+      "source": "[[table class=\"a\"]]\n[[table class=\"b\"]][[row]][[cell]]y[[/cell]][[/row]][[/table]][[/table]]",
+      "source_sha256": "cd88bb77abf3b3d124f72834b9675063e209ab3c2edf1b8be7eafbef153a496c",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"a\">\n<tr>\n<td>y</td>\n</tr>\n</table>\n<p>[[/table]]</p>"
+    },
+    {
+      "id": "ood2-03-image-vt-and-ff-links",
+      "page": "oc-ood2-20261214-03",
+      "classification": "correction",
+      "source": "[[image a.png link=\"\u000b/v\"]] [[image b.png link=\"\f/f\"]]",
+      "source_sha256": "3f5f76391e2da4b8c008015a832209020f056acda17606c71b16dcc152e20da9",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"//v\"><img src=\"/local--files//a.png\" alt=\"a.png\" class=\"image\" /></a> <a href=\"//f\"><img src=\"/local--files//b.png\" alt=\"b.png\" class=\"image\" /></a>"
+    },
+    {
+      "id": "ood2-05-unwrapped-ol-horiz-deflist-and-closed-li",
+      "page": "oc-ood2-20261214-05",
+      "classification": "correction",
+      "source": "[[ol_]]\n[[li]]open\n----\n: k1 : v1\n[[/ol]]\n\n[[ol_]]\n[[li]]closed\n----\n: k2 : v2\n[[/li]][[/ol]]",
+      "source_sha256": "978400f55566e124d6edc9b8245f1331ff8a4c5adb941899c7889b2b9960c9a4",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li]]open\n<hr />\n<dl>\n<dt>k1</dt>\n<dd>v1</dd>\n</dl>\n</li>\n</ol>\n<ol>\n<li>closed\n<hr />\n<dl>\n<dt>k2</dt>\n<dd>v2</dd>\n</dl>\n</li>\n</ol>"
+    }
+  ]
+}

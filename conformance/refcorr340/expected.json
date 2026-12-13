@@ -1,7 +1,7 @@
 {
   "refcorr340-01": "<p>[[table]]</p>\n<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
   "refcorr340-02": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
-  "refcorr340-03": "<p>[[table class=&quot;a&quot;]]</p>\n<table class=\"b\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+  "refcorr340-03": "<table class=\"a\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
   "refcorr340-04": "<p>[[table]]</p>\n<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
   "refcorr340-05": "<p>[[table]] [[table class=&quot;i&quot;]][[row]][[cell]]A[[/cell]][[/row]][[/table]][[/table]]</p>",
   "refcorr340-06": "<p>[[table class=&quot;x&quot;]][[table]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>",
@@ -10,8 +10,8 @@
   "refcorr340-09": "<p>[[table]]</p>\n<p>[[table]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>",
   "refcorr340-10": "<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>",
   "refcorr340-11": "<p>[[table class=&quot;a&quot;]][[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]</p>",
-  "refcorr340-12": "<p>[[table class=&quot;a&quot;]] [[table class=&quot;b&quot;]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]</p>",
-  "refcorr340-13": "<p>[[table class=&quot;a&quot;]]</p>\n<table class=\"b\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+  "refcorr340-12": "<table class=\"a\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+  "refcorr340-13": "<table class=\"a\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
   "refcorr340-14": "<p>[[table]]</p>\n<p>[[table class=&quot;t&quot;]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>",
   "refcorr340-15": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>"
 }

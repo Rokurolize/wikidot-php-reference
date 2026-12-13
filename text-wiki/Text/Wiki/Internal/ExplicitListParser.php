@@ -1298,8 +1298,7 @@ class Text_Wiki_Internal_ExplicitListParser
             $tk = isset($this->wiki->tokens[(int)$m[2]]) ? $this->wiki->tokens[(int)$m[2]] : null;
             if ($tk === null) { return $m[0]; }
             $ty = Text_Wiki_Internal_TokenTraits::tokenType($tk);
-            if ($tk[0] === 'Horiz') { $synthetic = "\n\n\n"; }
-            elseif ($this->isTokIn($m[2], array('Blockquote' => 'end', $this->rule => array('bullet_list_end', 'number_list_end')))) { $synthetic = "\n\n"; }
+            if ($this->isTokIn($m[2], array('Blockquote' => 'end', $this->rule => array('bullet_list_end', 'number_list_end')))) { $synthetic = "\n\n"; }
             else { return $m[0]; }
             return ($m[3] === $synthetic) ? ($m[1] . $this->addListTok('explicit_raw_nl')) : $m[0];
         }, $chunk);
