@@ -842,12 +842,22 @@ class Text_Wiki_Internal_ExplicitListParser
                         $chunk = $this->formatLiChunk($chunk, $liInSpan, $liScored && !$scoredNonFinalWrap && !$upperFollowLiTrailing && !$scoredTrailingTableDivalign, $wrapLast || $scoredTrailingTableDivalign, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi, ($liOpenScoredSpan && !$liOpenSize) && !$spanBlankLooseTail, $scoredPipeLeadBlank);
                     }
                     $unmatchedCloses = $this->scanUnmatchedCloses($chunk);
-                    if (!empty($unmatchedCloses['Blockquote'])) { $stack[$liFrameIdx]['bq_closed_in_li'] = true; }
+                    // General crossed-close framing: an unmatched block end inside
+                    // [[li]] crossed its container; record it per rule gated on the
+                    // matching open-context flag (Blockquote is unconditional).
+                    $crossedCloseMap = array(
+                        'Blockquote' => array(null, 'bq_closed_in_li'),
+                        'Div' => array('in_div', 'crossed_div_close'),
+                        'Note' => array('in_container', 'crossed_note_close'),
+                        'Collapsible' => array('in_container', 'crossed_collapsible_close'),
+                        'Divalign' => array('in_divalign', 'crossed_divalign_close'),
+                    );
+                    foreach ($crossedCloseMap as $crossedRule => $crossedSpec) {
+                        if (empty($unmatchedCloses[$crossedRule])) { continue; }
+                        if ($crossedSpec[0] !== null && empty($stack[$liFrameIdx][$crossedSpec[0]])) { continue; }
+                        $stack[$liFrameIdx][$crossedSpec[1]] = true;
+                    }
                     $hasUnmatchedDivClose = !empty($stack[$liFrameIdx]['in_div']) && !empty($unmatchedCloses['Div']);
-                    if ($hasUnmatchedDivClose) { $stack[$liFrameIdx]['crossed_div_close'] = true; }
-                    if (!empty($stack[$liFrameIdx]['in_container']) && !empty($unmatchedCloses['Note'])) { $stack[$liFrameIdx]['crossed_note_close'] = true; }
-                    if (!empty($stack[$liFrameIdx]['in_container']) && !empty($unmatchedCloses['Collapsible'])) { $stack[$liFrameIdx]['crossed_collapsible_close'] = true; }
-                    if (!empty($stack[$liFrameIdx]['in_divalign']) && !empty($unmatchedCloses['Divalign'])) { $stack[$liFrameIdx]['crossed_divalign_close'] = true; }
                     $crossedDivClose = $hasUnmatchedDivClose
                         && preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $chunk, $cdEndM) === 1
                         && $this->isTok($cdEndM[1], 'Div', 'end');
