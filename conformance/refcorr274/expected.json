@@ -1,0 +1,21 @@
+{
+  "rc274-01": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n</table>",
+  "rc274-02": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n</table>",
+  "rc274-03": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n</td>\n<td>S1</td>\n</tr>\n</table>",
+  "rc274-04": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lnk</a></p>\n</td>\n</tr>\n</table>",
+  "rc274-05": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+  "rc274-06": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li>atail</li>\n</ul>",
+  "rc274-07": "<p><a href=\"https://example.com\"><br /></a></p>\n<ol>\n<li>atail</li>\n</ol>",
+  "rc274-08": "<a href=\"https://example.com\"></a>\n<ul>\n<li>atail</li>\n</ul>",
+  "rc274-09": "<div>\n<p><span><br /></span></p>\n<ul>\n<li><span>atail</span></li>\n</ul>\n</div>",
+  "rc274-10": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-h</a></div>\n<div class=\"collapsible-block-content\">\n<p><span><br /></span></p>\n<ul>\n<li><span>atail</span></li>\n</ul>\n</div>\n</div>\n</div>",
+  "rc274-11": "<table>\n<tr>\n<td><span><br /></span>\n<ul>\n<li><span>atail</span></li>\n</ul>\n</td>\n</tr>\n</table>",
+  "rc274-12": "<div>\n<p><span><br /></span></p>\n<ol>\n<li><span>atail</span></li>\n</ol>\n</div>",
+  "rc274-13": "<ul>\n<li style=\"list-style: none\">[[li_]]line1<br />\nline2[[/li]]tail</li>\n</ul>",
+  "rc274-14": "<ol>\n<li style=\"list-style: none\">line1<br />\nline2tail</li>\n</ol>",
+  "rc274-15": "<ul>\n<li style=\"list-style: none\">[[li_]]\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p>[[/li]]</p>\ntail</li>\n</ul>",
+  "rc274-16": "<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]tail</li>\n</ul>",
+  "rc274-17": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-dd07c1ca592d18753dce3a635ce7dbe4\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewdd07c1ca592d18753dce3a635ce7dbe4 = new YAHOO.widget.TabView('wiki-tabview-dd07c1ca592d18753dce3a635ce7dbe4');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+  "rc274-18": "<div>\n<ol>\n<li>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n</ol>\n</div>",
+  "rc274-19": "<ul>\n<li style=\"list-style: none\">[[li_]]line1<br />\nline2[[/li]]\n<p>tail</p>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">[[li_]]line3<br />\nline4[[/li]]tail2</li>\n</ul>\n<br />"
+}
