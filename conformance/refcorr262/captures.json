@@ -1,0 +1,121 @@
+{
+  "provenance": {
+    "round": "REFCORR262",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "slug_prefix": "w117-fix716-",
+    "capture_method": "authenticated AMC list/ListPagesModule (separate=yes) %%content%% + PageEditModule source verification",
+    "saved_source_matches": true
+  },
+  "cases": [
+    {
+      "id": "rc262-01",
+      "slug": "w117-fix716-01",
+      "source_sha256": "3e3cf295359c9fd596745b3fd49244e32dbb131f7a7b1b54467f86da430903b4",
+      "saved_source_matches": true,
+      "live_html": "P3<br />\n<br />\n<h1><span>H1</span></h1>",
+      "local_html": "P3<br />\n<br />\n<h1><span>H1</span></h1>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-02",
+      "slug": "w117-fix716-02",
+      "source_sha256": "9cec880320138aa6f9644b9813a1ae66169f7ef23e24ffa07d3d8fe35d9c4c27",
+      "saved_source_matches": true,
+      "live_html": "Lead<br />\n<br />\n<h2><span>H2</span></h2>",
+      "local_html": "Lead<br />\n<br />\n<h2><span>H2</span></h2>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-03",
+      "slug": "w117-fix716-03",
+      "source_sha256": "d54ece0e2cfecc440ac9dd12927da8c7e7b2c4a50acb744772f1617d66efb483",
+      "saved_source_matches": true,
+      "live_html": "Lead<br />\n<br />\n<h3><span>H3</span></h3>",
+      "local_html": "Lead<br />\n<br />\n<h3><span>H3</span></h3>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-04",
+      "slug": "w117-fix716-04",
+      "source_sha256": "011733466b339d570d544955ae8f160e6738ca6bc5cd71b1fd701b82f043cc04",
+      "saved_source_matches": true,
+      "live_html": "<p>P</p>\n<h1><span>H1</span></h1>",
+      "local_html": "<p>P</p>\n<h1><span>H1</span></h1>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-05",
+      "slug": "w117-fix716-05",
+      "source_sha256": "ad3d4dceebef68b0e117b3f3ef873f356f7f073b374de1f3cc6324cdf6847396",
+      "saved_source_matches": true,
+      "live_html": "<p>P<br />\n+&#8212; H1</p>",
+      "local_html": "<p>P<br />\n+&#8212; H1</p>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-06",
+      "slug": "w117-fix716-06",
+      "source_sha256": "74d738a85293c19bfda7aa54ab9608e61228eab9376b55cd8033faa1a8d6f482",
+      "saved_source_matches": true,
+      "live_html": "P<br />\n<br />\n<h1><span>H1</span></h1>",
+      "local_html": "P<br />\n<br />\n<h1 id=\"toc0\"><span>H1</span></h1>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-07",
+      "slug": "w117-fix716-07",
+      "source_sha256": "c64e1c2745430ee86233e7a7ecaa644ed9fffead36a986528743f673086b206b",
+      "saved_source_matches": true,
+      "live_html": "<div>P<br />\n<br />\n<h1><span>H1</span></h1>\n</div>",
+      "local_html": "<div>P<br />\n<br />\n<h1><span>H1</span></h1>\n</div>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-08",
+      "slug": "w117-fix716-08",
+      "source_sha256": "aff129ef00422ed0a42721a807312a340237e13647c37a1b8504bcb2a07221b2",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>P<br />\n<br />\n<h1><span>H1</span></h1>\n</blockquote>",
+      "local_html": "<blockquote>P<br />\n<br />\n<h1><span>H1</span></h1>\n</blockquote>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-09",
+      "slug": "w117-fix716-09",
+      "source_sha256": "bca7fbd5007e7c2d187889731eae0c73e2c63c4f9240d3db69e94eafa4685beb",
+      "saved_source_matches": true,
+      "live_html": "<div id=\"toc\" class=\"floatleft\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\"></div>\n</div>\nP3<br />\n<br />\n<h1><span>H1</span></h1>",
+      "local_html": "<div id=\"toc\" class=\"floatleft\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\"></div>\n</div>\nP3<br />\n<br />\n<h1><span>H1</span></h1>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-10",
+      "slug": "w117-fix716-10",
+      "source_sha256": "7837a15265dded2678cd31487f67468aa41f031276f1e727024a83e18888fbb1",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">P<br />\n<br />\n<h1><span>H1</span></h1>\n</div>",
+      "local_html": "<div class=\"wiki-note\">P<br />\n<br />\n<h1><span>H1</span></h1>\n</div>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-11",
+      "slug": "w117-fix716-11",
+      "source_sha256": "65d55af3f01b30add706a59ff50594a3fc21e03583eaf48f46205357a304cc10",
+      "saved_source_matches": true,
+      "live_html": "<strong>bold</strong><br />\n<br />\n<h1><span>H1</span></h1>\n<p>Tail</p>",
+      "local_html": "<strong>bold</strong><br />\n<br />\n<h1><span>H1</span></h1>\n<p>Tail</p>",
+      "matches_local": true
+    },
+    {
+      "id": "rc262-12",
+      "slug": "w117-fix716-12",
+      "source_sha256": "b89f232cb73c59d8b108ca89f2a81aa11769b8a12cf970a8d8ea62c4d9f31ba6",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>P<br />\n<br />\n<h1><span>H1</span></h1>\n</li>\n</ul>",
+      "local_html": "<ul>\n<li>P<br />\n<br />\n<h1><span>H1</span></h1>\n</li>\n</ul>",
+      "matches_local": true
+    }
+  ]
+}

@@ -170,14 +170,16 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
-     * Whether a token type represents a span opener (`start` or `*_start`).
+     * Whether a token type represents a span opener (`start`, `start-*`, or `*_start`).
      *
      * @param string $type
      * @return bool
      */
     public static function isStartType($type)
     {
-        return $type === 'start' || substr($type, -6) === '_start';
+        return $type === 'start'
+            || substr($type, 0, 6) === 'start-'
+            || substr($type, -6) === '_start';
     }
 
     /**

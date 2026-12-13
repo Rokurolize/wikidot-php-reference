@@ -1,0 +1,14 @@
+{
+  "rc262-01": "P3<br />\n<br />\n<h1><span>H1</span></h1>",
+  "rc262-02": "Lead<br />\n<br />\n<h2><span>H2</span></h2>",
+  "rc262-03": "Lead<br />\n<br />\n<h3><span>H3</span></h3>",
+  "rc262-04": "<p>P</p>\n<h1><span>H1</span></h1>",
+  "rc262-05": "<p>P<br />\n+&#8212; H1</p>",
+  "rc262-06": "P<br />\n<br />\n<h1 id=\"toc0\"><span>H1</span></h1>",
+  "rc262-07": "<div>P<br />\n<br />\n<h1><span>H1</span></h1>\n</div>",
+  "rc262-08": "<blockquote>P<br />\n<br />\n<h1><span>H1</span></h1>\n</blockquote>",
+  "rc262-09": "<div id=\"toc\" class=\"floatleft\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\"></div>\n</div>\nP3<br />\n<br />\n<h1><span>H1</span></h1>",
+  "rc262-10": "<div class=\"wiki-note\">P<br />\n<br />\n<h1><span>H1</span></h1>\n</div>",
+  "rc262-11": "<strong>bold</strong><br />\n<br />\n<h1><span>H1</span></h1>\n<p>Tail</p>",
+  "rc262-12": "<ul>\n<li>P<br />\n<br />\n<h1><span>H1</span></h1>\n</li>\n</ul>"
+}
