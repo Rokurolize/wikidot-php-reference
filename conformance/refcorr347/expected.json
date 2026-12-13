@@ -1,0 +1,8 @@
+{
+  "refcorr347-01": "[[/ul]]<br />\n<ol>\n<li>a</li>\n</ol>\n<br />\n<div>\n<p>b</p>\n</div>",
+  "refcorr347-02": "<div>\n<p><a href=\"#x\"></a></p>\n</div>\n<div>\n<p></p>\n</div>",
+  "refcorr347-03": "<div>\n<p></p>\n</div>",
+  "refcorr347-04": "<div>\n<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>",
+  "refcorr347-05": "<ul>\n<li>\n<ol>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ol>\n</li>\n</ul>",
+  "refcorr347-06": "<div>\n<p>[[table]]</p>\n<table class=\"x\">\n<tr>\n<td>\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</td>\n</tr>\n</table>\n</div>"
+}
