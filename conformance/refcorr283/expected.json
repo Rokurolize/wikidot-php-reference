@@ -1,0 +1,16 @@
+{
+  "rc283-01": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+  "rc283-02": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+  "rc283-03": "<ul>\n<li>L1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+  "rc283-04": "<ol>\n<li>N1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ol>\n<p>Q1</p>",
+  "rc283-05": "<dl>\n<dt>T1</dt>\n<dd>V1<span>S1</span>X<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+  "rc283-06": "<p>[[div_]]D1[[/div]]</p>\n<ul>\n<li>L1<span>S1</span>: T1 : V1<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+  "rc283-07": "<ul>\n<li>L1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+  "rc283-08": "<ul>\n<li>L1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+  "rc283-09": "<ul>\n<li>L1<span>S1</span>X<span>S2</span>Y<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+  "rc283-10": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+  "rc283-11": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+  "rc283-12": "<dl>\n<dt>T1</dt>\n<dd>V1</dd>\n</dl>\n<p><a href=\"/z7\">A1</a></p>\n<blockquote>\n<p>Q1</p>\n</blockquote>",
+  "rc283-13": "<ul>\n<li>L1</li>\n</ul>\n<span>S1</span><br />\nX<a href=\"/z7\">A1</a>\n<blockquote>\n<p>Q1</p>\n</blockquote>",
+  "rc283-14": "<div>Before<a href=\"#x\">Link</a>\n<blockquote>\n<p>Quote inside div</p>\n</blockquote>\n</div>"
+}

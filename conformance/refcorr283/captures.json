@@ -1,0 +1,140 @@
+{
+  "provenance": {
+    "round": "REFCORR283",
+    "issue": "#802",
+    "date": "2026-12-13",
+    "account": "Account B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "saved_source_matches": true,
+    "case_count": 14
+  },
+  "cases": {
+    "rc283-01": {
+      "slug": "w143-fix802-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-01",
+      "source": ": T1 : V1\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "11e23d8c0366f9f0872851a95c5c4c91af54f4c9b0392d888a882c4b5e1bc35c",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+      "live_html_sha256": "29e896559d98b0d664fa23566b1a3df75b71326545ffc31f3b09b6298bd57e48",
+      "saved_source_matches": true
+    },
+    "rc283-02": {
+      "slug": "w143-fix802-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-02",
+      "source": ": T1 : V1[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "8143a1dfdfa1f0975b4ec7ca58b797245ebf91e5f438e19e88493a573cbb3289",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+      "live_html_sha256": "29e896559d98b0d664fa23566b1a3df75b71326545ffc31f3b09b6298bd57e48",
+      "saved_source_matches": true
+    },
+    "rc283-03": {
+      "slug": "w143-fix802-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-03",
+      "source": "* L1\n[[span_]]S1[[/span]]\nX\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "156479634715938678dee4f308a8fd3431fb3aabe715c8e92bd8ef2a35861a80",
+      "live_html": "<ul>\n<li>L1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+      "live_html_sha256": "afeb72c6ee79887e21832086d4fa06aa18c854f4110c1d79e62c75a7624f98ce",
+      "saved_source_matches": true
+    },
+    "rc283-04": {
+      "slug": "w143-fix802-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-04",
+      "source": "# N1\n[[span_]]S1[[/span]]\nX\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "2119b08222d33a704735563f52c40ced3e999a82286fce11f643afbf57b7d59b",
+      "live_html": "<ol>\n<li>N1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ol>\n<p>Q1</p>",
+      "live_html_sha256": "9a288d00fd2c3d9008a6fa615b86a430ef8992f3df736220d73543158ee1ad08",
+      "saved_source_matches": true
+    },
+    "rc283-05": {
+      "slug": "w143-fix802-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-05",
+      "source": ": T1 : V1\n[[span_]]S1[[/span]]\nX\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "53bdfb65571443d86eff5887814829dcc71c6aedfd952f6c0e2365cf121aa271",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>V1<span>S1</span>X<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+      "live_html_sha256": "8d67bc5e33ef7ba9f0446ef0ab4d0836789ac8fbab20687d0716a874b6d17d17",
+      "saved_source_matches": true
+    },
+    "rc283-06": {
+      "slug": "w143-fix802-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-06",
+      "source": "[[div_]]D1[[/div]]\n* L1\n[[span_]]S1[[/span]]\n: T1 : V1\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "9721e24825f493e4fd09023e3fa2109cba574ec93a95a77708151f8209fb0427",
+      "live_html": "<p>[[div_]]D1[[/div]]</p>\n<ul>\n<li>L1<span>S1</span>: T1 : V1<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+      "live_html_sha256": "b139df43170a8a2d94662f0738477a81629ad9c226c759738d5e9f80b8e74a75",
+      "saved_source_matches": true
+    },
+    "rc283-07": {
+      "slug": "w143-fix802-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-07",
+      "source": "* L1[[span_]]S1[[/span]]\nX\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "68fd005876cd82bc7e43d6d0aed2075ba384b8b2103ac458c455d6097ae21f21",
+      "live_html": "<ul>\n<li>L1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+      "live_html_sha256": "afeb72c6ee79887e21832086d4fa06aa18c854f4110c1d79e62c75a7624f98ce",
+      "saved_source_matches": true
+    },
+    "rc283-08": {
+      "slug": "w143-fix802-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-08",
+      "source": "* L1\n[[span_]]S1[[/span]]X\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "8e2de9bad460793e19516bb9d402a5c06b31bd801561c04333b59ef628c306ec",
+      "live_html": "<ul>\n<li>L1<span>S1</span>X<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+      "live_html_sha256": "afeb72c6ee79887e21832086d4fa06aa18c854f4110c1d79e62c75a7624f98ce",
+      "saved_source_matches": true
+    },
+    "rc283-09": {
+      "slug": "w143-fix802-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-09",
+      "source": "* L1\n[[span_]]S1[[/span]]\nX\n[[span_]]S2[[/span]]\nY\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "c77297b545d8bd04f5a03b991ead90f19fc78d8357b2699116a3898147630ce5",
+      "live_html": "<ul>\n<li>L1<span>S1</span>X<span>S2</span>Y<a href=\"/z7\">A1</a></li>\n</ul>\n<p>Q1</p>",
+      "live_html_sha256": "4bca898862e7ee713a4339b90fc8a0c4275555d211f776220652ffd439837d36",
+      "saved_source_matches": true
+    },
+    "rc283-10": {
+      "slug": "w143-fix802-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-10",
+      "source": ": T1 : V1\n\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "178c8583cd8fad75ea60bc02dd149bc20e5f182fa2fd34775deea2ad0f850329",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+      "live_html_sha256": "29e896559d98b0d664fa23566b1a3df75b71326545ffc31f3b09b6298bd57e48",
+      "saved_source_matches": true
+    },
+    "rc283-11": {
+      "slug": "w143-fix802-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-11",
+      "source": ": T1 : V1\n[[a_ href=\"/z7\"]]A1[[/a]]\n\n> Q1",
+      "source_sha256": "f2b7eb9db9621bfef01317e6fb335316b4c103ea5dfa5e2e78ee9fdeaf79b243",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>V1<a href=\"/z7\">A1</a></dd>\n</dl>\n<p>Q1</p>",
+      "live_html_sha256": "29e896559d98b0d664fa23566b1a3df75b71326545ffc31f3b09b6298bd57e48",
+      "saved_source_matches": true
+    },
+    "rc283-12": {
+      "slug": "w143-fix802-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-12",
+      "source": ": T1 : V1\n[[a href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "71bd3ab8c1b2cef58c53ca49a684488021295f9d5e1dd79ecd55288c8e9804f2",
+      "live_html": "<dl>\n<dt>T1</dt>\n<dd>V1</dd>\n</dl>\n<p><a href=\"/z7\">A1</a></p>\n<blockquote>\n<p>Q1</p>\n</blockquote>",
+      "live_html_sha256": "90d4739fec4a4bca1a52ca9966c173af28b0a974a150f897e93911f1bbbe4d29",
+      "saved_source_matches": true
+    },
+    "rc283-13": {
+      "slug": "w143-fix802-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-13",
+      "source": "* L1\n[[span]]S1[[/span]]\nX\n[[a_ href=\"/z7\"]]A1[[/a]]\n> Q1",
+      "source_sha256": "19964e7b4a90feab3fe9196393f391f3a7b8ce0c6a39951465342007878d247a",
+      "live_html": "<ul>\n<li>L1</li>\n</ul>\n<span>S1</span><br />\nX<a href=\"/z7\">A1</a>\n<blockquote>\n<p>Q1</p>\n</blockquote>",
+      "live_html_sha256": "c905e8f7113e7fca92e8eeb538b0b9758e963746a1b2868117d0d41bcdca6282",
+      "saved_source_matches": true
+    },
+    "rc283-14": {
+      "slug": "w143-fix802-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w143-fix802-14",
+      "source": "[[div]]\nBefore\n[[a_ href=\"#x\"]]\nLink\n[[/a]]\n> Quote inside div\n[[/div]]",
+      "source_sha256": "39ea65c65d645b7208c5f9ba2447072fe583cfd19ac085bff0f9bdaa8b9b559d",
+      "live_html": "<div>Before<a href=\"#x\">Link</a>\n<blockquote>\n<p>Quote inside div</p>\n</blockquote>\n</div>",
+      "live_html_sha256": "c6761a0d5598adc77e4fed3ae64b27c7536522c9496884043033ddbe3eeb82cd",
+      "saved_source_matches": true
+    }
+  }
+}
