@@ -392,7 +392,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         $chunk = $this->neutralizeScoredLoosePipes($chunk);
                     }
                     if (!$opener['in_li']) {
-                        $chunk = $this->neutralizeBlockquoteDeflistSeparator($chunk);
+                        $chunk = $this->neutralizeBlockBoundaryDeflistSeparator($chunk);
                     }
                     $out .= $chunk;
                     array_splice($stack, $foundIdx);
@@ -1210,12 +1210,10 @@ class Text_Wiki_Internal_ExplicitListParser
                 continue;
             }
             if (strncmp($seg, ': ', 2) === 0 && (strpos($seg, "\n") !== false || $idx < $lastIdx)) {
-                // REFCORR342 (refined, live oc-freeze-adv2-02): inside a closed
-                // [[li]]...[[/li]] item a deflist segment after a Blockquote DOES
-                // form a <dl> (the "\n\n" pad below is live behavior here), so this
-                // join stays unconditional. Only the unwrapped no-[[li]] path,
-                // handled by neutralizeBlockquoteDeflistSeparator() at list close,
-                // keeps the following ": " line literal (live oc-freeze-adv1-03).
+                // REFCORR342 (refined, live oc-freeze-adv2-02): inside a closed [[li]] item
+                // a deflist segment after a Blockquote DOES form a <dl>, so this join stays
+                // unconditional; only the unwrapped path (neutralizeBlockBoundaryDeflistSeparator
+                // at list close, live oc-freeze-adv1-03) keeps ": " literal.
                 $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
                 $prevWasDeflist = true;
                 continue;
@@ -1267,13 +1265,8 @@ class Text_Wiki_Internal_ExplicitListParser
     }
     protected function splitExplicitItemSegments($body)
     {
-        $split = $this->splitExplicitItemSegmentsWithSeparators($body);
-        return $split[0];
-    }
-    protected function splitExplicitItemSegmentsWithSeparators($body)
-    {
         $delim = $this->wiki->delim; $len = strlen($body);
-        $segments = array(); $separators = array(); $segStart = 0; $depth = 0; $tableDepth = 0;
+        $segments = array(); $segStart = 0; $depth = 0; $tableDepth = 0;
         for ($pos = 0; $pos < $len; ) {
             if ($body[$pos] === $delim && ($closePos = strpos($body, $delim, $pos + 1)) !== false) {
                 $idStr = substr($body, $pos + 1, $closePos - $pos - 1);
@@ -1293,7 +1286,6 @@ class Text_Wiki_Internal_ExplicitListParser
                 $pos += strlen($tm[0]);
             } elseif ($depth === 0 && $tableDepth === 0 && $body[$pos] === "\n" && preg_match('/\G\n[ \t]*\n+/', $body, $bm, 0, $pos)) {
                 $segments[] = substr($body, $segStart, $pos - $segStart);
-                $separators[] = $bm[0];
                 $pos += strlen($bm[0]);
                 $segStart = $pos;
             } else {
@@ -1301,30 +1293,28 @@ class Text_Wiki_Internal_ExplicitListParser
             }
         }
         $segments[] = substr($body, $segStart);
-        return array($segments, $separators);
+        return $segments;
     }
-    // REFCORR342: in an unwrapped (no-[[li]]) explicit segment, a ": " line directly
-    // after a Blockquote end with only Blockquote's own trailing "\n\n" (exactly two
-    // newlines, i.e. no blank line in the source) must not reach Deflist with a
-    // literal blank line before ": ". Replace that separator with an explicit_raw_nl
-    // token (renders "\n" but is not a literal newline Deflist/Paragraph can anchor
-    // on). Three or more newlines (a real blank line) are left untouched so a genuine
-    // deflist still forms. This neutralization applies only on this unwrapped path:
-    // inside a closed [[li]] item formatLiChunk() still forms a <dl> (live
-    // oc-freeze-adv2-02, REFCORR342 refinement).
-    protected function neutralizeBlockquoteDeflistSeparator($chunk)
+    // REFCORR342: in an unwrapped (no-[[li]]) segment a ": " line must not reach Deflist
+    // on a block rule's synthetic trailing separator alone (no blank line in the source).
+    // Ends whose rule consumed the line terminator (Blockquote, native List) carry exactly
+    // "\n\n"; line blocks that leave it in place (Heading end, Horiz) carry "\n\n\n". Replace
+    // exactly that run with explicit_raw_nl (renders "\n", no literal newline for Deflist to
+    // anchor on); a longer run is a real blank line and still forms <dl>. Closed [[li]] items
+    // never reach here (formatLiChunk(), live oc-freeze-adv2-02).
+    protected function neutralizeBlockBoundaryDeflistSeparator($chunk)
     {
         if ($chunk === '' || strpos($chunk, ': ') === false) { return $chunk; }
         $d = preg_quote($this->wiki->delim, '/');
-        return preg_replace_callback(
-            '/(' . $d . '(\d+)' . $d . ')\n\n(?=: )/',
-            function ($m) {
-                return $this->isTok($m[2], 'Blockquote', 'end')
-                    ? ($m[1] . $this->addListTok('explicit_raw_nl'))
-                    : $m[0];
-            },
-            $chunk
-        );
+        return preg_replace_callback('/(' . $d . '(\d+)' . $d . ')(\n+)(?=: )/', function ($m) {
+            $tk = isset($this->wiki->tokens[(int)$m[2]]) ? $this->wiki->tokens[(int)$m[2]] : null;
+            if ($tk === null) { return $m[0]; }
+            $ty = Text_Wiki_Internal_TokenTraits::tokenType($tk);
+            if (($tk[0] === 'Heading' && $ty === 'end') || $tk[0] === 'Horiz') { $synthetic = "\n\n\n"; }
+            elseif ($this->isTokIn($m[2], array('Blockquote' => 'end', $this->rule => array('bullet_list_end', 'number_list_end')))) { $synthetic = "\n\n"; }
+            else { return $m[0]; }
+            return ($m[3] === $synthetic) ? ($m[1] . $this->addListTok('explicit_raw_nl')) : $m[0];
+        }, $chunk);
     }
     protected function explicitSegmentStartsWithBlock($segment)
     {
