@@ -639,22 +639,41 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $out = substr($out, 0, $opener['start_out']) . $rebuiltRoot;
                             }
                         }
-                        // REFCORR272 (#756): unscored [[ul]]/[[ol]] with loose_tail_blank_line
-                        // inside unscored [[span]] wraps the leading <Span:start>\n in <p><span><br /></span></p>
-                        // and consumes the single trailing newline before <Span:end>.
-                        if (!empty($opener['unscored_span_loose_tail']) && empty($opener['scored'])
+                        // REFCORR272 (#756) + REFCORR274 (#765): unscored [[ul]]/[[ol]] with a
+                        // trailing blank-line tail inside unscored [[span]] (at root or inside
+                        // [[div]]/[[collapsible]]/[[table]][[cell]]) consumes the single trailing
+                        // newline before <Span:end> and (outside <td>) wraps leading <Span:start>\n
+                        // in <p><span><br /></span></p>.
+                        if ((!empty($opener['unscored_span_loose_tail'])
+                                || (!empty($opener['had_blank_after_li_close'])
+                                    && !empty($opener['in_span'])
+                                    && !$this->inScoredSpan(substr($out, 0, $opener['start_out']))))
+                            && empty($opener['scored'])
                             && preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', substr($source, $pos), $usSpanClose) === 1
                             && $this->isTok($usSpanClose[2], 'Span', 'end')) {
-                            $preLead = substr($out, 0, $opener['start_out']);
-                            if (preg_match('/(' . $d . '(\d+)' . $d . ')\n\z/', $preLead, $usSpanOpen) === 1
-                                && $this->isTok($usSpanOpen[2], 'Span', 'start')) {
-                                $leadTok = $usSpanOpen[1]
-                                    . $this->wiki->addToken('Newline', array())
-                                    . "\n\n";
-                                $out = substr($preLead, 0, strlen($preLead) - strlen($usSpanOpen[0]))
-                                    . $leadTok
-                                    . substr($out, $opener['start_out']);
+                            if (empty($opener['in_table_cell'])) {
+                                $preLead = substr($out, 0, $opener['start_out']);
+                                if (preg_match('/(' . $d . '(\d+)' . $d . ')\n\z/', $preLead, $usSpanOpen) === 1
+                                    && $this->isTok($usSpanOpen[2], 'Span', 'start')) {
+                                    $leadTok = $usSpanOpen[1]
+                                        . $this->wiki->addToken('Newline', array())
+                                        . "\n\n";
+                                    $out = substr($preLead, 0, strlen($preLead) - strlen($usSpanOpen[0]))
+                                        . $leadTok
+                                        . substr($out, $opener['start_out']);
+                                }
                             }
+                            $pos++;
+                        }
+                        // REFCORR274 (#764): unscored [[ul]]/[[ol]] with a blank-line tail inside
+                        // unscored [[a ...]]...\n[[/a]] consumes the single trailing newline before
+                        // <Anchor:end> so no spurious <br /> emits after </ul>/</ol>.
+                        if (!empty($opener['had_blank_after_li_close'])
+                            && empty($opener['scored'])
+                            && empty($opener['in_div'])
+                            && empty($opener['in_container'])
+                            && preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', substr($source, $pos), $usAnchorClose) === 1
+                            && $this->isTok($usAnchorClose[2], 'Anchor', 'end')) {
                             $pos++;
                         }
                         // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
@@ -810,7 +829,26 @@ class Text_Wiki_Internal_ExplicitListParser
                         // line(s) consumes them so neither a spurious <br /> nor a <p> wrapper is
                         // emitted, while emitting a zero-width boundary token so downstream Url does
                         // not fuse `[[/li]]` with a following `[[li_ ...]]` into a `[url text]` link.
-                        if ($depth > 0 && $pos < $srcLen && preg_match('/^[ \t]*\n[ \t]*\n(?:[ \t]*\n)*/', substr($source, $pos), $nlm)) {
+                        // REFCORR274 (#766): in a scored [[ul_]]/[[ol_]] with no valid [[li]],
+                        // preserve the blank line after literal [[/li]] when the preceding chunk
+                        // contains a [[table]]...[[/table]] or a Break token followed by another
+                        // block after list close, so Paragraph emits <p> matching live.
+                        $preserveScoredNoLiBlank = false;
+                        if ($depth > 0 && !empty($stack[$depth - 1]['scored']) && empty($stack[$depth - 1]['has_li'])) {
+                            if (preg_match('/\[\[table(?:\s[^\]]*)?\]\].*\[\[\/table\]\]/si', $chunk) === 1) {
+                                $preserveScoredNoLiBlank = true;
+                            } elseif (Text_Wiki_Internal_TokenStream::anyToken(
+                                $chunk,
+                                $this->wiki->tokens,
+                                function ($tk) { return $tk[0] === 'Break'; },
+                                $delim
+                            )) {
+                                if (preg_match('/\[\[\/(?:ul|ol)\]\][ \t]*\n[ \t]*\n[ \t]*\S/i', substr($source, $pos)) === 1) {
+                                    $preserveScoredNoLiBlank = true;
+                                }
+                            }
+                        }
+                        if (!$preserveScoredNoLiBlank && $depth > 0 && $pos < $srcLen && preg_match('/^[ \t]*\n[ \t]*\n(?:[ \t]*\n)*/', substr($source, $pos), $nlm)) {
                             $pos += strlen($nlm[0]);
                             $out .= $this->addListTok('explicit_empty', array('blank_sep' => true));
                         }
@@ -839,6 +877,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         && isset($this->wiki->tokens[(int)$sbEndM[1]])
                         && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], array('Horiz', 'Clearfloat'), true));
                     $hadBlankAfterLiClose = ($pos < $srcLen && preg_match('/^\n[ \t]*\n/', substr($source, $pos)) === 1);
+                    if ($hadBlankAfterLiClose) {
+                        $stack[$liFrameIdx]['had_blank_after_li_close'] = true;
+                    }
                     $liHasLooseTailBlankPre = !empty($stack[$liFrameIdx]['scored']) && !empty($stack[$liFrameIdx]['in_container'])
                         && $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
                     $liScored = (!empty($stack[$liFrameIdx]['scored']) && (empty($stack[$liFrameIdx]['in_container']) || $liHasLooseTailBlankPre)) || !empty($stack[$liFrameIdx]['in_scored_div']);
@@ -923,7 +964,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     // REFCORR220 (#543): when [[/li]] crosses an enclosing [[/table]], emit a real
                     // </li> so Stage 2 libtidy reproduces the live <ul><li style="list-style: none">
                     // repair for crossed [[ol]] while keeping crossed [[ul]] unchanged.
-                    $crossedTableClose = !empty($stack[$liFrameIdx]['in_container'])
+                    $crossedTableClose = !empty($stack[$liFrameIdx]['in_table_cell'])
                         && stripos($chunk, '[[/table]]') !== false;
                     $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivClose && !$crossedTableClose && !($liFrameIdx < $depth - 1 && !empty($stack[$depth - 1]['in_container']));
                     $liEndOpts = array('omit_close' => $omitClose);
@@ -976,7 +1017,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     // REFCORR193 (#434): also preserve a blank-line boundary after Horiz/Clearfloat
                     // when [[/li]] is followed by a blank line and loose text before a non-EOF closer.
                     $scoredNativeListPostProse = ($endsWithNativeList && $liScored && preg_match('/\[\[\/(?:ul|ol)\]\][ \t]*\n(?![ \t]*\n)[ \t]*[^\s\[<]/i', substr($source, $pos)) === 1);
-                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank) || $scoredNativeListPostProse || $endsWithStandaloneBlock) && $pos < $srcLen) {
+                    $endsWithSelfTable = (!$liScored
+                        && (!empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']))
+                        && empty($stack[$liFrameIdx]['in_table_cell'])
+                        && $hadBlankAfterLiClose
+                        && preg_match('/\[\[table(?:\s[^\]]*)?\]\].*\[\[\/table\]\][ \t]*$/si', $chunk) === 1);
+                    if (($endsWithPipeRow || (($endsWithNativeList || $endsWithMathBlock) && $hasLooseTailBlank) || $scoredNativeListPostProse || $endsWithStandaloneBlock || $endsWithSelfTable) && $pos < $srcLen) {
                         $nextIsListCloseOrValidLi = false;
                         if (isset($matches[$mIdx + 1]) && $matches[$mIdx + 1][0][1] === $pos) {
                             $nm = $matches[$mIdx + 1];

@@ -766,6 +766,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($replaced !== null) {
             $this->wiki->source = $replaced;
             $this->extendCrossedTableClosers();
+            $this->frameNestedTableCellText();
             return;
         }
         // Retain the linear scanner solely as a last-resort fallback if PCRE
@@ -885,6 +886,122 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
      * by a parsed `[[table]]`. Remove that end token from `scored_anchors` so
      * Paragraph does not suppress the `<p>` wrapper.
      */
+
+    /**
+     * REFCORR274 (#763): when a nested Tableadv appears inside an outer
+     * Tableadv cell with adjacent inline text immediately before Tableadv:start
+     * or immediately after Tableadv:end (excluding [[/cell]][[/row]] residuals),
+     * frame that inline text with "\n\n" so Paragraph wraps it in <p>...</p>,
+     * matching live Wikidot.
+     */
+    private function frameNestedTableCellText()
+    {
+        $source = $this->wiki->source;
+        $delim = $this->wiki->delim;
+        if (strpos($source, $delim) === false) {
+            return;
+        }
+        $d = preg_quote($delim, '/');
+        if (!preg_match_all('/' . $d . '(\d+)' . $d . '/', $source, $tm, PREG_OFFSET_CAPTURE)) {
+            return;
+        }
+        $count = count($tm[0]);
+        $cellStack = array();
+        $edits = array(); // list of [start, end, replacement]
+        for ($i = 0; $i < $count; $i++) {
+            $tid = (int) $tm[1][$i][0];
+            $tokOff = $tm[0][$i][1];
+            $tokEnd = $tokOff + strlen($tm[0][$i][0]);
+            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
+            if ($tok === null || $tok[0] !== $this->rule) {
+                continue;
+            }
+            $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
+            if ($type === 'cellStart') {
+                $cellStack[] = array(
+                    'content_start' => $tokEnd,
+                    'table_depth' => 0,
+                    'last_nested_end' => -1,
+                );
+            } elseif ($type === 'cellEnd' && !empty($cellStack)) {
+                $frame = array_pop($cellStack);
+                if ($frame['last_nested_end'] >= 0 && $frame['last_nested_end'] < $tokOff) {
+                    $span = substr($source, $frame['last_nested_end'], $tokOff - $frame['last_nested_end']);
+                    $trim = trim($span);
+                    if ($trim !== ''
+                        && strpos($trim, "\n\n") === false
+                        && preg_match('~\[\[/(?:h)?cell\]\]\[\[/row\]\]\s*\z~i', $trim) !== 1
+                        && !$this->spanHasBlockToken($span, $d)) {
+                        if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
+                            foreach ($this->wiki->vars['scored_anchors'] as $saEnd => $saStart) {
+                                if ($saEnd !== '' && substr($trim, -strlen($saEnd)) === $saEnd) {
+                                    unset($this->wiki->vars['scored_anchors'][$saEnd]);
+                                    break;
+                                }
+                            }
+                        }
+                        $edits[] = array($frame['last_nested_end'], $tokOff, "\n\n" . $trim . "\n\n");
+                    }
+                }
+            } elseif ($type === 'start' && !empty($cellStack)) {
+                $topIdx = count($cellStack) - 1;
+                if ($cellStack[$topIdx]['table_depth'] === 0) {
+                    $segStart = ($cellStack[$topIdx]['last_nested_end'] >= 0)
+                        ? $cellStack[$topIdx]['last_nested_end']
+                        : $cellStack[$topIdx]['content_start'];
+                    if ($segStart < $tokOff) {
+                        $span = substr($source, $segStart, $tokOff - $segStart);
+                        $trim = trim($span);
+                        if ($trim !== ''
+                            && strpos($trim, "\n\n") === false
+                            && !$this->spanHasBlockToken($span, $d)) {
+                            $edits[] = array($segStart, $tokOff, "\n\n" . $trim . "\n\n");
+                        }
+                    }
+                }
+                $cellStack[$topIdx]['table_depth']++;
+            } elseif ($type === 'end' && !empty($cellStack)) {
+                $topIdx = count($cellStack) - 1;
+                if ($cellStack[$topIdx]['table_depth'] > 0) {
+                    $cellStack[$topIdx]['table_depth']--;
+                    if ($cellStack[$topIdx]['table_depth'] === 0) {
+                        $cellStack[$topIdx]['last_nested_end'] = $tokEnd;
+                    }
+                }
+            }
+        }
+        if (empty($edits)) {
+            return;
+        }
+        $out = '';
+        $cursor = 0;
+        foreach ($edits as $ed) {
+            if ($ed[0] < $cursor) {
+                continue;
+            }
+            $out .= substr($source, $cursor, $ed[0] - $cursor) . $ed[2];
+            $cursor = $ed[1];
+        }
+        $out .= substr($source, $cursor);
+        $this->wiki->source = $out;
+    }
+
+    private function spanHasBlockToken($span, $d)
+    {
+        if (strpos($span, $this->wiki->delim) === false) {
+            return false;
+        }
+        if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $span, $m)) {
+            foreach ($m[1] as $tid) {
+                $t = isset($this->wiki->tokens[(int) $tid]) ? $this->wiki->tokens[(int) $tid] : null;
+                if ($t !== null && in_array($t[0], array($this->rule, 'List', 'Div', 'Blockquote', 'Heading', 'Note', 'Collapsible', 'Tabview', 'Code', 'Math'), true)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private function clearPrecedingScoredAnchor($source, $offset)
     {
         if ($offset <= 0 || empty($this->wiki->vars['scored_anchors']) || !is_array($this->wiki->vars['scored_anchors'])) {

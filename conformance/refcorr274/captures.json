@@ -1,0 +1,199 @@
+{
+  "suite": "refcorr274",
+  "account": "A",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "captured_at": "2026-12-13",
+  "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule saved_source verification",
+  "cases": [
+    {
+      "id": "rc274-01",
+      "issue": "#763",
+      "desc": "Simple nested [[table]] with A before and B after in outer [[cell]]",
+      "slug": "w131-fix763-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-01",
+      "source": "[[table]][[row]][[cell]]A[[table]][[row]][[cell]]X[[/cell]][[/row]][[/table]]B[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc274-02",
+      "issue": "#763",
+      "desc": "Nested [[table]] stray[[/table]] with A before and B after in outer [[cell]]",
+      "slug": "w131-fix763-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-02",
+      "source": "[[table]][[row]][[cell]]A[[table]][[row]][[cell]]stray[[/table]][[/cell]][[/row]][[/table]]B[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc274-03",
+      "issue": "#763",
+      "desc": "Nested [[table]] stray[[/table]] with A before + sibling [[cell]]",
+      "slug": "w131-fix763-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-03",
+      "source": "[[table]][[row]][[cell]]A[[table]][[row]][[cell]]stray[[/table]][[/cell]][[/row]][[/table]][[/cell]][[cell]]S1[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n</td>\n<td>S1</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc274-04",
+      "issue": "#763",
+      "desc": "Nested [[table]] stray[[/table]] with A before + trailing [[a_]]",
+      "slug": "w131-fix763-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-04",
+      "source": "[[table]][[row]][[cell]]A[[table]][[row]][[cell]]stray[[/table]][[/cell]][[/row]][[/table]][[a_ href=\"https://example.com\"]]lnk[[/a]][[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lnk</a></p>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc274-05",
+      "issue": "#763",
+      "desc": "Control: nested [[table]] with no surrounding inline text in outer [[cell]]",
+      "slug": "w131-fix763-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-05",
+      "source": "[[table]][[row]][[cell]][[table]][[row]][[cell]]X[[/cell]][[/row]][[/table]][[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc274-06",
+      "issue": "#764",
+      "desc": "Unscored [[ul]] loose_tail_blank_line inside [[a]]",
+      "slug": "w131-fix763-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-06",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/a]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li>atail</li>\n</ul>"
+    },
+    {
+      "id": "rc274-07",
+      "issue": "#764",
+      "desc": "Unscored [[ol]] loose_tail_blank_line inside [[a]]",
+      "slug": "w131-fix763-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-07",
+      "source": "[[a href=\"https://example.com\"]]\n[[ol]][[li]]a[[/li]]\n\ntail[[/ol]]\n[[/a]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"><br /></a></p>\n<ol>\n<li>atail</li>\n</ol>"
+    },
+    {
+      "id": "rc274-08",
+      "issue": "#764",
+      "desc": "Control: scored [[ul_]] loose_tail_blank_line inside [[a_]]",
+      "slug": "w131-fix763-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-08",
+      "source": "[[a_ href=\"https://example.com\"]]\n[[ul_]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/a]]",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com\"></a>\n<ul>\n<li>atail</li>\n</ul>"
+    },
+    {
+      "id": "rc274-09",
+      "issue": "#765",
+      "desc": "Unscored [[ul]] loose_tail_blank_line inside [[span]] inside [[div]]",
+      "slug": "w131-fix763-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-09",
+      "source": "[[div]]\n[[span]]\n[[ul]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/span]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><span><br /></span></p>\n<ul>\n<li><span>atail</span></li>\n</ul>\n</div>"
+    },
+    {
+      "id": "rc274-10",
+      "issue": "#765",
+      "desc": "Unscored [[ul]] loose_tail_blank_line inside [[span]] inside [[collapsible]]",
+      "slug": "w131-fix763-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-10",
+      "source": "[[collapsible show=\"+s\" hide=\"-h\"]]\n[[span]]\n[[ul]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/span]]\n[[/collapsible]]",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-h</a></div>\n<div class=\"collapsible-block-content\">\n<p><span><br /></span></p>\n<ul>\n<li><span>atail</span></li>\n</ul>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "rc274-11",
+      "issue": "#765",
+      "desc": "Unscored [[ul]] loose_tail_blank_line inside [[span]] inside [[table]][[cell]]",
+      "slug": "w131-fix763-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-11",
+      "source": "[[table]][[row]][[cell]][[span]]\n[[ul]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/span]][[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td><span><br /></span>\n<ul>\n<li><span>atail</span></li>\n</ul>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc274-12",
+      "issue": "#765",
+      "desc": "Unscored [[ol]] loose_tail_blank_line inside [[span]] inside [[div]]",
+      "slug": "w131-fix763-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-12",
+      "source": "[[div]]\n[[span]]\n[[ol]][[li]]a[[/li]]\n\ntail[[/ol]]\n[[/span]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><span><br /></span></p>\n<ol>\n<li><span>atail</span></li>\n</ol>\n</div>"
+    },
+    {
+      "id": "rc274-13",
+      "issue": "#766",
+      "desc": "Scored [[ul_]] no_li_root with [[li_]] and _\\n line break before \\n\\ntail",
+      "slug": "w131-fix763-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-13",
+      "source": "[[ul_]][[li_]]line1 _\nline2[[/li]]\n\ntail[[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]line1<br />\nline2[[/li]]tail</li>\n</ul>"
+    },
+    {
+      "id": "rc274-14",
+      "issue": "#766",
+      "desc": "Scored [[ol_]] no_li_root with _\\n line break before \\n\\ntail (no [[li_]])",
+      "slug": "w131-fix763-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-14",
+      "source": "[[ol_]]line1 _\nline2\n\ntail[[/ol]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">line1<br />\nline2tail</li>\n</ol>"
+    },
+    {
+      "id": "rc274-15",
+      "issue": "#766",
+      "desc": "Scored [[ul_]] no_li_root with [[li_]] + nested [[table]] before \\n\\ntail",
+      "slug": "w131-fix763-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-15",
+      "source": "[[ul_]][[li_]][[table]][[row]][[cell]]X[[/cell]][[/row]][[/table]][[/li]]\n\ntail[[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p>[[/li]]</p>\ntail</li>\n</ul>"
+    },
+    {
+      "id": "rc274-16",
+      "issue": "#766",
+      "desc": "Control: scored [[ul_]] no_li_root with [[li_]] and no internal break/table",
+      "slug": "w131-fix763-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-16",
+      "source": "[[ul_]][[li_]]x[[/li]]\n\ntail[[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]x[[/li]]tail</li>\n</ul>"
+    },
+    {
+      "id": "rc274-17",
+      "issue": "#767",
+      "desc": "Unscored [[ul]][[li]][[table]]...[[/table]][[/li]] + loose_tail inside [[tabview]][[tab]]",
+      "slug": "w131-fix763-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-17",
+      "source": "[[tabview]]\n[[tab T1]]\n[[ul]][[li]][[table]][[row]][[cell]]c1[[/cell]][[/row]][[/table]][[/li]]\n\ntail[[/ul]]\n[[/tab]]\n[[/tabview]]",
+      "saved_source_matches": true,
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-dd07c1ca592d18753dce3a635ce7dbe4\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewdd07c1ca592d18753dce3a635ce7dbe4 = new YAHOO.widget.TabView('wiki-tabview-dd07c1ca592d18753dce3a635ce7dbe4');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    {
+      "id": "rc274-18",
+      "issue": "#767",
+      "desc": "Unscored [[ol]][[li]][[table]]...[[/table]][[/li]] + loose_tail inside [[div]]",
+      "slug": "w131-fix763-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-18",
+      "source": "[[div]]\n[[ol]][[li]][[table]][[row]][[cell]]c1[[/cell]][[/row]][[/table]][[/li]]\n\ntail[[/ol]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n</ol>\n</div>"
+    },
+    {
+      "id": "rc274-19",
+      "issue": "#766",
+      "desc": "Scored [[ul_]] no_li_root with [[li_]] + _\\n before \\n\\ntail followed by second [[ul]]",
+      "slug": "w131-fix763-19",
+      "url": "https://sandbox-for-codex.wikidot.com/w131-fix763-19",
+      "source": "[[ul_]][[li_]]line1 _\nline2[[/li]]\n\ntail[[/ul]]\n\n[[ul]][[li_]]line3 _\nline4[[/li]]\n\ntail2[[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]line1<br />\nline2[[/li]]\n<p>tail</p>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">[[li_]]line3<br />\nline4[[/li]]tail2</li>\n</ul>\n<br />"
+    }
+  ]
+}
