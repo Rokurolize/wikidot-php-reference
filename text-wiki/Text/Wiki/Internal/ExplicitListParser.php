@@ -391,6 +391,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (!empty($opener['scored']) && !$opener['in_li']) {
                         $chunk = $this->neutralizeScoredLoosePipes($chunk);
                     }
+                    if (!$opener['in_li']) {
+                        $chunk = $this->neutralizeBlockquoteDeflistSeparator($chunk);
+                    }
                     $out .= $chunk;
                     array_splice($stack, $foundIdx);
                     $isRoot = (count($stack) === 0);
@@ -1181,12 +1184,13 @@ class Text_Wiki_Internal_ExplicitListParser
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
         if ($stripTrailingPipeNl && preg_match('/\n\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
         if (preg_match('/\n[ \t]*\n/', $chunk) !== 1) { return $chunk; }
-        $segments = $this->splitExplicitItemSegments($chunk);
+        $split = $this->splitExplicitItemSegmentsWithSeparators($chunk);
+        $segments = $split[0]; $separators = $split[1];
         if (count($segments) <= 1) { return $chunk; }
         $rebuilt = array_shift($segments);
-        $nonEmpty = array();
-        foreach ($segments as $seg) {
-            if (trim($seg) !== '') { $nonEmpty[] = $seg; }
+        $nonEmpty = array(); $nonEmptySeps = array();
+        foreach ($segments as $segIdx => $seg) {
+            if (trim($seg) !== '') { $nonEmpty[] = $seg; $nonEmptySeps[] = isset($separators[$segIdx]) ? $separators[$segIdx] : ''; }
         }
         $lastIdx = count($nonEmpty) - 1;
         $prevWasDeflist = false; $prevWasTable = false;
@@ -1207,7 +1211,22 @@ class Text_Wiki_Internal_ExplicitListParser
                 continue;
             }
             if (strncmp($seg, ': ', 2) === 0 && (strpos($seg, "\n") !== false || $idx < $lastIdx)) {
-                $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
+                // REFCORR342: a deflist segment right after a Blockquote end with only the
+                // Blockquote rule's own trailing "\n\n" (no blank line in the source)
+                // stays literal: raw Blockquote consumes the quoted line's newline, so
+                // Deflist cannot match without a real blank line. Join with a raw-nl
+                // token (renders "\n" but carries no literal newline for Deflist to
+                // anchor on) instead of padding a synthetic blank line. A separator
+                // with an extra blank line (3+ newlines or spaces) keeps the "\n\n" pad.
+                $sepBefore = isset($nonEmptySeps[$idx]) ? $nonEmptySeps[$idx] : '';
+                $dBq = preg_quote($this->wiki->delim, '/');
+                $prevEndsBlockquote = (preg_match('/' . $dBq . '(\d+)' . $dBq . '$/', $rebuilt, $bqDm) === 1
+                    && $this->isTok($bqDm[1], 'Blockquote', 'end'));
+                if ($prevEndsBlockquote && $sepBefore === "\n\n") {
+                    $rebuilt .= $this->addListTok('explicit_raw_nl') . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
+                } else {
+                    $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
+                }
                 $prevWasDeflist = true;
                 continue;
             }
@@ -1258,8 +1277,13 @@ class Text_Wiki_Internal_ExplicitListParser
     }
     protected function splitExplicitItemSegments($body)
     {
+        $split = $this->splitExplicitItemSegmentsWithSeparators($body);
+        return $split[0];
+    }
+    protected function splitExplicitItemSegmentsWithSeparators($body)
+    {
         $delim = $this->wiki->delim; $len = strlen($body);
-        $segments = array(); $segStart = 0; $depth = 0; $tableDepth = 0;
+        $segments = array(); $separators = array(); $segStart = 0; $depth = 0; $tableDepth = 0;
         for ($pos = 0; $pos < $len; ) {
             if ($body[$pos] === $delim && ($closePos = strpos($body, $delim, $pos + 1)) !== false) {
                 $idStr = substr($body, $pos + 1, $closePos - $pos - 1);
@@ -1279,6 +1303,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 $pos += strlen($tm[0]);
             } elseif ($depth === 0 && $tableDepth === 0 && $body[$pos] === "\n" && preg_match('/\G\n[ \t]*\n+/', $body, $bm, 0, $pos)) {
                 $segments[] = substr($body, $segStart, $pos - $segStart);
+                $separators[] = $bm[0];
                 $pos += strlen($bm[0]);
                 $segStart = $pos;
             } else {
@@ -1286,7 +1311,28 @@ class Text_Wiki_Internal_ExplicitListParser
             }
         }
         $segments[] = substr($body, $segStart);
-        return $segments;
+        return array($segments, $separators);
+    }
+    // REFCORR342: in an unwrapped (no-[[li]]) explicit segment, a ": " line directly
+    // after a Blockquote end with only Blockquote's own trailing "\n\n" (exactly two
+    // newlines, i.e. no blank line in the source) must not reach Deflist with a
+    // literal blank line before ": ". Replace that separator with an explicit_raw_nl
+    // token (renders "\n" but is not a literal newline Deflist/Paragraph can anchor
+    // on), mirroring the formatLiChunk deflist join above. Three or more newlines
+    // (a real blank line) are left untouched so a genuine deflist still forms.
+    protected function neutralizeBlockquoteDeflistSeparator($chunk)
+    {
+        if ($chunk === '' || strpos($chunk, ': ') === false) { return $chunk; }
+        $d = preg_quote($this->wiki->delim, '/');
+        return preg_replace_callback(
+            '/(' . $d . '(\d+)' . $d . ')\n\n(?=: )/',
+            function ($m) {
+                return $this->isTok($m[2], 'Blockquote', 'end')
+                    ? ($m[1] . $this->addListTok('explicit_raw_nl'))
+                    : $m[0];
+            },
+            $chunk
+        );
     }
     protected function explicitSegmentStartsWithBlock($segment)
     {
