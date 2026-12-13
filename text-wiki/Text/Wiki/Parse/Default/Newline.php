@@ -320,9 +320,43 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                     $tokCursor++;
                 }
 
-                // Fast path: outside any Span/Size/Anchor scope, no blank-line
-                // rewrite or token annotation can occur.
+                // Fast path: outside any Span/Size/Anchor scope, only check for
+                // REFCORR324 (#945): a Collapsible-suppressed Size opener directly
+                // after Divalign:end + single \n before Collapsible:start still
+                // emits <span style="font-size:...;"><br />\n<br /></span> on live.
                 if ($inlineDepth === 0) {
+                    $supLast = $tokCursor - 1;
+                    if ($supLast > 0 && $tokEnd[$supLast] === $fullPos) {
+                        $supTok = isset($this->wiki->tokens[$tokId[$supLast]])
+                            ? $this->wiki->tokens[$tokId[$supLast]] : null;
+                        $supPrev = isset($this->wiki->tokens[$tokId[$supLast - 1]])
+                            ? $this->wiki->tokens[$tokId[$supLast - 1]] : null;
+                        if ($supTok !== null && $supTok[0] === 'Size'
+                            && isset($supTok[1]['type']) && $supTok[1]['type'] === 'suppressed'
+                            && isset($supTok[1]['size'])
+                            && $supPrev !== null && $supPrev[0] === 'Divalign'
+                            && isset($supPrev[1]['type']) && $supPrev[1]['type'] === 'end'
+                            && preg_match('/\A\n[ \t]*\z/', substr($src, $tokEnd[$supLast - 1], $tokStart[$supLast] - $tokEnd[$supLast - 1])) === 1) {
+                            $supAfter = substr($src, $fullPos + $fullLen, 200);
+                            if (preg_match('/\A' . $delimQuoted . '(\d+)' . $delimQuoted . '/', $supAfter, $cm)) {
+                                $colTok = isset($this->wiki->tokens[(int)$cm[1]])
+                                    ? $this->wiki->tokens[(int)$cm[1]] : null;
+                                if ($colTok !== null && $colTok[0] === 'Collapsible'
+                                    && isset($colTok[1]['type']) && $colTok[1]['type'] === 'start') {
+                                    $sStart = $this->wiki->addToken('Size', array('type' => 'start', 'size' => $supTok[1]['size']));
+                                    $sEnd = $this->wiki->addToken('Size', array('type' => 'end'));
+                                    $br = $this->wiki->addToken($this->rule, array(), false, "
+")
+                                        . $this->wiki->addToken($this->rule, array(), false, "
+");
+                                    $leadOut .= substr($src, $cursor, $fullPos - $cursor) . $sStart . $br . $sEnd . $m[0][0];
+                                    $cursor = $fullPos + $fullLen;
+                                    $search = $cursor;
+                                    continue;
+                                }
+                            }
+                        }
+                    }
                     $search = $fullPos + $fullLen;
                     continue;
                 }
@@ -350,6 +384,28 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             && isset($blockLeadRules[$scopePrevTok[0]]);
                         if ($scopeAfterBlockEnd) {
                             $scopePrevBlockRule = $scopePrevTok[0];
+                        } elseif ($scopeTok !== null && isset($spanSizeRules[$scopeTok[0]])) {
+                            // REFCORR324 (#946): nested [[size]]/[[span]] openers separated
+                            // only by single newlines inherit an enclosing Divalign:end lead.
+                            $walkPi = $scopePi;
+                            while ($walkPi > 0) {
+                                $wBetween = substr($src, $tokEnd[$walkPi - 1], $tokStart[$walkPi] - $tokEnd[$walkPi - 1]);
+                                $wPrev = isset($this->wiki->tokens[$tokId[$walkPi - 1]])
+                                    ? $this->wiki->tokens[$tokId[$walkPi - 1]] : null;
+                                if ($wPrev === null || preg_match('/\A\n[ \t]*\z/', $wBetween) !== 1
+                                    || !isset($wPrev[1]['type'])) {
+                                    break;
+                                }
+                                if (isset($spanSizeRules[$wPrev[0]]) && $wPrev[1]['type'] === 'start') {
+                                    $walkPi--;
+                                    continue;
+                                }
+                                if ($wPrev[0] === 'Divalign' && $wPrev[1]['type'] === 'end') {
+                                    $scopeAfterBlockEnd = true;
+                                    $scopePrevBlockRule = 'Divalign';
+                                }
+                                break;
+                            }
                         }
                     }
                     if (!$scopeAfterBlockEnd) {
@@ -374,8 +430,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 $directInlineLead = false;
                 $directLeadAfterDivalignEnd = false;
                 if ($edgeTok !== null
-                    && isset($spanSizeRules[$edgeTok[0]])
+                    && isset($inlineScopeRules[$edgeTok[0]])
                     && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start') {
+                    $edgeIsSpanSize = isset($spanSizeRules[$edgeTok[0]]);
                     if ($lastIndex > 0) {
                         $inlineStartPos = $tokStart[$lastIndex];
                         $prevEndPos = $tokEnd[$lastIndex - 1];
@@ -385,12 +442,21 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                         if ($prevTok !== null
                             && preg_match('/\A\n[ \t]*\z/', $between) === 1
                             && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
-                            && isset($blockLeadRules[$prevTok[0]])) {
+                            && (($edgeIsSpanSize && isset($blockLeadRules[$prevTok[0]]))
+                                || (!$edgeIsSpanSize && $prevTok[0] === 'Divalign'))) {
                             $directInlineLead = true;
                             if ($prevTok[0] === 'Divalign') {
                                 $directLeadAfterDivalignEnd = true;
                             }
-                        } elseif ($prevTok !== null
+                        } elseif ($edgeIsSpanSize && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'
+                            && $prevTok !== null
+                            && preg_match('/\A\n[ \t]*\z/', $between) === 1
+                            && isset($spanSizeRules[$prevTok[0]])
+                            && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'start') {
+                            // REFCORR324 (#946): nested [[size]]/[[span]] after Divalign:end.
+                            $directInlineLead = true;
+                            $directLeadAfterDivalignEnd = true;
+                        } elseif ($edgeIsSpanSize && $prevTok !== null
                             && preg_match('/\A\n[ \t]*\z/', $between) === 1
                             && $prevTok[0] === 'Size'
                             && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
@@ -507,8 +573,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                     && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start');
                 $isCenterDivalignStart = $isDivalignStartEdge
                     && isset($edgeTok[1]['align']) && $edgeTok[1]['align'] === 'center';
-                if ($isCenterDivalignStart
-                    || ($isDivalignStartEdge && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign')) {
+                if ($scopeTok !== null && isset($spanSizeRules[$scopeTok[0]])
+                    && ($isCenterDivalignStart
+                        || ($isDivalignStartEdge && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'))) {
                     $divalignLeadingBreaks = true;
                     if ($scopeTok !== null) {
                         $alreadySupplied = !empty($scopeTok[1]['loose_scope_content_breaks']);
@@ -720,8 +787,11 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                         $scanOffset += strlen($nm[0][0]);
                     }
                     if (($beforeCenteredDivalign && $divalignSegmentBreaks)
-                        || ($directLeadAfterDivalignEnd && !$crossesEnclosingBlockEnd
-                            && isset($nextTok) && $nextTok !== null && $nextTok[0] === 'Div')) {
+                        || (!$crossesEnclosingBlockEnd
+                            && ($directLeadAfterDivalignEnd
+                                || ($looseScopeContentBreaks && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign'))
+                            && isset($nextTok) && $nextTok !== null
+                            && ($nextTok[0] === 'Div' || $nextTok[0] === 'Collapsible' || $nextTok[0] === 'Tableadv'))) {
                         $beforeCollapsible = false;
                     }
                     if ($directInlineLeadForBreaks || $looseScopeContentBreaks) {
