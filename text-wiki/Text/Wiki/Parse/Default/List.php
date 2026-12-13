@@ -309,8 +309,13 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                             if ($sTok === null || $hStart === null || $hEnd === null) {
                                 return $m[0];
                             }
-                            if ($sTok[0] !== 'Anchor' || empty($sTok[1]['scored']) || empty($sTok[1]['scored_bq_wrap'])
-                                || !isset($sTok[1]['type']) || $sTok[1]['type'] !== 'start') {
+                            $isScoredWrapStart = ($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
+                                && !empty($sTok[1]['scored_bq_wrap'])
+                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'start');
+                            $isScoredPlainEnd = ($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
+                                && empty($sTok[1]['scored_bq_wrap'])
+                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end');
+                            if (!$isScoredWrapStart && !$isScoredPlainEnd) {
                                 return $m[0];
                             }
                             if ($hStart[0] !== 'Heading' || !isset($hStart[1]['type'])
@@ -320,7 +325,7 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                             if ($hEnd[0] !== 'Heading' || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
                                 return $m[0];
                             }
-                            $sep = ($iter === 0) ? ' ' : '';
+                            $sep = ($isScoredWrapStart && $iter === 0) ? ' ' : '';
                             if (isset($m[6]) && $m[6] !== '') {
                                 $eTok = isset($self->wiki->tokens[(int)$m[7]]) ? $self->wiki->tokens[(int)$m[7]] : null;
                                 if ($eTok !== null && $eTok[0] === 'Anchor' && !empty($eTok[1]['scored'])

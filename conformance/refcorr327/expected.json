@@ -1,0 +1,16 @@
+{
+  "rc327-01": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* a<br />\nb</li>\n</ul>",
+  "rc327-02": "<p><span class=\"w0\">* &quot;q&quot; &#8212; en &#8230; pq</span></p>\n<ul>\n<li><span class=\"w0\"><span style=\"text-decoration: line-through;\">del</span></span></li>\n</ul>\n<p><span style=\"font-size:110%;\"><a href=\"#a0\"></a></span></p>\n<ul>\n<li><span style=\"font-size:110%;\"><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* a<br />\nb</span></li>\n</ul>\n<p><span style=\"font-size:110%;\"><br /></span><br />\n<span class=\"w0\"><br /></span></p>\n<div class=\"wiki-note\">\n<hr /></div>\n<span class=\"w0\"><br /></span><br />",
+  "rc327-03": "<p><a href=\"#a0\"></a></p>\n<ol>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a># item2</li>\n</ol>",
+  "rc327-04": "<a href=\"#a0\"><br /></a>\n<dl>\n<dt>t1</dt>\n<dd><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>: t2 : d2</dd>\n</dl>",
+  "rc327-05": "<p><a href=\"#a0\"></a></p>\n<blockquote><a href=\"#a0\"></a>\n<p><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>q2</p>\n</blockquote>",
+  "rc327-06": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">u2</a></li>\n<li>item2</li>\n</ul>",
+  "rc327-07": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* item2</li>\n</ul>",
+  "rc327-08": "<p><a href=\"#a0\">*</a> <a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* item2<br /></p>",
+  "rc327-09": "<ul>\n<li><a href=\"#a0\">o</a> <a href=\"#u\">u</a> <a href=\"#k\">s</a></li>\n<li>next</li>\n</ul>",
+  "rc327-10": "<a href=\"#a0\"><br />\n*</a> <a href=\"#u\">s1</a> <a href=\"#k\">s2</a>* item2",
+  "rc327-11": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>\n<h1><span>Head</span></h1>\n</li>\n</ul>",
+  "rc327-12": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>\n<hr /></li>\n</ul>",
+  "rc327-13": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a></li>\n</ul>\n<p>d</p>\n<br />",
+  "rc327-14": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* item2</li>\n<li>item3</li>\n</ul>"
+}

@@ -170,6 +170,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
         $openerPattern = '/\[\[a(_)?(?:\s(.[^\]]*))?\]\]/si';
         $anchorTagPattern = '/\[\[a(?:_)?(?:\s.[^\]]*)?\]\]|\[\[\/a\]\]/si';
 
+        $deferredOuterCloseTokens = array();
         for ($pass = 0; $pass < 16; $pass++) {
         $source = $this->wiki->source;
         if (stripos($source, '[[a') === false) {
@@ -434,7 +435,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $segTrail = '';
                             $segDeferClose = false;
                             if (!$scored && $splitCount >= 1 && $idx === 0) {
-                                $endsBlockMarker = (preg_match('/(?:^|\n)(?:[ \t]*[*#] |(?:\+{1,6}\*?|>+)[ \t]+)\z/', $segBody) === 1);
+                                $endsBlockMarker = (preg_match('/(?:^|\n)(?:[ \t]*[*#] |(?:\+{1,6}\*?|>+)[ \t]+|[ \t]*:[^\n:]+:[ \t]+)\z/', $segBody) === 1);
                                 $hasOpenDivUnderscore = (preg_match('/[ \t]+\z/', $segBody) === 1
                                     && preg_match('/\[\[div_(?:\s[^\]]*)?\]\]/i', $segBody) === 1
                                     && preg_match('/\[\[\/div\]\]/i', $segBody) !== 1);
@@ -663,7 +664,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             if (substr($emitConsumed, -1) === "\n") {
                                 if (trim($emitConsumed, " \t\n") === '') {
                                     $emitConsumed = substr($emitConsumed, 0, -1);
-                                } elseif (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|[ \t]*[*#][ \t]+[^\n]*|-{4,}|~{4,}[><]?|[ \t]*\[\[(?:f[<>])?toc(?:[ \t][^\n\]]*)?\]\][ \t]*)\n\z/i', $emitConsumed) === 1) {
+                                } elseif (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|[ \t]*[*#][ \t]+[^\n]*|-{4,}|~{4,}[><]?|[ \t]*\[\[(?:f[<>])?toc(?:[ \t][^\n\]]*)?\]\][ \t]*)\n\z/i', $emitConsumed) === 1
+                                    && !($matchHasSiblings && preg_match('/\[\[a_(?:\s[^\]]*)?\]\][^\n]*\[\[\/a\]\]\n[ \t]*[*#][ \t]+[^\n]*\n\z/i', $emitConsumed) === 1)) {
                                     // REFCORR231 (#594) + REFCORR233 (#605): keep trailing newline after a
                                     // block line; if a single newline + non-block text follows the outer
                                     // [[/a]], preserve that break as a Newline (<br />) token.
@@ -772,6 +774,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         }
                         $out .= $emitConsumed;
                         if ($deferOuterCloseTok !== null) {
+                            $deferredOuterCloseTokens[] = $deferOuterCloseTok;
                             if ($deferOuterBareBq && $lastSegScored && isset($lastSegStartTok) && strpos($emitConsumed, "\n") === false) {
                                 // REFCORR326 (#951): preserve scored [[a_]] bare-paragraph suppression
                                 // when the deferred outer </a> sits immediately after the inner [[a_]] line.
@@ -1145,8 +1148,19 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // scored [[a_]] sits on a native list line (`# ` / `* `), so non-list
                 // sibling [[a_]] still collapses \n before `* `, `# `, or `: ` lines.
                 $inListLine = (preg_match('/(?:^|\n)[ \t]*(?:[*#][ \t]|:[^\n:]*: )[^\n]*\z/', $out) === 1);
-                $trailNlRe = ($pass > 0) ? '/^\n(?=[^\n])/s' : ($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s');
-                if (($pass === 0 || !$inListLine) && !$nextIsBlock && !$endsInBqLine && preg_match($trailNlRe, $afterScored, $nm)) {
+                $sibInsideDeferredOuter = false;
+                if ($pass > 0 && !empty($deferredOuterCloseTokens)) {
+                    foreach ($deferredOuterCloseTokens as $dTok) {
+                        if (strpos($afterScored, $dTok) !== false) {
+                            $sibInsideDeferredOuter = true;
+                            break;
+                        }
+                    }
+                }
+                $trailNlRe = ($pass > 0)
+                    ? ($sibInsideDeferredOuter ? '/^\n{1,2}(?=[^\n])/s' : '/^\n(?=[^\n])/s')
+                    : ($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s');
+                if (($pass === 0 || !$inListLine || $sibInsideDeferredOuter) && !$nextIsBlock && !$endsInBqLine && preg_match($trailNlRe, $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                     $scoredCollapsedTrailBreak = true;
                 } elseif (($pass === 0 || !$inListLine) && !$nextIsBlock && !$inBqLine && !$endsInBqLine
