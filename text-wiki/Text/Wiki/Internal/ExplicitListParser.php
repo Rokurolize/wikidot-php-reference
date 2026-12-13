@@ -390,8 +390,6 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     if (!empty($opener['scored']) && !$opener['in_li']) {
                         $chunk = $this->neutralizeScoredLoosePipes($chunk);
-                    }
-                    if (!$opener['in_li']) {
                         $chunk = $this->neutralizeBlockBoundaryDeflistSeparator($chunk);
                     }
                     $out .= $chunk;

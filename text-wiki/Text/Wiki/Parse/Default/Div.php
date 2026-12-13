@@ -352,10 +352,25 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 if ($p >= 7) {
                     $tail7 = strtolower(substr($src, $p - 7, 7));
                     if ($tail7 === '[[/ul]]' || $tail7 === '[[/ol]]') {
+                        $closeTag = substr($tail7, 3, 2);
                         $beforeClose = substr($src, 0, $p - 7);
-                        $ulOlOpens = preg_match_all('/\[\[(?:ul|ol)_?(?:\s[^\]]*)?\]\]/i', $beforeClose, $_mOpen);
-                        $ulOlCloses = preg_match_all('/\[\[\/(?:ul|ol)\]\]/i', $beforeClose, $_mClose);
-                        if ($ulOlOpens > $ulOlCloses) {
+                        $listStack = array();
+                        if (preg_match_all('/\[\[(?:(ul|ol)_?(?:\s[^\]]*)?|\/(ul|ol))\]\]/i', $beforeClose, $lm, PREG_SET_ORDER)) {
+                            foreach ($lm as $entry) {
+                                if ($entry[1] !== '') {
+                                    $listStack[] = strtolower($entry[1]);
+                                } else {
+                                    $tag = strtolower($entry[2]);
+                                    for ($si = count($listStack) - 1; $si >= 0; $si--) {
+                                        if ($listStack[$si] === $tag) {
+                                            array_splice($listStack, $si);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (in_array($closeTag, $listStack, true)) {
                             $matches[5] = true;
                         }
                     }

@@ -119,9 +119,9 @@ class Text_Wiki_Internal_WikidotInlineEdgeHelper
         }
         if ($space !== '' && self::$tightenSupportsInvisibleTrim
             && strpos($wiki->source, "\xEF\xBF\xBD") === false) {
-            return $wiki->addToken($rule, array('type' => 'empty'))
+            return $wiki->addToken($rule, array('type' => 'empty', 'ws_pair' => 'start'))
                 . $space
-                . $wiki->addToken($rule, array('type' => 'empty'));
+                . $wiki->addToken($rule, array('type' => 'empty', 'ws_pair' => 'end'));
         }
         return $wiki->addToken($rule, array('type' => 'empty')) . $space;
     }

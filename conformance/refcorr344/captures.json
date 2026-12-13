@@ -1,0 +1,89 @@
+{
+  "suite": "REFCORR344",
+  "issues": [],
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A single-threaded >=15.5s paced save + authenticated GET #page-content + ViewSourceModule verification",
+  "provenance": "Independent Gemini Oracle-Freeze Phase 3 OOD confirmation batch (8 live-verified probes gem-ood3-01..08)",
+  "cases": [
+    {
+      "id": "refcorr344-01",
+      "slug": "gem-ood3-01",
+      "issue": "",
+      "classification": "control",
+      "source": "[[ol]]\n+ H\n[[toc]]\n: a : b\n[[/ol]]\nafter",
+      "source_sha256": "8b64d2509d98e0fb46e0e1d1c92cb09da4796c635bf7b6412a899c718de77946",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ol>\nafter"
+    },
+    {
+      "id": "refcorr344-02",
+      "slug": "gem-ood3-02",
+      "issue": "",
+      "classification": "control",
+      "source": "[[table]][[table class=\"a\"]][[table_]]\n\n[[table class=\"b\"]][[row]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "baffe4f5d3dac3dfaa63e72b063d2d2e9264f3c86b03a0bed4a7f07e4596022b",
+      "saved_source_matches": true,
+      "live_html": "<p>[[table]]</p>\n<table class=\"a\">\n<tr>\n<td>x</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "refcorr344-03",
+      "slug": "gem-ood3-03",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[/ol]]\n[[div]]\na\n[[/div]]\n\n[[ul]]\n[[li]]x[[/li]]\n[[/ul]]\n[[div]]\nb\n[[/div]]",
+      "source_sha256": "3a84316dd97100bfc62e1861872893056a7441a58c28ac14033b98c641378684",
+      "saved_source_matches": true,
+      "live_html": "<p>[[/ol]]</p>\n<div>\n<p>a</p>\n</div>\n<ul>\n<li>x</li>\n</ul>\n<br />\n<div>\n<p>b</p>\n</div>"
+    },
+    {
+      "id": "refcorr344-04",
+      "slug": "gem-ood3-04",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[div]]\n@<>@ @<>@\n[[/div]]\n\n[[div]]\n[[span]][[/span]] @<>@\n[[/div]]",
+      "source_sha256": "2185bf59d02f6d582d19070a6f22d00384b92a85853f0fe03a32c50febe5b7b6",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p></p>\n</div>\n<div>\n<p></p>\n</div>"
+    },
+    {
+      "id": "refcorr344-05",
+      "slug": "gem-ood3-05",
+      "issue": "",
+      "classification": "control",
+      "source": "+ Head [[b]][[/b]]\n\n[[math]]\n[[iftags +nonexistent]]\n[[code]]\nx\n[[/code]]\n[[/iftags]]\na + b\n[[/math]]",
+      "source_sha256": "cfabfb602e74767e72d1b4bc07166726821ab7fc913792a1be541cdca8c832e6",
+      "saved_source_matches": true,
+      "live_html": "<h1 id=\"toc0\"><span>Head [[b]][[/b]]</span></h1>\n<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} a + b \\end{equation}</div>"
+    },
+    {
+      "id": "refcorr344-06",
+      "slug": "gem-ood3-06",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[div]]\n[[span]] [[/span]] [[size 120%]][[/size]]\n[[/div]]",
+      "source_sha256": "a2e49b157a3634ae2238ce6790514832ee928e1da53a9744d45f8b8ee2cb93fa",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p></p>\n</div>"
+    },
+    {
+      "id": "refcorr344-07",
+      "slug": "gem-ood3-07",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[div]]\n[[ul]]\n> q\n: a : b\n[[/ul]]\n[[/div]]",
+      "source_sha256": "27533fc67c822c33c8b43746bced51a60d83fea80e10449b22845049b9026949",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr344-08",
+      "slug": "gem-ood3-08",
+      "issue": "",
+      "classification": "control",
+      "source": "[[$ x $]] https://example.com\n\n@<https://example.com>@ https://example.org",
+      "source_sha256": "c764359a9eadd7bb59f111d60f3b48d02d8e9ec2141bce81d35f74254067a794",
+      "saved_source_matches": true,
+      "live_html": "<p><span class=\"math-inline\">$x$</span> <a href=\"https://example.com\">https://example.com</a></p>\n<p><span style=\"white-space: pre-wrap;\">https://example.com</span> <a href=\"https://example.org\">https://example.org</a></p>"
+    }
+  ]
+}
