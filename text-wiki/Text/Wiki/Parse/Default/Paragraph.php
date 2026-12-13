@@ -1719,8 +1719,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 // keep the standalone opener run and any trailing run joined to the
                 // scored closer bare so Stage 2 emits `<a ...></a>\n<blockquote>...`.
                 $endId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($endTok, $delim);
+                $startLen = strlen($startTok);
                 if ($endId !== null && !empty($this->wiki->tokens[$endId][1]['scored_bq_wrap'])
                     && ($rtrimmedRun === $startTok
+                        || ($startLen > 0 && substr($rtrimmedRun, -$startLen) === $startTok)
                         || ($endLen > 0 && substr($rtrimmedRun, 0, $endLen) === $endTok))) {
                     return $run;
                 }

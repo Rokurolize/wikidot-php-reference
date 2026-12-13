@@ -938,12 +938,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $body = "\n" . $body;
                             $scoredBqWrap = true;
                         }
-                    } elseif (preg_match('/(?:^|\n)>+ [^\n]*$/', $out) === 1) {
-                        // REFCORR311 (#909): when a multiline scored [[a_]] opens on a
-                        // `>+ ` blockquote line and its body begins with a newline
-                        // followed by non-blockquote content, preserve the leading newline
-                        // so Blockquote closes before the body rather than pulling it
-                        // inside <blockquote>.
+                    } elseif (preg_match('/(?:^|\n)(?:>+ |\+{1,6}\*?[ \t]+)[^\n]*$/', $out) === 1) {
+                        // REFCORR311 (#909) + REFCORR312 (#911): when a multiline scored
+                        // [[a_]] opens on a `>+ ` blockquote or `+`/`+*` heading line and
+                        // its body begins with a newline followed by non-block content,
+                        // preserve the leading newline so Blockquote/Heading closes before
+                        // the body rather than pulling it inside <blockquote>/<h1>..<h6>.
                         $body = "\n" . $body;
                     }
                 }
@@ -1058,6 +1058,14 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $nextIsBlock = false;
                     }
                 }
+                if ($nextIsBlock && !$inBqLine
+                    && preg_match('/(?:^|\n)[ \t]*\|\|[^\n]*\z/', $out) === 1
+                    && preg_match('/^\n{1,2}[ \t]*\+{1,6}\*?[ \t]+/', $afterScored) === 1) {
+                    // REFCORR312 (#914): on live Wikidot, Heading runs before scored [[a_]],
+                    // so scored [[a_]] after a `||` pipe-table row collapses the newline before
+                    // the heading token and Table swallows it into the table row.
+                    $nextIsBlock = false;
+                }
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
@@ -1089,6 +1097,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 $trailNlRe = ($pass > 0) ? '/^\n(?=[^\n])/s' : ($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s');
                 if (($pass === 0 || !$inListLine) && !$nextIsBlock && !$endsInBqLine && preg_match($trailNlRe, $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
+                    $scoredCollapsedTrailBreak = true;
+                } elseif (($pass === 0 || !$inListLine) && !$nextIsBlock && !$inBqLine && !$endsInBqLine
+                    && preg_match('/^\n{1,4}(?=' . $delimQ . '(\d+)' . $delimQ . ')/', $afterScored, $cm)
+                    && isset($this->wiki->tokens[(int)$cm[1]])
+                    && $this->wiki->tokens[(int)$cm[1]][0] === 'Code') {
+                    // REFCORR312 (#912): Code::process() frames its token with leading \n\n,
+                    // turning a blank line before [[code]] into \n\n\n\n; consume all 1-4
+                    // newlines so scored [[a_]] on a native list item keeps <div class="code">
+                    // inside <li>, matching live Wikidot.
+                    $nextPos += strlen($cm[0]);
                     $scoredCollapsedTrailBreak = true;
                 } elseif ($pass === 0 && !$nextIsBlock && preg_match($inBqLine ? '/^[ \t]+(?=\n*\z)/' : '/^[ \t]+\n*\z/', $afterScored, $nm)) {
                     // REFCORR200 (#462): consume trailing horizontal whitespace at EOF
