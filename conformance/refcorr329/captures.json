@@ -1,0 +1,137 @@
+{
+  "round": "REFCORR329",
+  "issues": [
+    958,
+    959
+  ],
+  "account": "A",
+  "site_url": "https://sandbox-for-codex.wikidot.com",
+  "cases": [
+    {
+      "id": "01_958_divalign_center_ol_crossed",
+      "slug": "refcorr329-01",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-01",
+      "source": "[[=]]\n[[ol]][[li]]a\n\n[[=]]inner[[/=]]\n\nb[[/li]][[/ol]]\n[[/=]]\n\npara",
+      "source_sha256": "0e4871ef77d242939d3560889edb7b0335cf254d21b4fadd81fc42866e998220",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: center;\">\n<ol>\n<li>a\n<p>[[=]]inner</p>\n</li>\n</ol>\n</div>\n<p>b [[/=]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "02_958_divalign_center_ul_crossed",
+      "slug": "refcorr329-02",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-02",
+      "source": "[[=]]\n[[ul]][[li]]a\n\n[[=]]inner[[/=]]\n\nb[[/li]][[/ul]]\n[[/=]]\n\npara",
+      "source_sha256": "bed6dd51fa69adffe316870f1c2c9bcc0ed0efa75b5d2a77c849ff549674e5ec",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: center;\">\n<ul>\n<li>a\n<p>[[=]]inner</p>\n</li>\n</ul>\n</div>\n<p>b [[/=]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "03_958_divalign_right_ul_crossed",
+      "slug": "refcorr329-03",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-03",
+      "source": "[[>]]\n[[ul]][[li]]a\n\n[[>]]inner[[/>]]\n\nb[[/li]][[/ul]]\n[[/>]]\n\npara",
+      "source_sha256": "c0641e0a11e76b0c50dc92f8cf3f591cfdce7fb77b567540f778e49e35c8deca",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: right;\">\n<ul>\n<li>a\n<p>[[&gt;]]inner</p>\n</li>\n</ul>\n</div>\n<p>b [[/&gt;]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "04_958_divalign_justify_ol_crossed",
+      "slug": "refcorr329-04",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-04",
+      "source": "[[==]]\n[[ol]][[li]]a\n\n[[==]]inner[[/==]]\n\nb[[/li]][[/ol]]\n[[/==]]\n\npara",
+      "source_sha256": "679317e752e630043231d6f8842c89c95cfa1237fb65efd89efd477eb63c40af",
+      "saved_source_matches": true,
+      "live_html": "<div style=\"text-align: justify;\">\n<ol>\n<li>a\n<p>[[==]]inner</p>\n</li>\n</ol>\n</div>\n<p>b [[/==]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "05_958_collapsible_ul_crossed_blanks_tail",
+      "slug": "refcorr329-05",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-05",
+      "source": "[[collapsible]]\n[[ul]][[li]]a\n\n[[collapsible]]in[[/collapsible]]\n\nb\n\nc[[/li]]\n\ntail[[/ul]]\n[[/collapsible]]\n\npara",
+      "source_sha256": "da648ef03b706c9253f5de00fb7234724569087d53a3ca77783b5020ad91b530",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>a\n<p>[[collapsible]]in</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<p>b</p>\n<p>ctail [[/collapsible]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "06_958_collapsible_ol_crossed_blanks_tail",
+      "slug": "refcorr329-06",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-06",
+      "source": "[[collapsible]]\n[[ol]][[li]]a\n\n[[collapsible]]in[[/collapsible]]\n\nb\n\nc[[/li]]\n\ntail[[/ol]]\n[[/collapsible]]\n\npara",
+      "source_sha256": "3910981df6942b5c1232915460c81585bccc0b070e704d14bb12d9a3d1f55759",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>a\n<p>[[collapsible]]in</p>\n</li>\n</ol>\n</div>\n</div>\n</div>\n<p>b</p>\n<p>ctail [[/collapsible]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "07_958_note_ul_crossed_blanks_tail",
+      "slug": "refcorr329-07",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-07",
+      "source": "[[note]]\n[[ul]][[li]]a\n\n[[note]]in[[/note]]\n\nb\n\nc[[/li]]\n\ntail[[/ul]]\n[[/note]]\n\npara",
+      "source_sha256": "4486df0bcc1aae9a88730b987273e826441b3115ddf56e06ca746e3e4322d97b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li>a\n<p>[[note]]in</p>\n</li>\n</ul>\n</div>\n<p>b</p>\n<p>ctail [[/note]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "08_958_div_ul_crossed_blanks_tail",
+      "slug": "refcorr329-08",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-08",
+      "source": "[[div]]\n[[ul]][[li]]a\n\n[[div]]in[[/div]]\n\nb\n\nc[[/li]]\n\ntail[[/ul]]\n[[/div]]\n\npara",
+      "source_sha256": "10878d1e1e4ff8dafa7217c983df307521e1267bd986845a13785adfdd22bc6d",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>a\n<p>[[div]]in</p>\n</li>\n</ul>\n</div>\n<p>b</p>\n<p>ctail [[/div]]</p>\n<p>para</p>"
+    },
+    {
+      "id": "09_959_div_scored_ol_deflist_pipe_tail",
+      "slug": "refcorr329-09",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-09",
+      "source": "[[div_]]\n[[ol_]][[li]]: k1 : v1\n\n|| c1 || c2 ||\n\ntail[[/li]][[li]]i2[[/li]][[/ol]]\n[[/div]]\n\npara",
+      "source_sha256": "8f693e269556ad81b24e1ab05650c94809942aed20c6ca6089f235a99e96e99a",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ol>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "10_959_div_scored_ul_pipe_tail",
+      "slug": "refcorr329-10",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-10",
+      "source": "[[div_]]\n[[ul_]][[li]]lead\n\n|| c1 || c2 ||\n\ntail[[/li]][[li]]i2[[/li]][[/ul]]\n[[/div]]\n\npara",
+      "source_sha256": "8ef99484c038f35246e8e3c8a9f151f472aa07734edcbe486b3896adff8c8aad",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>lead\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ul>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "11_959_div_scored_ol_plain_blank_nonfinal",
+      "slug": "refcorr329-11",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-11",
+      "source": "[[div_]]\n[[ol_]][[li]]p1\n\np2[[/li]][[li]]i2[[/li]][[/ol]]\n[[/div]]\n\npara",
+      "source_sha256": "d3dfb525dc5aa6ca1d08dcca14d4713b8e732a92cc9cc7b64e806e016ede194a",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li>p1p2</li>\n<li>i2</li>\n</ol>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "12_959_div_unscored_ol_pipe_tail_ctrl",
+      "slug": "refcorr329-12",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-12",
+      "source": "[[div]]\n[[ol_]][[li]]: k1 : v1\n\n|| c1 || c2 ||\n\ntail[[/li]][[li]]i2[[/li]][[/ol]]\n[[/div]]\n\npara",
+      "source_sha256": "331f5e519bef1e4aee8053207c316d4d93041d28b0f6fc4ae63b5df4b1ac220f",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ol>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "13_959_div_scored_ul_unscored_pipe_tail_ctrl",
+      "slug": "refcorr329-13",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-13",
+      "source": "[[div_]]\n[[ul]][[li]]: k1 : v1\n\n|| c1 || c2 ||\n\ntail[[/li]][[li]]i2[[/li]][[/ul]]\n[[/div]]\n\npara",
+      "source_sha256": "95cc1353ec7ce179a7d33981142be007edaa58e37d8650442e72c9ffcfba1fb9",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ul>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "14_959_root_scored_ol_pipe_tail_ctrl",
+      "slug": "refcorr329-14",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr329-14",
+      "source": "[[ol_]][[li]]: k1 : v1\n\n|| c1 || c2 ||\n\ntail[[/li]][[li]]i2[[/li]][[/ol]]\n\npara",
+      "source_sha256": "36a970615fd54b727a2c25f49a2f6f5d600075e69b4f025c0f8901135d32bf08",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n<li>i2</li>\n</ol>\npara"
+    }
+  ]
+}

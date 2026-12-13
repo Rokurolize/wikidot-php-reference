@@ -1,0 +1,16 @@
+{
+  "01_958_divalign_center_ol_crossed": "<div style=\"text-align: center;\">\n<ol>\n<li>a\n<p>[[=]]inner</p>\n</li>\n</ol>\n</div>\n<p>b [[/=]]</p>\n<p>para</p>",
+  "02_958_divalign_center_ul_crossed": "<div style=\"text-align: center;\">\n<ul>\n<li>a\n<p>[[=]]inner</p>\n</li>\n</ul>\n</div>\n<p>b [[/=]]</p>\n<p>para</p>",
+  "03_958_divalign_right_ul_crossed": "<div style=\"text-align: right;\">\n<ul>\n<li>a\n<p>[[&gt;]]inner</p>\n</li>\n</ul>\n</div>\n<p>b [[/&gt;]]</p>\n<p>para</p>",
+  "04_958_divalign_justify_ol_crossed": "<div style=\"text-align: justify;\">\n<ol>\n<li>a\n<p>[[==]]inner</p>\n</li>\n</ol>\n</div>\n<p>b [[/==]]</p>\n<p>para</p>",
+  "05_958_collapsible_ul_crossed_blanks_tail": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>a\n<p>[[collapsible]]in</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<p>b</p>\n<p>ctail [[/collapsible]]</p>\n<p>para</p>",
+  "06_958_collapsible_ol_crossed_blanks_tail": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>a\n<p>[[collapsible]]in</p>\n</li>\n</ol>\n</div>\n</div>\n</div>\n<p>b</p>\n<p>ctail [[/collapsible]]</p>\n<p>para</p>",
+  "07_958_note_ul_crossed_blanks_tail": "<div class=\"wiki-note\">\n<ul>\n<li>a\n<p>[[note]]in</p>\n</li>\n</ul>\n</div>\n<p>b</p>\n<p>ctail [[/note]]</p>\n<p>para</p>",
+  "08_958_div_ul_crossed_blanks_tail": "<div>\n<ul>\n<li>a\n<p>[[div]]in</p>\n</li>\n</ul>\n</div>\n<p>b</p>\n<p>ctail [[/div]]</p>\n<p>para</p>",
+  "09_959_div_scored_ol_deflist_pipe_tail": "<div>\n<ol>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ol>\n</div>\n<p>para</p>",
+  "10_959_div_scored_ul_pipe_tail": "<div>\n<ul>\n<li>lead\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ul>\n</div>\n<p>para</p>",
+  "11_959_div_scored_ol_plain_blank_nonfinal": "<div>\n<ol>\n<li>p1p2</li>\n<li>i2</li>\n</ol>\n</div>\n<p>para</p>",
+  "12_959_div_unscored_ol_pipe_tail_ctrl": "<div>\n<ol>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ol>\n</div>\n<p>para</p>",
+  "13_959_div_scored_ul_unscored_pipe_tail_ctrl": "<div>\n<ul>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\ntail</li>\n<li>i2</li>\n</ul>\n</div>\n<p>para</p>",
+  "14_959_root_scored_ol_pipe_tail_ctrl": "<ol>\n<li>: k1 : v1\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>c2</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n<li>i2</li>\n</ol>\npara"
+}
