@@ -846,11 +846,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $this->wiki->source = $replaced;
             $this->extendCrossedTableClosers();
             $this->frameNestedTableCellText();
-            return;
         }
-        // Retain the linear scanner solely as a last-resort fallback if PCRE
-        // itself reports an error even on the interpreted path.
-        $this->wiki->source = $this->_scanTableadv($this->wiki->source);
     }
 
     /**
