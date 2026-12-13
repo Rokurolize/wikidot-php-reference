@@ -932,7 +932,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $scoredHeadingLead = true;
                         }
                     } elseif (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])(?:\n|\z)/', $body) === 1) {
-                        if (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n*\z/', $body) === 1) {
+                        if (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n*\z/', $body) === 1
+                            && !(preg_match('/^~{4,}[><]?\n*\z/', $body) === 1 && preg_match('/(?:^|\n)>+ [^\n]*\z/', $out) === 1)) {
                             $body = rtrim($body, "\n");
                             $scoredVoidBlockBody = true;
                         } else {
@@ -1088,6 +1089,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // after `>`), which Blockquote drops at start-of-line on live Wikidot.
                 if (!$nextIsBlock && $inBqLine
                     && !(($scoredBqWrap || $scoredBqLeadClosed) && preg_match('/^\n{2,}(?!>)/', $afterScored) === 1)
+                    && !($scoredVoidBlockBody && preg_match('/^\n{1,2}(?!>)/', $afterScored) === 1)
                     && preg_match('/^\n/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
