@@ -1,0 +1,215 @@
+{
+  "provenance": {
+    "round": "REFCORR313",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T08:30:41.907327+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#916",
+      "#917",
+      "#918"
+    ]
+  },
+  "cases": {
+    "rc313-01": {
+      "slug": "rc313-01",
+      "issue": "#916",
+      "desc": "minimal repro 1: || table + [[a_]] + ---- + para",
+      "source": "|| x || y ||\n[[a_ href=\"https://example.com\"]]\nunder-tbl\n[[/a]]\n----\npara",
+      "source_sha256": "e47b216bda673b96a7d216ac410240c91d53ea09b8da539ca541336f5b7b3b06",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:29:46.301243+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+      "live_html_sha256": "1f22feb5d54fcf16760a1ac121814e64313065360614ab5575463d6043b86f8c"
+    },
+    "rc313-02": {
+      "slug": "rc313-02",
+      "issue": "#916",
+      "desc": "minimal repro 2: || table + [[a_]] + ~~~~ + para",
+      "source": "|| x || y ||\n[[a_ href=\"https://example.com\"]]\nunder-tbl\n[[/a]]\n~~~~\npara",
+      "source_sha256": "65a65085333a35f33d753b6fc905d6232c1b1bd8278ba8f568e1bbbf88e64bac",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:29:49.530103+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+      "live_html_sha256": "1f22feb5d54fcf16760a1ac121814e64313065360614ab5575463d6043b86f8c"
+    },
+    "rc313-03": {
+      "slug": "rc313-03",
+      "issue": "#916",
+      "desc": "minimal repro 3: || table + [[a_]] + > quoted",
+      "source": "|| x || y ||\n[[a_ href=\"https://example.com\"]]\nunder-tbl\n[[/a]]\n> quoted",
+      "source_sha256": "9174e5f865803d2ac3d5b7b8f968d9cfb613ad5a5010357658b5d14ca8de6efc",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:29:52.934943+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>quoted</p>",
+      "live_html_sha256": "ebe53184a591d331600319d6bfbe7bf7436d1e3bc4783d2194e5ea44f2d7d449"
+    },
+    "rc313-04": {
+      "slug": "rc313-04",
+      "issue": "#916",
+      "desc": "|| table + [[a_]] + blank line + ---- + para",
+      "source": "|| x || y ||\n[[a_ href=\"https://example.com\"]]\nunder-tbl\n[[/a]]\n\n----\npara",
+      "source_sha256": "0e07fb709831fea9f1884721ba2db8650e67f9952eefd1da5a060b2d479937f5",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:29:56.205384+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+      "live_html_sha256": "1f22feb5d54fcf16760a1ac121814e64313065360614ab5575463d6043b86f8c"
+    },
+    "rc313-05": {
+      "slug": "rc313-05",
+      "issue": "#916",
+      "desc": "|| table + [[a_]] + multiline > q1 / > q2",
+      "source": "|| x || y ||\n[[a_ href=\"https://example.com\"]]\nunder-tbl\n[[/a]]\n> q1\n> q2",
+      "source_sha256": "c0ee584f66e99e936314c828a4c8b14861869af07438f3a268d50085f460af84",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:29:59.549708+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>q1<br />\nq2</p>",
+      "live_html_sha256": "0aa3ada7c875503d54fb1cc0fea25fdd6091a9da8178602939d6c4db64b1a1fb"
+    },
+    "rc313-06": {
+      "slug": "rc313-06",
+      "issue": "#916",
+      "desc": "|| table + [[a_]] + ~~~~> + para",
+      "source": "|| x || y ||\n[[a_ href=\"https://example.com\"]]\nunder-tbl\n[[/a]]\n~~~~>\npara",
+      "source_sha256": "3e52b285491ccea8ef0fca92c38001686db6d56f79bf02e89bcbfe59bbb604ac",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:02.807991+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+      "live_html_sha256": "1f22feb5d54fcf16760a1ac121814e64313065360614ab5575463d6043b86f8c"
+    },
+    "rc313-07": {
+      "slug": "rc313-07",
+      "issue": "#916",
+      "desc": "control: prose + [[a_]] + ---- + para",
+      "source": "prose\n[[a_ href=\"https://example.com\"]]\nin-a\n[[/a]]\n----\npara",
+      "source_sha256": "e43f2cb1839e6321baba13fd42153ac7797800d98c53298d7bbb60a2bb27056f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:06.054783+00:00",
+      "live_html": "prose<a href=\"https://example.com\">in-a</a>\n<hr />\n<p>para</p>",
+      "live_html_sha256": "019975b9fb833ce1a870e9f6452bda325dd452fbd2c8535459e31c29cd0bc8f4"
+    },
+    "rc313-08": {
+      "slug": "rc313-08",
+      "issue": "#916",
+      "desc": "control: prose + [[a_]] + > quoted",
+      "source": "prose\n[[a_ href=\"https://example.com\"]]\nin-a\n[[/a]]\n> quoted",
+      "source_sha256": "034f40baa6dcdd160d84d986888a13cf2b18c5943a4b77f0673bbd84647b5aff",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:09.268549+00:00",
+      "live_html": "prose<a href=\"https://example.com\">in-a</a>\n<blockquote>\n<p>quoted</p>\n</blockquote>",
+      "live_html_sha256": "7a952cc7c8e7092f97e72845836c6cbca5a46954dceb74abc01bd5b63f1009a2"
+    },
+    "rc313-09": {
+      "slug": "rc313-09",
+      "issue": "#917",
+      "desc": "minimal repro: +* Head 1\\ + [[div_]]",
+      "source": "+* Head 1\\\n[[div_]]\nbody\n[[/div]]\n\nafter",
+      "source_sha256": "96e02a36914221b83aac6084756a1110d97fbc70da15411cb634e4bd4bbbc384",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:12.473782+00:00",
+      "live_html": "<h1><span>Head 1[[div_]]</span></h1>\n<p>body<br />\n[[/div]]</p>\n<p>after</p>",
+      "live_html_sha256": "4906b8b6c45735113a3f3aa4741e1465107720f80e4053badf65e20b08a5e23c"
+    },
+    "rc313-10": {
+      "slug": "rc313-10",
+      "issue": "#917",
+      "desc": "+* Head 1\\ + unscored [[div]]",
+      "source": "+* Head 1\\\n[[div]]\nbody\n[[/div]]\n\nafter",
+      "source_sha256": "3ac67a7dc0a28738228951760948ecfe17b16595b7f42a05b56b808ca900add7",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:15.777901+00:00",
+      "live_html": "<h1><span>Head 1[[div]]</span></h1>\n<p>body<br />\n[[/div]]</p>\n<p>after</p>",
+      "live_html_sha256": "fb0ebad7de5700506e7ee5ac792c0ca82195e9b91f28120ebaa544a18a574393"
+    },
+    "rc313-11": {
+      "slug": "rc313-11",
+      "issue": "#917",
+      "desc": "++* Subhead\\ + [[div class=x]]",
+      "source": "++* Subhead\\\n[[div class=\"x\"]]\nbody\n[[/div]]",
+      "source_sha256": "9cf2c4268dfd549b94ebebfa2834ffc844ab69b52ee8c09ec13ef3895d8f3182",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:19.031849+00:00",
+      "live_html": "<h2><span>Subhead[[div class=&quot;x&quot;]]</span></h2>\n<p>body<br />\n[[/div]]</p>",
+      "live_html_sha256": "10d950c4d47ff12841267bd3850d6f702c506e301dc5372cbe29202073227c78"
+    },
+    "rc313-12": {
+      "slug": "rc313-12",
+      "issue": "#917",
+      "desc": "control: plain prose lead\\ + [[div]]",
+      "source": "lead\\\n[[div]]\nbody\n[[/div]]",
+      "source_sha256": "34e7644b28a489b36c3968102ab5608efeda7fcb9caa58f84675d6a9388d2934",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:22.244512+00:00",
+      "live_html": "lead\n<div>\n<p>body</p>\n</div>",
+      "live_html_sha256": "e798a6cf66573c8b03ef4a03a52e886bf7298b88df29d97955bfcdd4dc6e21eb"
+    },
+    "rc313-13": {
+      "slug": "rc313-13",
+      "issue": "#917",
+      "desc": "control: +* Head 1 (trailing space)\\ + [[div_]]",
+      "source": "+* Head 1 \\\n[[div_]]\nbody\n[[/div]]",
+      "source_sha256": "5c99accffe6edab1f4ba1624cd391b8597ce8d6183a75e8c34067a5257581eba",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:25.699750+00:00",
+      "live_html": "<h1><span>Head 1 [[div_]]</span></h1>\n<p>body<br />\n[[/div]]</p>",
+      "live_html_sha256": "8fc39a121ad7daeda4dc41cdd9987c8c51c4c6b8e5287e7d73b6ac0776ff9a22"
+    },
+    "rc313-14": {
+      "slug": "rc313-14",
+      "issue": "#918",
+      "desc": "minimal repro: > a + [[a_]] wrapping ---- / > b + blank line + after",
+      "source": "> a\n[[a_ href=\"https://example.com\"]]\n----\n> b\n[[/a]]\n\nafter",
+      "source_sha256": "36d28f3b3f1a45020f5313a98f1f4b7f2d647669e7c14e8b8717a730a83a9c95",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:28.944701+00:00",
+      "live_html": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<hr />\n<blockquote>\n<p>b</p>\n</blockquote>\nafter",
+      "live_html_sha256": "6f91d826a614f4107ab18401d051f98f62da20395ae331d381ffd57992f3b9e0"
+    },
+    "rc313-15": {
+      "slug": "rc313-15",
+      "issue": "#918",
+      "desc": "> a + [[a_]] wrapping ~~~~ / > b + blank line + after",
+      "source": "> a\n[[a_ href=\"https://example.com\"]]\n~~~~\n> b\n[[/a]]\n\nafter",
+      "source_sha256": "1aa6773fae9ed47ae8a06fde8f9e5f87640006d103d8b160666521631e5b0a6f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:32.206488+00:00",
+      "live_html": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<blockquote>\n<p>b</p>\n</blockquote>\nafter",
+      "live_html_sha256": "bc6d0ac77937018b6d4850ffbf253a02cdb7f9a1eae77d359229a9606e3b80ee"
+    },
+    "rc313-16": {
+      "slug": "rc313-16",
+      "issue": "#918",
+      "desc": "> a + [[a_]] wrapping > b + blank line + after",
+      "source": "> a\n[[a_ href=\"https://example.com\"]]\n> b\n[[/a]]\n\nafter",
+      "source_sha256": "1ae771fac706d38797450f03d41ec13d8c365114e73e355bfa82bc6eff39b7f2",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:35.413023+00:00",
+      "live_html": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<blockquote>\n<p>b</p>\n</blockquote>\nafter",
+      "live_html_sha256": "5489857625e3c2b25fa5da9753335ac619501fc3cd23766965fbd1073c620396"
+    },
+    "rc313-17": {
+      "slug": "rc313-17",
+      "issue": "#918",
+      "desc": "control: > a + [[a_]] wrapping ---- / > b + malformed >text",
+      "source": "> a\n[[a_ href=\"https://example.com\"]]\n----\n> b\n[[/a]]\n>text",
+      "source_sha256": "2d53808a3345a34b62c5522c63fa748f93115d2ad2958dd96d18bcd6dc809827",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:38.542949+00:00",
+      "live_html": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<hr />\n<blockquote>\n<p>b</p>\n</blockquote>",
+      "live_html_sha256": "dde27dd82d7b0d43a2bd3ded5e0c34e91105a6d72d29280cfda6bdbae0e7c707"
+    },
+    "rc313-18": {
+      "slug": "rc313-18",
+      "issue": "#918",
+      "desc": "control: > a + [[a_]] wrapping ---- / > b at EOF",
+      "source": "> a\n[[a_ href=\"https://example.com\"]]\n----\n> b\n[[/a]]",
+      "source_sha256": "2fb7ecbf9cb14eaef6ffa5810fbeb2de3e098bc5236011e89cfcebf60fe1d00b",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:30:41.905973+00:00",
+      "live_html": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<hr />\n<blockquote>\n<p>b</p>\n</blockquote>",
+      "live_html_sha256": "dde27dd82d7b0d43a2bd3ded5e0c34e91105a6d72d29280cfda6bdbae0e7c707"
+    }
+  }
+}

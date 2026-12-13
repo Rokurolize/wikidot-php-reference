@@ -1,0 +1,20 @@
+{
+  "rc313-01": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+  "rc313-02": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+  "rc313-03": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>quoted</p>",
+  "rc313-04": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+  "rc313-05": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>q1<br />\nq2</p>",
+  "rc313-06": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+  "rc313-07": "prose<a href=\"https://example.com\">in-a</a>\n<hr />\n<p>para</p>",
+  "rc313-08": "prose<a href=\"https://example.com\">in-a</a>\n<blockquote>\n<p>quoted</p>\n</blockquote>",
+  "rc313-09": "<h1><span>Head 1[[div_]]</span></h1>\n<p>body<br />\n[[/div]]</p>\n<p>after</p>",
+  "rc313-10": "<h1><span>Head 1[[div]]</span></h1>\n<p>body<br />\n[[/div]]</p>\n<p>after</p>",
+  "rc313-11": "<h2><span>Subhead[[div class=&quot;x&quot;]]</span></h2>\n<p>body<br />\n[[/div]]</p>",
+  "rc313-12": "lead\n<div>\n<p>body</p>\n</div>",
+  "rc313-13": "<h1><span>Head 1 [[div_]]</span></h1>\n<p>body<br />\n[[/div]]</p>",
+  "rc313-14": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<hr />\n<blockquote>\n<p>b</p>\n</blockquote>\nafter",
+  "rc313-15": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<blockquote>\n<p>b</p>\n</blockquote>\nafter",
+  "rc313-16": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<blockquote>\n<p>b</p>\n</blockquote>\nafter",
+  "rc313-17": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<hr />\n<blockquote>\n<p>b</p>\n</blockquote>",
+  "rc313-18": "<blockquote>\n<p>a</p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<hr />\n<blockquote>\n<p>b</p>\n</blockquote>"
+}
