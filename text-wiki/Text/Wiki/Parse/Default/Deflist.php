@@ -82,7 +82,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                         $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
                         $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
                         if ($aTok === null || $bTok === null
-                            || $aTok[0] !== 'Anchor'
+                            || ($aTok[0] !== 'Anchor' && $aTok[0] !== 'Span')
                             || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
                             || empty($aTok[1]['scored'])
                             || !empty($aTok[1]['scored_bq_wrap'])) {
