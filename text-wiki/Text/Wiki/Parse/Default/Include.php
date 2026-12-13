@@ -117,7 +117,7 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
                 $out .= substr($src, $pos);
                 break;
             }
-            list($ls, $plen, $depth, $matchEnd) = $cand;
+            list($ls, $matchEnd) = $cand;
             $candEnd = $this->refFindIncludeEnd($src, $matchEnd);
             if ($candEnd === null) {
                 // S5: no terminator, the rest is untouched.
@@ -167,13 +167,13 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
     }
 
     // Find the next candidate at or after $from. Returns
-    // array(lineStart, prefixLen, depth, matchEnd) or null.
+    // array(lineStart, matchEnd) or null.
     // S1/S2: line starts only, tight [[include, case-insensitive,
     // and at least one regex-whitespace char after "include".
     // G13: a line whose lead run contains a '>' (a quoted
     // line) is never a candidate; it is skipped whole (live
-    // keeps quoted includes literal; F-G14-1), so the depth
-    // of a returned candidate is always 0.
+    // keeps quoted includes literal; F-G14-1), so a returned
+    // candidate always starts exactly at its line start.
     function refFindCandidate($src, $from)
     {
         $len = strlen($src);
@@ -181,16 +181,14 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
         while ($ls <= $len) {
             // lead run: blanks and '>' only
             $i = $ls;
-            $depth = 0;
-            $lastGt = -1;
+            $quoted = false;
             while ($i < $len && ($src[$i] === ' ' || $src[$i] === "\t" || $src[$i] === '>')) {
                 if ($src[$i] === '>') {
-                    $depth++;
-                    $lastGt = $i - $ls;
+                    $quoted = true;
                 }
                 $i++;
             }
-            if ($depth > 0) {
+            if ($quoted) {
                 $nl = strpos($src, "\n", $ls);
                 if ($nl === false) {
                     return null;
@@ -198,13 +196,12 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
                 $ls = $nl + 1;
                 continue;
             }
-            $plen = ($depth > 0) ? $lastGt + 1 : 0;
-            $at = $ls + $plen;
+            $at = $ls;
             if ($at + 9 <= $len
                 && substr_compare($src, '[[include', $at, 9, true) === 0
                 && $at + 9 < $len
                 && strpos(" \t\n\r\x0B\x0C", $src[$at + 9]) !== false) {
-                return array($ls, $plen, $depth, $at + 9);
+                return array($ls, $at + 9);
             }
             $nl = strpos($src, "\n", $ls);
             if ($nl === false) {
@@ -464,20 +461,6 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
             return null;
         }
         return array(null, $this->refNormalize($s));
-    }
-
-    // R2: split at the first '#' or '/'; the remainder is an
-    // extra that never reaches the fetch.
-    function refSplitPage($p)
-    {
-        $cut = strlen($p);
-        foreach (array('#', '/') as $ch) {
-            $at = strpos($p, $ch);
-            if ($at !== false && $at < $cut) {
-                $cut = $at;
-            }
-        }
-        return substr($p, 0, $cut);
     }
 
     // R3: canonical_include_site. One trailing dot is stripped

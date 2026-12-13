@@ -25,9 +25,6 @@ class Text_Wiki_Internal_WikidotPageName
         if ($raw === '' || $raw[0] === '|' || $raw[0] === '#') {
             return true;
         }
-        if (strpos($raw, '##') !== false) {
-            return true;
-        }
         if (substr_count($raw, '#') > 1) {
             return true;
         }
