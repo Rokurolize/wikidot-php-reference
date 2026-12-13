@@ -195,9 +195,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $this->wiki->vars['scored_anchors'] = array();
         }
 
-        $pattern = '/\[\[a(_)?(?:\s+([^\s\]][^\]]*))?\]\](.*?)\[\[\/a\]\]/si';
-        $openerPattern = '/\[\[a(_)?(?:\s+([^\s\]][^\]]*))?\]\]/si';
-        $anchorTagPattern = '/\[\[a(?:_)?(?:\s+[^\s\]][^\]]*)?\]\]|\[\[\/a\]\]/si';
+        // REFCORR276 (#769): match live Wikidot's (\s.[^\]]*)? opener grammar
+        // (same as Span.php) so 2+ whitespace chars ([[a  ]], [[a_  ]], [[a \n]],
+        // [[a\t]]) parse as unattributed anchors while single-space [[a ]] / [[a_ ]]
+        // and single-newline [[a\n]] stay literal.
+        $pattern = '/\[\[a(_)?(?:\s(.[^\]]*))?\]\](.*?)\[\[\/a\]\]/si';
+        $openerPattern = '/\[\[a(_)?(?:\s(.[^\]]*))?\]\]/si';
+        $anchorTagPattern = '/\[\[a(?:_)?(?:\s.[^\]]*)?\]\]|\[\[\/a\]\]/si';
 
         for ($pass = 0; $pass < 16; $pass++) {
         $source = $this->wiki->source;
@@ -622,7 +626,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                         $emitConsumed .= $this->wiki->addToken('Newline', array());
                                         $consumedLen++;
                                     }
-                                } elseif ($matchHasSiblings && preg_match('/\[\[a_(?:\s+[^\s\]][^\]]*)?\]\][^\n]*\[\[\/a\]\]\n\z/i', $emitConsumed) === 1) {
+                                } elseif ($matchHasSiblings && preg_match('/\[\[a_(?:\s.[^\]]*)?\]\][^\n]*\[\[\/a\]\]\n\z/si', $emitConsumed) === 1) {
                                     // REFCORR268 (#740): when a scored outer [[a_]] tail ends with a
                                     // sibling inner scored [[a_ ...]]...[[/a]] followed by a single
                                     // newline before the outer [[/a]], strip the trailing newline
@@ -687,7 +691,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     $consumedLen++;
                                     $nextPos++;
                                 }
-                            } elseif ($matchHasSiblings && preg_match('/\[\[a_(?:\s+[^\s\]][^\]]*)?\]\][^\n]*\[\[\/a\]\]\n\z/i', $emitConsumed) === 1) {
+                            } elseif ($matchHasSiblings && preg_match('/\[\[a_(?:\s.[^\]]*)?\]\][^\n]*\[\[\/a\]\]\n\z/si', $emitConsumed) === 1) {
                                 // REFCORR271 (#752): when an unscored outer [[a]] sibling tail ends with
                                 // a scored [[a_]] + \n before outer [[/a]] + single \n, emit a single
                                 // Newline token and consume the post-closer \n so it does not double up.
@@ -972,7 +976,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 if ($nextIsBlock
                     && preg_match('/^\n{1,2}[ \t]*\[\[note\]\](.*)$/si', $afterScored, $nmNote)) {
                     $noteRest = $nmNote[1];
-                    $noteValid = (preg_match('/\A\n(?!\[\[(?:a_|span_)(?:\s[^\]]*)?\]\])/i', $noteRest) === 1
+                    $noteValid = (preg_match('/\A\n(?!\[\[(?:a_|span_)(?:\s.[^\]]*)?\]\])/is', $noteRest) === 1
                         && stripos($noteRest, '[[/note]]') !== false);
                     if (!$noteValid) {
                         $nextIsBlock = false;

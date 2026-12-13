@@ -1,0 +1,16 @@
+{
+  "rc276-01": "<p><a href=\"\">y</a></p>",
+  "rc276-02": "<a href=\"\">w</a>",
+  "rc276-03": "<p><a href=\"\">y</a></p>",
+  "rc276-04": "<a href=\"\">w</a>",
+  "rc276-05": "<p><a href=\"\">t</a></p>",
+  "rc276-06": "<a href=\"\">t</a>",
+  "rc276-07": "<p>[[a ]]y[[/a]]</p>",
+  "rc276-08": "<p>[[a_ ]]w[[/a]]</p>",
+  "rc276-09": "<p>[[a<br />\n]]y[[/a]]</p>",
+  "rc276-10": "<p>[[a_<br />\n]]w[[/a]]</p>",
+  "rc276-11": "<p><a href=\"https://example.com\">x</a></p>",
+  "rc276-12": "<a href=\"https://example.com\">x</a>",
+  "rc276-13": "[[a ]]x[[/a]] | <a href=\"\">y</a> | [[a_ ]]z[[/a]] | <a href=\"\">w</a>",
+  "rc276-14": "<p><a href=\"\">[[a ]]inner</a>tail[[/a]]<a href=\"\">[[a_ ]]inner2</a>tail2[[/a]]</p>"
+}
