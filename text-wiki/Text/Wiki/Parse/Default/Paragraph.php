@@ -126,6 +126,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $this->scoredSpans = array();
         $this->scopedScoredAnchors = array();
         $this->scopedScoredSpans = array();
+        $this->wiki->vars['scoped_scored_anchors'] = array();
         $this->initSkipMaps();
         $hasHoriz = false;
         $hasTableadv = false;
@@ -158,6 +159,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         }
         if ($hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
             $this->collectScopedScoredAnchors();
+            $this->wiki->vars['scoped_scored_anchors'] = $this->scopedScoredAnchors;
         }
         parent::parse();
         if ($hasInlineListLead) {
@@ -279,6 +281,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $unscoredDivDepth = 0;
         $divalignDepth = 0;
         $bqDepth = 0;
+        // REFCORR301 (#874): track innermost container kind ('scoped' vs 'bq')
+        // so [[collapsible]]/[[tab]]/[[div]] nested *inside* `>` still scopes
+        // scored `[[a_]]` to `<p>`, while `>` nested *inside* them stays bare.
+        $containerStack = array();
         foreach ($matches[1] as $tidStr) {
             $tid = (int)$tidStr;
             if (!isset($this->wiki->tokens[$tid])) {
@@ -288,37 +294,48 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             if ($tok[0] === 'Tabview' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'tabStart') {
                     $tabDepth++;
+                    $containerStack[] = 'scoped';
                 } elseif ($tok[1]['type'] === 'tabEnd' && $tabDepth > 0) {
                     $tabDepth--;
+                    array_pop($containerStack);
                 }
             } elseif ($tok[0] === 'Collapsible' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $collapsibleDepth++;
+                    $containerStack[] = 'scoped';
                 } elseif ($tok[1]['type'] === 'end' && $collapsibleDepth > 0) {
                     $collapsibleDepth--;
+                    array_pop($containerStack);
                 }
             } elseif ($tok[0] === 'Div' && empty($tok[1]['scored']) && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $unscoredDivDepth++;
+                    $containerStack[] = 'scoped';
                 } elseif ($tok[1]['type'] === 'end' && $unscoredDivDepth > 0) {
                     $unscoredDivDepth--;
+                    array_pop($containerStack);
                 }
             } elseif ($tok[0] === 'Divalign' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $divalignDepth++;
+                    $containerStack[] = 'scoped';
                 } elseif ($tok[1]['type'] === 'end' && $divalignDepth > 0) {
                     $divalignDepth--;
+                    array_pop($containerStack);
                 }
             } elseif ($tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $bqDepth++;
+                    $containerStack[] = 'bq';
                 } elseif ($tok[1]['type'] === 'end' && $bqDepth > 0) {
                     $bqDepth--;
+                    array_pop($containerStack);
                 }
             } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
-                    if (empty($scoredBeforeBlock[$lit]) && $bqDepth === 0) {
+                    $innermost = !empty($containerStack) ? $containerStack[count($containerStack) - 1] : '';
+                    if (empty($scoredBeforeBlock[$lit]) && $innermost !== 'bq') {
                         $this->scopedScoredAnchors[$lit] = true;
                     }
                 } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])

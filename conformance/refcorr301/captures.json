@@ -1,0 +1,162 @@
+{
+  "provenance": {
+    "round": "REFCORR301",
+    "issues": [
+      "#873",
+      "#874",
+      "#875"
+    ],
+    "date": "2026-12-13",
+    "account": "Account B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "saved_source_matches": true,
+    "case_count": 16
+  },
+  "cases": {
+    "rc301-01": {
+      "slug": "w187-rc301-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-01",
+      "source": "> [[div]]\n> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[/div]]\n> [[a_ href=\"https://example.com\"]]after[[/a]]",
+      "source_sha256": "7e0669e87ae404784ea65785818d836982ca5b861fd5b7f222222e7d0f0cbdbd",
+      "live_html": "<blockquote>[[div]]<a href=\"https://example.com\">lk</a>[[/div]]<a href=\"https://example.com\">after</a></blockquote>",
+      "live_html_sha256": "353563a005ecd813bd752028511275c6181a8c90f019e037087f8028598407f2",
+      "saved_source_matches": true
+    },
+    "rc301-02": {
+      "slug": "w187-rc301-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-02",
+      "source": "> [[div_]]\n> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[/div]]\n> [[a_ href=\"https://example.com\"]]after[[/a]]",
+      "source_sha256": "d41bd717e2512c097febb5360680397343d28baaef34c8a59dc8cbcbd51e5cdf",
+      "live_html": "<blockquote>[[div_]]<a href=\"https://example.com\">lk</a>[[/div]]<a href=\"https://example.com\">after</a></blockquote>",
+      "live_html_sha256": "e3173015946622d27f5f74b38e61d99a4d5e8eb4d38aca18ffeb5f459d98cd44",
+      "saved_source_matches": true
+    },
+    "rc301-03": {
+      "slug": "w187-rc301-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-03",
+      "source": "> [[note]]\n> body\n> [[/note]]\n> [[a_ href=\"https://example.com\"]]after[[/a]]",
+      "source_sha256": "f19801604eac94558de4ac9d9cd7d224d4f8a5feb1a13c0f4293b749a5ad2da2",
+      "live_html": "<blockquote>\n<div class=\"wiki-note\">\n<p>body</p>\n</div>\n<a href=\"https://example.com\">after</a></blockquote>",
+      "live_html_sha256": "65e6c0e7c812e5841ee5d767617debbcd8b6e55a5509de246f1a430fd51d725e",
+      "saved_source_matches": true
+    },
+    "rc301-04": {
+      "slug": "w187-rc301-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-04",
+      "source": "> [[collapsible show=\"s\" hide=\"h\"]]\n> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[/collapsible]]\n> [[a_ href=\"https://example.com\"]]after[[/a]]",
+      "source_sha256": "1eb431518735d48b04f6aae3459c16745ca58a70477121d0bf855e0c952ba702",
+      "live_html": "<blockquote>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"https://example.com\">lk</a></p>\n</div>\n</div>\n</div>\n<a href=\"https://example.com\">after</a></blockquote>",
+      "live_html_sha256": "7b86cbe6490583bd4e40eb37fd6d67689239f21defc60eaae1ac4c24ee793022",
+      "saved_source_matches": true
+    },
+    "rc301-05": {
+      "slug": "w187-rc301-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-05",
+      "source": "> [[tabview]]\n> [[tab T1]]\n> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[/tab]]\n> [[/tabview]]\n> [[a_ href=\"https://example.com\"]]after[[/a]]",
+      "source_sha256": "9af64f4be5d48ec2c3dbf4e486ed713eae3b974088091558bba7d4d1374a9fe7",
+      "live_html": "<blockquote>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-36ef5aba9df6e888a5977d40882767cd\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><a href=\"https://example.com\">lk</a></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView36ef5aba9df6e888a5977d40882767cd = new YAHOO.widget.TabView('wiki-tabview-36ef5aba9df6e888a5977d40882767cd');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><a href=\"https://example.com\">after</a></blockquote>",
+      "live_html_sha256": "2955449a50f6719058c077f3361827f5d91d77456949b5bcc87434d38d00d270",
+      "saved_source_matches": true
+    },
+    "rc301-06": {
+      "slug": "w187-rc301-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-06",
+      "source": "> [[div]]\n> body\n> [[/div]]\n> [[a_ href=\"https://example.com\"]]after[[/a]]",
+      "source_sha256": "fa330101622aab12fc0f38206d3c29435ac69072a7214070232236bc0702ff30",
+      "live_html": "<blockquote>\n<div>\n<p>body</p>\n</div>\n<a href=\"https://example.com\">after</a></blockquote>",
+      "live_html_sha256": "e569202550528d12a5b16bc7c90b3022c36a889d0d1b3082c1b7a4ec80bea269",
+      "saved_source_matches": true
+    },
+    "rc301-07": {
+      "slug": "w187-rc301-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-07",
+      "source": "[[collapsible show=\"s\" hide=\"h\"]]\n> [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/collapsible]]",
+      "source_sha256": "a8dcc6802f8f9858f22b1d4cffb1192ebb6f997202bbb4fe1ca6d1da4fcd65ec",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<blockquote><a href=\"https://example.com\">lk</a></blockquote>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "49305a361473331898c5e3e0d60b01c81170386c522617ae4fdfe58b15e6d8d4",
+      "saved_source_matches": true
+    },
+    "rc301-08": {
+      "slug": "w187-rc301-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-08",
+      "source": "> [[div]]\n> body\n>\n> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[/div]]",
+      "source_sha256": "f7afaf2e9e289a3eb98a53e30acde3bdf10d08cbf71bb995ddca21c8ee8f153b",
+      "live_html": "<blockquote>\n<div>\n<p>body<a href=\"https://example.com\">lk</a></p>\n</div>\n</blockquote>",
+      "live_html_sha256": "69e2780dea796975c8b2cb51000f58e759a354e0c2c975323b0aba50292d4665",
+      "saved_source_matches": true
+    },
+    "rc301-09": {
+      "slug": "w187-rc301-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-09",
+      "source": "> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[=]]\n> c\n> [[/=]]",
+      "source_sha256": "ce398f4cc8833cccc9c95a693fe70a8395ab26370bbba7f9500ff6bd6d9da266",
+      "live_html": "<blockquote><a href=\"https://example.com\">lk</a>[[=]]<br />\nc<br />\n[[/=]]</blockquote>",
+      "live_html_sha256": "e1128a560db24599de454e0ec8088d68be5fd0909aa40955e7ddd30f776afa20",
+      "saved_source_matches": true
+    },
+    "rc301-10": {
+      "slug": "w187-rc301-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-10",
+      "source": "> prev\n> [[a_ href=\"https://example.com\"]]lk2[[/a]]\n> [[=]]\n> c2\n> [[/=]]",
+      "source_sha256": "33ec1c44b515338135bacc466e9c8710fe7c7327dfeaf2329d293a0b2cc1bd0a",
+      "live_html": "<blockquote>\n<p>prev<a href=\"https://example.com\">lk2</a>[[=]]<br />\nc2<br />\n[[/=]]</p>\n</blockquote>",
+      "live_html_sha256": "3a1c24db8897e828245610bc0cbd7201872fb4cf1dce1775d7549491e7119e98",
+      "saved_source_matches": true
+    },
+    "rc301-11": {
+      "slug": "w187-rc301-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-11",
+      "source": "> [[=]]\n> [[a_ href=\"https://example.com\"]]c[[/a]]\n> [[/=]]\n> [[a_ href=\"https://example.com\"]]after1[[/a]]\n> [[>]]\n> [[a_ href=\"https://example.com\"]]r[[/a]]\n> [[/>]]\n> [[a_ href=\"https://example.com\"]]after2[[/a]]",
+      "source_sha256": "1260f131b8cbeb709bdd5ec0a6ccc4b3d03e9e04f59809a50db0577b99fed018",
+      "live_html": "<blockquote>[[=]]<a href=\"https://example.com\">c</a>[[/=]]<a href=\"https://example.com\">after1</a>[[&gt;]]<a href=\"https://example.com\">r</a>[[/&gt;]]<a href=\"https://example.com\">after2</a></blockquote>",
+      "live_html_sha256": "db21b01ae5505d189a4a0fc543e223ce0ec10044950f5b7278b081e01ddebe04",
+      "saved_source_matches": true
+    },
+    "rc301-12": {
+      "slug": "w187-rc301-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-12",
+      "source": "> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> [[tabview]]\n> [[tab T1]]\n> t\n> [[/tab]]\n> [[/tabview]]",
+      "source_sha256": "755898a00618a5e47338bd232efae34b97c4244b4377b7f007d9c03110583043",
+      "live_html": "<blockquote><a href=\"https://example.com\">lk</a>[[tabview]]<br />\n[[tab T1]]<br />\nt<br />\n[[/tab]]<br />\n[[/tabview]]</blockquote>",
+      "live_html_sha256": "3ae57e6165654ab0c59ead304d3848d0e9bc00395b96da3bc2f6ec161d0fd085",
+      "saved_source_matches": true
+    },
+    "rc301-13": {
+      "slug": "w187-rc301-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-13",
+      "source": "> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> * item",
+      "source_sha256": "12df309aabc1498e5400dca5d43700a04ce74514707831e13ff2cc14858166f0",
+      "live_html": "<blockquote><a href=\"https://example.com\">lk</a>* item</blockquote>",
+      "live_html_sha256": "f987c894ebf915b1de0d4c780c790d0254746fd12dafd70fc9bb302dee7bb1c0",
+      "saved_source_matches": true
+    },
+    "rc301-14": {
+      "slug": "w187-rc301-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-14",
+      "source": "> prev\n> [[a_ href=\"https://example.com\"]]lk2[[/a]]\n> * item2",
+      "source_sha256": "5c500f0021933721abee967d3bd6b18be5340c05827eb3be78642b416a094063",
+      "live_html": "<blockquote>\n<p>prev<a href=\"https://example.com\">lk2</a>* item2</p>\n</blockquote>",
+      "live_html_sha256": "59123970d3787f90736d21031cbf36fa840315222b07eab3b3ef658ce1059858",
+      "saved_source_matches": true
+    },
+    "rc301-15": {
+      "slug": "w187-rc301-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-15",
+      "source": "> [[a_ href=\"https://example.com\"]]lk[[/a]]\n> : t : d",
+      "source_sha256": "6630e5c29b17b3420cb89716aa82a3ebde5b7a36cc4e016f7c5f7037b9a13aa0",
+      "live_html": "<blockquote><a href=\"https://example.com\">lk</a>: t : d</blockquote>",
+      "live_html_sha256": "4cabb180b0843876cd4416538e2cb7bcb1b63f3a7a5946420fb7b72dcd5cc0bc",
+      "saved_source_matches": true
+    },
+    "rc301-16": {
+      "slug": "w187-rc301-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w187-rc301-16",
+      "source": "> prev\n> [[a_ href=\"https://example.com\"]]lk2[[/a]]\n> : t2 : d2",
+      "source_sha256": "7c5e576d93009b4a5674a15d957c3788030a5d549ae9c06cf4007bb7f2f4e4dc",
+      "live_html": "<blockquote>\n<p>prev<a href=\"https://example.com\">lk2</a>: t2 : d2</p>\n</blockquote>",
+      "live_html_sha256": "157b2b0e079d5e175cd35685cd38be3765d42be30a3c2e8a1376039deb182f25",
+      "saved_source_matches": true
+    }
+  }
+}

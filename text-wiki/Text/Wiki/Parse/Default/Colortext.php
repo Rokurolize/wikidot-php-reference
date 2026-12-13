@@ -102,7 +102,7 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
                 $startLit = isset($this->wiki->vars['scored_anchors'][$literal])
                     ? $this->wiki->vars['scored_anchors'][$literal]
                     : '';
-                if ($startLit !== '') {
+                if ($startLit !== '' && empty($this->wiki->vars['scoped_scored_anchors'][$literal])) {
                     $startQ = preg_quote($startLit, '/');
                     $paraPattern = '/(' . $delimQ . '(\d+)' . $delimQ . ')(' . $startQ . '[^\n]*?' . $litQ . '[^\n]*?)(' . $delimQ . '(\d+)' . $delimQ . ')/';
                     if (preg_match($paraPattern, $this->wiki->source, $pm)) {
