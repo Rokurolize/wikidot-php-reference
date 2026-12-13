@@ -1,0 +1,104 @@
+{
+  "provenance": {
+    "round": "REFCORR295",
+    "issue": "#852",
+    "date": "2026-12-13",
+    "account": "Account B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "saved_source_matches": true,
+    "case_count": 10
+  },
+  "cases": {
+    "rc295-01": {
+      "slug": "w168-rc295-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-01",
+      "source": ": t1 : [[div_]]\nbody\n[[/div]]\n: t2 : v2",
+      "source_sha256": "6eef9533f0973b6bfbca9ebe72d8bf205e16bd1916f83848f5183d638ebc816b",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n<dt>t2</dt>\n<dd>v2</dd>\n</dl>",
+      "live_html_sha256": "d97a47f275bec2655b75de6bda77211145290f8972f525dbea610f5bf6130439",
+      "saved_source_matches": true
+    },
+    "rc295-02": {
+      "slug": "w168-rc295-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-02",
+      "source": "[[collapsible show=\"S\" hide=\"H\"]]\n: t1 : [[div_]]\nbody\n[[/div]]\nafter\n[[/collapsible]]",
+      "source_sha256": "cf3c8b437005b1b1f117fbf0b46788cd1330cfe9fe26b074bcb806609800708d",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n</dl>\n<p>after</p>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "64b5221ffddde6faad6c0ce69441560e18992273fcb5cba8ca6029dc8d78b0ff",
+      "saved_source_matches": true
+    },
+    "rc295-03": {
+      "slug": "w168-rc295-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-03",
+      "source": ": t1 : [[div_]]\nline1\nline2\n[[/div]]\nafter",
+      "source_sha256": "bcdf56b80ce0b67a79334d1678308f00daa55993be0cdfd8c8bded2f351718f4",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div>line1</div>\n</dd>\n</dl>\nline2<br />\nafter",
+      "live_html_sha256": "54736d4f5d6c525e16e88922dc1fe02fc350b8c37bb9db073917bff96dff1a7b",
+      "saved_source_matches": true
+    },
+    "rc295-04": {
+      "slug": "w168-rc295-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-04",
+      "source": ": t1 : [[div_]]\nbody\n[[/div]]\nafter",
+      "source_sha256": "aaaadc3e7fca186d7aab5aacb28665c43051d81bc855cf542fcbb97d15ca160c",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n</dl>\n<p>after</p>",
+      "live_html_sha256": "cc1c43714cc2d4651fcad6b3ed6a581bde9afa98e7d627df58b2adad4f0827e8",
+      "saved_source_matches": true
+    },
+    "rc295-05": {
+      "slug": "w168-rc295-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-05",
+      "source": ": t1 : [[div_ class=\"x\"]]\nbody\n[[/div]]",
+      "source_sha256": "32782e2e0510d41b33ca8eb3c333a1b272e497f9ab0e82fa19ce0a29f3bfd6f6",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div class=\"x\">body</div>\n</dd>\n</dl>",
+      "live_html_sha256": "b74d9266a557ea7932d3b3cede091e62cdf84229bb1bb00d9bc0dd11679e5cdf",
+      "saved_source_matches": true
+    },
+    "rc295-06": {
+      "slug": "w168-rc295-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-06",
+      "source": ": t1 : [[div_]]\nb1\n[[/div]]\n: t2 : [[div_]]\nb2\n[[/div]]\nafter",
+      "source_sha256": "18daed02d1eac3a946e6ca15ddf4bd9d2a518987745a49e041d844bab798387e",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div>b1</div>\n</dd>\n<dt>t2</dt>\n<dd>\n<div>b2</div>\n</dd>\n</dl>\n<p>after</p>",
+      "live_html_sha256": "d783f78ca306a96dbc6a063065e21fb114aed37019bd8880c40903310f16db8b",
+      "saved_source_matches": true
+    },
+    "rc295-07": {
+      "slug": "w168-rc295-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-07",
+      "source": ": t1 : [[div_]]\np1\n\np2\n[[/div]]\nafter",
+      "source_sha256": "36c720720503e90d79026b6700ee45b989763ae1ec8d3312de9dfc9216b829a9",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div>p1</div>\n</dd>\n</dl>\np2<br />\nafter",
+      "live_html_sha256": "4d95034052d45d9bcc866d2ac7607be9ef9ee24e8654fa524d458a69414758b9",
+      "saved_source_matches": true
+    },
+    "rc295-08": {
+      "slug": "w168-rc295-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-08",
+      "source": ": t1 : [[div_ class=\"o\"]]\n[[div_ class=\"i\"]]\ninner\n[[/div]]\n[[/div]]\nafter",
+      "source_sha256": "117af553f743c761101a100280234bceb8b00dd24a8874283a8bfd42d2bd9459",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>\n<div class=\"o\">\n<div class=\"i\">inner</div>\n</div>\n</dd>\n</dl>\n<p>after</p>",
+      "live_html_sha256": "852e7053aea29489f9c9abdcf1bb003997a204e094794025f5fa9a73da5b07b7",
+      "saved_source_matches": true
+    },
+    "rc295-09": {
+      "slug": "w168-rc295-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-09",
+      "source": ": t1 : [[div]]\nbody\n[[/div]]\n: t2 : v2",
+      "source_sha256": "31c656e9b5080b10d919775be06f5a8d9fa01fabc081a778f933b64f4564fabc",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd></dd>\n</dl>\n<p>body</p>\n<br />\n<dl>\n<dt>t2</dt>\n<dd>v2</dd>\n</dl>",
+      "live_html_sha256": "c7b9023d5ea879ecfff475e8ac61ddbbfb9d88a9e3a607ba687666d0b3050550",
+      "saved_source_matches": true
+    },
+    "rc295-10": {
+      "slug": "w168-rc295-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w168-rc295-10",
+      "source": ": t1 : [[div]]\nbody\n[[/div]]\nafter",
+      "source_sha256": "040249dd28dc9941500403c1459e49c8f212b228f3d96644511df9d4a05bdcdf",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd></dd>\n</dl>\n<p>body</p>\n<br />\nafter",
+      "live_html_sha256": "25c3e6132fc274101b3ac7db491a55b8cb9538c68cadfade77c0bd982adcdd60",
+      "saved_source_matches": true
+    }
+  }
+}
