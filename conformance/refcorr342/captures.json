@@ -2,10 +2,10 @@
   "suite": "refcorr342",
   "issues": [],
   "site": "https://sandbox-for-codex.wikidot.com",
-  "capture_method": "live-verified capture supplied in /tmp/oc_freeze_rc342_capture.json (slug oc-freeze-adv1-03, sandbox-for-codex saved page); other cases are harness-derived controls/variations with no live claim",
+  "capture_method": "live-verified captures supplied in /tmp/oc_freeze_rc342_capture.json (slug oc-freeze-adv1-03) and /tmp/oc_freeze_rc342b_capture.json (slug oc-freeze-adv2-02), sandbox-for-codex saved pages; other cases are harness-derived controls/variations with no live claim",
   "provenance": {
     "round": "REFCORR342",
-    "source_capture_slug": "oc-freeze-adv1-03",
+    "source_capture_slug": "oc-freeze-adv1-03 and oc-freeze-adv2-02",
     "site": "https://sandbox-for-codex.wikidot.com",
     "saved_source_matches": true,
     "live_access": "none by this lane; correction case pinned to supplied live capture"
@@ -62,7 +62,7 @@
       "source": "[[ul]]\n[[li]] one\n> quoted\n: term : def\n[[/li]]\n[[/ul]]\n",
       "source_sha256": "d51f53ed948e780c42ec2b72587ed1f5a3b35083f760c88802c1fb12bbacab17",
       "saved_source_matches": false,
-      "live_html": "<ul>\n<li>one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n: term : def<br /></li>\n</ul>\n<br />",
+      "live_html": "<ul>\n<li>one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>def</dd>\n</dl>\n</li>\n</ul>\n<br />",
       "live_html_note": "harness-derived control/variation expected; no live claim"
     },
     {
@@ -73,7 +73,7 @@
       "source": "[[ul]]\n[[li]] one\n> quoted\n: term : def\ncontinued\n[[/li]]\n[[/ul]]\n",
       "source_sha256": "50f866d3385be304eb66a15e725c2fff4d1e75223c35c85938cadbbf4b3bc58b",
       "saved_source_matches": false,
-      "live_html": "<ul>\n<li>one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n: term : def<br />\ncontinued<br /></li>\n</ul>\n<br />",
+      "live_html": "<ul>\n<li>one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>def</dd>\n</dl>\n<p>continued<br /></p>\n</li>\n</ul>\n<br />",
       "live_html_note": "harness-derived control/variation expected; no live claim"
     },
     {
@@ -84,7 +84,7 @@
       "source": "[[ul]]\n[[li]] one\n> quoted\n: term : def\n\ntail\n[[/li]]\n[[/ul]]\n",
       "source_sha256": "09a32fd5d731b2b7be1a60e3e213f6e31dc58d7897f0a90e45d9e6a6d7c063bc",
       "saved_source_matches": false,
-      "live_html": "<ul>\n<li>one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n: term : def<br />\ntail<br /></li>\n</ul>\n<br />",
+      "live_html": "<ul>\n<li>one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>def</dd>\n</dl>\ntail<br /></li>\n</ul>\n<br />",
       "live_html_note": "harness-derived control/variation expected; no live claim"
     },
     {
@@ -130,6 +130,17 @@
       "saved_source_matches": false,
       "live_html": "<ol>\n<li style=\"list-style: none\">[[li]] one\n<blockquote>\n<p>quoted</p>\n</blockquote>\n: term : def</li>\n</ol>",
       "live_html_note": "harness-derived control/variation expected; no live claim"
+    },
+    {
+      "id": "refcorr342-12",
+      "slug": "refcorr342-12",
+      "issue": "",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]]head\n> q1\n: k : v\n[[/li]][[/ul]]\n\n+ Tail [[span]][[/span]]",
+      "source_sha256": "1c6ba9d6cfa90a1da88d493decb2aa2f71273aa61326c5a27356d6b6ca84eee5",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>head\n<blockquote>\n<p>q1</p>\n</blockquote>\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n</li>\n</ul>\n<h1><span>Tail </span></h1>",
+      "live_html_note": "Live save omits id=\"toc0\" on the <h1> (ListPagesModule context); local Stage-2 emits <h1 id=\"toc0\">, which the verifier normalization strips before comparison."
     }
   ]
 }
