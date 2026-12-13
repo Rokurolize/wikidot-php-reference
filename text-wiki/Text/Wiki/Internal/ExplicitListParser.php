@@ -509,12 +509,13 @@ class Text_Wiki_Internal_ExplicitListParser
                         // outer [[li]] closed in a nested scored list stays bare without <p>.
                         $endOpts['no_li_root'] = true;
                     } elseif (!empty($opener['loose_tail_blank_line'])
-                        && (($isRoot && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1)
+                        && (($isRoot && (preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1
+                                || (!empty($opener['scored']) && (!empty($opener['in_div']) || !empty($opener['in_container'])))))
                             || (!$isRoot && !empty($opener['scored'])))) {
-                        // REFCORR168 (#349) + REFCORR177 (#385) + REFCORR261 (#714): trailing
-                        // loose segment after a blank-line paragraph crossing [[/li]] stays
-                        // bare at EOF root list close, and also when a nested scored [[ol_]]/
-                        // [[ul_]] closes inside an outer [[li]].
+                        // REFCORR168 (#349) + REFCORR177 (#385) + REFCORR261 (#714) + REFCORR264 (#722):
+                        // trailing loose segment after a blank-line paragraph crossing [[/li]] stays
+                        // bare at EOF root list close, in scored [[ol_]]/[[ul_]] inside [[div]]/[[note]],
+                        // and when a nested scored [[ol_]]/[[ul_]] closes inside an outer [[li]].
                         $endOpts['no_li_root'] = true;
                     } elseif ($isRoot && !empty($opener['in_container'])
                         && stripos(substr($out, $opener['start_out']), '[[/table]]') !== false
@@ -570,10 +571,36 @@ class Text_Wiki_Internal_ExplicitListParser
                         $np = $opener['start_out'] + strlen($startTok);
                         $out = substr($out, 0, $np) . $noneStart . substr($out, $np);
                     }
+                    $bqCrossedAfterLiClose = !empty($opener['bq_closed_in_li']) && $this->hasUnmatchedCloseToken($chunk, 'Blockquote');
+                    $bqLiCloseTok = ($isRoot && $bqCrossedAfterLiClose && $noneEnd === null)
+                        ? $this->addListTok('explicit_item_end', array('omit_close' => false))
+                        : '';
                     $endTok = $this->addListTok('explicit_list_end', $endOpts);
-                    $out .= ($noneEnd !== null ? $noneEnd : '') . $endTok . $residual;
+                    $out .= ($noneEnd !== null ? $noneEnd : '') . $bqLiCloseTok . $endTok . $residual;
 
                     if ($isRoot) {
+                        // REFCORR264 (#722): scored [[ol_]]/[[ul_]] with loose_tail_blank_line
+                        // inside [[div]] or [[note]] wraps every middle blank-line segment in
+                        // <p>...</p> and leaves the final trailing loose segment bare.
+                        if (!empty($opener['loose_tail_blank_line']) && !empty($opener['scored'])
+                            && (!empty($opener['in_div']) || !empty($opener['in_container']))) {
+                            $rootSpan = substr($out, $opener['start_out']);
+                            $rootSegs = preg_split('/(?:\n[ \t]*){2,}/', $rootSpan);
+                            if (is_array($rootSegs) && count($rootSegs) >= 3) {
+                                $rebuiltRoot = $rootSegs[0];
+                                for ($ri = 1; $ri < count($rootSegs) - 1; $ri++) {
+                                    $rebuiltRoot .= $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                        . $rootSegs[$ri]
+                                        . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                                }
+                                $rebuiltRoot .= $rootSegs[count($rootSegs) - 1];
+                                $out = substr($out, 0, $opener['start_out']) . $rebuiltRoot;
+                            }
+                        }
+                        // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
+                        // prose in <p> when [[/ul]]/[[/ol]] closes at the same blockquote depth
+                        // as [[/li]] (no further unmatched Blockquote:end between [[/li]] and
+                        // [[/ul]]/[[/ol]]).
                         $this->explicitBlocks[$startTok] = array(
                             'end_tok' => $endTok,
                             'end_key' => Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $delim),
@@ -582,13 +609,14 @@ class Text_Wiki_Internal_ExplicitListParser
                             'pipe_row_literal_tail' => !empty($opener['pipe_row_literal_tail']),
                             'scored_li_had_blank' => !empty($opener['scored_li_had_blank']),
                             'ak_none' => $akNone,
-                            'bq_closed_in_li' => !empty($opener['bq_closed_in_li']),
+                            'bq_closed_in_li' => !empty($opener['bq_closed_in_li']) && !$this->hasUnmatchedCloseToken($chunk, 'Blockquote'),
                         );
                     } else {
-                        // REFCORR261 (#713): when a nested explicit list with a split_lead item
-                        // closes inside a scored parent list's loose pre-item text (!in_li),
-                        // preserve the <p>...</p> split on the post-blank-line loose segment
-                        // immediately preceding the nested list.
+                        // REFCORR261 (#713) + REFCORR264 (#721): when a nested explicit list with
+                        // a split_lead item closes inside a scored parent list's loose pre-item
+                        // text (!in_li), wrap every post-blank-line loose segment in <p>...</p>
+                        // and promote any preceding nested split_lead item's collapsed blank_sep
+                        // into <p>...</p>.
                         $parentIdx = count($stack) - 1;
                         if (empty($stack[$parentIdx]['in_li']) && !empty($stack[$parentIdx]['scored'])) {
                             $nestedSpan = substr($out, $opener['start_out']);
@@ -605,28 +633,63 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($nestedHasSplitLead) {
                                 $pStart = $stack[$parentIdx]['start_out'];
                                 $preLoose = substr($out, $pStart, $opener['start_out'] - $pStart);
-                                if (preg_match('/^(.*?)((?:\n[ \t]*){2,})([^\n].*)$/s', $preLoose, $plm)) {
-                                    $wrappedPre = $plm[1]
-                                        . $this->wiki->addToken('Paragraph', array('type' => 'start'))
-                                        . $plm[3]
-                                        . $this->wiki->addToken('Paragraph', array('type' => 'end'));
-                                    $out = substr($out, 0, $pStart) . $wrappedPre . substr($out, $opener['start_out']);
+                                $changedPre = false;
+                                // Promote collapsed blank_sep inside earlier nested explicit items
+                                $promotedPre = preg_replace_callback(
+                                    '/' . $d . '(\d+)' . $d . '([^' . $d . ']+)(?=' . $d . '(\d+)' . $d . ')/s',
+                                    function ($bm) use (&$changedPre) {
+                                        $tokA = isset($this->wiki->tokens[(int)$bm[1]]) ? $this->wiki->tokens[(int)$bm[1]] : null;
+                                        $tokB = isset($this->wiki->tokens[(int)$bm[3]]) ? $this->wiki->tokens[(int)$bm[3]] : null;
+                                        if ($tokA !== null && $tokA[0] === $this->rule
+                                            && Text_Wiki_Internal_TokenTraits::tokenType($tokA) === 'explicit_empty'
+                                            && !empty($tokA[1]['blank_sep'])
+                                            && $tokB !== null && $tokB[0] === $this->rule
+                                            && Text_Wiki_Internal_TokenTraits::tokenType($tokB) === 'explicit_item_end'
+                                        ) {
+                                            $changedPre = true;
+                                            return $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                                . $bm[2]
+                                                . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                                        }
+                                        return $bm[0];
+                                    },
+                                    $preLoose
+                                );
+                                if ($changedPre) {
+                                    $preLoose = $promotedPre;
+                                }
+                                $preSegs = preg_split('/(?:\n[ \t]*){2,}/', $preLoose);
+                                if (is_array($preSegs) && count($preSegs) >= 2) {
+                                    $wrappedPre = $preSegs[0];
+                                    for ($pi = 1; $pi < count($preSegs); $pi++) {
+                                        $wrappedPre .= $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                            . $preSegs[$pi]
+                                            . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                                    }
+                                    $preLoose = $wrappedPre;
+                                    $changedPre = true;
+                                }
+                                if ($changedPre) {
+                                    $out = substr($out, 0, $pStart) . $preLoose . substr($out, $opener['start_out']);
                                 }
                             }
                         }
-                        // REFCORR261 (#714): when a nested scored list with loose_tail_blank_line
-                        // closes inside an outer [[li]], wrap the preceding blank-line-separated
-                        // segment in Paragraph:start...Paragraph:end and join the trailing loose
-                        // tail without a blank line so Paragraph does not wrap the tail in <p>.
+                        // REFCORR261 (#714) + REFCORR264 (#722): when a nested scored list with
+                        // loose_tail_blank_line closes inside an outer [[li]], wrap every middle
+                        // blank-line-separated segment in Paragraph:start...Paragraph:end and keep
+                        // the trailing loose tail bare so Paragraph does not wrap the tail in <p>.
                         if (!empty($opener['loose_tail_blank_line']) && !empty($opener['scored'])
                             && !empty($stack[$parentIdx]['in_li'])) {
                             $nestedSpan = substr($out, $opener['start_out']);
-                            if (preg_match('/^(.*?)((?:\n[ \t]*){2,})(.+?)((?:\n[ \t]*){2,})(.+)$/s', $nestedSpan, $ltm)) {
-                                $rebuiltNested = $ltm[1]
-                                    . $this->wiki->addToken('Paragraph', array('type' => 'start'))
-                                    . $ltm[3]
-                                    . $this->wiki->addToken('Paragraph', array('type' => 'end'))
-                                    . $ltm[5];
+                            $ltSegs = preg_split('/(?:\n[ \t]*){2,}/', $nestedSpan);
+                            if (is_array($ltSegs) && count($ltSegs) >= 3) {
+                                $rebuiltNested = $ltSegs[0];
+                                for ($li = 1; $li < count($ltSegs) - 1; $li++) {
+                                    $rebuiltNested .= $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                        . $ltSegs[$li]
+                                        . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                                }
+                                $rebuiltNested .= $ltSegs[count($ltSegs) - 1];
                                 $out = substr($out, 0, $opener['start_out']) . $rebuiltNested;
                             }
                         }
@@ -716,7 +779,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         && isset($this->wiki->tokens[(int)$sbEndM[1]])
                         && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], array('Horiz', 'Clearfloat'), true));
                     $hadBlankAfterLiClose = ($pos < $srcLen && preg_match('/^\n[ \t]*\n/', substr($source, $pos)) === 1);
-                    $liScored = (!empty($stack[$liFrameIdx]['scored']) && empty($stack[$liFrameIdx]['in_container'])) || !empty($stack[$liFrameIdx]['in_scored_div']);
+                    $liHasLooseTailBlankPre = !empty($stack[$liFrameIdx]['scored']) && !empty($stack[$liFrameIdx]['in_container'])
+                        && $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
+                    $liScored = (!empty($stack[$liFrameIdx]['scored']) && (empty($stack[$liFrameIdx]['in_container']) || $liHasLooseTailBlankPre)) || !empty($stack[$liFrameIdx]['in_scored_div']);
                     // REFCORR250 (#672): re-check whether the enclosing Span/Size is still open
                     // at this [[li]] rather than keeping in_span latched after [[/span]] closed.
                     // REFCORR254 (#686, #687): also detect a [[span]] opened inside $chunk
@@ -769,7 +834,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     // REFCORR260 (#711): when [[/li]] closes outside an enclosing
                     // Blockquote (unmatched Blockquote:end inside the item), trailing
                     // prose after [[/ul]]/[[/ol]] wraps in <p> on live Wikidot.
-                    if ($this->hasUnmatchedCloseToken($chunk, 'Blockquote')) {
+                    $crossedBqClose = $this->hasUnmatchedCloseToken($chunk, 'Blockquote');
+                    if ($crossedBqClose) {
                         $stack[$liFrameIdx]['bq_closed_in_li'] = true;
                     }
                     $crossedDivClose = !empty($stack[$liFrameIdx]['in_div'])

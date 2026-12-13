@@ -445,6 +445,19 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // plus the outer [[/table]] literal after the table.
                 $outerCloser = substr($matches[0], -strlen('[[/table]]'));
                 $innerCloseTail = $innerCloseMatch[1] . $outerCloser;
+            } elseif (preg_match('~\[\[table(?:\s|\]\])~i', $rows[0][0][0]) === 1
+                && preg_match('~\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\z~si', $gap) === 1
+            ) {
+                // REFCORR264 (#720): when an invalid inner [[table]]...[[/row]]stray[[/table]]
+                // inside an outer cell fails to parse and stays literal, the outer row/cell
+                // regexes close on the inner [[/cell]][[/row]], leaving stray text + [[/table]]
+                // and the outer [[/cell]]/[[/hcell]][[/row]] in $gap. Live still parses the
+                // outer table and lets Stage 2 Tidy foster-parent $gap before <table>.
+                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+                if (trim($gap) !== '') {
+                    $rowsOut .= $gap;
+                    $hasInterRowContent = true;
+                }
             } else {
                 return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
