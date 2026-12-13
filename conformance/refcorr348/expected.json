@@ -1,0 +1,8 @@
+{
+  "refcorr348-01": "lead<br />\n<ul>\n<li>a</li>\n</ul>\n<br />\n<div>\n<p>b</p>\n</div>",
+  "refcorr348-02": "<div>\n<ul>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>",
+  "refcorr348-03": "<div>\n<ul>\n<li style=\"list-style: none; display: inline\">\n<hr />\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>",
+  "refcorr348-04": "<ul>\n<li>lead<br />\n<ol>\n<li>x</li>\n</ol>\n<br />\n<div>\n<p>y</p>\n</div>\n<br /></li>\n</ul>\n<br />",
+  "refcorr348-05": "<div>\n<p></p>\n</div>\n<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>",
+  "refcorr348-06": "<blockquote>\n<h1 id=\"toc0\"><span>Quoted Head</span></h1>\n<p><span class=\"math-inline\">$a + b$</span><sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n</blockquote>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>"
+}
