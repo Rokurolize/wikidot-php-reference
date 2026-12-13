@@ -20,7 +20,10 @@ class Text_Wiki_Internal_ExplicitListParser
     {
         $this->explicitBlocks = array();
         $source = $this->wiki->source;
-        $pattern = '/\[\[(ul|ol|li)(_)?(?:\s+([^\s\]][^\]]*))?\]\]|\[\[\/(ul|ol|li)\]\](\])?/i';
+        // REFCORR278 (#782): match Wikidot's opener whitespace grammar where 2+ spaces,
+        // tab, or space+newline with no attrs (e.g. [[ul  ]], [[ol  ]], [[ul_  ]], [[ul\t]])
+        // are valid openers while a single trailing space ([[ul ]], [[ul_ ]]) stays literal.
+        $pattern = '/\[\[(ul|ol|li)(_)?(?:\s([^\]]+)|\t)?\]\]|\[\[\/(ul|ol|li)\]\](\])?/i';
         if (!preg_match_all($pattern, $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) { return; }
         $delim = $this->wiki->delim; $d = preg_quote($delim, '/'); $srcLen = strlen($source); $stack = array(); $out = ''; $pos = 0;
         $remainingListClosers = 0;
@@ -639,16 +642,14 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $out = substr($out, 0, $opener['start_out']) . $rebuiltRoot;
                             }
                         }
-                        // REFCORR272 (#756) + REFCORR274 (#765): unscored [[ul]]/[[ol]] with a
-                        // trailing blank-line tail inside unscored [[span]] (at root or inside
-                        // [[div]]/[[collapsible]]/[[table]][[cell]]) consumes the single trailing
-                        // newline before <Span:end> and (outside <td>) wraps leading <Span:start>\n
-                        // in <p><span><br /></span></p>.
-                        if ((!empty($opener['unscored_span_loose_tail'])
-                                || (!empty($opener['had_blank_after_li_close'])
-                                    && !empty($opener['in_span'])
-                                    && !$this->inScoredSpan(substr($out, 0, $opener['start_out']))))
-                            && empty($opener['scored'])
+                        // REFCORR272 (#756) + REFCORR274 (#765) + REFCORR278 (#781): unscored
+                        // [[ul]]/[[ol]] inside unscored [[span]] (at root or inside block
+                        // containers, with or without a blank-line tail) consumes the single
+                        // trailing newline before <Span:end> and (outside <td>) wraps leading
+                        // <Span:start>\n in <p><span><br /></span></p>.
+                        if (empty($opener['scored'])
+                            && !empty($opener['in_span'])
+                            && !$this->inScoredSpan(substr($out, 0, $opener['start_out']))
                             && preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', substr($source, $pos), $usSpanClose) === 1
                             && $this->isTok($usSpanClose[2], 'Span', 'end')) {
                             if (empty($opener['in_table_cell'])) {
@@ -665,15 +666,30 @@ class Text_Wiki_Internal_ExplicitListParser
                             }
                             $pos++;
                         }
-                        // REFCORR274 (#764): unscored [[ul]]/[[ol]] with a blank-line tail inside
-                        // unscored [[a ...]]...\n[[/a]] consumes the single trailing newline before
-                        // <Anchor:end> so no spurious <br /> emits after </ul>/</ol>.
-                        if (!empty($opener['had_blank_after_li_close'])
-                            && empty($opener['scored'])
-                            && empty($opener['in_div'])
-                            && empty($opener['in_container'])
+                        // REFCORR274 (#764) + REFCORR278 (#781): explicit list inside unscored
+                        // [[a ...]]...\n[[/a]] (at root or inside [[div]], scored or unscored,
+                        // with or without blank-line tail) consumes the single trailing newline
+                        // before <Anchor:end>; scored [[ul_]]/[[ol_]] also drops the leading
+                        // newline after <Anchor:start> so <p><a ...></a></p> has no <br />.
+                        if ($this->openTokenDepth(substr($out, 0, $opener['start_out']), 'Blockquote') === 0
                             && preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', substr($source, $pos), $usAnchorClose) === 1
                             && $this->isTok($usAnchorClose[2], 'Anchor', 'end')) {
+                            if (!empty($opener['scored'])) {
+                                $preLeadA = substr($out, 0, $opener['start_out']);
+                                if (preg_match('/(' . $d . '(\d+)' . $d . ')\n\z/', $preLeadA, $usAnchorOpen) === 1
+                                    && $this->isTok($usAnchorOpen[2], 'Anchor', 'start')) {
+                                    $out = substr($preLeadA, 0, strlen($preLeadA) - 1)
+                                        . substr($out, $opener['start_out']);
+                                }
+                            }
+                            $pos++;
+                        }
+                        // REFCORR278 (#780): when [[/ul]]/[[/ol]] closes after a crossed Div:end
+                        // inside [[li]], consume the single newline before trailing literal [[/div]]
+                        // so no spurious <br /> emits.
+                        if (!empty($opener['crossed_div_close'])
+                            && trim($chunk) !== ''
+                            && preg_match('/^\n\[\[\/div\]\]/i', substr($source, $pos)) === 1) {
                             $pos++;
                         }
                         // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
@@ -843,8 +859,19 @@ class Text_Wiki_Internal_ExplicitListParser
                                 function ($tk) { return $tk[0] === 'Break'; },
                                 $delim
                             )) {
-                                if (preg_match('/\[\[\/(?:ul|ol)\]\][ \t]*\n[ \t]*\n[ \t]*\S/i', substr($source, $pos)) === 1) {
-                                    $preserveScoredNoLiBlank = true;
+                                if (preg_match('/\[\[\/(?:ul|ol)\]\]/i', substr($source, $pos), $closeM, PREG_OFFSET_CAPTURE) === 1) {
+                                    $afterClose = substr($source, $pos + $closeM[0][1] + strlen($closeM[0][0]));
+                                    if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*(\S+)/', $afterClose, $snm) === 1) {
+                                        $isBreakBlock = false;
+                                        if (preg_match('/^' . $d . '(\d+)' . $d . '/', $snm[1], $sbm) === 1
+                                            && isset($this->wiki->tokens[(int)$sbm[1]])
+                                            && in_array($this->wiki->tokens[(int)$sbm[1]][0], array('Heading', 'Horiz'), true)) {
+                                            $isBreakBlock = true;
+                                        }
+                                        if (!$isBreakBlock) {
+                                            $preserveScoredNoLiBlank = true;
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -953,8 +980,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($crossedBqClose) {
                         $stack[$liFrameIdx]['bq_closed_in_li'] = true;
                     }
-                    $crossedDivClose = !empty($stack[$liFrameIdx]['in_div'])
-                        && $this->hasUnmatchedCloseToken($chunk, 'Div')
+                    $hasUnmatchedDivClose = !empty($stack[$liFrameIdx]['in_div'])
+                        && $this->hasUnmatchedCloseToken($chunk, 'Div');
+                    if ($hasUnmatchedDivClose) {
+                        $stack[$liFrameIdx]['crossed_div_close'] = true;
+                    }
+                    $crossedDivClose = $hasUnmatchedDivClose
                         && preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $chunk, $cdEndM) === 1
                         && $this->isTok($cdEndM[1], 'Div', 'end');
                     if ($crossedDivClose && preg_match('/(' . $d . '(\d+)' . $d . ')\n$/', $chunk, $cdm)
