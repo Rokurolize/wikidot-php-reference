@@ -1111,8 +1111,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_scored_div'])
                         && empty($stack[$liFrameIdx]['in_container']) && empty($stack[$liFrameIdx]['loose_wrapped'])
                         && preg_match('/\n\|\|[^\n]*\|\|[ \t]*\n[ \t]*\n/', $chunk) === 1
-                        && preg_match('/^\[\[\/(?:ul|ol)\]\][ \t]*\n' . $d . '(\d+)' . $d . '/i', substr($source, $pos), $dtM) === 1
-                        && $this->isTok($dtM[1], 'Divalign', 'start'));
+                        && ((preg_match('/^\[\[\/(?:ul|ol)\]\][ \t]*\n' . $d . '(\d+)' . $d . '/i', substr($source, $pos), $dtM) === 1
+                                && $this->isTok($dtM[1], 'Divalign', 'start'))
+                            || preg_match('/^\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*\[\[(?:ul|ol)(?:_|\b)/i', substr($source, $pos)) === 1));
                     $scoredTrailingTableBlank = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['is_upper'])
                         && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_scored_div'])
                         && empty($stack[$liFrameIdx]['in_container']) && empty($stack[$liFrameIdx]['loose_wrapped'])
@@ -1180,7 +1181,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             . implode("
 ", $upperSplitBareSegs);
                     } else {
-                        $chunk = $this->formatLiChunk($chunk, $liInSpan, $liScored && !$scoredNonFinalWrap && !$upperFollowLiTrailing && !$scoredTrailingTableDivalign, $wrapLast || $scoredTrailingTableDivalign, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi, ($liOpenScoredSpan && !$liOpenSize) && !$spanBlankLooseTail);
+                        $chunk = $this->formatLiChunk($chunk, $liInSpan, $liScored && !$scoredNonFinalWrap && !$upperFollowLiTrailing && !$scoredTrailingTableDivalign, $wrapLast || $scoredTrailingTableDivalign, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi, ($liOpenScoredSpan && !$liOpenSize) && !$spanBlankLooseTail, $scoredPipeLeadBlank);
                     }
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
                     // inside the item), emit a real </li> and preserve any newline right after
@@ -1589,7 +1590,8 @@ class Text_Wiki_Internal_ExplicitListParser
                 // after every footnote body; do not mistake that synthetic closer for
                 // authored trailing content after [[/ul]]/[[/ol]].
                 if (preg_match('/^' . $d . '(\d+)' . $d . '/', $afterBlankLine, $fnm)
-                    && $this->isTok($fnm[1], 'Footnoteitem', 'end')) {
+                    && ($this->isTok($fnm[1], 'Footnoteitem', 'end')
+                        || $this->isTok($fnm[1], 'Footnoteblock', 'start'))) {
                     return false;
                 }
             }
@@ -1655,7 +1657,7 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         return trim(preg_replace('/' . $d . '\d+' . $d . '/', '', $segments[0])) !== '';
     }
-    protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false, $stripTrailingPipeNl = true, $insideSpanOnly = false)
+    protected function formatLiChunk($chunk, $insideSpan, $scored = false, $wrapLastSeg = true, $preserveLastBlank = false, $skipLastAfterBlockquote = false, $stripTrailingPipeNl = true, $insideSpanOnly = false, $pipeLead = false)
     {
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
         // REFCORR155 (#294) + REFCORR208 (#489, #491): only strip trailing \n after a
@@ -1769,7 +1771,7 @@ class Text_Wiki_Internal_ExplicitListParser
             // REFCORR214 (#516): emit a blank_sep line barrier after synthetic
             // Paragraph:end inside [[li]] (matching Paragraph::parse()'s trailing \n\n)
             // so Strikethrough does not match across <li></p> into a following cell/block.
-            $rebuilt .= $this->addListTok('explicit_raw_nl')
+            $rebuilt .= ($pipeLead ? "\n\n" : $this->addListTok('explicit_raw_nl'))
                 . $this->wiki->addToken('Paragraph', array('type' => 'start')) . $seg
                 . $this->wiki->addToken('Paragraph', array('type' => 'end'))
                 . $this->addListTok('explicit_empty', array('blank_sep' => true));
@@ -2327,19 +2329,20 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     continue;
                 }
-                // REFCORR165 (#337): allow inline Raw/Rawold/Span:start/Anchor:start after blank line.
+                // REFCORR165 (#337) + REFCORR335 (#980): allow inline Raw/Rawold/Freelink/Span:start/Anchor:start after blank line.
                 $blankNlNextTok = (isset($rest[$nlLen]) && $rest[$nlLen] === $delim)
                     ? Text_Wiki_Internal_TokenStream::leadingPlaceholderId($afterNl, $delim)
                     : null;
                 $blankNlInlineTok = ($blankNlNextTok !== null
                     && isset($this->wiki->tokens[$blankNlNextTok])
-                    && (in_array($this->wiki->tokens[$blankNlNextTok][0], array('Raw', 'Rawold'), true)
+                    && (in_array($this->wiki->tokens[$blankNlNextTok][0], array('Raw', 'Rawold', 'Freelink'), true)
                         || (in_array($this->wiki->tokens[$blankNlNextTok][0], array('Span', 'Anchor'), true)
                             && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$blankNlNextTok]) === 'start')));
                 if (isset($rest[$nlLen]) && ($rest[$nlLen] !== $delim || $blankNlInlineTok)
                     && substr($rest, $nlLen, 3) !== '[[/' && substr($rest, $nlLen, 2) !== '= '
                     && !(preg_match('/^\[\[table(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i', substr($rest, $nlLen)) === 1
-                        && stripos($rest, '[[/table]]', $nlLen) !== false)) {
+                        && stripos($rest, '[[/table]]', $nlLen) !== false)
+                    && !(!$scored && preg_match('/^\[\[(?:f[<>]|[=<>])image(?:\s|\])/i', substr($rest, $nlLen)) === 1)) {
                     // REFCORR196 (#455): when 3+ newlines remain after [[/ul]]/[[/ol]]
                     // (e.g. an empty [[#ifexpr]] expansion after Prefilter collapsed raw blank
                     // lines to \n\n), eating one newline leaves \n\n, so neither Deflist/Table
