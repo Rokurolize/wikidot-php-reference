@@ -1,0 +1,14 @@
+{
+  "rc297-01": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc297-02": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc297-03": "<blockquote>\n<ul>\n<li>q-list1</li>\n<li>q-list2</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc297-04": "<blockquote>\n<p>outer</p>\n<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc297-05": "<blockquote>\n<p>outer</p>\n<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>back</p>\n</blockquote>",
+  "rc297-06": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc297-07": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</blockquote>",
+  "rc297-08": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>Para after</p>",
+  "rc297-09": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lk</a></p>\n</blockquote>",
+  "rc297-10": "<blockquote>plain text<a href=\"https://example.com\">lk</a></blockquote>",
+  "rc297-11": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</blockquote>",
+  "rc297-12": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>[[div_ class=&quot;d&quot;]]dv[[/div]]</p>\n</blockquote>"
+}
