@@ -315,7 +315,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
                         // trim unchanged; this stays after every acceptance
                         // guard above, so leading CR/LF rejection and the
                         // anchored external-scheme check are untouched.
-                        $clean = preg_replace('/[\x00-\x08\x0B\x0E-\x1A\x1C-\x1F]/', '', (string) $options['attr'][$trimKey]);
+                        $clean = preg_replace('/[\x00-\x08\x0E-\x1A\x1C-\x1F]/', '', (string) $options['attr'][$trimKey]);
                         $options['attr'][$trimKey] = rtrim($clean);
                     } else {
                         $clean = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($options['attr'][$trimKey]);

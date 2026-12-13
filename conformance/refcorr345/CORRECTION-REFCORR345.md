@@ -22,3 +22,6 @@ Live-captured correction case `refcorr345-01` is pinned to the supplied live cap
 
 - **Before fix**: `refcorr345-01` rendered `href="/dest"`; **after fix**: `10/10 PASS, 0/10 FAIL` in `verify_refcorr345.py`, matching the supplied live HTML byte-exactly (after the verifier's normalization).
 - Full validation: `php -l` on `Image.php`, `python3 scripts/run_conformance.py --jobs 4`, and `python3 -m unittest scripts/test_fleet_tools.py` (see commit message for counts).
+
+
+Note: Synthetic unmeasured case(s) refcorr345-02 reconciled/superseded by live-verified REFCORR346.

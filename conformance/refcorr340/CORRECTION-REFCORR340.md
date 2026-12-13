@@ -31,3 +31,6 @@ Live-captured correction case `refcorr340-01` is pinned to the supplied live cap
 ## Dedup refactor addendum (no behavior change)
 
 The consecutive-opener seam duplicated in `Tableadv::process()` and `TableadvHelper::scanBlock()` by REFCORR340 is now the single shared `TableadvHelper::isConsecutiveOpenerSeam($head, $body)` helper backed by the `PLAIN_OPENER_SEAM_RE` / `ATTR_OPENER_SEAM_RE` constants, so the direct regex path and the linear scanner cannot drift; the `method_exists` fallback in `Tableadv::process()` mirrors those regexes only for frozen before-render replays that pair the current `Tableadv.php` with a pre-REFCORR340 `TableadvHelper` snapshot (REFCORR123/129/205). Cases `refcorr340-11`–`refcorr340-15` above are harness-derived controls (no live claim) whose expected renders were generated from the pre-refactor tree at `f6f6bf9` and verified byte-identical after the refactor, completing the outer plain/attributed × inner plain/attributed × adjacent/spaced/LF seam matrix.
+
+
+Note: Synthetic unmeasured case(s) refcorr340-03, refcorr340-13 reconciled/superseded by live-verified REFCORR346.

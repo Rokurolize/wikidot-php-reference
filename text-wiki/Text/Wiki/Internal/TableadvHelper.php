@@ -520,7 +520,7 @@ class Text_Wiki_Internal_TableadvHelper
      */
     public static function isConsecutiveOpenerSeam($head, $body)
     {
-        return ($head === '' && preg_match(self::PLAIN_OPENER_SEAM_RE, $body) === 1) || preg_match(self::ATTR_OPENER_SEAM_RE, $body) === 1;
+        return $head === '' && (preg_match(self::PLAIN_OPENER_SEAM_RE, $body) === 1 || preg_match(self::ATTR_OPENER_SEAM_RE, $body) === 1);
     }
 
     /**
