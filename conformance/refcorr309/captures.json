@@ -1,0 +1,147 @@
+{
+  "provenance": {
+    "round": "REFCORR309",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "captured_at": "2026-12-13T07:46:59.501791+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#904"
+    ]
+  },
+  "cases": {
+    "rc309-01": {
+      "slug": "rc309-01",
+      "issue": "#904",
+      "desc": "minimal nested unscored [[a]] + tail newline before outer [[/a]] + blank line + bar",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\nbar",
+      "source_sha256": "6cb306d1b4dce9c40e8b93451b50d574b4c9ffed00e1d7443a70fd4ff3541bb6",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:18.040974+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br /></p>\n<p>bar</p>",
+      "live_html_sha256": "18a86f78389b48f86655ecc631941d9511aa110072b763dcf4fd956203a437dc"
+    },
+    "rc309-02": {
+      "slug": "rc309-02",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + tail newline before outer [[/a]] + blank line + [[div_]]",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\n[[div_]]\nx\n[[/div]]",
+      "source_sha256": "d5978f2cf760169b32f3d29dde56cee29d4272084e2d4a36e86a624dae4ed69c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:23.568974+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br /></p>\n<div>x</div>",
+      "live_html_sha256": "d333c28e12b4e9506aa8c1a6dbe4b01c785ebf050d2842aaf2b1e72f8898e3c3"
+    },
+    "rc309-03": {
+      "slug": "rc309-03",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + tail newline before outer [[/a]] + blank line + [[div]]",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\n[[div]]\nx\n[[/div]]",
+      "source_sha256": "e2c79a310e27466c3b2f945acabd11429a489e2cfebb4208f6e6752e7dd8b83b",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:26.359403+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br /></p>\n<div>\n<p>x</p>\n</div>",
+      "live_html_sha256": "bf226387866e91dc5d51a8ba1677eb35cd4534a8e34e80a6f1fa02b33878b46f"
+    },
+    "rc309-04": {
+      "slug": "rc309-04",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + tail newline before outer [[/a]] + blank line + ----",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\n----",
+      "source_sha256": "933b967fd76ded190344ebae0b19c243977ae3d473a078e8f8335d9d6a632bc3",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:29.140377+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br /></p>\n<hr />",
+      "live_html_sha256": "b9041726057b12c0732a542c4c02ea21697396760516378877d4330f3838dc86"
+    },
+    "rc309-05": {
+      "slug": "rc309-05",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + only newline before outer [[/a]] + blank line + bar",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\n[[/a]]\n\nbar",
+      "source_sha256": "22833e15dc50dfa58f40845b34ba10aed9753348d0ab3f5ce6b6c841ff614fb0",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:34.643152+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br /></p>\n<p>bar</p>",
+      "live_html_sha256": "63dc3df9ef85f96403ca174623f704c1202901b5537f9cab2fb7cc87a008cac8"
+    },
+    "rc309-06": {
+      "slug": "rc309-06",
+      "issue": "#904",
+      "desc": "same-line nested unscored [[a]] + tail newline before outer [[/a]] + blank line + bar",
+      "source": "[[a href=\"https://example.com\"]][[a href=\"https://example.com\"]]in[[/a]] tail\n[[/a]]\n\nbar",
+      "source_sha256": "46b18f7f8ede6decbfc2d3ee088da12d5983a0d48ceefd03120a2ac540931575",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:37.354108+00:00",
+      "live_html": "<p><a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a> tail<br /></p>\n<p>bar</p>",
+      "live_html_sha256": "b262d7adeccfbbd6cae3dc25e629c2fd5bbb9aa060fc14ab1cf81118909a8f0b"
+    },
+    "rc309-07": {
+      "slug": "rc309-07",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + tail newline before outer [[/a]] at EOF",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]",
+      "source_sha256": "ba57e861bde473e1459363d70bf437acfaabaa99523408249122a04f433eb7e1",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:40.169976+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br /></p>",
+      "live_html_sha256": "e0af0e5526c6ef456a2556d5ffdc03e8063c915af8a0de96d8d37cf2c7975846"
+    },
+    "rc309-08": {
+      "slug": "rc309-08",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + tail newline before outer [[/a]] + single newline + bar",
+      "source": "[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\nbar",
+      "source_sha256": "86949c801671e1cea0b20563d9dc8cfbb0c7bff5b6007480cf992b26fa4c7bcc",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:45.658736+00:00",
+      "live_html": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br />\n<br />\nbar</p>",
+      "live_html_sha256": "246e477cb439db0833f05745055cbb9177e4b834378217e6a23e6a5daa54966e"
+    },
+    "rc309-09": {
+      "slug": "rc309-09",
+      "issue": "#904",
+      "desc": "nested unscored [[a]] + tail newline before outer [[/a]] inside [[div]]",
+      "source": "[[div]]\n[[a href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n[[/div]]",
+      "source_sha256": "3b369f0fee5e8d08d7867a9e53e4679a07970e03fa240300a14bd56aca5266dd",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:48.176507+00:00",
+      "live_html": "<div>\n<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br />\ntail<br /></p>\n</div>",
+      "live_html_sha256": "dc87b9b306aca1c9e6ded6a242a7340f028911bc1148af33eda000da6342bc29"
+    },
+    "rc309-10": {
+      "slug": "rc309-10",
+      "issue": "#904",
+      "desc": "control: scored outer [[a_]] wrapping unscored [[a]] + tail newline before blank line",
+      "source": "[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\nbar",
+      "source_sha256": "4b002183c62a8d46c46e62bc9586467aeaf11ddfe274bdf4534f8445668f86d9",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:51.005111+00:00",
+      "live_html": "<p><a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a>tail<br /></p>\n<p>bar</p>",
+      "live_html_sha256": "6ce6544fa00e59a74b6d5c053e43172cefa71d93580375de0312acc85639fbb6"
+    },
+    "rc309-11": {
+      "slug": "rc309-11",
+      "issue": "#904",
+      "desc": "control: unscored outer [[a]] wrapping scored [[a_]] + tail newline before blank line",
+      "source": "[[a href=\"https://example.com\"]]\n[[a_ href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\nbar",
+      "source_sha256": "723dc45f313ec0433dfbf8a5bbee385e1d7ae081f0e48452b6ea28ac813d6783",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:56.517448+00:00",
+      "live_html": "<p><a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a><br />\ntailbar</p>",
+      "live_html_sha256": "4936434cec639fde8616f3296c9fda7a5f24df4f3c12aeed59a61dc30e9e9b58"
+    },
+    "rc309-12": {
+      "slug": "rc309-12",
+      "issue": "#904",
+      "desc": "control: nested unscored [[a]] on deflist line + tail newline before blank line",
+      "source": ": t1 : [[a href=\"https://example.com\"]][[a href=\"https://example.com\"]]in[[/a]]\ntail\n[[/a]]\n\nbar",
+      "source_sha256": "39489d9c3f6c7405591a14525be3cc212a3d24fdb76e9c21533980fcd0897a08",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T07:46:59.501791+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a></dd>\n</dl>\n<p>tail<br /></p>\n<p>bar</p>",
+      "live_html_sha256": "3dc2156c8a56498349803c5bc7754b95ccf5230cfcf55eef15e7d776f06c6cf8"
+    }
+  }
+}

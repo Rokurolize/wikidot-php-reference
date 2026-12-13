@@ -709,8 +709,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         } elseif (!$scored && !$lastSegScored && substr($emitConsumed, -1) === "\n"
                             && substr($emitConsumed, -2) !== "\n\n"
                             && (($nextPos < $srcLen && $source[$nextPos] === "\n"
-                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || ($matchHasSiblings && preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1) || strpos($emitConsumed, "\n\n") !== false)
-                                    && !preg_match('/^\[\[\/(?:li|ul|ol|div|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
+                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1 || strpos(substr($emitConsumed, 0, -1), "\n") !== false)
+                                    && !preg_match('/^\[\[\/(?:li|ul|ol|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
                                 || (($numParts >= 1 || $matchHasSiblings) && trim(substr($source, $nextPos), "\n") === ''))) {
                             if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
                                 // REFCORR233 (#603) + REFCORR236 (#621): keep trailing \n after block line
