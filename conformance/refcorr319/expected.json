@@ -1,0 +1,16 @@
+{
+  "rc319-01": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</li>\n</ul>",
+  "rc319-02": "* li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>",
+  "rc319-03": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n<h2><a href=\"https://example.com/3\"><span>H3</span></a></h2>\nend</li>\n</ul>",
+  "rc319-04": "<ol>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n</li>\n</ol>\n<hr />\nend",
+  "rc319-05": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n</li>\n</ul>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"https://example.com/2\"></a></div>\nend",
+  "rc319-06": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n* li2</li>\n</ul>",
+  "rc319-07": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</dd>\n</dl>",
+  "rc319-08": ": t1 : d1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>",
+  "rc319-09": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n<h2><a href=\"https://example.com/3\"><span>H3</span></a></h2>\nend</dd>\n</dl>",
+  "rc319-10": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n</dd>\n</dl>\n<hr />\nend",
+  "rc319-11": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc319-12": "|| a || b || <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>",
+  "rc319-13": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<hr />\n|| c || d ||",
+  "rc319-14": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</li>\n</ul>"
+}
