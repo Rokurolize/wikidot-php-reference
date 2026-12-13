@@ -300,7 +300,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
                 if ($atok !== null
                     && $atok[0] === 'Anchor'
-                    && isset($atok[1]['type']) && $atok[1]['type'] === 'start'
+                    && isset($atok[1]['type']) && ($atok[1]['type'] === 'start' || $atok[1]['type'] === 'end')
                     && !empty($atok[1]['scored'])
                     && preg_match('/([^\n])(\n+)\z/s', $return, $rm)) {
                     $prevBody = substr($return, 0, -strlen($rm[2]));
@@ -331,6 +331,34 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 $jtok = isset($this->wiki->tokens[(int)$jm[1]]) ? $this->wiki->tokens[(int)$jm[1]] : null;
                 if ($jtok !== null && $jtok[0] === 'Anchor' && isset($jtok[1]['type']) && $jtok[1]['type'] === 'end' && !empty($jtok[1]['bq_scored_join'])) {
                     $return = substr($return, 0, -strlen($jm[2]));
+                }
+            }
+
+            // REFCORR304 (#886): Anchor runs before Blockquote, so a multiline scored
+            // [[a_]] opened on a `>+ ` line leaves a newline right after Anchor:start
+            // once `>+ ` prefixes are stripped. Strip that leading newline before
+            // non-block continuation content on the same blockquote level.
+            if ($text !== '' && trim($text, " \t\n") !== ''
+                && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n+)\z/', $return, $sam)) {
+                $satok = isset($this->wiki->tokens[(int)$sam[1]]) ? $this->wiki->tokens[(int)$sam[1]] : null;
+                if ($satok !== null
+                    && $satok[0] === 'Anchor'
+                    && isset($satok[1]['type']) && $satok[1]['type'] === 'start'
+                    && !empty($satok[1]['scored'])) {
+                    $nextIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|[ \t]*\[\[(?:(?:\/)?(?:div_?|table|ul_?|ol_?)|collapsible|tabview|tab|note|(?:f[<>])?toc)\b)/i', $text) === 1);
+                    if (!$nextIsBlock && preg_match('/^' . $delimQ . '(\d+)' . $delimQ . '/', $text, $ntm)) {
+                        $ntok = isset($this->wiki->tokens[(int)$ntm[1]]) ? $this->wiki->tokens[(int)$ntm[1]] : null;
+                        if ($ntok !== null && in_array($ntok[0], array(
+                            'Blockquote', 'Center', 'Collapsible', 'Deflist', 'Div', 'Divalign',
+                            'Footnoteblock', 'Gallery', 'Heading', 'Horiz', 'List', 'Note',
+                            'Table', 'Tableadv', 'Tabview'
+                        ), true)) {
+                            $nextIsBlock = true;
+                        }
+                    }
+                    if (!$nextIsBlock) {
+                        $return = substr($return, 0, -strlen($sam[2]));
+                    }
                 }
             }
 

@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "round": "REFCORR304",
+    "issues": [
+      "#886",
+      "#887"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "module": "list/ListPagesModule",
+    "separate": "yes",
+    "saved_source_matches": true,
+    "captured_at_utc": "2026-12-13T06:47:11Z"
+  },
+  "cases": {
+    "rc304-01": {
+      "slug": "rc304-01",
+      "issue": "#886",
+      "desc": "minimal depth-1 multiline scored [[a_]] in blockquote",
+      "source_sha256": "da07db0ca792db6f6d505f2e570b2ebe4d26856d3399d3251e4466b8f3ce3ecd",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> x\n> [[/a]]",
+      "live_html_sha256": "577422015f0acc506b52c6de7a6983f41b3a3025b70b72aa30372909bc7119e1"
+    },
+    "rc304-02": {
+      "slug": "rc304-02",
+      "issue": "#886",
+      "desc": "depth-2 nested multiline scored [[a_]] in blockquote",
+      "source_sha256": "a6881ce2165e3a0bfbd97038876018a0677e35208631380ec67a91e29be4937d",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<blockquote><a href=\"https://example.com\">x</a></blockquote>\n</blockquote>",
+      "source": ">> [[a_ href=\"https://example.com\"]]\n>> x\n>> [[/a]]",
+      "live_html_sha256": "e85a9baa724c95413685cde86e9a3a00a35015d918655df6eba768560fa66a78"
+    },
+    "rc304-03": {
+      "slug": "rc304-03",
+      "issue": "#886",
+      "desc": "depth-1 multiline scored [[a_]] with two body lines",
+      "source_sha256": "0adeca4d37ec3a068c50a65164d10d09cd02c66c5f04cec360e4ee9e27a02be6",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x<br />\ny</a></blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> x\n> y\n> [[/a]]",
+      "live_html_sha256": "0155df4c1650e311d22b32ab5580a20dccca390681da4f228b8da7533e732a81"
+    },
+    "rc304-04": {
+      "slug": "rc304-04",
+      "issue": "#886",
+      "desc": "depth-2 multiline scored [[a_]] with typography and sup",
+      "source_sha256": "64efbe9f4371eee1e756b3e9010f5c51a6d02f686c36560ab13dad8ef756c7d1",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<blockquote><a href=\"https://example.com\">a &#8212; b &#8230; &#171;c&#187; <sup>sup</sup></a></blockquote>\n</blockquote>",
+      "source": ">> [[a_ href=\"https://example.com\"]]\n>> a -- b ... <<c>> ^^sup^^\n>> [[/a]]",
+      "live_html_sha256": "41afa2af19b525ed7448c8b3566b22bb2f90e47c03c6ce9915b8a68267415792"
+    },
+    "rc304-05": {
+      "slug": "rc304-05",
+      "issue": "#886",
+      "desc": "depth-2 multiline scored [[a_]] followed by depth-1 > text",
+      "source_sha256": "58392834320b44c5b1cc11b2d03ff0a8b13ef2a87ed0b2f01192ea223f35340f",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<blockquote><a href=\"https://example.com\">x</a></blockquote>\n<p>text</p>\n</blockquote>",
+      "source": ">> [[a_ href=\"https://example.com\"]]\n>> x\n>> [[/a]]\n> text",
+      "live_html_sha256": "fd570350b5ce46af81bc4e52e281143a910ee85cbdf1f7aa66ab6bb9a4495785"
+    },
+    "rc304-06": {
+      "slug": "rc304-06",
+      "issue": "#886",
+      "desc": "depth-1 multiline scored [[a_]] with blank > line inside",
+      "source_sha256": "6385460245b402135f4f5a653fd2fbab60359997aff1e99d48d99c13cb9b5b6f",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> \n> x\n> [[/a]]",
+      "live_html_sha256": "577422015f0acc506b52c6de7a6983f41b3a3025b70b72aa30372909bc7119e1"
+    },
+    "rc304-07": {
+      "slug": "rc304-07",
+      "issue": "#886",
+      "desc": "depth-1 multiline scored [[a_]] followed by same-depth > after",
+      "source_sha256": "78e76112e05a0c2f88b05ef1cd26c895dd3335061e298906bd475a2a89f062f7",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a>after</blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> x\n> [[/a]]\n> after",
+      "live_html_sha256": "99c545f0770266cb980c7b0f189fd17c51709f02a9daf81cadcc97930950529e"
+    },
+    "rc304-08": {
+      "slug": "rc304-08",
+      "issue": "#886",
+      "desc": "depth-1 scored [[a_]] with text on opener line and closer on next line",
+      "source_sha256": "32424ed17bc319a518066734917823323d6bb832cdf0264ff01dba19f93611bb",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]x\n> [[/a]]",
+      "live_html_sha256": "577422015f0acc506b52c6de7a6983f41b3a3025b70b72aa30372909bc7119e1"
+    },
+    "rc304-09": {
+      "slug": "rc304-09",
+      "issue": "#887",
+      "desc": "minimal single-line > [[a_]]x[[/a]] followed by malformed >text",
+      "source_sha256": "6dab42ceff4b9d7822a289c398be1d635727e2e5997ef68c734e0d6753728d0c",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]x[[/a]]\n>text",
+      "live_html_sha256": "577422015f0acc506b52c6de7a6983f41b3a3025b70b72aa30372909bc7119e1"
+    },
+    "rc304-10": {
+      "slug": "rc304-10",
+      "issue": "#886+#887",
+      "desc": "depth-1 multiline > [[a_]] followed by malformed >text",
+      "source_sha256": "69dc2a0520a3e904f73f460608f813cc96742352dd033fa82f2cbf1482894aed",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> x\n> [[/a]]\n>text",
+      "live_html_sha256": "577422015f0acc506b52c6de7a6983f41b3a3025b70b72aa30372909bc7119e1"
+    },
+    "rc304-11": {
+      "slug": "rc304-11",
+      "issue": "#886+#887",
+      "desc": "lead paragraph + depth-2 multiline [[a_]] followed by >text",
+      "source_sha256": "736ef3a331aa788dd24d7b71024be0bcccc40768736001406077864c9cc0ec46",
+      "saved_source_matches": true,
+      "live_html": "<p>lead</p>\n<blockquote>\n<blockquote><a href=\"https://example.com\">x</a></blockquote>\n</blockquote>",
+      "source": "lead\n\n>> [[a_ href=\"https://example.com\"]]\n>> x\n>> [[/a]]\n>text",
+      "live_html_sha256": "14b643dde94ccc923f4983280321a9b8cf5e05ddf07fac88d693acc52f4ae3c4"
+    },
+    "rc304-12": {
+      "slug": "rc304-12",
+      "issue": "#887",
+      "desc": "single-line > [[a_]]x[[/a]] followed by >[[date ...]] then > after",
+      "source_sha256": "64bf9a0f4d3c96026783de9773766a4f3a28a523bf8508eb8fa4514f02ecd4fe",
+      "saved_source_matches": true,
+      "live_html": "<blockquote><a href=\"https://example.com\">x</a>after</blockquote>",
+      "source": "> [[a_ href=\"https://example.com\"]]x[[/a]]\n>[[date 1700000000]]\n> after",
+      "live_html_sha256": "99c545f0770266cb980c7b0f189fd17c51709f02a9daf81cadcc97930950529e"
+    },
+    "rc304-13": {
+      "slug": "rc304-13",
+      "issue": "#886+#887",
+      "desc": "full Wave 196 f203-29 combinatorial trigger",
+      "source_sha256": "660568f22ca1ba1d0ecfd2fa291fa73e1fa94ad02a33c6d23904aa12a227be8f",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span style=\"text-decoration: underline;\">under</span><br /></dd>\n</dl>\n<blockquote>\n<blockquote><a href=\"https://example.com\">a &#8212; b &#8230; &#171;c&#187; <sup>sup</sup></a></blockquote>\n</blockquote>\n<div style=\"text-align: justify;\">\n<table>\n<tr>\n<td>\n<hr /></td>\n</tr>\n</table>\n</div>\n<br />\n[[&gt;]]\n<blockquote>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>[[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]star[[/a]]</p>\n</blockquote>\n<p>[[/&gt;]]&#8212;&#8212;</p>",
+      "source": ": t1 : __under__ _\n>> [[a_ href=\"https://example.com\"]]\n>> a -- b ... <<c>> ^^sup^^\n>> [[/a]]\n>[[date 1700000000]]\n\n[[==]]\n[[table]][[row]][[cell]]\n----\n[[/cell]][[/row]][[/table]]\n[[/==]]\n[[>]]\n> ~~~~\n> [[*a_ href=\"https://example.com\"]]star[[/a]]\n[[/>]]\\\n----",
+      "live_html_sha256": "33c02d45f4f0475ae57dd50d0625039e3db800bd53563dcd382e8bca32edf14c"
+    },
+    "rc304-14": {
+      "slug": "rc304-14",
+      "issue": "control",
+      "desc": "control: outer [[a_]] wrapping > x + > [[span_]] multiline with >text",
+      "source_sha256": "6e7fcf40682de83ad71978477bb7788b9d35303aa6afda874eeedf115e62fbae",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com\"></a>\n<blockquote>\n<p>x</p>\n</blockquote>\n<blockquote><span>y</span></blockquote>",
+      "source": "[[a_ href=\"https://example.com\"]]\n> x\n[[/a]]\n\n> [[span_]]\n> y\n> [[/span]]\n>text",
+      "live_html_sha256": "a3988d96aa6665fec903a6660ee66653765549a5f4740b58f08da8ced939430c"
+    }
+  }
+}
