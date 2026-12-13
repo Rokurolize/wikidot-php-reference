@@ -301,15 +301,31 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // authored bytes.
             foreach (array('link', 'width', 'class', 'style', 'height') as $trimKey) {
                 if (isset($options['attr'][$trimKey])) {
-                    $clean = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($options['attr'][$trimKey]);
-                    // REFCORR28 R28-IMG-1: live trims leading whitespace
-                    // from width, height and class as well as the trailing
-                    // run (probe I04 and r28x T01). link keeps the earlier
-                    // asymmetric boundary because a leading-space link is
-                    // rejected before this normalization point.
-                    $options['attr'][$trimKey] = ($trimKey !== 'link')
-                        ? trim($clean, " \t\n\r\f\v")
-                        : rtrim($clean, " \t\n\r\f\v");
+                    if ($trimKey === 'link') {
+                        // REFCORR345 (oc-ood-20261214-09): live uses PHP's
+                        // native trim() charset (" \t\n\r\0\x0B"), which
+                        // trims VT (\x0B) but NOT form feed (\x0C). Strip
+                        // the discarded-C0 class except \x0C and right-trim
+                        // with the native charset, so a leading "\x0c/dest"
+                        // keeps its \x0C: the renderer prepends '/' giving
+                        // "/\x0c/dest" and Stage-2 libtidy strips the \x0C,
+                        // yielding href="//dest" as live serves. Stripping
+                        // \x0C here (REFCORR339) collapsed it to "/dest".
+                        // Other keys keep stripDiscardedC0 + \f-inclusive
+                        // trim unchanged; this stays after every acceptance
+                        // guard above, so leading CR/LF rejection and the
+                        // anchored external-scheme check are untouched.
+                        $clean = preg_replace('/[\x00-\x08\x0B\x0E-\x1A\x1C-\x1F]/', '', (string) $options['attr'][$trimKey]);
+                        $options['attr'][$trimKey] = rtrim($clean);
+                    } else {
+                        $clean = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($options['attr'][$trimKey]);
+                        // REFCORR28 R28-IMG-1: live trims leading whitespace
+                        // from width, height and class as well as the trailing
+                        // run (probe I04 and r28x T01). link keeps the earlier
+                        // asymmetric boundary because a leading-space link is
+                        // rejected before this normalization point.
+                        $options['attr'][$trimKey] = trim($clean, " \t\n\r\f\v");
+                    }
                     // REFCORR90 (#2298) / REFCORR126 (#201): live post-Tidy
                     // collapses spaces/tabs/newlines in quoted [[image]]
                     // attributes to a single space; for `link`, collapse

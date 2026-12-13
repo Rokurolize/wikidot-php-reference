@@ -1,0 +1,12 @@
+{
+  "refcorr345-01": "<a href=\"#top\">top</a><a href=\"//dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a><br />\nnext",
+  "refcorr345-02": "<a href=\"/dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
+  "refcorr345-03": "<a href=\"/x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
+  "refcorr345-04": "<a href=\"/x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
+  "refcorr345-05": "<a href=\"/dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
+  "refcorr345-06": "<a href=\"/dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
+  "refcorr345-07": "<a href=\"/%20x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
+  "refcorr345-08": "<a href=\"//dest\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
+  "refcorr345-09": "<a href=\"/ab\"><img src=\"/local--files//p.png\" alt=\"p.png\" class=\"image\" /></a>",
+  "refcorr345-10": "<p>[[image a.jpg link=&quot;<br />\nx&quot;]]</p>"
+}
