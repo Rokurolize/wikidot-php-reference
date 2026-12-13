@@ -1,0 +1,224 @@
+{
+  "provenance": {
+    "round": "REFCORR321",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T10:31:58.687566+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#938"
+    ]
+  },
+  "cases": {
+    "rc321-01": {
+      "slug": "rc321-01",
+      "issue": "#938",
+      "desc": "cell bq pipetable div scored a scored repro",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n+ H1\n* li1\n: t : d\n[[/cell]]\n[[cell]]\n> q1\n||p1||p2||\n[[div_ class=\"d\"]]dv[[/div]]\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "86ed0049bcdc809ffa28e5a0b2461fbab2dd44a916cdd9d1cbc9b6b89159f4f0",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<h1><span>H1</span></h1>\n<ul>\n<li>li1</li>\n</ul>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</td>\n<td>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>p1</td>\n<td>p2</td>\n</tr>\n</table>\n<p>[[div_ class=&quot;d&quot;]]dv[[/div]]<a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "e20241494657089248f1b02f06765473c343493f9cdcae8b4565b2c96c896886"
+    },
+    "rc321-02": {
+      "slug": "rc321-02",
+      "issue": "#938",
+      "desc": "cell only scored a bare control",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "42afb42d288a36c6e5277ec2a66ed2f26345c844a179f1ba47680c65743bfad8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td><a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "331f267dcdd06901253f0fa70578b749230dd3387348035ddb8395b6fb8618bb"
+    },
+    "rc321-03": {
+      "slug": "rc321-03",
+      "issue": "#938",
+      "desc": "cell text and scored a no block control",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nhello [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "ea0e91da91fc882a5dd6f042773b717a67f52677b5328b293f76a91df8c4dfaa",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>hello <a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "f60352883847feebfb9ed10efdba3edafdf6f7999caee19aea4db0cbeeb3f1dd"
+    },
+    "rc321-04": {
+      "slug": "rc321-04",
+      "issue": "#938",
+      "desc": "cell pipetable then scored a only",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n||p1||p2||\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "8cb55f7f865c2345f8d4b30ad26bc4c748dc2e2a1b225fb9533a2ab21bb937a7",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>p1</td>\n<td>p2</td>\n</tr>\n</table>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "f25906961fbdfe16358fd4704f86a6df2b16e389e24b0a305e7c8536354a078b"
+    },
+    "rc321-05": {
+      "slug": "rc321-05",
+      "issue": "#938",
+      "desc": "cell bq then text and scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n> q1\ntext [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "3a30879e84e3592998e02a1389154aaba706d4464f884684e16c0ba93dfd6faa",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<p>text <a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "67986a34550285b7b41d4eb2574b11621e5ac7166f19125efe30062689ce9ecf"
+    },
+    "rc321-06": {
+      "slug": "rc321-06",
+      "issue": "#938",
+      "desc": "cell list then scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n* li1\n* li2\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "6379ad781351c80586b0ef90eec2bd69939393d94cfa7142cccd8b863aef17f8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]</p>\n<ul>\n<li>li1</li>\n<li>li2<a href=\"https://example.com\">lk</a>[[/cell]]</li>\n</ul>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "dc9cdffc543ffa9eca99b3a4c70c95ed6e94e3d127d8f3e0d39771059744f896"
+    },
+    "rc321-07": {
+      "slug": "rc321-07",
+      "issue": "#938",
+      "desc": "cell deflist then scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n: t1 : d1\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "9e3b4e8b0dd9f429ce88ddb07a91f150b37d0a76da785241affa9361d1a02d73",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "[[table]]<br />\n[[row]]<br />\n[[cell]]<br />\n<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\">lk</a>[[/cell]]</dd>\n</dl>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "0345e894924e37ec775bb34093567bcd37340699253630594a03529302ddb9a5"
+    },
+    "rc321-08": {
+      "slug": "rc321-08",
+      "issue": "#938",
+      "desc": "cell heading then scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n++ H2\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "bf0de99286eae2b97313a4bdc3ddec29ad604949c1c493c3e129808aa385e29e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "296e6de236d37541ca81264fa58afb0b9e257d1ee8f317af3c83a9e6311cfeb2"
+    },
+    "rc321-09": {
+      "slug": "rc321-09",
+      "issue": "#938",
+      "desc": "cell horiz and clearfloat then scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]]\n~~~~\n[[a_ href=\"https://example.com/2\"]]a2[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "15e766fed652fca01e9c25c1ff4df55b5ef1c0768e9d49fb7c820b41c4dd17ae",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<hr />\n<a href=\"https://example.com/1\">a1</a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "8a202153e66b9fbdeb507b675838bb5b94427eeba1b62d3df7b97ac5358e0275"
+    },
+    "rc321-10": {
+      "slug": "rc321-10",
+      "issue": "#938",
+      "desc": "cell div and note then scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[div]]\ndbody\n[[/div]]\n[[a_ href=\"https://example.com/1\"]]a1[[/a]]\n[[/cell]]\n[[cell]]\n[[note]]\nnbody\n[[/note]]\n[[a_ href=\"https://example.com/2\"]]a2[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "6d917f8ee92a02e4370ae6bdb0cde66b636ea4dd71abb14b7fc91a8943289d18",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<div>\n<p>dbody</p>\n</div>\n<a href=\"https://example.com/1\">a1</a></td>\n<td>\n<div class=\"wiki-note\">\n<p>nbody</p>\n</div>\n<a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "fc25e5f5c30f33f10afec9274b89f4bf67d3dc8fff8251e257d833eedcc9c78e"
+    },
+    "rc321-11": {
+      "slug": "rc321-11",
+      "issue": "#938",
+      "desc": "hcell bq and pipetable then scored a",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n> q1\n||p1||p2||\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "8014b27b93f680fa87bc5cd9ea8d448f051282de6a7a9a089948864ab1dd66ec",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<p>[[table]]<br />\n[[row]]<br />\n[[hcell]]</p>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>p1</td>\n<td>p2</td>\n</tr>\n</table>\n<p>[[/row]]<br />\n[[/table]]</p>",
+      "live_html_sha256": "aff763b091519856f146afcef0eaade8b3f433df5215814d0b1b25abfb1f1120"
+    },
+    "rc321-12": {
+      "slug": "rc321-12",
+      "issue": "#938",
+      "desc": "cell scored a before pipetable and bq",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[a_ href=\"https://example.com/1\"]]a1[[/a]]\n||p1||p2||\n[[a_ href=\"https://example.com/2\"]]a2[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "78b063fb0a4610791edccfea272c5c9eeabbd151c90b8d08cf253211a3d735bd",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td><a href=\"https://example.com/1\">a1</a>||p1||p2||<a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "143a58343634a312715a1f10850d046b8e5b8f24e29495e3abc2980134e89b1f"
+    },
+    "rc321-13": {
+      "slug": "rc321-13",
+      "issue": "#938",
+      "desc": "cell multiple scored a paragraphs after block",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n++ H2\n[[a_ href=\"https://example.com/1\"]]a1[[/a]]\n\n[[a_ href=\"https://example.com/2\"]]a2[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "a12ea5253a889487b4fac1a77952fdfc32cf4ba7db87c3489d413c2dba36c56c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/1\">a1</a><a href=\"https://example.com/2\">a2</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "86074587bd0b0ce011fea298c15491804744ec09402ba9c3805721047bfef1d3"
+    },
+    "rc321-14": {
+      "slug": "rc321-14",
+      "issue": "#938",
+      "desc": "cell block then scored a with trailing text and next row",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n> q1\n[[a_ href=\"https://example.com\"]]lk[[/a]] tail\n[[/cell]]\n[[/row]]\n[[row]]\n[[cell]]r2[[/cell]]\n[[/row]]\n[[/table]]\n\nend",
+      "source_sha256": "0bae954fb155191fb5a830452285b6ba01446313432c1e8af986f937f3a0975c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com\">lk</a> tail</td>\n</tr>\n<tr>\n<td>r2</td>\n</tr>\n</table>\n<p>end</p>",
+      "live_html_sha256": "64c6d00c42194e0290dc840e1bd8a01285deeda30354b4057e8be4e0fafcb082"
+    },
+    "rc321-15": {
+      "slug": "rc321-15",
+      "issue": "#938",
+      "desc": "cell nested table and trailing scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]inner[[/cell]]\n[[/row]]\n[[/table]]\n[[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "9456606588ee8e6305920f924c17886fd913c8ca3e6fa56244035e22f1620b1e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "2d88b345d0282202fedad2759f9183ded9c06ff5da3b7608e23e022406570268"
+    },
+    "rc321-16": {
+      "slug": "rc321-16",
+      "issue": "#938",
+      "desc": "cell heading then text and scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n++ H2\ntext [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "f668cffef3cc8b565cd405786c1316962a587501fa91ec8ece244e7d8bd7a2d2",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<h2><span>H2</span></h2>\n<p>text <a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "43b566126cd18b0c317a1f8f9a688d78781976f8068e04fe38d5d976de5a3e82"
+    },
+    "rc321-17": {
+      "slug": "rc321-17",
+      "issue": "#938",
+      "desc": "cell horiz then text and scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n----\ntext [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "89cc5e3bea72cb3f7d9018d2f40996b49b78725d5dddec9037ddcf6cb0668382",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<hr />\n<p>text <a href=\"https://example.com\">lk</a></p>\n</td>\n</tr>\n</table>",
+      "live_html_sha256": "478b976af7be9ba957ec7b49e193ac3de8079c4c155159f4ea2f211a43620f94"
+    },
+    "rc321-18": {
+      "slug": "rc321-18",
+      "issue": "#938",
+      "desc": "cell div then text and scored a",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[div]]\nd\n[[/div]]\ntext [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "4f4b766020db03f1c957621d38cbddc17dc344575c025caa437c900bccb5a2bc",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<div>\n<p>d</p>\n</div>\n<br />\ntext <a href=\"https://example.com\">lk</a></td>\n</tr>\n</table>",
+      "live_html_sha256": "1026dfd85864db889f0b750947858e26a0b21ef6dbfa2b2c4a9898413fd5919b"
+    },
+    "rc321-19": {
+      "slug": "rc321-19",
+      "issue": "#938",
+      "desc": "hcell bq then text and scored a",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n> q1\ntext [[a_ href=\"https://example.com\"]]lk[[/a]]\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "c4bfb3188c0d6b0f6a3ed2bfada3f97b51c480f1973a85fcdf91bf04a39e5a4d",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:31:58.687566+00:00",
+      "live_html": "<table>\n<tr>\n<th>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<p>text <a href=\"https://example.com\">lk</a></p>\n</th>\n</tr>\n</table>",
+      "live_html_sha256": "013c916a8ef85473d79daa557d4cfba07e47cdbbca64020f128e45f9792ce8e0"
+    }
+  }
+}

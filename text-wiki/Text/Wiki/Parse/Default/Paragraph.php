@@ -93,6 +93,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      */
     protected $scoredSpans = array();
     protected $scopedScoredAnchors = array();
+    protected $tableadvCellScoredAnchors = array();
     protected $scopedScoredSpans = array();
 
     protected $skipMap = null;
@@ -125,6 +126,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     function parse() {
         $this->scoredSpans = array();
         $this->scopedScoredAnchors = array();
+        $this->tableadvCellScoredAnchors = array();
         $this->scopedScoredSpans = array();
         $this->wiki->vars['scoped_scored_anchors'] = array();
         $this->initSkipMaps();
@@ -287,6 +289,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $divalignDepth = 0;
         $noteDepth = 0;
         $bqDepth = 0;
+        $tableadvCellDepth = 0;
         // REFCORR301 (#874): track innermost container kind ('scoped' vs 'bq')
         // so [[collapsible]]/[[tab]]/[[div]] nested *inside* `>` still scopes
         // scored `[[a_]]` to `<p>`, while `>` nested *inside* them stays bare.
@@ -345,14 +348,27 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     $bqDepth--;
                     array_pop($containerStack);
                 }
-            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0 || $noteDepth > 0) {
+            } elseif ($tok[0] === 'Tableadv' && isset($tok[1]['type'])
+                && ($tok[1]['type'] === 'cellStart' || $tok[1]['type'] === 'cellEnd')) {
+                if ($tok[1]['type'] === 'cellStart') {
+                    $tableadvCellDepth++;
+                    $containerStack[] = 'cell';
+                } elseif ($tableadvCellDepth > 0) {
+                    $tableadvCellDepth--;
+                    array_pop($containerStack);
+                }
+            } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0 || $noteDepth > 0 || $tableadvCellDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
+                $innermost = !empty($containerStack) ? $containerStack[count($containerStack) - 1] : '';
                 if (isset($scoredAnchors[$lit])) {
-                    $innermost = !empty($containerStack) ? $containerStack[count($containerStack) - 1] : '';
-                    if (empty($scoredBeforeBlock[$lit]) && $innermost !== 'bq') {
-                        $this->scopedScoredAnchors[$lit] = true;
+                    if (empty($scoredBeforeBlock[$lit])) {
+                        if ($innermost === 'cell') {
+                            $this->tableadvCellScoredAnchors[$lit] = true;
+                        } elseif ($innermost !== 'bq') {
+                            $this->scopedScoredAnchors[$lit] = true;
+                        }
                     }
-                } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
+                } elseif ($innermost !== 'cell' && $tok[0] === 'Span' && !empty($tok[1]['scored'])
                     && isset($tok[1]['type']) && $tok[1]['type'] === 'start') {
                     // REFCORR162 (#328): Tabview::_handleTab() and Collapsible::process()
                     // wrap their bodies in fresh \n\n delimiters after Span has run, so
@@ -1716,6 +1732,14 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     continue;
                 }
                 if ($endLen > 0 && substr($rtrimmedRun, -$endLen) === $endTok) {
+                    // REFCORR321 (#938): inside a [[cell]]/[[hcell]] with a preceding
+                    // block element, a trailing inline line with leading text before
+                    // scored [[a_]] gets wrapped in <p>...</p> on live Wikidot (whereas
+                    // a standalone [[a_]] right after a block stays bare).
+                    if (!empty($this->tableadvCellScoredAnchors[$endTok])
+                        && $startLen > 0 && substr(ltrim($rtrimmedRun, "\r\n"), 0, $startLen) !== $startTok) {
+                        continue;
+                    }
                     return $run;
                 }
                 // REFCORR259 (#705): when Anchor collapsed the blank line between a
