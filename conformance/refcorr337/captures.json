@@ -1,0 +1,28 @@
+{
+  "provenance": {
+    "round": "REFCORR337",
+    "date": "2026-12-14",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "capture_method": "authenticated AMC list/ListPagesModule separate=yes %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "notes": "Live verification of oc-probe-20261214-01 (confirming Html runs before Module on live Wikidot) and oc-probe-20261214-08 (generalizing Tableadv.php scored inline container tail-newline suppression from Span to Span/Anchor)."
+  },
+  "cases": {
+    "refcorr337-01": {
+      "slug": "oc-probe-20261214-01",
+      "url": "https://sandbox-for-codex.wikidot.com/oc-probe-20261214-01",
+      "source": "[[module Foo]]\n[[html]]\n<script>\n[[/module]]\n</script>\n[[/html]]\n[[/module]]\nafter",
+      "source_sha256": "27d752c90370c890e4011a4164b18d4cefb6c3fcca5f33ee81984f37db037f94",
+      "live_html": "<div class=\"error-block\">[[module <em>Foo</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/oc-probe-20261214-01/html/fdeefc199af3689e08577f77f0ce79d7e39bfa6b-9163471931794497440\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\nafter</p>",
+      "saved_source_matches": true
+    },
+    "refcorr337-02": {
+      "slug": "oc-probe-20261214-08",
+      "url": "https://sandbox-for-codex.wikidot.com/oc-probe-20261214-08",
+      "source": "[[table]][[row]][[cell]]\n[[table_]][[row_]][[cell_]]\n[[table]][[row]][[cell]]inner[[/cell]][[/row]]stray[[/table]]\n[[/cell]][[/row]][[/table]]\n\n[[a_ href=\"https://example.com\"]]sp[[/a]]\n[[/cell]][[/row]][[/table]]",
+      "source_sha256": "93f893666cf0224d6e017d9c79b1f889bc076510f2557b36c86f90fd62183883",
+      "live_html": "<table>\n<tr>\n<td>\n<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n<a href=\"https://example.com\">sp</a>[[/cell]][[/row]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    }
+  }
+}
