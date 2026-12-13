@@ -762,22 +762,14 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 }
             }
 
-            $scoredJoinedPrev = false;
-            $scoredJoinedSingleNl = false;
             $prevIsBlock = false;
             if ($scored) {
                 $prevIsAnchor = false;
-                $prevCollapsedTrailBreak = false;
                 $delimQ = preg_quote($this->wiki->delim, '/');
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{1,2}$/', $out, $am)) {
                     $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
                     if ($atok !== null && $atok[0] === 'Anchor' && !isset($atok[1]['name'])) {
                         $prevIsAnchor = true;
-                    }
-                } elseif (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $out, $ctm)) {
-                    $ctok = isset($this->wiki->tokens[(int)$ctm[1]]) ? $this->wiki->tokens[(int)$ctm[1]] : null;
-                    if ($ctok !== null && $ctok[0] === 'Anchor' && !empty($ctok[1]['scored'])) {
-                        $prevCollapsedTrailBreak = true;
                     }
                 }
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,4})\z/', $out, $fbm)
@@ -792,7 +784,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     // Already-tokenized blocks frame themselves with \n/\n\n; strip
                     // all intervening newlines so scored [[a_]] joins cleanly onto the block.
                     $out = substr($out, 0, -strlen($fbm[2]));
-                    $scoredJoinedPrev = true;
                     $prevIsBlock = true;
                 } elseif (!$prevIsAnchor) {
                     $isCommentOnlyPrev = function ($seg) use ($delimQ) {
@@ -810,13 +801,9 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         && strpos($pcm[1], $this->wiki->delim) !== false
                         && $isCommentOnlyPrev($pcm[1])) {
                         $out = substr($out, 0, -strlen($pcm[1]));
-                        $scoredJoinedPrev = true;
-                        $scoredJoinedSingleNl = true;
-                    } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
+                        } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
                         $out = substr($out, 0, -strlen($pm[2]));
-                        $scoredJoinedPrev = true;
-                        $scoredJoinedSingleNl = (strlen($pm[2]) === 1);
-                    } elseif (preg_match('/([^\n])(\n{3,})\z/s', $out, $pm)) {
+                        } elseif (preg_match('/([^\n])(\n{3,})\z/s', $out, $pm)) {
                         $bqDepth = 0;
                         if (strpos($out, $this->wiki->delim) !== false
                             && preg_match_all('/' . $delimQ . '(\d+)' . $delimQ . '/', $out, $bqmOut)) {
@@ -833,8 +820,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         }
                         if ($bqDepth > 0) {
                             $out = substr($out, 0, -strlen($pm[2]));
-                            $scoredJoinedPrev = true;
-                        }
+                                }
                     }
                 }
                 // Strip leading and trailing blank lines / standalone Comment lines
