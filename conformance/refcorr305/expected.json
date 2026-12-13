@@ -1,0 +1,16 @@
+{
+  "rc305-01": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-02": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-03": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div>\n<p>y</p>\n</div>",
+  "rc305-04": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"wiki-note\">\n<p>y</p>\n</div>",
+  "rc305-05": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<blockquote>\n<p>y</p>\n</blockquote>",
+  "rc305-06": "<span><span style=\"white-space: pre-wrap;\">x</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-07": "<span><span class=\"odate time_1700000000\">14 Nov 2023 22:13</span></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-08": "<span><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.editClick(event)\">e</a></span>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-09": "<a href=\"https://example.com\"><span style=\"white-space: pre-wrap;\">x</span></a>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-10": "<a href=\"https://example.com\"><span style=\"white-space: pre-wrap;\">x</span></a>\n<div>\n<p>y</p>\n</div>",
+  "rc305-11": "<span><strong>x</strong> <tt>y</tt> <a href=\"https://example.com\">z</a></span>\n<div class=\"code\">\n<pre><code>c</code></pre></div>",
+  "rc305-12": "<p><span><span style=\"white-space: pre-wrap;\">x</span></span></p>\n<div class=\"code\">\n<pre><code>y</code></pre></div>",
+  "rc305-13": "<p><span><span style=\"white-space: pre-wrap;\">x</span></span>para</p>",
+  "rc305-14": "<span><span style=\"white-space: pre-wrap;\">[[div]]&#32;||&#32;y</span> <span style=\"white-space: pre-wrap;\">[[div]]&#32;||&#32;y</span></span>\n<div class=\"code\">\n<pre><code>**not bold** &amp;&amp; a &lt; b</code></pre></div>\n<div>\n<table class=\"wiki-content-table\">\n<tr>\n<th>head</th>\n<td style=\"text-align: left;\">left</td>\n<td style=\"text-align: right;\">right</td>\n<td style=\"text-align: center;\">center</td>\n</tr>\n<tr>\n<td colspan=\"2\"><span style=\"white-space: pre-wrap;\">**raw**&#32;||&#32;x</span> <span style=\"font-size:150%;\">big <span style=\"text-decoration: underline;\">u</span></span></td>\n<td><a href=\"mailto:user@example.com\">slnk</a> <span style=\"font-weight:bold;\">sp</span></td>\n<td><span style=\"white-space: pre-wrap;\">**raw**&#32;||&#32;x</span> <span style=\"font-size:150%;\">big <span style=\"text-decoration: underline;\">u</span></span></td>\n</tr>\n</table>\n</div>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td><span style=\"font-size:0.9em;\">sm</span></td>\n<td><strong>bold <em>both</em></strong> <em>end</em></td>\n</tr>\n<tr>\n<th>h</th>\n<td><span style=\"text-decoration: underline;\">under<span style=\"text-decoration: line-through;\">strike</span>end</span></td>\n</tr>\n</table>\n<div style=\"color:red; margin:0\">\n<p><sup>sup<sub>sub</sub></sup><sub>end</sub></p>\n</div>"
+}

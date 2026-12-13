@@ -963,6 +963,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     if (!$seenBlock && $ruleLower === 'freelink') {
                         $seenLead = true;
                     }
+                    // REFCORR305 (#889): non-whitespace Raw (@<...>@ / @@...@@),
+                    // Date ([[date ...]]), and Button ([[button ...]]) are visible
+                    // inline content tokenized before Paragraph; when a scored
+                    // [[span_]] (or inline run) holds only these tokens before a
+                    // block, it stays bare on live Wikidot rather than wrapping in <p>.
+                    if (!$seenBlock && ($ruleLower === 'date' || $ruleLower === 'button'
+                        || ($ruleLower === 'raw' && !Text_Wiki_Internal_TokenTraits::isWhitespaceRawToken($tok)))) {
+                        $seenLead = true;
+                    }
                     continue;
                 }
                 $type = Text_Wiki_Internal_TokenTraits::tokenType($tok);
