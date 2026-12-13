@@ -119,6 +119,61 @@
       "saved_source_matches": false,
       "live_html": "<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>",
       "live_html_note": "harness-derived control/variation expected; no live claim (preserves refcorr85/118/202 boundary where noted)"
+    },
+    {
+      "id": "refcorr340-11",
+      "slug": "refcorr340-11",
+      "issue": "",
+      "classification": "control",
+      "source": "[[table class=\"a\"]][[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]",
+      "source_sha256": "af1edd29e05f3b1d6844a5a6307c944703007cf9bee4acdabcfea103fa5911d7",
+      "saved_source_matches": false,
+      "live_html": "<p>[[table class=&quot;a&quot;]][[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves refcorr85/118/202 boundary where noted)"
+    },
+    {
+      "id": "refcorr340-12",
+      "slug": "refcorr340-12",
+      "issue": "",
+      "classification": "control",
+      "source": "[[table class=\"a\"]] [[table class=\"b\"]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]",
+      "source_sha256": "abb55eed95f0ed463e217f343b35e315ffb32d7cf6ebc2871dd7cdaa5197d3de",
+      "saved_source_matches": false,
+      "live_html": "<p>[[table class=&quot;a&quot;]] [[table class=&quot;b&quot;]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves refcorr85/118/202 boundary where noted)"
+    },
+    {
+      "id": "refcorr340-13",
+      "slug": "refcorr340-13",
+      "issue": "",
+      "classification": "control",
+      "source": "[[table class=\"a\"]]\n[[table class=\"b\"]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]",
+      "source_sha256": "6d771e7e78667654a2b13b387a79737551896aba211b91b2d979d0642a03ee7e",
+      "saved_source_matches": false,
+      "live_html": "<p>[[table class=&quot;a&quot;]]</p>\n<table class=\"b\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves refcorr85/118/202 boundary where noted)"
+    },
+    {
+      "id": "refcorr340-14",
+      "slug": "refcorr340-14",
+      "issue": "",
+      "classification": "control",
+      "source": "[[table]]\n\n[[table class=\"t\"]]\n[[row]][[cell]]x[[/cell]][[/row]]\n[[/table]][[/table]]",
+      "source_sha256": "b727dff1ca95746f7b86932a1d7642f7abbaf257f326d9b5a3ffd7cfd09bfba8",
+      "saved_source_matches": false,
+      "live_html": "<p>[[table]]</p>\n<p>[[table class=&quot;t&quot;]]<br />\n[[row]][[cell]]x[[/cell]][[/row]]<br />\n[[/table]][[/table]]</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves refcorr85/118/202 boundary where noted)"
+    },
+    {
+      "id": "refcorr340-15",
+      "slug": "refcorr340-15",
+      "issue": "",
+      "classification": "control",
+      "source": "[[table]] [[table]][[row]][[cell]]x[[/cell]][[/row]][[/table]][[/table]]",
+      "source_sha256": "88359c419fb31d5dceb3b52ad414f88609fc112061d4ee8e69547cc4996f4f0e",
+      "saved_source_matches": false,
+      "live_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves refcorr85/118/202 boundary where noted)"
     }
   ]
 }

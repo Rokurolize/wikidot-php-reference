@@ -57,32 +57,25 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // leaves the second closer literal. The seam may also contain a
         // single newline (live ftml pin newline-duplicate-openers-last-opens:
         // whitespace run with at most one LF); two-newline seams stay literal.
-        // REFCORR340: generalize from plain inner openers to attributed
-        // inner openers. A plain first opener demotes before a plain or
-        // attributed next opener separated by horizontal space or at most
-        // one LF; an attributed first opener demotes only before an
-        // attributed next opener separated by no seam or at most one LF
-        // (adjacent/LF), preserving the live REFCORR202 attributed-outer
-        // triple (outer [[table class="x"]] opens, plain inner openers are
-        // swallowed) and the REFCORR85 attributed-outer/plain-inner and
-        // REFCORR118 spaced-attributed-inner boundaries. The live pin is
-        // [[table]][[table class="t"]]...: the first opener stays literal
-        // and the last opener opens the table with its own attributes.
-        // Once triggered, the loop below consumes any run of consecutive
-        // plain or attributed openers, demoting all but the last.
-        $isPlainInnerSeam = ($head === ''
-            && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body) === 1);
-        $isAttributedInnerSeam = preg_match('/^(?:\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]|[ \t]*\n[ \t]*\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\])/i', $body) === 1;
-        if ($allowNestedScan && ($isPlainInnerSeam || $isAttributedInnerSeam)) {
+        // REFCORR340: attributed inner openers demote too, via the shared
+        // seam invariant in TableadvHelper::isConsecutiveOpenerSeam()
+        // (also used by TableadvHelper::scanBlock()). Once triggered, the
+        // loop below consumes any run of consecutive plain or attributed
+        // openers, demoting all but the last. The method_exists fallback
+        // mirrors the shared regexes for frozen before-render replays that
+        // pair this file with a pre-REFCORR340 Helper snapshot.
+        $isSeam = method_exists('Text_Wiki_Internal_TableadvHelper', 'isConsecutiveOpenerSeam')
+            ? Text_Wiki_Internal_TableadvHelper::isConsecutiveOpenerSeam($head, $body)
+            : (($head === '' && preg_match('/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i', $body) === 1)
+                || preg_match('/^(?:\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]|[ \t]*\n[ \t]*\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\])/i', $body) === 1);
+        if ($allowNestedScan && $isSeam) {
             $closerLen = strlen('[[/table]]');
             $opener = substr($matches[0], 0, strlen($matches[0]) - strlen($body) - $closerLen);
             $closer = substr($matches[0], -$closerLen);
             // REFCORR202 (#470): consume all consecutive leading plain
             // [[table]] openers separated by horizontal spaces or at most one
             // newline so 3+ openers stay in one leading paragraph and the last
-            // opener parses the inner table.
-            // REFCORR340: the same run consumption applies to attributed
-            // openers at any position in the run.
+            // opener parses the inner table (REFCORR340: attributed too).
             $prefix = $opener;
             $rest = $body;
             $lastSeam = '';

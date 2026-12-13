@@ -17,8 +17,17 @@ Live-captured correction case `refcorr340-01` is pinned to the supplied live cap
 - `refcorr340-08`: adjacent triple plain → attributed → attributed demotes the first two openers in one paragraph; the last opens with `class="b"`.
 - `refcorr340-09`: two-newline seam remains literal (at most one LF).
 - `refcorr340-10`: a single attributed table is unchanged.
+- `refcorr340-11`: adjacent attributed outer → plain inner `[[table class="a"]][[table]]…` remains literal, preserving the REFCORR85 attributed-outer/plain-inner boundary.
+- `refcorr340-12`: spaced attributed outer → attributed inner `[[table class="a"]] [[table class="b"]]…` remains literal (attributed seams demote only adjacent or at most one LF, never horizontal space alone).
+- `refcorr340-13`: LF-separated attributed outer → attributed inner `[[table class="a"]]\n[[table class="b"]]…` demotes the first opener; the second opens with `class="b"`.
+- `refcorr340-14`: two-newline plain → attributed seam `[[table]]\n\n[[table class="t"]]…` remains literal (at most one LF).
+- `refcorr340-15`: spaced plain duplicate `[[table]] [[table]]…` demotes the first opener (REFCORR85/97 horizontal-seam boundary).
 
 ## Verification
 
 - **Before fix**: `refcorr340-01` rendered literal `<p>[[table]][[table class=&quot;t&quot;]]…</p>`; **after fix**: `10/10 PASS, 0/10 FAIL` in `verify_refcorr340.py`, matching the supplied live HTML for `refcorr340-01` byte-exactly (after the verifier's normalization).
 - Full validation: `php -l` on both modified PHP files, `python3 scripts/run_conformance.py --jobs 8`, and `python3 -m unittest scripts/test_fleet_tools.py` (see commit message for counts).
+
+## Dedup refactor addendum (no behavior change)
+
+The consecutive-opener seam duplicated in `Tableadv::process()` and `TableadvHelper::scanBlock()` by REFCORR340 is now the single shared `TableadvHelper::isConsecutiveOpenerSeam($head, $body)` helper backed by the `PLAIN_OPENER_SEAM_RE` / `ATTR_OPENER_SEAM_RE` constants, so the direct regex path and the linear scanner cannot drift; the `method_exists` fallback in `Tableadv::process()` mirrors those regexes only for frozen before-render replays that pair the current `Tableadv.php` with a pre-REFCORR340 `TableadvHelper` snapshot (REFCORR123/129/205). Cases `refcorr340-11`–`refcorr340-15` above are harness-derived controls (no live claim) whose expected renders were generated from the pre-refactor tree at `f6f6bf9` and verified byte-identical after the refactor, completing the outer plain/attributed × inner plain/attributed × adjacent/spaced/LF seam matrix.
