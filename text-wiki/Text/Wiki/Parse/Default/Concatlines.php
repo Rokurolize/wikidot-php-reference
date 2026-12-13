@@ -70,13 +70,17 @@ class Text_Wiki_Parse_Concatlines extends Text_Wiki_Parse {
                     $lead = ($lineStart === false)
                         ? $out : substr($out, $lineStart + 1);
                     $lead = trim($lead, " \t");
-                    if (! in_array($lead, $this->wiki->vars['continued_div_leads'], true)) {
-                        $this->wiki->vars['continued_div_leads'][] = $lead;
+                    // REFCORR313 (#917): on a `+`/`+*` heading line, Heading runs before Div
+                    // and absorbs [[div]]/[[div_]] as literal heading text without a space.
+                    if (preg_match('/^\+{1,6}\*?[ \t]+/', $lead) !== 1) {
+                        if (! in_array($lead, $this->wiki->vars['continued_div_leads'], true)) {
+                            $this->wiki->vars['continued_div_leads'][] = $lead;
+                        }
+                        // Join the continuation with one space, as live does: the
+                        // opener no longer gets a blank-line boundary from the
+                        // doubled leading newline of Div::process.
+                        $out .= " ";
                     }
-                    // Join the continuation with one space, as live does: the
-                    // opener no longer gets a blank-line boundary from the
-                    // doubled leading newline of Div::process.
-                    $out .= " ";
                 }
                 $index += 2;
                 continue;

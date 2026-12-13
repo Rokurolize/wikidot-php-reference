@@ -1060,10 +1060,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 }
                 if ($nextIsBlock && !$inBqLine
                     && preg_match('/(?:^|\n)[ \t]*\|\|[^\n]*\z/', $out) === 1
-                    && preg_match('/^\n{1,2}[ \t]*\+{1,6}\*?[ \t]+/', $afterScored) === 1) {
-                    // REFCORR312 (#914): on live Wikidot, Heading runs before scored [[a_]],
-                    // so scored [[a_]] after a `||` pipe-table row collapses the newline before
-                    // the heading token and Table swallows it into the table row.
+                    && preg_match('/^\n{1,2}(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z))/', $afterScored) === 1) {
+                    // REFCORR312 (#914) + REFCORR313 (#916): on live Wikidot, Heading,
+                    // Horiz, and Clearfloat run before scored [[a_]], so scored [[a_]]
+                    // after a `||` pipe-table row collapses the newline before those block
+                    // tokens and Table swallows them into the table row.
                     $nextIsBlock = false;
                 }
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
@@ -1082,6 +1083,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR304 (#887): also stop before malformed `>text` (no space
                 // after `>`), which Blockquote drops at start-of-line on live Wikidot.
                 if (!$nextIsBlock && $inBqLine
+                    && !($scoredBqWrap && preg_match('/^\n{2,}(?!>)/', $afterScored) === 1)
                     && preg_match('/^\n/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }

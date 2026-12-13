@@ -94,7 +94,8 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 // Blockquote start when the scored [[a_]] line is a native List
                 // (* / #) or Deflist (: ) item, or will be joined onto one by an
                 // intervening scored [[span_]] (which runs after Blockquote).
-                if ($self->lineBelongsToListOrDeflist($src, $offset, $line)) {
+                if ($self->lineBelongsToListOrDeflist($src, $offset, $line)
+                    || preg_match('/^[ \t]*\|\|/', $line) === 1) {
                     return $line . $bTokStr;
                 }
                 return $m[0][0];
