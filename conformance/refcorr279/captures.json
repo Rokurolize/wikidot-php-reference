@@ -1,0 +1,140 @@
+{
+  "provenance": {
+    "round": "REFCORR279",
+    "issue": "#783",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "authenticated AMC PageEditModule + savePage + ListPagesModule (separate=yes, %%content%%)",
+    "saved_source_matches": true,
+    "count": 14
+  },
+  "cases": {
+    "w137-fix783-01": {
+      "slug": "w137-fix783-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-01",
+      "source": "[[[:_default:a]]]",
+      "source_sha256": "be2b53508ea1d7fe11c1254aa529dae730a065bf7da0f15f7802960b071c3303",
+      "live_html": "<p><a class=\"newpage\" href=\"/a\">:_default:a</a></p>",
+      "live_html_sha256": "be0dcd0ccd3a5b8e4916bf766a1ec0d5e33a41e9f2ddacc03c6a1c7900dab38b",
+      "saved_source_matches": true
+    },
+    "w137-fix783-02": {
+      "slug": "w137-fix783-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-02",
+      "source": "[[[::_default:a]]]",
+      "source_sha256": "42c8f996fc543ed6b9e7aec979e1adcc256ec4cb68cac609f44379d902f9649c",
+      "live_html": "<p><a class=\"newpage\" href=\"/a\">::_default:a</a></p>",
+      "live_html_sha256": "6b1384598da028a66e22f5ab0106936691a4ce90e48820b9add275db8456ff81",
+      "saved_source_matches": true
+    },
+    "w137-fix783-03": {
+      "slug": "w137-fix783-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-03",
+      "source": "[[[-_default:a]]]",
+      "source_sha256": "297fb1c58dc3159fbea76f8d75670b4abb75aa13356ad5f85deb76c71556fd2b",
+      "live_html": "<p><a class=\"newpage\" href=\"/a\">a</a></p>",
+      "live_html_sha256": "95ea4a20b6197cfa44627db29145c138abfbc85a0c54823a6a251862d130e65a",
+      "saved_source_matches": true
+    },
+    "w137-fix783-04": {
+      "slug": "w137-fix783-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-04",
+      "source": "[[[!_default:a]]]",
+      "source_sha256": "887e8f9b8805390af20ed22838cee912c94f2f4b9783697bb5106c03fc2785c2",
+      "live_html": "<p><a class=\"newpage\" href=\"/a\">a</a></p>",
+      "live_html_sha256": "95ea4a20b6197cfa44627db29145c138abfbc85a0c54823a6a251862d130e65a",
+      "saved_source_matches": true
+    },
+    "w137-fix783-05": {
+      "slug": "w137-fix783-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-05",
+      "source": "[[[日本語_default:a]]]",
+      "source_sha256": "d0059016b1c3399f9cf29c9128c4550c28ddaa3691bdf3ffa330df7b93610cfe",
+      "live_html": "<p><a class=\"newpage\" href=\"/a\">a</a></p>",
+      "live_html_sha256": "95ea4a20b6197cfa44627db29145c138abfbc85a0c54823a6a251862d130e65a",
+      "saved_source_matches": true
+    },
+    "w137-fix783-06": {
+      "slug": "w137-fix783-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-06",
+      "source": "[[[日本語:_default:a]]]",
+      "source_sha256": "73e7ab0ec5a474f93bb0f7f8b46b27fa48e7ebfa188311cb4ebf0b4632021e9d",
+      "live_html": "<p><a class=\"newpage\" href=\"/a\">_default:a</a></p>",
+      "live_html_sha256": "81863c25a6bb40d5bf83912bbd894ad4abfed21d35fbd4cf176111a9a46d29b2",
+      "saved_source_matches": true
+    },
+    "w137-fix783-07": {
+      "slug": "w137-fix783-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-07",
+      "source": "[[[:_default:日本語]]]",
+      "source_sha256": "e1c72fcc56d3472cfd92969ca6fdcb36b3d4789eb5a73ac4b9f77d9411733620",
+      "live_html": "<p><a class=\"newpage\" href=\"/_default\">:_default:日本語</a></p>",
+      "live_html_sha256": "8d347d43a99630362f35dd40263110555408f2410ac9c047ba3be18a3fcce52d",
+      "saved_source_matches": true
+    },
+    "w137-fix783-08": {
+      "slug": "w137-fix783-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-08",
+      "source": "[[[:_default:]]]",
+      "source_sha256": "55669ddefa0043ef88513cea5e34b6892390dc556f1fb9690e24c4a90926082e",
+      "live_html": "<p><a class=\"newpage\" href=\"/_default\">:_default:</a></p>",
+      "live_html_sha256": "a8c43df83a8c66b9bce0151b2d6a56a5777db4365f050cb6ce340fd9b56e138c",
+      "saved_source_matches": true
+    },
+    "w137-fix783-09": {
+      "slug": "w137-fix783-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-09",
+      "source": "[[[:_default:_]]]",
+      "source_sha256": "2487fb7c3edeb6ff9012dd2591f3a9f3c89ce0e531188ca073b98c52ccc5d91e",
+      "live_html": "<p><a class=\"newpage\" href=\"/_default\">:_default:_</a></p>",
+      "live_html_sha256": "edcb1b4b747b545199c42bfcfa1114a729b2482a09a3ea547584dcb9b22fdd4d",
+      "saved_source_matches": true
+    },
+    "w137-fix783-10": {
+      "slug": "w137-fix783-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-10",
+      "source": "[[[:_default:_hidden]]]",
+      "source_sha256": "c8b672575dfa7337613748a9f5e405a06270e5dc3f64ee2c6bb154b55504d6a3",
+      "live_html": "<p><a class=\"newpage\" href=\"/_hidden\">:_default:_hidden</a></p>",
+      "live_html_sha256": "c18fc795bf7693af04fbc283625867c6ddc32b9275297b70509e8d146f32c3ee",
+      "saved_source_matches": true
+    },
+    "w137-fix783-11": {
+      "slug": "w137-fix783-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-11",
+      "source": "[[[_default:a:b]]]",
+      "source_sha256": "eaddf76c3a61c346842f1a96263ca8c337b9966840eb68833e8f71947ee6146f",
+      "live_html": "<p><a class=\"newpage\" href=\"/a:b\">a:b</a></p>",
+      "live_html_sha256": "2cc2c8e598b7b77b77036968de5c4e068316455ed11aa8f976cfafef0df678e7",
+      "saved_source_matches": true
+    },
+    "w137-fix783-12": {
+      "slug": "w137-fix783-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-12",
+      "source": "[[[_default:_default:a]]]",
+      "source_sha256": "e00238532b55628fd6cacdad4a6480907b0c64cabba2b9033518bcb17fce2719",
+      "live_html": "<p><a class=\"newpage\" href=\"/_default:a\">_default:a</a></p>",
+      "live_html_sha256": "54c82536d91bb5a8ca41a3e6a1edc3048eeb9949107866d26461822509b51bfa",
+      "saved_source_matches": true
+    },
+    "w137-fix783-13": {
+      "slug": "w137-fix783-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-13",
+      "source": "[[[_default:日本語_ページ]]]",
+      "source_sha256": "8a628e285c67bd0a7cbe6f8b7c3e9312ee7fb0cd563f1ad0dc21a8ad44f0eda8",
+      "live_html": "<p><a class=\"newpage\" href=\"/_default\">日本語_ページ</a></p>",
+      "live_html_sha256": "4b7b9e0234a7c2aecdf32b8a8da66bac7a02932a0adafb3dab69e162505dac30",
+      "saved_source_matches": true
+    },
+    "w137-fix783-14": {
+      "slug": "w137-fix783-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w137-fix783-14",
+      "source": "[[[:_default:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]",
+      "source_sha256": "03634ffdeca666b53077f37fac6669290ab7bd07923af63ac0f74219ef0ce82a",
+      "live_html": "<p><a class=\"newpage\" href=\"/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">:_default:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</a></p>",
+      "live_html_sha256": "1583528efcf88cb60ab82e7c19e6255b795daf68d0f8568ee1b921340b9255c8",
+      "saved_source_matches": true
+    }
+  }
+}

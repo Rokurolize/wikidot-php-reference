@@ -187,6 +187,13 @@ class Text_Wiki_Internal_WikidotPageName
         // resolves to `_default` (e.g. `[[[_default:日本語_ページ]]]` -> `/_default`).
         if ($strippedDefault && $page === '') {
             $page = '_default';
+        } elseif (!$strippedDefault && strncmp($page, '_default:', 9) === 0) {
+            // REFCORR279 (#783): when leading colons/punctuation/non-ASCII before
+            // `_default:` are stripped by `toUnixName()`, live Wikidot strips the
+            // exposed `_default:` once before 60-byte truncation (collapsing
+            // `:_default:_` to `_default`).
+            $tail = substr($page, 9);
+            $page = ($tail === '' || $tail === '_') ? '_default' : $tail;
         }
         // REFCORR94 (#2451): 60-char unixName truncation also strips a trailing colon.
         if (strlen($page) > 60) {

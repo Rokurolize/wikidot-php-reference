@@ -1,0 +1,16 @@
+{
+  "w137-fix783-01": "<p><a class=\"newpage\" href=\"/a\">:_default:a</a></p>",
+  "w137-fix783-02": "<p><a class=\"newpage\" href=\"/a\">::_default:a</a></p>",
+  "w137-fix783-03": "<p><a class=\"newpage\" href=\"/a\">a</a></p>",
+  "w137-fix783-04": "<p><a class=\"newpage\" href=\"/a\">a</a></p>",
+  "w137-fix783-05": "<p><a class=\"newpage\" href=\"/a\">a</a></p>",
+  "w137-fix783-06": "<p><a class=\"newpage\" href=\"/a\">_default:a</a></p>",
+  "w137-fix783-07": "<p><a class=\"newpage\" href=\"/_default\">:_default:日本語</a></p>",
+  "w137-fix783-08": "<p><a class=\"newpage\" href=\"/_default\">:_default:</a></p>",
+  "w137-fix783-09": "<p><a class=\"newpage\" href=\"/_default\">:_default:_</a></p>",
+  "w137-fix783-10": "<p><a class=\"newpage\" href=\"/_hidden\">:_default:_hidden</a></p>",
+  "w137-fix783-11": "<p><a class=\"newpage\" href=\"/a:b\">a:b</a></p>",
+  "w137-fix783-12": "<p><a class=\"newpage\" href=\"/_default:a\">_default:a</a></p>",
+  "w137-fix783-13": "<p><a class=\"newpage\" href=\"/_default\">日本語_ページ</a></p>",
+  "w137-fix783-14": "<p><a class=\"newpage\" href=\"/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">:_default:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</a></p>"
+}
