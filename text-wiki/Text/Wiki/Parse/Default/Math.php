@@ -102,12 +102,17 @@ class Text_Wiki_Parse_Math extends Text_Wiki_Parse {
 	   	$type = array_key_exists('type', $args) ? $args['type'] : 'equation';
     	
         $options = array('label'=>$label, 'content'=>$content, 'id'=>$id, 'type' => $type);
-        // REFCORR95 (#2516): Raw/Rawold placeholders inside [[math]] advance the
-        // equation counter but empty <div class="math-equation"></div> on live.
+        // REFCORR95 (#2516) + REFCORR338: earlier opaque/module-family token
+        // placeholders inside [[math]] (Raw/Rawold/Code/Html/Iframe/Date plus
+        // Module/Modulepre/Module654/Form) advance the equation counter but
+        // suppress the body to an empty <div class="math-equation"></div> on live.
         if (Text_Wiki_Internal_OpaqueBodyInspector::containsAnyRule(
             $this->wiki,
             $content,
-            Text_Wiki_Internal_OpaqueBodyInspector::MATH_SUPPRESS_RULES
+            array_merge(
+                Text_Wiki_Internal_OpaqueBodyInspector::MATH_SUPPRESS_RULES,
+                array('Module', 'Modulepre', 'Module654', 'Form')
+            )
         )) {
             $options['suppressed'] = true;
         }
