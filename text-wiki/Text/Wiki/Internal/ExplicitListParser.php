@@ -759,8 +759,21 @@ class Text_Wiki_Internal_ExplicitListParser
                                 || (!empty($opener['crossed_note_close'])
                                     && preg_match('/^\n(\[\[\/note\]\])/i', substr($source, $pos), $ccLitM) === 1)
                                 || (!empty($opener['crossed_collapsible_close'])
-                                    && preg_match('/^\n(\[\[\/collapsible\]\])/i', substr($source, $pos), $ccLitM) === 1))) {
-                            if ($opener['emit_type'] === 'ol') {
+                                    && preg_match('/^\n(\[\[\/collapsible\]\])/i', substr($source, $pos), $ccLitM) === 1)
+                                || (!empty($opener['crossed_divalign_close'])
+                                    && preg_match('/^\n(\[\[\/(?:==|=|<|>)\]\])/i', substr($source, $pos), $ccLitM) === 1))) {
+                            $tailLenCc = strlen($chunk) + strlen($endTok) + strlen($residual);
+                            $beforeTailCc = substr($out, 0, strlen($out) - $tailLenCc);
+                            if (empty($opener['li_after_crossed_container'])
+                                && trim($chunk) !== ''
+                                && preg_match('/(' . $d . '(\d+)' . $d . ')((?:' . $d . '\d+' . $d . ')*)\z/', $beforeTailCc, $ccTailPm) === 1
+                                && $this->isTok($ccTailPm[2], 'Paragraph', 'end')) {
+                                $pos += strlen($ccLitM[0]);
+                                $out = substr($beforeTailCc, 0, strlen($beforeTailCc) - strlen($ccTailPm[0]))
+                                    . ltrim($chunk, "\n") . ' ' . $ccLitM[1] . $ccTailPm[1] . $ccTailPm[3]
+                                    . $endTok . $residual
+                                    . $this->addListTok('explicit_empty', array('blank_sep' => true));
+                            } elseif ($opener['emit_type'] === 'ol') {
                                 $pos += strlen($ccLitM[0]);
                                 if (!empty($opener['li_after_crossed_container'])) {
                                     $endLen = strlen($endTok) + strlen($residual);
@@ -788,7 +801,9 @@ class Text_Wiki_Internal_ExplicitListParser
                                 || (!empty($opener['crossed_note_close'])
                                     && preg_match('/^\n(\[\[\/note\]\])/i', substr($source, $pos), $ccLitM2) === 1)
                                 || (!empty($opener['crossed_collapsible_close'])
-                                    && preg_match('/^\n(\[\[\/collapsible\]\])/i', substr($source, $pos), $ccLitM2) === 1))) {
+                                    && preg_match('/^\n(\[\[\/collapsible\]\])/i', substr($source, $pos), $ccLitM2) === 1)
+                                || (!empty($opener['crossed_divalign_close'])
+                                    && preg_match('/^\n(\[\[\/(?:==|=|<|>)\]\])/i', substr($source, $pos), $ccLitM2) === 1))) {
                             if (preg_match('/(' . $d . '(\d+)' . $d . ')((?:' . $d . '\d+' . $d . ')*)\z/', $out, $ccPm) === 1
                                 && $this->isTok($ccPm[2], 'Paragraph', 'end')) {
                                 $pos += strlen($ccLitM2[0]);
@@ -1114,6 +1129,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     $nextIsRealFollowLi = ($nextIsFollowLi && !$hasLooseTailBlank
                         && preg_match('/^[ \t]*\n?\[\[li(?![_a-z0-9])/i', substr($source, $pos)) === 1);
                     $scoredNonFinalWrap = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['is_upper'])
+                        && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_scored_div'])
                         && empty($stack[$liFrameIdx]['loose_wrapped']) && $nextIsRealFollowLi && $wrapLastStrict);
                     $upperSplitBare = (!empty($stack[$liFrameIdx]['is_upper'])
                         && !$liInSpan && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_container'])
@@ -1166,6 +1182,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (!empty($stack[$liFrameIdx]['in_container'])
                         && $this->hasUnmatchedCloseToken($chunk, 'Collapsible')) {
                         $stack[$liFrameIdx]['crossed_collapsible_close'] = true;
+                    }
+                    if (!empty($stack[$liFrameIdx]['in_divalign'])
+                        && $this->hasUnmatchedCloseToken($chunk, 'Divalign')) {
+                        $stack[$liFrameIdx]['crossed_divalign_close'] = true;
                     }
                     $crossedDivClose = $hasUnmatchedDivClose
                         && preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $chunk, $cdEndM) === 1
