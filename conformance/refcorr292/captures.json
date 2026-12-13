@@ -1,0 +1,136 @@
+{
+  "provenance": {
+    "round": "REFCORR292",
+    "issues": [
+      "#840",
+      "#841"
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea readback",
+    "saved_source_matches": true,
+    "case_count": 12
+  },
+  "cases": {
+    "rc292-01-840-blank-line-extra-cell-closers": {
+      "id": "rc292-01-840-blank-line-extra-cell-closers",
+      "issue": "Rokurolize/wikidot-php-reference#840",
+      "slug": "w164-rc292-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-01",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterBlank\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "443aba8aef9851a03dcb91166759a528055df37a29776471a6687e0db3180b1a",
+      "live_html": "<table>\n<tr>\n<td><br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterBlank<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-02-840-triple-newline-extra-cell-closers": {
+      "id": "rc292-02-840-triple-newline-extra-cell-closers",
+      "issue": "Rokurolize/wikidot-php-reference#840",
+      "slug": "w164-rc292-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-02",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n\n\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterTriple\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "fc2197ed63f40a871fa1464a1d9249e8ecd729e8888c70b155b5332b32110b6e",
+      "live_html": "<table>\n<tr>\n<td><br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterTriple<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-03-840-blank-line-extra-hcell-closers": {
+      "id": "rc292-03-840-blank-line-extra-hcell-closers",
+      "issue": "Rokurolize/wikidot-php-reference#840",
+      "slug": "w164-rc292-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-03",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\n[[table]]\n[[row]]\n[[hcell]]InnerH[[/hcell]]\n[[/hcell]]\n\n[[/hcell]]\n[[/row]]\n[[/table]]\nAfterBlankH\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "064b524de4063cb13aec78efe077966a3b44bf43907d4b89c204882c88621e56",
+      "live_html": "<table>\n<tr>\n<th><br />\n[[/hcell]]\n<table>\n<tr>\n<th>InnerH</th>\n</tr>\n</table>\nAfterBlankH<br />\n[[/hcell]]</th>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-04-840-single-newline-extra-cell-control": {
+      "id": "rc292-04-840-single-newline-extra-cell-control",
+      "issue": "Rokurolize/wikidot-php-reference#840",
+      "slug": "w164-rc292-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-04",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterSingle\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "18bddd038063ec4affa323ea217309271e2e91739256402d44af0e570b925dfb",
+      "live_html": "<table>\n<tr>\n<td>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterSingle<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-05-840-three-extra-closers-blank-line": {
+      "id": "rc292-05-840-three-extra-closers-blank-line",
+      "issue": "Rokurolize/wikidot-php-reference#840",
+      "slug": "w164-rc292-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-05",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n\n[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterThree\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "092326a7df9c9f8ea1dcbf8768e2f0cd71a8666dbcf402c0ae650c4159a14607",
+      "live_html": "<table>\n<tr>\n<td><br />\n[[/cell]]<br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterThree<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-06-841-stray-row-cell-text-before-closers": {
+      "id": "rc292-06-841-stray-row-cell-text-before-closers",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-06",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nBeforeStrayRow\n[[row]][[cell]]StrayInCell[[/cell]][[/row]]\nAfterStrayRow\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "dc582e6211eb9fcea1990f1cc0ead159f6d814f2915dbb3c3864f7652aee731a",
+      "live_html": "AfterStrayRow<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>BeforeStrayRow<br />\n[[row]][[cell]]StrayInCell</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-07-841-stray-row-hcell-text-before-closers": {
+      "id": "rc292-07-841-stray-row-hcell-text-before-closers",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-07",
+      "source": "[[table]]\n[[row]]\n[[hcell]]\nBeforeStrayH\n[[row]][[hcell]]StrayHInCell[[/hcell]][[/row]]\nAfterStrayH\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "d7a18c2d76d2a80ddc7b0394e14d60539c085a008afc04e7a65efa8277dcf9f0",
+      "live_html": "AfterStrayH<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>BeforeStrayH<br />\n[[row]][[hcell]]StrayHInCell</th>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-08-841-stray-row-inline-bold-after": {
+      "id": "rc292-08-841-stray-row-inline-bold-after",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-08",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nBeforeBold\n[[row]][[cell]]InCell[[/cell]][[/row]]\n**BoldAfter**\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "377ac24878999b20c8740c855065242a59cd55a9c877139fc5e60994fb4ff74d",
+      "live_html": "<strong>BoldAfter</strong><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>BeforeBold<br />\n[[row]][[cell]]InCell</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-09-841-stray-row-multiline-after": {
+      "id": "rc292-09-841-stray-row-multiline-after",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-09",
+      "source": "[[table]]\n[[row]]\n[[cell]]\nBeforeMulti\n[[row]][[cell]]InCell[[/cell]][[/row]]\nAfterLine1\nAfterLine2\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "c6d0d556a16384ebb29d3c68b337a319b00c910bad7f585df9a553d3986dcb03",
+      "live_html": "AfterLine1<br />\nAfterLine2<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>BeforeMulti<br />\n[[row]][[cell]]InCell</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-10-841-trailing-text-before-extra-closers-no-stray-row": {
+      "id": "rc292-10-841-trailing-text-before-extra-closers-no-stray-row",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-10",
+      "source": "[[table]]\n[[row]]\n[[cell]]NormalCell[[/cell]]\n[[/row]]\nLooseText\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "3951c253ea7fd93134ebec0a321c6063e14f0b22ff06960c24dd950e81eb301d",
+      "live_html": "LooseText<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>NormalCell</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "rc292-11-841-negative-trailing-text-no-cell-closer": {
+      "id": "rc292-11-841-negative-trailing-text-no-cell-closer",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-11",
+      "source": "[[table]]\n[[row]]\n[[cell]]NormalCell[[/cell]]\n[[/row]]\nLooseText\n[[/row]]\n[[/table]]",
+      "source_sha256": "a54c6ce56d6ab94cb2cbf6b28299761a2be0bbdef06bdd0f86ead57db4b4e237",
+      "live_html": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]NormalCell[[/cell]]<br />\n[[/row]]<br />\nLooseText<br />\n[[/row]]<br />\n[[/table]]</p>",
+      "saved_source_matches": true
+    },
+    "rc292-12-841-stray-row-in-nested-table": {
+      "id": "rc292-12-841-stray-row-in-nested-table",
+      "issue": "Rokurolize/wikidot-php-reference#841",
+      "slug": "w164-rc292-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w164-rc292-12",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]\nInnerBefore\n[[row]][[cell]]InnerStray[[/cell]][[/row]]\nInnerAfter\n[[/cell]]\n[[/row]]\n[[/table]]\nOuterAfter\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "812308a4e2b8f36b478b31e16357d59d51a119e6ee034bf230e27af05fc0763f",
+      "live_html": "<table>\n<tr>\n<td>InnerAfter\n<table>\n<tr>\n<td>InnerBefore<br />\n[[row]][[cell]]InnerStray</td>\n</tr>\n</table>\nOuterAfter<br />\n[[/cell]]<br />\n[[/row]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    }
+  }
+}

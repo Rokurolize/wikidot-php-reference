@@ -1,0 +1,14 @@
+{
+  "rc292-01-840-blank-line-extra-cell-closers": "<table>\n<tr>\n<td><br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterBlank<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc292-02-840-triple-newline-extra-cell-closers": "<table>\n<tr>\n<td><br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterTriple<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc292-03-840-blank-line-extra-hcell-closers": "<table>\n<tr>\n<th><br />\n[[/hcell]]\n<table>\n<tr>\n<th>InnerH</th>\n</tr>\n</table>\nAfterBlankH<br />\n[[/hcell]]</th>\n</tr>\n</table>",
+  "rc292-04-840-single-newline-extra-cell-control": "<table>\n<tr>\n<td>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterSingle<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc292-05-840-three-extra-closers-blank-line": "<table>\n<tr>\n<td><br />\n[[/cell]]<br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterThree<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc292-06-841-stray-row-cell-text-before-closers": "AfterStrayRow<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>BeforeStrayRow<br />\n[[row]][[cell]]StrayInCell</td>\n</tr>\n</table>",
+  "rc292-07-841-stray-row-hcell-text-before-closers": "AfterStrayH<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<th>BeforeStrayH<br />\n[[row]][[hcell]]StrayHInCell</th>\n</tr>\n</table>",
+  "rc292-08-841-stray-row-inline-bold-after": "<strong>BoldAfter</strong><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>BeforeBold<br />\n[[row]][[cell]]InCell</td>\n</tr>\n</table>",
+  "rc292-09-841-stray-row-multiline-after": "AfterLine1<br />\nAfterLine2<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>BeforeMulti<br />\n[[row]][[cell]]InCell</td>\n</tr>\n</table>",
+  "rc292-10-841-trailing-text-before-extra-closers-no-stray-row": "LooseText<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>NormalCell</td>\n</tr>\n</table>",
+  "rc292-11-841-negative-trailing-text-no-cell-closer": "<p>[[table]]<br />\n[[row]]<br />\n[[cell]]NormalCell[[/cell]]<br />\n[[/row]]<br />\nLooseText<br />\n[[/row]]<br />\n[[/table]]</p>",
+  "rc292-12-841-stray-row-in-nested-table": "<table>\n<tr>\n<td>InnerAfter\n<table>\n<tr>\n<td>InnerBefore<br />\n[[row]][[cell]]InnerStray</td>\n</tr>\n</table>\nOuterAfter<br />\n[[/cell]]<br />\n[[/row]]</td>\n</tr>\n</table>"
+}

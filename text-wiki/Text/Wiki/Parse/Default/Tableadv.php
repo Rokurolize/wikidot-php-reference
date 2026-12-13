@@ -396,7 +396,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $trailSep = "\n\n";
                     if (preg_match('/(__TW_TADV_NESTED_\d+X*__)(.*)\z/s', $trimmedContent, $nm) === 1
                         && isset($nestedTableMap[$nm[1]])
-                        && preg_match('~(\[\[/(?:h)?cell\]\]\[\[/row\]\])\z~i', $nestedTableMap[$nm[1]], $tm) === 1
+                        && preg_match('~(\[\[/(?:h)?cell\]\]\s*\[\[/row\]\])\z~i', $nestedTableMap[$nm[1]], $tm) === 1
                     ) {
                         $afterPh = trim($nm[2]);
                         if ($afterPh !== '') {
@@ -496,17 +496,31 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $hasInterRowContent = true;
                 }
             } elseif (Text_Wiki_Internal_TableadvHelper::isTrailingContainerAndCellRowClosers($gap, $this->wiki)) {
-                // REFCORR199 (#460) + REFCORR202 (#471): when an unclosed nested
-                // [[table]] (or nested [[row]]/[[cell]]) inside a cell (optionally
-                // wrapped in [[div]]/[[div_]]/[[span_]]/[[a_]]) lets the non-greedy
-                // row/cell regexes close on the inner [[/cell]][[/row]], the outer
-                // container closer and [[/cell]]/[[/hcell]] + [[/row]] remain in
-                // $gap. Live still accepts the table and lets Stage 2 Tidy
-                // foster-parent those trailing closers before <table>.
-                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
-                if (trim($gap) !== '') {
-                    $rowsOut .= $gap;
-                    $hasInterRowContent = true;
+                // REFCORR199 (#460) + REFCORR202 (#471) + REFCORR292 (#841): when
+                // an unclosed nested [[table]] or stray [[row]]/[[cell]] inside a
+                // cell (optionally wrapped in [[div]]/[[div_]]/[[span_]]/[[a_]])
+                // lets the non-greedy row/cell regexes close early, trailing text
+                // and/or container + [[/cell]]/[[/hcell]] + [[/row]] closers remain
+                // in $gap. At top level live foster-parents $gap before <table>;
+                // inside a nested table ($this->nestedDepth > 0), leading text
+                // before [[/cell]]\s*[[/row]] foster-parents before inner <table>
+                // while [[/cell]]\s*[[/row]] trails inner </table> in the outer cell.
+                if ($this->nestedDepth > 0
+                    && preg_match('~^(.*?)(\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)\z~si', $gap, $nestedGapM) === 1
+                    && trim($nestedGapM[1]) !== ''
+                ) {
+                    $preGap = Text_Wiki_Internal_TableadvHelper::interRowContent($nestedGapM[1]);
+                    if (trim($preGap) !== '') {
+                        $rowsOut .= $preGap;
+                        $hasInterRowContent = true;
+                    }
+                    $innerCloseTail = trim($nestedGapM[2], "\n");
+                } else {
+                    $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+                    if (trim($gap) !== '') {
+                        $rowsOut .= $gap;
+                        $hasInterRowContent = true;
+                    }
                 }
             } elseif (preg_match('~^\s*\[\[/table\]\](.*)$~si', $gap, $innerCloseMatch)) {
                 // REFCORR167 (#350): when an inner [[table]]...[[/table]] inside
@@ -603,7 +617,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $depth--;
                 if ($depth === 0 && $spanStart >= 0) {
                     $spanEnd = $m0[1] + strlen($m0[0]);
-                    if (preg_match('~^\[\[/(?:h)?cell\]\]\[\[/row\]\](?=(?:(?!\[\[row(?:\s|\]\])).)*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\])~si', substr($body, $spanEnd), $tailM) === 1) {
+                    if (preg_match('~^\[\[/(?:h)?cell\]\]\s*\[\[/row\]\](?=(?:(?!\[\[row(?:\s|\]\])).)*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\])~si', substr($body, $spanEnd), $tailM) === 1) {
                         $spanEnd += strlen($tailM[0]);
                         // Strip duplicate trailing newline injected by applyOuterBoundary()
                         // after the nested table's [[/cell]][[/row]] tail so Paragraph does
@@ -689,14 +703,14 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     while (strpos($body, $ph) !== false || isset($map[$ph])) {
                         $ph .= 'X';
                     }
-                    // REFCORR291 (#838): strip a leading newline immediately after
-                    // the exposed stray closer so a second stray [[/cell]] inside
-                    // the same inner <tr> is foster-parented without a spurious <br />.
+                    // REFCORR291 (#838) + REFCORR292 (#840): strip only a single
+                    // leading newline immediately after the exposed stray closer
+                    // so `[[/cell]]\n[[/cell]]` foster-parents without a spurious
+                    // `<br />`, while `[[/cell]]\n\n[[/cell]]` preserves the
+                    // remaining newline as `<br />\n[[/cell]]`.
                     $tailText = substr($spanText, $subCur);
-                    if (preg_match('/^
-+(?=\[\[\/(?:h)?cell\]\])/i', $tailText) === 1) {
-                        $tailText = ltrim($tailText, "
-");
+                    if (preg_match('/^\n+(?=\[\[\/(?:h)?cell\]\])/i', $tailText) === 1) {
+                        $tailText = substr($tailText, 1);
                     }
                     $map[$ph] = $tailText;
                     $out .= $ph;
@@ -1004,7 +1018,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $trim = trim($span);
                     if ($trim !== ''
                         && strpos($trim, "\n\n") === false
-                        && preg_match('~\[\[/(?:h)?cell\]\]\[\[/row\]\]\s*\z~i', $trim) !== 1
+                        && preg_match('~\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\z~i', $trim) !== 1
                         && !$this->spanHasBlockToken($span, $d)) {
                         $framedSeg = $this->prepareFramedCellText($trim);
                         $edits[] = array($frame['last_nested_end'], $tokOff, "\n\n" . $framedSeg . "\n\n");
