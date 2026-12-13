@@ -33,56 +33,6 @@ require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
 class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
 
     /**
-    * REFCORR6 C-SUSPECT3-1: the four rules the M1 battery proves make
-    * live suppress the whole formula wherever they occur in the body,
-    * including inside a described email's or URL's claimed source.
-    */
-    // REFCORR8 C-R5-P2-4: a Date token suppresses the whole formula on
-    // live (`[[$x [[date 0]] y$]]` -> `<span class="math-inline">$$</span>`),
-    // just like the REFCORR6 four. The check in expandSource is recursive,
-    // so a Date at any depth suppresses; the four-rule set is otherwise
-    // unchanged, as is the recursive source-span expansion itself.
-    // REFCORR87 (#2162): saved live pages confirm Span, Size, Iframe, File,
-    // Embed, and Table tokens inside [[$ ... $]] suppress the whole formula to
-    // "$$" just like the existing suppressRules set.
-    // REFCORR95 (#2520): Rawold (``...``) also suppresses inline math to "$$".
-    // REFCORR134 (#236): Footnote tokens swallowed inside suppressed [[$ ... $]]
-    // do NOT retroactively prune already-emitted Footnoteblock/Footnoteitem
-    // footers (Footnote and Footnoteblock run earlier in Text_Wiki::$rules).
-    public static $suppressRules = Text_Wiki_Internal_OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES;
-
-    /**
-    * REFCORR6: the one-level option-value replacement retained as a
-    * fallback for a token whose addToken call did not carry a source
-    * span. It is the pre-correction behavior and keeps every rule the
-    * battery does not exercise byte-identical.
-    */
-    function optionReplacement($token)
-    {
-        return Text_Wiki_Internal_OpaqueBodyInspector::optionReplacement($token);
-    }
-
-    /**
-    * REFCORR6: expand every placeholder in $bytes back to its token's
-    * original authored source text, recursively. Returns
-    * array($suppressed, $expandedBytes); a suppressed result means the
-    * whole formula is to be rendered as "$$". $seen bounds recursion on
-    * a cyclic placeholder chain, and $depth bounds accidental deep
-    * nesting; unknown tokens stay as literal placeholder bytes.
-    */
-    function expandSource($bytes, $seen, $depth)
-    {
-        return Text_Wiki_Internal_OpaqueBodyInspector::expandOrSuppress(
-            $this->wiki,
-            $bytes,
-            self::$suppressRules,
-            $seen,
-            $depth,
-            64
-        );
-    }
-
-    /**
     * 
     * The regular expression used to find source text matching this
     * rule.
@@ -120,8 +70,21 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
         // source text, recursively, suppressing the whole formula to
         // "$$" for a Freelink, Raw, Newline or Image token at any depth.
         // Comments are elided by their own rule and leave no placeholder,
-        // so they do not suppress.
-        list($suppressed, $content) = $this->expandSource($content, array(), 0);
+        // so they do not suppress. Suppression set and recursive
+        // source-span expansion: REFCORR6 (Freelink/Raw/Newline/Image),
+        // REFCORR8 (Date), REFCORR85/87 (Span, Size, Iframe, File, Embed,
+        // Table and kin), REFCORR95 (Rawold); REFCORR134 (#236) footnotes
+        // swallowed here do not prune already-emitted footnote footers.
+        // The closed suppress set lives in
+        // OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES.
+        list($suppressed, $content) = Text_Wiki_Internal_OpaqueBodyInspector::expandOrSuppress(
+            $this->wiki,
+            $content,
+            Text_Wiki_Internal_OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES,
+            array(),
+            0,
+            64
+        );
         if ($suppressed) {
             $content = '';
         }

@@ -46,48 +46,45 @@ class Text_Wiki_Parse_Concatlines extends Text_Wiki_Parse {
         // leave it bare (no <p> wrapper); the opener still owns its block.
         $this->wiki->vars['continued_div_leads'] = array();
         $out = '';
-        $length = strlen($source);
         $index = 0;
-        while ($index < $length) {
-            if ($source[$index] === '\\' && $index + 1 < $length && $source[$index + 1] === "\n") {
-                $lineEnd = strpos($source, "\n", $index + 2);
-                $line = ($lineEnd === false)
-                    ? substr($source, $index + 2)
-                    : substr($source, $index + 2, $lineEnd - $index - 2);
-                $marker = trim($line, " \t");
-                // REFCORR183 (#410): do not allow attribute tail to span across `]]`,
-                // so single-line `[[div ...]]...[[/div]]` is not treated as a standalone opener.
-                // REFCORR303 (#883): only treat the following standalone [[div...]] line as a
-                // real block opener (inserting the R11-CONCAT space) when it is not demoted to
-                // literal text by an immediately following scored [[a_]]/[[span_]] or missing
-                // matching [[/div]].
-                $afterDivLine = ($lineEnd === false) ? '' : substr($source, $lineEnd + 1);
-                $divDemoted = ($lineEnd === false)
-                    || (preg_match('/^\[\[(?:a_|span_)(?:\s.[^\]]*)?\]\]/is', $afterDivLine) === 1)
-                    || (stripos($afterDivLine, '[[/div]]') === false);
-                if (!$divDemoted && preg_match('/^\[\[div_?(?:[ \t](?:(?!\]\]).)*)?\]\]$/i', $marker)) {
-                    $lineStart = strrpos($out, "\n");
-                    $lead = ($lineStart === false)
-                        ? $out : substr($out, $lineStart + 1);
-                    $lead = trim($lead, " \t");
-                    // REFCORR313 (#917): on a `+`/`+*` heading line, Heading runs before Div
-                    // and absorbs [[div]]/[[div_]] as literal heading text without a space.
-                    if (preg_match('/^\+{1,6}\*?[ \t]+/', $lead) !== 1) {
-                        if (! in_array($lead, $this->wiki->vars['continued_div_leads'], true)) {
-                            $this->wiki->vars['continued_div_leads'][] = $lead;
-                        }
-                        // Join the continuation with one space, as live does: the
-                        // opener no longer gets a blank-line boundary from the
-                        // doubled leading newline of Div::process.
-                        $out .= " ";
+        while (($hit = strpos($source, "\\\n", $index)) !== false) {
+            $out .= substr($source, $index, $hit - $index);
+            $index = $hit;
+            $lineEnd = strpos($source, "\n", $index + 2);
+            $line = ($lineEnd === false)
+                ? substr($source, $index + 2)
+                : substr($source, $index + 2, $lineEnd - $index - 2);
+            $marker = trim($line, " \t");
+            // REFCORR183 (#410): do not allow attribute tail to span across `]]`,
+            // so single-line `[[div ...]]...[[/div]]` is not treated as a standalone opener.
+            // REFCORR303 (#883): only treat the following standalone [[div...]] line as a
+            // real block opener (inserting the R11-CONCAT space) when it is not demoted to
+            // literal text by an immediately following scored [[a_]]/[[span_]] or missing
+            // matching [[/div]].
+            $afterDivLine = ($lineEnd === false) ? '' : substr($source, $lineEnd + 1);
+            $divDemoted = ($lineEnd === false)
+                || (preg_match('/^\[\[(?:a_|span_)(?:\s.[^\]]*)?\]\]/is', $afterDivLine) === 1)
+                || (stripos($afterDivLine, '[[/div]]') === false);
+            if (!$divDemoted && preg_match('/^\[\[div_?(?:[ \t](?:(?!\]\]).)*)?\]\]$/i', $marker)) {
+                $lineStart = strrpos($out, "\n");
+                $lead = ($lineStart === false)
+                    ? $out : substr($out, $lineStart + 1);
+                $lead = trim($lead, " \t");
+                // REFCORR313 (#917): on a `+`/`+*` heading line, Heading runs before Div
+                // and absorbs [[div]]/[[div_]] as literal heading text without a space.
+                if (preg_match('/^\+{1,6}\*?[ \t]+/', $lead) !== 1) {
+                    if (! in_array($lead, $this->wiki->vars['continued_div_leads'], true)) {
+                        $this->wiki->vars['continued_div_leads'][] = $lead;
                     }
+                    // Join the continuation with one space, as live does: the
+                    // opener no longer gets a blank-line boundary from the
+                    // doubled leading newline of Div::process.
+                    $out .= " ";
                 }
-                $index += 2;
-                continue;
             }
-            $out .= $source[$index];
-            $index++;
+            $index += 2;
         }
+        $out .= substr($source, $index);
         $this->wiki->source = $out;
     }
 

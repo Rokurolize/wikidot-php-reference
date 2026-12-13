@@ -68,27 +68,15 @@ class Text_Wiki_Parse_Code extends Text_Wiki_Parse {
      */
     
     function process($matches) {
-        // are there additional attribute arguments?
-        $args = trim($matches[1]);
-        
-        if ($args == '') {
-            $options = array('text' => $matches[2], 
-                'attr' => array(
-                    'type' => ''));
-        } else {
-            // get the attributes...
-            $attr = $this->getAttrs($args);
-            
-            // ... and make sure we have a 'type'
-            if (!isset($attr['type'])) {
-                $attr['type'] = '';
-            }
-            
-            // retain the options
-            $options = array(
-                'text' => $matches[2], 
-                'attr' => $attr);
+        // get the attributes (getAttrs('') is array()) and make sure
+        // we have a 'type'
+        $attr = $this->getAttrs(trim($matches[1]));
+        if (!isset($attr['type'])) {
+            $attr['type'] = '';
         }
+        $options = array(
+            'text' => $matches[2],
+            'attr' => $attr);
         
         // REFCORR6: the trailing whitespace group is returned outside
         // the token; the claimed span is the rest of the whole match,

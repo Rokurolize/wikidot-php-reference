@@ -63,7 +63,7 @@ class Text_Wiki_Parse_Comment extends Text_Wiki_Parse {
         $out = '';
         $cursor = 0;
         $srcLen = strlen($source);
-        foreach ($matches[0] as $i => $match) {
+        foreach ($matches[0] as $match) {
             $full = $match[0];
             $start = $match[1];
             $removeFrom = $start;
