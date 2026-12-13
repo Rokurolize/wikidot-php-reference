@@ -94,6 +94,14 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $trimmedBody = $rest;
             $inner = $this->_scanTableadv($trimmedBody);
             if ($inner === $trimmedBody) {
+                if (stripos($trimmedBody, '[[/table]]') === false) {
+                    $withCloser = $trimmedBody . $closer;
+                    $innerWithCloser = $this->_scanTableadv($withCloser);
+                    if ($innerWithCloser !== $withCloser) {
+                        $sep = ($lastSeam !== '') ? "\n\n" : '';
+                        return $prefix . $sep . $innerWithCloser;
+                    }
+                }
                 return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
             if ($lastSeam !== '') {

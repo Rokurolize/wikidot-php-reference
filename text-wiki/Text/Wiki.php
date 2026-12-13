@@ -1542,8 +1542,7 @@ class Text_Wiki {
         $emptyNonAngleRaw = array();
         foreach ($this->tokens as $tid => $tok) {
             if (isset($tok[0]) && $tok[0] === 'Raw'
-                && isset($tok[1]['text']) && $tok[1]['text'] === ''
-                && empty($tok[1]['angle'])) {
+                && isset($tok[1]['text']) && $tok[1]['text'] === '') {
                 $emptyNonAngleRaw[(int)$tid] = true;
             }
         }

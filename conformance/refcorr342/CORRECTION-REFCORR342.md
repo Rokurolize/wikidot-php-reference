@@ -21,7 +21,7 @@ Live-captured correction case `refcorr342-01` is pinned to the supplied live cap
 - `refcorr342-10`: nested `>>` Blockquote in an unwrapped scanned list keeps the following `: term : def` literal.
 - `refcorr342-11`: the unwrapped scanned-list correction also holds for `[[ol_]]`.
 - `refcorr342-12`: live correction — inside a closed `[[li]]...[[/li]]` item `: k : v` after a Blockquote without a blank line forms `<dl>` (trailing `+ Tail` heading preserved).
-- `refcorr342-13`: unwrapped scanned list, Heading without a blank line, then `: term : def` keeps the deflist line literal (generalized block-boundary separator, harness-derived variation).
+- `refcorr342-13`: unwrapped scanned list, Heading without a blank line, then `: term : def` forms `<dl>` (updated per live REFCORR343 `gem-ood2-07`, which refuted the earlier non-live Heading neutralization guess).
 - `refcorr342-14`: unwrapped scanned list, Heading, real blank line, then `: term : def` still forms `<dl>` (control).
 - `refcorr342-15`: unwrapped scanned list, Horiz (`----`) without a blank line, then `: term : def` keeps the deflist line literal (generalized block-boundary separator, harness-derived variation).
 - `refcorr342-16`: unwrapped scanned list, native `* item` list without a blank line, then `: term : def` keeps the deflist line literal (generalized block-boundary separator, harness-derived variation).

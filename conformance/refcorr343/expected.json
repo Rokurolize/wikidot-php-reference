@@ -1,0 +1,13 @@
+{
+  "refcorr343-01": "<div>\n<p></p>\n</div>",
+  "refcorr343-02": "<div>\n<p></p>\n</div>",
+  "refcorr343-03": "<div>\n<p><a href=\"#x\"></a></p>\n</div>",
+  "refcorr343-04": "<ul>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>",
+  "refcorr343-05": "<p>[[table]][[table]]</p>\n<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>",
+  "refcorr343-06": "<p>[[table]][[table_]][[row]][[cell]]x[[/cell]][[/row]][[/table]]</p>",
+  "refcorr343-07": "<div>\n<ul>\n<li style=\"list-style: none; display: inline\">\n<h1 id=\"toc0\"><span>H</span></h1>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>",
+  "refcorr343-08": "<h1 id=\"toc0\"><span>Head <span><a href=\"\"></a></span></span></h1>\n<h1 id=\"toc1\"><span>Head </span></h1>",
+  "refcorr343-09": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} [[math]] x \\end{equation}</div>\n<p>[[/math]]</p>",
+  "refcorr343-10": "<p>[[/ul]]</p>\n<div>\n<p>a</p>\n</div>\n<ul>\n<li>x</li>\n</ul>",
+  "refcorr343-11": "<p></p>\n<p></p>\n<p></p>"
+}
