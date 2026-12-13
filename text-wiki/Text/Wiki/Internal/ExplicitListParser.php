@@ -483,7 +483,21 @@ class Text_Wiki_Internal_ExplicitListParser
                             || (preg_match('/^\n{1,2}(' . $d . '(\d+)' . $d . ')/', $restAfterClose, $hmNoLi)
                                 && isset($this->wiki->tokens[(int)$hmNoLi[2]])
                                 && in_array($this->wiki->tokens[(int)$hmNoLi[2]][0], array('Heading', 'Horiz'), true));
-                        if ($isEofOrBreakBlock) {
+                        // REFCORR261 (#713): when a no-[[li]] list contains a nested explicit
+                        // list whose item has a blank-line split (split_lead), live Wikidot
+                        // wraps the preceding blank-line loose segment in <p>...</p> before
+                        // the nested list rather than suppressing <p> via no_li_root.
+                        $hasNestedSplitLead = Text_Wiki_Internal_TokenStream::anyToken(
+                            substr($out, $opener['start_out']) . $chunk,
+                            $this->wiki->tokens,
+                            function ($tk) {
+                                return $tk[0] === $this->rule
+                                    && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'explicit_item_start'
+                                    && !empty($tk[1]['split_lead']);
+                            },
+                            $delim
+                        );
+                        if ($isEofOrBreakBlock && !$hasNestedSplitLead) {
                             $endOpts['no_li_root'] = true;
                         }
                         if (!$opener['scored']) {
@@ -494,11 +508,13 @@ class Text_Wiki_Internal_ExplicitListParser
                         // REFCORR151 (#282): loose text inside a crossed Blockquote after
                         // outer [[li]] closed in a nested scored list stays bare without <p>.
                         $endOpts['no_li_root'] = true;
-                    } elseif ($isRoot && !empty($opener['loose_tail_blank_line'])
-                        && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1) {
-                        // REFCORR168 (#349) + REFCORR177 (#385): trailing loose segment after
-                        // a blank-line paragraph crossing [[/li]] stays bare at EOF root list
-                        // close, but wraps in <p> when another list/content follows.
+                    } elseif (!empty($opener['loose_tail_blank_line'])
+                        && (($isRoot && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1)
+                            || (!$isRoot && !empty($opener['scored'])))) {
+                        // REFCORR168 (#349) + REFCORR177 (#385) + REFCORR261 (#714): trailing
+                        // loose segment after a blank-line paragraph crossing [[/li]] stays
+                        // bare at EOF root list close, and also when a nested scored [[ol_]]/
+                        // [[ul_]] closes inside an outer [[li]].
                         $endOpts['no_li_root'] = true;
                     } elseif ($isRoot && !empty($opener['in_container'])
                         && stripos(substr($out, $opener['start_out']), '[[/table]]') !== false
@@ -569,9 +585,54 @@ class Text_Wiki_Internal_ExplicitListParser
                             'bq_closed_in_li' => !empty($opener['bq_closed_in_li']),
                         );
                     } else {
-                        if (!empty($stack[count($stack) - 1]['in_li'])) {
-                            $stack[count($stack) - 1]['li_body_start'] = strlen($out);
-                            $stack[count($stack) - 1]['li_has_nested_li'] = false;
+                        // REFCORR261 (#713): when a nested explicit list with a split_lead item
+                        // closes inside a scored parent list's loose pre-item text (!in_li),
+                        // preserve the <p>...</p> split on the post-blank-line loose segment
+                        // immediately preceding the nested list.
+                        $parentIdx = count($stack) - 1;
+                        if (empty($stack[$parentIdx]['in_li']) && !empty($stack[$parentIdx]['scored'])) {
+                            $nestedSpan = substr($out, $opener['start_out']);
+                            $nestedHasSplitLead = Text_Wiki_Internal_TokenStream::anyToken(
+                                $nestedSpan,
+                                $this->wiki->tokens,
+                                function ($tk) {
+                                    return $tk[0] === $this->rule
+                                        && Text_Wiki_Internal_TokenTraits::tokenType($tk) === 'explicit_item_start'
+                                        && !empty($tk[1]['split_lead']);
+                                },
+                                $delim
+                            );
+                            if ($nestedHasSplitLead) {
+                                $pStart = $stack[$parentIdx]['start_out'];
+                                $preLoose = substr($out, $pStart, $opener['start_out'] - $pStart);
+                                if (preg_match('/^(.*?)((?:\n[ \t]*){2,})([^\n].*)$/s', $preLoose, $plm)) {
+                                    $wrappedPre = $plm[1]
+                                        . $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                        . $plm[3]
+                                        . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                                    $out = substr($out, 0, $pStart) . $wrappedPre . substr($out, $opener['start_out']);
+                                }
+                            }
+                        }
+                        // REFCORR261 (#714): when a nested scored list with loose_tail_blank_line
+                        // closes inside an outer [[li]], wrap the preceding blank-line-separated
+                        // segment in Paragraph:start...Paragraph:end and join the trailing loose
+                        // tail without a blank line so Paragraph does not wrap the tail in <p>.
+                        if (!empty($opener['loose_tail_blank_line']) && !empty($opener['scored'])
+                            && !empty($stack[$parentIdx]['in_li'])) {
+                            $nestedSpan = substr($out, $opener['start_out']);
+                            if (preg_match('/^(.*?)((?:\n[ \t]*){2,})(.+?)((?:\n[ \t]*){2,})(.+)$/s', $nestedSpan, $ltm)) {
+                                $rebuiltNested = $ltm[1]
+                                    . $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                    . $ltm[3]
+                                    . $this->wiki->addToken('Paragraph', array('type' => 'end'))
+                                    . $ltm[5];
+                                $out = substr($out, 0, $opener['start_out']) . $rebuiltNested;
+                            }
+                        }
+                        if (!empty($stack[$parentIdx]['in_li'])) {
+                            $stack[$parentIdx]['li_body_start'] = strlen($out);
+                            $stack[$parentIdx]['li_has_nested_li'] = false;
                         }
                         if ($pos < $srcLen && $source[$pos] === "\n") {
                             if ($opener['scored']) {
@@ -985,10 +1046,30 @@ class Text_Wiki_Internal_ExplicitListParser
         if (stripos($before, '[[table') === false || stripos($after, '[[/table]]') === false) {
             return false;
         }
+        // REFCORR261 (#712): Tableadv rejects tables with stray non-whitespace text
+        // between [[table...]] and the first [[row...]], or between [[row...]] and the
+        // first [[cell]]/[[hcell]], leaving the tags literal.
+        if (!preg_match_all('/\[\[table(?:\s[^\]]*)?\]\]/i', $before, $_tm, PREG_OFFSET_CAPTURE)) {
+            return false;
+        }
+        $lastTableOpen = end($_tm[0]);
+        $afterTableOpen = substr($before, $lastTableOpen[1] + strlen($lastTableOpen[0]));
+        if (!preg_match('/^(.*?)\[\[row(?:\s[^\]]*)?\]\]/si', $afterTableOpen, $_trm)
+            || trim($_trm[1]) !== '') {
+            return false;
+        }
         $cellScope = $before;
         if (preg_match_all('/\[\[\/(?:row|table)\]\]/i', $before, $_cm, PREG_OFFSET_CAPTURE)) {
             $lastClose = end($_cm[0]);
             $cellScope = substr($before, $lastClose[1] + strlen($lastClose[0]));
+        }
+        if (preg_match_all('/\[\[row(?:\s[^\]]*)?\]\]/i', $cellScope, $_rmOpen, PREG_OFFSET_CAPTURE)) {
+            $lastRowOpen = end($_rmOpen[0]);
+            $afterRowOpen = substr($cellScope, $lastRowOpen[1] + strlen($lastRowOpen[0]));
+            if (preg_match('/^(.*?)\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/si', $afterRowOpen, $_rcm)
+                && trim($_rcm[1]) !== '') {
+                return false;
+            }
         }
         if (preg_match_all('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $cellScope, $_m1)
             <= preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $cellScope, $_m2)) {
