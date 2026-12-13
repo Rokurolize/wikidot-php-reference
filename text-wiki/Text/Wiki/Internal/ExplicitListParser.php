@@ -695,17 +695,28 @@ class Text_Wiki_Internal_ExplicitListParser
                             }
                             $pos++;
                         }
-                        // REFCORR278 (#780) + REFCORR280 (#790): when [[/ul]]/[[/ol]] closes with
-                        // loose tail text after a crossed Div/Note/Collapsible end inside [[li]],
-                        // consume the single newline before trailing literal [[/div]]/[[/note]]/[[/collapsible]].
+                        // REFCORR278 (#780) + REFCORR280 (#790) + REFCORR282 (#797): when [[/ul]]
+                        // closes with loose tail text after a crossed Div/Note/Collapsible end inside
+                        // [[li]], consume the single newline before trailing literal [[/div]]/[[/note]]/[[/collapsible]];
+                        // when [[/ol]] does so, Stage 2 Tidy wraps that trailing literal closer in
+                        // <ul><li style="list-style: none">...</li></ul>.
                         if (trim($chunk) !== ''
                             && ((!empty($opener['crossed_div_close'])
-                                    && preg_match('/^\n\[\[\/div\]\]/i', substr($source, $pos)) === 1)
+                                    && preg_match('/^\n(\[\[\/div\]\])/i', substr($source, $pos), $ccLitM) === 1)
                                 || (!empty($opener['crossed_note_close'])
-                                    && preg_match('/^\n\[\[\/note\]\]/i', substr($source, $pos)) === 1)
+                                    && preg_match('/^\n(\[\[\/note\]\])/i', substr($source, $pos), $ccLitM) === 1)
                                 || (!empty($opener['crossed_collapsible_close'])
-                                    && preg_match('/^\n\[\[\/collapsible\]\]/i', substr($source, $pos)) === 1))) {
-                            $pos++;
+                                    && preg_match('/^\n(\[\[\/collapsible\]\])/i', substr($source, $pos), $ccLitM) === 1))) {
+                            if ($opener['emit_type'] === 'ol') {
+                                $pos += strlen($ccLitM[0]);
+                                $out .= $this->addListTok('explicit_list_start', array('list_type' => 'ul', 'attrs' => array()))
+                                    . $this->addListTok('explicit_none_item_start')
+                                    . $ccLitM[1]
+                                    . $this->addListTok('explicit_none_item_end')
+                                    . $this->addListTok('explicit_list_end', array('list_type' => 'ul', 'trail' => ''));
+                            } else {
+                                $pos++;
+                            }
                         }
                         // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
                         // prose in <p> when [[/ul]]/[[/ol]] closes at the same blockquote depth
@@ -882,7 +893,7 @@ class Text_Wiki_Internal_ExplicitListParser
                                             && isset($this->wiki->tokens[(int)$sbm[1]])
                                             && in_array($this->wiki->tokens[(int)$sbm[1]][0], array('Heading', 'Horiz', 'Blockquote'), true)) {
                                             $isBreakBlock = true;
-                                        } elseif (preg_match('/^\[\[(?:ul|ol)(?:\s|\t|\]\])\[\[li(?:\s|\t|\]\])/i', $snm[1]) === 1) {
+                                        } elseif (preg_match('/^\[\[(?:ul|ol)(?:_)?(?:\s|\t|\]\])\[\[li(?:\s|\t|\]\])/i', $snm[1]) === 1) {
                                             $isBreakBlock = true;
                                         }
                                         if (!$isBreakBlock) {
@@ -1353,7 +1364,7 @@ class Text_Wiki_Internal_ExplicitListParser
         $tail = substr($source, $pos);
         $d = preg_quote($this->wiki->delim, '/');
         if (preg_match('/^[ \t]*\n(?:[ \t]*\n)+[ \t]*\S/', $tail) === 1) { return true; }
-        if (preg_match('/^[ \t]*\n\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*(\S[^\n]*)/i', $tail, $m) === 1) {
+        if (preg_match('/^[ \t]*\n?\[\[\/(?:ul|ol)\]\][ \t]*\n(?:[ \t]*\n)+[ \t]*(\S[^\n]*)/i', $tail, $m) === 1) {
             if (!$scored && strncmp($m[1], '||', 2) === 0) {
                 return false;
             }
@@ -1876,17 +1887,38 @@ class Text_Wiki_Internal_ExplicitListParser
                     . substr($source, $afterEnd + 1 + strlen($aam[1]));
                 continue;
             }
-            // REFCORR280 (#791): when an unscored explicit list opened inside [[a]]
-            // closes after a crossed inner [[a]]...[[/a]] and Anchor replaced the
-            // trailing \n[[/a]] with a standalone Newline token before \n\n, drop the
-            // Newline token and keep \n\n intact so the following block wraps cleanly.
-            if (!$scored && $this->openTokenDepth(substr($source, 0, $sPos), 'Anchor') > 0
+            // REFCORR280 (#791) + REFCORR282 (#798, #799): when an explicit list (scored or
+            // unscored) opened inside [[a]]/[[a_]] closes after a crossed inner [[a]]...[[/a]]
+            // and Anchor replaced the trailing \n[[/a]] with a standalone Newline token
+            // (optionally followed by an orphan Anchor:end) before \n\n or EOF, drop the
+            // Newline/Anchor:end tokens, drop leading \n after <Anchor:start> for scored lists,
+            // and clear scored_anchors on outer [[a_]] so <p><a ...></a></p> wraps cleanly.
+            if ($this->openTokenDepth(substr($source, 0, $sPos), 'Anchor') > 0
                 && $this->openTokenDepth(substr($source, 0, $sPos), 'Blockquote') === 0
-                && preg_match('/^(' . $d . '(\d+)' . $d . ')\n\n/', $rest, $anNl) === 1
+                && preg_match('/^(' . $d . '(\d+)' . $d . ')(?:' . $d . '(\d+)' . $d . ')?(?=\n\n|\z)/', $rest, $anNl) === 1
                 && isset($this->wiki->tokens[(int)$anNl[2]])
-                && $this->wiki->tokens[(int)$anNl[2]][0] === 'Newline') {
-                $this->wiki->tokens[$endKey][1]['trail'] = "\n";
-                $source = substr($source, 0, $afterEnd) . substr($rest, strlen($anNl[1]));
+                && $this->wiki->tokens[(int)$anNl[2]][0] === 'Newline'
+                && (empty($anNl[3]) || $this->isTok($anNl[3], 'Anchor', 'end'))) {
+                $dropLen = strlen($anNl[0]);
+                $preA = substr($source, 0, $sPos);
+                if (preg_match('/(' . $d . '(\d+)' . $d . ')(\n)?\z/', $preA, $preAm) === 1
+                    && $this->isTok($preAm[2], 'Anchor', 'start')) {
+                    if ($scored && !empty($preAm[3])) {
+                        $preA = substr($preA, 0, strlen($preA) - 1);
+                    }
+                    if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
+                        foreach ($this->wiki->vars['scored_anchors'] as $saEnd => $saStart) {
+                            if ($saStart === $preAm[1]) {
+                                unset($this->wiki->vars['scored_anchors'][$saEnd]);
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (substr($rest, $dropLen, 2) === "\n\n") {
+                    $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                }
+                $source = $preA . substr($source, $sPos, $afterEnd - $sPos) . substr($rest, $dropLen);
                 continue;
             }
             // REFCORR124 (#192) + REFCORR177 (#391): consume single newline between
