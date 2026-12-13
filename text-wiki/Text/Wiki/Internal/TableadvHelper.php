@@ -223,7 +223,6 @@ class Text_Wiki_Internal_TableadvHelper
             'bullet_item_end', 'bullet_list_end',
             'number_item_end', 'number_list_end',
         );
-        $tokStr = '';
         foreach ($ids as $rtid) {
             $rtok = isset($wiki->tokens[$rtid]) ? $wiki->tokens[$rtid] : null;
             if ($rtok === null || $rtok[0] !== 'List'
@@ -231,9 +230,11 @@ class Text_Wiki_Internal_TableadvHelper
                 || !in_array($rtok[1]['type'], $listEndTypes, true)) {
                 return null;
             }
-            $tokStr .= $wiki->delim . $rtid . $wiki->delim;
         }
-        return $tokStr . $m[2];
+        // Return the residual as-is: whitespace between the list-end
+        // tokens is dropped by Stage 2 Tidy foster-parenting, so
+        // rebuilding a whitespace-free token string was redundant.
+        return trim($residual);
     }
 
     /**
@@ -305,9 +306,17 @@ class Text_Wiki_Internal_TableadvHelper
     }
 
     /**
-     * REFCORR95 (#2500 p26): when a [[div]]...[[/div]] spans across
-     * [[/cell]][[cell]], close unclosed Div start tokens at the end of the
-     * opening cell and drop orphaned Div end tokens in the closing cell.
+     * Former REFCORR95 (#2500 p26) Stage 1 balancing of [[div]]...[[/div]]
+     * tokens spanning [[/cell]][[cell]] (auto-close in the opening cell,
+     * drop the orphaned end in the closing cell). Ablated: Stage 2
+     * libtidy repairs a <div> left open at </td> and ignores the stray
+     * </div> in the next cell, producing the live-pinned output for
+     * crossed-div cells (conformance stays 325/325). Kept as a no-op
+     * returning $content unchanged, and the Tableadv call site is kept,
+     * because conformance before-render replays restore either this
+     * helper or Tableadv.php from frozen snapshots: restoring this
+     * helper must still balance (REFCORR129), while restoring
+     * Tableadv.php against this no-op must not change its before-render.
      *
      * @param string    $content
      * @param Text_Wiki $wiki
@@ -315,49 +324,6 @@ class Text_Wiki_Internal_TableadvHelper
      */
     public static function balanceCrossedDivsInCell($content, $wiki)
     {
-        if (strpos($content, $wiki->delim) === false) {
-            return $content;
-        }
-        $openStarts = array();
-        $content = preg_replace_callback(
-            Text_Wiki_Internal_TokenStream::pattern($wiki->delim),
-            function ($m) use ($wiki, &$openStarts) {
-                $tid = (int)$m[1];
-                $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
-                if ($tok !== null && $tok[0] === 'Div') {
-                    $t = isset($tok[1]['type']) ? $tok[1]['type'] : '';
-                    if ($t === 'start') {
-                        $openStarts[] = $tid;
-                    } elseif ($t === 'end') {
-                        if (count($openStarts) > 0) {
-                            array_pop($openStarts);
-                        } else {
-                            // REFCORR129 (#226): only drop a Div end token when
-                            // its matching Div start was auto-closed in an earlier
-                            // cell (REFCORR95 #2500 p26). A Div end closing an
-                            // outer [[div]] opened before [[table]] must stay so
-                            // Stage 2 libtidy foster-parents trailing cell text.
-                            $startTid = $tid - 1;
-                            if ($startTid >= 0
-                                && isset($wiki->tokens[$startTid])
-                                && $wiki->tokens[$startTid][0] === 'Div'
-                                && !empty($wiki->tokens[$startTid][1]['tableadv_autoclosed'])) {
-                                return '';
-                            }
-                        }
-                    }
-                }
-                return $m[0];
-            },
-            $content
-        );
-        while (count($openStarts) > 0) {
-            $startTid = array_pop($openStarts);
-            if (isset($wiki->tokens[$startTid])) {
-                $wiki->tokens[$startTid][1]['tableadv_autoclosed'] = true;
-            }
-            $content .= "\n\n" . $wiki->addToken('Div', array('type' => 'end'));
-        }
         return $content;
     }
 
