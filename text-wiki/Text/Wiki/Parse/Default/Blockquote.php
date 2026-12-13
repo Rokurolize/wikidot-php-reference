@@ -236,7 +236,23 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 // and the indent level are the same.
                 array_pop($stack);
                 
-                $return .= "\n\n";
+                // REFCORR297 (#859): if the closing level's last line is a pipe-table
+                // line ending in a scored [[a_]] end token, omit the intervening newline
+                // before <Blockquote:end> so Table swallows it (matching [[span_]] & live).
+                $delimQEnd = preg_quote($this->wiki->delim, '/');
+                $swallowStepEnd = false;
+                if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*)*' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n*)\z/i', $return, $em)) {
+                    $etok = isset($this->wiki->tokens[(int)$em[1]]) ? $this->wiki->tokens[(int)$em[1]] : null;
+                    if ($etok !== null && $etok[0] === 'Anchor' && isset($etok[1]['type']) && $etok[1]['type'] === 'end' && !empty($etok[1]['scored'])) {
+                        if ($em[2] !== '') {
+                            $return = substr($return, 0, -strlen($em[2]));
+                        }
+                        $swallowStepEnd = true;
+                    }
+                }
+                if (!$swallowStepEnd) {
+                    $return .= "\n\n";
+                }
                 
                 $return .= $this->wiki->addToken(
                     $this->rule, 
@@ -291,13 +307,40 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 }
             }
 
+            // REFCORR297 (#859): if the preceding pipe-table line ended in a scored
+            // [[a_]] with bq_scored_join, strip the intervening newline now (before
+            // Table runs) so the continuation text joins onto the pipe-table line
+            // just as scored [[span_]] does after Blockquote.
+            if ($text !== '' && preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*)*' . $delimQ . '(\d+)' . $delimQ . '(\n+)\z/i', $return, $jm)) {
+                $jtok = isset($this->wiki->tokens[(int)$jm[1]]) ? $this->wiki->tokens[(int)$jm[1]] : null;
+                if ($jtok !== null && $jtok[0] === 'Anchor' && isset($jtok[1]['type']) && $jtok[1]['type'] === 'end' && !empty($jtok[1]['bq_scored_join'])) {
+                    $return = substr($return, 0, -strlen($jm[2]));
+                }
+            }
+
             // add the line text.
             $return .= $text;
         }
         
         // the last line may have been indented.  go through the stack
         // and create end-tokens until the stack is empty.
-        $return .= "\n";
+        // REFCORR297 (#859): when the blockquote ends on a pipe-table line whose
+        // scored [[a_]] joined onto it, omit the trailing newline before the closing
+        // Blockquote end token(s) so Table swallows them (matching [[span_]] & live).
+        $delimQEnd = preg_quote($this->wiki->delim, '/');
+        $swallowFinalEnd = false;
+        if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*)*' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n*)\z/i', $return, $em)) {
+            $etok = isset($this->wiki->tokens[(int)$em[1]]) ? $this->wiki->tokens[(int)$em[1]] : null;
+            if ($etok !== null && $etok[0] === 'Anchor' && isset($etok[1]['type']) && $etok[1]['type'] === 'end' && !empty($etok[1]['scored'])) {
+                if ($em[2] !== '') {
+                    $return = substr($return, 0, -strlen($em[2]));
+                }
+                $swallowFinalEnd = true;
+            }
+        }
+        if (!$swallowFinalEnd) {
+            $return .= "\n";
+        }
         
         while (count($stack) > 0) {
             array_pop($stack);

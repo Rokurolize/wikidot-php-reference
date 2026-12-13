@@ -955,6 +955,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 if (!$nextIsBlock && $inBqLine && preg_match('/^\n{1,2}[ \t]*\|\|/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
+                // REFCORR297 (#859): when a scored [[a_]] sits on a `> ` blockquote line
+                // following a `> ||` pipe-table line and is followed by a blank line (`\n\n`)
+                // exiting the blockquote, do not consume `\n\n` and pull the post-blockquote
+                // paragraph inside the blockquote (matching live Wikidot, where Blockquote
+                // closes before `\n\n` and Table swallows only the closing `</blockquote>`).
+                if (!$nextIsBlock && $inBqLine
+                    && preg_match('/^\n\n/', $afterScored) === 1
+                    && preg_match('/(?:^|\n)>+ \|\|[^\n]*(?:\n>+ ?)*\n>+ \z/', $out) === 1) {
+                    $nextIsBlock = true;
+                }
                 // REFCORR184 (#413): outside `> ` blockquote lines (where Blockquote
                 // requires a trailing newline to match), also consume trailing \n{1,2}
                 // at EOF so a final `* item` / `# item` line inside scored `[[a_ ...]]`
