@@ -1,0 +1,14 @@
+{
+  "rc299-01": "<blockquote><a href=\"https://example.com\">lk</a>&gt; deep</blockquote>",
+  "rc299-02": "<blockquote>\n<p>&gt; || a || b ||<br />\n&gt; <a href=\"https://example.com\">lk</a>&gt; &gt; deep</p>\n</blockquote>",
+  "rc299-03": "<blockquote>\n<blockquote><a href=\"https://example.com\">lk</a>&gt; literal</blockquote>\n</blockquote>",
+  "rc299-04": "<blockquote><a href=\"https://example.com\">lk</a>&#187; literal2</blockquote>",
+  "rc299-05": "<blockquote><a href=\"https://example.com\">lk</a>\n<blockquote>\n<p>deeper</p>\n</blockquote>\n</blockquote>",
+  "rc299-06": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</blockquote>",
+  "rc299-07": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</blockquote>",
+  "rc299-08": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</blockquote>",
+  "rc299-09": "<blockquote>\n<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</blockquote>\n</blockquote>",
+  "rc299-10": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc299-11": "<blockquote>\n<p>plain<a href=\"https://example.com\">lk</a>after_plain</p>\n</blockquote>",
+  "rc299-12": "<blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">lk</a><br />\nafter_unscored</p>\n</blockquote>"
+}
