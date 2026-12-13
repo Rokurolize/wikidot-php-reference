@@ -1,0 +1,157 @@
+{
+  "suite": "refcorr335",
+  "issues": [
+    979,
+    980,
+    981
+  ],
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "authenticated AMC list/ListPagesModule separate=yes %%content%%",
+  "captured_at": "2026-12-13T13:18:40Z",
+  "cases": [
+    {
+      "id": "refcorr335-01",
+      "slug": "refcorr335-01",
+      "issue": "",
+      "source": "[[ul_]][[li]]lead\n\n[[code]]\nprint(\"hi\")\n[[/code]]\n\ntail[[footnote]]fn in li[[/footnote]][[/li]][[li]]second[[/li]][[/ul]]\n\n[[footnoteblock]]",
+      "source_sha256": "b972a41e2982aec9185f6b96bec167729e9f96bb17c39fb7950792dc4744532f",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>lead\n<div class=\"code\">\n<pre><code>print(&quot;hi&quot;)</code></pre></div>\ntail<sup class=\"footnoteref\"><a id=\"footnoteref-248942-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-248942-1')\">1</a></sup></li>\n<li>second</li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-248942-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-248942-1')\">1</a>. fn in li</div>\n</div>"
+    },
+    {
+      "id": "refcorr335-02",
+      "slug": "refcorr335-02",
+      "issue": "",
+      "source": "[[ul_]][[li]]//ital// ##green|emerald##\n\n{{mono}}[[/li]][[li]][[footnote]]fn[[/footnote]][[/li]][[/ul]]",
+      "source_sha256": "2dfc55fa5aa462b3f2f9d4c5471cc7bdd0fdb6eb4645a1125116329e5f461e4c",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li><em>ital</em> <span style=\"color: green\">emerald</span><tt>mono</tt></li>\n<li><sup class=\"footnoteref\"><a id=\"footnoteref-806352-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-806352-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-806352-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-806352-1')\">1</a>. fn</div>\n</div>"
+    },
+    {
+      "id": "refcorr335-03",
+      "slug": "refcorr335-03",
+      "issue": "",
+      "source": "[[ol_]][[li]]p1\n\np2[[/li]][[li]][[footnote]]f1[[/footnote]][[/li]][[/ol]]\n\n[[footnoteblock]]",
+      "source_sha256": "e2a7e9f828bfeb9d6ccaf1ae0c60b14e2d65e586fe059b7e4067f930b0ea7ef9",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>p1p2</li>\n<li><sup class=\"footnoteref\"><a id=\"footnoteref-627978-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-627978-1')\">1</a></sup></li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-627978-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-627978-1')\">1</a>. f1</div>\n</div>"
+    },
+    {
+      "id": "refcorr335-04",
+      "slug": "refcorr335-04",
+      "issue": "",
+      "source": "[[ul_]][[li]]p1\n\np2[[/li]][[li]][[footnote]]f1[[/footnote]][[/li]][[/ul]]\n\n[[footnoteblock]]\n\npara",
+      "source_sha256": "f47c2c4b5e020909c7c58119f04cab4dfe63bd7d34073eb387c54c9585e017f5",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>p1p2</li>\n<li><sup class=\"footnoteref\"><a id=\"footnoteref-324134-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-324134-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-324134-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-324134-1')\">1</a>. f1</div>\n</div>\n<p>para</p>"
+    },
+    {
+      "id": "refcorr335-05",
+      "slug": "refcorr335-05",
+      "issue": "",
+      "source": "[[ol_]][[li]]lead\n\n|| a || b ||\n\ntail[[footnote]]f1[[/footnote]][[/li]][[li]]i2[[/li]][[/ol]]\n\n[[footnoteblock]]",
+      "source_sha256": "1e12c9eecce402cb604e95b5e9ebfb1f247434d0f9332f57bbd80bd83cb32e64",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>lead\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\ntail<sup class=\"footnoteref\"><a id=\"footnoteref-454336-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-454336-1')\">1</a></sup></li>\n<li>i2</li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-454336-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-454336-1')\">1</a>. f1</div>\n</div>"
+    },
+    {
+      "id": "refcorr335-06",
+      "slug": "refcorr335-06",
+      "issue": "",
+      "source": "[[ol]][[li]]{{mono}} **bold** _\n[[image https://example.com/x.png width=\"40px\"]][[/li]][[li]][[size 115%]]big[[/size]] ,,sub,,[[/li]][[/ol]]\n\n[[[start|Home]]] @@raw@@ _\n[[size 115%]]big[[/size]] ##green|emerald##\n\n[[=image https://example.com/i.png alt=\"i\"]]\n\n[[code]]\nalpha = 1\nbeta = \"**2**\"\n[[/code]]",
+      "source_sha256": "2d7f4017897e1c2e435c2965d5dcf6f27fdfd99ab1dfbe8eefb633955b91e742",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li><tt>mono</tt> <strong>bold</strong><br />\n<img src=\"https://example.com/x.png\" width=\"40px\" alt=\"x.png\" class=\"image\" /></li>\n<li><span style=\"font-size:115%;\">big</span> <sub>sub</sub></li>\n</ol>\n<br />\n<a class=\"newpage\" href=\"/start\">Home</a> <span style=\"white-space: pre-wrap;\">raw</span><br />\n<span style=\"font-size:115%;\">big</span> <span style=\"color: green\">emerald</span>\n<div class=\"image-container aligncenter\"><img src=\"https://example.com/i.png\" alt=\"i\" class=\"image\" /></div>\n<div class=\"code\">\n<pre><code>alpha = 1\nbeta = &quot;**2**&quot;</code></pre></div>"
+    },
+    {
+      "id": "refcorr335-07",
+      "slug": "refcorr335-07",
+      "issue": "",
+      "source": "[[ol]][[li]]a[[/li]][[/ol]]\n\n[[[start|Home]]] tail",
+      "source_sha256": "153f20945df0ae8e10afaf2ddef2a58f0e2bfaebed7fdb6a66d91828f05dc1f3",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a</li>\n</ol>\n<br />\n<a class=\"newpage\" href=\"/start\">Home</a> tail"
+    },
+    {
+      "id": "refcorr335-08",
+      "slug": "refcorr335-08",
+      "issue": "",
+      "source": "[[ul]][[li]]a[[/li]][[/ul]]\n\n[https://example.com ext] tail",
+      "source_sha256": "44b9ec0e86ce9a3974e1d92e8bab960a7af36a661d25939b497a6cb317462dcb",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<br />\n<a href=\"https://example.com\">ext</a> tail"
+    },
+    {
+      "id": "refcorr335-09",
+      "slug": "refcorr335-09",
+      "issue": "",
+      "source": "[[ol]][[li]]a[[/li]][[/ol]]\n\n[[f>image https://example.com/i.png alt=\"i\"]]",
+      "source_sha256": "2dd4c9e0368be0677ad477f7e767cf1d81cf5d43b4a4fbc4326d97fbf43b84bb",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a</li>\n</ol>\n<div class=\"image-container floatright\"><img src=\"https://example.com/i.png\" alt=\"i\" class=\"image\" /></div>"
+    },
+    {
+      "id": "refcorr335-10",
+      "slug": "refcorr335-10",
+      "issue": "",
+      "source": "[[ul]][[li]]a[[/li]][[/ul]]\n\n[[=image https://example.com/i.png alt=\"i\"]]",
+      "source_sha256": "7718d71d42ea3219bae0013625ea8f7c7724f00e51fdcaa5501fa200cc416423",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<div class=\"image-container aligncenter\"><img src=\"https://example.com/i.png\" alt=\"i\" class=\"image\" /></div>"
+    },
+    {
+      "id": "refcorr335-11",
+      "slug": "refcorr335-11",
+      "issue": "",
+      "source": "[[ol]][[li]]a[[/li]][[/ol]]\n\n[[image https://example.com/i.png alt=\"i\"]]",
+      "source_sha256": "640e80d11602717a112e1d06d3544e21f46c9822a88ce08973bd0811c16eaa64",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a</li>\n</ol>\n<br />\n<img src=\"https://example.com/i.png\" alt=\"i\" class=\"image\" />"
+    },
+    {
+      "id": "refcorr335-12",
+      "slug": "refcorr335-12",
+      "issue": "",
+      "source": "||~ H1 ||~ H2 ||\n||< ^^sup^^ ||> ,,sub,, ||\n|||| {{mono}} ||\n\n[[ul_]][[li]][[size 115%]]big[[/size]] [https://example.com ext]\n\n^^sup^^[[/li]][[li]][[footnote]]fn[[/footnote]][[/li]][[/ul]]\n[[ul_]][[li]]@@raw@@\n\n|| a || b ||\n\n[[size 115%]]big[[/size]][[/li]][[/ul]]\n\n[[ol]][[li]][[size 115%]]big[[/size]] ##green|emerald## _\n^^sup^^[[/li]][[li]]__under__ --strike--[[/li]][[/ol]]\n\n[[f>image https://example.com/i.png alt=\"i\"]]",
+      "source_sha256": "52d25b871926992d5d68d32575972fe383970d441bdb2dfd06a792fb73c01fad",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<th>H1</th>\n<th>H2</th>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><sup>sup</sup></td>\n<td style=\"text-align: right;\"><sub>sub</sub></td>\n</tr>\n<tr>\n<td colspan=\"2\"><tt>mono</tt></td>\n</tr>\n</table>\n<p><sup>sup</sup></p>\n<ul>\n<li><sup class=\"footnoteref\"><a id=\"footnoteref-830862-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-830862-1')\">1</a></sup></li>\n</ul>\n<ul>\n<li><span style=\"white-space: pre-wrap;\">raw</span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p><span style=\"font-size:115%;\">big</span></p>\n</li>\n</ul>\n<ol>\n<li><span style=\"font-size:115%;\">big</span> <span style=\"color: green\">emerald</span><br />\n<sup>sup</sup></li>\n<li><span style=\"text-decoration: underline;\">under</span> <span style=\"text-decoration: line-through;\">strike</span></li>\n</ol>\n<div class=\"image-container floatright\"><img src=\"https://example.com/i.png\" alt=\"i\" class=\"image\" /></div>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-830862-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-830862-1')\">1</a>. fn</div>\n</div>"
+    },
+    {
+      "id": "refcorr335-13",
+      "slug": "refcorr335-13",
+      "issue": "",
+      "source": "|| a || b ||\n\n[[ul_]][[li]]x\n\ny[[/li]][[li]]z[[/li]][[/ul]]\n[[ul_]][[li]]p\n\n|| c || d ||\n\nq[[/li]][[/ul]]",
+      "source_sha256": "0adb1e62c752fbfd735ef4b4c852bb9a6a18126621cfb48950b1959f0fa9e464",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>y</p>\n<ul>\n<li>z</li>\n</ul>\n<ul>\n<li>p\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>\nq</li>\n</ul>"
+    },
+    {
+      "id": "refcorr335-14",
+      "slug": "refcorr335-14",
+      "issue": "",
+      "source": "|| a || b ||\n\n[[ul_]][[li]]x\n\ny[[/li]][[li]]z[[/li]][[/ul]]",
+      "source_sha256": "0a3b3492164fca7d5a86fa35ecab86cad709279aaf7d8bae2379a8436ab048f8",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\ny\n<ul>\n<li>z</li>\n</ul>"
+    },
+    {
+      "id": "refcorr335-15",
+      "slug": "refcorr335-15",
+      "issue": "",
+      "source": "|| a || b ||\n\n[[ul_]][[li]]p\n\n|| c || d ||\n\nq[[/li]][[/ul]]",
+      "source_sha256": "d78830be10c39fb40bb8c714c6c1055921d6c1d6f6ecd584804e3e741a45a669",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>\nq"
+    },
+    {
+      "id": "refcorr335-16",
+      "slug": "refcorr335-16",
+      "issue": "",
+      "source": "|| a || b ||\n[[ul_]][[li]]p\n\n|| c || d ||\n\nq[[/li]][[/ul]]",
+      "source_sha256": "c1aa5f6fd1a9809f88b3b44443942138f6ba929703d5e25de608848ad95ae986",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<table class=\"wiki-content-table\">\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>\nq"
+    }
+  ]
+}
