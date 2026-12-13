@@ -70,24 +70,82 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
         }
         $delimQ = preg_quote($delim, '/');
         $self = $this;
+        $src = $this->wiki->source;
         $this->wiki->source = preg_replace_callback(
-            '/^([ \t]*[*#]+ [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')/m',
-            function ($m) use ($self) {
-                $aTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
-                $bTok = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
-                if ($aTok !== null && $bTok !== null
-                    && $aTok[0] === 'Anchor'
-                    && isset($aTok[1]['type']) && $aTok[1]['type'] === 'end'
-                    && !empty($aTok[1]['scored'])
-                    && empty($aTok[1]['scored_bq_wrap'])
-                    && $bTok[0] === 'Blockquote'
-                    && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start') {
-                    return $m[1] . $m[3];
+            '/^([^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')/m',
+            function ($m) use ($self, $src) {
+                $offset = $m[0][1];
+                $line = $m[1][0];
+                $aId = (int)$m[2][0];
+                $bTokStr = $m[3][0];
+                $bId = (int)$m[4][0];
+                $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
+                $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
+                if ($aTok === null || $bTok === null
+                    || $aTok[0] !== 'Anchor'
+                    || !isset($aTok[1]['type']) || $aTok[1]['type'] !== 'end'
+                    || empty($aTok[1]['scored'])
+                    || !empty($aTok[1]['scored_bq_wrap'])
+                    || $bTok[0] !== 'Blockquote'
+                    || !isset($bTok[1]['type']) || $bTok[1]['type'] !== 'start') {
+                    return $m[0][0];
                 }
-                return $m[0];
+                // REFCORR195 (#445) + REFCORR283 (#802): collapse newlines before
+                // Blockquote start when the scored [[a_]] line is a native List
+                // (* / #) or Deflist (: ) item, or will be joined onto one by an
+                // intervening scored [[span_]] (which runs after Blockquote).
+                if ($self->lineBelongsToListOrDeflist($src, $offset, $line)) {
+                    return $line . $bTokStr;
+                }
+                return $m[0][0];
             },
-            $this->wiki->source
+            $src,
+            -1,
+            $count,
+            PREG_OFFSET_CAPTURE
         );
+    }
+
+
+    /**
+    *
+    * Checks whether the line starting at $offset is a native List (* / #) or
+    * Deflist (: ) line, or will be joined onto one by intervening scored
+    * [[span_...]]...[[/span]] tags (REFCORR283 / #802).
+    *
+    */
+    function lineBelongsToListOrDeflist($src, $offset, $line)
+    {
+        if (preg_match('/^[ \t]*(?:[*#]+ |: )/', $line) === 1) {
+            return true;
+        }
+        $prefix = substr($src, 0, $offset);
+        $combined = $prefix . $line;
+        if (stripos($combined, '[[span_') === false) {
+            return false;
+        }
+        // Strip scored [[span_...]]...[[/span]] blocks along with their
+        // immediately adjacent single/double newlines (mirroring Span::parse())
+        // in the prefix+line slice to see whether this line joins onto a List
+        // or Deflist item.
+        $joined = preg_replace(
+            '/\n{1,2}\[\[span_(?:\s.[^\]]*)?\]\].*?\[\[\/span\]\]\n{1,2}/si',
+            '',
+            $combined
+        );
+        $joined = preg_replace(
+            '/\[\[span_(?:\s.[^\]]*)?\]\].*?\[\[\/span\]\]\n{1,2}/si',
+            '',
+            $joined
+        );
+        $joined = preg_replace(
+            '/\n{1,2}\[\[span_(?:\s.[^\]]*)?\]\].*?\[\[\/span\]\]/si',
+            '',
+            $joined
+        );
+        $lastNl = strrpos($joined, "\n");
+        $effectiveLine = ($lastNl === false) ? $joined : substr($joined, $lastNl + 1);
+        return preg_match('/^[ \t]*(?:[*#]+ |: )/', $effectiveLine) === 1;
     }
 
     /**
