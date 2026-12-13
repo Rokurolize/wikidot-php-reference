@@ -1,0 +1,28 @@
+{
+  "provenance": {
+    "round": "REFCORR338",
+    "date": "2026-12-14",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "capture_method": "direct page HTML + authenticated AMC list/ListPagesModule separate=yes %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "notes": "Live-verified design-intent fixes for Math.php (oc-probe2b-20261214-01: Module/Modulepre/Module654/Form tokens inside [[math]] suppress equation body) and Heading.php (oc-probe2b-20261214-06: trailing space before empty inline directive pairs preserved via Stage-2 empty-element pruning)."
+  },
+  "cases": {
+    "refcorr338-01": {
+      "slug": "oc-probe2b-20261214-01",
+      "url": "https://sandbox-for-codex.wikidot.com/oc-probe2b-20261214-01",
+      "source": "[[math]]\n[[module Rate ``raw``]]\n[[/math]]",
+      "source_sha256": "379873fa7ba6e083acd1493c737398311b1e31ffa98f77cffa5e4254116c66cc",
+      "live_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-58096-1\"></div>",
+      "saved_source_matches": true
+    },
+    "refcorr338-02": {
+      "slug": "oc-probe2b-20261214-06",
+      "url": "https://sandbox-for-codex.wikidot.com/oc-probe2b-20261214-06",
+      "source": "+ Head [[span]][[/span]]",
+      "source_sha256": "46b4b6a2e234c076ea1d14ba4d8c418655c61b27a38e470677733325dd6809b2",
+      "live_html": "<h1><span>Head </span></h1>",
+      "saved_source_matches": true
+    }
+  }
+}
