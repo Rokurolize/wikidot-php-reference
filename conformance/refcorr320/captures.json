@@ -1,0 +1,192 @@
+{
+  "provenance": {
+    "round": "REFCORR320",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T10:04:28.595181+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#935",
+      "#936"
+    ]
+  },
+  "cases": {
+    "rc320-01": {
+      "slug": "rc320-01",
+      "issue": "#935",
+      "desc": "bq 2x a scored head then head horiz end",
+      "source": "> q1\n> [[a_ href=\"https://example.com/1\"]]\n> ++ H1\n> [[/a]]\n> [[a_ href=\"https://example.com/2\"]]\n> ++ H2\n> ----\n> [[/a]]\n\nend",
+      "source_sha256": "80bbfe8ede1e32120a6297b4b2b1f5a54150c8193ef9f744b574ac0a8eb2bb41",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n<hr /></blockquote>\n<p>end</p>",
+      "live_html_sha256": "36bff1ee97505bf8c064aa0c01f68ecbfd48873718f6078c5d21321c3be31b0b"
+    },
+    "rc320-02": {
+      "slug": "rc320-02",
+      "issue": "#935",
+      "desc": "bq single a scored head horiz end",
+      "source": "> q1\n> [[a_ href=\"https://example.com/1\"]]\n> ++ H2\n> ----\n> [[/a]]\n\nend",
+      "source_sha256": "6c2d700bca29fec116a8ea3a26c0278f018e510d70f7abde32e3aea6527428e5",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<hr /></blockquote>\n<p>end</p>",
+      "live_html_sha256": "b9b03da5a976dd83b29576b7a25338d1da7ef65cae31a4505247c9870ac5feaf"
+    },
+    "rc320-03": {
+      "slug": "rc320-03",
+      "issue": "#935",
+      "desc": "bq single a scored head clearfloat end",
+      "source": "> q1\n> [[a_ href=\"https://example.com/1\"]]\n> ++ H2\n> ~~~~\n> [[/a]]\n\nend",
+      "source_sha256": "fe75a88e663942cbf712627dfc8ed9e7c3f699ef963dca1214b4442f38c3a032",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"https://example.com/1\"></a></div>\n</blockquote>\n<p>end</p>",
+      "live_html_sha256": "6b771ee6943bb0c763cdd88d0b9d0cb91dcaf1f2427c3eb98c069fc0121a7051"
+    },
+    "rc320-04": {
+      "slug": "rc320-04",
+      "issue": "#935",
+      "desc": "bq single a scored head horiz then q2 end",
+      "source": "> q1\n> [[a_ href=\"https://example.com/1\"]]\n> ++ H2\n> ----\n> [[/a]]\n> q2\n\nend",
+      "source_sha256": "a1a5f3f0cc80a409f540edcd273b98c2b7d9b5818382a9045179c403aa8bd51a",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<hr />\nq2</blockquote>\n<p>end</p>",
+      "live_html_sha256": "bc96b1e7b421ee72c0ece876bd1c0303904f7c39c3a06a43900e53a42d496d32"
+    },
+    "rc320-05": {
+      "slug": "rc320-05",
+      "issue": "#935",
+      "desc": "bq single a scored head horiz eof",
+      "source": "> q1\n> [[a_ href=\"https://example.com/1\"]]\n> ++ H2\n> ----\n> [[/a]]",
+      "source_sha256": "3108e3fffbdb40f7625b4d0cdca9cddd4323dde7656d12155c70b09d05e684a6",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<hr /></blockquote>",
+      "live_html_sha256": "8eac8b01917e1730b5773bb614933c2d43dae489540ccb028f563135b3d026ee"
+    },
+    "rc320-06": {
+      "slug": "rc320-06",
+      "issue": "#935",
+      "desc": "bq single a scored head only end",
+      "source": "> q1\n> [[a_ href=\"https://example.com/1\"]]\n> ++ H1\n> [[/a]]\n\nend",
+      "source_sha256": "f9e5361da919f7531bddff4969ad3f350cc47f82202c3e08265a51617d52fe80",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n</blockquote>\n<p>end</p>",
+      "live_html_sha256": "812ce1743d8196ec1f4dd7b4ec853fdf97d21e5749a34152dd8450de1ae15e29"
+    },
+    "rc320-07": {
+      "slug": "rc320-07",
+      "issue": "#936",
+      "desc": "deflist 2x a scored horiz clearfloat end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n~~~~\n[[/a]]\n\nend",
+      "source_sha256": "7d3a5687acc04eac3f57a2565a43bd2334e1583a1917dd99b03d53d2703463cf",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+      "live_html_sha256": "565e813fa3215fd56929452094ba136c180f78f1fe85b851548962cb727bd972"
+    },
+    "rc320-08": {
+      "slug": "rc320-08",
+      "issue": "#936",
+      "desc": "deflist 3x a scored horiz cf cfl end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n~~~~\n[[/a]]\n[[a_ href=\"https://example.com/3\"]]\n~~~~<\n[[/a]]\n\nend",
+      "source_sha256": "b35dfa0f623ebf43634041a25b3ba9575bdab169300aef2df9f6ac8a5957f84a",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/3\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+      "live_html_sha256": "1532a4388434e90787aff5ab1d552ac9775a514519fdf90f21fc8c556c914658"
+    },
+    "rc320-09": {
+      "slug": "rc320-09",
+      "issue": "#936",
+      "desc": "deflist 2x a scored horiz clearfloat eof",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n~~~~\n[[/a]]",
+      "source_sha256": "420a298b6c615c4a1fc4d79d375b7dd416aa6de1450024b9a20b071648de4c12",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": ": t1 : d1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+      "live_html_sha256": "18708a82b35e04cde74676e05b8d543774cc64bb1e4005258b91e2d61c197c7c"
+    },
+    "rc320-10": {
+      "slug": "rc320-10",
+      "issue": "#936",
+      "desc": "deflist interleaved a scored horiz then head end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n++ H2\n[[/a]]\n\nend",
+      "source_sha256": "b97faaeb568fd89ceac8b98ed5a1b36a8065fb942b1daf66ee8feb206c0e9a8e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com/1\"></a>\n<hr />\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</dd>\n</dl>",
+      "live_html_sha256": "f9b8b574e2ac25205f45869cee4b33429ef5f37774c5047a77369dc58c1150aa"
+    },
+    "rc320-11": {
+      "slug": "rc320-11",
+      "issue": "#936",
+      "desc": "list ul 2x a scored horiz clearfloat end",
+      "source": "* li1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n~~~~\n[[/a]]\n\nend",
+      "source_sha256": "288ba54d3998a7fe1acc42769d2c0dff5eedbf6b399e740cd27503e773d883c3",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<ul>\n<li>li1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nend</li>\n</ul>",
+      "live_html_sha256": "90921e669c1f1a4c4c36222dfa03d227b2f7749e826b96a43f8c25ddf932216b"
+    },
+    "rc320-12": {
+      "slug": "rc320-12",
+      "issue": "#936",
+      "desc": "list ol 3x a scored horiz cfl cfr end",
+      "source": "# li1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n~~~~<\n[[/a]]\n[[a_ href=\"https://example.com/3\"]]\n~~~~>\n[[/a]]\n\nend",
+      "source_sha256": "27b363c9bf22f4389243d5794d5d12731812e69841ad1aab983d94722f6544eb",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<ol>\n<li>li1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/3\"></a>\n<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\nend</li>\n</ol>",
+      "live_html_sha256": "6ce62283b0223d27805cb24e7e96d2cde1b8f3c9a7ee31429026eb8a07f1d5cc"
+    },
+    "rc320-13": {
+      "slug": "rc320-13",
+      "issue": "#936",
+      "desc": "list ul interleaved a scored head then horiz end",
+      "source": "* li1\n[[a_ href=\"https://example.com/1\"]]\n++ H1\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n----\n[[/a]]\n\nend",
+      "source_sha256": "60eac7e9c08133d1587e5bba1bcf3704302acd1e6939bb7608e6b06d83831389",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<a href=\"https://example.com/2\"></a>\n<hr />\nend</li>\n</ul>",
+      "live_html_sha256": "e63e64fc00ba27b2794106459b4af9662d4bff7fbdac37e364ccf881b7127257"
+    },
+    "rc320-14": {
+      "slug": "rc320-14",
+      "issue": "#936",
+      "desc": "list ul interleaved a scored horiz then head end",
+      "source": "* li1\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n++ H2\n[[/a]]\n\nend",
+      "source_sha256": "5b117e7b48a63c70b905d2eaf0b3f679c8b8bb69ed64aca062c6e0ae7a7d1415",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<ul>\n<li>li1<a href=\"https://example.com/1\"></a>\n<hr />\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</li>\n</ul>",
+      "live_html_sha256": "717cf12a390f230cbb629931a7c560f778ffe513e8f3999b4c29c8a0587987f3"
+    },
+    "rc320-15": {
+      "slug": "rc320-15",
+      "issue": "#936",
+      "desc": "table 2x a scored horiz clearfloat end",
+      "source": "|| a || b ||\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n~~~~\n[[/a]]\n\nend",
+      "source_sha256": "ee0e32c91d7bcdc1ed27ec5056025f5ae51efc8e3eb520c5e2be237e99ade5b1",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "live_html_sha256": "3bb9088e33d74a456522bd744eb44c912e26a3362dc2f475e55ebbe195db5424"
+    },
+    "rc320-16": {
+      "slug": "rc320-16",
+      "issue": "#936",
+      "desc": "table interleaved a scored horiz then head next row",
+      "source": "|| a || b ||\n[[a_ href=\"https://example.com/1\"]]\n----\n[[/a]]\n[[a_ href=\"https://example.com/2\"]]\n++ H2\n[[/a]]\n|| c || d ||",
+      "source_sha256": "dcaaed6b5d29cfc4b05cda019d5638fae8c43b6f45eff5c4205f53395d7a6dd6",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:04:28.595181+00:00",
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n<td><a href=\"https://example.com/1\"></a>\n<hr />\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n</td>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>",
+      "live_html_sha256": "31f2cf2a34d7ec94b20c880f3fc5cc2e0aaf21e3d36e8e0041c7c2f557a54f33"
+    }
+  }
+}
