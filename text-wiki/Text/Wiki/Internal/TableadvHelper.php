@@ -502,7 +502,7 @@ class Text_Wiki_Internal_TableadvHelper
     }
 
     const PLAIN_OPENER_SEAM_RE = '/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i';
-    const ATTR_OPENER_SEAM_RE = '/^(?:\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]|[ \t]*\n[ \t]*\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\])/i';
+    const ATTR_OPENER_SEAM_RE = '/^(?:[ \t]*\n[ \t]*)?\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i';
 
     /**
      * REFCORR85/97/118/202/340 shared consecutive-opener seam (single source

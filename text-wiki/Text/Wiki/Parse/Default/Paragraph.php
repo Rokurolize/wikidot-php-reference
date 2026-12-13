@@ -80,11 +80,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             'math', 'module', 'module654', 
             'footnoteblock', 'footnoteitem', 
             'bibliography', 'bibitem', 'gallery', 
-            'image')//,
- //'embed'
-        
-
-        , 'clear' => array('div'));
+            'image'));
 
     protected $scopedScoredAnchors = array();
     protected $tableadvCellScoredAnchors = array();

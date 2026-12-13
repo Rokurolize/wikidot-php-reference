@@ -102,7 +102,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         'tag' => $tag, 'emit_type' => $emitType, 'is_upper' => $isUpper,
                         'raw' => $m[0][0], 'src' => $mStart,
                         'scored' => $scored, 'attrs' => $isUpper ? array() : $this->buildListAttrs($attrStr), // REFCORR234 (#607): live drops attrs on non-lowercase [[Ul]]/[[UL]]/[[Ol]]/[[OL]]
-                        'start_tok' => null, 'start_out' => strlen($out),
+                        'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false, 'li_depth' => 0,
                         'li_body_start' => 0, 'li_has_nested_li' => false, 'li_leading_nl' => false,
                         'had_nl_after_open' => ($pos < $srcLen && $source[$pos] === "\n"),
@@ -729,9 +729,6 @@ class Text_Wiki_Internal_ExplicitListParser
                         && isset($this->wiki->tokens[(int)$sbEndM[1]])
                         && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_STANDALONE_BLOCK_RULES, true));
                     $hadBlankAfterLiClose = ($pos < $srcLen && preg_match('/^\n[ \t]*\n/', substr($source, $pos)) === 1);
-                    if ($hadBlankAfterLiClose) {
-                        $stack[$liFrameIdx]['had_blank_after_li_close'] = true;
-                    }
                     $liHasLooseTailBlankPre = !empty($stack[$liFrameIdx]['scored']) && !empty($stack[$liFrameIdx]['in_container'])
                         && $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
                     $liScoredInContainer = (!empty($stack[$liFrameIdx]['in_container'])
@@ -757,9 +754,6 @@ class Text_Wiki_Internal_ExplicitListParser
                         $wrapLast = false;
                     }
                     $unscoredSpanLooseTail = (!$liScored && $liOpenSpan && !$liOpenSize && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
-                    if ($unscoredSpanLooseTail && !$liOpenScoredSpan) {
-                        $stack[$liFrameIdx]['unscored_span_loose_tail'] = true;
-                    }
                     $scoredSpanLooseTail = (($liScored || $unscoredSpanLooseTail) && $liOpenScoredSpan && !$liOpenSize && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
                     $preserveLastBlank = ((!$wrapLast && !$liScored && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank)
                         || $scoredSpanLooseTail
@@ -812,9 +806,6 @@ class Text_Wiki_Internal_ExplicitListParser
                     $crossedTableHasPostTail = (!empty($stack[$liFrameIdx]['in_table_cell'])
                         && preg_match('/\[\[\/table\]\][ \t]*\n[ \t]*\n\S/i', $chunk) === 1
                         && preg_match('/^\[\[\/(?:ul|ol)\]\][ \t]*\n[ \t]*\n\S/i', substr($source, $pos)) === 1);
-                    if ($crossedTableHasPostTail) {
-                        $stack[$liFrameIdx]['crossed_table_post_tail'] = true;
-                    }
                     $nextIsRealFollowLi = ($nextIsFollowLi && !$hasLooseTailBlank
                         && preg_match('/^[ \t]*\n?\[\[li(?![_a-z0-9])/i', substr($source, $pos)) === 1);
                     $scoredNonFinalWrap = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['is_upper'])
