@@ -1184,13 +1184,12 @@ class Text_Wiki_Internal_ExplicitListParser
         $chunk = preg_replace('/(?:\n[ \t]*){2,}$/', '', $chunk);
         if ($stripTrailingPipeNl && preg_match('/\n\|\|[^\n]*\|\|[ \t]*\n$/', $chunk) === 1) { $chunk = substr($chunk, 0, -1); }
         if (preg_match('/\n[ \t]*\n/', $chunk) !== 1) { return $chunk; }
-        $split = $this->splitExplicitItemSegmentsWithSeparators($chunk);
-        $segments = $split[0]; $separators = $split[1];
+        $segments = $this->splitExplicitItemSegments($chunk);
         if (count($segments) <= 1) { return $chunk; }
         $rebuilt = array_shift($segments);
-        $nonEmpty = array(); $nonEmptySeps = array();
-        foreach ($segments as $segIdx => $seg) {
-            if (trim($seg) !== '') { $nonEmpty[] = $seg; $nonEmptySeps[] = isset($separators[$segIdx]) ? $separators[$segIdx] : ''; }
+        $nonEmpty = array();
+        foreach ($segments as $seg) {
+            if (trim($seg) !== '') { $nonEmpty[] = $seg; }
         }
         $lastIdx = count($nonEmpty) - 1;
         $prevWasDeflist = false; $prevWasTable = false;
@@ -1211,22 +1210,13 @@ class Text_Wiki_Internal_ExplicitListParser
                 continue;
             }
             if (strncmp($seg, ': ', 2) === 0 && (strpos($seg, "\n") !== false || $idx < $lastIdx)) {
-                // REFCORR342: a deflist segment right after a Blockquote end with only the
-                // Blockquote rule's own trailing "\n\n" (no blank line in the source)
-                // stays literal: raw Blockquote consumes the quoted line's newline, so
-                // Deflist cannot match without a real blank line. Join with a raw-nl
-                // token (renders "\n" but carries no literal newline for Deflist to
-                // anchor on) instead of padding a synthetic blank line. A separator
-                // with an extra blank line (3+ newlines or spaces) keeps the "\n\n" pad.
-                $sepBefore = isset($nonEmptySeps[$idx]) ? $nonEmptySeps[$idx] : '';
-                $dBq = preg_quote($this->wiki->delim, '/');
-                $prevEndsBlockquote = (preg_match('/' . $dBq . '(\d+)' . $dBq . '$/', $rebuilt, $bqDm) === 1
-                    && $this->isTok($bqDm[1], 'Blockquote', 'end'));
-                if ($prevEndsBlockquote && $sepBefore === "\n\n") {
-                    $rebuilt .= $this->addListTok('explicit_raw_nl') . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
-                } else {
-                    $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
-                }
+                // REFCORR342 (refined, live oc-freeze-adv2-02): inside a closed
+                // [[li]]...[[/li]] item a deflist segment after a Blockquote DOES
+                // form a <dl> (the "\n\n" pad below is live behavior here), so this
+                // join stays unconditional. Only the unwrapped no-[[li]] path,
+                // handled by neutralizeBlockquoteDeflistSeparator() at list close,
+                // keeps the following ": " line literal (live oc-freeze-adv1-03).
+                $rebuilt .= "\n\n" . $seg . (substr($seg, -1) === "\n" ? '' : "\n");
                 $prevWasDeflist = true;
                 continue;
             }
@@ -1318,8 +1308,10 @@ class Text_Wiki_Internal_ExplicitListParser
     // newlines, i.e. no blank line in the source) must not reach Deflist with a
     // literal blank line before ": ". Replace that separator with an explicit_raw_nl
     // token (renders "\n" but is not a literal newline Deflist/Paragraph can anchor
-    // on), mirroring the formatLiChunk deflist join above. Three or more newlines
-    // (a real blank line) are left untouched so a genuine deflist still forms.
+    // on). Three or more newlines (a real blank line) are left untouched so a genuine
+    // deflist still forms. This neutralization applies only on this unwrapped path:
+    // inside a closed [[li]] item formatLiChunk() still forms a <dl> (live
+    // oc-freeze-adv2-02, REFCORR342 refinement).
     protected function neutralizeBlockquoteDeflistSeparator($chunk)
     {
         if ($chunk === '' || strpos($chunk, ': ') === false) { return $chunk; }
