@@ -333,7 +333,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
         
         $align = $matches[2];
         
-        if ($align != null && $align !== '') {
+        if ($align != null) {
             $options['align'] = $align;
         }
         

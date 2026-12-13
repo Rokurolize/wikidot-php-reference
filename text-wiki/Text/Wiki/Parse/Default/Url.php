@@ -257,7 +257,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
             if ($math > 0 && $url[$math - 1] === '|') {
                 $math -= 1;
             }
-            $trailing = substr($url, $math) . $trailing;
+            $trailing = substr($url, $math);
             $url = substr($url, 0, $math);
         }
         // set options
@@ -267,13 +267,14 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
             'text' => $url
         );
 
-        if($matches[2] == '*'){
+        $isStar = isset($matches[2]) && $matches[2] == '*';
+        if($isStar){
         		$options['target']='_blank';
         }
         // tokenize
         // REFCORR6: the token claims only the URL bytes (and a leading
         // star), while $matches[1] and $trailing are returned outside it.
-        $claimed = ((isset($matches[2]) && $matches[2] === '*') ? '*' : '') . $url;
+        $claimed = ($isStar ? '*' : '') . $url;
         return $matches[1] . $this->wiki->addToken($this->rule, $options, false, $claimed) . $trailing;
     }
 
