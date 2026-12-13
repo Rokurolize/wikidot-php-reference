@@ -335,14 +335,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $rows = $validRows;
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
-        $hasInterRowContent = false;
         foreach ($rows as $row) {
-            $gap = substr($body, $rowCursor, $row[0][1] - $rowCursor);
-            $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
-            if (trim($gap) !== '') {
-                $rowsOut .= $gap;
-                $hasInterRowContent = true;
-            }
+            $this->appendGap($rowsOut, substr($body, $rowCursor, $row[0][1] - $rowCursor));
             $rowBody = $row[2][0];
             preg_match_all($cellRe, $rowBody, $cells, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             if (count($cells) === 0) {
@@ -358,12 +352,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // REFCORR127 (#203): preserve inter-cell text between [[/cell]]
                 // and [[cell]] inside <tr> so Stage 2 Tidy foster-parents it
                 // before <table> (matching inter-row gap handling).
-                $cellGap = substr($rowBody, $cellCursor, $cell[0][1] - $cellCursor);
-                $cellGap = Text_Wiki_Internal_TableadvHelper::interRowContent($cellGap);
-                if (trim($cellGap) !== '') {
-                    $cellsOut .= $cellGap;
-                    $hasInterRowContent = true;
-                }
+                $this->appendGap($cellsOut, substr($rowBody, $cellCursor, $cell[0][1] - $cellCursor));
                 // REFCORR3 C-SUSPECT-LISTTABLE-2: the opener grammar stays
                 // case-insensitive, but header-ness comes only from the exact
                 // lower-case closer. An upper-case [[/HCELL]] is a plain cell.
@@ -441,14 +430,12 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
                 if ($listCellTail !== null) {
                     $rowTrailingResidual = $listCellTail;
-                    $hasInterRowContent = true;
                 } elseif (preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1) {
                     // REFCORR160 (#326): live's `_handleRow` backtracks to
                     // a trailing `[[/cell]]`/`[[/hcell]]` (e.g. literal
                     // `[[cell_]]b[[/cell]]`), leaving it inside `<tr>` to
                     // be foster-parented before `<table>` by Stage 2 Tidy.
                     $rowTrailingResidual = Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
-                    $hasInterRowContent = true;
                 } else {
                     return $this->rejectOuterOrFallback($matches, $allowNestedScan);
                 }
@@ -490,11 +477,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $trCursor = $tr[0][1] + strlen($tr[0][0]);
             }
             if ($validTrailingRows && trim(substr($gap, $trCursor)) === '') {
-                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
-                if (trim($gap) !== '') {
-                    $rowsOut .= $gap;
-                    $hasInterRowContent = true;
-                }
+                $this->appendGap($rowsOut, $gap);
             } elseif (Text_Wiki_Internal_TableadvHelper::isTrailingContainerAndCellRowClosers($gap, $this->wiki)) {
                 // REFCORR199 (#460) + REFCORR202 (#471) + REFCORR292 (#841): when
                 // an unclosed nested [[table]] or stray [[row]]/[[cell]] inside a
@@ -509,18 +492,10 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     && preg_match('~^(.*?)(\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)\z~si', $gap, $nestedGapM) === 1
                     && trim($nestedGapM[1]) !== ''
                 ) {
-                    $preGap = Text_Wiki_Internal_TableadvHelper::interRowContent($nestedGapM[1]);
-                    if (trim($preGap) !== '') {
-                        $rowsOut .= $preGap;
-                        $hasInterRowContent = true;
-                    }
+                    $this->appendGap($rowsOut, $nestedGapM[1]);
                     $innerCloseTail = trim($nestedGapM[2], "\n");
                 } else {
-                    $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
-                    if (trim($gap) !== '') {
-                        $rowsOut .= $gap;
-                        $hasInterRowContent = true;
-                    }
+                    $this->appendGap($rowsOut, $gap);
                 }
             } elseif (preg_match('~^\s*\[\[/table\]\](.*)$~si', $gap, $innerCloseMatch)) {
                 // REFCORR167 (#350): when an inner [[table]]...[[/table]] inside
@@ -537,18 +512,10 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // ($this->nestedDepth > 0), stray[[/table]] foster-parents before the inner
                 // <table> while the outer [[/cell]][[/row]] follows inner </table> in <td>.
                 if ($this->nestedDepth > 0) {
-                    $preGap = Text_Wiki_Internal_TableadvHelper::interRowContent($tadvGapM[1]);
-                    if (trim($preGap) !== '') {
-                        $rowsOut .= $preGap;
-                        $hasInterRowContent = true;
-                    }
+                    $this->appendGap($rowsOut, $tadvGapM[1]);
                     $innerCloseTail = trim($tadvGapM[2], "\n");
                 } else {
-                    $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
-                    if (trim($gap) !== '') {
-                        $rowsOut .= $gap;
-                        $hasInterRowContent = true;
-                    }
+                    $this->appendGap($rowsOut, $gap);
                 }
             } else {
                 return $this->rejectOuterOrFallback($matches, $allowNestedScan);
@@ -566,10 +533,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             }
         }
         if ($innerCloseTail !== null) {
-            if ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") {
-                return $start . $rowsOut . $end . "\n" . $innerCloseTail;
-            }
-            return $start . $rowsOut . $end . $innerCloseTail;
+            $sep = ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") ? "\n" : '';
+            return $start . $rowsOut . $end . $sep . $innerCloseTail;
         }
         return $start . $rowsOut . $end;
     }
@@ -1009,16 +974,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 );
             } elseif ($type === 'cellEnd' && !empty($cellStack)) {
                 $frame = array_pop($cellStack);
-                if ($frame['last_nested_end'] >= 0 && $frame['last_nested_end'] < $tokOff) {
-                    $span = substr($source, $frame['last_nested_end'], $tokOff - $frame['last_nested_end']);
-                    $trim = trim($span);
-                    if ($trim !== ''
-                        && strpos($trim, "\n\n") === false
-                        && preg_match('~\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\z~i', $trim) !== 1
-                        && !$this->spanHasBlockToken($span, $d)) {
-                        $framedSeg = $this->prepareFramedCellText($trim);
-                        $edits[] = array($frame['last_nested_end'], $tokOff, "\n\n" . $framedSeg . "\n\n");
-                    }
+                if ($frame['last_nested_end'] >= 0) {
+                    $this->maybeFrameCellGap($source, $frame['last_nested_end'], $tokOff, $d, true, $edits);
                 }
             } elseif ($type === 'start' && !empty($cellStack)) {
                 $topIdx = count($cellStack) - 1;
@@ -1026,16 +983,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $segStart = ($cellStack[$topIdx]['last_nested_end'] >= 0)
                         ? $cellStack[$topIdx]['last_nested_end']
                         : $cellStack[$topIdx]['content_start'];
-                    if ($segStart < $tokOff) {
-                        $span = substr($source, $segStart, $tokOff - $segStart);
-                        $trim = trim($span);
-                        if ($trim !== ''
-                            && strpos($trim, "\n\n") === false
-                            && !$this->spanHasBlockToken($span, $d)) {
-                            $framedSeg = $this->prepareFramedCellText($trim);
-                            $edits[] = array($segStart, $tokOff, "\n\n" . $framedSeg . "\n\n");
-                        }
-                    }
+                    $this->maybeFrameCellGap($source, $segStart, $tokOff, $d, false, $edits);
                 }
                 $cellStack[$topIdx]['table_depth']++;
             } elseif ($type === 'end' && !empty($cellStack)) {
@@ -1062,6 +1010,29 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $out .= substr($source, $cursor);
         $this->wiki->source = $out;
+    }
+
+    private function appendGap(&$out, $rawGap)
+    {
+        $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($rawGap);
+        if (trim($gap) !== '') {
+            $out .= $gap;
+        }
+    }
+
+    private function maybeFrameCellGap($source, $start, $end, $d, $skipResidual, &$edits)
+    {
+        if ($start >= $end) {
+            return;
+        }
+        $span = substr($source, $start, $end - $start);
+        $trim = trim($span);
+        if ($trim === '' || strpos($trim, "\n\n") !== false
+            || ($skipResidual && preg_match('~\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\z~i', $trim) === 1)
+            || $this->spanHasBlockToken($span, $d)) {
+            return;
+        }
+        $edits[] = array($start, $end, "\n\n" . $this->prepareFramedCellText($trim) . "\n\n");
     }
 
     private function prepareFramedCellText($trim)
