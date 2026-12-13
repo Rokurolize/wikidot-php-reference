@@ -1,0 +1,209 @@
+{
+  "suite": "refcorr278",
+  "account": "A",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "captured_at": "2026-12-13",
+  "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule saved_source verification",
+  "cases": [
+    {
+      "id": "rc278-01",
+      "issue": "#777",
+      "desc": "Nested [[table]] in [[hcell]] with scored [[a_]] before and [[span_]] after",
+      "slug": "w135-fix777-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-01",
+      "source": "[[table]][[row]][[hcell]][[a_ href=\"https://example.com\"]]pre[[/a]][[table]][[row]][[cell]]X[[/cell]][[/row]][[/table]][[span_]]post[[/span]][[/hcell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>\n<p><a href=\"https://example.com\">pre</a></p>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p><span>post</span></p>\n</th>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc278-02",
+      "issue": "#777",
+      "desc": "Nested [[table]] in [[cell]] with scored [[span_]] before and [[a_]] after",
+      "slug": "w135-fix777-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-02",
+      "source": "[[table]][[row]][[cell]][[span_]]pre[[/span]][[table]][[row]][[cell]]X[[/cell]][[/row]][[/table]][[a_ href=\"https://example.com\"]]post[[/a]][[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p><span>pre</span></p>\n<table>\n<tr>\n<td>X</td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">post</a></p>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc278-03",
+      "issue": "#777",
+      "desc": "Control: standalone [[span_]] in [[cell]] without nested table",
+      "slug": "w135-fix777-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-03",
+      "source": "[[table]][[row]][[cell]][[span_]]only[[/span]][[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td><span>only</span></td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc278-04",
+      "issue": "#778",
+      "desc": "Outer [[hcell]] + nested [[table]][[row]][[cell]]stray[[/table]]",
+      "slug": "w135-fix777-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-04",
+      "source": "[[table]][[row]][[hcell]]A[[table]][[row]][[cell]]stray[[/table]][[/cell]][[/row]][[/table]]B[[/hcell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n<p>B</p>\n</th>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc278-05",
+      "issue": "#778",
+      "desc": "Reverse: outer [[cell]] + nested [[table]][[row]][[hcell]]stray[[/table]]",
+      "slug": "w135-fix777-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-05",
+      "source": "[[table]][[row]][[cell]]A[[table]][[row]][[hcell]]stray[[/table]][[/hcell]][[/row]][[/table]]B[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<th>stray[[/table]]</th>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc278-06",
+      "issue": "#778",
+      "desc": "Outer [[hcell]] + nested stray[[/table]] + [[span]] + [[a_]]",
+      "slug": "w135-fix777-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-06",
+      "source": "[[table]][[row]][[hcell]]A[[table]][[row]][[cell]]stray[[/table]][[/cell]][[/row]][[/table]][[span]]s[[/span]][[a_ href=\"https://example.com\"]]lnk[[/a]][[/hcell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>\n<p>A</p>\n<table>\n<tr>\n<td>stray[[/table]]</td>\n</tr>\n</table>\n<p><span>s</span><a href=\"https://example.com\">lnk</a></p>\n</th>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc278-07",
+      "issue": "#779",
+      "desc": "Scored [[ul_]] no_li_root with Break before Heading, Horiz, and para",
+      "slug": "w135-fix777-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-07",
+      "source": "[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ul]]\n\n+ H1\n\n[[ul_]][[li_]]c _\nd[[/li]]\n\ntail2[[/ul]]\n\n----\n\n[[ul_]][[li_]]e _\nf[[/li]]\n\ntail3[[/ul]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ul>\n<h1><span>H1</span></h1>\n<ul>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]tail2</li>\n</ul>\n<hr />\n<ul>\n<li style=\"list-style: none\">[[li_]]e<br />\nf[[/li]]\n<p>tail3</p>\n</li>\n</ul>\npara"
+    },
+    {
+      "id": "rc278-08",
+      "issue": "#779",
+      "desc": "Scored [[ol_]] no_li_root with Break before Heading and [[ul]]",
+      "slug": "w135-fix777-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-08",
+      "source": "[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ol]]\n\n++ H2\n\n[[ol_]][[li_]]c _\nd[[/li]]\n\ntail2[[/ol]]\n\n[[ul]][[li]]x[[/li]][[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ol>\n<h2><span>H2</span></h2>\n<ol>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]tail2</li>\n</ol>\n<ul>\n<li>x</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "rc278-09",
+      "issue": "#780",
+      "desc": "Crossed [[div]] inside [[ul]][[li]] inside outer [[div]] with blank-line tail",
+      "slug": "w135-fix777-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-09",
+      "source": "[[div]]\n[[ul]][[li]][[div]]d1[[/div]][[/li]]\n\ntail1[[/ul]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>[[div]]d1</li>\n</ul>\n</div>\ntail1[[/div]]"
+    },
+    {
+      "id": "rc278-10",
+      "issue": "#780",
+      "desc": "Crossed [[div]] inside [[ul]][[li]] inside outer [[div]] with single-newline tail",
+      "slug": "w135-fix777-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-10",
+      "source": "[[div]]\n[[ul]][[li]][[div]]d1[[/div]][[/li]]\ntail1[[/ul]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>[[div]]d1</li>\n</ul>\n</div>\ntail1[[/div]]"
+    },
+    {
+      "id": "rc278-11",
+      "issue": "#781",
+      "desc": "Unscored [[ul]] blank-line tail inside [[a]] inside [[div]]",
+      "slug": "w135-fix777-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-11",
+      "source": "[[div]]\n[[a href=\"https://example.com\"]]\n[[ul]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/a]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li>atail</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "rc278-12",
+      "issue": "#781",
+      "desc": "Scored [[ul_]] blank-line tail inside unscored [[a]]",
+      "slug": "w135-fix777-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-12",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul_]][[li]]a[[/li]]\n\ntail[[/ul]]\n[[/a]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li>atail</li>\n</ul>"
+    },
+    {
+      "id": "rc278-13",
+      "issue": "#781",
+      "desc": "Scored [[ol_]] single-newline tail inside unscored [[a]]",
+      "slug": "w135-fix777-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-13",
+      "source": "[[a href=\"https://example.com\"]]\n[[ol_]][[li]]a[[/li]]\ntail[[/ol]]\n[[/a]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ol>\n<li>atail</li>\n</ol>"
+    },
+    {
+      "id": "rc278-14",
+      "issue": "#781",
+      "desc": "Unscored [[ul]] single-newline tail inside [[a]] and inside [[div]] > [[span]]",
+      "slug": "w135-fix777-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-14",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul]][[li]]a[[/li]]\ntail1[[/ul]]\n[[/a]]\n\n[[div]]\n[[span]]\n[[ul]][[li]]b[[/li]]\ntail2[[/ul]]\n[[/span]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li>atail1</li>\n</ul>\n<div>\n<p><span><br /></span></p>\n<ul>\n<li><span>btail2</span></li>\n</ul>\n</div>"
+    },
+    {
+      "id": "rc278-15",
+      "issue": "#781",
+      "desc": "Pure [[ul]][[li]]a[[/li]][[/ul]] (no tail) inside [[div]] > [[span]]",
+      "slug": "w135-fix777-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-15",
+      "source": "[[div]]\n[[span]]\n[[ul]][[li]]a[[/li]][[/ul]]\n[[/span]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p><span><br /></span></p>\n<ul>\n<li><span>a</span></li>\n</ul>\n</div>"
+    },
+    {
+      "id": "rc278-16",
+      "issue": "#782",
+      "desc": "Trailing double-space [[ol  ]] opener",
+      "slug": "w135-fix777-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-16",
+      "source": "[[ol  ]][[li]]d[[/li]][[/ol]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>d</li>\n</ol>\n<br />"
+    },
+    {
+      "id": "rc278-17",
+      "issue": "#782",
+      "desc": "Trailing double-space [[ul  ]] and [[li  ]] openers",
+      "slug": "w135-fix777-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-17",
+      "source": "[[ul  ]][[li  ]]a[[/li]][[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "rc278-18",
+      "issue": "#782",
+      "desc": "Scored trailing whitespace [[ul_  ]] and [[ol_  ]] openers",
+      "slug": "w135-fix777-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-18",
+      "source": "[[ul_  ]][[li]]a[[/li]][[/ul]]\n\n[[ol_  ]][[li]]b[[/li]][[/ol]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<ol>\n<li>b</li>\n</ol>"
+    },
+    {
+      "id": "rc278-19",
+      "issue": "#782",
+      "desc": "Tab and space+newline whitespace in [[ul\\t]]/[[li\\t]] and [[ul \\n]] openers",
+      "slug": "w135-fix777-19",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-19",
+      "source": "[[ul\t]][[li\t]]a[[/li]][[/ul]]\n\n[[ul \n]][[li]]b[[/li]][[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<br />\n<ul>\n<li>b</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "rc278-20",
+      "issue": "#782",
+      "desc": "Single-space [[ul ]] and scored [[li_  ]] openers",
+      "slug": "w135-fix777-20",
+      "url": "https://sandbox-for-codex.wikidot.com/w135-fix777-20",
+      "source": "[[ul ]][[li]]a[[/li]][[/ul]]\n\n[[ul]][[li_  ]]b[[/li]][[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<p>[[ul ]][[li]]a[[/li]][[/ul]]</p>\n<ul>\n<li style=\"list-style: none\">[[li_ ]]b[[/li]]</li>\n</ul>\n<br />"
+    }
+  ]
+}

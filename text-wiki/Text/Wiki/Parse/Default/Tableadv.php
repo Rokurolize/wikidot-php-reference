@@ -367,7 +367,15 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // REFCORR3 C-SUSPECT-LISTTABLE-2: the opener grammar stays
                 // case-insensitive, but header-ness comes only from the exact
                 // lower-case closer. An upper-case [[/HCELL]] is a plain cell.
-                $isHeader = ($cell[4][0] === 'hcell');
+                // REFCORR278 (#778): when a cell body contains a crossed nested
+                // [[table...]] or stray [[/table]], $cell[4][0] belongs to the crossed
+                // inner/outer cell closer; preserve this cell's own opener tag ($cell[1][0]).
+                if ($cell[1][0] !== $cell[4][0]
+                    && stripos($cell[3][0], '[[/table]]') !== false) {
+                    $isHeader = (strtolower($cell[1][0]) === 'hcell');
+                } else {
+                    $isHeader = ($cell[4][0] === 'hcell');
+                }
                 $attrs = $this->buildAttrs($cell[2][0], 'cell');
                 // REFCORR95 (#2500 p26): balance crossed [[div]] tokens across cells.
                 $content = Text_Wiki_Internal_TableadvHelper::balanceCrossedDivsInCell(
@@ -932,15 +940,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                         && strpos($trim, "\n\n") === false
                         && preg_match('~\[\[/(?:h)?cell\]\]\[\[/row\]\]\s*\z~i', $trim) !== 1
                         && !$this->spanHasBlockToken($span, $d)) {
-                        if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
-                            foreach ($this->wiki->vars['scored_anchors'] as $saEnd => $saStart) {
-                                if ($saEnd !== '' && substr($trim, -strlen($saEnd)) === $saEnd) {
-                                    unset($this->wiki->vars['scored_anchors'][$saEnd]);
-                                    break;
-                                }
-                            }
-                        }
-                        $edits[] = array($frame['last_nested_end'], $tokOff, "\n\n" . $trim . "\n\n");
+                        $framedSeg = $this->prepareFramedCellText($trim);
+                        $edits[] = array($frame['last_nested_end'], $tokOff, "\n\n" . $framedSeg . "\n\n");
                     }
                 }
             } elseif ($type === 'start' && !empty($cellStack)) {
@@ -955,7 +956,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                         if ($trim !== ''
                             && strpos($trim, "\n\n") === false
                             && !$this->spanHasBlockToken($span, $d)) {
-                            $edits[] = array($segStart, $tokOff, "\n\n" . $trim . "\n\n");
+                            $framedSeg = $this->prepareFramedCellText($trim);
+                            $edits[] = array($segStart, $tokOff, "\n\n" . $framedSeg . "\n\n");
                         }
                     }
                 }
@@ -984,6 +986,33 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $out .= substr($source, $cursor);
         $this->wiki->source = $out;
+    }
+
+    private function prepareFramedCellText($trim)
+    {
+        // REFCORR274 (#763) + REFCORR278 (#777): clear scored_anchors on pre- and
+        // post-nested-table cell text, and wrap scored [[span_]] segments in Paragraph
+        // tokens so Paragraph does not leave them bare inside <td>/<th>.
+        if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
+            foreach ($this->wiki->vars['scored_anchors'] as $saEnd => $saStart) {
+                if ($saEnd !== '' && substr($trim, -strlen($saEnd)) === $saEnd) {
+                    unset($this->wiki->vars['scored_anchors'][$saEnd]);
+                    break;
+                }
+            }
+        }
+        $d = preg_quote($this->wiki->delim, '/');
+        if (preg_match('/^' . $d . '(\d+)' . $d . '.*' . $d . '(\d+)' . $d . '\z/s', $trim, $sm) === 1) {
+            $sTok = isset($this->wiki->tokens[(int)$sm[1]]) ? $this->wiki->tokens[(int)$sm[1]] : null;
+            $eTok = isset($this->wiki->tokens[(int)$sm[2]]) ? $this->wiki->tokens[(int)$sm[2]] : null;
+            if ($sTok !== null && $eTok !== null
+                && $sTok[0] === 'Span' && !empty($sTok[1]['scored'])
+                && $eTok[0] === 'Span' && !empty($eTok[1]['scored'])) {
+                unset($this->wiki->tokens[(int)$sm[1]][1]['scored']);
+                unset($this->wiki->tokens[(int)$sm[2]][1]['scored']);
+            }
+        }
+        return $trim;
     }
 
     private function spanHasBlockToken($span, $d)
