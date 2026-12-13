@@ -1121,9 +1121,22 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($before === '') {
             return;
         }
+        $d = preg_quote($this->wiki->delim, '/');
         foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
             $endLen = strlen($endTok);
             if ($endLen > 0 && substr($before, -$endLen) === $endTok) {
+                // REFCORR300 (#871): when the scored [[a_]] is the very first item
+                // inside a `>` blockquote right before `> [[table]]`, live Wikidot
+                // keeps `<a>` bare (no `<p>` wrapper) inside `<blockquote>`.
+                $startPos = ($startTok !== '') ? strrpos($before, $startTok) : false;
+                if ($startPos !== false
+                    && preg_match('/' . $d . '(\d+)' . $d . '\n\n\z/', substr($before, 0, $startPos), $bm) === 1
+                    && isset($this->wiki->tokens[(int)$bm[1]])
+                    && $this->wiki->tokens[(int)$bm[1]][0] === 'Blockquote'
+                    && isset($this->wiki->tokens[(int)$bm[1]][1]['type'])
+                    && $this->wiki->tokens[(int)$bm[1]][1]['type'] === 'start') {
+                    break;
+                }
                 unset($this->wiki->vars['scored_anchors'][$endTok]);
                 break;
             }

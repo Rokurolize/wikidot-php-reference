@@ -962,9 +962,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // closes before `\n\n` and Table swallows only the closing `</blockquote>`).
                 // REFCORR298 (#862): also stop before any single-newline exit from
                 // the blockquote (e.g. plain text, `* item`, `: term : def`).
+                // REFCORR300 (#869): any `> ` blockquote line ending in a scored
+                // `[[a_]]` followed by `\n(?!>)` exits the blockquote on live Wikidot
+                // (Blockquote closes before scored `[[a_]]` runs).
                 if (!$nextIsBlock && $inBqLine
-                    && preg_match('/^\n(?!>)/', $afterScored) === 1
-                    && preg_match('/(?:^|\n)>+ \|\|[^\n]*(?:\n>+ ?)*\n>+ \z/', $out) === 1) {
+                    && preg_match('/^\n(?!>)/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
                 // REFCORR184 (#413): outside `> ` blockquote lines (where Blockquote
