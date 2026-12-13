@@ -32,8 +32,6 @@ class Text_Wiki_Render_Xhtml_Code extends Text_Wiki_Render {
     public $conf = array(
         'css'      => null, // class for <pre>
         'css_code' => null, // class for generic <code>
-        'css_php'  => null, // class for PHP <code>
-        'css_html' => null, // class for HTML <code>
         'css_filename' => null // class for optional filename <div>
     );
 
@@ -58,8 +56,6 @@ class Text_Wiki_Render_Xhtml_Code extends Text_Wiki_Render {
 
         $css      = $this->formatConf(' class="%s"', 'css');
         $css_code = $this->formatConf(' class="%s"', 'css_code');
-        $css_php  = $this->formatConf(' class="%s"', 'css_php');
-        $css_html = $this->formatConf(' class="%s"', 'css_html');
         $css_filename = $this->formatConf(' class="%s"', 'css_filename');
 
         // R2 Code: live trims code bodies by dropping whole leading blank

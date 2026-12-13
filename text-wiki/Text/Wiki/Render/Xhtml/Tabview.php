@@ -40,7 +40,6 @@ class Text_Wiki_Render_Xhtml_Tabview extends Text_Wiki_Render {
         
         if ($options['type'] == 'start') {
             $out = '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>';
-            $args = $options['args'];
             $out .= '<div id="wiki-tabview-' . $options['tabviewId'] . '" class="yui-navset"><ul class="yui-nav">';
             foreach ($options['tabs'] as $tab) {
                 $class = '';

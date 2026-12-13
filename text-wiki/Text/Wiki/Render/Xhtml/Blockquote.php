@@ -45,7 +45,6 @@ class Text_Wiki_Render_Xhtml_Blockquote extends Text_Wiki_Render {
     function token($options)
     {
         $type = $options['type'];
-        $level = $options['level'];
 
         // R2-BLOCK C1: original Wikidot pretty-printed nested blockquotes with four
         // spaces per level. Live (saved-page probes and ftml's corpus pins)

@@ -26,10 +26,6 @@ require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
  */
 class Text_Wiki_Render_Xhtml_Anchor extends Text_Wiki_Render {
 
-    public $conf = array(
-        'css' => null
-    );
-
     function token($options)
     {
         if (isset($options['type'])) {

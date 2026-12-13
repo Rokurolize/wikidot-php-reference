@@ -28,11 +28,8 @@
 class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
 
     public $conf = array(
-        'css_list' => null,
         'css_item' => null,
-        //'title' => '<strong>Table of Contents</strong>',
-        'div_id' => 'toc',
-        'collapse' => false
+        'div_id' => 'toc'
     );
 
     public $min = 0;
@@ -59,7 +56,6 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
 
         case 'list_start':
 
-            $css = $this->getConf('css_list');
             $html = '';
 
             // add the div, class, and id

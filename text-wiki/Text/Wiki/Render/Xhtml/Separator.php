@@ -25,10 +25,6 @@
  */
 class Text_Wiki_Render_Xhtml_Separator extends Text_Wiki_Render {
 
-    public $conf = array(
-        'css' => null
-    );
-
     /**
     *
     * Renders a token into text matching the requested format.
@@ -44,7 +40,6 @@ class Text_Wiki_Render_Xhtml_Separator extends Text_Wiki_Render {
 
     function token($options)
     {
-        $css = $this->formatConf(' class="%s"', 'css');
         // REFVAL CORRECTION (2026-11-21): live serves an explicit closing
         // </div> tag while preserving the literal "display: none:" typo
         // (probes muse-probe-refval-separator-p01..p03, p11..p18).

@@ -30,9 +30,7 @@ require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
 class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
 
     public $conf = array(
-        'base' => '/',
         'url_base' => null,
-        'css'  => null,
         'css_link' => null
     );
 
