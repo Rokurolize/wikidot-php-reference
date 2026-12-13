@@ -1,0 +1,20 @@
+{
+  "rc267-01": "stray1[[/table]]<br />\nstray2<br />\n[[/cell]][[/row]]\n<table>\n<tr>\n<td>[[table]][[row]][[cell]]inner</td>\n</tr>\n</table>",
+  "rc267-02": "<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]<br />\n[[/cell]][[/row]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>",
+  "rc267-03": "stray[[/table]][[/cell]][[/row]]\n<table>\n<tr>\n<td><span>[[table]][[row]][[cell]]inner</span></td>\n</tr>\n</table>",
+  "rc267-04": "stray[[/table]]<br />\n[[/cell]][[/row]]\n<table>\n<tr>\n<td>\n<div>[[table]][[row]][[cell]]inner</div>\n</td>\n</tr>\n</table>",
+  "rc267-05": "<table>\n<tr>\n<td>stray[[/table]]\n<table>\n<tr>\n<td>[[table]][[row]][[cell]]inner</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+  "rc267-06": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+  "rc267-07": "<table>\n<tr>\n<td>\n<ul>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "rc267-08": "<table>\n<tr>\n<td>\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</td>\n</tr>\n</table>",
+  "rc267-09": "<div class=\"w\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\nafter</div>",
+  "rc267-10": "<div class=\"wiki-note\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\nafter</div>",
+  "rc267-11": "<ol>\n<li><span class=\"s\">inner1<br />\n<br /></span>\n<p><span class=\"s\">inner2<br />\nlooseA</span></p>\n<span class=\"s\">looseB</span></li>\n</ol>",
+  "rc267-12": "<ul>\n<li><span class=\"s\">inner1<br />\n<br /></span>\n<p><span class=\"s\">inner2<br />\nlooseA</span></p>\n<p><span class=\"s\">looseB</span></p>\n<span class=\"s\">looseC</span></li>\n</ul>",
+  "rc267-13": "<ol>\n<li><span class=\"s\">inner1<br />\n<br />\ninner2<br /></span></li>\n</ol>",
+  "rc267-14": "<div class=\"w\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>",
+  "rc267-15": "<div class=\"w\">\n<ul>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n<p>loose3</p>\n</li>\n</ul>\n</div>",
+  "rc267-16": "<blockquote>\n<blockquote>\n<ol>\n<li>x</li>\n</ol>\n</blockquote>\n<p>mid</p>\n</blockquote>\n<ul>\n<li style=\"list-style: none\">after",
+  "rc267-17": "<blockquote>\n<blockquote>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>\n<p>mid</p>\n</blockquote>\nafter",
+  "rc267-18": "<blockquote>\n<blockquote>\n<ol>\n<li>x</li>\n</ol>\n</blockquote>\n<p>mid1</p>\n<p>mid2</p>\n</blockquote>\n<ul>\n<li style=\"list-style: none\">after"
+}

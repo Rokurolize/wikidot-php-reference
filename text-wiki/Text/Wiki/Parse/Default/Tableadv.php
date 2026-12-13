@@ -37,6 +37,7 @@ require_once __DIR__ . '/../../Internal/TableadvHelper.php';
 class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     public $regex = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]((?:(?R)|.)*?)\[\[/table\]\]~si';
+    private $nestedDepth = 0;
 
     function process($matches, $allowNestedScan = true) {
         $head = $matches[1];
@@ -118,8 +119,12 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // Nested tables are converted to opaque tokens before the enclosing
         // body is split into rows, so inner [[row]] and [[cell]] never leak
         // into the outer row or cell grammar.
+        $nestedTableMap = array();
         if ($allowNestedScan) {
+            $this->nestedDepth++;
             $body = $this->_scanTableadv($body, true);
+            $this->nestedDepth--;
+            $body = $this->maskParsedNestedTables($body, $nestedTableMap);
         }
 
         $rowRe = '~\[\[row((?:\s[^\]]*)?)\]\](.*?)\[\[/row\]\]~si';
@@ -445,18 +450,26 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // plus the outer [[/table]] literal after the table.
                 $outerCloser = substr($matches[0], -strlen('[[/table]]'));
                 $innerCloseTail = $innerCloseMatch[1] . $outerCloser;
-            } elseif (preg_match('~\[\[table(?:\s|\]\])~i', $rows[0][0][0]) === 1
-                && preg_match('~\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\z~si', $gap) === 1
-            ) {
-                // REFCORR264 (#720): when an invalid inner [[table]]...[[/row]]stray[[/table]]
-                // inside an outer cell fails to parse and stays literal, the outer row/cell
-                // regexes close on the inner [[/cell]][[/row]], leaving stray text + [[/table]]
-                // and the outer [[/cell]]/[[/hcell]][[/row]] in $gap. Live still parses the
-                // outer table and lets Stage 2 Tidy foster-parent $gap before <table>.
-                $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
-                if (trim($gap) !== '') {
-                    $rowsOut .= $gap;
-                    $hasInterRowContent = true;
+            } elseif (preg_match('~^(.*\[\[/table\]\])(.*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)\z~si', $gap, $tadvGapM) === 1) {
+                // REFCORR264 (#720) + REFCORR267 (#729, #730): when an invalid inner
+                // [[table]]...[[/row]]stray[[/table]] inside an outer cell fails to parse
+                // and stays literal, live still parses the enclosing table. At top level
+                // the entire $gap foster-parents before <table>; inside a nested table
+                // ($this->nestedDepth > 0), stray[[/table]] foster-parents before the inner
+                // <table> while the outer [[/cell]][[/row]] follows inner </table> in <td>.
+                if ($this->nestedDepth > 0) {
+                    $preGap = Text_Wiki_Internal_TableadvHelper::interRowContent($tadvGapM[1]);
+                    if (trim($preGap) !== '') {
+                        $rowsOut .= $preGap;
+                        $hasInterRowContent = true;
+                    }
+                    $innerCloseTail = trim($tadvGapM[2], "\n");
+                } else {
+                    $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
+                    if (trim($gap) !== '') {
+                        $rowsOut .= $gap;
+                        $hasInterRowContent = true;
+                    }
                 }
             } else {
                 return $this->rejectOuterOrFallback($matches, $allowNestedScan);
@@ -467,6 +480,12 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $startOpts = array('type' => 'start', 'attrs' => $tableAttrs);
         $start = $this->wiki->addToken($this->rule, $startOpts);
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+        if (!empty($nestedTableMap)) {
+            $rowsOut = strtr($rowsOut, $nestedTableMap);
+            if ($innerCloseTail !== null) {
+                $innerCloseTail = strtr($innerCloseTail, $nestedTableMap);
+            }
+        }
         if ($innerCloseTail !== null) {
             if ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") {
                 return $start . $rowsOut . $end . "\n" . $innerCloseTail;
@@ -485,6 +504,77 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
      * outer opener literal and scans the remainder so valid inner tables
      * still parse.
      */
+    /**
+     * REFCORR267 (#730): mask already-parsed nested Tableadv token spans
+     * (<Tableadv:start>...<Tableadv:end>) so foster-parented literal
+     * [[/cell]]/[[/row]] inside an inner table cannot hijack the enclosing
+     * table's row/cell regexes.
+     */
+    private function maskParsedNestedTables($body, &$map)
+    {
+        $delim = $this->wiki->delim;
+        if (strpos($body, $delim) === false) {
+            return $body;
+        }
+        $d = preg_quote($delim, '/');
+        if (!preg_match_all('/' . $d . '(\d+)' . $d . '/', $body, $tokMatches, PREG_OFFSET_CAPTURE)) {
+            return $body;
+        }
+        $depth = 0;
+        $spanStart = -1;
+        $spans = array();
+        foreach ($tokMatches[0] as $idx => $m0) {
+            $tid = (int) $tokMatches[1][$idx][0];
+            if (!isset($this->wiki->tokens[$tid]) || $this->wiki->tokens[$tid][0] !== $this->rule) {
+                continue;
+            }
+            $type = isset($this->wiki->tokens[$tid][1]['type']) ? $this->wiki->tokens[$tid][1]['type'] : '';
+            if ($type === 'start') {
+                if ($depth === 0) {
+                    $spanStart = $m0[1];
+                }
+                $depth++;
+            } elseif ($type === 'end' && $depth > 0) {
+                $depth--;
+                if ($depth === 0 && $spanStart >= 0) {
+                    $spanEnd = $m0[1] + strlen($m0[0]);
+                    if (preg_match('~^\[\[/(?:h)?cell\]\]\[\[/row\]\](?=.*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\])~si', substr($body, $spanEnd), $tailM) === 1) {
+                        $spanEnd += strlen($tailM[0]);
+                        // Strip duplicate trailing newline injected by applyOuterBoundary()
+                        // after the nested table's [[/cell]][[/row]] tail so Paragraph does
+                        // not wrap it in <p>.
+                        $nlCount = strspn($body, "\n", $spanEnd);
+                        if ($nlCount > 0 && preg_match('~^\[\[/(?:h)?cell\]\]~i', substr($body, $spanEnd + $nlCount)) === 1) {
+                            $body = substr($body, 0, $spanEnd) . substr($body, $spanEnd + $nlCount);
+                        }
+                        if ($spanStart >= 2 && substr($body, $spanStart - 2, 2) === "\n\n") {
+                            $spanStart--;
+                        }
+                    }
+                    $spans[] = array($spanStart, $spanEnd);
+                    $spanStart = -1;
+                }
+            }
+        }
+        if (empty($spans)) {
+            return $body;
+        }
+        $out = '';
+        $cursor = 0;
+        foreach ($spans as $si => $sp) {
+            $out .= substr($body, $cursor, $sp[0] - $cursor);
+            $ph = '__TW_TADV_NESTED_' . $si . '__';
+            while (strpos($body, $ph) !== false) {
+                $ph .= 'X';
+            }
+            $map[$ph] = substr($body, $sp[0], $sp[1] - $sp[0]);
+            $out .= $ph;
+            $cursor = $sp[1];
+        }
+        $out .= substr($body, $cursor);
+        return $out;
+    }
+
     private function rejectOuterOrFallback($matches, $allowFallback)
     {
         if (!$allowFallback || stripos($matches[2], '[[table') === false) {
@@ -536,6 +626,20 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($scanned !== $rest) {
             return $opener . $scanned;
         }
+        // REFCORR267 (#729): when a rejected outer opener (e.g. [[table_]]) precedes
+        // a valid [[table]]...stray[[/table]]...[[/cell]][[/row]][[/table]], retry
+        // pairing the inner [[table]] with the outer [[/table]].
+        if (preg_match('~^(.*?)(\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\])(.*)(\[\[/table\]\])\z~si', $rest, $rm) === 1
+            && stripos($rm[4], '[[/table]]') !== false
+        ) {
+            $innerFull = $rm[2] . $rm[4] . $rm[5];
+            $innerRes = $this->process(array($innerFull, $rm[3], $rm[4]), false);
+            if ($innerRes !== $innerFull) {
+                $prefixOut = $opener . $rm[1];
+                $sep = (substr($prefixOut, -1) === "\n") ? "\n" : '';
+                return $prefixOut . $sep . $innerRes;
+            }
+        }
         return $full;
     }
 
@@ -557,6 +661,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // pcre.backtrack_limit / pcre.recursion_limit and completes the same
         // match. Disable JIT only for this call and restore it immediately, so
         // the grammar runs at corpus scale without changing global PCRE state.
+        $this->nestedDepth = 0;
         $oldJit = ini_get('pcre.jit');
         ini_set('pcre.jit', '0');
         // REFCORR-next framing: PREG_OFFSET_CAPTURE lets the callback see
