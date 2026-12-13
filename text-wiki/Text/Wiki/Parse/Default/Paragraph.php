@@ -266,6 +266,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $collapsibleDepth = 0;
         $unscoredDivDepth = 0;
         $divalignDepth = 0;
+        $bqDepth = 0;
         foreach ($matches[1] as $tidStr) {
             $tid = (int)$tidStr;
             if (!isset($this->wiki->tokens[$tid])) {
@@ -296,10 +297,16 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 } elseif ($tok[1]['type'] === 'end' && $divalignDepth > 0) {
                     $divalignDepth--;
                 }
+            } elseif ($tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
+                if ($tok[1]['type'] === 'start') {
+                    $bqDepth++;
+                } elseif ($tok[1]['type'] === 'end' && $bqDepth > 0) {
+                    $bqDepth--;
+                }
             } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 if (isset($scoredAnchors[$lit])) {
-                    if (empty($scoredBeforeBlock[$lit])) {
+                    if (empty($scoredBeforeBlock[$lit]) && $bqDepth === 0) {
                         $this->scopedScoredAnchors[$lit] = true;
                     }
                 } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
