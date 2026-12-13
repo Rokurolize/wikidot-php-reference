@@ -1,0 +1,146 @@
+{
+  "suite": "refcorr341",
+  "issues": [],
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "live-verified capture supplied in /tmp/oc_freeze_rc341_capture.json (slug oc-freeze-adv1-06, sandbox-for-codex saved page); other cases are harness-derived controls/variations with no live claim",
+  "provenance": {
+    "round": "REFCORR341",
+    "source_capture_slug": "oc-freeze-adv1-06",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "saved_source_matches": true,
+    "live_access": "none by this lane; correction case pinned to supplied live capture"
+  },
+  "cases": [
+    {
+      "id": "refcorr341-01",
+      "slug": "refcorr341-01",
+      "issue": "",
+      "classification": "correction",
+      "source": "[[div]]\n[[size 120%]][[/size]] [[span]][[/span]]\n[[/div]]\n\n[[size 90%]][[/size]]  after",
+      "source_sha256": "f93c6ba6ff4a6a2c662c9ca0c421b0f52d547fd60b69748a281a3978841cc034",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p></p>\n</div>\n<p>after</p>"
+    },
+    {
+      "id": "refcorr341-02",
+      "slug": "refcorr341-02",
+      "issue": "",
+      "classification": "variation",
+      "source": "[[div]]\n[[size 120%]][[/size]] [[span]][[/span]]\n[[/div]]",
+      "source_sha256": "f423bca1483a3865468fda190d00031f935c0684ce57447c2abc77cd530bca75",
+      "saved_source_matches": false,
+      "live_html": "<div>\n<p></p>\n</div>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-03",
+      "slug": "refcorr341-03",
+      "issue": "",
+      "classification": "variation",
+      "source": "before\n\n[[div]]\n[[size 120%]][[/size]] [[span]][[/span]]\n[[/div]]\n\nafter",
+      "source_sha256": "7c14f1da97b313bdf8d990c088c11b185d1bb640c961b6cf696c1c939fbe688f",
+      "saved_source_matches": false,
+      "live_html": "<p>before</p>\n<div>\n<p></p>\n</div>\n<p>after</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-04",
+      "slug": "refcorr341-04",
+      "issue": "",
+      "classification": "variation",
+      "source": "[[div]]\n[[div]]\n[[size 120%]][[/size]] [[span]][[/span]]\n[[/div]]\n[[/div]]\n\nafter",
+      "source_sha256": "694241df76d4acd4f162ff9ca6a46628a0a5845220c4f7ba3bf653935962bf3c",
+      "saved_source_matches": false,
+      "live_html": "<div>\n<div>\n<p></p>\n</div>\n</div>\n<p>after</p>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-05",
+      "slug": "refcorr341-05",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[size large]][[/size]]\n[[/div]]",
+      "source_sha256": "69d589bd3813cc9ffbafe819c330358aeca597498518ef1a3e72162bca64e6ad",
+      "saved_source_matches": false,
+      "live_html": "",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-06",
+      "slug": "refcorr341-06",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n{{}}\n[[/div]]",
+      "source_sha256": "a8363cd51b390f7af1c77969cf14c20b8ffa44fa70847a8dd1e8c62cfad1f365",
+      "saved_source_matches": false,
+      "live_html": "",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-07",
+      "slug": "refcorr341-07",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[span]] [[/span]]\n[[/div]]",
+      "source_sha256": "23664c89213679131fa21280b451085d867dbdffc46e9c9b784e68a19a4d1efc",
+      "saved_source_matches": false,
+      "live_html": "",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-08",
+      "slug": "refcorr341-08",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n@@@@ @@@@\n[[/div]]",
+      "source_sha256": "94c7cbc7129b79cc6b0c439bb945f857af0a79621220c5c1c07a23d35ad73429",
+      "saved_source_matches": false,
+      "live_html": "",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-09",
+      "slug": "refcorr341-09",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div class=\"x\"]]\n@@@@ @@@@\n[[/div]]",
+      "source_sha256": "bb905df29b85144f3a4d70cb16aa6a22ae83d0175efc7c3d1ef80b407768a41e",
+      "saved_source_matches": false,
+      "live_html": "<div class=\"x\">\n<p></p>\n</div>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-10",
+      "slug": "refcorr341-10",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[div]]\n[[/div]]\n[[/div]]",
+      "source_sha256": "4e9511a36fed739bfcd73bcab4ba8b2baa88c536736d9e69e49d6b9a36f5dee5",
+      "saved_source_matches": false,
+      "live_html": "",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-11",
+      "slug": "refcorr341-11",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div class=\"x\"]]\n[[size large]][[/size]]\n[[/div]]",
+      "source_sha256": "ee634fb365e48a30d31640de7bb3b22a8367d622e9f01d7dcb592b9c45852d66",
+      "saved_source_matches": false,
+      "live_html": "<div class=\"x\"></div>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    },
+    {
+      "id": "refcorr341-12",
+      "slug": "refcorr341-12",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\nhello\n[[/div]]",
+      "source_sha256": "a0838300e2097c49faa2c2bc47de84c224399267a2ab89605b07992efdfe9a73",
+      "saved_source_matches": false,
+      "live_html": "<div>\n<p>hello</p>\n</div>",
+      "live_html_note": "harness-derived control/variation expected; no live claim (preserves REFCORR84/88/101/126 boundaries where noted)"
+    }
+  ]
+}
