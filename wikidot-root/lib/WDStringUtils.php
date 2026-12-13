@@ -135,9 +135,12 @@ class WDStringUtils {
 		if ($text === '_') {
 			return '_';
 		}
-		if (preg_match('/^(.+):_$/', $text, $m)) {
+		// REFCORR277 (#775): chained trailing `:_` segments (e.g. `a:_:_`,
+		// `a:_:_:_`, `a:b:_:_`) collapse to `/a` / `/a:b` on live Wikidot rather
+		// than recursively preserving each `:_`.
+		if (preg_match('/^(.+):_$/', $text, $m) && !preg_match('/(?:^|:)_$/', $m[1])) {
 			$prefix = self::toUnixName($m[1]);
-			if ($prefix !== '' && $prefix !== '_') {
+			if ($prefix !== '' && $prefix !== '_' && substr($prefix, -2) !== ':_') {
 				return $prefix . ':_';
 			}
 		}
