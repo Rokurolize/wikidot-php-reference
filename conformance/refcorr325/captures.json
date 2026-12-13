@@ -1,0 +1,214 @@
+{
+  "provenance": {
+    "round": "REFCORR325",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T11:39:30.669399+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#948",
+      "#949"
+    ]
+  },
+  "cases": {
+    "rc325-01": {
+      "slug": "rc325-01",
+      "issue": "#948",
+      "desc": "divalign end size anchor div",
+      "source": "[[>]]\nr\n[[/>]]\n[[size 120%]]\n[[a href=\"#b\"]]\n[[div]]\nd\n[[/div]]\n[[/a]]\n[[/size]]",
+      "source_sha256": "6602609c1b5256d547ea83a697a741c86c806d600beafcc1b00335d82c25cdd6",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<p>r</p>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<a href=\"#b\"><br />\n<br /></a></span>\n<div>\n<p><span style=\"font-size:120%;\">d</span></p>\n</div>\n<span style=\"font-size:120%;\"><br />\n<br /></span>",
+      "live_html_sha256": "72929fa6eb538c83e14067dc6ffb1b64cd8817691d2431168ef6c98628082502"
+    },
+    "rc325-02": {
+      "slug": "rc325-02",
+      "issue": "#948",
+      "desc": "divalign end anchor size center",
+      "source": "[[==]]\n[[/==]]\n[[a href=\"#a\"]]\n[[size 120%]]\n[[=]]\nc\n[[/=]]\n[[/size]]\n[[/a]]",
+      "source_sha256": "dcc87c6cce76f606b3c78fd27330fb84f48614a066a39ba10ca17cfc0704d266",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<a href=\"#a\"><br />\n<span style=\"font-size:120%;\"><br /></span></a>\n<div style=\"text-align: center;\">\n<p>c</p>\n</div>\n<br />\n<br />",
+      "live_html_sha256": "ace3e8362ab1edb61c3476e6a4e8ff1992e0712aa2a24ef7fe3f183fa5d4061d"
+    },
+    "rc325-03": {
+      "slug": "rc325-03",
+      "issue": "#948",
+      "desc": "divalign end span anchor collapsible",
+      "source": "[[==]]\n[[/==]]\n[[span class=\"s\"]]\n[[a href=\"#c\"]]\n[[collapsible show=\"S\" hide=\"H\"]]\ncol\n[[/collapsible]]\n[[/a]]\n[[/span]]",
+      "source_sha256": "766ab8c6b9950361a7a5d4fe6f5627863627ec6b9fe37f79a53b19099c41aae0",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span class=\"s\"><br />\n<a href=\"#c\"><br />\n<br /></a></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span class=\"s\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span class=\"s\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span class=\"s\">col</span></p>\n</div>\n</div>\n</div>\n<span class=\"s\"><br />\n<br /></span>",
+      "live_html_sha256": "8f1bc74d10be14952852f65bfbda501206ab06c4125088394bd1b96ba07f6170"
+    },
+    "rc325-04": {
+      "slug": "rc325-04",
+      "issue": "#948",
+      "desc": "divalign end size end bridged span div",
+      "source": "[[size 110%]]\n[[=]]\nX\n[[/=]]\n[[/size]]\n[[span class=\"s\"]]\n[[div]]\nd\n[[/div]]\n[[/span]]",
+      "source_sha256": "5aa130b325a7edc7727cd622a90f08ee46e2cc8624ff833422ffbcf2c0854589",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><span style=\"font-size:110%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:110%;\"><br />\n<br /></span>\n<p><span style=\"font-size:110%;\">X</span></p>\n</div>\n<span style=\"font-size:110%;\"><br /></span><br />\n<span class=\"s\"><br />\n<br /></span>\n<div>\n<p><span class=\"s\">d</span></p>\n</div>\n<span class=\"s\"><br /></span>",
+      "live_html_sha256": "be07b9ecb4d43c608fa95ced623ee7097fc11f2adde90f5c2acf4efe74a530aa"
+    },
+    "rc325-05": {
+      "slug": "rc325-05",
+      "issue": "#948",
+      "desc": "divalign end size end bridged size collapsible",
+      "source": "[[size 120%]]\n[[=]]\nY\n[[/=]]\n[[/size]]\n[[size 90%]]\n[[collapsible show=\"S\" hide=\"H\"]]\nc\n[[/collapsible]]\n[[/size]]",
+      "source_sha256": "fcf44d84b833b235f90012d951c7eb69d74fdad5198f8956af1a487b03ef69d4",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">Y</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />\n<span style=\"font-size:90%;\"><br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:90%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:90%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:90%;\">c</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:90%;\"><br /></span>",
+      "live_html_sha256": "ce63217bb6593a8b552fc20b71c13bb8afa9f3ea2789b4aeac8f2c5c0b3aa2fc"
+    },
+    "rc325-06": {
+      "slug": "rc325-06",
+      "issue": "#948",
+      "desc": "divalign end size end bridged size tableadv",
+      "source": "[[size 110%]]\n[[=]]\nZ\n[[/=]]\n[[/size]]\n[[size 90%]]\n[[table]][[row]][[cell]]\nt\n[[/cell]][[/row]][[/table]]\n[[/size]]",
+      "source_sha256": "c3018e7d7245b251aab8f604c66929bf99dfcefa31aba689668b616b3d6627e7",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><span style=\"font-size:110%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:110%;\"><br />\n<br /></span>\n<p><span style=\"font-size:110%;\">Z</span></p>\n</div>\n<span style=\"font-size:110%;\"><br /></span><br />\n<span style=\"font-size:90%;\"><br />\n<br /></span>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "f21accce1910cd11a47440cb6be05c5ba449d8caba7a7f8f06ec3c1bd10f397b"
+    },
+    "rc325-07": {
+      "slug": "rc325-07",
+      "issue": "#948",
+      "desc": "divalign end size tabview",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[tabview]]\n[[tab A]]\nt1\n[[/tab]]\n[[/tabview]]\n[[/size]]",
+      "source_sha256": "75dd65fa5ce9dcbf1a155970ead241eaf295cd7d30bf466be179af268ddc90b1",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script></span>\n<div id=\"wiki-tabview-cb623ac5ce63b2d3995a10a39c3f5edf\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><span style=\"font-size:120%;\"><a href=\"javascript:;\"><em>A</em></a></span></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span style=\"font-size:120%;\">t1</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\">\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewcb623ac5ce63b2d3995a10a39c3f5edf = new YAHOO.widget.TabView('wiki-tabview-cb623ac5ce63b2d3995a10a39c3f5edf');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><br /></span>",
+      "live_html_sha256": "e84b71f6e029e39f51322e685a3baf3d3bd3f95085c03cfad492a307f7e5ab41"
+    },
+    "rc325-08": {
+      "slug": "rc325-08",
+      "issue": "#948",
+      "desc": "divalign end span tabview two tabs",
+      "source": "[[>]]\nr\n[[/>]]\n[[span class=\"s\"]]\n[[tabview]]\n[[tab A]]\nt1\n[[/tab]]\n[[tab B]]\nt2\n[[/tab]]\n[[/tabview]]\n[[/span]]",
+      "source_sha256": "e3a7c842820ba59428275fd6d12787454f60ebd99830ef6222bbb233ae8ad921",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<p>r</p>\n</div>\n<br />\n<span class=\"s\"><br />\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script></span>\n<div id=\"wiki-tabview-00be92e6abd966758494a50f1dc0a323\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><span class=\"s\"><a href=\"javascript:;\"><em>A</em></a></span></li>\n<li><span class=\"s\"><a href=\"javascript:;\"><em>B</em></a></span></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><span class=\"s\">t1</span></p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p><span class=\"s\">t2</span></p>\n</div>\n</div>\n</div>\n<span class=\"s\">\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView00be92e6abd966758494a50f1dc0a323 = new YAHOO.widget.TabView('wiki-tabview-00be92e6abd966758494a50f1dc0a323');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><br /></span>",
+      "live_html_sha256": "b54e0b0d691233b30051676e22208b28266d247550219a1cabe42d0eb3a5a56e"
+    },
+    "rc325-09": {
+      "slug": "rc325-09",
+      "issue": "#948",
+      "desc": "divalign end size code control",
+      "source": "[[=]]\nm\n[[/=]]\n[[size 110%]]\n[[code]]\nx = 1\n[[/code]]\n[[/size]]",
+      "source_sha256": "4fb72172daeef8222d1b7cfcc750aeb5f8f7858be1274430bcb0873cf66bf34c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<div style=\"text-align: center;\">\n<p>m</p>\n</div>\n<br />\n<span style=\"font-size:110%;\"><br />\n<br /></span>\n<div class=\"code\">\n<pre><span style=\"font-size:110%;\"><code>x = 1</code></span></pre></div>\n<span style=\"font-size:110%;\"><br /></span>",
+      "live_html_sha256": "b5407dd157d16b399d3faa6eb4d3c15ffcdbb900e013501d9019b1f039e16a5a"
+    },
+    "rc325-10": {
+      "slug": "rc325-10",
+      "issue": "#949",
+      "desc": "nested a underscore in a olist",
+      "source": "[[span class=\"w0\"]]\n[[a href=\"#a1\"]]\n# @@**raw**@@\n# [[a_ href=\"#k\"]]sa[[/a]] x[[footnote]]fn[[/footnote]]\n[[/a]]\n[[/span]]",
+      "source_sha256": "d6658d1fcf2ea07046d3827b89e019aa7dd4d2d55e6e1705249e349eeca5e9d8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><span class=\"w0\"><br />\n<a href=\"#a1\"></a></span></p>\n<ol>\n<li><span class=\"w0\"><a href=\"#a1\"><span style=\"white-space: pre-wrap;\">**raw**</span></a></span></li>\n<li><span class=\"w0\"><a href=\"#k\">sa</a> x<sup class=\"footnoteref\"><a id=\"footnoteref-109676-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-109676-1')\">1</a></sup></span></li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-109676-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-109676-1')\">1</a>. fn</div>\n</div>",
+      "live_html_sha256": "489f9603034e5c21a446c63f3e13296dd904c78472bcc3ad7dc11b651324e43e"
+    },
+    "rc325-11": {
+      "slug": "rc325-11",
+      "issue": "#949",
+      "desc": "nested a underscore in a ulist",
+      "source": "[[a href=\"#a1\"]]\n* item1\n* [[a_ href=\"#k\"]]sa[[/a]] tail\n[[/a]]",
+      "source_sha256": "ac284e531fa42f4c6009dc3c7510da55f050d75377df1f993541d07eb9cbc921",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<a href=\"#a1\"><br />\n* item1<br />\n*</a> <a href=\"#k\">sa</a> tail",
+      "live_html_sha256": "94cd449156f4a50507d104e6ecdcd877cd53e723aa18dbb4c08dca29e6361d23"
+    },
+    "rc325-12": {
+      "slug": "rc325-12",
+      "issue": "#949",
+      "desc": "nested a in a olist unscored",
+      "source": "[[a href=\"#a1\"]]\n# item1\n# [[a href=\"#k\"]]ua[[/a]] tail\n[[/a]]",
+      "source_sha256": "3f50be42ef157b311a21ecaa6394472061d3512b4493662f3325447a0322b5bc",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a1\"></a></p>\n<ol>\n<li><a href=\"#a1\">item1</a></li>\n<li><a href=\"#a1\"></a><a href=\"#a1\"></a><a href=\"#k\">ua</a> tail</li>\n</ol>",
+      "live_html_sha256": "d4df4962d20a67ecc7db4152bcc8f9f3dfcd6f5a258da61cb56da857e290d74d"
+    },
+    "rc325-13": {
+      "slug": "rc325-13",
+      "issue": "#949",
+      "desc": "nested a underscore in a blockquote",
+      "source": "[[a href=\"#a1\"]]\n> q1\n> [[a_ href=\"#k\"]]sa[[/a]] tail\n[[/a]]",
+      "source_sha256": "15cb74b0faa144a2dc80ae36ea1ab6d1d76d19fad3108348a8a5344d22b5c97c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a1\"></a></p>\n<blockquote><a href=\"#a1\"></a>\n<p>q1<a href=\"#k\">sa</a> tail</p>\n</blockquote>",
+      "live_html_sha256": "3a09d3b5bbb39d3199f636850cfec978b6042899288c4d26d67401226c8468e2"
+    },
+    "rc325-14": {
+      "slug": "rc325-14",
+      "issue": "#949",
+      "desc": "nested a underscore in a heading",
+      "source": "[[a href=\"#a1\"]]\n+* h1\n++* [[a_ href=\"#k\"]]sa[[/a]]\n[[/a]]",
+      "source_sha256": "893ab754225b60c731e8d7de8c8f757da5ad8e464176f3f5f479d438688138ea",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a1\"></a></p>\n<h1><a href=\"#a1\"><span>h1</span></a></h1>\n<h2><a href=\"#a1\"></a><a href=\"#k\">sa</a></h2>",
+      "live_html_sha256": "db52557e7223ba94bb3a5031aa0e20bd3248265241f9b1d3549f4368bc6c7c94"
+    },
+    "rc325-15": {
+      "slug": "rc325-15",
+      "issue": "#949",
+      "desc": "nested a underscore in a div underscore pipetable",
+      "source": "[[a href=\"#a0\"]]\n[[div_ class=\"u1\"]]\n|| [[a_ href=\"#k\"]]sa[[/a]] || {{mono}} ||\n[[/div]]\n[[/a]]",
+      "source_sha256": "e5db52552d1b457b3b6ca59216cd8720b71c48d9b97c8cbba5048a05a972705b",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<div class=\"u1\"><a href=\"#a0\">||</a><a href=\"#a0\"></a> <a href=\"#k\">sa</a> || <tt>mono</tt> ||</div>",
+      "live_html_sha256": "6190f7b0b4841a4f0b707b8d4ac05919c040c353b51946bf75e86f46ca443804"
+    },
+    "rc325-16": {
+      "slug": "rc325-16",
+      "issue": "#949",
+      "desc": "nested a in a div underscore text space",
+      "source": "[[a href=\"#a0\"]]\n[[div_ class=\"u1\"]]\nfoo [[a_ href=\"#k\"]]sa[[/a]] bar\n[[/div]]\n[[/a]]",
+      "source_sha256": "7ba1940d87819091d01b9fd5b4c9523d3bbb23781638a2acf4cde3d719ad869f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<div class=\"u1\"><a href=\"#a0\">foo</a><a href=\"#a0\"></a> <a href=\"#k\">sa</a> bar</div>",
+      "live_html_sha256": "3b42e7b2c4950c3bd5ceb92447fe7bbc43ae3c350dd3c9cd42b4f0cb5816551b"
+    },
+    "rc325-17": {
+      "slug": "rc325-17",
+      "issue": "#949",
+      "desc": "nested a in a div pipetable",
+      "source": "[[a href=\"#a0\"]]\n[[div class=\"d1\"]]\n|| [[a_ href=\"#k\"]]sa[[/a]] || b ||\n[[/div]]\n[[/a]]",
+      "source_sha256": "3986da1903cde0e2c6b1a19918a80d0b5aa0962a0d1997b92c5fb1101dfa0cd3",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<div class=\"d1\"><a href=\"#a0\"></a>\n<table class=\"wiki-content-table\">\n<tr>\n<td><a href=\"#k\">sa</a></td>\n<td>b</td>\n</tr>\n</table>\n</div>",
+      "live_html_sha256": "585231a554082e0d6c153594a27a62cf705c299ba65b4f7838ada679b0a30314"
+    },
+    "rc325-18": {
+      "slug": "rc325-18",
+      "issue": "#949",
+      "desc": "nested a inline space control",
+      "source": "[[a href=\"#a0\"]]hello [[a href=\"#k\"]]world[[/a]][[/a]]",
+      "source_sha256": "80cbba4c56c0459e2f1878fa19174379b7965647c506af3b6422b79aaad46220",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:39:30.669399+00:00",
+      "live_html": "<p><a href=\"#a0\">hello</a> <a href=\"#k\">world</a></p>",
+      "live_html_sha256": "2c2961802fcacac9acdb51737e5ca365f5a8895d26f5c4484ed729622938edda"
+    }
+  }
+}
