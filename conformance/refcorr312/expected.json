@@ -1,0 +1,22 @@
+{
+  "rc312-01": "<h1><span>Head A<a href=\"https://example.com\"></a></span></h1>\n<span>body</span>",
+  "rc312-02": "<h2><span>Subhead <a href=\"https://example.com\"></a></span></h2>\n<span>body</span>",
+  "rc312-03": "<h1><span>Head A<a href=\"https://example.com\"></a></span></h1>\n<span>body: t1 : d1<br /></span>\n<dl>\n<dt><span>t2</span></dt>\n<dd><span>d2</span></dd>\n</dl>",
+  "rc312-04": "<h1><span>Head A<a href=\"https://example.com\">body</a></span></h1>",
+  "rc312-05": "<h1><span>Head A<a href=\"https://example.com\"></a></span></h1>\n<p><span>body<br /></span></p>",
+  "rc312-06": "<ul>\n<li>item 1<a href=\"https://example.com\">in-a</a>\n<div class=\"code\">\n<pre><code>line 1</code></pre></div>\n</li>\n</ul>",
+  "rc312-07": "<ol>\n<li>item 1<a href=\"https://example.com\">in-a</a>\n<div class=\"code\">\n<pre><code>line 1</code></pre></div>\n</li>\n</ol>",
+  "rc312-08": "<ul>\n<li>item 1<a href=\"https://example.com\">in-a</a>\n<div class=\"code\">\n<pre><code>line 1</code></pre></div>\n</li>\n</ul>",
+  "rc312-09": "<ul>\n<li>first</li>\n<li>second<a href=\"https://example.com\">in-a</a>\n<div class=\"code\">\n<pre><code>line 1</code></pre></div>\n</li>\n</ul>",
+  "rc312-10": "lead<a href=\"https://example.com\">in-a</a>\n<div class=\"code\">\n<pre><code>line 1</code></pre></div>",
+  "rc312-11": "before<a href=\"https://example.com\"></a>\n<hr />\n<p>mid</p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nafter",
+  "rc312-12": "before<a href=\"https://example.com\"></a>\n<hr />\n<p>midafter</p>",
+  "rc312-13": "before<a href=\"https://example.com\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>mid</p>\n<hr />\nafter",
+  "rc312-14": "<a href=\"https://example.com\"></a>\n<hr />\n<p>mid</p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nafter",
+  "rc312-15": "before<a href=\"https://example.com\"></a>\n<blockquote>\n<p>quoted</p>\n</blockquote>\nafter",
+  "rc312-16": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>",
+  "rc312-17": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>",
+  "rc312-18": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>\n<p>para</p>",
+  "rc312-19": "<table class=\"wiki-content-table\">\n<tr>\n<td>x</td>\n<td>y</td>\n</tr>\n</table>",
+  "rc312-20": "prose<a href=\"https://example.com\">in-a</a>\n<h1><span>AfterProse</span></h1>"
+}
