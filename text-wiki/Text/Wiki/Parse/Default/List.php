@@ -274,8 +274,9 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                                 || empty($aTok[1]['scored'])) {
                                 return $m[0];
                             }
-                            $isVoidBlock = in_array($bTok[0], array('Clearfloat', 'Horiz'), true);
-                            $isContainer = in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
+                            $isVoidBlock = in_array($bTok[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_STANDALONE_BLOCK_RULES, true);
+                            $isContainer = in_array($bTok[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)
+                                && $bTok[0] !== 'Blockquote'
                                 && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
                             if (!$isVoidBlock && !$isContainer) {
                                 return $m[0];
@@ -305,11 +306,12 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                             if (!$isScoredPlainEnd) {
                                 return $m[0];
                             }
-                            if ($hStart[0] !== 'Heading' || !isset($hStart[1]['type'])
-                                || ($hStart[1]['type'] !== 'start' && $hStart[1]['type'] !== 'start-notoc')) {
+                            if (!isset($hStart[1]['type'])
+                                || ($hStart[1]['type'] !== 'start' && $hStart[1]['type'] !== 'start-notoc')
+                                || !in_array($hStart[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)) {
                                 return $m[0];
                             }
-                            if ($hEnd[0] !== 'Heading' || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
+                            if ($hEnd[0] !== $hStart[0] || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
                                 return $m[0];
                             }
                             if (isset($m[6]) && $m[6] !== '') {
@@ -324,16 +326,13 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                         break;
                     }
                 }
-                // REFCORR333 (#974): when a scored [[div_]] ends with a native list item
-                // and is immediately followed on the next line by another native list
-                // (no blank line), attach <Div:end,scored> to the preceding list item so
-                // the native list run spans the div closer and Stage 2 libtidy splits the
-                // post-div items cleanly (matching live Wikidot).
+                // A scored container end between native list items (no blank line)
+                // attaches to the preceding item so the run spans the closer.
                 $this->wiki->source = preg_replace_callback(
                     '/^([ ]*[*#] [^\n]*)\n(' . $d . '(\d+)' . $d . ')(?=\n[*#] )/m',
                     function ($m) use ($self) {
                         $tok = isset($self->wiki->tokens[(int)$m[3]]) ? $self->wiki->tokens[(int)$m[3]] : null;
-                        if ($tok !== null && $tok[0] === 'Div'
+                        if ($tok !== null && in_array($tok[0], array('Div', 'Note', 'Collapsible', 'Divalign'), true)
                             && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
                             && !empty($tok[1]['scored'])) {
                             return $m[1] . $m[2];
