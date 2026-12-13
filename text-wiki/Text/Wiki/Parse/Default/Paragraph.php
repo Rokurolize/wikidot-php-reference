@@ -319,6 +319,52 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
      * trailing CR/LF stripped, preserving any trailing horizontal whitespace)
      * consists solely of a single balanced early-tokenized scored Span pair.
      */
+    // REFCORR265 (#724): check whether a run starts with a balanced scored
+    // [[span_]] pair immediately followed by List:explicit_list_start.
+    protected function runIsScoredSpanBeforeExplicitList(array $segments) {
+        $depth = 0;
+        foreach ($segments as $i => $seg) {
+            if (isset($seg['token'])) {
+                $tok = isset($this->wiki->tokens[$seg['token']])
+                    ? $this->wiki->tokens[$seg['token']] : null;
+                if ($tok !== null && $tok[0] === 'Span' && isset($tok[1]['type'])) {
+                    if ($tok[1]['type'] === 'start') {
+                        if ($i === 0) {
+                            if (empty($tok[1]['scored'])) {
+                                return false;
+                            }
+                            $depth = 1;
+                        } elseif ($depth > 0) {
+                            $depth++;
+                        } else {
+                            return false;
+                        }
+                    } elseif ($tok[1]['type'] === 'end') {
+                        if ($depth <= 0) {
+                            return false;
+                        }
+                        $depth--;
+                        if ($depth === 0) {
+                            $next = isset($segments[$i + 1]) ? $segments[$i + 1] : null;
+                            if ($next !== null && isset($next['token'])
+                                && isset($this->wiki->tokens[$next['token']])
+                                && $this->wiki->tokens[$next['token']][0] === 'List'
+                                && Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[$next['token']]) === 'explicit_list_start') {
+                                return true;
+                            }
+                            return false;
+                        }
+                    }
+                } elseif ($depth === 0) {
+                    return false;
+                }
+            } elseif ($depth === 0 && trim($seg['text']) !== '') {
+                return false;
+            }
+        }
+        return false;
+    }
+
     protected function runIsStandaloneScoredSpan($rtrimmedRun, $delim) {
         $len = strlen($rtrimmedRun);
         if ($len === 0 || $rtrimmedRun[0] !== $delim || $rtrimmedRun[$len - 1] !== $delim) {
@@ -530,6 +576,13 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $lineStart = strrpos($out, "\n");
                 $sameLine = substr($out, $lineStart === false ? 0 : $lineStart + 1);
                 if (trim($sameLine) !== '') {
+                    $leadSpanId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($sameLine, $delim);
+                    if ($leadSpanId !== null
+                        && isset($this->wiki->tokens[$leadSpanId])
+                        && $this->wiki->tokens[$leadSpanId][0] === 'Span'
+                        && !empty($this->wiki->tokens[$leadSpanId][1]['scored'])) {
+                        $this->scopedScoredSpans[$leadSpanId] = true;
+                    }
                     $out .= "\n\n";
                 }
                 $out .= $whole;
@@ -1630,9 +1683,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         }
         if ($this->wiki->tokens[$key][0] === 'Span'
             && !empty($this->wiki->tokens[$key][1]['scored'])
-            && empty($this->scopedScoredSpans[$key])
-            && $this->runIsStandaloneScoredSpan($rtrimmedRun, $delim)) {
-            return $run;
+            && empty($this->scopedScoredSpans[$key])) {
+            if ($this->runIsStandaloneScoredSpan($rtrimmedRun, $delim)) {
+                return $run;
+            }
+            if ($hasExplicitListStart
+                && !$this->runHasTrailingTextAfterListEnd($segments)
+                && $this->runIsScoredSpanBeforeExplicitList($segments)) {
+                return $run;
+            }
         }
 
         // look at the token and see if it's skippable (if we skip,

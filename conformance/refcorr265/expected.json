@@ -1,0 +1,18 @@
+{
+  "rc265-01": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-02": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-03": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-04": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-05": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-06": "<table>\n<tr>\n<td>t</td>\n</tr>\n</table>\n<span class=\"s\">text</span>",
+  "rc265-07": "<p><span class=\"s\">line1<br />\nline2</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-08": "<p>lead <span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-09": "<p><span class=\"s\">text</span> tail</p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-10": "<p><span class=\"s\"><span class=\"i\">in</span></span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-11": "<p><span class=\"s\">a</span> <span class=\"t\">b</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+  "rc265-12": "<span class=\"s\">text</span>\n<div>\n<p>d</p>\n</div>",
+  "rc265-13": "<span class=\"s\">text</span>\n<div>d</div>",
+  "rc265-14": "<p><span class=\"s\">text</span>|| a || b ||</p>",
+  "rc265-15": "<p><span class=\"s\">text</span>* item</p>",
+  "rc265-16": "<span class=\"s\">text</span>\n<ul>\n<li>x</li>\n</ul>\n<br />"
+}

@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "round": "REFCORR265",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "Account B",
+    "capture_method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule",
+    "saved_source_matches": true,
+    "issues": [
+      "Rokurolize/wikidot-php-reference#724"
+    ]
+  },
+  "cases": {
+    "rc265-01": {
+      "slug": "w118-fix724-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-01",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "37ca84932e262c82f10fc5fce10f806293faab883c63915f1c09cfa8554f35c5",
+      "live_html": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "4583638f4989cc5ac1eb259f42b228c68042fe25d869a48b2d666c1acc510214",
+      "saved_source_matches": true
+    },
+    "rc265-02": {
+      "slug": "w118-fix724-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-02",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "5f85ec168a4225013303b0ce8315d8f2f5ed4155c295dcb19148451f1e5c5fe6",
+      "live_html": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "4583638f4989cc5ac1eb259f42b228c68042fe25d869a48b2d666c1acc510214",
+      "saved_source_matches": true
+    },
+    "rc265-03": {
+      "slug": "w118-fix724-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-03",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]][[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "2d63291791a59a61096719066d7ce79e0ad43b9d42563a78c7bb8a9235cfad7b",
+      "live_html": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "4583638f4989cc5ac1eb259f42b228c68042fe25d869a48b2d666c1acc510214",
+      "saved_source_matches": true
+    },
+    "rc265-04": {
+      "slug": "w118-fix724-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-04",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]] \n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "6396eff1a7dddda73c98de69a5caae8394a94519ddb8f4d68a010d7f11810131",
+      "live_html": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "4583638f4989cc5ac1eb259f42b228c68042fe25d869a48b2d666c1acc510214",
+      "saved_source_matches": true
+    },
+    "rc265-05": {
+      "slug": "w118-fix724-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-05",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span class=\"s\"]]text[[/span]]\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "e5e16bc9285994fb7df256d89ed96dd81a025d135cd3c5030df4c2cb578fbae6",
+      "live_html": "<p><span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "4583638f4989cc5ac1eb259f42b228c68042fe25d869a48b2d666c1acc510214",
+      "saved_source_matches": true
+    },
+    "rc265-06": {
+      "slug": "w118-fix724-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-06",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]\n[[span_ class=\"s\"]]text[[/span]]",
+      "source_sha256": "9100004da4432cfd0d14d0e66112721853fa3f206b87166d0a2ebfa71db0ab9a",
+      "live_html": "<table>\n<tr>\n<td>t</td>\n</tr>\n</table>\n<span class=\"s\">text</span>",
+      "live_html_sha256": "e6624b55c5a2283780e63be4cdc4345f0d0b3190777ed4e0e4aa719963dc3fc4",
+      "saved_source_matches": true
+    },
+    "rc265-07": {
+      "slug": "w118-fix724-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-07",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]line1\nline2[[/span]]\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "70ec7e03caf10062e9e5f106e882566dfa1094eb93d8b56a9f6620a02d03bcd9",
+      "live_html": "<p><span class=\"s\">line1<br />\nline2</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "620fde5e746cfad2f5e760f61cca003876b46f02bd4a6bdd5f3b59b27b3b9681",
+      "saved_source_matches": true
+    },
+    "rc265-08": {
+      "slug": "w118-fix724-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-08",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "lead [[span_ class=\"s\"]]text[[/span]]\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "4474b12c340314fa796187e454a61ca283d2307a03ac3c0883668ac6bafcb6ba",
+      "live_html": "<p>lead <span class=\"s\">text</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "f6ba9eb22158274627b0578a734bc6ecd5ff7a14fb4df11f60505cb072c8333b",
+      "saved_source_matches": true
+    },
+    "rc265-09": {
+      "slug": "w118-fix724-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-09",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]] tail\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "f5c4658774803a0cd5cc52767b50f12fdb15695e6644cd033139582f499cab70",
+      "live_html": "<p><span class=\"s\">text</span> tail</p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "e659b4e16673510f52f1c775ed4ff2a02eb0b41896aa5c1a183310edb947e359",
+      "saved_source_matches": true
+    },
+    "rc265-10": {
+      "slug": "w118-fix724-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-10",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]][[span class=\"i\"]]in[[/span]][[/span]]\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "5812c68cbec2851660b7025aafa1965feeb3db2f645d9330ddeccba9adfb8670",
+      "live_html": "<p><span class=\"s\"><span class=\"i\">in</span></span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "e2fb75a9a533a9c22a0d7cd3adc3131e5cb1b327d994b531fd60d5082501fd47",
+      "saved_source_matches": true
+    },
+    "rc265-11": {
+      "slug": "w118-fix724-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-11",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]a[[/span]] [[span_ class=\"t\"]]b[[/span]]\n[[table]][[row]][[cell]]t[[/cell]][[/row]][[/table]]",
+      "source_sha256": "2973972e93931a638f4ff19b3fc33ae91ee16610846125c91e578398100e5d73",
+      "live_html": "<p><span class=\"s\">a</span> <span class=\"t\">b</span></p>\n<table>\n<tr>\n<td>t</td>\n</tr>\n</table>",
+      "live_html_sha256": "4bfa37675109137335b17a320b5838b9bc31180c2eb79e101d7a2c80373c6dd8",
+      "saved_source_matches": true
+    },
+    "rc265-12": {
+      "slug": "w118-fix724-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-12",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n[[div]]\nd\n[[/div]]",
+      "source_sha256": "c0410042a9d7739f2f493fbe8689d72b085d1df6c9a43393f12d7b1dda6543eb",
+      "live_html": "<span class=\"s\">text</span>\n<div>\n<p>d</p>\n</div>",
+      "live_html_sha256": "6fcffc96486d9b163c319f97aa93da984a4d5041e0146a7ffafae41f90677e18",
+      "saved_source_matches": true
+    },
+    "rc265-13": {
+      "slug": "w118-fix724-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-13",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n[[div_]]\nd\n[[/div]]",
+      "source_sha256": "e86fdf32329c2c4d1b43c559c7219d04346c5abbf8dd92418895ce64d30d1e45",
+      "live_html": "<span class=\"s\">text</span>\n<div>d</div>",
+      "live_html_sha256": "1536ea625a834d2ae54378782f8202e67cf64dd5ce7f710db6693d168dc8982f",
+      "saved_source_matches": true
+    },
+    "rc265-14": {
+      "slug": "w118-fix724-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-14",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n|| a || b ||",
+      "source_sha256": "d693c7bcb81f083f8d039536ac45b6f02e290fa088d7ab575eba9cd0ff96055e",
+      "live_html": "<p><span class=\"s\">text</span>|| a || b ||</p>",
+      "live_html_sha256": "4cc4a45d0e7a5a71cf1b9a9a1f7585b615549580627dd760e5167d209c60fae0",
+      "saved_source_matches": true
+    },
+    "rc265-15": {
+      "slug": "w118-fix724-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-15",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n* item",
+      "source_sha256": "cf6d82ddc4e2dcc9a099069828e5e5301d44fe69bcdcee0b7f1ac924f3a30d5f",
+      "live_html": "<p><span class=\"s\">text</span>* item</p>",
+      "live_html_sha256": "d299018e32ca1ef0bf92aa577a1bf1d3326eae082aeee6d1462d8b970e4d00df",
+      "saved_source_matches": true
+    },
+    "rc265-16": {
+      "slug": "w118-fix724-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w118-fix724-16",
+      "issue": "Rokurolize/wikidot-php-reference#724",
+      "source": "[[span_ class=\"s\"]]text[[/span]]\n[[ul]][[li]]x[[/li]][[/ul]]",
+      "source_sha256": "a7be20cae25922e83c5a8e8e7c42faab6356aaae68c9f10acc2e44ba17b6d8b4",
+      "live_html": "<span class=\"s\">text</span>\n<ul>\n<li>x</li>\n</ul>\n<br />",
+      "live_html_sha256": "0ec7c8b956c4772c4976353f9d159202de9bff5eaf11507c4229bb838fb2e243",
+      "saved_source_matches": true
+    }
+  }
+}
