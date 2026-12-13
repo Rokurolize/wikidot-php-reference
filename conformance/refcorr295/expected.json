@@ -1,0 +1,12 @@
+{
+  "rc295-01": "<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n<dt>t2</dt>\n<dd>v2</dd>\n</dl>",
+  "rc295-02": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n</dl>\n<p>after</p>\n</div>\n</div>\n</div>",
+  "rc295-03": "<dl>\n<dt>t1</dt>\n<dd>\n<div>line1</div>\n</dd>\n</dl>\nline2<br />\nafter",
+  "rc295-04": "<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n</dl>\n<p>after</p>",
+  "rc295-05": "<dl>\n<dt>t1</dt>\n<dd>\n<div class=\"x\">body</div>\n</dd>\n</dl>",
+  "rc295-06": "<dl>\n<dt>t1</dt>\n<dd>\n<div>b1</div>\n</dd>\n<dt>t2</dt>\n<dd>\n<div>b2</div>\n</dd>\n</dl>\n<p>after</p>",
+  "rc295-07": "<dl>\n<dt>t1</dt>\n<dd>\n<div>p1</div>\n</dd>\n</dl>\np2<br />\nafter",
+  "rc295-08": "<dl>\n<dt>t1</dt>\n<dd>\n<div class=\"o\">\n<div class=\"i\">inner</div>\n</div>\n</dd>\n</dl>\n<p>after</p>",
+  "rc295-09": "<dl>\n<dt>t1</dt>\n<dd></dd>\n</dl>\n<p>body</p>\n<br />\n<dl>\n<dt>t2</dt>\n<dd>v2</dd>\n</dl>",
+  "rc295-10": "<dl>\n<dt>t1</dt>\n<dd></dd>\n</dl>\n<p>body</p>\n<br />\nafter"
+}

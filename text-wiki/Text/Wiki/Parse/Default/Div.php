@@ -251,23 +251,33 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 $body = substr($body, 0, strlen($body) - strlen($tcm[0])) . ($hadTrailingNl ? "\n" : '');
             }
             if (preg_match('/[\r\n]+$/', $body)) {
-                // #2625: a scored [[div_]] inline inside a `||` simple table row
-                // must not retain a trailing newline before the Div end token, or
-                // Table.php splits the row and drops the cell while leaking </div>||.
+                // #2625 + REFCORR295 (#852): a scored [[div_]] inline inside a `||`
+                // simple table row or `: ` definition-list item must not retain a
+                // trailing newline before the Div end token; otherwise Table.php
+                // leaks `</div>||`, and Deflist.php terminates `</dd></dl>` before
+                // `$end`, orphaning `</div>` outside `<dl>` (splitting consecutive
+                // `: ` items, closing enclosing `[[collapsible]]` early, and turning
+                // trailing text into `<br />` instead of `<p>`).
                 $inlineTableCell = false;
+                $inlineDeflist = false;
                 if ($matches[1] === '') {
                     if (isset($matches[7])) {
                         $inlineTableCell = (bool)$matches[7];
-                    } elseif (isset($matches[6])) {
+                    }
+                    if (isset($matches[6])) {
                         $openStart = intval($matches[6]);
                         $srcLen = strlen($this->wiki->source);
                         $lineStart = ($openStart > 0)
                             ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
                             : false;
                         $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
-                        if ($openStart - $lineStartPos >= 2
-                            && substr($this->wiki->source, $lineStartPos, 2) === '||') {
-                            $inlineTableCell = true;
+                        if ($openStart - $lineStartPos >= 2) {
+                            $lineLead = substr($this->wiki->source, $lineStartPos, 2);
+                            if (!isset($matches[7]) && $lineLead === '||') {
+                                $inlineTableCell = true;
+                            } elseif ($lineLead === ': ') {
+                                $inlineDeflist = true;
+                            }
                         }
                     }
                 }
@@ -277,26 +287,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // consumes the end token in the trailing cell and leaves <div>
                 // unclosed.
                 $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\r?\n$/', $body) === 1);
-                $body = rtrim($body, "\r\n") . (($inlineTableCell || $endsWithPipeRow) ? '' : "\n");
+                $body = rtrim($body, "\r\n") . (($inlineTableCell || $inlineDeflist || $endsWithPipeRow) ? '' : "\n");
             }
-            // REFCORR293 (#847): when scored [[div_]] opens inline on a `:` Deflist
-            // line, Deflist closes `</dd></dl>\n\n` before $end, leaving $end orphaned
-            // ahead of the next line; add a trailing newline so Newline/Paragraph
-            // start a fresh <p> instead of `<br />\nafter`.
-            $deflistInlineEndNl = '';
-            if ($matches[1] === '' && isset($matches[6])) {
-                $openStart = intval($matches[6]);
-                $srcLen = strlen($this->wiki->source);
-                $lineStart = ($openStart > 0)
-                    ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
-                    : false;
-                $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
-                if ($openStart - $lineStartPos >= 2
-                    && substr($this->wiki->source, $lineStartPos, 2) === ': ') {
-                    $deflistInlineEndNl = "\n";
-                }
-            }
-            return $matches[1] . $matches[1] . $start . $body . $end . $deflistInlineEndNl;
+            return $matches[1] . $matches[1] . $start . $body . $end;
         }
 
         if (!empty($matches[5])) {
