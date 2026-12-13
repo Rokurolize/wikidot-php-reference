@@ -1,0 +1,200 @@
+{
+  "provenance": {
+    "round": "REFCORR334",
+    "issues": [
+      976,
+      977,
+      978
+    ],
+    "site_url": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "captured_at_utc": "2026-12-13T13:15:03.110832+00:00",
+    "before_pass": 2,
+    "before_fail": 13,
+    "total": 15
+  },
+  "cases": {
+    "refcorr334-01": {
+      "id": "refcorr334-01",
+      "page": "refcorr334-01",
+      "description": "Issue #976 repro (fz265-06): * list + scored [[a_]] wrapping ---- and ~~~~",
+      "source": "* li1 [[a_ href=\"#a1\"]]\n----\n~~~~\n[[/a]]\n: t1 : d1 [[span_ class=\"s1\"]]\n~~~~<\n----\n[[/span]]",
+      "source_sha256": "ec73f07695c081672779831e5b54d540fcacbc7951776af37be25763e2d046bc",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>li1 <a href=\"#a1\"></a>\n<hr /></li>\n</ul>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n: t1 : d1\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<hr />",
+      "live_html_sha256": "7ca57229b797b2d4d79abb07f9d9ca3122913e5381b1723c0eb9dc5fdb78e350",
+      "before_local_html": "<ul>\n<li>li1 <a href=\"#a1\"></a></li>\n</ul>\n<hr />\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>\n: t1 : d1\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<hr />",
+      "before_matched": false
+    },
+    "refcorr334-02": {
+      "id": "refcorr334-02",
+      "page": "refcorr334-02",
+      "description": "Issue #976 minimal: * list + scored [[a_]] wrapping ---- only",
+      "source": "* li1 [[a_ href=\"#a1\"]]\n----\n[[/a]]",
+      "source_sha256": "f2e1f2fb2c0d6ab6b6332982fefb338869d0641ef96c47391f3583b631b2cbf0",
+      "saved_source_matches": true,
+      "live_html": "* li1 <a href=\"#a1\"></a>\n<hr />",
+      "live_html_sha256": "47d12a958f3bc6305a3f4b419bf08e62efa259e3c524538e58fc9781408b45f5",
+      "before_local_html": "* li1 <a href=\"#a1\"></a>\n<hr />",
+      "before_matched": true
+    },
+    "refcorr334-03": {
+      "id": "refcorr334-03",
+      "page": "refcorr334-03",
+      "description": "Issue #976 variant: # list + scored [[a_]] wrapping ---- and ~~~~",
+      "source": "# li1 [[a_ href=\"#a1\"]]\n----\n~~~~\n[[/a]]",
+      "source_sha256": "e40a9a509de998bbcc0e1c16641011e22727ce9e4509365ec7ebe529952e2656",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>li1 <a href=\"#a1\"></a>\n<hr /></li>\n</ol>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+      "live_html_sha256": "54a91246150cd4022586047afed72c5772e8374530338a01363bdd668cec1314",
+      "before_local_html": "<ol>\n<li>li1 <a href=\"#a1\"></a></li>\n</ol>\n<hr />\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>",
+      "before_matched": false
+    },
+    "refcorr334-04": {
+      "id": "refcorr334-04",
+      "page": "refcorr334-04",
+      "description": "Issue #976 variant: : deflist + scored [[a_]] wrapping ---- and ~~~~",
+      "source": ": t1 : d1 [[a_ href=\"#a1\"]]\n----\n~~~~\n[[/a]]",
+      "source_sha256": "aa8ba66c18ca57846e56b7729edef1e251ac471cd9a9ffdb84949d45892321e9",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"#a1\"></a>\n<hr /></dd>\n</dl>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+      "live_html_sha256": "4b5e95800003371627bf9b991e181d34480085e4aabfbfaf3c4c5cceb11501cd",
+      "before_local_html": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"#a1\"></a></dd>\n</dl>\n<hr />\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>",
+      "before_matched": false
+    },
+    "refcorr334-05": {
+      "id": "refcorr334-05",
+      "page": "refcorr334-05",
+      "description": "Issue #976 variant: * list + scored [[a_]] wrapping ~~~~ then ----",
+      "source": "* li1 [[a_ href=\"#a1\"]]\n~~~~\n----\n[[/a]]",
+      "source_sha256": "1b2546df75ec3de4ab2e69d3ff42aaec4dd36d4360846638b054a8706aa4ad2a",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>li1 <a href=\"#a1\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</li>\n</ul>\n<hr />",
+      "live_html_sha256": "6040ecf1f8b5072606fd8ca135562407ad39135795c805624828942eddeff604",
+      "before_local_html": "<ul>\n<li>li1 <a href=\"#a1\"></a></li>\n</ul>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>\n<hr />",
+      "before_matched": false
+    },
+    "refcorr334-06": {
+      "id": "refcorr334-06",
+      "page": "refcorr334-06",
+      "description": "Issue #976 control: * list + unscored [[a]] wrapping ---- and ~~~~",
+      "source": "* li1 [[a href=\"#a1\"]]\n----\n~~~~\n[[/a]]",
+      "source_sha256": "e286f69d1f1a2e96d8a4f1f45700cfdd39dc18e5f310de0e3995c5c1bba5b804",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>li1 <a href=\"#a1\"></a></li>\n</ul>\n<hr />\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>\n<p><a href=\"#a1\"></a></p>",
+      "live_html_sha256": "e75e696b1eddd18ce448cbedcf376433d4445c94ac0d2a7907428e10782d4b36",
+      "before_local_html": "<ul>\n<li>li1 <a href=\"#a1\"></a></li>\n</ul>\n<hr />\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>\n<p><a href=\"#a1\"></a></p>",
+      "before_matched": true
+    },
+    "refcorr334-07": {
+      "id": "refcorr334-07",
+      "page": "refcorr334-07",
+      "description": "Issue #977 repro (fz265-11): scored [[a_]] spanning > / >> blockquote into * list before > q4",
+      "source": "> q1 [[a_ href=\"#a1\"]]\n>> q2\n> q3\n* li1\n[[/a]]\n> q4",
+      "source_sha256": "89b802d5c7e57e6f1fa1e1e2c1ef43921966d8bf790e841a3e1895d2dc21fd11",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>q1 <a href=\"#a1\"></a>\n<blockquote>\n<p>q2</p>\n</blockquote>\n<p>q3</p>\n</blockquote>\n<ul>\n<li>li1</li>\n</ul>\n<p>q4</p>",
+      "live_html_sha256": "0f033de88fa8b1a78dc7ac262b05cb25547d0d371dc626a572d0056163fe1031",
+      "before_local_html": "<blockquote>q1 <a href=\"#a1\"></a>\n<blockquote>\n<p>q2</p>\n</blockquote>\n<p>q3</p>\n</blockquote>\n<ul>\n<li>li1</li>\n</ul>\n<blockquote>\n<p>q4</p>\n</blockquote>",
+      "before_matched": false
+    },
+    "refcorr334-08": {
+      "id": "refcorr334-08",
+      "page": "refcorr334-08",
+      "description": "Issue #977 minimal: scored [[a_]] spanning > blockquote into * list before > q3",
+      "source": "> q1 [[a_ href=\"#a1\"]]\n> q2\n* li1\n[[/a]]\n> q3",
+      "source_sha256": "38eedee3b5518c62785a5c31da953f8a95161823011397c0aa5c5164f6106493",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ul>\n<li><a href=\"#a1\">li1</a></li>\n</ul>\n<p>q3</p>",
+      "live_html_sha256": "dfd26db13f47cd3d9e67e65bec63e0376d69bc011c23badcdf96c5258478d08d",
+      "before_local_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ul>\n<li><a href=\"#a1\">li1</a></li>\n</ul>\n<blockquote>\n<p>q3</p>\n</blockquote>",
+      "before_matched": false
+    },
+    "refcorr334-09": {
+      "id": "refcorr334-09",
+      "page": "refcorr334-09",
+      "description": "Issue #977 variant: scored [[a_]] spanning > blockquote into # list before > q3",
+      "source": "> q1 [[a_ href=\"#a1\"]]\n> q2\n# li1\n[[/a]]\n> q3",
+      "source_sha256": "3445338b861b1a9c9dfb84dd7231d8d05fa3708a0dad68a3e21fb3d84e3c1071",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ol>\n<li><a href=\"#a1\">li1</a></li>\n</ol>\n<p>q3</p>",
+      "live_html_sha256": "5bbf5d2b24273dfade3cb3d4e19ad87073cf617cc4480db167a0492469da8323",
+      "before_local_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ol>\n<li><a href=\"#a1\">li1</a></li>\n</ol>\n<blockquote>\n<p>q3</p>\n</blockquote>",
+      "before_matched": false
+    },
+    "refcorr334-10": {
+      "id": "refcorr334-10",
+      "page": "refcorr334-10",
+      "description": "Issue #977 variant: scored [[a_]] spanning > blockquote into : deflist before > q3",
+      "source": "> q1 [[a_ href=\"#a1\"]]\n> q2\n: t1 : d1\n[[/a]]\n> q3",
+      "source_sha256": "1e94abaf2dd7ffceeec12f9bb261d7a812facddcc4d1478b15f4cba70ba081eb",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<dl>\n<dt><a href=\"#a1\">t1</a></dt>\n<dd><a href=\"#a1\">d1</a></dd>\n</dl>\n<p>q3</p>",
+      "live_html_sha256": "abd56df5ad26a3b930ff3591241a4fc54528bc5c55ddae3e6945f702d531d539",
+      "before_local_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<dl>\n<dt><a href=\"#a1\">t1</a></dt>\n<dd><a href=\"#a1\">d1</a></dd>\n</dl>\n<blockquote>\n<p>q3</p>\n</blockquote>",
+      "before_matched": false
+    },
+    "refcorr334-11": {
+      "id": "refcorr334-11",
+      "page": "refcorr334-11",
+      "description": "Issue #977 control: blank line between [[/a]] and > q4",
+      "source": "> q1 [[a_ href=\"#a1\"]]\n> q2\n* li1\n[[/a]]\n\n> q4",
+      "source_sha256": "2774f5f387c08224a276b729b87d21d8cc066c95b325ba3cf7a2c14c5c806a84",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ul>\n<li><a href=\"#a1\">li1</a></li>\n</ul>\n<p>q4</p>",
+      "live_html_sha256": "aa41aeb7c927d370d6b043412ae7930198d6391e0d10d70ff3f5b82ab712442b",
+      "before_local_html": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ul>\n<li><a href=\"#a1\">li1</a></li>\n</ul>\n<blockquote>\n<p>q4</p>\n</blockquote>",
+      "before_matched": false
+    },
+    "refcorr334-12": {
+      "id": "refcorr334-12",
+      "page": "refcorr334-12",
+      "description": "Issue #978 repro (fz265-17): ** line ending in scored [[span_]] before unscored [[a]] inside collapsible",
+      "source": "[[collapsible show=\"+S171\" hide=\"-H171\"]]\n* u179\n** uu179 [[span_ class=\"s179\"]]y179[[/span]]\n[[a href=\"#w170\"]]\n# o170\n## oo170 [[span_ class=\"s170\"]]y170[[/span]]\n\n[[span_ class=\"s171\"]]\n# sl171\n[[/span]]\n\n* u172\n\n> bq173\n>> nbq173\n[[/a]]\n[[/collapsible]]",
+      "source_sha256": "375b041a77c2680b85a09fbd686e1da9c835da18303ff87541a00d5ed252e298",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+S171</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-H171</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>u179</li>\n</ul>\n<p>** uu179 <span class=\"s179\">y179</span><a href=\"#w170\"></a></p>\n<ol>\n<li><a href=\"#w170\">o170</a></li>\n</ol>\n<p><a href=\"#w170\">## oo170 <span class=\"s170\">y170</span><span class=\"s171\"># sl171</span>* u172</a></p>\n<blockquote><a href=\"#w170\"></a>\n<p>bq173</p>\n<blockquote>\n<p>nbq173</p>\n</blockquote>\n</blockquote>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "738f5e81e15ead3f78f2d1c3ccfaaf3d982e22240335f18ba589ceeba8754fb6",
+      "before_local_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+S171</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-H171</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>u179</li>\n</ul>\n<p>** uu179 <span class=\"s179\">y179</span><br />\n<a href=\"#w170\"></a></p>\n<ol>\n<li><a href=\"#w170\">o170</a></li>\n</ol>\n<p><a href=\"#w170\">## oo170 <span class=\"s170\">y170</span><span class=\"s171\"># sl171</span>* u172</a></p>\n<blockquote><a href=\"#w170\"></a>\n<p>bq173</p>\n<blockquote>\n<p>nbq173</p>\n</blockquote>\n</blockquote>\n</div>\n</div>\n</div>",
+      "before_matched": false
+    },
+    "refcorr334-13": {
+      "id": "refcorr334-13",
+      "page": "refcorr334-13",
+      "description": "Issue #978 minimal: ** line ending in scored [[span_]] before unscored [[a]]",
+      "source": "* u1\n** uu1 [[span_ class=\"s1\"]]y1[[/span]]\n[[a href=\"#w1\"]]\n# o1\n[[/a]]",
+      "source_sha256": "5d8b415ee0da5c351302afb6d87656e13fe93ede74ab0c9480a1a47c923bf146",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>u1</li>\n</ul>\n<p>** uu1 <span class=\"s1\">y1</span><a href=\"#w1\"></a></p>\n<ol>\n<li><a href=\"#w1\">o1</a></li>\n</ol>\n<p><a href=\"#w1\"></a></p>",
+      "live_html_sha256": "49d772abe9cb648d1ac6ad94b39d1856e4bb265bacafd573b2770ca94445cf20",
+      "before_local_html": "<ul>\n<li>u1</li>\n</ul>\n<p>** uu1 <span class=\"s1\">y1</span><br />\n<a href=\"#w1\"></a></p>\n<ol>\n<li><a href=\"#w1\">o1</a></li>\n</ol>\n<p><a href=\"#w1\"></a></p>",
+      "before_matched": false
+    },
+    "refcorr334-14": {
+      "id": "refcorr334-14",
+      "page": "refcorr334-14",
+      "description": "Issue #978 variant: * list line ending in scored [[span_]] before unscored [[a]]",
+      "source": "* u1 [[span_ class=\"s1\"]]y1[[/span]]\n[[a href=\"#w1\"]]\nbody\n[[/a]]",
+      "source_sha256": "6ae8aa60e261b561a1897f9d33554a58acb4eed0ca388b1dfce06ba330e2e38b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>u1 <span class=\"s1\">y1</span><a href=\"#w1\"></a></li>\n</ul>\n<p><a href=\"#w1\">body<br /></a></p>",
+      "live_html_sha256": "38736e97ee51457c225bdb9b2929fd4592ef5a543245bdb7a9409592bab0a7b4",
+      "before_local_html": "<ul>\n<li>u1 <span class=\"s1\">y1</span></li>\n</ul>\n<p><a href=\"#w1\"><br />\nbody<br /></a></p>",
+      "before_matched": false
+    },
+    "refcorr334-15": {
+      "id": "refcorr334-15",
+      "page": "refcorr334-15",
+      "description": "Issue #978 variant: : deflist line ending in scored [[span_]] before unscored [[a]]",
+      "source": ": t1 : d1 [[span_ class=\"s1\"]]y1[[/span]]\n[[a href=\"#w1\"]]\nbody\n[[/a]]",
+      "source_sha256": "34127c06fd8e6aee3efcc957736deced774af7b89109516c8ae297120f179805",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1 <span class=\"s1\">y1</span><a href=\"#w1\"></a></dd>\n</dl>\n<p><a href=\"#w1\">body<br /></a></p>",
+      "live_html_sha256": "8b630a847163ace8f5216b7e2e3e27663810cfcf6a6b07005a745c21a2a94d51",
+      "before_local_html": "<dl>\n<dt>t1</dt>\n<dd>d1 <span class=\"s1\">y1</span></dd>\n</dl>\n<p><a href=\"#w1\"><br />\nbody<br /></a></p>",
+      "before_matched": false
+    }
+  }
+}

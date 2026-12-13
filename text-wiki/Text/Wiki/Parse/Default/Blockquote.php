@@ -96,7 +96,10 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                     // pipe-table line glues <Blockquote:start> onto that line on live Wikidot.
                     return $line . $bTokStr;
                 }
-                if ($aType !== 'end' || !empty($aTok[1]['scored_bq_wrap'])) {
+                // REFCORR334 (#977): allow Anchor:end even when scored_bq_wrap is set
+                // (e.g. scored [[a_]] spanning `> ` into `* `/`# `/`: ` and closing there
+                // before a following `> ` blockquote); lineBelongsToListOrDeflist gates it.
+                if ($aType !== 'end') {
                     return $m[0][0];
                 }
                 // REFCORR195 (#445) + REFCORR283 (#802): collapse newlines before
