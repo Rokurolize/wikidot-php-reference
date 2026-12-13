@@ -619,7 +619,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // immediately after `[[span_` (rejecting non-space/Unicode suffixes),
         // and match innermost-first in a loop so nested `[[span_]]` pairs
         // cleanly into nested <span> elements.
-        $pattern = '/(' . $unit . '*)\[\[span_((?:\s[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s[^\]]*)?\]\]).)*?)\[\[\/span\]\]('
+        // REFCORR273 (#761): require at least one char after whitespace in scored
+        // [[span_...]] (matching Span.php), so single-space [[span_ ]] stays literal.
+        $pattern = '/(' . $unit . '*)\[\[span_((?:\s.[^\]]*)?)\]\]((?:(?!\[\[span_(?:\s.[^\]]*)?\]\]).)*?)\[\[\/span\]\]('
             . $unit . '*)/is';
         do {
             $oldSource = $this->wiki->source;
