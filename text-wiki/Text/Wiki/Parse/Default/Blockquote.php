@@ -83,11 +83,20 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
                 if ($aTok === null || $bTok === null
                     || $aTok[0] !== 'Anchor'
-                    || !isset($aTok[1]['type']) || $aTok[1]['type'] !== 'end'
                     || empty($aTok[1]['scored'])
-                    || !empty($aTok[1]['scored_bq_wrap'])
                     || $bTok[0] !== 'Blockquote'
                     || !isset($bTok[1]['type']) || $bTok[1]['type'] !== 'start') {
+                    return $m[0][0];
+                }
+                $aType = isset($aTok[1]['type']) ? $aTok[1]['type'] : '';
+                if ($aType === 'start' && !empty($aTok[1]['scored_bq_wrap'])
+                    && preg_match('/^[ \t]*: /', $line) === 1) {
+                    // REFCORR314 (#920): scored [[a_]] wrapping a `> ` blockquote
+                    // after a `: ` deflist line glues <Blockquote:start> onto the
+                    // deflist line on live Wikidot.
+                    return $line . $bTokStr;
+                }
+                if ($aType !== 'end' || !empty($aTok[1]['scored_bq_wrap'])) {
                     return $m[0][0];
                 }
                 // REFCORR195 (#445) + REFCORR283 (#802): collapse newlines before
