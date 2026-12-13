@@ -529,13 +529,8 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                         $chunkStart = $scopeFrame['ordinaryInlineScanPos'];
                         if ($chunkStart < $fullPos) {
                             $chunk = substr($src, $chunkStart, $fullPos - $chunkStart);
-                            $chunkText = preg_replace($placeholder, '', $chunk);
-                            foreach (preg_split('/\r\n|\r|\n/', $chunkText) as $sinceLine) {
-                                $lineText = trim($sinceLine);
-                                if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
-                                    $scopeFrame['hasOrdinaryInlineLine'] = true;
-                                    break;
-                                }
+                            if ($this->_hasNonEmptyTextLine($chunk, $placeholder)) {
+                                $scopeFrame['hasOrdinaryInlineLine'] = true;
                             }
                             $scopeFrame['ordinaryInlineScanPos'] = $fullPos;
                         }
@@ -606,13 +601,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             $edgeTokenStart = $tokStart[$lastIndex];
                             $beforeEdge = substr($src, $scopeTokenEnd, $edgeTokenStart - $scopeTokenEnd);
                             $beforeEdgeText = preg_replace($placeholder, '', $beforeEdge);
-                            $hasOrdinaryText = false;
-                            foreach (preg_split('/\r\n|\r|\n/', $beforeEdgeText) as $beforeLine) {
-                                if (trim($beforeLine) !== '') {
-                                    $hasOrdinaryText = true;
-                                    break;
-                                }
-                            }
+                            $hasOrdinaryText = $this->_hasNonEmptyTextLine($beforeEdge, $placeholder);
                             $hasBlockquote = false;
                             $scopeHasHorizBeforeEdge = false;
                             for ($bi = $scopePi + 1; $bi < $lastIndex; $bi++) {
@@ -662,13 +651,11 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                     }
                                     continue;
                                 }
-                                if (preg_match('/^(?:[*#=+>]|:|\|\|)/', $segmentLineText) !== 1) {
-                                    if ($pendingSegmentBlank && $sawOrdinarySegmentLine) {
-                                        $hasPriorInlineParagraphBreak = true;
-                                        break;
-                                    }
-                                    $sawOrdinarySegmentLine = true;
+                                if ($pendingSegmentBlank && $sawOrdinarySegmentLine) {
+                                    $hasPriorInlineParagraphBreak = true;
+                                    break;
                                 }
+                                $sawOrdinarySegmentLine = true;
                             }
                             $divalignLeadingBreaks = !$alreadySupplied && !$scopeCrossedEnclosingBlockEnd
                                 && !((!$scopeAfterBlockEnd || $scopeOpenedInsideContainer) && $hasOrdinaryText)
@@ -725,13 +712,8 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                     $sinceNoTable = $rebuilt;
                                 }
                             }
-                            $sinceText = preg_replace($placeholder, '', $sinceNoTable);
-                            foreach (preg_split('/\r\n|\r|\n/', $sinceText) as $sinceLine) {
-                                $lineText = trim($sinceLine);
-                                if ($lineText !== '' && preg_match('/^(?:[*#] |=|\+|>|:|\|\|)/', $lineText) !== 1) {
-                                    $divalignSegmentBreaks = !$scopeCrossedEnclosingBlockEnd;
-                                    break;
-                                }
+                            if ($this->_hasNonEmptyTextLine($sinceNoTable, $placeholder)) {
+                                $divalignSegmentBreaks = !$scopeCrossedEnclosingBlockEnd;
                             }
                         }
                     }
@@ -880,6 +862,17 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             $last = $off + strlen($m[0][0]);
         }
         $this->wiki->source = $out . substr($src, $last);
+    }
+
+    private function _hasNonEmptyTextLine($text, $placeholder)
+    {
+        $stripped = preg_replace($placeholder, '', $text);
+        foreach (preg_split('/\r\n|\r|\n/', $stripped) as $line) {
+            if (trim($line) !== '') {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

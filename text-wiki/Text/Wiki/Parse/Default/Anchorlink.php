@@ -13,6 +13,19 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
 
     public const REUSE_SAFE = true;
 
+    private function isCommentOrSpaceOnly($seg, $delimQ)
+    {
+        $rest = preg_replace_callback(
+            '/' . $delimQ . '(\d+)' . $delimQ . '/',
+            function ($m) {
+                $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
+                return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
+            },
+            $seg
+        );
+        return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+    }
+
     function parse()
     {
         $this->parseAnchorElements();
@@ -185,7 +198,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
                     // still apply scored preceding/following newline stripping.
                     if ($scored) {
-                        $prevIsBlock = (preg_match('/(?:^|\n)(?:[ \t]*\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?|>+ [^\n]*)\n{1,2}$/', $out) === 1);
                         $delimQ = preg_quote($this->wiki->delim, '/');
                         if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,3})\z/', $out, $fbm)
                             && isset($this->wiki->tokens[(int)$fbm[1]])
@@ -196,28 +208,13 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             // trailing \n, so a blank line after [[footnoteblock]] leaves \n\n\n;
                             // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
                             $out = substr($out, 0, -strlen($fbm[2]));
-                        } elseif (!$prevIsBlock) {
-                            $isCommentOnlyPrev = function ($seg) use ($delimQ) {
-                                $rest = preg_replace_callback(
-                                    '/' . $delimQ . '(\d+)' . $delimQ . '/',
-                                    function ($m) {
-                                        $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-                                        return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
-                                    },
-                                    $seg
-                                );
-                                return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
-                            };
+                        } else {
                             // REFCORR222 (#555): strip trailing comment-only lines before scored [[a_]]
                             // so preceding newline stripping reaches the actual preceding non-comment line.
                             if (preg_match('/((?:\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+)\z/', $out, $pcm)
                                 && strpos($pcm[1], $this->wiki->delim) !== false
-                                && $isCommentOnlyPrev($pcm[1])) {
+                                && $this->isCommentOrSpaceOnly($pcm[1], $delimQ)) {
                                 $out = substr($out, 0, -strlen($pcm[1]));
-                            } elseif (preg_match('/ _(\n{1,2})\z/s', $out, $pm)) {
-                                // REFCORR245 (#654): preserve trailing ` _\n` explicit line break
-                                // before Break rule runs (Anchor runs before Break).
-                                $out = substr($out, 0, -strlen($pm[0])) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
                             } elseif (preg_match('/([^\n])(\n+)\z/s', $out, $pm)) {
                                 $out = substr($out, 0, -strlen($pm[2]));
                             }
@@ -276,9 +273,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                     && isset($this->wiki->tokens[(int)$sebm[1]])
                                     && in_array($this->wiki->tokens[(int)$sebm[1]][0], array('Blockquote', 'Heading', 'Horiz', 'Clearfloat', 'Toc'), true));
                                 if (!$segEndsWithBlock) {
-                                    if (preg_match('/ _(\n{1,2})\z/s', $segBody, $snm)) {
-                                        $segBody = substr($segBody, 0, -strlen($snm[0])) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
-                                    } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $segBody, $snm)) {
+                                    if (preg_match('/([^\n])(\n{1,2})\z/s', $segBody, $snm)) {
                                         $segBody = substr($segBody, 0, -strlen($snm[2]));
                                     } elseif (preg_match('/^\n{1,2}\z/', $segBody) === 1) {
                                         // REFCORR308 (#901): unscored [[a]] containing only 1-2 newlines
@@ -291,11 +286,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             // when the outer anchor is scored; an unscored outer [[a]] wrapping
                             // a scored inner [[a_]] preserves the inner trailing <br />.
                             if ($idx === $splitCount && $scored && substr($segBody, -1) === "\n") {
-                                if (substr($segBody, -3) === " _\n") {
-                                    $segBody = substr($segBody, 0, -3) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
-                                } else {
-                                    $segBody = substr($segBody, 0, -1);
-                                }
+                                $segBody = substr($segBody, 0, -1);
                             }
                             $segLead = '';
                             $segTrail = '';
@@ -329,15 +320,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             }
                             if ($segDeferClose) {
                                 // Keep $segBody intact and defer $eTok until after $emitConsumed.
-                            } elseif ($idx < $splitCount && preg_match('/^\n>+ \z/', $segBody)) {
-                                // REFCORR303 (#882): hoist a standalone leading blockquote prefix
-                                // out of an empty split segment so `>` and its space are not split
-                                // across the closing Anchor token (which breaks Blockquote parsing).
-                                $segTrail = $segBody;
-                                $segBody = '';
-                                if ($scored) {
-                                    $hoistedBqPrefix = true;
-                                }
                             } elseif ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                                 $segTrail = $tm[0];
                                 $segBody = substr($segBody, 0, -strlen($segTrail));
@@ -691,11 +673,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             // a scored inner [[a_]] whose consumed tail starts or ends with a block,
                             // live wraps the preceding anchor run in <p>. For Html (inline iframe),
                             // omit the trailing scored closer so Paragraph wraps <iframe> + tail in <p>.
-                            $keepBqScored = (preg_match('/^\n>+ /', $emitConsumed) === 1
-                                && preg_match('/(?:^|\n)>+ [^\n]*\z/', substr($out, 0, strlen($out) - strlen($emitConsumed) - ($deferOuterCloseTok !== null ? strlen($deferOuterCloseTok) : 0))) === 1);
-                            if (!$keepBqScored) {
-                                unset($this->wiki->vars['scored_anchors'][$lastSegEndTok]);
-                            }
+                            unset($this->wiki->vars['scored_anchors'][$lastSegEndTok]);
                             if (!$consumedStartsHtml) {
                                 $outerEndTok = $this->wiki->addToken('Anchor', array(
                                     'type' => 'end',
@@ -786,20 +764,9 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     $out = substr($out, 0, -strlen($fbm[2]));
                     $prevIsBlock = true;
                 } elseif (!$prevIsAnchor) {
-                    $isCommentOnlyPrev = function ($seg) use ($delimQ) {
-                        $rest = preg_replace_callback(
-                            '/' . $delimQ . '(\d+)' . $delimQ . '/',
-                            function ($m) {
-                                $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-                                return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
-                            },
-                            $seg
-                        );
-                        return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
-                    };
                     if (preg_match('/((?:\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+)\z/', $out, $pcm)
                         && strpos($pcm[1], $this->wiki->delim) !== false
-                        && $isCommentOnlyPrev($pcm[1])) {
+                        && $this->isCommentOrSpaceOnly($pcm[1], $delimQ)) {
                         $out = substr($out, 0, -strlen($pcm[1]));
                         } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
                         $out = substr($out, 0, -strlen($pm[2]));
@@ -826,24 +793,13 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 // Strip leading and trailing blank lines / standalone Comment lines
                 // inside the scored anchor body. Blockquote, Heading, Toc, Horiz, and
                 // Clearfloat have already tokenized before Anchorlink runs.
-                $isAnchorCommentOnly = function ($seg) use ($delimQ) {
-                    $rest = preg_replace_callback(
-                        '/' . $delimQ . '(\d+)' . $delimQ . '/',
-                        function ($m) {
-                            $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-                            return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
-                        },
-                        $seg
-                    );
-                    return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
-                };
                 while (preg_match('/\A((?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\n+)/', $body, $lm)
-                    && $isAnchorCommentOnly($lm[1])) {
+                    && $this->isCommentOrSpaceOnly($lm[1], $delimQ)) {
                     $body = substr($body, strlen($lm[0]));
                     $bodyStartIsSourceLineStart = true;
                 }
                 while (preg_match('/\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\z/', $body, $tm)
-                    && $isAnchorCommentOnly($tm[0])) {
+                    && $this->isCommentOrSpaceOnly($tm[0], $delimQ)) {
                     $body = substr($body, 0, strlen($body) - strlen($tm[0]));
                 }
             }

@@ -173,9 +173,8 @@ def main():
     var_panels = re.findall(r'id="(wiki-tab-[^"]+)"', got.get('var-2220-two-tabviews-two-tabs', ''))
     if var_panels != ['wiki-tab-0-0', 'wiki-tab-0-1', 'wiki-tab-0-0', 'wiki-tab-0-1']:
         mechanism_fail.append(f'2220-var-panels={var_panels}')
-    # 2251: control rawpair keeps <p></p> while empty inline constructs drop it
-    got_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(ROOT, 'render-raw', cases).items()}
-    if got_stage1.get('ctrl-2251-rawpair-space') != '<p></p>':
+    # 2251: control rawpair keeps <p></p> in Stage-2 render while empty inline constructs drop it
+    if got.get('ctrl-2251-rawpair-space') != '<p></p>':
         mechanism_fail.append(f'2251-rawpair-control={got.get("ctrl-2251-rawpair-space")!r}')
 
     chain_fail = []

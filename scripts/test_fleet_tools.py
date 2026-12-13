@@ -28,7 +28,8 @@ class TestRunConformance(unittest.TestCase):
         self.assertGreaterEqual(len(verifiers), 205)
         parallel_safe, serial_exclusive = rc.partition_suites(verifiers, repo_root=REPO_ROOT)
         serial_labels = {v.relative_to(REPO_ROOT).as_posix() for v in serial_exclusive}
-        self.assertIn("conformance/refcorr176/verify_refcorr176.py", serial_labels)
+        self.assertNotIn("conformance/refcorr176/verify_refcorr176.py", serial_labels)
+        self.assertEqual(serial_exclusive, [])
         self.assertEqual(len(parallel_safe) + len(serial_exclusive), len(verifiers))
 
     def test_offline_env_enforced(self) -> None:

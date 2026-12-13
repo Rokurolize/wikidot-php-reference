@@ -93,20 +93,11 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // Original Wikidot behavior: remove all remaining newlines.
         $source = str_replace("\n", '', $source);
 
-        // R11-CONCAT: live's purifyHtml drops the discarded C0 control set
-        // from residual plain text (0x00-0x08, 0x0B, 0x0C, 0x0E-0x1A,
-        // 0x1C-0x1F): TAB, LF, CR and ESC are kept. The same byte class the
-        // Size rule already uses; form feed 12 is the round-5d witness. Token
-        // placeholders hold only 0xFF and digits, so no token body is touched.
-        // Drop here as well as in the footnote body path so both seams agree.
-        $source = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $source);
-
         $delim = $this->wiki->delim;
         $hasUfffd = strpos($source, "\xEF\xBF\xBD") !== false;
 
         // Single pass over tokens to gather all Tighten sets and gate
         // expensive segment-splitting passes when no candidate tokens exist.
-        $emptyRawIds = array();
         $hoistStart = array();
         $ejectEnd = array();
         $trimAfter = array();
@@ -118,39 +109,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 continue;
             }
             $rule = $tok[0];
-            if (! $hasUfffd) {
-                if (Text_Wiki_Internal_TokenTraits::isEmptyRawToken($tok)
-                    || Text_Wiki_Internal_TokenTraits::isEmptyRawoldToken($tok)) {
-                    $emptyRawIds[(int)$tid] = true;
-                } elseif ($rule === 'Image' && isset($tok[1]['src'])
-                    && preg_match('/^:first/', $tok[1]['src'])) {
-                    // #2561: an empty-rendering [[image :first]] (no attached images on
-                    // the page) renders to "" in Xhtml/Image.php; make its placeholder
-                    // transparent to horizontal-space collapse so "before [[image :first]] after"
-                    // folds to "before after" as on live Wikidot.
-                    $emptyFirst = true;
-                    if (class_exists('DB_PagePeer') && class_exists('DB_FilePeer')
-                        && isset($GLOBALS['site']) && isset($this->wiki->vars['pageName'])) {
-                        $page = DB_PagePeer::instance()->selectByName(
-                            $GLOBALS['site']->getSiteId(),
-                            $this->wiki->vars['pageName']
-                        );
-                        if ($page) {
-                            $c = new Criteria();
-                            $c->add("page_id", $page->getPageId());
-                            $c->add("mimetype", "^image", "~*");
-                            $c->add("has_resized", true);
-                            $c->addOrderAscending("filename");
-                            if (DB_FilePeer::instance()->selectOne($c)) {
-                                $emptyFirst = false;
-                            }
-                        }
-                    }
-                    if ($emptyFirst) {
-                        $emptyRawIds[(int)$tid] = true;
-                    }
-                }
-            }
             if (Text_Wiki_Internal_TokenTraits::isEdgeSpaceHoistRule($rule)) {
                 if (Text_Wiki_Internal_TokenTraits::shouldHoistLeadingEdgeSpace($tok)) {
                     $hoistStart[(int)$tid] = true;
@@ -185,30 +143,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                         $hasInvisibleContainerCandidate = true;
                     }
                 }
-            }
-        }
-
-        // REFCORR5 Batch 6: an empty Raw token renders as nothing, so its
-        // placeholder must be transparent to the horizontal-space collapse
-        // below. Without this, "a @@@@ b" would move from the pinned "a b"
-        // to "a  b". Removing the placeholder from the residual stream is
-        // safe: the token stays in the token array (so indices and Date
-        // format strings that reference it are unchanged) and its render
-        // would have been the empty string. REFCORR7 (idx-after): when the
-        // document carries a literal U+FFFD the recovery path walks the
-        // whole adjacent placeholder run and leaks every index, so the
-        // empty Raw placeholder must stay in the residual stream exactly
-        // as live keeps it; dropping it loses its leaked digit.
-        if (! $hasUfffd) {
-            if (! empty($emptyRawIds)) {
-                // REFCORR22 R1 consequence: placeholders must be scanned at
-                // token boundaries (left-to-right) so adjacent placeholders
-                // cannot weld across literal digits.
-                $source = Text_Wiki_Internal_TokenStream::stripPlaceholderIds(
-                    $source,
-                    $emptyRawIds,
-                    $delim
-                );
             }
         }
 

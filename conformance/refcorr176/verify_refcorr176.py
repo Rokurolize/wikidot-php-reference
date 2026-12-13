@@ -98,16 +98,14 @@ def main() -> int:
             failures.append(f"{cid}: after-render.jsonl != expected.json")
 
     with tempfile.TemporaryDirectory() as td:
-        td_path = Path(td)
+        tmp = Path(td) / "repo"
+        tmp.mkdir()
+        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
+        shutil.copytree(ROOT / "harness", tmp / "harness")
+        (tmp / "wikidot-root").symlink_to(ROOT / "wikidot-root", target_is_directory=True)
         for snap, rel in BEFORE_MAP.items():
-            shutil.copy2(ROOT / rel, td_path / snap)
-        try:
-            for snap, rel in BEFORE_MAP.items():
-                shutil.copy2(HERE / snap, ROOT / rel)
-            actual_before = run_batch(ROOT, cases)
-        finally:
-            for snap, rel in BEFORE_MAP.items():
-                shutil.copy2(td_path / snap, ROOT / rel)
+            shutil.copy2(HERE / snap, tmp / rel)
+        actual_before = run_batch(tmp, cases)
 
     for c in cases:
         cid = c["id"]
