@@ -1,0 +1,189 @@
+{
+  "suite": "refcorr280",
+  "account": "A",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "captured_at": "2026-12-13",
+  "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule saved_source verification",
+  "cases": [
+    {
+      "id": "rc280-01",
+      "issue": "#786",
+      "desc": "Scored [[ul_]] no_li_root + Break before > Blockquote",
+      "slug": "w139-fix786-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-01",
+      "source": "[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ul]]\n\n> q1",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ul>\n<blockquote>\n<p>q1</p>\n</blockquote>"
+    },
+    {
+      "id": "rc280-02",
+      "issue": "#786",
+      "desc": "Scored [[ol_]] no_li_root + Break before > Blockquote",
+      "slug": "w139-fix786-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-02",
+      "source": "[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ol]]\n\n> q1",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ol>\n<blockquote>\n<p>q1</p>\n</blockquote>"
+    },
+    {
+      "id": "rc280-03",
+      "issue": "#786",
+      "desc": "Control: scored [[ul_]] no_li_root + Break before plain para",
+      "slug": "w139-fix786-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-03",
+      "source": "[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ul]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\npara"
+    },
+    {
+      "id": "rc280-04",
+      "issue": "#787",
+      "desc": "Scored [[ol_]] no_li_root + Break before : term : def",
+      "slug": "w139-fix786-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-04",
+      "source": "[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ol]]\n\n: term : def",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\n: term : def"
+    },
+    {
+      "id": "rc280-05",
+      "issue": "#787",
+      "desc": "Scored [[ul_]] no_li_root + Break before : term : def",
+      "slug": "w139-fix786-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-05",
+      "source": "[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ul]]\n\n: term : def",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\n: term : def"
+    },
+    {
+      "id": "rc280-06",
+      "issue": "#787",
+      "desc": "Scored [[ol_]] no_li_root + Break before : term : def + para",
+      "slug": "w139-fix786-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-06",
+      "source": "[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ol]]\n\n: term : def\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\n: term : def\n<p>para</p>"
+    },
+    {
+      "id": "rc280-07",
+      "issue": "#788",
+      "desc": "Second scored [[ol_]] no_li_root + Break before [[table]] after literal text",
+      "slug": "w139-fix786-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-07",
+      "source": "[[ol_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ol]]\n\n[[blockquote]]bq1[[/blockquote]]\n\n[[ol_]][[li_]]c _\nd[[/li]]\n\ntail2[[/ol]]\n\n[[table]][[row]][[cell]]t1[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\n[[blockquote]]bq1[[/blockquote]]\n<ol>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]\n<p>tail2</p>\n</li>\n</ol>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc280-08",
+      "issue": "#788",
+      "desc": "Second scored [[ul_]] no_li_root + Break before [[table]] after plain text",
+      "slug": "w139-fix786-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-08",
+      "source": "[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ul]]\n\nmid\n\n[[ul_]][[li_]]c _\nd[[/li]]\n\ntail2[[/ul]]\n\n[[table]][[row]][[cell]]t1[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\nmid\n<ul>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]\n<p>tail2</p>\n</li>\n</ul>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc280-09",
+      "issue": "#788",
+      "desc": "Control: standalone scored [[ol_]] no_li_root + Break before [[table]]",
+      "slug": "w139-fix786-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-09",
+      "source": "[[ol_]][[li_]]c _\nd[[/li]]\n\ntail2[[/ol]]\n\n[[table]][[row]][[cell]]t1[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]\n<p>tail2</p>\n</li>\n</ol>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc280-10",
+      "issue": "#789",
+      "desc": "Crossed [[div_]] inside [[ul]][[li]] inside outer [[div_]] with blank-line tail",
+      "slug": "w139-fix786-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-10",
+      "source": "[[div_]]\n[[ul]][[li]][[div_]]d1[[/div]][[/li]]\n\ntail1[[/ul]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>[[div_]]d1</li>\n</ul>\n</div>\ntail1[[/div]]"
+    },
+    {
+      "id": "rc280-11",
+      "issue": "#789",
+      "desc": "Crossed [[div_]] inside [[ul]][[li]] inside outer [[div_]] with single-newline tail",
+      "slug": "w139-fix786-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-11",
+      "source": "[[div_]]\n[[ul]][[li]][[div_]]d1[[/div]][[/li]]\ntail1[[/ul]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>[[div_]]d1</li>\n</ul>\n</div>\ntail1[[/div]]"
+    },
+    {
+      "id": "rc280-12",
+      "issue": "#789",
+      "desc": "Control: crossed unscored [[div]] inside [[ul]][[li]] inside outer [[div]]",
+      "slug": "w139-fix786-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-12",
+      "source": "[[div]]\n[[ul]][[li]][[div]]d1[[/div]][[/li]]\n\ntail1[[/ul]]\n[[/div]]",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>[[div]]d1</li>\n</ul>\n</div>\ntail1[[/div]]"
+    },
+    {
+      "id": "rc280-13",
+      "issue": "#790",
+      "desc": "Crossed [[note]] inside [[ul]][[li]] inside outer [[note]] with blank-line tail",
+      "slug": "w139-fix786-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-13",
+      "source": "[[note]]\n[[ul]][[li]][[note]]n1[[/note]][[/li]]\n\ntail1[[/ul]]\n[[/note]]",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li>[[note]]n1</li>\n</ul>\n</div>\ntail1[[/note]]"
+    },
+    {
+      "id": "rc280-14",
+      "issue": "#790",
+      "desc": "Crossed [[note]] inside [[ul]][[li]] inside outer [[note]] with single-newline tail",
+      "slug": "w139-fix786-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-14",
+      "source": "[[note]]\n[[ul]][[li]][[note]]n1[[/note]][[/li]]\ntail1[[/ul]]\n[[/note]]",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li>[[note]]n1</li>\n</ul>\n</div>\ntail1[[/note]]"
+    },
+    {
+      "id": "rc280-15",
+      "issue": "#790",
+      "desc": "Crossed [[collapsible]] inside [[ul]][[li]] inside outer [[collapsible]] with blank-line tail",
+      "slug": "w139-fix786-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-15",
+      "source": "[[collapsible show=\"+a\" hide=\"-a\"]]\n[[ul]][[li]][[collapsible show=\"+b\" hide=\"-b\"]]c1[[/collapsible]][[/li]]\n\ntail1[[/ul]]\n[[/collapsible]]",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+a</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-a</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>[[collapsible show=&quot;+b&quot; hide=&quot;-b&quot;]]c1</li>\n</ul>\n</div>\n</div>\n</div>\ntail1[[/collapsible]]"
+    },
+    {
+      "id": "rc280-16",
+      "issue": "#791",
+      "desc": "Crossed [[a]] inside [[ul]][[li]] inside outer [[a]] followed by para",
+      "slug": "w139-fix786-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-16",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ul]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc280-17",
+      "issue": "#791",
+      "desc": "Crossed [[a]] inside [[ol]][[li]] inside outer [[a]] followed by para",
+      "slug": "w139-fix786-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-17",
+      "source": "[[a href=\"https://example.com\"]]\n[[ol]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ol]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"><br /></a></p>\n<ol>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ol>\n<p>para</p>"
+    },
+    {
+      "id": "rc280-18",
+      "issue": "#791",
+      "desc": "Crossed [[a]] inside [[ul]][[li]] followed by crossed [[span]] inside [[ul]][[li]]",
+      "slug": "w139-fix786-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w139-fix786-18",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ul]]\n[[/a]]\n\n[[span]]\n[[ul]][[li]][[span]]y[[/span]][[/li]]\n\ntail2[[/ul]]\n[[/span]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p><span><br /></span></p>\n<ul>\n<li><span><span>y</span>tail2</span></li>\n</ul>"
+    }
+  ]
+}

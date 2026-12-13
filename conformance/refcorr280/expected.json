@@ -1,0 +1,20 @@
+{
+  "rc280-01": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ul>\n<blockquote>\n<p>q1</p>\n</blockquote>",
+  "rc280-02": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]tail1</li>\n</ol>\n<blockquote>\n<p>q1</p>\n</blockquote>",
+  "rc280-03": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\npara",
+  "rc280-04": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\n: term : def",
+  "rc280-05": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\n: term : def",
+  "rc280-06": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\n: term : def\n<p>para</p>",
+  "rc280-07": "<ol>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ol>\n[[blockquote]]bq1[[/blockquote]]\n<ol>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]\n<p>tail2</p>\n</li>\n</ol>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>",
+  "rc280-08": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\nmid\n<ul>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]\n<p>tail2</p>\n</li>\n</ul>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>",
+  "rc280-09": "<ol>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]\n<p>tail2</p>\n</li>\n</ol>\n<table>\n<tr>\n<td>t1</td>\n</tr>\n</table>",
+  "rc280-10": "<div>\n<ul>\n<li>[[div_]]d1</li>\n</ul>\n</div>\ntail1[[/div]]",
+  "rc280-11": "<div>\n<ul>\n<li>[[div_]]d1</li>\n</ul>\n</div>\ntail1[[/div]]",
+  "rc280-12": "<div>\n<ul>\n<li>[[div]]d1</li>\n</ul>\n</div>\ntail1[[/div]]",
+  "rc280-13": "<div class=\"wiki-note\">\n<ul>\n<li>[[note]]n1</li>\n</ul>\n</div>\ntail1[[/note]]",
+  "rc280-14": "<div class=\"wiki-note\">\n<ul>\n<li>[[note]]n1</li>\n</ul>\n</div>\ntail1[[/note]]",
+  "rc280-15": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+a</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-a</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>[[collapsible show=&quot;+b&quot; hide=&quot;-b&quot;]]c1</li>\n</ul>\n</div>\n</div>\n</div>\ntail1[[/collapsible]]",
+  "rc280-16": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>",
+  "rc280-17": "<p><a href=\"https://example.com\"><br /></a></p>\n<ol>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ol>\n<p>para</p>",
+  "rc280-18": "<p><a href=\"https://example.com\"><br /></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p><span><br /></span></p>\n<ul>\n<li><span><span>y</span>tail2</span></li>\n</ul>"
+}

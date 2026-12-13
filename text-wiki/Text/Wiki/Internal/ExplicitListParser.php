@@ -613,6 +613,17 @@ class Text_Wiki_Internal_ExplicitListParser
                     $bqLiCloseTok = ($isRoot && $bqCrossedAfterLiClose && $noneEnd === null)
                         ? $this->addListTok('explicit_item_end', array('omit_close' => false))
                         : '';
+                    if ($isRoot && !empty($opener['scored_noli_preserve_blank']) && $chunk !== ''
+                        && preg_match('/^([ \t]*\n[ \t]*\n(?:[ \t]*\n)*)(.+)\z/s', $chunk, $snbm) === 1) {
+                        $snbTail = trim($snbm[2]);
+                        if ($snbTail !== '' && strpos($snbTail, "\n\n") === false) {
+                            $chunkStartOut2 = strlen($out) - strlen($chunk);
+                            $out = substr($out, 0, $chunkStartOut2)
+                                . $this->wiki->addToken('Paragraph', array('type' => 'start'))
+                                . $snbTail
+                                . $this->wiki->addToken('Paragraph', array('type' => 'end'));
+                        }
+                    }
                     $endTok = $this->addListTok('explicit_list_end', $endOpts);
                     $out .= ($noneEnd !== null ? $noneEnd : '') . $bqLiCloseTok . $endTok . $residual;
 
@@ -684,12 +695,16 @@ class Text_Wiki_Internal_ExplicitListParser
                             }
                             $pos++;
                         }
-                        // REFCORR278 (#780): when [[/ul]]/[[/ol]] closes after a crossed Div:end
-                        // inside [[li]], consume the single newline before trailing literal [[/div]]
-                        // so no spurious <br /> emits.
-                        if (!empty($opener['crossed_div_close'])
-                            && trim($chunk) !== ''
-                            && preg_match('/^\n\[\[\/div\]\]/i', substr($source, $pos)) === 1) {
+                        // REFCORR278 (#780) + REFCORR280 (#790): when [[/ul]]/[[/ol]] closes with
+                        // loose tail text after a crossed Div/Note/Collapsible end inside [[li]],
+                        // consume the single newline before trailing literal [[/div]]/[[/note]]/[[/collapsible]].
+                        if (trim($chunk) !== ''
+                            && ((!empty($opener['crossed_div_close'])
+                                    && preg_match('/^\n\[\[\/div\]\]/i', substr($source, $pos)) === 1)
+                                || (!empty($opener['crossed_note_close'])
+                                    && preg_match('/^\n\[\[\/note\]\]/i', substr($source, $pos)) === 1)
+                                || (!empty($opener['crossed_collapsible_close'])
+                                    && preg_match('/^\n\[\[\/collapsible\]\]/i', substr($source, $pos)) === 1))) {
                             $pos++;
                         }
                         // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
@@ -865,11 +880,14 @@ class Text_Wiki_Internal_ExplicitListParser
                                         $isBreakBlock = false;
                                         if (preg_match('/^' . $d . '(\d+)' . $d . '/', $snm[1], $sbm) === 1
                                             && isset($this->wiki->tokens[(int)$sbm[1]])
-                                            && in_array($this->wiki->tokens[(int)$sbm[1]][0], array('Heading', 'Horiz'), true)) {
+                                            && in_array($this->wiki->tokens[(int)$sbm[1]][0], array('Heading', 'Horiz', 'Blockquote'), true)) {
+                                            $isBreakBlock = true;
+                                        } elseif (preg_match('/^\[\[(?:ul|ol)(?:\s|\t|\]\])\[\[li(?:\s|\t|\]\])/i', $snm[1]) === 1) {
                                             $isBreakBlock = true;
                                         }
                                         if (!$isBreakBlock) {
                                             $preserveScoredNoLiBlank = true;
+                                            $stack[$depth - 1]['scored_noli_preserve_blank'] = true;
                                         }
                                     }
                                 }
@@ -985,6 +1003,14 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($hasUnmatchedDivClose) {
                         $stack[$liFrameIdx]['crossed_div_close'] = true;
                     }
+                    if (!empty($stack[$liFrameIdx]['in_container'])
+                        && $this->hasUnmatchedCloseToken($chunk, 'Note')) {
+                        $stack[$liFrameIdx]['crossed_note_close'] = true;
+                    }
+                    if (!empty($stack[$liFrameIdx]['in_container'])
+                        && $this->hasUnmatchedCloseToken($chunk, 'Collapsible')) {
+                        $stack[$liFrameIdx]['crossed_collapsible_close'] = true;
+                    }
                     $crossedDivClose = $hasUnmatchedDivClose
                         && preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $chunk, $cdEndM) === 1
                         && $this->isTok($cdEndM[1], 'Div', 'end');
@@ -992,12 +1018,17 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->isTok($cdm[2], 'Div', 'end')) {
                         $chunk = substr($chunk, 0, -1) . $this->wiki->addToken('Newline', array());
                     }
+                    // REFCORR280 (#789): in scored [[div_]] with loose tail text after [[/li]],
+                    // keep omit_close=true so Stage 2 libtidy does not emit a stray <ul><li style="list-style: none">tail</li></ul>.
+                    $crossedDivEmitClose = $crossedDivClose
+                        && !(!empty($stack[$liFrameIdx]['in_scored_div'])
+                            && preg_match('/^[ \t]*\n*(?!\[\[\/(?:ul|ol)\]\])\S/i', substr($source, $pos)) === 1);
                     // REFCORR220 (#543): when [[/li]] crosses an enclosing [[/table]], emit a real
                     // </li> so Stage 2 libtidy reproduces the live <ul><li style="list-style: none">
                     // repair for crossed [[ol]] while keeping crossed [[ul]] unchanged.
                     $crossedTableClose = !empty($stack[$liFrameIdx]['in_table_cell'])
                         && stripos($chunk, '[[/table]]') !== false;
-                    $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivClose && !$crossedTableClose && !($liFrameIdx < $depth - 1 && !empty($stack[$depth - 1]['in_container']));
+                    $omitClose = empty($stack[$liFrameIdx]['loose_wrapped']) && !$crossedDivEmitClose && !$crossedTableClose && !($liFrameIdx < $depth - 1 && !empty($stack[$depth - 1]['in_container']));
                     $liEndOpts = array('omit_close' => $omitClose);
                     $nextPosAfterNl = $pos;
                     if ($nextPosAfterNl < $srcLen && $source[$nextPosAfterNl] === "\n") {
@@ -1845,6 +1876,19 @@ class Text_Wiki_Internal_ExplicitListParser
                     . substr($source, $afterEnd + 1 + strlen($aam[1]));
                 continue;
             }
+            // REFCORR280 (#791): when an unscored explicit list opened inside [[a]]
+            // closes after a crossed inner [[a]]...[[/a]] and Anchor replaced the
+            // trailing \n[[/a]] with a standalone Newline token before \n\n, drop the
+            // Newline token and keep \n\n intact so the following block wraps cleanly.
+            if (!$scored && $this->openTokenDepth(substr($source, 0, $sPos), 'Anchor') > 0
+                && $this->openTokenDepth(substr($source, 0, $sPos), 'Blockquote') === 0
+                && preg_match('/^(' . $d . '(\d+)' . $d . ')\n\n/', $rest, $anNl) === 1
+                && isset($this->wiki->tokens[(int)$anNl[2]])
+                && $this->wiki->tokens[(int)$anNl[2]][0] === 'Newline') {
+                $this->wiki->tokens[$endKey][1]['trail'] = "\n";
+                $source = substr($source, 0, $afterEnd) . substr($rest, strlen($anNl[1]));
+                continue;
+            }
             // REFCORR124 (#192) + REFCORR177 (#391): consume single newline between
             // [[/ul]]/[[/ol]] and a closing [[/size]] or opening [[tabview]] so Newline
             // does not emit a spurious <br />.
@@ -2036,7 +2080,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($nlLen >= 3) {
                         $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                         $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, $nlLen);
-                    } elseif ($scored && substr($rest, $nlLen, 2) === '||') {
+                    } elseif ($scored && (substr($rest, $nlLen, 2) === '||' || substr($rest, $nlLen, 2) === ': ')) {
                         // REFCORR206 (#481): scored [[ul_]]/[[ol_]] collapses a following blank
                         // line before `||` (embedding the list as a middle <td> cell when joined
                         // to a preceding pipe-table row, or leaving `|| ... ||` literal when not).
