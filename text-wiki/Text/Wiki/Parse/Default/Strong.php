@@ -141,9 +141,13 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
         // legacy pass only when a historical before-replay overlays an older
         // Anchor.php that lacks edge_lead support.
         if (self::$anchorSupportsEdgeLead === null) {
-            $anchorPath = __DIR__ . '/Anchor.php';
-            self::$anchorSupportsEdgeLead = is_file($anchorPath)
-                && strpos((string)@file_get_contents($anchorPath), "'edge_lead'") !== false;
+            $anchorSrc = (string)@file_get_contents(__DIR__ . '/Anchor.php');
+            if (strpos($anchorSrc, 'parseAnchorElements') !== false) {
+                self::$anchorSupportsEdgeLead = (strpos($anchorSrc, "'edge_lead'") !== false);
+            } else {
+                $anchorLinkSrc = (string)@file_get_contents(__DIR__ . '/Anchorlink.php');
+                self::$anchorSupportsEdgeLead = (strpos($anchorLinkSrc, "'edge_lead'") !== false);
+            }
         }
         if (!self::$anchorSupportsEdgeLead) {
             $delim = preg_quote($this->wiki->delim, '/');

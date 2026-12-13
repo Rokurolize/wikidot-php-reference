@@ -1754,11 +1754,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 // scoped containers ([[>]]/[[=]]/[[<]]/[[==]]/[[div]]/[[note]]/[[collapsible]]).
                 $endId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($endTok, $delim);
                 $startLen = strlen($startTok);
-                if ($endId !== null && !empty($this->wiki->tokens[$endId][1]['scored_bq_wrap'])
-                    && ($rtrimmedRun === $startTok
+                if ($endId !== null && !empty($this->wiki->tokens[$endId][1]['spans_pre_block'])) {
+                    if ($rtrimmedRun === $startTok
                         || ($startLen > 0 && substr($rtrimmedRun, -$startLen) === $startTok)
-                        || ($endLen > 0 && substr($rtrimmedRun, 0, $endLen) === $endTok))) {
-                    return $run;
+                        || ($endLen > 0 && substr($rtrimmedRun, 0, $endLen) === $endTok)) {
+                        return $run;
+                    }
+                    if ($startLen > 0 && ($sPos = strpos($rtrimmedRun, $startTok)) !== false) {
+                        $afterS = substr($rtrimmedRun, $sPos + $startLen);
+                        $nextSId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($afterS, $delim);
+                        if ($nextSId !== null && isset($this->wiki->tokens[$nextSId])
+                            && in_array($this->wiki->tokens[$nextSId][0], array('Heading', 'Toc', 'Horiz', 'Clearfloat', 'Blockquote'), true)) {
+                            return $run;
+                        }
+                    }
                 }
                 if (!empty($this->scopedScoredAnchors[$endTok])) {
                     continue;

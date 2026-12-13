@@ -84,8 +84,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                         if ($aTok === null || $bTok === null
                             || ($aTok[0] !== 'Anchor' && $aTok[0] !== 'Span')
                             || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
-                            || empty($aTok[1]['scored'])
-                            || !empty($aTok[1]['scored_bq_wrap'])) {
+                            || empty($aTok[1]['scored'])) {
                             return $m[0];
                         }
                         $isVoidBlock = in_array($bTok[0], array('Clearfloat', 'Horiz'), true);
@@ -93,26 +92,6 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                             && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
                         if (!$isVoidBlock && !$isContainer) {
                             return $m[0];
-                        }
-                        // REFCORR314 (#920): when a scored [[a_]] wraps a void block
-                        // (---- / ~~~~) after a `: ` deflist line, Anchor emits a
-                        // scored_bq_wrap literal sentinel after the void block.
-                        // Collapse the newlines between the void block and sentinel too
-                        // so Deflist absorbs any following text on the sentinel line
-                        // into <dd>, and strip trailing EOF newlines when the sentinel
-                        // sits at EOF so Deflist leaves the line literal (matching live).
-                        if ($isVoidBlock && isset($m[5]) && $m[5] !== '') {
-                            $cId = (int)$m[6];
-                            $cTok = isset($self->wiki->tokens[$cId]) ? $self->wiki->tokens[$cId] : null;
-                            if ($cTok !== null
-                                && $cTok[0] === 'Anchor'
-                                && isset($cTok[1]['type']) && $cTok[1]['type'] === 'literal'
-                                && !empty($cTok[1]['scored'])
-                                && !empty($cTok[1]['scored_bq_wrap'])) {
-                                return $m[1] . $m[3] . $m[5];
-                            }
-                            $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                            return $m[1] . $m[3] . $tail;
                         }
                         $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
                         return $m[1] . $m[3] . $tail;
@@ -131,16 +110,12 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                         if ($sTok === null || $hStart === null || $hEnd === null) {
                             return $m[0];
                         }
-                        $isScoredWrapStart = ($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
-                            && !empty($sTok[1]['scored_bq_wrap'])
-                            && isset($sTok[1]['type']) && $sTok[1]['type'] === 'start');
                         $isScoredPlainEnd = ((($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
-                            && empty($sTok[1]['scored_bq_wrap'])
                             && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end'
                             && isset($self->wiki->vars['scored_anchors'][$delim . $m[2] . $delim]))
                             || ($sTok[0] === 'Span' && !empty($sTok[1]['scored'])
                                 && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')));
-                        if (!$isScoredWrapStart && !$isScoredPlainEnd) {
+                        if (!$isScoredPlainEnd) {
                             return $m[0];
                         }
                         if ($hStart[0] !== 'Heading' || !isset($hStart[1]['type'])
@@ -150,18 +125,11 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                         if ($hEnd[0] !== 'Heading' || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
                             return $m[0];
                         }
-                        $sep = ($isScoredWrapStart && $iter === 0) ? ' ' : '';
                         if (isset($m[6]) && $m[6] !== '') {
-                            $eTok = isset($self->wiki->tokens[(int)$m[7]]) ? $self->wiki->tokens[(int)$m[7]] : null;
-                            if ($eTok !== null && $eTok[0] === 'Anchor' && !empty($eTok[1]['scored'])
-                                && !empty($eTok[1]['scored_bq_wrap'])
-                                && isset($eTok[1]['type']) && $eTok[1]['type'] === 'end') {
-                                return $m[1] . $sep . $m[3] . $m[6];
-                            }
                             $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                            return $m[1] . $sep . $m[3] . $tail;
+                            return $m[1] . $m[3] . $tail;
                         }
-                        return $m[1] . $sep . $m[3];
+                        return $m[1] . $m[3];
                     },
                     $this->wiki->source
                 );
