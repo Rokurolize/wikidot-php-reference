@@ -1,0 +1,10 @@
+{"id": "refcorr345-01", "slug": "refcorr345-01", "issue": "", "role": "correction", "source": "[[a_ href=\"#top\"]]top[[/a]]\n[[image p.png link=\"\f/dest\"]]\nnext", "source_sha256": "f897eec9d585bee4d5c559a7fe4ee6aecff26dd619f2a1dbd2b1be0f73d6e97a"}
+{"id": "refcorr345-02", "slug": "refcorr345-02", "issue": "", "role": "variation", "source": "[[image p.png link=\"\u000b/dest\"]]", "source_sha256": "5f91c9fb5adfbc72dd7bdf68420a906f47527fd3aeaa390b17970729a69f2e04"}
+{"id": "refcorr345-03", "slug": "refcorr345-03", "issue": "", "role": "control", "source": "[[image a.jpg link=\"\u000bx\"]]", "source_sha256": "5dfa8cf1b3ca9e089932a246f2a6ce4167cd994c99e5ee67322ee62c550b6301"}
+{"id": "refcorr345-04", "slug": "refcorr345-04", "issue": "", "role": "control", "source": "[[image a.jpg link=\"\fx\"]]", "source_sha256": "ace38a996351e704d8acaa13278817b3f7f86275a8c6a8b53ba123f1267272e7"}
+{"id": "refcorr345-05", "slug": "refcorr345-05", "issue": "", "role": "control", "source": "[[image p.png link=\"/dest\"]]", "source_sha256": "bdb55bdd72402d7c4c3c7b2c1c4bdaa498916033a9bece7884ba76abbfe742f8"}
+{"id": "refcorr345-06", "slug": "refcorr345-06", "issue": "", "role": "control", "source": "[[image p.png link=\"dest\"]]", "source_sha256": "942e85c30d6fdab4f2b7f7dfea09310aa22bb8e1281e692131611767fb4f455d"}
+{"id": "refcorr345-07", "slug": "refcorr345-07", "issue": "", "role": "control", "source": "[[image a.jpg link=\" x\"]]", "source_sha256": "41a2b2bb2c11bcc50083aa68d0bcb3cfb6327788bd7fb578dca3fe4fe53890a7"}
+{"id": "refcorr345-08", "slug": "refcorr345-08", "issue": "", "role": "variation", "source": "[[image p.png link=\"\u000b\f/dest\"]]", "source_sha256": "ff6389473ea23a91f5d4f2cd6ec2c90fae3a27c4001ff9b5d86ecdb8b202f7fe"}
+{"id": "refcorr345-09", "slug": "refcorr345-09", "issue": "", "role": "control", "source": "[[image p.png link=\"a\fb\"]]", "source_sha256": "e4d7b7b2f056623592c8ad32f7978fdb14123fd4843c25d203e13756b9481dc6"}
+{"id": "refcorr345-10", "slug": "refcorr345-10", "issue": "", "role": "control", "source": "[[image a.jpg link=\"\rx\"]]", "source_sha256": "ee119c016b2513a6462e4ecc2e768979e81a0e0281a3acdbf01a985db99a727a"}
