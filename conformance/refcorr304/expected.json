@@ -1,0 +1,16 @@
+{
+  "rc304-01": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+  "rc304-02": "<blockquote>\n<blockquote><a href=\"https://example.com\">x</a></blockquote>\n</blockquote>",
+  "rc304-03": "<blockquote><a href=\"https://example.com\">x<br />\ny</a></blockquote>",
+  "rc304-04": "<blockquote>\n<blockquote><a href=\"https://example.com\">a &#8212; b &#8230; &#171;c&#187; <sup>sup</sup></a></blockquote>\n</blockquote>",
+  "rc304-05": "<blockquote>\n<blockquote><a href=\"https://example.com\">x</a></blockquote>\n<p>text</p>\n</blockquote>",
+  "rc304-06": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+  "rc304-07": "<blockquote><a href=\"https://example.com\">x</a>after</blockquote>",
+  "rc304-08": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+  "rc304-09": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+  "rc304-10": "<blockquote><a href=\"https://example.com\">x</a></blockquote>",
+  "rc304-11": "<p>lead</p>\n<blockquote>\n<blockquote><a href=\"https://example.com\">x</a></blockquote>\n</blockquote>",
+  "rc304-12": "<blockquote><a href=\"https://example.com\">x</a>after</blockquote>",
+  "rc304-13": "<dl>\n<dt>t1</dt>\n<dd><span style=\"text-decoration: underline;\">under</span><br /></dd>\n</dl>\n<blockquote>\n<blockquote><a href=\"https://example.com\">a &#8212; b &#8230; &#171;c&#187; <sup>sup</sup></a></blockquote>\n</blockquote>\n<div style=\"text-align: justify;\">\n<table>\n<tr>\n<td>\n<hr /></td>\n</tr>\n</table>\n</div>\n<br />\n[[&gt;]]\n<blockquote>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>[[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]star[[/a]]</p>\n</blockquote>\n<p>[[/&gt;]]&#8212;&#8212;</p>",
+  "rc304-14": "<a href=\"https://example.com\"></a>\n<blockquote>\n<p>x</p>\n</blockquote>\n<blockquote><span>y</span></blockquote>"
+}

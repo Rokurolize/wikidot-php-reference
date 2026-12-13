@@ -1034,8 +1034,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR300 (#869): any `> ` blockquote line ending in a scored
                 // `[[a_]]` followed by `\n(?!>)` exits the blockquote on live Wikidot
                 // (Blockquote closes before scored `[[a_]]` runs).
+                // REFCORR304 (#887): also stop before malformed `>text` (no space
+                // after `>`), which Blockquote drops at start-of-line on live Wikidot.
                 if (!$nextIsBlock && $inBqLine
-                    && preg_match('/^\n(?!>)/', $afterScored) === 1) {
+                    && preg_match('/^\n/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
                 // REFCORR184 (#413): outside `> ` blockquote lines (where Blockquote
@@ -1066,7 +1068,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // REFCORR299 (#865, #866): allow literal `>` text after the
                     // same-depth `>+ ` prefix (removing `(?!>)`) and skip any number
                     // of blank same-depth `>+` lines (which Blockquote collapses).
-                    && preg_match('/^\n(?:' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . '[ \t]*\n)*' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?!-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    && preg_match('/^\n(?:' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . '[ \t]*\n|>+[^ >\n][^\n]*\n)*' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?!-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
                     // REFCORR288 (#820): match continuation blockquote prefix against the
                     // closer's depth ($bodyBqm[1]) when $body crosses blockquote depths.
                     if (preg_match('/^\n' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
