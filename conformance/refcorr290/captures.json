@@ -1,0 +1,162 @@
+{
+  "provenance": {
+    "round": "REFCORR290",
+    "issues": [
+      831,
+      832,
+      833,
+      834
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "list/ListPagesModule separate=yes %%content%%",
+    "saved_source_matches": true,
+    "captured_at_utc": "2026-12-13T03:56:05Z"
+  },
+  "cases": {
+    "refcorr290-01": {
+      "slug": "w157-fix831-01",
+      "source": "a=[[#expr Null]] b=[[#expr nUlL]] c=[[#expr NULL]] d=[[#expr null]] e=[[#expr NuLl]] f=[[#expr True]] g=[[#expr False]] h=[[#expr Pi]]",
+      "source_sha256": "f16ec380140abd821128dfcd22d7ad59ae95a6d9719b252a91672d732265f0fe",
+      "saved_source_matches": true,
+      "live_html": "<p>a= b= c= d= e= f=run-time error: undefined constant &quot;True&quot; g=run-time error: undefined constant &quot;False&quot; h=run-time error: undefined constant &quot;Pi&quot;</p>",
+      "live_html_sha256": "a46886b404eea44c964a6bc4e08c109da5f9ae5eabad890d58093d1c7f457f2c"
+    },
+    "refcorr290-02": {
+      "slug": "w157-fix831-02",
+      "source": "a=[[#ifexpr Null | T | F]] b=[[#ifexpr nUlL | T | F]] c=[[#expr !Null]] d=[[#expr +nUlL]] e=[[#expr -NuLl]]",
+      "source_sha256": "a546e07322901ed55d1ba112e16515ff1a460595bbe636ae0abbb067ff0f5a15",
+      "saved_source_matches": true,
+      "live_html": "<p>a=F b=F c= d= e=</p>",
+      "live_html_sha256": "9f6877330d8fb6d68467e188d8622ce9b55c498894b47f6e60b26081cf06d5d7"
+    },
+    "refcorr290-03": {
+      "slug": "w157-fix831-03",
+      "source": "a=[[#expr Null + 1]] b=[[#expr 5 / Null]] c=[[#expr 5 % nUlL]] d=[[#expr Null == false]] e=[[#expr Null == null]]",
+      "source_sha256": "a0a80a1153d3c88322d592f7f5b2f44cd4c90e8b6ea9230d9bf8857400ce7bbb",
+      "saved_source_matches": true,
+      "live_html": "<p>a=1&#160;b=false c=false d=true e=true</p>",
+      "live_html_sha256": "b65aeea9e3ad8b1795803feb34c69b3e1565153a65abbb294c8a24144f97b737"
+    },
+    "refcorr290-04": {
+      "slug": "w157-fix831-04",
+      "source": "a=[[#expr abs(Null)]] b=[[#expr min(Null, -1)]] c=[[#expr max(nUlL, -1)]] d=[[#expr min(NuLl, 1)]]",
+      "source_sha256": "6ca85330ec733d9262e64d53b18a1b33918c8af5c5b7b9df40936f1bd2c2e310",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=0 c=-1 d=0</p>",
+      "live_html_sha256": "618145106d91b23b3fc13004c58e631c9cc4767c3692a51efb305f131a2199a8"
+    },
+    "refcorr290-05": {
+      "slug": "w157-fix831-05",
+      "source": "a=[[#expr -0]] b=[[#expr -0.0]] c=[[#expr 0 * -1]] d=[[#expr -1 * 0]] e=[[#expr -1 / (10^309)]] f=[[#expr -0.0 * 1]] g=[[#expr -(0 * -1)]]",
+      "source_sha256": "9d42b1667b1c5927ce747d91787421ff3102ee98bc8d116ae5ef889a7c09c5b6",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=0 c=-0 d=-0 e=-0 f=0&#160;g=0</p>",
+      "live_html_sha256": "61eb5ac90e55e88589b4bd7e4788c7bf6f63d7e1244441feb712d7b614808fe1"
+    },
+    "refcorr290-06": {
+      "slug": "w157-fix831-06",
+      "source": "a=[[#expr 0 / -1]] b=[[#expr -0 / 1]] c=[[#expr 0 / -2]] d=[[#expr -1 * 0.0]] e=[[#expr 0.0 * -0.5]]",
+      "source_sha256": "8cf5356454144ce3de284dd4bf4a0e40fc9656e783b3e2a2e8432edc6b53b962",
+      "saved_source_matches": true,
+      "live_html": "<p>a=-0&#160;b=0 c=-0 d=-0 e=-0</p>",
+      "live_html_sha256": "1fada766e852b184ee3e5e9a6957ea87036c165897a7cf759f663e20c9afcc18"
+    },
+    "refcorr290-07": {
+      "slug": "w157-fix831-07",
+      "source": "a=[[#expr abs(0 * -1)]] b=[[#expr -(0 * -1)]] c=[[#expr +(0 * -1)]] d=[[#expr !(0 * -1)]]",
+      "source_sha256": "b9b227dca7113fd298944ccf924cb11f3adbaf06650ee9c197b917aa2c306181",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=0 c=0 d=1</p>",
+      "live_html_sha256": "a28a2004848e071af3387a23667c9bba05c8ea05d0d44dafae25e484c3d1469a"
+    },
+    "refcorr290-08": {
+      "slug": "w157-fix831-08",
+      "source": "a=[[#ifexpr 0 * -1 | T | F]] b=[[#ifexpr -1 / (10^309) | T | F]] c=[[#expr (0 * -1) == 0]] d=[[#expr (0 * -1) < 0]]",
+      "source_sha256": "658f8b4c0da6a53dbda2b6f91aac8f27bd2dd55ac52fb5924308d474e29d567d",
+      "saved_source_matches": true,
+      "live_html": "<p>a=F b=F c=true d=false</p>",
+      "live_html_sha256": "bc9d01bedaae8d962f9ebf52001c29fac95bc153177e66543e8d84ef43c5c857"
+    },
+    "refcorr290-09": {
+      "slug": "w157-fix831-09",
+      "source": "a=[[#expr min(0, 0 * -1)]] b=[[#expr max(0, 0 * -1)]] c=[[#expr (0 * -1) + 0]] d=[[#expr (0 * -1) - 0]]",
+      "source_sha256": "d39ad7679d9818bb3c50d6fc9741268112ffedf960b74061a1a24733af663ad1",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=0 c=0 d=-0</p>",
+      "live_html_sha256": "40fe41658e023cc21ae04c4902bed9e16b1ffb705dc793958c7386b6ff72ffbb"
+    },
+    "refcorr290-10": {
+      "slug": "w157-fix831-10",
+      "source": "a=[[#expr (2)abs(-3)]] b=[[#expr (2)min(1,2)]] c=[[#expr (2)max(1,2)]] d=[[#expr 2abs(-3)]]",
+      "source_sha256": "f7217cf3a2549d5149133f1a9d6009c0873f23fc66c40562e99bf2b0ce48300e",
+      "saved_source_matches": true,
+      "live_html": "<p>a=run-time error: too many values in the stack b=run-time error: too many values in the stack c=run-time error: too many values in the stack d=run-time error: too many values in the stack</p>",
+      "live_html_sha256": "69ef06446706fcb295a6246bf6a20c7e64573c9ce5128d293d679be9e6430870"
+    },
+    "refcorr290-11": {
+      "slug": "w157-fix831-11",
+      "source": "a=[[#expr 2(3)]] b=[[#expr (2)(3)]] c=[[#expr (2)3]] d=[[#expr 2(3 + 4)]] e=[[#expr (1 + 2)(3 + 4)]]",
+      "source_sha256": "ba7984a601502309137a92c0ccd381feb11d6eecba12190c300b0f3817728685",
+      "saved_source_matches": true,
+      "live_html": "<p>a=6&#160;b=6 c=6 d=14 e=21</p>",
+      "live_html_sha256": "fe7b349de44ae32a6cd36d2b87f5a3c94ea2cde273d0f7741d2a20c95dfea470"
+    },
+    "refcorr290-12": {
+      "slug": "w157-fix831-12",
+      "source": "a=[[#expr (2)PI]] b=[[#expr (2)true]] c=[[#expr (2)null]] d=[[#expr (2)Null]]",
+      "source_sha256": "2189dcdd1691a6cc01987ac26719b16bf77505c1fd866d123031afc0c85ce2a1",
+      "saved_source_matches": true,
+      "live_html": "<p>a=run-time error: too many values in the stack b=run-time error: too many values in the stack c=run-time error: too many values in the stack d=run-time error: too many values in the stack</p>",
+      "live_html_sha256": "69ef06446706fcb295a6246bf6a20c7e64573c9ce5128d293d679be9e6430870"
+    },
+    "refcorr290-13": {
+      "slug": "w157-fix831-13",
+      "source": "a=[[#expr (2) * abs(-3)]] b=[[#expr abs(-2) * min(3, 4)]] c=[[#expr (abs(-2))(3)]] d=[[#expr (abs(-2))abs(-3)]]",
+      "source_sha256": "5e0ea5d7c3dfd1590abff04126d4c02b7033b9e925f44d315b071edd51edda43",
+      "saved_source_matches": true,
+      "live_html": "<p>a=6&#160;b=6 c=6 d=run-time error: too many values in the stack</p>",
+      "live_html_sha256": "04510b01a43c965f80e7b3afafcc244c0136d523462c305b223b43d6e8963934"
+    },
+    "refcorr290-14": {
+      "slug": "w157-fix831-14",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\nAfter\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "c07d1c52aab42266b4994eb1b56967903be0ce74019b39140be10aef105d5b45",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfter<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "live_html_sha256": "e98420e462b4d75f3a821ddf5add50ca5f6a8a96479613dcd4db3d73cc01d3d5"
+    },
+    "refcorr290-15": {
+      "slug": "w157-fix831-15",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/hcell]]\n[[/row]]\n[[/table]]\nAfter\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "e360c7506b62d5a5f54318c4885d75cf350b238f648d748c550d0dc8c3707115",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfter<br />\n[[/cell]]</th>\n</tr>\n</table>",
+      "live_html_sha256": "54e11c5d91498c191db829a5e4cacef2abbeca912ea52cdf42d927c6e2315437"
+    },
+    "refcorr290-16": {
+      "slug": "w157-fix831-16",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\n[[collapsible show=\"S\" hide=\"H\"]]\nInside coll\n[[/collapsible]]\n[[/collapsible]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "53f699f89897e5032fdb0f25e4bfeb11d25bdf219a1c0e4c0daaca641970aeee",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p>Inside coll</p>\n</div>\n</div>\n</div>\n<br />\n[[/collapsible]]<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "live_html_sha256": "a21ccc429ba779dd49350b40958dd9e315f68adbb265db22be968e320ca2aecf"
+    },
+    "refcorr290-17": {
+      "slug": "w157-fix831-17",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\n[[/cell]]\n[[cell]]Cell2[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "d530b97e625f665d5ecf1b7556aba4a3dd3a12949acbb13faf93fa4ca7f9294b",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\n[[/cell]]</td>\n<td>Cell2</td>\n</tr>\n</table>",
+      "live_html_sha256": "f0ac1e0fd4711d03ca04d60d0cbcc31a3310693ffda09c7ca0b9f6352f5a3ac9"
+    },
+    "refcorr290-18": {
+      "slug": "w157-fix831-18",
+      "source": "[[table]]\n[[row]]\n[[cell]]Top[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "1eddfec19dd08db81f6f638c5dcfe98d931c91c413d6bb91077e04f8f204f147",
+      "saved_source_matches": true,
+      "live_html": "[[/cell]]\n<table>\n<tr>\n<td>Top</td>\n</tr>\n</table>",
+      "live_html_sha256": "96a9e0a97fa54a3368ed1ec1a1e12a5751777f3144edbfdc2e5d1feea5844980"
+    }
+  }
+}

@@ -637,14 +637,57 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $out = '';
         $cursor = 0;
-        foreach ($spans as $si => $sp) {
+        $phIdx = 0;
+        $strayCloserRe = '~(\[\[/(?:h)?cell\]\])(?=(?:\s*\[\[/(?:h)?cell\]\])*\s*' . $d . '(\d+)' . $d . ')~i';
+        foreach ($spans as $sp) {
             $out .= substr($body, $cursor, $sp[0] - $cursor);
-            $ph = '__TW_TADV_NESTED_' . $si . '__';
-            while (strpos($body, $ph) !== false) {
-                $ph .= 'X';
+            $spanText = substr($body, $sp[0], $sp[1] - $sp[0]);
+            // REFCORR290 (#834): leave stray [[/cell]]/[[/hcell]] closers directly
+            // before an inner rowEnd token unmasked so an enclosing [[cell]] can
+            // pair with them at their real token-stream position (matching live).
+            $exposeSpans = array();
+            if (stripos($spanText, '[[/') !== false
+                && preg_match_all($strayCloserRe, $spanText, $cm, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+                foreach ($cm as $m) {
+                    $rtid = (int) $m[2][0];
+                    if (isset($this->wiki->tokens[$rtid])
+                        && $this->wiki->tokens[$rtid][0] === $this->rule
+                        && isset($this->wiki->tokens[$rtid][1]['type'])
+                        && $this->wiki->tokens[$rtid][1]['type'] === 'rowEnd') {
+                        $exposeSpans[] = array($m[1][1], strlen($m[1][0]));
+                    }
+                }
             }
-            $map[$ph] = substr($body, $sp[0], $sp[1] - $sp[0]);
-            $out .= $ph;
+            if (empty($exposeSpans)) {
+                $ph = '__TW_TADV_NESTED_' . ($phIdx++) . '__';
+                while (strpos($body, $ph) !== false || isset($map[$ph])) {
+                    $ph .= 'X';
+                }
+                $map[$ph] = $spanText;
+                $out .= $ph;
+            } else {
+                $subCur = 0;
+                foreach ($exposeSpans as $es) {
+                    if ($es[0] > $subCur) {
+                        $ph = '__TW_TADV_NESTED_' . ($phIdx++) . '__';
+                        while (strpos($body, $ph) !== false || isset($map[$ph])) {
+                            $ph .= 'X';
+                        }
+                        $map[$ph] = substr($spanText, $subCur, $es[0] - $subCur);
+                        $out .= $ph;
+                    }
+                    $out .= substr($spanText, $es[0], $es[1]);
+                    $subCur = $es[0] + $es[1];
+                }
+                if ($subCur < strlen($spanText)) {
+                    $ph = '__TW_TADV_NESTED_' . ($phIdx++) . '__';
+                    while (strpos($body, $ph) !== false || isset($map[$ph])) {
+                        $ph .= 'X';
+                    }
+                    $map[$ph] = substr($spanText, $subCur);
+                    $out .= $ph;
+                }
+            }
             $cursor = $sp[1];
         }
         $out .= substr($body, $cursor);
