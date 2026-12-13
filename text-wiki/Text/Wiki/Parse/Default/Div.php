@@ -138,43 +138,11 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // that each hold an empty cross-line raw (sentinel byte) keeps the
         // wrapper: live renders <div><p><br /></p></div> (bank
         // gem-m4-live-results::2406_div_two_ml_raw; ftml 1.42.1 agrees).
-        $rawLineRun = 0;
         $blankAfterSentinel = ($args === array()
             && trim(str_replace("\xFE\xFE", ' ', $content)) === '');
-        if ($blankAfterSentinel) {
-            $run = 0;
-            $max = 0;
-            $lineRaw = false;
-            $lineOther = false;
-            $len = strlen($content);
-            for ($i = 0; $i <= $len; $i++) {
-                $ch = ($i < $len) ? $content[$i] : "\n";
-                if ($ch === "\n") {
-                    if ($lineOther) {
-                        $run = 0;
-                    } elseif ($lineRaw) {
-                        $run++;
-                        if ($run > $max) {
-                            $max = $run;
-                        }
-                    } else {
-                        $run = 0;
-                    }
-                    $lineRaw = false;
-                    $lineOther = false;
-                    continue;
-                }
-                if ($ch === "\xFE" && $i > 0 && $content[$i - 1] === "\xFE") {
-                    $lineRaw = true;
-                } elseif ($ch === "\xFE") {
-                    // first byte of a sentinel pair (counted on the second)
-                } elseif ($ch !== ' ' && $ch !== "\t" && $ch !== "\r") {
-                    $lineOther = true;
-                }
-            }
-            $rawLineRun = $max;
-        }
-        $vanished = ($blankAfterSentinel && $rawLineRun < 2)
+        $hasAdjacentRawLines = $blankAfterSentinel
+            && preg_match('/\xFE\xFE[ \t\r\xFE]*\n[ \t\r\xFE]*\xFE\xFE/', $content) === 1;
+        $vanished = ($blankAfterSentinel && !$hasAdjacentRawLines)
             || $nestedEmptyOuterEndId !== null;
 
         $startOpts = array('args' => $args, 'type' => ($vanished && $score !== '') ? 'start_vanished' : 'start');
@@ -229,43 +197,14 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // `$end`, orphaning `</div>` outside `<dl>` (splitting consecutive
                 // `: ` items, closing enclosing `[[collapsible]]` early, and turning
                 // trailing text into `<br />` instead of `<p>`).
-                $inlineTableCell = false;
-                $inlineDeflist = false;
-                $inlineList = false;
-                if ($matches[1] === '') {
-                    if (isset($matches[7])) {
-                        $inlineTableCell = (bool)$matches[7];
-                    }
-                    if (isset($matches[8])) {
-                        $inlineList = (bool)$matches[8];
-                    }
-                    if (isset($matches[6])) {
-                        $openStart = intval($matches[6]);
-                        $srcLen = strlen($this->wiki->source);
-                        $lineStart = ($openStart > 0)
-                            ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
-                            : false;
-                        $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
-                        if ($openStart - $lineStartPos >= 2) {
-                            $lineLead = substr($this->wiki->source, $lineStartPos, 2);
-                            if (!isset($matches[7]) && $lineLead === '||') {
-                                $inlineTableCell = true;
-                            } elseif ($lineLead === ': ') {
-                                $inlineDeflist = true;
-                            } elseif (!isset($matches[8])
-                                && preg_match('/^ *[\*#] /', substr($this->wiki->source, $lineStartPos, $openStart - $lineStartPos)) === 1) {
-                                $inlineList = true;
-                            }
-                        }
-                    }
-                }
+                $inlineOwner = ($matches[1] === '' && !empty($matches[7]));
                 // REFCORR156 (#308): a scored [[div_]] whose final line before
                 // [[/div]] is a `||` simple table row does not emit a trailing
                 // newline before the Div end token on live Wikidot, so Table.php
                 // consumes the end token in the trailing cell and leaves <div>
                 // unclosed.
                 $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\r?\n$/', $body) === 1);
-                $body = rtrim($body, "\r\n") . (($inlineTableCell || $inlineDeflist || $inlineList || $endsWithPipeRow) ? '' : "\n");
+                $body = rtrim($body, "\r\n") . (($inlineOwner || $endsWithPipeRow) ? '' : "\n");
             }
             return $matches[1] . $matches[1] . $start . $body . $end;
         }
@@ -435,9 +374,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             $outLineStart = strrpos($out, "\n");
             $outLinePos = ($outLineStart === false) ? 0 : $outLineStart + 1;
             $outLinePrefix = substr($out, $outLinePos);
-            $matches[7] = (strlen($outLinePrefix) >= 2
-                && substr($outLinePrefix, 0, 2) === '||');
-            $matches[8] = (preg_match('/^ *[\*#] /', $outLinePrefix) === 1);
+            $matches[7] = (preg_match('/^(?:\|\||: | *[\*#] )/', $outLinePrefix) === 1);
             $out .= $this->process($matches);
             // REFCORR178 (#389): a scored explicit list ([[ul_]]/[[ol_]]) immediately
             // following [[/div]] on the next line (at top level or inside a blockquote)

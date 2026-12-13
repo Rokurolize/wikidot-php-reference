@@ -951,14 +951,10 @@ class Text_Wiki {
                 // load may have failed; only parse if
                 // an object is in the array now
                 if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
-                    $rawStartId = ($name === 'Raw') ? $this->nextTokenId : null;
                     if ($name === 'Tighten') {
                         $this->recordPreserveEmptyRawPairParagraphs();
                     }
                     $this->parseObj[$name]->parse();
-                    if ($rawStartId !== null && strpos($this->source, "\xEF\xBF\xBD") !== false) {
-                        $this->renumberAngleRawBeforePlainRaw($rawStartId);
-                    }
                 }
             }
             
@@ -1538,70 +1534,6 @@ class Text_Wiki {
      * horizontal whitespace (`@@@@ @@@@`). Stage 2 libtidy.so.58 drops empty
      * `<p></p>`, whereas live Wikidot retains `<p></p>` for these paragraphs.
      */
-    /**
-     * REFCORR126 (#208): ensure @<...>@ raw tokens precede @@...@@ raw tokens
-     * across the full 1-indexed [$startId, $this->nextTokenId) range (working
-     * around Raw::parse()'s 0-indexed count loop that skipped the final Raw token).
-     */
-    private function renumberAngleRawBeforePlainRaw($startId)
-    {
-        $angleIds = array();
-        $plainIds = array();
-        for ($tid = $startId; $tid < $this->nextTokenId; $tid++) {
-            if (!isset($this->tokens[$tid]) || $this->tokens[$tid][0] !== 'Raw') {
-                continue;
-            }
-            if (!empty($this->tokens[$tid][1]['angle'])) {
-                $angleIds[] = $tid;
-            } else {
-                $plainIds[] = $tid;
-            }
-        }
-        if (empty($angleIds) || empty($plainIds)) {
-            return;
-        }
-        $oldOrder = array_merge($angleIds, $plainIds);
-        $sorted = $oldOrder;
-        sort($sorted, SORT_NUMERIC);
-        if ($oldOrder === $sorted) {
-            return;
-        }
-        $map = array();
-        $newTokens = array();
-        $newSources = array();
-        foreach ($oldOrder as $idx => $oldId) {
-            $newId = $sorted[$idx];
-            $map[$oldId] = $newId;
-            $newTokens[$newId] = $this->tokens[$oldId];
-            if (isset($this->tokenSource[$oldId])) {
-                $newSources[$newId] = $this->tokenSource[$oldId];
-            }
-        }
-        foreach ($sorted as $id) {
-            $this->tokens[$id] = $newTokens[$id];
-            if (isset($newSources[$id])) {
-                $this->tokenSource[$id] = $newSources[$id];
-            } else {
-                unset($this->tokenSource[$id]);
-            }
-        }
-        if (!empty($this->vars['rawCancelOwners'])) {
-            $remapped = array();
-            foreach ($this->vars['rawCancelOwners'] as $oid => $val) {
-                $remapped[isset($map[$oid]) ? $map[$oid] : $oid] = $val;
-            }
-            $this->vars['rawCancelOwners'] = $remapped;
-        }
-        $delim = $this->delim;
-        $this->source = preg_replace_callback('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', function ($m) use ($map, $delim) {
-            $oid = (int)$m[1];
-            if (isset($map[$oid])) {
-                return $delim . $map[$oid] . $delim;
-            }
-            return $m[0];
-        }, $this->source);
-    }
-
     private function recordPreserveEmptyRawPairParagraphs()
     {
         if (!is_string($this->source) || strpos($this->source, $this->delim) === false) {
