@@ -294,6 +294,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // so [[collapsible]]/[[tab]]/[[div]] nested *inside* `>` still scopes
         // scored `[[a_]]` to `<p>`, while `>` nested *inside* them stays bare.
         $containerStack = array();
+        $containerHasBlock = array();
         foreach ($matches[1] as $tidStr) {
             $tid = (int)$tidStr;
             if (!isset($this->wiki->tokens[$tid])) {
@@ -304,68 +305,99 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if ($tok[1]['type'] === 'tabStart') {
                     $tabDepth++;
                     $containerStack[] = 'scoped';
+                    $containerHasBlock[] = false;
                 } elseif ($tok[1]['type'] === 'tabEnd' && $tabDepth > 0) {
                     $tabDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
                 }
             } elseif ($tok[0] === 'Collapsible' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $collapsibleDepth++;
                     $containerStack[] = 'scoped';
+                    $containerHasBlock[] = false;
                 } elseif ($tok[1]['type'] === 'end' && $collapsibleDepth > 0) {
                     $collapsibleDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
                 }
             } elseif ($tok[0] === 'Div' && empty($tok[1]['scored']) && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $unscoredDivDepth++;
                     $containerStack[] = 'scoped';
+                    $containerHasBlock[] = false;
                 } elseif ($tok[1]['type'] === 'end' && $unscoredDivDepth > 0) {
                     $unscoredDivDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
                 }
             } elseif ($tok[0] === 'Divalign' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $divalignDepth++;
                     $containerStack[] = 'scoped';
+                    $containerHasBlock[] = false;
                 } elseif ($tok[1]['type'] === 'end' && $divalignDepth > 0) {
                     $divalignDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
                 }
             } elseif ($tok[0] === 'Note' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $noteDepth++;
                     $containerStack[] = 'scoped';
+                    $containerHasBlock[] = false;
                 } elseif ($tok[1]['type'] === 'end' && $noteDepth > 0) {
                     $noteDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
                 }
             } elseif ($tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $bqDepth++;
                     $containerStack[] = 'bq';
+                    $containerHasBlock[] = false;
                 } elseif ($tok[1]['type'] === 'end' && $bqDepth > 0) {
                     $bqDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
+                    if (!empty($containerHasBlock)) {
+                        $containerHasBlock[count($containerHasBlock) - 1] = true;
+                    }
                 }
             } elseif ($tok[0] === 'Tableadv' && isset($tok[1]['type'])
                 && ($tok[1]['type'] === 'cellStart' || $tok[1]['type'] === 'cellEnd')) {
                 if ($tok[1]['type'] === 'cellStart') {
                     $tableadvCellDepth++;
                     $containerStack[] = 'cell';
+                    $containerHasBlock[] = false;
                 } elseif ($tableadvCellDepth > 0) {
                     $tableadvCellDepth--;
                     array_pop($containerStack);
+                    array_pop($containerHasBlock);
                 }
             } elseif ($tabDepth > 0 || $collapsibleDepth > 0 || $unscoredDivDepth > 0 || $divalignDepth > 0 || $noteDepth > 0 || $tableadvCellDepth > 0) {
                 $lit = $delim . $tidStr . $delim;
                 $innermost = !empty($containerStack) ? $containerStack[count($containerStack) - 1] : '';
-                if (isset($scoredAnchors[$lit])) {
+                if ($tok[0] === 'Horiz' || $tok[0] === 'Clearfloat'
+                    || ($tok[0] === 'Heading' && isset($tok[1]['type']) && $tok[1]['type'] === 'end')) {
+                    if (!empty($containerHasBlock)) {
+                        $containerHasBlock[count($containerHasBlock) - 1] = true;
+                    }
+                } elseif (isset($scoredAnchors[$lit])) {
                     if (empty($scoredBeforeBlock[$lit])) {
                         if ($innermost === 'cell') {
                             $this->tableadvCellScoredAnchors[$lit] = true;
                         } elseif ($innermost !== 'bq') {
-                            $this->scopedScoredAnchors[$lit] = true;
+                            // REFCORR322 (#940): when a scored [[a_]] follows a sibling
+                            // block (----, ~~~~, + Heading, > Blockquote) inside a scoped
+                            // container, keep scored_after_block active so it stays bare.
+                            $hasSibBlock = !empty($containerHasBlock) && $containerHasBlock[count($containerHasBlock) - 1];
+                            $startId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($scoredAnchors[$lit], $delim);
+                            $isAfterSibBlock = $hasSibBlock && $startId !== null
+                                && !empty($this->wiki->tokens[$startId][1]['scored_after_block']);
+                            if (!$isAfterSibBlock) {
+                                $this->scopedScoredAnchors[$lit] = true;
+                            }
                         }
                     }
                 } elseif ($innermost !== 'cell' && $tok[0] === 'Span' && !empty($tok[1]['scored'])
@@ -1760,7 +1792,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 // (----, ~~~~, + Heading, > Blockquote) that runs after Anchor,
                 // live Wikidot glues [[a_]] onto that block so Paragraph leaves the
                 // entire run starting at Anchor:start (including trailing text) bare.
-                $startLen = strlen($startTok);
                 if ($startLen > 0 && substr($rtrimmedRun, 0, $startLen) === $startTok) {
                     $startId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($startTok, $delim);
                     if ($startId !== null && !empty($this->wiki->tokens[$startId][1]['scored_after_block'])) {

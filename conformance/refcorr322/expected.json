@@ -1,0 +1,16 @@
+{
+  "rc322-01": "<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+  "rc322-02": "<div style=\"text-align: center;\">\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+  "rc322-03": "<div style=\"text-align: left;\">\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+  "rc322-04": "<div style=\"text-align: justify;\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+  "rc322-05": "<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/1\">a1</a></div>",
+  "rc322-06": "<div style=\"text-align: right;\">\n<hr />\n<p>lead <a href=\"https://example.com/1\">a1</a></p>\n</div>",
+  "rc322-07": "<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+  "rc322-08": "<div>\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>\n<div>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/2\">a2</a> tail</div>",
+  "rc322-09": "<div class=\"wiki-note\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>\n<div class=\"wiki-note\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/2\">a2</a> tail</div>",
+  "rc322-10": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/2\">a2</a> tail</div>\n</div>\n</div>",
+  "rc322-11": "<div>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/1\">a1</a></div>\n<div>\n<blockquote>\n<p>q2</p>\n</blockquote>\n<p>lead <a href=\"https://example.com/2\">a2</a></p>\n</div>",
+  "rc322-12": "<div class=\"wiki-note\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+  "rc322-13": "<table>\n<tr>\n<td>\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</td>\n<th>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/2\">a2</a> tail</th>\n</tr>\n</table>",
+  "rc322-14": "<div style=\"text-align: center;\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<p>lead <a href=\"https://example.com/1\">a1</a></p>\n</div>\n<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/2\">a2</a> tail</div>\n<div style=\"text-align: left;\">\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>lead <a href=\"https://example.com/3\">a3</a></p>\n</div>"
+}

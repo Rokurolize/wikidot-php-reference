@@ -1,0 +1,169 @@
+{
+  "provenance": {
+    "round": "REFCORR322",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T10:45:53.736050+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#940"
+    ]
+  },
+  "cases": {
+    "rc322-01": {
+      "slug": "rc322-01",
+      "issue": "#940",
+      "desc": "divalign right horiz scored a tail repro",
+      "source": "[[>]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/>]]",
+      "source_sha256": "abd9fcd34d4ec808f16ceaea3e21865def9ff7b6c8f160bf5675fd3067ba1223",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+      "live_html_sha256": "571d61e22a99ef13aeb1146d885debffaf6d11c80eb8c573ec872c4de83562ca"
+    },
+    "rc322-02": {
+      "slug": "rc322-02",
+      "issue": "#940",
+      "desc": "divalign center clearfloat scored a tail",
+      "source": "[[=]]\n~~~~\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/=]]",
+      "source_sha256": "be1a822b158c9b61a466c5cf712f9b966d59c308ba29944abe4e97920fd133fe",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: center;\">\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+      "live_html_sha256": "41d77087699766738badf46b51c869b4f5906037c011c350d6a70eeb32d9391d"
+    },
+    "rc322-03": {
+      "slug": "rc322-03",
+      "issue": "#940",
+      "desc": "divalign left heading scored a tail",
+      "source": "[[<]]\n++ H2\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/<]]",
+      "source_sha256": "c6f80cbb84a004e9c6eb475c27a9f1412508dc4c6fa89c74d3251e7d724a0873",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: left;\">\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+      "live_html_sha256": "fedd2ed5795448a6034411262cfa34bde8f4d20f24afbc0e57d3eced1da58cd3"
+    },
+    "rc322-04": {
+      "slug": "rc322-04",
+      "issue": "#940",
+      "desc": "divalign justify bq scored a tail",
+      "source": "[[==]]\n> q1\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/==]]",
+      "source_sha256": "61f550456f5b18ec84705bf2a59d618f185c9fc97ab8fe9e87998540f4eee2be",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: justify;\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+      "live_html_sha256": "375db5eab7eec4e0b4395d051c7bb0dc8a5529f4dbd04a95e5cb194489e95b24"
+    },
+    "rc322-05": {
+      "slug": "rc322-05",
+      "issue": "#940",
+      "desc": "divalign right horiz scored a alone",
+      "source": "[[>]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]]\n[[/>]]",
+      "source_sha256": "a4c5414bb8dd682af9464d43fe5d32ed50846796a0dd3a558a343624e6666f52",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/1\">a1</a></div>",
+      "live_html_sha256": "8e32b5a466167dd952e0692ac922899812ee796439ab4227cf18a29052114184"
+    },
+    "rc322-06": {
+      "slug": "rc322-06",
+      "issue": "#940",
+      "desc": "divalign right horiz lead text scored a control",
+      "source": "[[>]]\n----\nlead [[a_ href=\"https://example.com/1\"]]a1[[/a]]\n[[/>]]",
+      "source_sha256": "a96c4c40b1ce62cc7d07417bb426642b753b1f62afef01f72ed1cb0e389aaa42",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<hr />\n<p>lead <a href=\"https://example.com/1\">a1</a></p>\n</div>",
+      "live_html_sha256": "576dd33b68b579ff76577874b7695fd277b47f1b7dc212b89f6ae66f8cdf7458"
+    },
+    "rc322-07": {
+      "slug": "rc322-07",
+      "issue": "#940",
+      "desc": "divalign right horiz blank line scored a tail control",
+      "source": "[[>]]\n----\n\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/>]]",
+      "source_sha256": "01c32dfeb51c3e247e03dfcdd7cdb7434f1849cd114b5bd94736bbbe56a5ea65",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+      "live_html_sha256": "571d61e22a99ef13aeb1146d885debffaf6d11c80eb8c573ec872c4de83562ca"
+    },
+    "rc322-08": {
+      "slug": "rc322-08",
+      "issue": "#940",
+      "desc": "div horiz and heading scored a tail",
+      "source": "[[div]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/div]]\n\n[[div]]\n++ H2\n[[a_ href=\"https://example.com/2\"]]a2[[/a]] tail\n[[/div]]",
+      "source_sha256": "e162108f8cf3e9a36f29d61db56cc735fa91aedeff678b83fe2738194927de01",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div>\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>\n<div>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/2\">a2</a> tail</div>",
+      "live_html_sha256": "c31ab0dda6835798f00fa6751835a0b66f8f32f9527eb317396b4a1895ec4e62"
+    },
+    "rc322-09": {
+      "slug": "rc322-09",
+      "issue": "#940",
+      "desc": "note horiz and bq scored a tail",
+      "source": "[[note]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/note]]\n\n[[note]]\n> q1\n[[a_ href=\"https://example.com/2\"]]a2[[/a]] tail\n[[/note]]",
+      "source_sha256": "5f3c0237f5fc9cab46cdb8d4f7e085a7a99ce0bc1c685e5bfdc45035c3b3e514",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div class=\"wiki-note\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</div>\n<div class=\"wiki-note\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/2\">a2</a> tail</div>",
+      "live_html_sha256": "befc78a0183910d1413fd4421cb1a0974475fc70776ba64d76c7bad1c5aa8283"
+    },
+    "rc322-10": {
+      "slug": "rc322-10",
+      "issue": "#940",
+      "desc": "collapsible horiz and clearfloat scored a tail",
+      "source": "[[collapsible show=\"s\" hide=\"h\"]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n\n~~~~\n[[a_ href=\"https://example.com/2\"]]a2[[/a]] tail\n[[/collapsible]]",
+      "source_sha256": "a9eaae81c3b18ae861c2894f6ab4b7e300add402e30b82f44479835605edb7cf",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/2\">a2</a> tail</div>\n</div>\n</div>",
+      "live_html_sha256": "4e12a75398db10bfd1e7c8ee816ae210f44df6a31d3d291ce8a1752a8fef18e5"
+    },
+    "rc322-11": {
+      "slug": "rc322-11",
+      "issue": "#940",
+      "desc": "div bq scored a alone vs lead text",
+      "source": "[[div]]\n> q1\n[[a_ href=\"https://example.com/1\"]]a1[[/a]]\n[[/div]]\n\n[[div]]\n> q2\nlead [[a_ href=\"https://example.com/2\"]]a2[[/a]]\n[[/div]]",
+      "source_sha256": "7ac52dca385ce443ea9f437174cab64ad19e2afeb8104c7dc2d686f95d2de73a",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div>\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/1\">a1</a></div>\n<div>\n<blockquote>\n<p>q2</p>\n</blockquote>\n<p>lead <a href=\"https://example.com/2\">a2</a></p>\n</div>",
+      "live_html_sha256": "26d677fddb5eb06f3ef2a7905d0a9d8ece92a197c81f3261c2c1522e3ec78596"
+    },
+    "rc322-12": {
+      "slug": "rc322-12",
+      "issue": "#940",
+      "desc": "note blank line scored a tail control",
+      "source": "[[note]]\n> q1\n\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/note]]",
+      "source_sha256": "9c5c171ba26e7bd9ddf374e6c9998e2db133a9487c91ca8b2b820fe178cd8f46",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div class=\"wiki-note\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com/1\">a1</a> tail</div>",
+      "live_html_sha256": "a2d81ba3f1d005a77913eccc11dfb0f22badf990486651460571314cd31bb465"
+    },
+    "rc322-13": {
+      "slug": "rc322-13",
+      "issue": "#940",
+      "desc": "cell and hcell horiz scored a tail",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n----\n[[a_ href=\"https://example.com/1\"]]a1[[/a]] tail\n[[/cell]]\n[[hcell]]\n++ H2\n[[a_ href=\"https://example.com/2\"]]a2[[/a]] tail\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "090ab5acee546124125e816456e5a160fe6667ae1bd5697e4e194cff9dc72cfc",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<table>\n<tr>\n<td>\n<hr />\n<a href=\"https://example.com/1\">a1</a> tail</td>\n<th>\n<h2><span>H2</span></h2>\n<a href=\"https://example.com/2\">a2</a> tail</th>\n</tr>\n</table>",
+      "live_html_sha256": "f208990648f010053f438590b9c177fe215e98f668256fa4d42b911507af03d8"
+    },
+    "rc322-14": {
+      "slug": "rc322-14",
+      "issue": "#940",
+      "desc": "divalign full fz239 04 repro",
+      "source": "[[=]]\n> q1\nlead [[a_ href=\"https://example.com/1\"]]a1[[/a]]\n[[/=]]\n\n[[>]]\n----\n[[a_ href=\"https://example.com/2\"]]a2[[/a]] tail\n[[/>]]\n\n[[<]]\n~~~~\nlead [[a_ href=\"https://example.com/3\"]]a3[[/a]]\n[[/<]]",
+      "source_sha256": "fadbf279e856526fda79183d292ac7651ef5a62b9d15414bf83202169aec544d",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T10:45:53.736050+00:00",
+      "live_html": "<div style=\"text-align: center;\">\n<blockquote>\n<p>q1</p>\n</blockquote>\n<p>lead <a href=\"https://example.com/1\">a1</a></p>\n</div>\n<div style=\"text-align: right;\">\n<hr />\n<a href=\"https://example.com/2\">a2</a> tail</div>\n<div style=\"text-align: left;\">\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>lead <a href=\"https://example.com/3\">a3</a></p>\n</div>",
+      "live_html_sha256": "6fc7a81747f8bdf6ade5c4b48c54e31c7f49a78f8763ed7c9bc9881a82c60dd2"
+    }
+  }
+}
