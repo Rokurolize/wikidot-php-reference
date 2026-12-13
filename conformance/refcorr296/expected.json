@@ -1,0 +1,16 @@
+{
+  "rc296-01-855-span-in-foster-gap": "<span style=\"color:red\">red</span><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>Top<br />\n[[row]][[cell]]Mid</td>\n</tr>\n</table>",
+  "rc296-02-855-ital-span-expr-in-foster-gap": "<em>ital</em><span style=\"color:red\">red</span>5<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>Top<br />\n[[row]][[cell]]Mid</td>\n</tr>\n</table>",
+  "rc296-03-855-size-and-button-in-foster-gap": "<span style=\"font-size:80%;\">small</span><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.printClick(event)\">P</a><br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>TopS<br />\n[[row]][[cell]]MidS</td>\n</tr>\n</table>",
+  "rc296-04-855-span-in-nested-table-foster-gap": "<table>\n<tr>\n<td><span class=\"hi\">InSpan</span>\n<table>\n<tr>\n<td>InTop<br />\n[[row]][[cell]]InMid</td>\n</tr>\n</table>\nOutTail<br />\n[[/cell]]<br />\n[[/row]]</td>\n</tr>\n</table>",
+  "rc296-05-855-div-in-foster-gap": "[[div class=&quot;d&quot;]]blk[[/div]]<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>TopD<br />\n[[row]][[cell]]MidD</td>\n</tr>\n</table>",
+  "rc296-06-856-stray-closers-midtext-blank": "<table>\n<tr>\n<td>MidBetween[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterMid<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc296-07-856-stray-closers-midtext-single-nl": "<table>\n<tr>\n<td>MidLine<br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterLine<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc296-08-856-stray-hcell-closers-midtext-blank": "<table>\n<tr>\n<th>MidH[[/hcell]]\n<table>\n<tr>\n<th>InnerH</th>\n</tr>\n</table>\nAfterH<br />\n[[/hcell]]</th>\n</tr>\n</table>",
+  "rc296-09-856-stray-closers-no-midtext-control": "<table>\n<tr>\n<td><br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterCtrl<br />\n[[/cell]]</td>\n</tr>\n</table>",
+  "rc296-10-857-set-tags-underscore-with-mod": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "rc296-11-857-set-tags-underscore-multi-mod": "<div class=\"error-block\">You need to set text for set-tags button.</div>",
+  "rc296-12-857-set-tags-underscore-no-mod": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '')\">PlainTag</a></p>",
+  "rc296-13-857-set-tags-hyphen-control": "<p><a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+alpha -beta')\">Ok</a></p>",
+  "rc296-14-857-set-tags-uppercase-variants": "<p>A: <a class=\"wiki-standalone-button\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.updateTagsByButton(event, '+up')\">Up</a><br />\nB:</p>\n<div class=\"error-block\">You need to set text for set-tags button.</div>"
+}

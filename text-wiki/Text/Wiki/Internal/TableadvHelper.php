@@ -249,11 +249,14 @@ class Text_Wiki_Internal_TableadvHelper
     public static function isTrailingContainerAndCellRowClosers($gap, $wiki)
     {
         $stripped = $gap;
+        $hasInlineToken = false;
         if (strpos($stripped, $wiki->delim) !== false) {
             $hasInvalidToken = false;
+            $inlinePairRules = array('Span', 'Anchor', 'Size', 'Color', 'Strong', 'Emphasis', 'Underline', 'Tt', 'Del', 'Superscript', 'Subscript');
+            $inlineSelfRules = array('Button', 'Mathinline', 'Date', 'Footnote', 'Raw', 'Literal', 'Url', 'Wikilink', 'Interwiki');
             $stripped = preg_replace_callback(
                 Text_Wiki_Internal_TokenStream::pattern($wiki->delim),
-                function ($m) use ($wiki, &$hasInvalidToken) {
+                function ($m) use ($wiki, &$hasInvalidToken, &$hasInlineToken, $inlinePairRules, $inlineSelfRules) {
                     $tid = (int)$m[1];
                     $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
                     if ($tok !== null && isset($tok[1]['type'])
@@ -262,6 +265,15 @@ class Text_Wiki_Internal_TableadvHelper
                             || ($tok[0] === 'Tabview'
                                 && ($tok[1]['type'] === 'end' || $tok[1]['type'] === 'tabEnd')))
                     ) {
+                        return '';
+                    }
+                    // REFCORR296 (#855): allow paired inline tokens (e.g. [[span]]...[[/span]])
+                    // and self-contained inline tokens in the trailing foster-parented $gap.
+                    if ($tok !== null
+                        && (in_array($tok[0], $inlinePairRules, true)
+                            || in_array($tok[0], $inlineSelfRules, true))
+                    ) {
+                        $hasInlineToken = true;
                         return '';
                     }
                     $hasInvalidToken = true;
@@ -273,7 +285,7 @@ class Text_Wiki_Internal_TableadvHelper
                 return false;
             }
         }
-        if (preg_match(
+        if (!$hasInlineToken && preg_match(
             '~^\s*(?:(?:\[\[/(?:cell|hcell)\]\]\s*)+(?:\[\[(?:cell|hcell)(?:\s[^\]]*)?\]\](?:(?!\[\[(?:row|table)\b).)*?\[\[/(?:cell|hcell)\]\]\s*)*\[\[/row\]\]\s*)+\z~si',
             $stripped
         ) === 1) {

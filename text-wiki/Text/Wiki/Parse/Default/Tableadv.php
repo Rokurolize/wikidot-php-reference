@@ -652,7 +652,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $out = '';
         $cursor = 0;
         $phIdx = 0;
-        $strayCloserRe = '~(\[\[/(?:h)?cell\]\])(?=(?:\s*\[\[/(?:h)?cell\]\])*\s*' . $d . '(\d+)' . $d . ')~i';
+        $strayCloserRe = '~(\[\[/(?:h)?cell\]\])(?=[^' . $d . ']*' . $d . '(\d+)' . $d . ')~i';
         foreach ($spans as $sp) {
             $out .= substr($body, $cursor, $sp[0] - $cursor);
             $spanText = substr($body, $sp[0], $sp[1] - $sp[0]);
@@ -709,7 +709,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     // `<br />`, while `[[/cell]]\n\n[[/cell]]` preserves the
                     // remaining newline as `<br />\n[[/cell]]`.
                     $tailText = substr($spanText, $subCur);
-                    if (preg_match('/^\n+(?=\[\[\/(?:h)?cell\]\])/i', $tailText) === 1) {
+                    if (substr($tailText, 0, 1) === "\n") {
                         $tailText = substr($tailText, 1);
                     }
                     $map[$ph] = $tailText;
