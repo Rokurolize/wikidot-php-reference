@@ -1,0 +1,18 @@
+{
+  "rc269-01": "<table>\n<tr>\n<td>\n<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+  "rc269-02": "<table>\n<tr>\n<td>\n<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+  "rc269-03": "<table>\n<tr>\n<th>\n<p>[[table_]][[row_]][[hcell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n[[/hcell]][[/row]]</th>\n</tr>\n</table>",
+  "rc269-04": "<table>\n<tr>\n<td>\n<p>before</p>\n<p>after</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+  "rc269-05": "<table>\n<tr>\n<td>\n<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n<tr>\n<td>row2</td>\n</tr>\n</table>",
+  "rc269-06": "<table>\n<tr>\n<td>\n<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\nafter<br />\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+  "rc269-07": "<div class=\"wiki-note\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>",
+  "rc269-08": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-h</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>\n</div>\n</div>",
+  "rc269-09": "<div style=\"text-align: center;\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>",
+  "rc269-10": "<table>\n<tr>\n<td>\n<ul>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "rc269-11": "<div style=\"text-align: left;\">\n<ul>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ul>\n</div>",
+  "rc269-12": "<div style=\"text-align: right;\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>",
+  "rc269-13": "<div style=\"text-align: justify;\">\n<ul>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ul>\n</div>",
+  "rc269-14": "<div>\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>",
+  "rc269-15": "<div class=\"wiki-note\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\nloose2</li>\n</ol>\n</div>",
+  "rc269-16": "<div style=\"text-align: center;\">\n<ol>\n<li>a\n<p>b<br />\nloose1</p>\n<p>loose2</p>\n</li>\n</ol>\n</div>"
+}

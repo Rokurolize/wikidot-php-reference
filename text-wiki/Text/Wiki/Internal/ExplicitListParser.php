@@ -825,7 +825,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     $wrapLastStrict = !empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_container']) || $liInSpan || (empty($stack[$liFrameIdx]['is_upper']) && $this->hasTrailingBlankLineAfterLiClose($source, $pos, $liScored));
                     $wrapLast = $wrapLastStrict || !empty($stack[$liFrameIdx]['li_leading_nl']);
                     $hasLooseTailBlank = $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
-                    $unscoredDivLooseTail = (!$liScored && !empty($stack[$liFrameIdx]['in_div']) && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
+                    // REFCORR269 (#742): generalize unscored loose-tail suppression beyond [[div]]
+                    // to block containers ([[note]], [[collapsible]], [[table]][[cell]]) and Divalign ([[=]]/[[<]]/[[>]]/[[==]]).
+                    $unscoredDivLooseTail = (!$liScored && (!empty($stack[$liFrameIdx]['in_div']) || !empty($stack[$liFrameIdx]['in_divalign']) || !empty($stack[$liFrameIdx]['in_container'])) && !$liInSpan && empty($stack[$liFrameIdx]['loose_wrapped']) && $hasLooseTailBlank);
                     if ($unscoredDivLooseTail) {
                         $wrapLast = false;
                     }
