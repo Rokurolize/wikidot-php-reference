@@ -833,6 +833,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             $scoredJoinedPrev = false;
             $scoredJoinedSingleNl = false;
             $scoredBqWrap = false;
+            $scoredBqLeadClosed = false;
             $scoredHeadingLead = false;
             $scoredVoidBlockBody = false;
             $prevIsBlock = false;
@@ -938,13 +939,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $body = "\n" . $body;
                             $scoredBqWrap = true;
                         }
-                    } elseif (preg_match('/(?:^|\n)(?:>+ |\+{1,6}\*?[ \t]+)[^\n]*$/', $out) === 1) {
+                    } elseif (preg_match('/(?:^|\n)(?:>+ |\+{1,6}\*?[ \t]+)[^\n]*\z/', $out) === 1) {
                         // REFCORR311 (#909) + REFCORR312 (#911): when a multiline scored
                         // [[a_]] opens on a `>+ ` blockquote or `+`/`+*` heading line and
                         // its body begins with a newline followed by non-block content,
                         // preserve the leading newline so Blockquote/Heading closes before
                         // the body rather than pulling it inside <blockquote>/<h1>..<h6>.
                         $body = "\n" . $body;
+                        if (preg_match('/(?:^|\n)>+ [^\n]*\z/', $out) === 1) {
+                            $scoredBqLeadClosed = true;
+                        }
                     }
                 }
                 if (!$scoredVoidBlockBody
@@ -1018,7 +1022,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // same-depth blockquote pipe-table line (> || ...), splice it onto the scored
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
-                $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
+                $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*\z/', $out, $bqm) === 1);
                 // REFCORR286 (#810): also detect when the scored anchor body itself
                 // ends on a `> ` blockquote line (opened outside blockquote, closed inside).
                 $endsInBqLine = (!$scoredBqWrap && preg_match('/(?:^|\n)(>+) [^\n]*$/', $m[3][0], $bodyBqm) === 1);
@@ -1083,8 +1087,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR304 (#887): also stop before malformed `>text` (no space
                 // after `>`), which Blockquote drops at start-of-line on live Wikidot.
                 if (!$nextIsBlock && $inBqLine
-                    && !($scoredBqWrap && preg_match('/^\n{2,}(?!>)/', $afterScored) === 1)
+                    && !(($scoredBqWrap || $scoredBqLeadClosed) && preg_match('/^\n{2,}(?!>)/', $afterScored) === 1)
                     && preg_match('/^\n/', $afterScored) === 1) {
+                    $nextIsBlock = true;
+                }
+                if (!$nextIsBlock && $scoredBqWrap && preg_match('/^\n>/', $afterScored) === 1) {
                     $nextIsBlock = true;
                 }
                 // REFCORR184 (#413): outside `> ` blockquote lines (where Blockquote
@@ -1273,7 +1280,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // REFCORR268 (#737, #740): only register pass-0 scored anchors in
                     // scored_anchors; sibling inner [[a_]] parsed on follow-up passes
                     // inside an outer anchor must not suppress <p> wrapping.
-                    if ($scored && ($pass === 0 || (!empty($nextIsBlock) && empty($inBqLine) && preg_match('/^\n{1,2}(?:[ \t]*(?:\+{1,6}\*?[ \t]+|\[\[(?:collapsible|note)(?:[ \t\n\]]|\z))|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1))) {
+                    if ($scored && !($scoredBqLeadClosed && $scoredCollapsedTrailBreak) && ($pass === 0 || (!empty($nextIsBlock) && empty($inBqLine) && preg_match('/^\n{1,2}(?:[ \t]*(?:\+{1,6}\*?[ \t]+|\[\[(?:collapsible|note)(?:[ \t\n\]]|\z))|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1))) {
                         $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
                         if ($scoredHeadingLead) {
                             $this->wiki->vars['scored_anchors'][$startTok] = $startTok;

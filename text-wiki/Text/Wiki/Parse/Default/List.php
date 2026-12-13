@@ -255,11 +255,12 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                     },
                     $src
                 );
-                // REFCORR310 (#906): collapse newlines between a native `* ` / `# ` list
-                // line ending in a scored [[a_]] closer (or nested scored tail closer) and
-                // an immediately following Collapsible/Div/Note start or Clearfloat/Horiz token.
+                // REFCORR310 (#906) + REFCORR315 (#922): collapse newlines between a native
+                // `* ` / `# ` list line ending in a scored [[a_]] closer (or nested scored
+                // tail closer) and an immediately following Collapsible/Div/Note start or
+                // Clearfloat/Horiz token (plus any trailing scored_bq_wrap sentinel).
                 $this->wiki->source = preg_replace_callback(
-                    '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . ')/m',
+                    '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . ')(?:\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?)?/m',
                     function ($m) use ($self) {
                         $aId = (int)$m[2];
                         $bId = (int)$m[4];
@@ -272,12 +273,25 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                             || !empty($aTok[1]['scored_bq_wrap'])) {
                             return $m[0];
                         }
-                        if ((in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
-                                && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start')
-                            || in_array($bTok[0], array('Clearfloat', 'Horiz'), true)) {
-                            return $m[1] . $m[3];
+                        $isVoidBlock = in_array($bTok[0], array('Clearfloat', 'Horiz'), true);
+                        $isContainer = in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
+                            && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
+                        if (!$isVoidBlock && !$isContainer) {
+                            return $m[0];
                         }
-                        return $m[0];
+                        if ($isVoidBlock && isset($m[5]) && $m[5] !== '') {
+                            $cId = (int)$m[6];
+                            $cTok = isset($self->wiki->tokens[$cId]) ? $self->wiki->tokens[$cId] : null;
+                            if ($cTok !== null
+                                && $cTok[0] === 'Anchor'
+                                && isset($cTok[1]['type']) && $cTok[1]['type'] === 'literal'
+                                && !empty($cTok[1]['scored'])
+                                && !empty($cTok[1]['scored_bq_wrap'])) {
+                                return $m[1] . $m[3] . $m[5];
+                            }
+                        }
+                        $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
+                        return $m[1] . $m[3] . $tail;
                     },
                     $this->wiki->source
                 );

@@ -90,10 +90,10 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 }
                 $aType = isset($aTok[1]['type']) ? $aTok[1]['type'] : '';
                 if ($aType === 'start' && !empty($aTok[1]['scored_bq_wrap'])
-                    && preg_match('/^[ \t]*: /', $line) === 1) {
-                    // REFCORR314 (#920): scored [[a_]] wrapping a `> ` blockquote
-                    // after a `: ` deflist line glues <Blockquote:start> onto the
-                    // deflist line on live Wikidot.
+                    && preg_match('/^[ \t]*(?:[*#]+ |: |\|\|)/', $line) === 1) {
+                    // REFCORR314 (#920) + REFCORR315 (#922, #923): scored [[a_]] wrapping
+                    // a `> ` blockquote after a `: ` deflist, `* `/`# ` list, or `||`
+                    // pipe-table line glues <Blockquote:start> onto that line on live Wikidot.
                     return $line . $bTokStr;
                 }
                 if ($aType !== 'end' || !empty($aTok[1]['scored_bq_wrap'])) {

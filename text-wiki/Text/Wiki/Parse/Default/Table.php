@@ -66,6 +66,39 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         }
         $delim = $this->wiki->delim;
         $d = preg_quote($delim, '/');
+        if (strpos($source, $delim) !== false) {
+            $self = $this;
+            $source = preg_replace_callback(
+                '/^([ \t]*\|\|[^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . ')(?:\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?)?/m',
+                function ($m) use ($self) {
+                    $aId = (int)$m[2];
+                    $bId = (int)$m[4];
+                    $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
+                    $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
+                    if ($aTok === null || $bTok === null
+                        || $aTok[0] !== 'Anchor'
+                        || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
+                        || empty($aTok[1]['scored'])
+                        || !empty($aTok[1]['scored_bq_wrap'])
+                        || !in_array($bTok[0], array('Clearfloat', 'Horiz'), true)) {
+                        return $m[0];
+                    }
+                    if (isset($m[5]) && $m[5] !== '') {
+                        $cId = (int)$m[6];
+                        $cTok = isset($self->wiki->tokens[$cId]) ? $self->wiki->tokens[$cId] : null;
+                        if ($cTok !== null
+                            && $cTok[0] === 'Anchor'
+                            && isset($cTok[1]['type']) && $cTok[1]['type'] === 'literal'
+                            && !empty($cTok[1]['scored'])
+                            && !empty($cTok[1]['scored_bq_wrap'])) {
+                            return $m[1] . $m[3] . $m[5];
+                        }
+                    }
+                    return $m[0];
+                },
+                $source
+            );
+        }
         $offset = 0;
         $out = '';
         $liDepth = 0;

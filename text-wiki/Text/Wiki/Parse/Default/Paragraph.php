@@ -260,14 +260,19 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             }
             $precededByTableEnd = false;
             if (!$followedByBareBlock && !isset($presentTokens[$startTok])
-                && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n\n(?:(?!\n\n).)*?' . preg_quote($endTok, '/') . '/s', $this->wiki->source, $tm)
-                && isset($this->wiki->tokens[(int)$tm[1]])
-                && $this->wiki->tokens[(int)$tm[1]][0] === 'Table'
-                && isset($this->wiki->tokens[(int)$tm[1]][1]['type'])
-                && $this->wiki->tokens[(int)$tm[1]][1]['type'] === 'table_end') {
-                // REFCORR298 (#863): when Table swallowed a multiline scored [[a_]]'s
-                // start token on a pipe-table line, live Wikidot still leaves the
-                // remaining lines ending in the orphaned scored </a > token bare.
+                && ((preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n\n(?:(?!\n\n).)*?' . preg_quote($endTok, '/') . '/s', $this->wiki->source, $tm)
+                    && isset($this->wiki->tokens[(int)$tm[1]])
+                    && $this->wiki->tokens[(int)$tm[1]][0] === 'Table'
+                    && isset($this->wiki->tokens[(int)$tm[1]][1]['type'])
+                    && $this->wiki->tokens[(int)$tm[1]][1]['type'] === 'table_end')
+                || (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n+' . preg_quote($endTok, '/') . '/s', $this->wiki->source, $bm)
+                    && isset($this->wiki->tokens[(int)$bm[1]])
+                    && $this->wiki->tokens[(int)$bm[1]][0] === 'Blockquote'
+                    && isset($this->wiki->tokens[(int)$bm[1]][1]['type'])
+                    && $this->wiki->tokens[(int)$bm[1]][1]['type'] === 'end'))) {
+                // REFCORR298 (#863) + REFCORR315 (#923): when Table swallowed a multiline
+                // scored [[a_]]'s start token (alone or glued to <Blockquote:start>) on a
+                // pipe-table line, live Wikidot leaves the orphaned scored </a> run bare.
                 $precededByTableEnd = true;
             }
             if ($followedByBareBlock) {

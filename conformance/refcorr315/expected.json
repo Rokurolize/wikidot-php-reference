@@ -1,0 +1,20 @@
+{
+  "rc315-01": "<ul>\n<li>li1<a href=\"https://example.com\"></a>\n<hr />\nend</li>\n</ul>",
+  "rc315-02": "# li1<a href=\"https://example.com\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "rc315-03": "<ul>\n<li>li1<a href=\"https://example.com\"></a></li>\n</ul>\n<p>quoted</p>\nend",
+  "rc315-04": "<ul>\n<li>li1<a href=\"https://example.com\"></a>\n<hr />\n* li2</li>\n</ul>",
+  "rc315-05": "<ol>\n<li>li1<a href=\"https://example.com\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\nend</li>\n</ol>",
+  "rc315-06": "* li1<a href=\"https://example.com\"></a>\n<hr />",
+  "rc315-07": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc315-08": "|| a || b ||<a href=\"https://example.com\"></a>\n<div style=\"clear:right; height: 0px; font-size: 1px\"></div>",
+  "rc315-09": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<p>quoted</p>\nend",
+  "rc315-10": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc315-11": "|| a || b ||<a href=\"https://example.com\"></a>\n<hr />",
+  "rc315-12": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n<td><a href=\"https://example.com\"></a>\n<hr /></td>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>",
+  "rc315-13": "<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com\">: t : d</a>end",
+  "rc315-14": "<blockquote>\n<p>q1<sup class=\"footnoteref\"><a id=\"footnoteref-SEED-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-SEED-1')\">1</a></sup></p>\n</blockquote>\n<a href=\"https://example.com\"></a>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-SEED-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-SEED-1')\">1</a>. f1</div>\n</div>\nend",
+  "rc315-15": "<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com\">* li1</a>end",
+  "rc315-16": "<blockquote>\n<p>q1</p>\n</blockquote>\n<a href=\"https://example.com\">plain</a>end",
+  "rc315-17": "<blockquote>q1 <a href=\"https://example.com\"></a></blockquote>\n<p><a href=\"https://example.com\">plain</a>end</p>",
+  "rc315-18": "<h1><span>Head</span></h1>\n<a href=\"https://example.com\">: t : d</a>end"
+}
