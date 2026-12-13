@@ -296,17 +296,17 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                     $this->wiki->source
                 );
 
-            // REFCORR316 (#926): collapse newlines around a Heading token pair
-            // wrapped inside a scored [[a_]] after this block lead so the heading
-            // and trailing text are absorbed (or left literal at EOF).
+            // REFCORR316 (#926) + REFCORR318 (#931): collapse newlines around a Heading
+            // token pair wrapped inside a scored [[a_]] after this block lead so the
+            // heading is absorbed into <li> (and when [[a_]] continues with ----/~~~~/etc.
+            // before [[/a]], preserve the trailing newline so </ul> closes before the next block).
             $this->wiki->source = preg_replace_callback(
-                '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . '[^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?/m',
+                '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . '[^\n]*' . $d . '(\d+)' . $d . ')(?:\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?)?/m',
                 function ($m) use ($self) {
                     $sTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
                     $hStart = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
                     $hEnd = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
-                    $eTok = isset($self->wiki->tokens[(int)$m[7]]) ? $self->wiki->tokens[(int)$m[7]] : null;
-                    if ($sTok === null || $hStart === null || $hEnd === null || $eTok === null) {
+                    if ($sTok === null || $hStart === null || $hEnd === null) {
                         return $m[0];
                     }
                     if ($sTok[0] !== 'Anchor' || empty($sTok[1]['scored']) || empty($sTok[1]['scored_bq_wrap'])
@@ -320,11 +320,17 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                     if ($hEnd[0] !== 'Heading' || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
                         return $m[0];
                     }
-                    if ($eTok[0] !== 'Anchor' || empty($eTok[1]['scored']) || empty($eTok[1]['scored_bq_wrap'])
-                        || !isset($eTok[1]['type']) || $eTok[1]['type'] !== 'end') {
-                        return $m[0];
+                    if (isset($m[6]) && $m[6] !== '') {
+                        $eTok = isset($self->wiki->tokens[(int)$m[7]]) ? $self->wiki->tokens[(int)$m[7]] : null;
+                        if ($eTok !== null && $eTok[0] === 'Anchor' && !empty($eTok[1]['scored'])
+                            && !empty($eTok[1]['scored_bq_wrap'])
+                            && isset($eTok[1]['type']) && $eTok[1]['type'] === 'end') {
+                            return $m[1] . ' ' . $m[3] . $m[6];
+                        }
+                        $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
+                        return $m[1] . ' ' . $m[3] . $tail;
                     }
-                    return $m[1] . ' ' . $m[3] . $m[6];
+                    return $m[1] . ' ' . $m[3];
                 },
                 $this->wiki->source
             );

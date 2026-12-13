@@ -1,0 +1,16 @@
+{
+  "rc318-01": "<div style=\"text-align: center;\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ul>\n<hr /></div>\n</div>\n</div>\n</div>",
+  "rc318-02": "<ul>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ul>\n<hr />\nend",
+  "rc318-03": "<ul>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ul>\n<hr />",
+  "rc318-04": "<ol>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ol>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"https://example.com\"></a></div>\nend",
+  "rc318-05": "<ul>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ul>\n<hr />\n<p><a href=\"https://example.com\">trail</a>end</p>",
+  "rc318-06": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</dd>\n</dl>\n<hr />\nend",
+  "rc318-07": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</dd>\n</dl>\n<hr />",
+  "rc318-08": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</dd>\n</dl>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"https://example.com\"></a></div>\nend",
+  "rc318-09": "<div>\n<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</dd>\n</dl>\n<hr /></div>",
+  "rc318-10": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<hr />\nend",
+  "rc318-11": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<hr />",
+  "rc318-12": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n|| c || d ||",
+  "rc318-13": "<div style=\"text-align: right;\">\n<ul>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ul>\n<div style=\"clear:left; height: 0px; font-size: 1px\"><a href=\"https://example.com\"></a></div>\n</div>\n<p>end</p>",
+  "rc318-14": "<ul>\n<li>item1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>H2</span></a></h2>\n</li>\n</ul>\n<h2><a href=\"https://example.com\"><span>H3</span></a></h2>\nend"
+}
