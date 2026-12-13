@@ -1,0 +1,169 @@
+{
+  "provenance": {
+    "round": "REFCORR327",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T12:17:49.000249+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#953"
+    ]
+  },
+  "cases": {
+    "rc327-01": {
+      "slug": "rc327-01",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a minimal",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n* a _\nb\n[[/a]]",
+      "source_sha256": "5c3ffce4a11979560e5ca7704f4f687cbc5cca840e55bc019860ca7a632fabba",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* a<br />\nb</li>\n</ul>",
+      "live_html_sha256": "1b659d909e52d1182e140804ee6461794f291b28bc85775e7e6aaa8c5a7a2964"
+    },
+    "rc327-02": {
+      "slug": "rc327-02",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a fz252 24 full",
+      "source": "[[span_ class=\"w0\"]]\n* \"q\" -- en ... p\\\nq\n* --del--\n[[/span]]\n[[size 110%]]\n[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n* a _\nb\n[[/a]]\n[[/size]]\n[[span class=\"w0\"]]\n[[size 110%]]\n[[note]]\n----\n[[/note]]\n[[/size]]\n[[/span]]",
+      "source_sha256": "a552c3c0912b7e063e5c53cd77c2f3bce3e8b57b0e7bb90346a70964ba8d4f71",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><span class=\"w0\">* &quot;q&quot; &#8212; en &#8230; pq</span></p>\n<ul>\n<li><span class=\"w0\"><span style=\"text-decoration: line-through;\">del</span></span></li>\n</ul>\n<p><span style=\"font-size:110%;\"><a href=\"#a0\"></a></span></p>\n<ul>\n<li><span style=\"font-size:110%;\"><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* a<br />\nb</span></li>\n</ul>\n<p><span style=\"font-size:110%;\"><br /></span><br />\n<span class=\"w0\"><br /></span></p>\n<div class=\"wiki-note\">\n<hr /></div>\n<span class=\"w0\"><br /></span><br />",
+      "live_html_sha256": "763cee45c1e26a9d2789fcc11db088363c302f8ef780a4933a9adff421af0a22"
+    },
+    "rc327-03": {
+      "slug": "rc327-03",
+      "issue": "#953",
+      "desc": "a olist sibling scored a",
+      "source": "[[a href=\"#a0\"]]\n# [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n# item2\n[[/a]]",
+      "source_sha256": "b6781613352048c444ac227bc4ba91af1b458703bd4922346c7f5e41e677673a",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ol>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a># item2</li>\n</ol>",
+      "live_html_sha256": "799226ce0a8d7a50dc9a6d3d7d24a1d8b50d51f3c6935f6d45cb1397eead4bc1"
+    },
+    "rc327-04": {
+      "slug": "rc327-04",
+      "issue": "#953",
+      "desc": "a deflist sibling scored a",
+      "source": "[[a href=\"#a0\"]]\n: t1 : [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n: t2 : d2\n[[/a]]",
+      "source_sha256": "e772c52ec2178310df992e250e4c6b25eb5b886dc5c936e760921e5c77753743",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<a href=\"#a0\"><br /></a>\n<dl>\n<dt>t1</dt>\n<dd><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>: t2 : d2</dd>\n</dl>",
+      "live_html_sha256": "43b6098c1b4a20e2415c3ff6d3c25f0ffb11b846b88b6e8d1f1a7cb610f67611"
+    },
+    "rc327-05": {
+      "slug": "rc327-05",
+      "issue": "#953",
+      "desc": "a bq sibling scored a",
+      "source": "[[a href=\"#a0\"]]\n> [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n> q2\n[[/a]]",
+      "source_sha256": "d0abb7cbf609aea8805663208a9e83de4ac8e2d5f99904923f5b9e3bcd3701d8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<blockquote><a href=\"#a0\"></a>\n<p><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>q2</p>\n</blockquote>",
+      "live_html_sha256": "9ac3a296f7d41ebadd4bccf4956e64e3d86c1e485404a75a2e5339346411494c"
+    },
+    "rc327-06": {
+      "slug": "rc327-06",
+      "issue": "#953",
+      "desc": "a ulist sibling unscored a control",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a href=\"#k\"]]u2[[/a]]\n* item2\n[[/a]]",
+      "source_sha256": "e70a9564c9c4c9a2ff0727eef472dc4ff77cf021f5af1b2d8814514e2676e8ee",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">u2</a></li>\n<li>item2</li>\n</ul>",
+      "live_html_sha256": "9561b5277e33e6cc3036d693ede61c8d7e15e31e66a8fc1e835d4d5219d17fcb"
+    },
+    "rc327-07": {
+      "slug": "rc327-07",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a blank line",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n\n* item2\n[[/a]]",
+      "source_sha256": "bc8fb416bb214a2feb2788b0e9b99f4b8247d6169938437ae949aac9bc0f16cd",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* item2</li>\n</ul>",
+      "live_html_sha256": "0f25a03748279b7a3e7c0f1d7db8f2a37c2c865cb54f41c9e3729ee7ed3ff3be"
+    },
+    "rc327-08": {
+      "slug": "rc327-08",
+      "issue": "#953",
+      "desc": "scored a ulist sibling scored a",
+      "source": "[[a_ href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n* item2\n[[/a]]",
+      "source_sha256": "9e2c28c039cf4d3dee9360cc00de25bf005933da4ffb6c7140bbf70f3ca67cc8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\">*</a> <a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* item2<br /></p>",
+      "live_html_sha256": "6679e012ed4d7ddd202dc48537bb4b8c2093a6a77ab20ab1018be25286b8a9fe"
+    },
+    "rc327-09": {
+      "slug": "rc327-09",
+      "issue": "#953",
+      "desc": "ulist inline a closed same line control",
+      "source": "* [[a href=\"#a0\"]]o [[a href=\"#u\"]]u[[/a]] [[a_ href=\"#k\"]]s[[/a]][[/a]]\n* next",
+      "source_sha256": "8370c4ad00d69d77284f2379308f5ae833f35463b4f582c4d29fe1d3ea379b10",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<ul>\n<li><a href=\"#a0\">o</a> <a href=\"#u\">u</a> <a href=\"#k\">s</a></li>\n<li>next</li>\n</ul>",
+      "live_html_sha256": "889c85212dca7f8afa7778372a883f84c82d47480e0660193b94bc43ebb8529a"
+    },
+    "rc327-10": {
+      "slug": "rc327-10",
+      "issue": "#953",
+      "desc": "a ulist two scored siblings",
+      "source": "[[a href=\"#a0\"]]\n* [[a_ href=\"#u\"]]s1[[/a]] [[a_ href=\"#k\"]]s2[[/a]]\n* item2\n[[/a]]",
+      "source_sha256": "926e27e9f21bef4f5ca0812d18fef95efb14a48f62d02d1b66e3bb1a1f3c549f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<a href=\"#a0\"><br />\n*</a> <a href=\"#u\">s1</a> <a href=\"#k\">s2</a>* item2",
+      "live_html_sha256": "e100e0b1e94492ba818c45d7dc4fc3f9392114864258b316918699d14aaeb20f"
+    },
+    "rc327-11": {
+      "slug": "rc327-11",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a before heading",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n+* Head\n[[/a]]",
+      "source_sha256": "baecfdee68cf9a5ce89058c3e354350b6978aa277ae9c5b7c5275bec6fa393b6",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>\n<h1><span>Head</span></h1>\n</li>\n</ul>",
+      "live_html_sha256": "484e9161f92ca1c9231ec36efab985480bf90c3a0f01bc55979da10a4e6d9269"
+    },
+    "rc327-12": {
+      "slug": "rc327-12",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a before horiz",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n----\n[[/a]]",
+      "source_sha256": "279ffffb0b84949c1186d8667dd13fd4531f7e33f7fd9df7ac18d2754a92ff44",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>\n<hr /></li>\n</ul>",
+      "live_html_sha256": "c187956545cfed24249ae4439a6aa8331f2685910429868501a5b9c028c7534f"
+    },
+    "rc327-13": {
+      "slug": "rc327-13",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a before div",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n[[div]]\nd\n[[/div]]\n[[/a]]",
+      "source_sha256": "29176aba808642af43443ef8a5e1ad6eb476a0f3aefb68ab8d0621eaafe63658",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a></li>\n</ul>\n<p>d</p>\n<br />",
+      "live_html_sha256": "8db40a4d7927f2fd7a8bab8714d84ba57bbcd656aa891f003092a7893adeb181"
+    },
+    "rc327-14": {
+      "slug": "rc327-14",
+      "issue": "#953",
+      "desc": "a ulist sibling scored a three items",
+      "source": "[[a href=\"#a0\"]]\n* [[a href=\"#u\"]]ua[[/a]] [[a_ href=\"#k\"]]sa[[/a]]\n* item2\n* item3\n[[/a]]",
+      "source_sha256": "2396ac361f1860a571878255f319da909a033847d61df4d5a2f9496b088627d1",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T12:17:49.000249+00:00",
+      "live_html": "<p><a href=\"#a0\"></a></p>\n<ul>\n<li><a href=\"#a0\"></a><a href=\"#a0\"></a><a href=\"#u\">ua</a> <a href=\"#k\">sa</a>* item2</li>\n<li>item3</li>\n</ul>",
+      "live_html_sha256": "2d8a34c72f2d8bf9a136ed206e8264e9650c5d756e018a02394448be630ec419"
+    }
+  }
+}
