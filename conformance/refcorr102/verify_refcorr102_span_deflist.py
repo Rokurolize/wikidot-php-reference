@@ -67,10 +67,14 @@ CASES = [
         '> [[span_ class="x"]]quote[[/span]]\n\n: term : def',
         '<blockquote><span class="x">quote</span></blockquote>\n<dl>\n<dt>term</dt>\n<dd>def</dd>\n</dl>',
     ),
+    # REFCORR302 (#880) addendum: `p19_bullet_eof` was a synthetic extrapolation
+    # and is superseded by live Account B capture `conformance/refcorr302/captures.json::rc302-14`
+    # (`w193-rc302-14`, `saved_source_matches=True`), which proves live collapses
+    # the trailing EOF newline after scored `[[span_]]` on `* ` / `# ` list lines.
     (
         'p19_bullet_eof',
         '* [[span_]]x[[/span]]',
-        '<ul>\n<li><span>x</span></li>\n</ul>',
+        '* <span>x</span>',
     ),
     # REFCORR114 addendum: `p19_bullet_two_items` was a synthetic extrapolation
     # (not present on live page ad8-inline-block-20261208-223710-0f0f7a6e) and

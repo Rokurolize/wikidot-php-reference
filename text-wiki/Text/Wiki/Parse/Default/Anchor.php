@@ -544,7 +544,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             }
                             $consumedStartsBlock = $consumedStartsEarly
                                 || (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $emitConsumed) === 1);
-                            if (!$consumedStartsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
+                            // REFCORR302 (#879): when an unsplit literal inner [[a...]] remained
+                            // inside the last scored segment ($numInner > $splitCount), the closer
+                            // before $emitConsumed closed that literal inner opener rather than a
+                            // scored [[a_]], so preserve the leading newline before tail text.
+                            $hasUnsplitInner = ($numInner > $splitCount);
+                            if ($scored && !$consumedStartsBlock && !$hasUnsplitInner && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
                                 $emitConsumed = substr($emitConsumed, strlen($clm[0]));
                             }
                             // REFCORR228 (#578): preserve trailing newline when consumed tail ends
@@ -606,9 +611,24 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     // trailing newline as a <br /> (Newline token). When terminated by a
                                     // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
                                     // REFCORR271 (#752): preserve explicit ` _\n` break syntax before outer [[/a]].
-                                    $stripTail = (substr($emitConsumed, -3) === " _\n") ? 3 : 1;
-                                    $emitConsumed = substr($emitConsumed, 0, -$stripTail)
-                                        . $this->wiki->addToken('Newline', array());
+                                    // REFCORR302 (#878): when this split [[a_]] joined onto a native `* ` / `# `
+                                    // list line and is followed by a single newline after the outer [[/a]], keep
+                                    // the tail's `\n` literal so List closes `<li>...</li></ol>` cleanly, and
+                                    // place the `<br />` (Newline token) after `\n` (consuming the post-outer `\n`).
+                                    $afterOuter878 = $fullEnd + $consumedLen;
+                                    $onNativeListLine878 = (preg_match('/(?:^|\n)[ \t]*[*#] [^\n]*\z/', $out) === 1);
+                                    if ($onNativeListLine878
+                                        && substr($emitConsumed, -3) !== " _\n"
+                                        && $afterOuter878 < $srcLen
+                                        && $source[$afterOuter878] === "\n"
+                                        && ($afterOuter878 + 1 >= $srcLen || $source[$afterOuter878 + 1] !== "\n")) {
+                                        $emitConsumed .= $this->wiki->addToken('Newline', array());
+                                        $consumedLen++;
+                                    } else {
+                                        $stripTail = (substr($emitConsumed, -3) === " _\n") ? 3 : 1;
+                                        $emitConsumed = substr($emitConsumed, 0, -$stripTail)
+                                            . $this->wiki->addToken('Newline', array());
+                                    }
                                 }
                             }
                         }
@@ -728,6 +748,14 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $afterScored = substr($source, $nextPos);
                         $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out) === 1);
                         $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible)|\[\[note\b|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                        // REFCORR302 (#877): if the following line is `[[/div]]` closing a `[[div]]`
+                        // whose opener newline was already collapsed onto this scored anchor (leaving
+                        // `[[div...]]` literal on the current line), `[[/div]]` is also literal text.
+                        if ($nextIsBlock
+                            && preg_match('/^\n{1,2}[ \t]*\[\[\/div\]\][ \t]*(?:\n|\z)/i', $afterScored) === 1
+                            && preg_match('/(?:^|\n)[^\n]*\[\[div_?(?:[ \t][^\n\]]*)?\]\](?!\n)/i', $out) === 1) {
+                            $nextIsBlock = false;
+                        }
                         if (!$nextIsBlock && preg_match($nestedInBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         }
@@ -949,6 +977,18 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $noteValid = (preg_match('/\A\n(?!\[\[(?:a_|span_)(?:\s.[^\]]*)?\]\])/is', $noteRest) === 1
                         && stripos($noteRest, '[[/note]]') !== false);
                     if (!$noteValid) {
+                        $nextIsBlock = false;
+                    }
+                }
+                // REFCORR302 (#877): mirror the [[note]] validity check for [[div]]/[[div_]]:
+                // if the opener newline after [[div...]] will be collapsed by an immediately
+                // following scored [[a_]] or [[span_]], [[div]] is demoted to literal text.
+                if ($nextIsBlock
+                    && preg_match('/^\n{1,2}[ \t]*\[\[div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(.*)$/si', $afterScored, $nmDiv)) {
+                    $divRest = $nmDiv[1];
+                    $divValid = (preg_match('/\A\n(?!\[\[(?:a_|span_)(?:\s.[^\]]*)?\]\])/is', $divRest) === 1
+                        && stripos($divRest, '[[/div]]') !== false);
+                    if (!$divValid) {
                         $nextIsBlock = false;
                     }
                 }

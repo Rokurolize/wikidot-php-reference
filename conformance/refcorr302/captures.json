@@ -1,0 +1,163 @@
+{
+  "provenance": {
+    "round": "REFCORR302",
+    "issues": [
+      "#877",
+      "#878",
+      "#879",
+      "#880"
+    ],
+    "date": "2026-12-13",
+    "account": "Account B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "saved_source_matches": true,
+    "case_count": 16
+  },
+  "cases": {
+    "rc302-01": {
+      "slug": "w193-rc302-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-01",
+      "source": "[[div]]\n[[a_ href=\"https://example.com\"]]\nbar\n[[a_ href=\"https://example.com\"]]baz[[/a]]\n[[/a]]\n[[/div]]",
+      "source_sha256": "8fcafceb4004443e02d1ad1b7ee766cec9908fa9e504b83b97a4015744effa78",
+      "live_html": "<p>[[div]]<a href=\"https://example.com\">bar</a><a href=\"https://example.com\">baz</a>[[/div]]</p>",
+      "live_html_sha256": "03489a4c3a7c343dbfa6f46d3b457fe883c7f39076df2d29539c8da37c34d8a6",
+      "saved_source_matches": true
+    },
+    "rc302-02": {
+      "slug": "w193-rc302-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-02",
+      "source": "[[a_ href=\"https://example.com\"]]\nfoo\n[[/a]]\n[[div]]\n[[a_ href=\"https://example.com\"]]\nbar\n[[a_ href=\"https://example.com\"]]baz[[/a]]\n[[/a]]\n[[/div]]",
+      "source_sha256": "07ad20a4201024de2a032298f307f63636ffe91080fc7664b976d77451016b0d",
+      "live_html": "<p><a href=\"https://example.com\">foo</a>[[div]]<a href=\"https://example.com\">bar</a><a href=\"https://example.com\">baz</a>[[/div]]</p>",
+      "live_html_sha256": "262f46907e0d0c35eb525da3da30e5fb730040544ef5dcac7cab80dd8cbe53fd",
+      "saved_source_matches": true
+    },
+    "rc302-03": {
+      "slug": "w193-rc302-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-03",
+      "source": "[[a_ href=\"https://example.com\"]]\n[!-- c --]\n@@raw@@\n[[/a]]\n[[div]]\n[[a_ href=\"https://example.com\"]]\n**bold**\n[[a_ href=\"https://example.com\"]]slnk[[/a]]\n[[/a]]\n[[/div]]\n[[table]][[row]][[cell]]\n[[note]]\n* **bold**\n * [[size 120%]]sz[[/size]]\n[[/note]]\n[[/cell]][[/row]][[/table]] _\n[[>]]\n~~~~<\n[[/>]]",
+      "source_sha256": "ac721b9f00c61c994c414e0a3088610da7433314811e4d873b66dbbbfd40ab70",
+      "live_html": "<p><a href=\"https://example.com\"><span style=\"white-space: pre-wrap;\">raw</span></a>[[div]]<a href=\"https://example.com\"><strong>bold</strong></a><a href=\"https://example.com\">slnk</a>[[/div]]</p>\n<table>\n<tr>\n<td>\n<div class=\"wiki-note\">\n<ul>\n<li><strong>bold</strong>\n<ul>\n<li><span style=\"font-size:120%;\">sz</span></li>\n</ul>\n</li>\n</ul>\n</div>\n</td>\n</tr>\n</table>\n<p><br />\n[[&gt;]]</p>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<p>[[/&gt;]]</p>",
+      "live_html_sha256": "c56f5922c4356f4ebeb95e13284939417f5f31ea6331edfdf1e24aeed115cf00",
+      "saved_source_matches": true
+    },
+    "rc302-04": {
+      "slug": "w193-rc302-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-04",
+      "source": "[[a_ href=\"https://example.com\"]]\nfoo\n[[/a]]\n[[div]]\nbar\n[[/div]]",
+      "source_sha256": "463d66e834ef32c3101ad34808edcfd7dbcd843071def08bb856fb483fdee2ac",
+      "live_html": "<a href=\"https://example.com\">foo</a>\n<div>\n<p>bar</p>\n</div>",
+      "live_html_sha256": "1af28ef2b4b7d63d6805c766dce5be5d92ea8f6619f2ba5395fb24171aa89373",
+      "saved_source_matches": true
+    },
+    "rc302-05": {
+      "slug": "w193-rc302-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-05",
+      "source": "# x\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\nbar\n[[/a]]\nafter",
+      "source_sha256": "589ac53fb3d1014fc86bbe3fc26281a6d860896fa2d925c044dabba3f18da64a",
+      "live_html": "<ol>\n<li>x<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>bar</li>\n</ol>\n<p><br />\nafter</p>",
+      "live_html_sha256": "e46c90b471be47cc4b527c3636f4e23a6f69695a47b5a14f64ec1976dee75977",
+      "saved_source_matches": true
+    },
+    "rc302-06": {
+      "slug": "w193-rc302-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-06",
+      "source": "* x\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\nbar\n[[/a]]\nafter",
+      "source_sha256": "fe7028937bfc8c3477dd49efbc4121cd692f42ae3d9e0b76dfde210541c72208",
+      "live_html": "<ul>\n<li>x<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>bar</li>\n</ul>\n<p><br />\nafter</p>",
+      "live_html_sha256": "516991b765e984ba61651b9b0814fa8f4c47b283316789d50e9b19a86f9948cf",
+      "saved_source_matches": true
+    },
+    "rc302-07": {
+      "slug": "w193-rc302-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-07",
+      "source": "# [[a_ href=\"https://example.com\"]]slnk[[/a]]\n# {{tt}}\\\n~~~~>\\\n[[=]]\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\n**bold**\n[[/a]]\n[[/=]] _\n: t1 : beta\n\n[[span_]]\n[[span_]]ssp[[/span]]\n[[/span]]",
+      "source_sha256": "532f5f77ba71caa2428340cd329b2a5b71113fef70f8b4a5f19cd472e0c5a8fb",
+      "live_html": "<ol>\n<li><a href=\"https://example.com\">slnk</a># <tt>tt</tt>~~~~&gt;[[=]]<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a><strong>bold</strong></li>\n</ol>\n<br />\n[[/=]]<br />\n: t1 : beta<span><span>ssp</span></span>",
+      "live_html_sha256": "e1204e1547fddef8f5c143b09a555f64a4678ab13dd0706638c3c8054b8afede",
+      "saved_source_matches": true
+    },
+    "rc302-08": {
+      "slug": "w193-rc302-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-08",
+      "source": "x\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\nbar\n[[/a]]\nafter",
+      "source_sha256": "e4778b61c038b0ab5f06dab14e2df2ca301e61dfec552898f181d9cbb9ac0ebe",
+      "live_html": "<p>x<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>bar<br />\n<br />\nafter</p>",
+      "live_html_sha256": "eaaf4dbf227d8e9a40dfbd0bfaec7df85c5182edce0cc7543e0b9800dd61a794",
+      "saved_source_matches": true
+    },
+    "rc302-09": {
+      "slug": "w193-rc302-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-09",
+      "source": "[[a href=\"https://example.com\"]]unclosed\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\nalpha\n[[/a]]",
+      "source_sha256": "8bac650341fcad8d3ceebfc30379dc4dd0fa44c5e8745f96439d3f89c70cca1a",
+      "live_html": "<a href=\"https://example.com\">unclosed</a><a href=\"https://example.com\">[[a href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]lnk<br />\nalpha",
+      "live_html_sha256": "5e7d9d727f09f58aadca40712617fb54cb71e173bf2c60feefb62e296004e563",
+      "saved_source_matches": true
+    },
+    "rc302-10": {
+      "slug": "w193-rc302-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-10",
+      "source": "[[table]][[row]][[cell]]\n[[a href=\"https://example.com\"]]unclosed\n[[/cell]][[/row]][[/table]]\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\nalpha\n[[/a]]",
+      "source_sha256": "869a1a73a50cfe0ec2c47c96212135631c0802dfd62e34e5af55d6d4e9ea7728",
+      "live_html": "<table>\n<tr>\n<td><a href=\"https://example.com\">unclosed</a></td>\n</tr>\n</table>\n<a href=\"https://example.com\">[[a href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]lnk<br />\nalpha",
+      "live_html_sha256": "eada86eaac589448b88910fc9b07790ae8d6a48a23f1c45e1a019f9e6e677485",
+      "saved_source_matches": true
+    },
+    "rc302-11": {
+      "slug": "w193-rc302-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-11",
+      "source": "[[table]][[row]][[cell]]\n[[a href=\"https://example.com\"]]unclosed a [[span_]]ssp[[/span]]\n[[/cell]][[/row]][[/table]]\\\n[[a_ href=\"https://example.com\"]]\n[[a href=\"https://example.com\"]]lnk[[/a]]\nalpha\n[[/a]]\n[[=]]\n----\n[[/=]] _\n~~~~\nbeta[[a href=\"https://example.com\"]]lnk[[/a]]\n[!-- c --]",
+      "source_sha256": "f9aa044a7302dc826af84b87c8751585686e2c0a6a59772f291024bd3c377c07",
+      "live_html": "<table>\n<tr>\n<td><a href=\"https://example.com\">unclosed a <span>ssp</span></a></td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">[[a href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]lnk<br />\nalpha[[=]]</p>\n<hr />\n<p>[[/=]]<br /></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>beta<a href=\"https://example.com\">lnk</a></p>",
+      "live_html_sha256": "02a20fcd6f1b87dda9ebfcaf01b5c0bdf85572da7178d737f2c12b0d81bf6ec8",
+      "saved_source_matches": true
+    },
+    "rc302-12": {
+      "slug": "w193-rc302-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-12",
+      "source": "[[a href=\"https://example.com\"]]outer\n[[a_ href=\"https://example.com\"]]\ninner[[/a]]\nalpha\n[[/a]]",
+      "source_sha256": "6eb964436e1079658ab20a2d202ca3ad683c995c66472d03b04e40fe809e37cd",
+      "live_html": "<a href=\"https://example.com\">outer</a><a href=\"https://example.com\">inner</a><br />\nalpha",
+      "live_html_sha256": "ef75ffbbe5d4083e9e962539b917790835eab73722ae489a074e03ea077f6f97",
+      "saved_source_matches": true
+    },
+    "rc302-13": {
+      "slug": "w193-rc302-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-13",
+      "source": "# bar\n# [[span_]]baz[[/span]]",
+      "source_sha256": "6ad8d8a730d7d496d87215ba003ab43efc2840bbd1a351717cdc93a0f1a6b77e",
+      "live_html": "# bar<br />\n# <span>baz</span>",
+      "live_html_sha256": "f24c276b1c03729e3b6b410617273b13b4dcb464f015badd5e5083af66c9e1be",
+      "saved_source_matches": true
+    },
+    "rc302-14": {
+      "slug": "w193-rc302-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-14",
+      "source": "* [[span_]]x[[/span]]",
+      "source_sha256": "3310786285d9917a3679903f6325081d5a7cb7b45076aa93235693ebf6a949f2",
+      "live_html": "* <span>x</span>",
+      "live_html_sha256": "b391898c2c6ca8eaa99dca318465d15e9e8c02af166b2f6794c1cc1cb58a0a5b",
+      "saved_source_matches": true
+    },
+    "rc302-15": {
+      "slug": "w193-rc302-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-15",
+      "source": ": **t2** : @<raw2>@\\\n[[div]]\n* {{tt}}\n# [[a_ href=\"https://example.com\"]]slnk[[/a]]\n[[/div]] _\n##red|unclosed color [[a_ href=\"https://example.com\"]]slnk[[/a]]\n\n[[=]]\n[[span_]]\n**bold**\n@@raw@@\n[[/span]]\n[[/=]]\n\n# [[span]]sp[[/span]]\n# [[span_]]ssp[[/span]]",
+      "source_sha256": "79a7a207052dada48ea5e10b0be5e07aa5e26afaacf7fcc3fe0ecf7746d404d9",
+      "live_html": "<dl>\n<dt><strong>t2</strong></dt>\n<dd><span style=\"white-space: pre-wrap;\">raw2</span></dd>\n</dl>\n<ul>\n<li><tt>tt</tt></li>\n</ul>\n<ol>\n<li><a href=\"https://example.com\">slnk</a></li>\n</ol>\n<br />\n##red|unclosed color <a href=\"https://example.com\">slnk</a>[[=]]<span><strong>bold</strong><br />\n<span style=\"white-space: pre-wrap;\">raw</span></span>[[/=]]# <span>sp</span><br />\n# <span>ssp</span>",
+      "live_html_sha256": "376f460078cfee1583df2016b6ea41ccc68185495df08847c3f7162684ff5f68",
+      "saved_source_matches": true
+    },
+    "rc302-16": {
+      "slug": "w193-rc302-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w193-rc302-16",
+      "source": "> # [[span_]]x[[/span]]\n\n# [[span_]]a[[/span]]\n# b",
+      "source_sha256": "e1a2dd4b9c9e3f8f743a1b6f1735b225c445c9c8d6866ba97d1851d0a07a9b7e",
+      "live_html": "<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>\n<ol>\n<li><span>a</span># b</li>\n</ol>",
+      "live_html_sha256": "4570100bb169c57b2e3d1d569d5d433df88277ad6c2ea03527d12d7a6a260b52",
+      "saved_source_matches": true
+    }
+  }
+}
