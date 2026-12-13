@@ -255,27 +255,4 @@ class Text_Wiki_Internal_TokenStream
         }
         return null;
     }
-
-    /**
-     * Remove placeholders whose integer token id is a key in `$removeIds`
-     * using left-to-right token-boundary scanning (REFCORR22 R1 safe).
-     *
-     * @param string $text
-     * @param array  $removeIds Map of (int)$id => true.
-     * @param string $delim
-     * @return string
-     */
-    public static function stripPlaceholderIds($text, array $removeIds, $delim = "\xFF")
-    {
-        if (empty($removeIds) || strpos($text, $delim) === false) {
-            return $text;
-        }
-        return preg_replace_callback(
-            self::pattern($delim),
-            function ($m) use ($removeIds) {
-                return isset($removeIds[(int)$m[1]]) ? '' : $m[0];
-            },
-            $text
-        );
-    }
 }
