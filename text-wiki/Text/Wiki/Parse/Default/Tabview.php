@@ -45,7 +45,6 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
     
     public $regex = '/^\[\[(?:tabview|tabs)(\s.*?)?\]\]\s*((?:\[\[tab(\s.*?)?\]\].*?\[\[\/tab\]\]\s*)+)\[\[\/(?:tabview|tabs)\]\] */msi';
     
-    private $_startTabToken;
     private $_endTabToken;
     private $_tabs = array();
     
@@ -69,9 +68,6 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
         // divide tabs - look for [[tab]]]...[[/tab]]
         
 
-        $this->_startTabToken = $this->wiki->addToken($this->rule, array(
-            'type' => 'tabStart', 
-            'tabviewId' => $elId));
         $this->_endTabToken = $this->wiki->addToken($this->rule, array(
             'type' => 'tabEnd', 'tabviewId' => $elId));
         
