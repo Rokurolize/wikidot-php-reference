@@ -23,13 +23,6 @@ require_once __DIR__ . '/../../Internal/WikidotUri.php';
  */
 class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 
-     public $conf = array(
-        'base' => '/',
-        'url_base' => null,
-        'css'  => null,
-        'css_link' => null
-    );
-
     /**
     *
     * Renders a token into text matching the requested format.

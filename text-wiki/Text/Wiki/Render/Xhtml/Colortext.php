@@ -25,25 +25,6 @@
  */
 class Text_Wiki_Render_Xhtml_Colortext extends Text_Wiki_Render {
 
-    public $colors = array(
-        'aqua',
-        'black',
-        'blue',
-        'fuchsia',
-        'gray',
-        'green',
-        'lime',
-        'maroon',
-        'navy',
-        'olive',
-        'purple',
-        'red',
-        'silver',
-        'teal',
-        'white',
-        'yellow'
-    );
-
     /**
     *
     * Renders a token into text matching the requested format.

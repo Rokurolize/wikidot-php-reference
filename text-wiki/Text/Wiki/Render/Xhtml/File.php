@@ -21,10 +21,6 @@
 
 class Text_Wiki_Render_Xhtml_File extends Text_Wiki_Render {
 
-    public $conf = array(
-        'base' => '/'
-    );
-
     /**
     *
     * Renders a token into text matching the requested format.

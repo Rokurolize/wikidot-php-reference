@@ -100,8 +100,6 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     	//$jsOnload = array(
     	//	'talk' => "this.href='/talk:'+WIKIREQUEST.info.pageUnixName; alert(this.href);"
     	
-    	$hrefs = array();
-    	
     	if(!in_array($type, $allowedTypes)){
     		return '<div class="error-block"><em>'.$type.'</em> is not a valid button type</div>';	
     	}
@@ -131,7 +129,7 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     	if($style){
     		$out .= 'style="'.htmlspecialchars($style, ENT_COMPAT, 'UTF-8').'" ';	
     	} 
-    	$out .= 'href="'.(!empty($hrefs[$type])?$hrefs[$type]:'javascript:;').'" ';
+    	$out .= 'href="javascript:;" ';
     	$out .= (!empty($jsOnclick[$type])?'onclick="'.$jsOnclick[$type].'" ':' ');
     	
     	$out .= '>';

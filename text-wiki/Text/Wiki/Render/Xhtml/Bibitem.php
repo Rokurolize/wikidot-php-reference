@@ -40,7 +40,6 @@ class Text_Wiki_Render_Xhtml_Bibitem extends Text_Wiki_Render {
     function token($options) {
         if ($options['type'] == "start") {
             $idPrefix = $this->getConf("id_prefix");
-            $label = $options['label'];
             $id = $options['id'];
             // R2-notes: live omits the space after the period when the
             // entry body is empty (saved-page probes p-empty-body,
