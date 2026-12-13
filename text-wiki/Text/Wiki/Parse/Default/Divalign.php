@@ -251,27 +251,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      * enclosing Divalign:start...Divalign:end block (i.e. Pass 2+ nested alignment).
      */
     private function _inEnclosingDivalign($src, $offset) {
-        $delim = $this->wiki->delim;
-        if ($offset <= 0 || strpos($src, $delim) === false) {
-            return false;
-        }
-        $prefix = substr($src, 0, $offset);
-        $q = preg_quote($delim, '/');
-        if (!preg_match_all('/' . $q . '(\d+)' . $q . '/', $prefix, $ms)) {
-            return false;
-        }
-        $depth = 0;
-        foreach ($ms[1] as $tidStr) {
-            $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
-            if ($tok !== null && $tok[0] === 'Divalign' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $depth++;
-                } elseif ($tok[1]['type'] === 'end' && $depth > 0) {
-                    $depth--;
-                }
-            }
-        }
-        return $depth > 0;
+        return $this->_tokenDepthPositive($src, $offset, 'Divalign');
     }
 
     /**
@@ -279,6 +259,10 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      * open Anchor:start...Anchor:end block.
      */
     private function _inOpenAnchor($src, $offset) {
+        return $this->_tokenDepthPositive($src, $offset, 'Anchor');
+    }
+
+    private function _tokenDepthPositive($src, $offset, $rule) {
         $delim = $this->wiki->delim;
         if ($offset <= 0 || strpos($src, $delim) === false) {
             return false;
@@ -291,7 +275,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         $depth = 0;
         foreach ($ms[1] as $tidStr) {
             $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
-            if ($tok !== null && $tok[0] === 'Anchor' && isset($tok[1]['type'])) {
+            if ($tok !== null && $tok[0] === $rule && isset($tok[1]['type'])) {
                 if ($tok[1]['type'] === 'start') {
                     $depth++;
                 } elseif ($tok[1]['type'] === 'end' && $depth > 0) {

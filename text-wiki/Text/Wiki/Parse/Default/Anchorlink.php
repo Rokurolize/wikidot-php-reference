@@ -54,6 +54,8 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
         // (same as Span.php) so 2+ whitespace chars ([[a  ]], [[a_  ]], [[a \n]],
         // [[a\t]]) parse as unattributed anchors while single-space [[a ]] / [[a_ ]]
         // and single-newline [[a\n]] stay literal.
+        $blockTailRe12 = '/^\n{1,2}[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i';
+        $blockTailRe1 = '/^\n[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i';
         $pattern = '/\[\[a(_)?(?:\s(.[^\]]*))?\]\](.*?)\[\[\/a\]\]/si';
         $openerPattern = '/\[\[a(_)?(?:\s(.[^\]]*))?\]\]/si';
         $anchorTagPattern = '/\[\[a(?:_)?(?:\s.[^\]]*)?\]\]|\[\[\/a\]\]/si';
@@ -116,7 +118,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
             if (preg_match_all($openerPattern, $body, $innerMs, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
                 $numInner = count($innerMs);
                 $restAfter = substr($source, $fullEnd);
-                $consumedText = '';
                 $consumedParts = array();
                 $consumedLen = 0;
                 $closeCount = 0;
@@ -148,7 +149,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                     $relDepth--;
                                 } else {
                                     $part = substr($restAfter, $scanOff, $tokPos - $scanOff);
-                                    $consumedText .= $part;
                                     $consumedParts[] = $part;
                                     $scanOff = $tokEnd;
                                     $consumedLen = $scanOff;
@@ -183,7 +183,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 // while unclosed inner [[a...]] openers stay literal.
                 $splitCount = $closeCount;
 
-                if ($splitCount > 0 || $closeCount > 0) {
+                if ($splitCount > 0) {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
                     // still apply scored preceding/following newline stripping.
                     if ($scored) {
@@ -228,7 +228,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         $segments[] = substr($body, $segStart);
 
                         $firstStartTok = null;
-                        $hoistedBqPrefix = false;
                         $deferOuterCloseTok = null;
                         $deferOuterBlockLine = false;
                         $deferOuterBareBq = false;
@@ -379,7 +378,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             $nextUnscoredBeforeBlock = (empty($segScoredFlags[$idx + 1])
                                 && $idx === $splitCount - 1
                                 && isset($consumedParts[0])
-                                && (preg_match('/^\n{1,2}[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i', $consumedParts[0]) === 1
+                                && (preg_match($blockTailRe12, $consumedParts[0]) === 1
                                     || (preg_match('/^\n*' . $delimQ0 . '(\d+)' . $delimQ0 . '/', $consumedParts[0], $ebm0) === 1
                                         && isset($this->wiki->tokens[(int)$ebm0[1]])
                                         && in_array($this->wiki->tokens[(int)$ebm0[1]][0], array('Code', 'Math', 'Html', 'Blockquote', 'Heading', 'Horiz', 'Clearfloat', 'Toc'), true))));
@@ -439,7 +438,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                     && ($partEndsPreBlock || substr($part, -2) !== "\n\n")
                                     && substr($consumedParts[$ci + 1], 0, 1) === "\n") {
                                     if ($partEndsPreBlock) {
-                                        if (!$nextStartsPreBlock && preg_match('/^\n[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i', $consumedParts[$ci + 1]) !== 1) {
+                                        if (!$nextStartsPreBlock && preg_match($blockTailRe1, $consumedParts[$ci + 1]) !== 1) {
                                             $part .= $this->wiki->addToken('Newline', array());
                                             $consumedParts[$ci + 1] = substr($consumedParts[$ci + 1], 1);
                                             $hasUnscoredInterBreak = true;
@@ -466,7 +465,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                 $consumedStartsHtml = true;
                             }
                             $consumedStartsBlock = $consumedStartsEarly
-                                || (preg_match('/^\n{1,2}[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i', $emitConsumed) === 1);
+                                || (preg_match($blockTailRe12, $emitConsumed) === 1);
                             // REFCORR302 (#879): when an unsplit literal inner [[a...]] remained
                             // inside the last scored segment ($numInner > $splitCount), the closer
                             // before $emitConsumed closed that literal inner opener rather than a
@@ -507,8 +506,8 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                     && in_array($this->wiki->tokens[(int)$empb[1]][0], array('Blockquote', 'Heading', 'Horiz', 'Clearfloat', 'Toc'), true));
                             $consumedStartsBlock = $consumedStartsPreBlock
                                 || (!$consumedStartsEarlyBlock
-                                    && preg_match('/^\n{1,2}[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i', $emitConsumed) === 1);
-                            if (($consumedStartsBlock || $hoistedBqPrefix) && isset($lastSegEndTok) && $firstStartTok !== null) {
+                                    && preg_match($blockTailRe12, $emitConsumed) === 1);
+                            if ($consumedStartsBlock && isset($lastSegEndTok) && $firstStartTok !== null) {
                                 $this->wiki->vars['scored_anchors'][$lastSegEndTok] = $firstStartTok;
                             }
                             if (!$consumedStartsEarlyBlock && !$consumedStartsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
@@ -529,7 +528,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                     if ($afterOuterPos < $srcLen && $source[$afterOuterPos] === "\n"
                                         && ($afterOuterPos + 1 >= $srcLen || $source[$afterOuterPos + 1] !== "\n")
                                         && !$afterStartsPreBlock
-                                        && preg_match('/^\n[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i', substr($source, $afterOuterPos)) !== 1) {
+                                        && preg_match($blockTailRe1, substr($source, $afterOuterPos)) !== 1) {
                                         $emitConsumed .= $this->wiki->addToken('Newline', array());
                                         $consumedLen++;
                                     }
@@ -601,7 +600,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             && isset($this->wiki->tokens[(int)$mm614[1]])
                             && in_array($this->wiki->tokens[(int)$mm614[1]][0], array('Math', 'Blockquote', 'Heading', 'Horiz', 'Clearfloat', 'Toc'), true)
                             && !$nextIsPreBlock6
-                            && preg_match('/^\n[ \t]*\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==)/i', substr($source, $nextPos)) !== 1) {
+                            && preg_match($blockTailRe1, substr($source, $nextPos)) !== 1) {
                             $emitConsumed .= $this->wiki->addToken('Newline', array());
                             $consumedLen++;
                             $nextPos++;
@@ -695,7 +694,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         if ($scored) {
                             $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
                         }
-                        $out .= $sTok . $body . $eTok . $consumedText;
+                        $out .= $sTok . $body . $eTok;
                     }
 
                     $nextPos = $fullEnd + $consumedLen;
@@ -948,7 +947,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         $rebuilt .= $part;
                     } else {
                         $startTok = $this->wiki->addToken('Anchor', array('type' => 'start', 'attrs' => $attrs));
-                        $segEndOpts = array('type' => 'end', 'blank_line_split' => true);
+                        $segEndOpts = array('type' => 'end');
                         if ($idx === $lastIdx && $suffix !== '') {
                             $segEndOpts['edge_trail'] = $suffix;
                         }
@@ -1039,9 +1038,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 if ($scored && ($pass === 0 || (!empty($nextIsBlock) && preg_match('/^\n{1,2}[ \t]*\[\[(?:collapsible|note)(?:[ \t\n\]]|\z)/i', $afterScored) === 1))) {
                     $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
                     if ($pass === 0 && $hasBqToken && $prevIsBlock) {
-                        if (!isset($this->wiki->vars['scored_anchor_starts']) || !is_array($this->wiki->vars['scored_anchor_starts'])) {
-                            $this->wiki->vars['scored_anchor_starts'] = array();
-                        }
                         $this->wiki->vars['scored_anchor_starts'][$startTok] = true;
                     }
                 }

@@ -169,7 +169,6 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
         $seenVisible = false;
         $emptyRawAfterVisible = false;
         $visibleAfterEmptyRaw = false;
-        $blankRunStart = null;
         $lastVisibleLineEnd = null;
         $lineStart = 0;
         $contentLen = strlen($content);
@@ -248,10 +247,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
                     $visibleAfterEmptyRaw = true;
                 }
                 $seenVisible = true;
-                $blankRunStart = null;
                 $lastVisibleLineEnd = $lineEnd;
-            } elseif (!$isEmptyRaw && $blankRunStart === null) {
-                $blankRunStart = $lineStart;
             }
             $lineStart = $lineEnd + 1;
         }

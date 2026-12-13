@@ -445,9 +445,6 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             }
             $lastCopied = $closeEv['end'];
         }
-        if ($lastCopied === 0) {
-            return $src;
-        }
         return $out . substr($src, $lastCopied);
     }
 
