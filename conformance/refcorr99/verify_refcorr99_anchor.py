@@ -47,7 +47,9 @@ CASES = [
     (
         'ctrl-refcorr94-three-deep-midline',
         'x [[a href="/1"]]a [[a href="/2"]]b [[a href="/3"]]c[[/a]] d[[/a]] e[[/a]]',
-        '<p>x <a href="/1">a [[a href=&quot;/2&quot;]]b [[a href=&quot;/3&quot;]]c</a> d e</p>',
+        # REFCORR336 addendum: standalone live capture (refcorr336-05) supersedes
+        # REFCORR94's cross-contaminated batch-page pin.
+        '<p>x <a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>',
     ),
     (
         'ctrl-refcorr96-one-close',

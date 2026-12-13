@@ -567,10 +567,18 @@ class Text_Wiki_Internal_TableadvHelper
         if ($c === false) {
             return $memo[$bk] = false;
         }
+        $body = substr($src, $bodyStart, $c[0] - $bodyStart);
+        if (preg_match('~\[\[/row\]\][^\s\[][^\[]*\[\[/table\]\]~si', $body) === 1
+            && preg_match('/\G(\s*\[\[\/(?:h)?cell\]\]\s*\[\[\/row\]\]\s*)(\[\[\/table\]\][ \t]*)/si', $src, $em, 0, $c[1])) {
+            $extCloseStart = $c[1] + strlen($em[1]);
+            $extCloseEnd = $extCloseStart + strlen($em[2]);
+            $c = array($extCloseStart, $extCloseEnd);
+            $body = substr($src, $bodyStart, $c[0] - $bodyStart);
+        }
         $matches = array(
             substr($src, $p, $c[1] - $p),
             $om[1],
-            substr($src, $bodyStart, $c[0] - $bodyStart),
+            $body,
         );
         return $memo[$bk] = array($c[1], $matches);
     }

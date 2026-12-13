@@ -177,22 +177,11 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     }
                 }
 
-                // REFCORR96 (#2568): standalone single-case live pages prove
-                // unclosed inner [[a...]] openers stay literal; only inner openers
-                // matched by an extra [[/a]] closer split into sibling <a> elements.
-                // REFCORR99 (#2626):
-                // 1) Allow a collapsed preceding block closer (e.g. `[[/div]][[div ...]]\n`)
-                //    before a block opener when checking $atBlockStart.
-                // 2) Split 2-deep mid-line matched nested `[[a]]...[[a]]...[[/a]]...[[/a]]`
-                //    (`$numInner === 1 && $closeCount === 1`) into sibling <a> elements
-                //    while preserving refcorr94's frozen 3-deep mid-line pin.
-                $atBlockStart = (trim($out, "\n") === ''
-                    || substr($out, -2) === "\n\n"
-                    || preg_match('/(?:^|\n|\[\[\/[a-z_]+\]\])\[\[(?:div_?|span_?|size|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
-                // REFCORR125 (#198): also split matched mid-line nested anchors
-                // with adjacent closers ($consumedText === ''), while preserving
-                // refcorr94's frozen 3-deep mid-line text-between-closers pin.
-                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false || $closeCount === 1 || ($closeCount === $numInner && $consumedText === '')) ? $closeCount : 0;
+                // REFCORR96 (#2568) + REFCORR336: standalone single-case live pages
+                // prove every inner [[a...]] opener matched by a [[/a]] closer splits
+                // into a sibling <a> element (Stage-2 Tidy auto-closes nested <a>),
+                // while unclosed inner [[a...]] openers stay literal.
+                $splitCount = $closeCount;
 
                 if ($splitCount > 0 || $closeCount > 0) {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must

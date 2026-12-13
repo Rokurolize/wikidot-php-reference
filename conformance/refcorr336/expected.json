@@ -1,0 +1,8 @@
+{
+  "refcorr336-01": "<strong>bold</strong>\n<ol>\n<li>a</li>\n</ol>\n<br />",
+  "refcorr336-02": "<span style=\"color: red\">x</span>\n<ul>\n<li>a</li>\n</ul>\n<br />",
+  "refcorr336-03": "<table>\n<tr>\n<td>\n<h1 id=\"toc0\"><span>Head</span></h1>\n<table>\n<tr>\n<td>B</td>\n</tr>\n</table>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</td>\n</tr>\n</table>",
+  "refcorr336-04": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>stray[[/table]]\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+  "refcorr336-05": "<p>pre <a href=\"#1\">a</a><a href=\"#2\">b</a><a href=\"#3\">c</a>de post</p>",
+  "refcorr336-06": "<div style=\"text-align: center;\">\n<p>x</p>\n</div>\n<br />\n<span>y</span><br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">z</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span>"
+}

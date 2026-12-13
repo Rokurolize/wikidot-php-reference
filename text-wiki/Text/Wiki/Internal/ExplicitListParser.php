@@ -1557,8 +1557,9 @@ class Text_Wiki_Internal_ExplicitListParser
                     $lsPrev = strrpos(substr($source, 0, $sPos), "\n");
                     $lineLead = substr($source, ($lsPrev === false) ? 0 : $lsPrev + 1, $sPos - (($lsPrev === false) ? 0 : $lsPrev + 1));
                     $hasSpaceBefore = ($source[$sPos - 1] === ' ' || $source[$sPos - 1] === "\t");
+                    $isInlineMarkupLead = (!$scored && !$hasSpaceBefore && preg_match('/^(?:\*\*|\/\/|__|--|##|\{\{|\^\^|,,)/', ltrim($lineLead)) === 1);
                     if (trim($lineLead) !== '' && (($hasSpaceBefore && ($scored || (isset($info['list_type']) && $info['list_type'] === 'ol')))
-                        || (!$hasSpaceBefore && isset($info['list_type']) && $info['list_type'] === 'ol' && strpos($lineLead, '##') !== false))) {
+                        || $isInlineMarkupLead)) {
                         $midLineProseLead = true;
                     } elseif ($hasSpaceBefore && trim($lineLead) !== '' && preg_match('/\n[ \t]*\n/', substr($source, $sPos + strlen($sTok), $ePos - $sPos - strlen($sTok))) !== 1) {
                         $inlinePrev = true;
