@@ -1605,9 +1605,20 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $rtrimmedRun = rtrim($run, "\r\n");
         if (!empty($this->wiki->vars['scored_anchor_starts']) && is_array($this->wiki->vars['scored_anchor_starts'])) {
             $ltrimmedRun = ltrim($run, "\r\n");
+            $leadScoredAnchor = false;
+            $leadId = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($ltrimmedRun, $delim);
+            if ($leadId !== null
+                && isset($this->wiki->tokens[$leadId])
+                && $this->wiki->tokens[$leadId][0] === 'Anchor'
+                && isset($this->wiki->tokens[$leadId][1]['type'])
+                && $this->wiki->tokens[$leadId][1]['type'] === 'start'
+                && !empty($this->wiki->tokens[$leadId][1]['scored'])) {
+                $leadScoredAnchor = true;
+            }
             foreach ($this->wiki->vars['scored_anchor_starts'] as $startTok => $_flag) {
                 $sLen = strlen($startTok);
-                if ($sLen > 0 && substr($ltrimmedRun, 0, $sLen) === $startTok) {
+                if ($sLen > 0 && (substr($ltrimmedRun, 0, $sLen) === $startTok
+                    || ($leadScoredAnchor && strpos($ltrimmedRun, $startTok) !== false))) {
                     return $run;
                 }
             }

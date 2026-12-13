@@ -1,0 +1,140 @@
+{
+  "provenance": {
+    "round": "REFCORR288",
+    "issue": "#820, #821, #822",
+    "date": "2026-12-13",
+    "account": "Account B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "saved_source_matches": true,
+    "case_count": 14
+  },
+  "cases": {
+    "rc288-01": {
+      "slug": "w146-fix820-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-01",
+      "source": ">> [[a_ href=\"/a2\"]]d2\n> d1[[/a]]\n> tail",
+      "source_sha256": "6bd03af61b2e409d3497f222853cdfa0dc3c0fd0979037c869c956f0359ec3d2",
+      "live_html": "<blockquote>\n<blockquote><a href=\"/a2\">d2</a></blockquote>\n<a href=\"/a2\"></a>\n<p>d1tail</p>\n</blockquote>",
+      "live_html_sha256": "788f4af18300feeb3bbc3148166e0a22424808cfd2dd66a21ac48933de81ce36",
+      "saved_source_matches": true
+    },
+    "rc288-02": {
+      "slug": "w146-fix820-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-02",
+      "source": ">>> [[a_ href=\"/a2\"]]d3\n>> d2[[/a]]\n>> tail",
+      "source_sha256": "1d274f5228c238cdae0497af0f27004d47a3c8a823ea5780efd1a25f5e0a9058",
+      "live_html": "<blockquote>\n<blockquote>\n<blockquote><a href=\"/a2\">d3</a></blockquote>\n<a href=\"/a2\"></a>\n<p>d2tail</p>\n</blockquote>\n</blockquote>",
+      "live_html_sha256": "d75d5cfd404849bdd2cd117332943950aa0a764ac3997809bf7b2328a3b3f759",
+      "saved_source_matches": true
+    },
+    "rc288-03": {
+      "slug": "w146-fix820-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-03",
+      "source": "> [[a_ href=\"/a2\"]]d1\n>> d2[[/a]]\n>> tail",
+      "source_sha256": "a60badf9ec5f8acb3c129ce27187c7b40f4aa85fc008399a4f28ac852daf3064",
+      "live_html": "<blockquote><a href=\"/a2\">d1</a>\n<blockquote>\n<p>d2tail</p>\n</blockquote>\n</blockquote>",
+      "live_html_sha256": "7f10327d084dad54ed7b3578cfdbc7100baeb21ea7ed045837497d47adb6ebd4",
+      "saved_source_matches": true
+    },
+    "rc288-04": {
+      "slug": "w146-fix820-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-04",
+      "source": ">> [[a_ href=\"/a2\"]]d2\n> d1[[/a]]\n> tail\nafter",
+      "source_sha256": "065e9768c9e0923b0c27af74dd187736bc33914464b55416750060b96eacbf36",
+      "live_html": "<blockquote>\n<blockquote><a href=\"/a2\">d2</a></blockquote>\n<a href=\"/a2\"></a>\n<p>d1tail</p>\n</blockquote>\n<p>after</p>",
+      "live_html_sha256": "7281132500e0bf993a62afbfba9cd516116eeb91c474d4243ba1df086df24906",
+      "saved_source_matches": true
+    },
+    "rc288-05": {
+      "slug": "w146-fix820-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-05",
+      "source": ">> [[a href=\"/a2\"]]d2\n> d1[[/a]]\n> tail",
+      "source_sha256": "b5a76a6d5b3f4bf9851814849f0d5e73da6bc7ee40e30f8caa087bf095a78f02",
+      "live_html": "<blockquote>\n<blockquote>\n<p><a href=\"/a2\">d2</a></p>\n</blockquote>\n<p><a href=\"/a2\">d1</a><br />\ntail</p>\n</blockquote>",
+      "live_html_sha256": "5779d4abb7d971408d449da6a3981b376425bb522008fae5b2fbf5b351508183",
+      "saved_source_matches": true
+    },
+    "rc288-06": {
+      "slug": "w146-fix820-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-06",
+      "source": "> [[a_ href=\"/a7a\"]]x1[[/a]] [[a_ href=\"/a7b\"]]x2\n>> x3[[/a]]",
+      "source_sha256": "5d985d82a64cd1c993e7962f21da21b5094e734c69f0362c57e6122f3a02afd7",
+      "live_html": "<blockquote><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a>\n<blockquote>x3</blockquote>\n</blockquote>",
+      "live_html_sha256": "eba766f3f12e86aa25f530c9438d015ee9fb2ca533b7d7d50cf7a9889d54588e",
+      "saved_source_matches": true
+    },
+    "rc288-07": {
+      "slug": "w146-fix820-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-07",
+      "source": "> [[a_ href=\"/a7a\"]]x1[[/a]] [[a_ href=\"/a7b\"]]x2\n>> x3[[/a]]\n> tail",
+      "source_sha256": "de81a1122388f8c6bf5679c04515c3378df43e30ecc8e6a95e441d2874e0e09f",
+      "live_html": "<blockquote><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a>\n<blockquote>x3</blockquote>\n<p>tail</p>\n</blockquote>",
+      "live_html_sha256": "1f2273168ac1d752a2af922dd2f5cf87d59d113c9bc239762db39543f1c3515a",
+      "saved_source_matches": true
+    },
+    "rc288-08": {
+      "slug": "w146-fix820-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-08",
+      "source": ">> [[a_ href=\"/a7a\"]]x1[[/a]] [[a_ href=\"/a7b\"]]x2\n> x3[[/a]]",
+      "source_sha256": "e16111217a4c91aa3ddf5e26d52f29294b427038c7f7cf6a06cc50745cfbd797",
+      "live_html": "<blockquote>\n<blockquote><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a></blockquote>\n<a href=\"/a7b\">x3</a></blockquote>",
+      "live_html_sha256": "3be071c70a55a833c7904de48dd6199f4273214e1610be6d4db3b9daf3944094",
+      "saved_source_matches": true
+    },
+    "rc288-09": {
+      "slug": "w146-fix820-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-09",
+      "source": "> [[a href=\"/a7a\"]]x1[[/a]] [[a_ href=\"/a7b\"]]x2\n>> x3[[/a]]",
+      "source_sha256": "c06e6afac51a3fd2257e8cc910db35e3e35e74d14733c5512c26a6446df697ec",
+      "live_html": "<blockquote>\n<p><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a></p>\n<blockquote><a href=\"/a7b\">x3</a></blockquote>\n</blockquote>",
+      "live_html_sha256": "cdc41ae6247f237d731b804fa5012375974961d5c9bd9785005a41f324ab708b",
+      "saved_source_matches": true
+    },
+    "rc288-10": {
+      "slug": "w146-fix820-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-10",
+      "source": "* [[span_]]i1\n> q1[[/span]]\nafter",
+      "source_sha256": "09795f90972dff3968508c08704124aedd1e03e356d4ddcbe88fb2e112b24abd",
+      "live_html": "<ul>\n<li><span>i1</span></li>\n</ul>\n<blockquote><span>q1</span></blockquote>\n<p>after</p>",
+      "live_html_sha256": "04ad02d9803d44ffd23c74e4f7de521a443bef2b044612ecbbf62596ee87a428",
+      "saved_source_matches": true
+    },
+    "rc288-11": {
+      "slug": "w146-fix820-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-11",
+      "source": "# [[span_]]i1\n> q1[[/span]]\nafter",
+      "source_sha256": "dd9e0389b2766c45830133e382d83c661a1a449d971fd8afadcc9f177468b2e7",
+      "live_html": "<ol>\n<li><span>i1</span></li>\n</ol>\n<blockquote><span>q1</span></blockquote>\n<p>after</p>",
+      "live_html_sha256": "1cd5d4e14309dfc2223484c6850c05452a1a87eb5f7d12b719cab99ce37e902f",
+      "saved_source_matches": true
+    },
+    "rc288-12": {
+      "slug": "w146-fix820-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-12",
+      "source": ": t1 : [[span_]]v1\n> q1[[/span]]\nafter",
+      "source_sha256": "481b951a22948aee75942c76da87b3d99cb971d3abdd75edfc09786b92f48c12",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd><span>v1</span></dd>\n</dl>\n<blockquote><span>q1</span></blockquote>\n<p>after</p>",
+      "live_html_sha256": "05c1ce495e3014545ef5a5ebc55ce482259e21c54baec4e6b9942c42a483b0f3",
+      "saved_source_matches": true
+    },
+    "rc288-13": {
+      "slug": "w146-fix820-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-13",
+      "source": "* [[span_]]i1\n>> q1[[/span]]\nafter",
+      "source_sha256": "45de18cb4c2f7963b1829571c7b7c1ee4bc07a6e885fd18ac4a269750bc6c752",
+      "live_html": "<ul>\n<li><span>i1</span></li>\n</ul>\n<blockquote>\n<blockquote><span>q1</span></blockquote>\n</blockquote>\n<p>after</p>",
+      "live_html_sha256": "8826fbde645d422371356ca4dc7c3e0afaa3bd4534f943a1325df7b76247171e",
+      "saved_source_matches": true
+    },
+    "rc288-14": {
+      "slug": "w146-fix820-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w146-fix820-14",
+      "source": "* [[span]]i1\n> q1[[/span]]\nafter",
+      "source_sha256": "4661e097af80891cacfc8e3951d5bf2b8a7ef1135f470f4301cef2d45a1dd258",
+      "live_html": "<ul>\n<li><span>i1</span></li>\n</ul>\n<blockquote>\n<p><span>q1</span></p>\n</blockquote>\n<p>after</p>",
+      "live_html_sha256": "f01c3f9e37e56b640fb6947aee4c9cf7e6f460834853e606b289823221ba3c88",
+      "saved_source_matches": true
+    }
+  }
+}

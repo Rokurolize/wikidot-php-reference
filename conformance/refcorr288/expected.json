@@ -1,0 +1,16 @@
+{
+  "rc288-01": "<blockquote>\n<blockquote><a href=\"/a2\">d2</a></blockquote>\n<a href=\"/a2\"></a>\n<p>d1tail</p>\n</blockquote>",
+  "rc288-02": "<blockquote>\n<blockquote>\n<blockquote><a href=\"/a2\">d3</a></blockquote>\n<a href=\"/a2\"></a>\n<p>d2tail</p>\n</blockquote>\n</blockquote>",
+  "rc288-03": "<blockquote><a href=\"/a2\">d1</a>\n<blockquote>\n<p>d2tail</p>\n</blockquote>\n</blockquote>",
+  "rc288-04": "<blockquote>\n<blockquote><a href=\"/a2\">d2</a></blockquote>\n<a href=\"/a2\"></a>\n<p>d1tail</p>\n</blockquote>\n<p>after</p>",
+  "rc288-05": "<blockquote>\n<blockquote>\n<p><a href=\"/a2\">d2</a></p>\n</blockquote>\n<p><a href=\"/a2\">d1</a><br />\ntail</p>\n</blockquote>",
+  "rc288-06": "<blockquote><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a>\n<blockquote>x3</blockquote>\n</blockquote>",
+  "rc288-07": "<blockquote><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a>\n<blockquote>x3</blockquote>\n<p>tail</p>\n</blockquote>",
+  "rc288-08": "<blockquote>\n<blockquote><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a></blockquote>\n<a href=\"/a7b\">x3</a></blockquote>",
+  "rc288-09": "<blockquote>\n<p><a href=\"/a7a\">x1</a> <a href=\"/a7b\">x2</a></p>\n<blockquote><a href=\"/a7b\">x3</a></blockquote>\n</blockquote>",
+  "rc288-10": "<ul>\n<li><span>i1</span></li>\n</ul>\n<blockquote><span>q1</span></blockquote>\n<p>after</p>",
+  "rc288-11": "<ol>\n<li><span>i1</span></li>\n</ol>\n<blockquote><span>q1</span></blockquote>\n<p>after</p>",
+  "rc288-12": "<dl>\n<dt>t1</dt>\n<dd><span>v1</span></dd>\n</dl>\n<blockquote><span>q1</span></blockquote>\n<p>after</p>",
+  "rc288-13": "<ul>\n<li><span>i1</span></li>\n</ul>\n<blockquote>\n<blockquote><span>q1</span></blockquote>\n</blockquote>\n<p>after</p>",
+  "rc288-14": "<ul>\n<li><span>i1</span></li>\n</ul>\n<blockquote>\n<p><span>q1</span></p>\n</blockquote>\n<p>after</p>"
+}

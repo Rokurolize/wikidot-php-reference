@@ -980,8 +980,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     }
                 } elseif ($nextIsBlock
                     && ($inBqLine || $endsInBqLine)
-                    && preg_match('/^\n' . preg_quote($inBqLine ? $bqm[1] : $bodyBqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
-                    if (preg_match('/^\n' . preg_quote($inBqLine ? $bqm[1] : $bodyBqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
+                    && preg_match('/^\n' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    // REFCORR288 (#820): match continuation blockquote prefix against the
+                    // closer's depth ($bodyBqm[1]) when $body crosses blockquote depths.
+                    if (preg_match('/^\n' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
                         $nextPos += strlen($bqpm[0]);
                     }
                     // REFCORR141 (#257) + REFCORR286 (#810): defer line joining inside >
@@ -1069,6 +1071,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $endOpts['scored'] = true;
                     if ($bqScoredJoin) {
                         $endOpts['bq_scored_join'] = true;
+                        // REFCORR288 (#820): when scored [[a_]] drops blockquote depth
+                        // (e.g. `>>` -> `>`) and joins a continuation `> ` line, live
+                        // Wikidot's `\n</blockquote>` newline causes Stage 2 libtidy
+                        // to flush `<a href="..."></a>` before `<p>d1tail</p>`.
+                        if ($inBqLine && $endsInBqLine && strlen($bqm[1]) > strlen($bodyBqm[1])) {
+                            $nlTok = $this->wiki->addToken($this->rule, array('type' => 'literal', 'text' => "
+"));
+                            $body = preg_replace('/(?=
+' . preg_quote($bodyBqm[1], '/') . ' )/', $nlTok, $body, 1);
+                        }
                     }
                     if ($scoredBqWrap) {
                         $startOpts['scored_bq_wrap'] = true;
@@ -1101,12 +1113,12 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         if ($scoredHeadingLead) {
                             $this->wiki->vars['scored_anchors'][$startTok] = $startTok;
                         }
-                        // REFCORR286 (#809): when a scored [[a_]] opens at the start of a
-                        // `>+ ` blockquote line and spans across a `>+ ` depth transition in
-                        // $body, register $startTok in scored_anchor_starts so Paragraph keeps
-                        // the opening segment bare (no <p> wrapper) and Stage 2 libtidy
-                        // closes <a> before the nested <blockquote> rather than duplicating it.
-                        if ($pass === 0 && preg_match('/(?:^|\n)>+ \z/', $out) === 1 && preg_match('/\n>+ /', $body) === 1) {
+                        // REFCORR286 (#809) + REFCORR288 (#821): when a scored [[a_]] opens
+                        // anywhere on a `>+ ` blockquote line and spans across a `>+ ` depth
+                        // transition in $body, register $startTok in scored_anchor_starts so
+                        // Paragraph keeps the opening segment bare (no <p> wrapper) and Stage 2
+                        // libtidy closes <a> before the nested <blockquote> rather than duplicating it.
+                        if ($pass === 0 && $inBqLine && preg_match('/\n>+ /', $body) === 1) {
                             if (!isset($this->wiki->vars['scored_anchor_starts']) || !is_array($this->wiki->vars['scored_anchor_starts'])) {
                                 $this->wiki->vars['scored_anchor_starts'] = array();
                             }
