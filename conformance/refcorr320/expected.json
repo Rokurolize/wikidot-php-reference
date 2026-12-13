@@ -1,0 +1,18 @@
+{
+  "rc320-01": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n<hr /></blockquote>\n<p>end</p>",
+  "rc320-02": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<hr /></blockquote>\n<p>end</p>",
+  "rc320-03": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"https://example.com/1\"></a></div>\n</blockquote>\n<p>end</p>",
+  "rc320-04": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<hr />\nq2</blockquote>\n<p>end</p>",
+  "rc320-05": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H2</span></a></h2>\n<hr /></blockquote>",
+  "rc320-06": "<blockquote>q1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n</blockquote>\n<p>end</p>",
+  "rc320-07": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+  "rc320-08": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/3\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+  "rc320-09": ": t1 : d1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "rc320-10": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com/1\"></a>\n<hr />\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</dd>\n</dl>",
+  "rc320-11": "<ul>\n<li>li1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nend</li>\n</ul>",
+  "rc320-12": "<ol>\n<li>li1<a href=\"https://example.com/1\"></a>\n<hr />\n<a href=\"https://example.com/2\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<a href=\"https://example.com/3\"></a>\n<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\nend</li>\n</ol>",
+  "rc320-13": "<ul>\n<li>li1 <a href=\"https://example.com/1\"></a>\n<h2><a href=\"https://example.com/1\"><span>H1</span></a></h2>\n<a href=\"https://example.com/2\"></a>\n<hr />\nend</li>\n</ul>",
+  "rc320-14": "<ul>\n<li>li1<a href=\"https://example.com/1\"></a>\n<hr />\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\nend</li>\n</ul>",
+  "rc320-15": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+  "rc320-16": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n<td><a href=\"https://example.com/1\"></a>\n<hr />\n<h2><a href=\"https://example.com/2\"><span>H2</span></a></h2>\n</td>\n<td>c</td>\n<td>d</td>\n</tr>\n</table>"
+}

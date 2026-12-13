@@ -69,61 +69,62 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
         if (strpos($this->wiki->source, $delim) !== false) {
             $delimQ = preg_quote($delim, '/');
             $self = $this;
-            $this->wiki->source = preg_replace_callback(
-                '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')(?:\n+(' . $delimQ . '(\d+)' . $delimQ . ')(\n*\z)?)?/m',
-                function ($m) use ($self) {
-                    $aId = (int)$m[2];
-                    $bId = (int)$m[4];
-                    $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
-                    $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
-                    if ($aTok === null || $bTok === null
-                        || $aTok[0] !== 'Anchor'
-                        || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
-                        || empty($aTok[1]['scored'])
-                        || !empty($aTok[1]['scored_bq_wrap'])) {
-                        return $m[0];
-                    }
-                    $isVoidBlock = in_array($bTok[0], array('Clearfloat', 'Horiz'), true);
-                    $isContainer = in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
-                        && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
-                    if (!$isVoidBlock && !$isContainer) {
-                        return $m[0];
-                    }
-                    // REFCORR314 (#920): when a scored [[a_]] wraps a void block
-                    // (---- / ~~~~) after a `: ` deflist line, Anchor emits a
-                    // scored_bq_wrap literal sentinel after the void block.
-                    // Collapse the newlines between the void block and sentinel too
-                    // so Deflist absorbs any following text on the sentinel line
-                    // into <dd>, and strip trailing EOF newlines when the sentinel
-                    // sits at EOF so Deflist leaves the line literal (matching live).
-                    if ($isVoidBlock && isset($m[5]) && $m[5] !== '') {
-                        $cId = (int)$m[6];
-                        $cTok = isset($self->wiki->tokens[$cId]) ? $self->wiki->tokens[$cId] : null;
-                        if ($cTok !== null
-                            && $cTok[0] === 'Anchor'
-                            && isset($cTok[1]['type']) && $cTok[1]['type'] === 'literal'
-                            && !empty($cTok[1]['scored'])
-                            && !empty($cTok[1]['scored_bq_wrap'])) {
-                            return $m[1] . $m[3] . $m[5];
+            // REFCORR316 (#926) + REFCORR318 (#931) + REFCORR319 (#933) + REFCORR320 (#936):
+            // iteratively collapse both void-block/container and Heading token pairs wrapped
+            // inside consecutive or interleaved scored [[a_]] blocks after `: `.
+            for ($iter = 0; $iter < 32; $iter++) {
+                $prevSrc = $this->wiki->source;
+                $this->wiki->source = preg_replace_callback(
+                    '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')(?:\n+(' . $delimQ . '(\d+)' . $delimQ . ')(\n*\z)?)?/m',
+                    function ($m) use ($self) {
+                        $aId = (int)$m[2];
+                        $bId = (int)$m[4];
+                        $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
+                        $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
+                        if ($aTok === null || $bTok === null
+                            || $aTok[0] !== 'Anchor'
+                            || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
+                            || empty($aTok[1]['scored'])
+                            || !empty($aTok[1]['scored_bq_wrap'])) {
+                            return $m[0];
+                        }
+                        $isVoidBlock = in_array($bTok[0], array('Clearfloat', 'Horiz'), true);
+                        $isContainer = in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
+                            && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
+                        if (!$isVoidBlock && !$isContainer) {
+                            return $m[0];
+                        }
+                        // REFCORR314 (#920): when a scored [[a_]] wraps a void block
+                        // (---- / ~~~~) after a `: ` deflist line, Anchor emits a
+                        // scored_bq_wrap literal sentinel after the void block.
+                        // Collapse the newlines between the void block and sentinel too
+                        // so Deflist absorbs any following text on the sentinel line
+                        // into <dd>, and strip trailing EOF newlines when the sentinel
+                        // sits at EOF so Deflist leaves the line literal (matching live).
+                        if ($isVoidBlock && isset($m[5]) && $m[5] !== '') {
+                            $cId = (int)$m[6];
+                            $cTok = isset($self->wiki->tokens[$cId]) ? $self->wiki->tokens[$cId] : null;
+                            if ($cTok !== null
+                                && $cTok[0] === 'Anchor'
+                                && isset($cTok[1]['type']) && $cTok[1]['type'] === 'literal'
+                                && !empty($cTok[1]['scored'])
+                                && !empty($cTok[1]['scored_bq_wrap'])) {
+                                return $m[1] . $m[3] . $m[5];
+                            }
+                            $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
+                            return $m[1] . $m[3] . $tail;
                         }
                         $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
                         return $m[1] . $m[3] . $tail;
-                    }
-                    $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                    return $m[1] . $m[3] . $tail;
-                },
-                $this->wiki->source
-            );
-
-            // REFCORR316 (#926) + REFCORR318 (#931) + REFCORR319 (#933): iteratively
-            // collapse newlines around Heading token pairs wrapped inside consecutive
-            // scored [[a_]] blocks after this block lead so all consecutive headings
-            // are absorbed into <dd> (preserving trailing newlines before ----/~~~~/etc.).
-            for ($hIter = 0; $hIter < 32; $hIter++) {
-                $prevSrc = $this->wiki->source;
+                    },
+                    $this->wiki->source
+                );
+                if ($this->wiki->source !== $prevSrc) {
+                    continue;
+                }
                 $this->wiki->source = preg_replace_callback(
                     '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . '[^\n]*' . $delimQ . '(\d+)' . $delimQ . ')(?:\n+(' . $delimQ . '(\d+)' . $delimQ . ')(\n*\z)?)?/m',
-                    function ($m) use ($self, $hIter) {
+                    function ($m) use ($self, $iter) {
                         $sTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
                         $hStart = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
                         $hEnd = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
@@ -141,7 +142,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                         if ($hEnd[0] !== 'Heading' || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
                             return $m[0];
                         }
-                        $sep = ($hIter === 0) ? ' ' : '';
+                        $sep = ($iter === 0) ? ' ' : '';
                         if (isset($m[6]) && $m[6] !== '') {
                             $eTok = isset($self->wiki->tokens[(int)$m[7]]) ? $self->wiki->tokens[(int)$m[7]] : null;
                             if ($eTok !== null && $eTok[0] === 'Anchor' && !empty($eTok[1]['scored'])

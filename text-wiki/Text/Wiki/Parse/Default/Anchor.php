@@ -1088,7 +1088,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR304 (#887): also stop before malformed `>text` (no space
                 // after `>`), which Blockquote drops at start-of-line on live Wikidot.
                 if (!$nextIsBlock && $inBqLine
-                    && !(($scoredBqWrap || $scoredBqLeadClosed) && preg_match('/^\n{2,}(?!>)/', $afterScored) === 1)
+                    && !(($scoredBqWrap || $scoredBqLeadClosed) && preg_match('/^\n{2,}(?!>)/', $afterScored) === 1 && preg_match('/(?:^|\n)>+ [^\n]*\z/', $m[3][0]) !== 1)
                     && !($scoredVoidBlockBody && preg_match('/^\n{1,2}(?!>)/', $afterScored) === 1)
                     && preg_match('/^\n/', $afterScored) === 1) {
                     $nextIsBlock = true;

@@ -316,7 +316,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                     $prevBody = substr($return, 0, -strlen($rm[2]));
                     $lastNl = strrpos($prevBody, "\n");
                     $prevLine = ($lastNl === false) ? $prevBody : substr($prevBody, $lastNl + 1);
-                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|[ \t]*\[\[(?:(?:\/)?(?:table|ul_?|ol_?)|collapsible|tabview|tab)\b)/i', $prevLine) === 1);
+                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|~{4,}[><]?\z|[ \t]*\[\[(?:(?:\/)?(?:table|ul_?|ol_?)|collapsible|tabview|tab)\b)/i', $prevLine) === 1);
                     if (!$prevIsBlock && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $prevLine, $ptm)) {
                         $ptok = isset($this->wiki->tokens[(int)$ptm[1]]) ? $this->wiki->tokens[(int)$ptm[1]] : null;
                         if ($ptok !== null && in_array($ptok[0], array(
