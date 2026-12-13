@@ -120,6 +120,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         'start_tok' => null, 'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false, 'li_depth' => 0,
                         'li_body_start' => 0, 'li_has_nested_li' => false, 'li_leading_nl' => false,
+                        'had_nl_after_open' => ($pos < $srcLen && $source[$pos] === "\n"),
                         'in_span' => ($this->openTokenDepth($out, 'Span') > 0 || $this->openTokenDepth($out, 'Size') > 0),
                         'in_div' => ($this->openTokenDepth($out, 'Div') > 0),
                         'in_divalign' => ($this->openTokenDepth($out, 'Divalign') > 0),
@@ -779,6 +780,26 @@ class Text_Wiki_Internal_ExplicitListParser
                             } else {
                                 $pos++;
                             }
+                        } elseif (empty($opener['in_table_cell'])
+                            && trim($chunk) === ''
+                            && empty($opener['li_after_crossed_container'])
+                            && ((!empty($opener['crossed_div_close'])
+                                    && preg_match('/^\n(\[\[\/div\]\])/i', substr($source, $pos), $ccLitM2) === 1)
+                                || (!empty($opener['crossed_note_close'])
+                                    && preg_match('/^\n(\[\[\/note\]\])/i', substr($source, $pos), $ccLitM2) === 1)
+                                || (!empty($opener['crossed_collapsible_close'])
+                                    && preg_match('/^\n(\[\[\/collapsible\]\])/i', substr($source, $pos), $ccLitM2) === 1))) {
+                            if (preg_match('/(' . $d . '(\d+)' . $d . ')((?:' . $d . '\d+' . $d . ')*)\z/', $out, $ccPm) === 1
+                                && $this->isTok($ccPm[2], 'Paragraph', 'end')) {
+                                $pos += strlen($ccLitM2[0]);
+                                $beforePEnd = substr($out, 0, strlen($out) - strlen($ccPm[0]));
+                                $ccLeadNl = (preg_match('/' . $d . '(\d+)' . $d . $d . '(\d+)' . $d . '\n[^' . $d . ']*\z/', $beforePEnd, $ccPsM) === 1
+                                    && $this->isTok($ccPsM[1], 'Paragraph', 'start')
+                                    && $this->isTok($ccPsM[2], 'Collapsible', 'end'));
+                                $out = $beforePEnd
+                                    . ($ccLeadNl ? '' : ' ') . $ccLitM2[1] . $ccPm[1] . $ccPm[3]
+                                    . $this->addListTok('explicit_empty', array('blank_sep' => true));
+                            }
                         }
                         // REFCORR264 (#723): only treat bq_closed_in_li as wrapping trailing
                         // prose in <p> when [[/ul]]/[[/ol]] closes at the same blockquote depth
@@ -1275,20 +1296,19 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         if ($eofUpper && trim(substr($source, $pos)) === '' && substr($out, -1) !== "\n" && !(preg_match('/' . $d . '(\d+)' . $d . '$/', $out, $em4) && $this->isTok($em4[1], 'Newline', ''))) { $out .= $this->wiki->addToken('Newline', array()); } // s129 unclosed uppercase EOF trailing break
         $rest = substr($source, $pos);
-        $lastAbsorbedUpperPSplit = null;
+        $lastAbsorbedUpperClose = null;
         for ($i = count($stack) - 1; $i >= 0; $i--) {
-            if ($stack[$i]['is_upper'] && !empty($stack[$i]['absorbed_close']) && !empty($stack[$i]['upper_li_had_p_split'])) {
-                $lastAbsorbedUpperPSplit = $stack[$i];
+            if ($stack[$i]['is_upper'] && !empty($stack[$i]['absorbed_close'])
+                && (!empty($stack[$i]['upper_li_had_p_split'])
+                    || (!empty($stack[$i]['has_li']) && empty($stack[$i]['had_nl_after_open'])
+                        && empty($stack[$i]['in_div'])
+                        && empty($stack[$i]['in_container']) && empty($stack[$i]['in_span'])
+                        && empty($stack[$i]['in_table_cell'])))) {
+                $lastAbsorbedUpperClose = $stack[$i];
                 break;
             }
         }
-        if ($lastAbsorbedUpperPSplit !== null && trim($rest) !== ''
-            && preg_match('/^([^\n]+)(\n*)$/', $rest, $rmU) === 1) {
-            $rest = $rmU[1]
-                . $this->addListTok('explicit_item_end', array('omit_close' => false))
-                . $this->addListTok('explicit_list_end', array('list_type' => $lastAbsorbedUpperPSplit['emit_type'], 'trail' => ''))
-                . $rmU[2];
-        }
+        $handledScoredBlockClose = false;
         if ($lastAbsorbedScoredUpper !== null && trim($rest) !== ''
             && preg_match('/^([^\n]+)(\n*)$/', $rest, $rm) === 1) {
             $upperSpan = substr($out, $lastAbsorbedScoredUpper['start_out']);
@@ -1302,7 +1322,15 @@ class Text_Wiki_Internal_ExplicitListParser
             );
             if ($hasBlockBeforeLastLi) {
                 $rest = $rm[1] . $this->wiki->addToken('Paragraph', array('type' => 'end')) . $rm[2];
+                $handledScoredBlockClose = true;
             }
+        }
+        if (!$handledScoredBlockClose && $lastAbsorbedUpperClose !== null && trim($rest) !== ''
+            && preg_match('/^([^\n]+)(\n*)$/', $rest, $rmU) === 1) {
+            $rest = $rmU[1]
+                . $this->addListTok('explicit_item_end', array('omit_close' => false))
+                . $this->addListTok('explicit_list_end', array('list_type' => $lastAbsorbedUpperClose['emit_type'], 'trail' => ''))
+                . $rmU[2];
         }
         $out = $this->stripNativeListStartNewline($out . $rest, $d);
         $this->wiki->source = $this->finalizeExplicitListBoundaries($out);

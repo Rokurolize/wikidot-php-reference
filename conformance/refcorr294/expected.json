@@ -1,0 +1,14 @@
+{
+  "01_848_upper_ul_blank_para": "<ul>\n<li>a</li>\n<li>b<br />\npara</li>\n</ul>",
+  "02_848_upper_ul_attrs_blank_para": "<ul>\n<li style=\"color:blue\">a</li>\n<li>b<br />\npara</li>\n</ul>",
+  "03_848_upper_ol_blank_para": "<ul>\n<li>a</li>\n<li>b<br />\npara</li>\n</ul>",
+  "04_848_upper_ul_scored_blank_para": "<ul>\n<li>a</li>\n<li>bpara</li>\n</ul>",
+  "05_848_upper_ul_single_nl_ctrl": "<ul>\n<li>a</li>\n<li>bpara</li>\n</ul>",
+  "06_848_upper_ul_eof_ctrl": "<ul>\n<li>a</li>\n<li>b<br />",
+  "07_849_collapsible_ul_crossed_blanks": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>a\n<p>[[collapsible]]inner</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<p>b [[/collapsible]]</p>\n<p>para</p>",
+  "08_849_collapsible_ol_crossed_blanks": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>a\n<p>[[collapsible]]inner</p>\n</li>\n</ol>\n</div>\n</div>\n</div>\n<p>b [[/collapsible]]</p>\n<p>para</p>",
+  "09_849_note_ul_crossed_blanks": "<div class=\"wiki-note\">\n<ul>\n<li>a\n<p>[[note]]inner</p>\n</li>\n</ul>\n</div>\n<p>b [[/note]]</p>\n<p>para</p>",
+  "10_849_note_ol_crossed_blanks": "<div class=\"wiki-note\">\n<ol>\n<li>a\n<p>[[note]]inner</p>\n</li>\n</ol>\n</div>\n<p>b [[/note]]</p>\n<p>para</p>",
+  "11_849_div_ul_crossed_blanks": "<div>\n<ul>\n<li>a\n<p>[[div]]inner</p>\n</li>\n</ul>\n</div>\n<p>b [[/div]]</p>\n<p>para</p>",
+  "12_849_collapsible_ul_crossed_no_blank_ctrl": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>a<br />\n[[collapsible]]inner</li>\n</ul>\n</div>\n</div>\n</div>\n<br />\nb[[/collapsible]]\n<p>para</p>"
+}
