@@ -385,18 +385,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
     }
 
     private function emitEmptyAtom($leadSpace = '', $trailSpace = '') {
-        $atom = Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
+        return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
             $this->wiki, $this->rule, $leadSpace, $trailSpace
         );
-        if ($leadSpace !== '' || $trailSpace !== '') {
-            $d = preg_quote($this->wiki->delim, '/');
-            if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $atom, $m)) {
-                foreach ($m[1] as $tid) {
-                    $this->wiki->tokens[(int)$tid][1]['ws_pair'] = true;
-                }
-            }
-        }
-        return $atom;
     }
 
 }

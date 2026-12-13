@@ -270,8 +270,9 @@ class Text_Wiki_Internal_TokenTraits
 
     /**
      * Whether a token represents a standalone empty inline HTML element
-     * (e.g. `[[span]][[/span]]`, `[[size 120%]][[/size]]`) rather than a
-     * paired whitespace-only wrapper (`ws_pair`).
+     * (e.g. `[[span]][[/span]]`, `[[size 120%]][[/size]]`, `@<>@`, or the
+     * closing half of a whitespace-only wrapper pair `ws_pair` so one
+     * `[[span]] [[/span]]` counts once rather than twice).
      *
      * @param mixed $tok
      * @return bool
@@ -282,9 +283,12 @@ class Text_Wiki_Internal_TokenTraits
             return false;
         }
         $opts = self::tokenOpts($tok);
-        return ($tok[0] === 'Span' || $tok[0] === 'Size' || $tok[0] === 'Anchor')
-            && isset($opts['type']) && $opts['type'] === 'empty'
-            && empty($opts['ws_pair']);
+        if (($tok[0] === 'Span' || $tok[0] === 'Size' || $tok[0] === 'Anchor')
+            && isset($opts['type']) && $opts['type'] === 'empty') {
+            return !isset($opts['ws_pair']) || $opts['ws_pair'] !== 'start';
+        }
+        return $tok[0] === 'Raw' && !empty($opts['angle'])
+            && isset($opts['text']) && $opts['text'] === '';
     }
 
     /**

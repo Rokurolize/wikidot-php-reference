@@ -414,10 +414,12 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * (rule-agnostic across Span/Size/Anchor, REFCORR341).
      *
      * On live Wikidot, Stage 2 libtidy prunes two space-separated empty inline
-     * elements while preserving the enclosing <div><p></p></div>, whereas a
-     * single empty element, adjacent empty elements without separating space,
-     * a single whitespace-only wrapper (`ws_pair`), or non-element Raw pairs
-     * (`@@@@ @@@@`) are pruned with their attributeless div.
+     * elements (including empty angle-Raw `@<>@` and whitespace-only wrappers
+     * `ws_pair` paired with another empty inline element) while preserving the
+     * enclosing <div><p></p></div>, whereas a single empty element, adjacent
+     * empty elements without separating space, a single whitespace-only wrapper
+     * (`ws_pair`), or non-element Raw pairs (`@@@@ @@@@`) are pruned with their
+     * attributeless div.
      */
     protected function findSpacedEmptyInlineParagraphs($source) {
         $preserved = array();
