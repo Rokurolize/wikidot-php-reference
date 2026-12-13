@@ -313,7 +313,6 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
         $hasInterRowContent = false;
-        $unprefixedBqTail = null;
         foreach ($rows as $row) {
             $gap = substr($body, $rowCursor, $row[0][1] - $rowCursor);
             $gap = Text_Wiki_Internal_TableadvHelper::interRowContent($gap);
@@ -369,28 +368,19 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $trailingCells = trim(substr($rowBody, $cellCursor));
             $rowTrailingResidual = '';
             if ($trailingCells !== '') {
-                // REFCORR95 (#2493): `> [[table]] / > [[row]] / > [[cell]]A[[/cell]]`
-                // followed by unprefixed `[[/row]] / [[/table]]` leaves a Blockquote
-                // end token inside the row body. Live still opens `<table><tr><td>A</td>`
-                // inside `<blockquote>` while leaving `[[/row]]` and `[[/table]]` literal.
-                if (Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
-                    && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki)) {
-                    $unprefixedBqTail = $trailingCells;
+                $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
+                if ($listCellTail !== null) {
+                    $rowTrailingResidual = $listCellTail;
+                    $hasInterRowContent = true;
+                } elseif (preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1) {
+                    // REFCORR160 (#326): live's `_handleRow` backtracks to
+                    // a trailing `[[/cell]]`/`[[/hcell]]` (e.g. literal
+                    // `[[cell_]]b[[/cell]]`), leaving it inside `<tr>` to
+                    // be foster-parented before `<table>` by Stage 2 Tidy.
+                    $rowTrailingResidual = Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
+                    $hasInterRowContent = true;
                 } else {
-                    $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
-                    if ($listCellTail !== null) {
-                        $rowTrailingResidual = $listCellTail;
-                        $hasInterRowContent = true;
-                    } elseif (preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1) {
-                        // REFCORR160 (#326): live's `_handleRow` backtracks to
-                        // a trailing `[[/cell]]`/`[[/hcell]]` (e.g. literal
-                        // `[[cell_]]b[[/cell]]`), leaving it inside `<tr>` to
-                        // be foster-parented before `<table>` by Stage 2 Tidy.
-                        $rowTrailingResidual = Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
-                        $hasInterRowContent = true;
-                    } else {
-                        return $this->rejectOuterOrFallback($matches, $allowNestedScan);
-                    }
+                    return $this->rejectOuterOrFallback($matches, $allowNestedScan);
                 }
             }
             $rowAttrs = $this->buildAttrs($row[1][0], 'row');
@@ -464,9 +454,6 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $startOpts = array('type' => 'start', 'attrs' => $tableAttrs);
         $start = $this->wiki->addToken($this->rule, $startOpts);
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
-        if ($unprefixedBqTail !== null) {
-            return $start . $rowsOut . $end . $unprefixedBqTail . "\n\n[[/row]]\n[[/table]]";
-        }
         if ($innerCloseTail !== null) {
             if ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") {
                 return $start . $rowsOut . $end . "\n" . $innerCloseTail;
@@ -738,8 +725,6 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $lastCell = $cells[count($cells) - 1];
         $trailingCells = trim(substr($rowBody, $lastCell[0][1] + strlen($lastCell[0][0])));
         if ($trailingCells !== ''
-            && !(Text_Wiki_Internal_TableadvHelper::isBlockquoteEndOnly($trailingCells, $this->wiki)
-                && !Text_Wiki_Internal_TableadvHelper::hasUnclosedBlockquoteInCells($cells, $this->wiki))
             && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null
             && !(preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1)) {
             return false;

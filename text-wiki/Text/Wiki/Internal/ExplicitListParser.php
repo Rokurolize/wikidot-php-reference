@@ -566,6 +566,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             'pipe_row_literal_tail' => !empty($opener['pipe_row_literal_tail']),
                             'scored_li_had_blank' => !empty($opener['scored_li_had_blank']),
                             'ak_none' => $akNone,
+                            'bq_closed_in_li' => !empty($opener['bq_closed_in_li']),
                         );
                     } else {
                         if (!empty($stack[count($stack) - 1]['in_li'])) {
@@ -704,6 +705,12 @@ class Text_Wiki_Internal_ExplicitListParser
                     // REFCORR157 (#300): when [[/li]] crosses an enclosing [[div]] (Div:end
                     // inside the item), emit a real </li> and preserve any newline right after
                     // Div:end so Stage 2 libtidy reproduces the crossed trailing <ul>.
+                    // REFCORR260 (#711): when [[/li]] closes outside an enclosing
+                    // Blockquote (unmatched Blockquote:end inside the item), trailing
+                    // prose after [[/ul]]/[[/ol]] wraps in <p> on live Wikidot.
+                    if ($this->hasUnmatchedCloseToken($chunk, 'Blockquote')) {
+                        $stack[$liFrameIdx]['bq_closed_in_li'] = true;
+                    }
                     $crossedDivClose = !empty($stack[$liFrameIdx]['in_div'])
                         && $this->hasUnmatchedCloseToken($chunk, 'Div')
                         && preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $chunk, $cdEndM) === 1
@@ -1673,7 +1680,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     $ins = strlen($pm[0]) - 1;
                     $tail = substr($tail, 0, $ins) . $this->addListTok('explicit_raw_nl') . substr($tail, $ins);
                 }
-                $source = substr($source, 0, $afterEnd) . $tail;
+                $bqSep = !empty($info['bq_closed_in_li']) ? "\n\n" : '';
+                $source = substr($source, 0, $afterEnd) . $bqSep . $tail;
                 continue;
             }
             // Blank line + prose / Tabview / Deflist / Table (REFCORR3 C-SUSPECT-G15-1; REFCORR130 #218, #224; REFCORR135 #238)
@@ -1743,8 +1751,13 @@ class Text_Wiki_Internal_ExplicitListParser
                         $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                         // REFCORR217 (#529): allow Strikethrough to cross the post-<br />
                         // formatting newline after an unscored list's blank-line break.
-                        $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
-                            . $this->addListTok('explicit_raw_nl', array('allow_strike' => true)) . substr($rest, $nlLen);
+                        if (!empty($info['bq_closed_in_li'])) {
+                            $source = substr($source, 0, $afterEnd) . "\n\n"
+                                . $this->wiki->addToken('Newline', array()) . substr($rest, $nlLen);
+                        } else {
+                            $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
+                                . $this->addListTok('explicit_raw_nl', array('allow_strike' => true)) . substr($rest, $nlLen);
+                        }
                     } else {
                         $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                         if ($scoredLeadNoLiRoot) {
@@ -1753,7 +1766,8 @@ class Text_Wiki_Internal_ExplicitListParser
                         foreach ($chainEndKeys as $pk) {
                             unset($this->wiki->tokens[$pk][1]['no_li_root']);
                         }
-                        $source = substr($source, 0, $afterEnd) . substr($rest, $nlLen);
+                        $bqSep = !empty($info['bq_closed_in_li']) ? "\n\n" : '';
+                        $source = substr($source, 0, $afterEnd) . $bqSep . substr($rest, $nlLen);
                     }
                 }
             } elseif ($scored && ($scoredLeadNoLiRoot || !empty($chainEndKeys)) && preg_match('/^[ \t]+\n(?:[ \t]*\n)*[^\n]/', $rest)) {
