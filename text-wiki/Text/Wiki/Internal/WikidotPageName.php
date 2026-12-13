@@ -177,10 +177,17 @@ class Text_Wiki_Internal_WikidotPageName
     public static function normalizePageName($raw)
     {
         $slugSource = self::stripLeadingDefaultCategory($raw);
+        $strippedDefault = ($slugSource !== $raw);
         if (preg_match('/[^\x00-\x7F]/u', $slugSource)) {
             $slugSource = self::transliterate($slugSource);
         }
         $page = WDStringUtils::toUnixName($slugSource);
+        // REFCORR277 (#774): live Wikidot only drops a leading `_default:` prefix
+        // when a non-empty normalized slug remains after the colon; otherwise it
+        // resolves to `_default` (e.g. `[[[_default:日本語_ページ]]]` -> `/_default`).
+        if ($strippedDefault && $page === '') {
+            $page = '_default';
+        }
         // REFCORR94 (#2451): 60-char unixName truncation also strips a trailing colon.
         if (strlen($page) > 60) {
             $page = rtrim(substr($page, 0, 60), '-:');
@@ -703,6 +710,11 @@ class Text_Wiki_Internal_WikidotPageName
             'ẞ' => 'ss',
             'Å' => 'a',
             'K' => 'k',
+            // REFCORR277 (#773): Cyrillic hard/soft signs delete to empty string on live Wikidot.
+            'ъ' => '',
+            'ь' => '',
+            'Ъ' => '',
+            'Ь' => '',
         );
         $out = '';
         $chars = preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY);

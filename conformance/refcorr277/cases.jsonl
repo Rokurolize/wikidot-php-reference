@@ -1,0 +1,18 @@
+{"id": "w134-fix773-01", "slug": "w134-fix773-01", "name": "cyrillic_signs_words_lower", "source": "[[[объект-день-семья]]]", "source_sha256": "3cba26b1c85a81d4f850ab9e283b56f2bb860228e8eab99d6f344b0ef989360c"}
+{"id": "w134-fix773-02", "slug": "w134-fix773-02", "name": "cyrillic_signs_mixed_letters", "source": "[[[ёжщъьяхїє]]]", "source_sha256": "0d1902bc4f77a5b1e76db25af6911fb65fe0bee94d642a09593c9819240c8c88"}
+{"id": "w134-fix773-03", "slug": "w134-fix773-03", "name": "cyrillic_signs_words_upper", "source": "[[[ОБЪЕКТ-ДЕНЬ-СЕМЬЯ]]]", "source_sha256": "10dd6375745099e90c92b6d6f2d9bb8d301b5d3be85e1757df5595242758233f"}
+{"id": "w134-fix773-04", "slug": "w134-fix773-04", "name": "cyrillic_signs_only", "source": "[[[ъьЪЬ]]]", "source_sha256": "ce18928ed3be360725aa8e8fe2d7b41972f0dce8e20d6d5abbe1810074ccc188"}
+{"id": "w134-fix773-05", "slug": "w134-fix773-05", "name": "cyrillic_signs_with_underscores", "source": "[[[Ъ_Ь_тест]]]", "source_sha256": "0bfec04aa6bcea9e3d0f0e8beef65fe744ca238fcd5968f828393a4eb2b90341"}
+{"id": "w134-fix773-06", "slug": "w134-fix773-06", "name": "cyrillic_hard_sign_before_underscore_ascii", "source": "[[[ъ_abc]]]", "source_sha256": "f9efcc538fd8522444ef95e8650840ffbbfbcdb2d7c1afb4754ca367ceef34ef"}
+{"id": "w134-fix773-07", "slug": "w134-fix773-07", "name": "default_cat_cjk_underscore_empty_tail", "source": "[[[_default:日本語_ページ]]]", "source_sha256": "8a628e285c67bd0a7cbe6f8b7c3e9312ee7fb0cd563f1ad0dc21a8ad44f0eda8"}
+{"id": "w134-fix773-08", "slug": "w134-fix773-08", "name": "default_cat_hyphens_only", "source": "[[[_default:---]]]", "source_sha256": "c23f002b49e1f5af555b840caa7f6d94707568a744db679e4b82d51d974ff782"}
+{"id": "w134-fix773-09", "slug": "w134-fix773-09", "name": "default_cat_spaces_only", "source": "[[[_default:   ]]]", "source_sha256": "b46dd0c0d64e3369c63012f6dae624c65f4865479970bf2bec26c06b9ddbf389"}
+{"id": "w134-fix773-10", "slug": "w134-fix773-10", "name": "default_cat_sole_underscore", "source": "[[[_default:_]]]", "source_sha256": "cde17d4541c5827c4d4b832ff2b81c0948a4ed831a70184d3b6a55f9e7dde164"}
+{"id": "w134-fix773-11", "slug": "w134-fix773-11", "name": "default_cat_hidden_control", "source": "[[[_default:_hidden]]]", "source_sha256": "1b4a5479978cceadd20818ad92f5ba723024b7af386aa71c5a4b7b2bd1f2b6d2"}
+{"id": "w134-fix773-12", "slug": "w134-fix773-12", "name": "default_cat_normal_control", "source": "[[[_default:foo]]]", "source_sha256": "3d1fe538ebfe8a8ae7577fae4adfdf631532a56d197f8683b59244a9d70575dc"}
+{"id": "w134-fix773-13", "slug": "w134-fix773-13", "name": "default_cat_space_upper_cjk", "source": "[[[ _DEFAULT:日本語]]]", "source_sha256": "f5b72ac11b72376ba6e6f193f2b9105db744780fee28abff75efe87e8b26ef8b"}
+{"id": "w134-fix773-14", "slug": "w134-fix773-14", "name": "chained_trailing_colon_underscore_2", "source": "[[[a:_:_]]]", "source_sha256": "7e88d220c4c503fe7c38f6e731e7f61986068997656eb4f842ea67c08050b29f"}
+{"id": "w134-fix773-15", "slug": "w134-fix773-15", "name": "chained_trailing_colon_underscore_3", "source": "[[[a:_:_:_]]]", "source_sha256": "90585fff7a7583914a475aa4cb9449832dcb403fcfed88034ee92312aeab898e"}
+{"id": "w134-fix773-16", "slug": "w134-fix773-16", "name": "multi_cat_chained_trailing_underscore", "source": "[[[a:b:_:_]]]", "source_sha256": "b24e443f656a207674e55127b763666f840724dbff8fd3657cfab357fbc06723"}
+{"id": "w134-fix773-17", "slug": "w134-fix773-17", "name": "multi_cat_single_trailing_underscore_control", "source": "[[[a:b:_]]]", "source_sha256": "7b713d298c1d79b650e0c1e1e143f4056a76889c4824adaa1c295e4182afb5c0"}
+{"id": "w134-fix773-18", "slug": "w134-fix773-18", "name": "middle_colon_underscore_before_segment_control", "source": "[[[a:_:b]]]", "source_sha256": "d2534b8041036bbfee3bd779427a8e0189e4516ca56b551fd2442040bc17feff"}
