@@ -1,0 +1,18 @@
+{
+  "rc301-01": "<blockquote>[[div]]<a href=\"https://example.com\">lk</a>[[/div]]<a href=\"https://example.com\">after</a></blockquote>",
+  "rc301-02": "<blockquote>[[div_]]<a href=\"https://example.com\">lk</a>[[/div]]<a href=\"https://example.com\">after</a></blockquote>",
+  "rc301-03": "<blockquote>\n<div class=\"wiki-note\">\n<p>body</p>\n</div>\n<a href=\"https://example.com\">after</a></blockquote>",
+  "rc301-04": "<blockquote>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"https://example.com\">lk</a></p>\n</div>\n</div>\n</div>\n<a href=\"https://example.com\">after</a></blockquote>",
+  "rc301-05": "<blockquote>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-36ef5aba9df6e888a5977d40882767cd\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>T1</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p><a href=\"https://example.com\">lk</a></p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView36ef5aba9df6e888a5977d40882767cd = new YAHOO.widget.TabView('wiki-tabview-36ef5aba9df6e888a5977d40882767cd');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script><a href=\"https://example.com\">after</a></blockquote>",
+  "rc301-06": "<blockquote>\n<div>\n<p>body</p>\n</div>\n<a href=\"https://example.com\">after</a></blockquote>",
+  "rc301-07": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<blockquote><a href=\"https://example.com\">lk</a></blockquote>\n</div>\n</div>\n</div>",
+  "rc301-08": "<blockquote>\n<div>\n<p>body<a href=\"https://example.com\">lk</a></p>\n</div>\n</blockquote>",
+  "rc301-09": "<blockquote><a href=\"https://example.com\">lk</a>[[=]]<br />\nc<br />\n[[/=]]</blockquote>",
+  "rc301-10": "<blockquote>\n<p>prev<a href=\"https://example.com\">lk2</a>[[=]]<br />\nc2<br />\n[[/=]]</p>\n</blockquote>",
+  "rc301-11": "<blockquote>[[=]]<a href=\"https://example.com\">c</a>[[/=]]<a href=\"https://example.com\">after1</a>[[&gt;]]<a href=\"https://example.com\">r</a>[[/&gt;]]<a href=\"https://example.com\">after2</a></blockquote>",
+  "rc301-12": "<blockquote><a href=\"https://example.com\">lk</a>[[tabview]]<br />\n[[tab T1]]<br />\nt<br />\n[[/tab]]<br />\n[[/tabview]]</blockquote>",
+  "rc301-13": "<blockquote><a href=\"https://example.com\">lk</a>* item</blockquote>",
+  "rc301-14": "<blockquote>\n<p>prev<a href=\"https://example.com\">lk2</a>* item2</p>\n</blockquote>",
+  "rc301-15": "<blockquote><a href=\"https://example.com\">lk</a>: t : d</blockquote>",
+  "rc301-16": "<blockquote>\n<p>prev<a href=\"https://example.com\">lk2</a>: t2 : d2</p>\n</blockquote>"
+}

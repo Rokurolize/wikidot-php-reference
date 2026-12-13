@@ -306,7 +306,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                     $prevBody = substr($return, 0, -strlen($rm[2]));
                     $lastNl = strrpos($prevBody, "\n");
                     $prevLine = ($lastNl === false) ? $prevBody : substr($prevBody, $lastNl + 1);
-                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|[ \t]*\[\[(?:div_?(?:[ \t][^\]]*)?\]\][ \t]*\z|\/div\]\][ \t]*\z|\/note\]\][ \t]*\z|(?:\/)?(?:table|ul_?|ol_?|collapsible|=|>|<|==|tabview)\b))/i', $prevLine) === 1);
+                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|[ \t]*\[\[(?:(?:\/)?(?:table|ul_?|ol_?)|collapsible|tabview|tab)\b)/i', $prevLine) === 1);
                     if (!$prevIsBlock && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $prevLine, $ptm)) {
                         $ptok = isset($this->wiki->tokens[(int)$ptm[1]]) ? $this->wiki->tokens[(int)$ptm[1]] : null;
                         if ($ptok !== null && in_array($ptok[0], array(
@@ -327,7 +327,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             // [[a_]] with bq_scored_join, strip the intervening newline now (before
             // Table runs) so the continuation text joins onto the pipe-table line
             // just as scored [[span_]] does after Blockquote.
-            if ($text !== '' && preg_match('/(?:\A|\n)(?:\|\||[ \t]*(?:[*#][ \t]|:[^\n:]*: ))[^\n]*(?:\n\[\[span_[^\n]*(?:\n[^\n]*)?)*' . $delimQ . '(\d+)' . $delimQ . '(\n+)\z/i', $return, $jm)) {
+            if ($text !== '' && strpos(ltrim($text, " \t"), '||') !== 0 && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n+)\z/', $return, $jm)) {
                 $jtok = isset($this->wiki->tokens[(int)$jm[1]]) ? $this->wiki->tokens[(int)$jm[1]] : null;
                 if ($jtok !== null && $jtok[0] === 'Anchor' && isset($jtok[1]['type']) && $jtok[1]['type'] === 'end' && !empty($jtok[1]['bq_scored_join'])) {
                     $return = substr($return, 0, -strlen($jm[2]));
