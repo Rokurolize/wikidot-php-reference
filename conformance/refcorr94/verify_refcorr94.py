@@ -116,6 +116,11 @@ def main():
     SUPERSEDED_REFCORR96 = {
         'i2458-anchor-one-close': '<p><a href="/A">x[[a href=&quot;/B&quot;]]y</a></p>',
         'i2458-anchor-space-one-close': '<p><a href="/A">x [[a href=&quot;/B&quot;]]y</a></p>',
+        # REFCORR336 addendum: standalone live page (refcorr336-05) proves 3-deep
+        # mid-line matched nested [[a]] splits into sibling <a> elements; REFCORR94's
+        # batch capture was cross-contaminated because the two preceding unclosed
+        # i2458 cases on the same batch page consumed this case's extra [[/a]] closers.
+        'i2458-anchor-three-deep-midline': '<p>x <a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>',
     }
     byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_REFCORR96.get(cid, want)]
 

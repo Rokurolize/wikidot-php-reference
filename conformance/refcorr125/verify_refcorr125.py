@@ -87,13 +87,19 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
+    # REFCORR336 addendum: standalone live capture (refcorr336-05) supersedes
+    # REFCORR94's cross-contaminated batch-page pin copied here as a control.
+    superseded_refcorr336 = {
+        "i198-ctrl-three-deep-midline-text-between-closers": '<p>x <a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>',
+    }
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
-            failures.append(f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}")
-        if got != after_rec.get(cid):
+        want = superseded_refcorr336.get(cid, expected[cid])
+        if got != want:
+            failures.append(f"{cid}: current render mismatch\n  want: {want!r}\n  got:  {got!r}")
+        if got != superseded_refcorr336.get(cid, after_rec.get(cid)):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     with tempfile.TemporaryDirectory() as td:

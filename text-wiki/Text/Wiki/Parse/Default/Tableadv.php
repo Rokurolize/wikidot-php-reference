@@ -490,9 +490,10 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // while [[/cell]]\s*[[/row]] trails inner </table> in the outer cell.
                 if ($this->nestedDepth > 0
                     && preg_match('~^(.*?)(\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)\z~si', $gap, $nestedGapM) === 1
-                    && trim($nestedGapM[1]) !== ''
                 ) {
-                    $this->appendGap($rowsOut, $nestedGapM[1]);
+                    if (trim($nestedGapM[1]) !== '') {
+                        $this->appendGap($rowsOut, $nestedGapM[1]);
+                    }
                     $innerCloseTail = trim($nestedGapM[2], "\n");
                 } else {
                     $this->appendGap($rowsOut, $gap);
@@ -582,7 +583,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $depth--;
                 if ($depth === 0 && $spanStart >= 0) {
                     $spanEnd = $m0[1] + strlen($m0[0]);
-                    if (preg_match('~^\[\[/(?:h)?cell\]\]\s*\[\[/row\]\](?=(?:(?!\[\[row(?:\s|\]\])).)*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\])~si', substr($body, $spanEnd), $tailM) === 1) {
+                    if ($this->nestedDepth === 0
+                        && preg_match('~^\[\[/(?:h)?cell\]\]\s*\[\[/row\]\](?=(?:(?!\[\[row(?:\s|\]\])).)*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\])~si', substr($body, $spanEnd), $tailM) === 1) {
                         $spanEnd += strlen($tailM[0]);
                         // Strip duplicate trailing newline injected by applyOuterBoundary()
                         // after the nested table's [[/cell]][[/row]] tail so Paragraph does
@@ -794,7 +796,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // table parsing sees both closers.
         $outerRegex = $this->regex;
         if (preg_match('~\[\[/row\]\][^\s\[][^\[]*\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\]~si', $this->wiki->source) === 1) {
-            $outerRegex = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]((?:(?R)|.)*?)(?:\[\[/table\]\](?=\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\])\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)?\[\[/table\]\]~si';
+            $outerRegex = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]((?:(?R)|.)*?)(?:\[\[/table\]\](?=\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\])\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)*\[\[/table\]\]~si';
         }
         $replaced = preg_replace_callback(
             $outerRegex,

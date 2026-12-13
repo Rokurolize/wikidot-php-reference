@@ -1,0 +1,60 @@
+{
+  "provenance": {
+    "round": "REFCORR336",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "capture_method": "authenticated AMC list/ListPagesModule separate=yes %%content%% + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "notes": "Ultra-gentle 6-probe live hypothesis check (>=12s pacing, Account A) generalizing ExplicitListParser inline-markup lead, Tableadv N-deep nested stray-text tables, and Anchorlink matched nested splitting."
+  },
+  "cases": {
+    "refcorr336-01": {
+      "slug": "refcorr336-01",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr336-01",
+      "source": "**bold**[[ol]][[li]]a[[/li]][[/ol]]",
+      "source_sha256": "dad726752a19b140f964100f1547849f73960a14d8f3985ebbb57181accc521b",
+      "live_html": "<strong>bold</strong>\n<ol>\n<li>a</li>\n</ol>\n<br />",
+      "saved_source_matches": true
+    },
+    "refcorr336-02": {
+      "slug": "refcorr336-02",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr336-02",
+      "source": "##red|x##[[ul]][[li]]a[[/li]][[/ul]]",
+      "source_sha256": "0ab904443f3abbb8e2a00e6527b99b0516f4a95e1ea96ba8f341b20fc47d691b",
+      "live_html": "<span style=\"color: red\">x</span>\n<ul>\n<li>a</li>\n</ul>\n<br />",
+      "saved_source_matches": true
+    },
+    "refcorr336-03": {
+      "slug": "refcorr336-03",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr336-03",
+      "source": "[[table]][[row]][[cell]]\n+ Head\n[[table]][[row]][[cell]]B[[/cell]][[/row]][[/table]]\n: t : d\n[[/cell]][[/row]][[/table]]",
+      "source_sha256": "de22b5d44bae892eb702628a215c7de8c9e692a3e0bb9095d2e13f80755e7e64",
+      "live_html": "<table>\n<tr>\n<td>\n<h1><span>Head</span></h1>\n<table>\n<tr>\n<td>B</td>\n</tr>\n</table>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "refcorr336-04": {
+      "slug": "refcorr336-04",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr336-04",
+      "source": "[[table]][[row]][[cell]][[table]][[row]][[cell]][[table]][[row]][[cell]]x[[/cell]][[/row]]stray[[/table]][[/cell]][[/row]][[/table]][[/cell]][[/row]][[/table]][[/cell]][[/row]][[/table]]",
+      "source_sha256": "29bd92623ea9d51bfd0c60116d14e1f4f9f53dea54e7339a71198800e0aadde0",
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>stray[[/table]]\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n[[/cell]][[/row]]</td>\n</tr>\n</table>",
+      "saved_source_matches": true
+    },
+    "refcorr336-05": {
+      "slug": "refcorr336-05",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr336-05",
+      "source": "pre [[a href=\"#1\"]]a[[a href=\"#2\"]]b[[a href=\"#3\"]]c[[/a]]d[[/a]]e[[/a]] post",
+      "source_sha256": "94ee342e0001e02f47c94fa214402b8a19a00c3695d3c8bfa6d0c81767edcf88",
+      "live_html": "<p>pre <a href=\"#1\">a</a><a href=\"#2\">b</a><a href=\"#3\">c</a>de post</p>",
+      "saved_source_matches": true
+    },
+    "refcorr336-06": {
+      "slug": "refcorr336-06",
+      "url": "https://sandbox-for-codex.wikidot.com/refcorr336-06",
+      "source": "[[=]]\nx\n[[/=]]\n[[span]]y[[/span]]\n[[size 120%]]\n\n[[collapsible]]\nz\n[[/collapsible]]\n[[/size]]",
+      "source_sha256": "cecd8e79ea91b28a597944b8b0d7b16e6bcc8ee5b1675c94459622f7058731dd",
+      "live_html": "<div style=\"text-align: center;\">\n<p>x</p>\n</div>\n<br />\n<span>y</span><br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">z</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "saved_source_matches": true
+    }
+  }
+}
