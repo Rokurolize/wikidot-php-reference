@@ -1,0 +1,18 @@
+{
+  "rc308-01": "<p>foo<a href=\"https://example.com\"></a><a href=\"https://example.com\">lk</a></p>",
+  "rc308-02": "<ul>\n<li><strong>bold</strong><a href=\"https://example.com\"></a><a href=\"https://example.com\">lk</a></li>\n</ul>",
+  "rc308-03": "<p>foo<a href=\"https://example.com\"></a><a href=\"https://example.com\">lk</a></p>",
+  "rc308-04": "foo<a href=\"https://example.com\"></a><a href=\"https://example.com\">lk</a>",
+  "rc308-05": "<p>foo<a href=\"https://example.com\">bar</a> <a href=\"https://example.com\">lk</a></p>",
+  "rc308-06": "<p>foo <a href=\"https://example.com\"></a><a href=\"https://example.com\">lk</a></p>",
+  "rc308-07": "<a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a>",
+  "rc308-08": "<a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a> tail",
+  "rc308-09": "<a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a>",
+  "rc308-10": "pre<a href=\"https://example.com\"></a><a href=\"https://example.com\">in</a>",
+  "rc308-11": "<p><a href=\"https://example.com\"><br /></a> <a href=\"https://example.com\">in</a><br /></p>",
+  "rc308-12": "foo<a href=\"https://example.com\">x</a>",
+  "rc308-13": "<span>sz</span><a href=\"https://example.com\">x</a>",
+  "rc308-14": "foo<a href=\"https://example.com\">x</a>",
+  "rc308-15": "<p>foo<a href=\"https://example.com\"></a>bar</p>",
+  "rc308-16": "<p>foo <a href=\"https://example.com\">x</a></p>"
+}
