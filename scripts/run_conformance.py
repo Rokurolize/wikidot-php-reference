@@ -44,11 +44,7 @@ KNOWN_SLOW_SUITES: tuple[str, ...] = (
 # Suites known to mutate files under the repo root in-place during before-replay
 # (e.g. temporarily copying *.before-refcorrNNN over text-wiki/ files). These
 # must run in an exclusive serial barrier phase after parallel suites complete.
-KNOWN_SERIAL_SUITES: frozenset[str] = frozenset(
-    {
-        "conformance/refcorr176/verify_refcorr176.py",
-    }
-)
+KNOWN_SERIAL_SUITES: frozenset[str] = frozenset()
 
 _IN_PLACE_MUTATOR_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"shutil\.copy[2a-z]*\([^,\n]+,\s*(?:ROOT|REPO_ROOT|REPO)\s*/"),
