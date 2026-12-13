@@ -1,0 +1,16 @@
+{"id": "w132-fix768-01", "slug": "w132-fix768-01", "name": "cjk_underscore_cjk_hyphen", "source": "[[[日本語_ページ-テスト]]]", "source_sha256": "0e620923b729c74619b314726c1def266e91c21d7f602fceb6b9d3435f7685c8"}
+{"id": "w132-fix768-02", "slug": "w132-fix768-02", "name": "cjk_underscore_ascii", "source": "[[[日本語_abc]]]", "source_sha256": "37c23b7d77db04814244b0eacfa7c4e2c1ab9ef9bccdb45ff4476507b3cdedfc"}
+{"id": "w132-fix768-03", "slug": "w132-fix768-03", "name": "leading_underscore_cjk", "source": "[[[_日本語]]]", "source_sha256": "094ec7b4387459b4e115205de28d4488225ff8611586a7a9e6126ba392c1bc2f"}
+{"id": "w132-fix768-04", "slug": "w132-fix768-04", "name": "space_underscore_cjk", "source": "[[[ _日本語]]]", "source_sha256": "1493bf1bdefc1b7e50001fc2adfd09596fdead752303eef9a7122bf8b2bde439"}
+{"id": "w132-fix768-05", "slug": "w132-fix768-05", "name": "spaces_underscore_ascii", "source": "[[[  _abc]]]", "source_sha256": "e945ab92f6d416131c408304676062d9c167e0c91f02b8f5a56be47198b48a9d"}
+{"id": "w132-fix768-06", "slug": "w132-fix768-06", "name": "cat_cjk_underscore_cjk", "source": "[[[cat:日本語_ページ]]]", "source_sha256": "646c4bb2cb5eb27eb2141547d7db8557e4f4a0676dc2e7358e60a655b79b8fed"}
+{"id": "w132-fix768-07", "slug": "w132-fix768-07", "name": "cat_underscore_cjk", "source": "[[[cat:_ページ]]]", "source_sha256": "99569df5902f2378522b6fd46fd6da575c70535342a494221dde4be5d56b7cd4"}
+{"id": "w132-fix768-08", "slug": "w132-fix768-08", "name": "cat_space_underscore_ascii", "source": "[[[cat: _abc]]]", "source_sha256": "3c47d1f900372709c31362ab3897b3f784b73f6f01b5034fcd9268cda80d3634"}
+{"id": "w132-fix768-09", "slug": "w132-fix768-09", "name": "cjk_colon_cjk", "source": "[[[日本語:ページ]]]", "source_sha256": "fb61c21ad58c50026d957cc129f51722424e1c38b31ef884883d375e63964b94"}
+{"id": "w132-fix768-10", "slug": "w132-fix768-10", "name": "cjk_colon_underscore_cjk", "source": "[[[日本語:_ページ]]]", "source_sha256": "60dff14817f7bad14f9f800ecc37ad7a7a9ac905aa67406251496a6f2629f2ed"}
+{"id": "w132-fix768-11", "slug": "w132-fix768-11", "name": "hyphens_underscore_ascii", "source": "[[[---_abc]]]", "source_sha256": "fbc88c0ec814d28aa471d5505083ab12736e0cc73b08e25a5938dead07c1ee26"}
+{"id": "w132-fix768-12", "slug": "w132-fix768-12", "name": "cjk_hyphens_underscore_ascii", "source": "[[[日本語---_abc]]]", "source_sha256": "35a98a319830e9d65b7e7753d7ff42ebb47e57e4b7b1f3b2ec45e78942cb4a92"}
+{"id": "w132-fix768-13", "slug": "w132-fix768-13", "name": "bangs_underscore_ascii", "source": "[[[!!!_abc]]]", "source_sha256": "a243a3cc6c1d15508cd4a0f0f0000d6d7c507513fcb077a8786bcbca48936072"}
+{"id": "w132-fix768-14", "slug": "w132-fix768-14", "name": "cjk_trailing_underscore", "source": "[[[日本語_]]]", "source_sha256": "0f5a570bb0c3e1d00d3fc07646fc1089e948ee41b2a08e3dd146bc58f0d70b3f"}
+{"id": "w132-fix768-15", "slug": "w132-fix768-15", "name": "sole_underscore", "source": "[[[_]]]", "source_sha256": "e0f3b43f33e26aaca493a694af79d3b580d792d3e7ef635bd6b8f4662ec12448"}
+{"id": "w132-fix768-16", "slug": "w132-fix768-16", "name": "ascii_mid_underscore_control", "source": "[[[abc_def]]]", "source_sha256": "c5a649b7d89c27cbab1539c5198d0c68bb79b3d45c7d2f63ad87c975fe5ecaea"}

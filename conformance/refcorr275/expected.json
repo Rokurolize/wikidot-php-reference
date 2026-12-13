@@ -1,0 +1,18 @@
+{
+  "w132-fix768-01": "<p><a class=\"newpage\" href=\"/\">日本語_ページ-テスト</a></p>",
+  "w132-fix768-02": "<p><a class=\"newpage\" href=\"/_abc\">日本語_abc</a></p>",
+  "w132-fix768-03": "<p><a class=\"newpage\" href=\"/\">_日本語</a></p>",
+  "w132-fix768-04": "<p><a class=\"newpage\" href=\"/\">_日本語</a></p>",
+  "w132-fix768-05": "<p><a class=\"newpage\" href=\"/_abc\">_abc</a></p>",
+  "w132-fix768-06": "<p><a class=\"newpage\" href=\"/cat\">日本語_ページ</a></p>",
+  "w132-fix768-07": "<p><a class=\"newpage\" href=\"/cat\">_ページ</a></p>",
+  "w132-fix768-08": "<p><a class=\"newpage\" href=\"/cat:_abc\">_abc</a></p>",
+  "w132-fix768-09": "<p><a class=\"newpage\" href=\"/\">ページ</a></p>",
+  "w132-fix768-10": "<p><a class=\"newpage\" href=\"/\">_ページ</a></p>",
+  "w132-fix768-11": "<p><a class=\"newpage\" href=\"/_abc\">---_abc</a></p>",
+  "w132-fix768-12": "<p><a class=\"newpage\" href=\"/_abc\">日本語---_abc</a></p>",
+  "w132-fix768-13": "<p><a class=\"newpage\" href=\"/_abc\">!!!_abc</a></p>",
+  "w132-fix768-14": "<p><a class=\"newpage\" href=\"/\">日本語_</a></p>",
+  "w132-fix768-15": "<p><a class=\"newpage\" href=\"/_\">_</a></p>",
+  "w132-fix768-16": "<p><a class=\"newpage\" href=\"/abc-def\">abc_def</a></p>"
+}

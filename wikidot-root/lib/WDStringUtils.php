@@ -119,29 +119,47 @@ class WDStringUtils {
 		);
 		
 	public static function toUnixName($text){
-		$text = trim((string) ($text ?? ''));
+		$text = (string) ($text ?? '');
 		$text = strtr($text, self::$CONVERT_ARRAY);
 		
 		// and absolutely purify the string removing all unwanted characters
 		$text = strtolower($text);
 		$text = preg_replace('/[^a-z0-9\-:_]/', '-', $text);
-		$text = preg_replace(';^_;', ':_', $text);
-		$text = preg_replace(';(?<!:)_;', '-', $text);
-		$text = preg_replace('/^\-*/','',$text);
-		$text = preg_replace('/\-*$/','',$text);
-		$text = preg_replace('/[\-]{2,}/','-',$text);
-		$text = preg_replace('/[:]{2,}/',':',$text);
-		
+
+		// REFCORR275 (#768): live Wikidot preserves a lone `_` or a trailing
+		// `:_` (after a non-empty, non-underscore prefix) verbatim, while
+		// stripping `_` that has no following `[a-z0-9]` whenever surrounded
+		// by `-`, extra `_`, or `:` (including spaces/non-ASCII transliterated
+		// to `-`), and normalizing leading/colon-prefixed `[-_]*_+[-_:]*`
+		// before `[a-z0-9]` to a single `_`.
+		if ($text === '_') {
+			return '_';
+		}
+		if (preg_match('/^(.+):_$/', $text, $m)) {
+			$prefix = self::toUnixName($m[1]);
+			if ($prefix !== '' && $prefix !== '_') {
+				return $prefix . ':_';
+			}
+		}
+
+		$text = preg_replace('/(^|:)_+:/', '$1_', $text);
+		$text = preg_replace('/[:]{2,}/', ':', $text);
+		$text = preg_replace('/[\-]{2,}/', '-', $text);
 		$text = str_replace(':-', ':', $text);
 		$text = str_replace('-:', ':', $text);
-		$text = str_replace('_-', '_', $text);
-		$text = str_replace('-_', '_', $text);
-		
-		$text = preg_replace('/^:/', '', $text);
-		$text = preg_replace('/:$/', '', $text);
+		$text = preg_replace('/(^|:)[\-]*_+[\-_:]*(?=[a-z0-9])/', '$1_', $text);
+		$text = preg_replace('/(?<!^)(?<!:)_/', '-', $text);
+		$text = preg_replace('/_(?![a-z0-9])/', '-', $text);
+		$text = preg_replace('/[\-]{2,}/', '-', $text);
+		$text = preg_replace('/[:]{2,}/', ':', $text);
+		$text = str_replace(':-', ':', $text);
+		$text = str_replace('-:', ':', $text);
+		$text = preg_replace('/^\-+/', '', $text);
+		$text = preg_replace('/\-+$/', '', $text);
+		$text = preg_replace('/^:+/', '', $text);
+		$text = preg_replace('/:+$/', '', $text);
 
 		return $text;
-		
 	}	
 	
 }
