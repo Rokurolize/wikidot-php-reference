@@ -1,0 +1,18 @@
+{
+  "rc293-01": "<blockquote>\n<blockquote>\n<blockquote><a href=\"/m1\">d3</a></blockquote>\n<a href=\"/m1\"></a></blockquote>\n<p><a href=\"/m1\">d1</a></p>\n<blockquote><a href=\"/m1\"></a>\n<p>d2tail</p>\n</blockquote>\n</blockquote>",
+  "rc293-02": "<blockquote>\n<blockquote>\n<blockquote><a href=\"/m1\">d3</a></blockquote>\n<a href=\"/m1\"></a>\n<p>d2</p>\n</blockquote>\n<p>d1tail</p>\n</blockquote>",
+  "rc293-03": "<blockquote>\n<blockquote>\n<blockquote>\n<p><a href=\"/m1\">d3</a></p>\n</blockquote>\n</blockquote>\n<p><a href=\"/m1\">d1</a></p>\n<blockquote><a href=\"/m1\"></a>\n<p>d2<br />\ntail</p>\n</blockquote>\n</blockquote>",
+  "rc293-04": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"/m4\">c1</a></p>\n<blockquote><a href=\"/m4\">q1</a></blockquote>\n</div>\n</div>\n</div>",
+  "rc293-05": "<p>[[div]]<a href=\"/m4\">c1</a></p>\n<blockquote><a href=\"/m4\">q1</a></blockquote>\n<p>[[/div]]</p>",
+  "rc293-06": "<p>[[=]]<a href=\"/m4\">c1</a></p>\n<blockquote><a href=\"/m4\">q1</a></blockquote>\n<p>[[/=]]</p>",
+  "rc293-07": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p><a href=\"/m4\">c1</a></p>\n</div>\n</div>\n</div>",
+  "rc293-08": "<blockquote>\n<blockquote><a href=\"/a1\">d2<br /></a></blockquote>\n<a href=\"/a1\"></a>\n<p>d1tail</p>\n</blockquote>",
+  "rc293-09": "<blockquote>\n<blockquote>\n<blockquote><a href=\"/a1\">d3<br /></a></blockquote>\n<a href=\"/a1\"></a>\n<p>d2tail</p>\n</blockquote>\n</blockquote>",
+  "rc293-10": "<blockquote>\n<blockquote>\n<p><a href=\"/a1\">d2<br /></a></p>\n<a href=\"/a1\"></a></blockquote>\n<p><a href=\"/a1\">d1</a><br />\ntail</p>\n</blockquote>",
+  "rc293-11": "<blockquote><a href=\"/a1\">x1</a> plain<br />\ntail</blockquote>",
+  "rc293-12": "<blockquote><a href=\"/a1\">x1</a>[[/a]] <span>s1</span>[[/span]]<br />\ntail</blockquote>",
+  "rc293-13": "<blockquote>\n<blockquote><a href=\"/a1\">x1</a> plain<br />\ntail</blockquote>\n</blockquote>",
+  "rc293-14": "<blockquote>\n<p>pre <a href=\"/a1\">x1</a> plain<br />\ntail</p>\n</blockquote>",
+  "rc293-15": "<dl>\n<dt>t1</dt>\n<dd>\n<div>body</div>\n</dd>\n</dl>\n<p>after</p>",
+  "rc293-16": "<div>body</div>\n<br />\nafter"
+}

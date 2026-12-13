@@ -279,7 +279,24 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 $endsWithPipeRow = (preg_match('/(?:^|\n)\|\|[^\n]*\r?\n$/', $body) === 1);
                 $body = rtrim($body, "\r\n") . (($inlineTableCell || $endsWithPipeRow) ? '' : "\n");
             }
-            return $matches[1] . $matches[1] . $start . $body . $end;
+            // REFCORR293 (#847): when scored [[div_]] opens inline on a `:` Deflist
+            // line, Deflist closes `</dd></dl>\n\n` before $end, leaving $end orphaned
+            // ahead of the next line; add a trailing newline so Newline/Paragraph
+            // start a fresh <p> instead of `<br />\nafter`.
+            $deflistInlineEndNl = '';
+            if ($matches[1] === '' && isset($matches[6])) {
+                $openStart = intval($matches[6]);
+                $srcLen = strlen($this->wiki->source);
+                $lineStart = ($openStart > 0)
+                    ? strrpos($this->wiki->source, "\n", $openStart - $srcLen - 1)
+                    : false;
+                $lineStartPos = ($lineStart === false) ? 0 : $lineStart + 1;
+                if ($openStart - $lineStartPos >= 2
+                    && substr($this->wiki->source, $lineStartPos, 2) === ': ') {
+                    $deflistInlineEndNl = "\n";
+                }
+            }
+            return $matches[1] . $matches[1] . $start . $body . $end . $deflistInlineEndNl;
         }
 
         if (!empty($matches[5])) {

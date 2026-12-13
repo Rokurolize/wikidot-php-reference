@@ -1071,22 +1071,43 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $endOpts['scored'] = true;
                     if ($bqScoredJoin) {
                         $endOpts['bq_scored_join'] = true;
-                        // REFCORR288 (#820): when scored [[a_]] drops blockquote depth
-                        // (e.g. `>>` -> `>`) and joins a continuation `> ` line, live
-                        // Wikidot's `\n</blockquote>` newline causes Stage 2 libtidy
-                        // to flush `<a href="..."></a>` before `<p>d1tail</p>`.
-                        if ($inBqLine && $endsInBqLine && strlen($bqm[1]) > strlen($bodyBqm[1])) {
-                            $nlTok = $this->wiki->addToken($this->rule, array('type' => 'literal', 'text' => "
-"));
-                            $body = preg_replace('/(?=
-' . preg_quote($bodyBqm[1], '/') . ' )/', $nlTok, $body, 1);
+                        // REFCORR288 (#820) + REFCORR293 (#843, #845): when scored [[a_]]
+                        // drops blockquote depth (e.g. `>>` -> `>`, or `>>>` -> `>` -> `>>`)
+                        // and joins a continuation blockquote line, emit a literal "\n"
+                        // token at each depth-drop line boundary (unless that line already
+                        // ends with a trailing ` _` Break, whose `<br />\n` provides the
+                        // newline) so Stage 2 libtidy matches live's `\n</blockquote>` flush.
+                        if ($inBqLine && $endsInBqLine && strpos($body, "\n") !== false) {
+                            $bLines = explode("\n", $body);
+                            $curDepth = strlen($bqm[1]);
+                            $nlTok = null;
+                            for ($bi = 1, $bn = count($bLines); $bi < $bn; $bi++) {
+                                $nextDepth = 0;
+                                if (preg_match('/^(>+) /', $bLines[$bi], $dm) === 1) {
+                                    $nextDepth = strlen($dm[1]);
+                                }
+                                if ($nextDepth > 0 && $nextDepth < $curDepth) {
+                                    if (preg_match('/ _\z/', $bLines[$bi - 1]) !== 1) {
+                                        if ($nlTok === null) {
+                                            $nlTok = $this->wiki->addToken($this->rule, array('type' => 'literal', 'text' => "\n"));
+                                        }
+                                        $bLines[$bi - 1] .= $nlTok;
+                                    }
+                                }
+                                if ($nextDepth > 0) {
+                                    $curDepth = $nextDepth;
+                                }
+                            }
+                            if ($nlTok !== null) {
+                                $body = implode("\n", $bLines);
+                            }
                         }
                     }
                     if ($scoredBqWrap) {
                         $startOpts['scored_bq_wrap'] = true;
                         $endOpts['scored_bq_wrap'] = true;
                     }
-                    if (!empty($prevIsBlock)) {
+                    if (!empty($prevIsBlock) || ($pass === 0 && preg_match('/(?:^|\n)>+ \z/', $out) === 1)) {
                         $startOpts['scored_after_block'] = true;
                     }
                 }
