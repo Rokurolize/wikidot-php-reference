@@ -803,7 +803,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // a scored inner [[a_]] whose consumed tail starts or ends with a block,
                             // live wraps the preceding anchor run in <p>. For Html (inline iframe),
                             // omit the trailing scored closer so Paragraph wraps <iframe> + tail in <p>.
-                            unset($this->wiki->vars['scored_anchors'][$lastSegEndTok]);
+                            $keepBqScored = (preg_match('/^\n>+ /', $emitConsumed) === 1
+                                && preg_match('/(?:^|\n)>+ [^\n]*\z/', substr($out, 0, strlen($out) - strlen($emitConsumed) - ($deferOuterCloseTok !== null ? strlen($deferOuterCloseTok) : 0))) === 1);
+                            if (!$keepBqScored) {
+                                unset($this->wiki->vars['scored_anchors'][$lastSegEndTok]);
+                            }
                             if (!$consumedStartsHtml) {
                                 $outerEndTok = $this->wiki->addToken($this->rule, array(
                                     'type' => 'end',
@@ -844,7 +848,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     if ($lastSegScored) {
                         $afterScored = substr($source, $nextPos);
                         $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $nbqm) === 1);
-                        $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible)|\[\[note\b|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                        $nestedInHeadingLine = (preg_match('/(?:^|\n)\+{1,6}\*?[ \t]+[^\n]*\z/', $out) === 1);
+                        $nextIsBlock = $nestedInHeadingLine
+                            || (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible)|\[\[note\b|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
                         if ($nestedInBqLine
                             && preg_match('/^\n(' . preg_quote($nbqm[1], '/') . ') (?!>)(?=[^\n])/s', $afterScored, $nbqNext)) {
                             $nextPos += strlen($nbqNext[0]);
@@ -1067,10 +1073,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
                 $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*\z/', $out, $bqm) === 1);
+                $inHeadingLine = (strpos($m[3][0], "\n") === false
+                    && preg_match('/(?:^|\n)\+{1,6}\*?[ \t]+[^\n]*\z/', $out) === 1);
                 // REFCORR286 (#810): also detect when the scored anchor body itself
                 // ends on a `> ` blockquote line (opened outside blockquote, closed inside).
                 $endsInBqLine = (!$scoredBqWrap && preg_match('/(?:^|\n)(>+) [^\n]*$/', $m[3][0], $bodyBqm) === 1);
-                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+(?: |\n|\z))/i', $afterScored) === 1);
+                $nextIsBlock = $inHeadingLine
+                    || (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+(?: |\n|\z))/i', $afterScored) === 1);
                 if (!$nextIsBlock
                     && preg_match('/^\n{1,2}' . $delimQ . '(\d+)' . $delimQ . '/', $afterScored, $nbm)
                     && isset($this->wiki->tokens[(int)$nbm[1]])

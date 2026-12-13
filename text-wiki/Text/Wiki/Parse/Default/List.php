@@ -302,7 +302,7 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                     }
                     $this->wiki->source = preg_replace_callback(
                         '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . '[^\n]*' . $d . '(\d+)' . $d . ')(?:\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?)?/m',
-                        function ($m) use ($self, $iter) {
+                        function ($m) use ($self, $iter, $delim) {
                             $sTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
                             $hStart = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
                             $hEnd = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
@@ -314,7 +314,8 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                                 && isset($sTok[1]['type']) && $sTok[1]['type'] === 'start');
                             $isScoredPlainEnd = ($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
                                 && empty($sTok[1]['scored_bq_wrap'])
-                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end');
+                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end'
+                                && isset($self->wiki->vars['scored_anchors'][$delim . $m[2] . $delim]));
                             if (!$isScoredWrapStart && !$isScoredPlainEnd) {
                                 return $m[0];
                             }
