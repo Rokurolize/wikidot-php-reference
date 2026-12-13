@@ -410,6 +410,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                         $segBody = substr($segBody, 0, -strlen($snm[0])) . $this->wiki->addToken('Break', array('trim_preceding_space' => true));
                                     } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $segBody, $snm)) {
                                         $segBody = substr($segBody, 0, -strlen($snm[2]));
+                                    } elseif (preg_match('/^\n{1,2}\z/', $segBody) === 1) {
+                                        // REFCORR308 (#901): unscored [[a]] containing only 1-2 newlines
+                                        // before a nested scored [[a_]] strips them so no <br /> is emitted.
+                                        $segBody = '';
                                     }
                                 }
                             }
@@ -423,6 +427,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     $segBody = substr($segBody, 0, -1);
                                 }
                             }
+                            $segLead = '';
                             $segTrail = '';
                             if ($idx < $splitCount && preg_match('/^\n>+ \z/', $segBody)) {
                                 // REFCORR303 (#882): hoist a standalone leading blockquote prefix
@@ -436,6 +441,21 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             } elseif ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                                 $segTrail = $tm[0];
                                 $segBody = substr($segBody, 0, -strlen($segTrail));
+                                if ($segBody === '') {
+                                    if ($segIsScored) {
+                                        // REFCORR308 (#900): drop leading horizontal whitespace inside a
+                                        // scored [[a_]] before a nested [[a]] rather than hoisting it out.
+                                        $segTrail = '';
+                                    } elseif ($idx === 0) {
+                                        // REFCORR308: unscored [[a]] with whitespace-only outer segment
+                                        // hoists its leading space before <a> (matching libtidy).
+                                        $prevCh = ($out !== '') ? substr($out, -1) : '';
+                                        if ($prevCh !== '' && $prevCh !== "\n" && $prevCh !== ' ' && $prevCh !== "\t") {
+                                            $segLead = ' ';
+                                        }
+                                        $segTrail = '';
+                                    }
+                                }
                             } elseif ($idx === 0 && $idx < $splitCount && $afterExplicitListClose
                                 && preg_match('/([^\n])(\n{2,})$/', $segBody, $bnm)) {
                                 // REFCORR154 (#286): when a scored [[a_]] immediately follows
@@ -478,7 +498,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     $firstStartTok = $sTok;
                                 }
                             }
-                            $out .= $sTok . $segBody . $eTok . $segTrail;
+                            $out .= $segLead . $sTok . $segBody . $eTok . $segTrail;
                             // REFCORR228 (#572): when a scored [[a_]] wraps a + heading followed
                             // immediately by a nested scored [[a_]], live emits an empty outer
                             // <a></a> after the heading before opening the inner <a>.
@@ -691,7 +711,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             && (($nextPos < $srcLen && $source[$nextPos] === "\n"
                                     && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || ($matchHasSiblings && preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1) || strpos($emitConsumed, "\n\n") !== false)
                                     && !preg_match('/^\[\[\/(?:li|ul|ol|div|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
-                                || (($numParts >= 2 || $matchHasSiblings) && trim(substr($source, $nextPos), "\n") === ''))) {
+                                || (($numParts >= 1 || $matchHasSiblings) && trim(substr($source, $nextPos), "\n") === ''))) {
                             if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
                                 // REFCORR233 (#603) + REFCORR236 (#621): keep trailing \n after block line
                                 // and only emit a post-closer Newline token before non-block text.
@@ -1091,10 +1111,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
             }
 
             $prefix = '';
-            // REFCORR147 (#269), REFCORR192 (#438) & REFCORR307 (#896): do not
-            // hoist leading inner horizontal whitespace outside <a> when scored
-            // [[a_]] joined onto a preceding line across 1-2 line breaks.
-            if ($leadSpace && !($scoredJoinedPrev || ($scored && !empty($prevCollapsedTrailBreak)))) {
+            // REFCORR147 (#269), REFCORR192 (#438), REFCORR307 (#896) & REFCORR308 (#902):
+            // scored [[a_]] never hoists leading inner horizontal whitespace outside <a>.
+            if ($leadSpace && !$scored) {
                 $prevChar = ($out !== '') ? substr($out, -1) : '';
                 if ($prevChar !== '' && $prevChar !== "\n" && $prevChar !== ' ' && $prevChar !== "\t") {
                     $prefix = ' ';
