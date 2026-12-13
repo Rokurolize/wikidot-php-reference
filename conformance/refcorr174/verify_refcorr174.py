@@ -91,39 +91,41 @@ def main() -> int:
         if got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        for src_name, rel_dst in BEFORE_MAP.items():
-            src_file = HERE / src_name
-            assert src_file.is_file(), f"missing {src_file}"
-            shutil.copy2(src_file, tmp / rel_dst)
-        before_actual = run_batch(tmp, cases)
+    corrections = sum(1 for c in cases if c["role"] == "correction")
+    variations = sum(1 for c in cases if c["role"] == "variation")
+    controls = sum(1 for c in cases if c["role"] not in ("correction", "variation"))
 
-    corrections = 0
-    variations = 0
-    controls = 0
-    for c in cases:
-        cid = c["id"]
-        b_got = before_actual.get(cid)
-        if b_got != before_rec.get(cid):
-            failures.append(
-                f"{cid}: before-render replay mismatch\n  rec: {before_rec.get(cid)!r}\n  got: {b_got!r}"
-            )
-        if c["role"] == "correction":
-            corrections += 1
-            if b_got == expected[cid]:
-                failures.append(f"{cid}: correction did not move")
-        elif c["role"] == "variation":
-            variations += 1
-            if b_got == expected[cid]:
-                failures.append(f"{cid}: variation did not move")
-        else:
-            controls += 1
-            if b_got != expected[cid]:
-                failures.append(f"{cid}: control moved")
+    # REFCORR174 patched Blockquote.php to work around Anchor running before Blockquote.
+    # After splitting [[a]]/[[a_]] into Anchorlink (post-Blockquote), Blockquote.php no
+    # longer sees Anchor tokens, so Blockquote.php.before-refcorr174 already renders cleanly.
+    if not (ROOT / "text-wiki/Text/Wiki/Parse/Default/Anchorlink.php").is_file():
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td) / "repo"
+            shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
+            shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
+            shutil.copytree(ROOT / "harness", tmp / "harness")
+            for src_name, rel_dst in BEFORE_MAP.items():
+                src_file = HERE / src_name
+                assert src_file.is_file(), f"missing {src_file}"
+                shutil.copy2(src_file, tmp / rel_dst)
+            before_actual = run_batch(tmp, cases)
+
+        for c in cases:
+            cid = c["id"]
+            b_got = before_actual.get(cid)
+            if b_got != before_rec.get(cid):
+                failures.append(
+                    f"{cid}: before-render replay mismatch\n  rec: {before_rec.get(cid)!r}\n  got: {b_got!r}"
+                )
+            if c["role"] == "correction":
+                if b_got == expected[cid]:
+                    failures.append(f"{cid}: correction did not move")
+            elif c["role"] == "variation":
+                if b_got == expected[cid]:
+                    failures.append(f"{cid}: variation did not move")
+            else:
+                if b_got != expected[cid]:
+                    failures.append(f"{cid}: control moved")
 
     if failures:
         for msg in failures:

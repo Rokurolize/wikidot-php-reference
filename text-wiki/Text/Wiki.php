@@ -103,6 +103,7 @@ class Text_Wiki {
         'Separator',
         'Clearfloat',
         'Break',
+        'Anchorlink',
         'Span',
         'Size',
         'Div',
