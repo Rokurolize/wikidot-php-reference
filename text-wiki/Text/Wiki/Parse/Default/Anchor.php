@@ -666,8 +666,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             if (($consumedStartsBlock || $hoistedBqPrefix) && isset($lastSegEndTok) && $firstStartTok !== null) {
                                 $this->wiki->vars['scored_anchors'][$lastSegEndTok] = $firstStartTok;
                             }
-                            if (!$consumedStartsEarlyBlock && !$consumedStartsBlock && substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
-                                $emitConsumed = substr($emitConsumed, 1);
+                            if (!$consumedStartsEarlyBlock && !$consumedStartsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
+                                $emitConsumed = substr($emitConsumed, strlen($clm[0]));
                             }
                             if (substr($emitConsumed, -1) === "\n") {
                                 if (trim($emitConsumed, " \t\n") === '') {
@@ -806,7 +806,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
                             $out .= $outerEndTok;
                         } elseif ($scored && $emitConsumed !== ''
-                            && preg_match('/\[\[\/(?:=|>|<|==)\]\]\z/', $emitConsumed) === 1) {
+                            && preg_match('/\[\[\/(?:=|>|<|==|span)\]\]\z/i', $emitConsumed) === 1) {
                             $out .= $this->wiki->addToken($this->rule, array('type' => 'end'));
                         } elseif (!$scored && $lastSegScored && ($consumedEndsWithBlock || $consumedStartsBlock || substr($emitConsumed, 0, 2) === "\n\n")
                             && $emitConsumed !== '' && isset($lastSegStartTok) && isset($lastSegEndTok)) {

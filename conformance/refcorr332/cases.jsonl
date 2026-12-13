@@ -1,0 +1,14 @@
+{"id": "refcorr332-01", "page": "refcorr332-01", "source": ": t1 : [[span_]]x[[/span]]\n----\n: t2 : y\n* i1 [[span_]]z[[/span]]\n~~~~\n* i2", "source_sha256": "4deb4b57dd167ce1ad07551c4e2169824a318373a5095814b5c183d70241cfa9"}
+{"id": "refcorr332-02", "page": "refcorr332-02", "source": ": t1 : [[span_]]x[[/span]]\n~~~~\n: t2 : y", "source_sha256": "8af15789a3aa3ec159268baf7bd6bfb9ef43ae997e62008a6538e06298e20261"}
+{"id": "refcorr332-03", "page": "refcorr332-03", "source": "* i1 [[span_]]x[[/span]]\n----\n* i2", "source_sha256": "b0719f77d95fe8907e23ef3d630446735a4df6b3d5569619ee66fe5d4774a4a0"}
+{"id": "refcorr332-04", "page": "refcorr332-04", "source": "# i1 [[span_ class=\"c\"]]x[[/span]]\n\n----\n# i2", "source_sha256": "68982ea25e9df9882a61dfaa280a0daee993b3102b3a5c260df227a82720dc97"}
+{"id": "refcorr332-05", "page": "refcorr332-05", "source": ": t1 : [[span_]]x[[/span]]\n\n----\n: t2 : y", "source_sha256": "e75ebe5c012582dc8bb68b99ef9c7f491c5369153abd48721dd417db74a4726e"}
+{"id": "refcorr332-06", "page": "refcorr332-06", "source": ": t1 : [[span_]]x[[/span]]\n[[note]]\nn\n[[/note]]\n: t2 : y", "source_sha256": "d2408ca479ab99687c4933faea6c71d8d6e21e92a44f02e1cd04928cc17553ca"}
+{"id": "refcorr332-07", "page": "refcorr332-07", "source": ": t1 : [[span]]x[[/span]]\n----\n* i1 [[span]]y[[/span]]\n~~~~", "source_sha256": "2428897b7120ac244d212b993f29e69b0ba5806cbbda809dc0bac51ed5e50cad"}
+{"id": "refcorr332-08", "page": "refcorr332-08", "source": "[[a_]][[a]],,sub,,\n: k : v\n[[/a]]\n\n[[a_]]{{mono}}\n* a\n[[/a]]\n\n[[a_]][[a href=\"#a\"]]lk[[/a]]\n* a\n[[/a]]\n\n* @@**lit**@@\n# [[span_]]sp_[[/span]][[/a]]", "source_sha256": "cc56cc6f3e3b48d5923efb2514179810b370161c0d9f10c08388fa1b6e0c0602"}
+{"id": "refcorr332-09", "page": "refcorr332-09", "source": "[[a_]][[a]]pre\n: k : v\n[[/a]]\n\n[[a_]]sib[[/a]][[/a]]", "source_sha256": "3634e031a8ffb79a049addab54d3a3967cf5196352df1059176abda766a61835"}
+{"id": "refcorr332-10", "page": "refcorr332-10", "source": "[[a_]][[a]]pre\n: k : v\n[[/a]]\n[[a_]]sib[[/a]][[/a]]", "source_sha256": "1f5c38f7a3394291d1041ca4cdf0613bc6015f26e88c7ce36bff926251700470"}
+{"id": "refcorr332-11", "page": "refcorr332-11", "source": "[[a_]][[a]]pre\n: k : v\n[[/a]]\n\n[[a]]sib[[/a]][[/a]]", "source_sha256": "1d893f9bc6f03937c14aa2042afff198cc80e1cfd1c430148022270bf72d7705"}
+{"id": "refcorr332-12", "page": "refcorr332-12", "source": "[[a_]][[a]]x[[/a]]\n\n* a\n# [[span_]]sp_[[/span]][[/a]]", "source_sha256": "17e0b3208616a137028b14dfc848f51c569bdaae263b5362c457444b25e52178"}
+{"id": "refcorr332-13", "page": "refcorr332-13", "source": "[[a_]][[a]]x[[/a]]\n\n# a\n* [[span_]]sp_[[/span]][[/a]]", "source_sha256": "f25cd0d4dc33c24136fdff3699f579040ed821d2de11124d6735d930189512b9"}
+{"id": "refcorr332-14", "page": "refcorr332-14", "source": "[[a_]][[a]]x[[/a]]\n\n* a\n# [[span_]]sp_[[/span]][[/a]]\nafter", "source_sha256": "e5a8c778a525463412234cf78d361d5796259f690fdc06812baecbc79ed9e16a"}

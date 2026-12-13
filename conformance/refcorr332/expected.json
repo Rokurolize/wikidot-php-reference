@@ -1,0 +1,16 @@
+{
+  "refcorr332-01": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<hr /></dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>\n<ul>\n<li>i1 <span>z</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</li>\n</ul>\n<ul>\n<li>i2</li>\n</ul>",
+  "refcorr332-02": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+  "refcorr332-03": "<ul>\n<li>i1 <span>x</span>\n<hr /></li>\n</ul>\n<ul>\n<li>i2</li>\n</ul>",
+  "refcorr332-04": "<ol>\n<li>i1 <span class=\"c\">x</span>\n<hr /></li>\n</ol>\n<ol>\n<li>i2</li>\n</ol>",
+  "refcorr332-05": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<hr /></dd>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+  "refcorr332-06": "<dl>\n<dt>t1</dt>\n<dd><span>x</span>\n<div class=\"wiki-note\"></div>\n</dd>\n</dl>\n<p>n</p>\n<br />\n<dl>\n<dt>t2</dt>\n<dd>y</dd>\n</dl>",
+  "refcorr332-07": "<dl>\n<dt>t1</dt>\n<dd><span>x</span></dd>\n</dl>\n<hr />\n<ul>\n<li>i1 <span>y</span></li>\n</ul>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "refcorr332-08": "<a href=\"\"></a><a href=\"\"><sub>sub</sub><br /></a>\n<dl>\n<dt>k</dt>\n<dd>v<a href=\"\"><tt>mono</tt></a></dd>\n</dl>\n<ul>\n<li><a href=\"\">a</a><a href=\"\"></a><a href=\"#a\">lk</a>* a</li>\n</ul>\n<ul>\n<li><span style=\"white-space: pre-wrap;\">**lit**</span></li>\n</ul>\n<ol>\n<li><span>sp_</span></li>\n</ol>",
+  "refcorr332-09": "<a href=\"\"></a><a href=\"\">pre<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v<a href=\"\">sib</a></dd>\n</dl>",
+  "refcorr332-10": "<a href=\"\"></a><a href=\"\">pre<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v<a href=\"\">sib</a></dd>\n</dl>",
+  "refcorr332-11": "<a href=\"\"></a><a href=\"\">pre<br /></a>\n<dl>\n<dt>k</dt>\n<dd>v<a href=\"\">sib</a></dd>\n</dl>",
+  "refcorr332-12": "<p><a href=\"\"></a><a href=\"\">x</a>* a</p>\n<ol>\n<li><span>sp_</span></li>\n</ol>",
+  "refcorr332-13": "<p><a href=\"\"></a><a href=\"\">x</a># a</p>\n<ul>\n<li><span>sp_</span></li>\n</ul>",
+  "refcorr332-14": "<p><a href=\"\"></a><a href=\"\">x</a>* a</p>\n<ol>\n<li><span>sp_</span></li>\n</ol>\n<p>after</p>"
+}
