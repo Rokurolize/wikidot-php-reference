@@ -213,7 +213,23 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 // dummy value (boolean true)...
                 array_push($stack, true);
                 
-                $return .= "\n";
+                // REFCORR298 (#861): if the preceding line is a pipe-table line
+                // ending in a scored [[a_]] end token, omit the newline before the
+                // nested <Blockquote:start> so Table swallows it (matching [[span_]] & live).
+                $delimQStart = preg_quote($this->wiki->delim, '/');
+                $swallowStepStart = false;
+                if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*(?:\n[^\n]*)?)*' . $delimQStart . '(\d+)' . $delimQStart . '(\n*)\z/i', $return, $sm)) {
+                    $stok = isset($this->wiki->tokens[(int)$sm[1]]) ? $this->wiki->tokens[(int)$sm[1]] : null;
+                    if ($stok !== null && $stok[0] === 'Anchor' && isset($stok[1]['type']) && $stok[1]['type'] === 'end' && !empty($stok[1]['scored'])) {
+                        if ($sm[2] !== '') {
+                            $return = substr($return, 0, -strlen($sm[2]));
+                        }
+                        $swallowStepStart = true;
+                    }
+                }
+                if (!$swallowStepStart) {
+                    $return .= "\n";
+                }
                 
                 // ...and add a start token to the return.
                 $return .= $this->wiki->addToken(
@@ -241,7 +257,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                 // before <Blockquote:end> so Table swallows it (matching [[span_]] & live).
                 $delimQEnd = preg_quote($this->wiki->delim, '/');
                 $swallowStepEnd = false;
-                if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*)*' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n*)\z/i', $return, $em)) {
+                if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*(?:\n[^\n]*)?)*' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n*)\z/i', $return, $em)) {
                     $etok = isset($this->wiki->tokens[(int)$em[1]]) ? $this->wiki->tokens[(int)$em[1]] : null;
                     if ($etok !== null && $etok[0] === 'Anchor' && isset($etok[1]['type']) && $etok[1]['type'] === 'end' && !empty($etok[1]['scored'])) {
                         if ($em[2] !== '') {
@@ -290,7 +306,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
                     $prevBody = substr($return, 0, -strlen($rm[2]));
                     $lastNl = strrpos($prevBody, "\n");
                     $prevLine = ($lastNl === false) ? $prevBody : substr($prevBody, $lastNl + 1);
-                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|[ \t]*\[\[(?:\/)?(?:div_?|table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)\b)/i', $prevLine) === 1);
+                    $prevIsBlock = (preg_match('/^(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}\z|[ \t]*\[\[(?:div_?(?:[ \t][^\]]*)?\]\][ \t]*\z|\/div\]\][ \t]*\z|(?:\/)?(?:table|ul_?|ol_?|collapsible|note|=|>|<|==|tabview)\b))/i', $prevLine) === 1);
                     if (!$prevIsBlock && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\z/', $prevLine, $ptm)) {
                         $ptok = isset($this->wiki->tokens[(int)$ptm[1]]) ? $this->wiki->tokens[(int)$ptm[1]] : null;
                         if ($ptok !== null && in_array($ptok[0], array(
@@ -311,7 +327,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             // [[a_]] with bq_scored_join, strip the intervening newline now (before
             // Table runs) so the continuation text joins onto the pipe-table line
             // just as scored [[span_]] does after Blockquote.
-            if ($text !== '' && preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*)*' . $delimQ . '(\d+)' . $delimQ . '(\n+)\z/i', $return, $jm)) {
+            if ($text !== '' && preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*(?:\n[^\n]*)?)*' . $delimQ . '(\d+)' . $delimQ . '(\n+)\z/i', $return, $jm)) {
                 $jtok = isset($this->wiki->tokens[(int)$jm[1]]) ? $this->wiki->tokens[(int)$jm[1]] : null;
                 if ($jtok !== null && $jtok[0] === 'Anchor' && isset($jtok[1]['type']) && $jtok[1]['type'] === 'end' && !empty($jtok[1]['bq_scored_join'])) {
                     $return = substr($return, 0, -strlen($jm[2]));
@@ -329,7 +345,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
         // Blockquote end token(s) so Table swallows them (matching [[span_]] & live).
         $delimQEnd = preg_quote($this->wiki->delim, '/');
         $swallowFinalEnd = false;
-        if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*)*' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n*)\z/i', $return, $em)) {
+        if (preg_match('/(?:\A|\n)\|\|[^\n]*(?:\n\[\[span_[^\n]*(?:\n[^\n]*)?)*' . $delimQEnd . '(\d+)' . $delimQEnd . '(\n*)\z/i', $return, $em)) {
             $etok = isset($this->wiki->tokens[(int)$em[1]]) ? $this->wiki->tokens[(int)$em[1]] : null;
             if ($etok !== null && $etok[0] === 'Anchor' && isset($etok[1]['type']) && $etok[1]['type'] === 'end' && !empty($etok[1]['scored'])) {
                 if ($em[2] !== '') {

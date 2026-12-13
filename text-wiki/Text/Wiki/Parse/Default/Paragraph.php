@@ -256,9 +256,21 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     }
                 }
             }
+            $precededByTableEnd = false;
+            if (!$followedByBareBlock && !isset($presentTokens[$startTok])
+                && preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n\n(?:(?!\n\n).)*?' . preg_quote($endTok, '/') . '/s', $this->wiki->source, $tm)
+                && isset($this->wiki->tokens[(int)$tm[1]])
+                && $this->wiki->tokens[(int)$tm[1]][0] === 'Table'
+                && isset($this->wiki->tokens[(int)$tm[1]][1]['type'])
+                && $this->wiki->tokens[(int)$tm[1]][1]['type'] === 'table_end') {
+                // REFCORR298 (#863): when Table swallowed a multiline scored [[a_]]'s
+                // start token on a pipe-table line, live Wikidot still leaves the
+                // remaining lines ending in the orphaned scored </a > token bare.
+                $precededByTableEnd = true;
+            }
             if ($followedByBareBlock) {
                 $scoredBeforeBlock[$endTok] = true;
-            } elseif (!isset($presentTokens[$startTok])) {
+            } elseif (!isset($presentTokens[$startTok]) && !$precededByTableEnd) {
                 $this->scopedScoredAnchors[$endTok] = true;
             }
         }

@@ -928,7 +928,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR286 (#810): also detect when the scored anchor body itself
                 // ends on a `> ` blockquote line (opened outside blockquote, closed inside).
                 $endsInBqLine = (!$scoredBqWrap && preg_match('/(?:^|\n)(>+) [^\n]*$/', $m[3][0], $bodyBqm) === 1);
-                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+(?: |\n|\z))/i', $afterScored) === 1);
                 if (!$nextIsBlock
                     && preg_match('/^\n{1,2}' . $delimQ . '(\d+)' . $delimQ . '/', $afterScored, $nbm)
                     && isset($this->wiki->tokens[(int)$nbm[1]])
@@ -960,8 +960,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // exiting the blockquote, do not consume `\n\n` and pull the post-blockquote
                 // paragraph inside the blockquote (matching live Wikidot, where Blockquote
                 // closes before `\n\n` and Table swallows only the closing `</blockquote>`).
+                // REFCORR298 (#862): also stop before any single-newline exit from
+                // the blockquote (e.g. plain text, `* item`, `: term : def`).
                 if (!$nextIsBlock && $inBqLine
-                    && preg_match('/^\n\n/', $afterScored) === 1
+                    && preg_match('/^\n(?!>)/', $afterScored) === 1
                     && preg_match('/(?:^|\n)>+ \|\|[^\n]*(?:\n>+ ?)*\n>+ \z/', $out) === 1) {
                     $nextIsBlock = true;
                 }
@@ -990,7 +992,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     }
                 } elseif ($nextIsBlock
                     && ($inBqLine || $endsInBqLine)
-                    && preg_match('/^\n' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    && (preg_match('/^\n' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1
+                        || ($inBqLine
+                            && preg_match('/(?:^|\n)>+ \|\|[^\n]*(?:\n>+ ?)*\n>+ \z/', $out) === 1
+                            && preg_match('/^\n' . preg_quote($bqm[1], '/') . '\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1))) {
                     // REFCORR288 (#820): match continuation blockquote prefix against the
                     // closer's depth ($bodyBqm[1]) when $body crosses blockquote depths.
                     if (preg_match('/^\n' . preg_quote($endsInBqLine ? $bodyBqm[1] : $bqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
