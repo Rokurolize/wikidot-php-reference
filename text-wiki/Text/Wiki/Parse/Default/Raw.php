@@ -29,7 +29,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     function parse()
     {
         $this->wiki->vars['rawCancelOwners'] = array();
-        $startTokCount = count($this->wiki->tokens);
+        $startTokId = $this->wiki->nextTokenId;
         $src = $this->wiki->source;
         if (strpos($src, '@') === false) {
             return;
@@ -125,17 +125,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                         while ($k < $n && $src[$k] === '@') {
                             $k++;
                         }
-                        $end = $afterClose + 2;
-                        if ($this->discardedRawNeedsEmptyToken($src, $i, $end, $n)) {
-                            $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
-                        }
-                        if ($k - $afterClose > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
-                            $out .= str_repeat('@', $k - 1 - $end);
-                            $i = $k - 1;
-                            $atRawBoundary = true;
-                        } else {
-                            $i = $end;
-                        }
+                        $i = $this->emitDiscardedRaw($src, $n, $i, $afterClose, $k, $out, $atRawBoundary);
                         continue;
                     }
                 }
@@ -179,16 +169,9 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // shows the later run need only be two bytes; the old
                 // `$q - $p >= 4` and the mirror's `4 <= n` were both too
                 // strict and are lowered to two symmetrically.
-                $laterQuad = false;
-                if ($close !== false && $closeRun <= 3) {
-                    $scan = $close + $closeRun;
-                    while (($p = $this->findDoubleAtClose($src, $n, $scan)) !== false && $p < $lineEnd) {
-                        $q = $p;
-                        while ($q < $n && $src[$q] === '@') $q++;
-                        if ($q - $p >= 2) { $laterQuad = true; break; }
-                        $scan = $q;
-                    }
-                }
+                $laterQuad = ($close !== false && $closeRun <= 3
+                    && ($p = $this->findDoubleAtClose($src, $n, $close + $closeRun)) !== false
+                    && $p < $lineEnd);
                 if ($close === false || ($run >= 4 && ($close >= $lineEnd || $closeRun >= 4 || $laterQuad))) {
                     // REFCORR5 Batch 6 (C-RAW-COMPOSITE-1): a run of four or
                     // more @ is one empty Raw token (elided at render)
@@ -303,28 +286,14 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // `@` bytes (`$close + 2`), not the whole `$closeRun`. Surplus
                 // `@` bytes stay literal (failing `(?<!@)`), except a final `@`
                 // that opens a complete same-line `@<...>@` (angle raw runs first).
-                $end = $close + 2;
-                if ($this->discardedRawNeedsEmptyToken($src, $i, $end, $n)) {
-                    $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
-                }
-                if ($closeRun > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
-                    $out .= str_repeat('@', $k - 1 - $end);
-                    $i = $k - 1;
-                    $atRawBoundary = true;
-                } else {
-                    $i = $end;
-                }
+                $i = $this->emitDiscardedRaw($src, $n, $i, $close, $k, $out, $atRawBoundary);
                 continue;
             }
             $lead = $run - 2;
             $trail = $closeRun - 2;
             if ($body === '') {
                 $total = $run + $closeRun;
-                if ($total <= 4) {
-                    // @@@@ -> nothing
-                } elseif ($total === 5) {
-                    $out .= '@';
-                } else {
+                if ($total > 4) {
                     $out .= str_repeat('@', $total - 4);
                 }
                 $i = $k;
@@ -353,49 +322,22 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // bare case; it is factored out so the general rule is
                 // explicit and shared with the mirror.
                 $out .= str_repeat('@', $this->surplusCloser($closeRun));
-            } elseif ($trail >= 2) {
-                // The closer run is an empty raw plus an opener for whatever
-                // follows; the body is still a raw span, and the extra @ are
-                // left as literal text (live probe raw-adjacent).
-                // REFCORR10: a three-run opener's extra @ belongs to the span
-                // body in every branch, not just the plain-claim branch. With
-                // a later 4+ run, lead=1 here (the short run re-scanned as the
-                // opener) and the leading @ is body, giving @ B + two literal
-                // @ after the later closer, exactly as live (C-R5C-S1-2).
-                $text = ($lead === 1 ? '@' : '') . $body;
-                $out .= $this->wiki->addToken($this->rule, array('text' => $text), false, substr($src, $i, $k - $i));
-                // REFCORR81: the last byte of a multi-@ surplus close is a
-                // token boundary too. If it opens a complete angle raw, only
-                // the earlier surplus bytes are literal; the final byte is
-                // scanned as the angle opener (@@x@@@@<<>>@@).
-                if ($this->completeAngleRawAt($src, $n, $k - 1)) {
-                    $out .= str_repeat('@', $trail - 1);
-                    $i = $k - 1;
-                    $atRawBoundary = true;
-                    continue;
-                }
-                $out .= str_repeat('@', $trail);
             } else {
+                // REFCORR10/37/81: a three-run opener's extra @ belongs to the
+                // span body, and any surplus closer @ bytes ($trail >= 1) stay
+                // literal except a final @ that opens a complete same-line @<...>@.
                 $text = ($lead === 1 ? '@' : '') . $body;
                 $out .= $this->wiki->addToken($this->rule, array('text' => $text), false, substr($src, $i, $k - $i));
-                if ($trail === 1) {
-                    // REFCORR37: in a two-at opener / three-at closer run,
-                    // live reuses the closer's surplus @ as the opener of a
-                    // glued angle raw when that angle raw is complete on the
-                    // line (@@x@@@<&nbsp;>@). Otherwise it remains literal.
-                    $reserveAngle = ($closeRun === 3 && $k < $n && $src[$k] === '<');
-                    if ($reserveAngle) {
-                        $angleClose = strpos($src, '>@', $k + 1);
-                        $angleNl = strpos($src, "\n", $k + 1);
-                        $reserveAngle = $angleClose !== false
-                            && ($angleNl === false || $angleClose < $angleNl);
-                    }
-                    if ($reserveAngle) {
+                if ($trail >= 1) {
+                    if ($this->completeAngleRawAt($src, $n, $k - 1)) {
+                        if ($trail > 1) {
+                            $out .= str_repeat('@', $trail - 1);
+                        }
                         $i = $k - 1;
                         $atRawBoundary = true;
                         continue;
                     }
-                    $out .= '@';
+                    $out .= str_repeat('@', $trail);
                 }
             }
             $i = $k;
@@ -403,17 +345,19 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
         // REFCORR95 (#2499): live allocates @<...>@ raw tokens before @@...@@
         // raw tokens; renumber when both kinds occur while keeping single-pass
         // left-to-right precedence intact.
-        $endTokCount = count($this->wiki->tokens);
+        $endTokId = $this->wiki->nextTokenId;
         $angleIds = array();
         $plainIds = array();
-        for ($tid = $startTokCount; $tid < $endTokCount; $tid++) {
+        if (strpos($out, "\xEF\xBF\xBD") !== false) {
+            for ($tid = $startTokId; $tid < $endTokId; $tid++) {
             if (!isset($this->wiki->tokens[$tid]) || $this->wiki->tokens[$tid][0] !== $this->rule) {
                 continue;
             }
             if (!empty($this->wiki->tokens[$tid][1]['angle'])) {
                 $angleIds[] = $tid;
-            } else {
-                $plainIds[] = $tid;
+                } else {
+                    $plainIds[] = $tid;
+                }
             }
         }
         if (!empty($angleIds) && !empty($plainIds)) {
@@ -475,6 +419,19 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     // Whether a discarded @@...@@ span at [$i,$end) needs an empty Raw token
     // to preserve line/paragraph breaks or a native || table cell (REFCORR97/98,
     // REFCORR152, REFCORR160/164): shared by both discarded-span branches.
+    private function emitDiscardedRaw($src, $n, $i, $close, $k, &$out, &$atRawBoundary) {
+        $end = $close + 2;
+        if ($this->discardedRawNeedsEmptyToken($src, $i, $end, $n)) {
+            $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
+        }
+        if ($k - $close > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
+            $out .= str_repeat('@', $k - 1 - $end);
+            $atRawBoundary = true;
+            return $k - 1;
+        }
+        return $end;
+    }
+
     private function discardedRawNeedsEmptyToken($src, $i, $end, $n) {
         $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
         $beforeLine = ($end + 1 < $n && $src[$end] === "\n" && $src[$end + 1] !== "\n");

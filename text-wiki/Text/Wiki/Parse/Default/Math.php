@@ -218,7 +218,7 @@ class Text_Wiki_Parse_Math extends Text_Wiki_Parse {
                 if ($cand === false) {
                     break;
                 }
-                if (preg_match('/\G\s*\[\[\/math\]\]/', $src, $gm, 0, $cand[0])) {
+                if (preg_match('/\G\s*\[\[\/math\]\]/i', $src, $gm, 0, $cand[0])) {
                     continue;
                 }
                 $rest = $this->_mathBody($src, $cand[0], $skip, $memo);
