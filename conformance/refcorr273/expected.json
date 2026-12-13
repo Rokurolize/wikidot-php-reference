@@ -1,0 +1,16 @@
+{
+  "rc273-01": "<p>[[span_ ]]b[[/span]]</p>",
+  "rc273-02": "<span>b</span>",
+  "rc273-03": "<span>b</span>",
+  "rc273-04": "<p>[[span ]]b[[/span]]</p>",
+  "rc273-05": "<p><span>b</span></p>",
+  "rc273-06": "<span style=\"color:red\">b</span>",
+  "rc273-07": "<span style=\"color:red\">b</span>",
+  "rc273-08": "<p>[[span_<br />\n]]b[[/span]]</p>",
+  "rc273-09": "<span>b</span>",
+  "rc273-10": "<span>b</span>",
+  "rc273-11": "<p>[[span_ ]]a<span>b</span>c[[/span]]</p>",
+  "rc273-12": "<p><span class=\"outer\">[[span_ ]]inner</span>tail[[/span]]</p>",
+  "rc273-13": "<p><span class=\"outer\">[[span_ ]]inner</span>tail[[/span]]</p>",
+  "rc273-14": "<p>lead<br />\n[[span_ ]]a[[/span]]<br />\ntail</p>\n<p>lead2<span>b</span>tail2</p>"
+}

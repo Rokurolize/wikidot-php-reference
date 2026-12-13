@@ -217,7 +217,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         // well as nested scored `[[span_]]...[[/span]]` so a scored opener
         // wrapping a plain `[[span]]` pairs with its matching outer closer
         // rather than emitting crossed tokens.
-        $tagPattern = '/\[\[span_((?:\s[^\]]*)?)\]\]|\[\[span(?:\s.[^\]]*)?\]\]|\[\[\/span\]\]/is';
+        // REFCORR273 (#761): require at least one char after whitespace in scored
+        // [[span_...]] (matching unscored [[span(\s.[^\]]*)?]]), so single-space
+        // [[span_ ]] stays literal on live while [[span_  ]] / [[span_\t]] match.
+        $tagPattern = '/\[\[span_((?:\s.[^\]]*)?)\]\]|\[\[span(?:\s.[^\]]*)?\]\]|\[\[\/span\]\]/is';
         do {
             $oldSource = $this->wiki->source;
             if (stripos($oldSource, '[[span_') === false) {
