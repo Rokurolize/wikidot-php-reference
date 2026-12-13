@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "round": "REFCORR266",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) with PageEditModule textarea saved_source_matches=true",
+    "issue": "Rokurolize/wikidot-php-reference#728",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "rc266-01": {
+      "slug": "w121-fix728-01",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] Mid [[a href=\"https://example.com/3\"]]In2[[/a]] End[[/a]]",
+      "source_sha256": "94f5304f8c24970ba8e3ed3e40d3ca0aec3fe75cbb51aaf161de4c81040df839",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+      "live_html_sha256": "d346c8d4314747df0e7c145481f30c3d5194b12f21b161e09d511ed8b04d5596"
+    },
+    "rc266-02": {
+      "slug": "w121-fix728-02",
+      "source": "[[a href=\"https://example.com/1\"]]A [[a href=\"https://example.com/2\"]]B[[/a]] C [[a href=\"https://example.com/3\"]]D[[/a]] E [[a href=\"https://example.com/4\"]]F[[/a]] G[[/a]]",
+      "source_sha256": "334418e25d696f8ed21612ed44cd81ba00a88038d1de5d8e520583a93dd6b60b",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">A</a> <a href=\"https://example.com/2\">B</a> C <a href=\"https://example.com/3\">D</a> E <a href=\"https://example.com/4\">F</a> G</p>",
+      "live_html_sha256": "710ca9fe7adda3962a1a15cd32a8b45a629331f176fabe4720a6e47ddae04562"
+    },
+    "rc266-03": {
+      "slug": "w121-fix728-03",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] Mid [[a href=\"https://example.com/3\"]]In2[[/a]] End[[/a]]",
+      "source_sha256": "511787cc882cc3ddb3cfb58a43b446939c7b618f58a263c444fb848f11586826",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+      "live_html_sha256": "d346c8d4314747df0e7c145481f30c3d5194b12f21b161e09d511ed8b04d5596"
+    },
+    "rc266-04": {
+      "slug": "w121-fix728-04",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a_ href=\"https://example.com/2\"]]In1[[/a]] Mid [[a_ href=\"https://example.com/3\"]]In2[[/a]] End[[/a]]",
+      "source_sha256": "38af30cec07f4a4e3713227538f4c6d6a9a97d2e6c91cd760af97eadb413a551",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End",
+      "live_html_sha256": "0609c33ccb667e195c236b012f95b6ad29d5004d427838adfff4dce6cdcb19a1"
+    },
+    "rc266-05": {
+      "slug": "w121-fix728-05",
+      "source": "[[a_ href=\"https://example.com/1\"]]Out [[a_ href=\"https://example.com/2\"]]In1[[/a]] Mid [[a_ href=\"https://example.com/3\"]]In2[[/a]] End[[/a]]",
+      "source_sha256": "ba4a2dd48206fb685dc8a907cf470dcc61aa39f05745630f7cc94a0982c7ed72",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End",
+      "live_html_sha256": "0609c33ccb667e195c236b012f95b6ad29d5004d427838adfff4dce6cdcb19a1"
+    },
+    "rc266-06": {
+      "slug": "w121-fix728-06",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In[[/a]] Mid [[a_ href=\"https://example.com/3\"]]In2[[/a]]\n+* HeadInA\n\nPara2InA\n[[/a]]",
+      "source_sha256": "ed0225ccd1022de65a1bc7b375c87b1d6eba3e7cd92a72ff15924005978d0714",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In</a> Mid <a href=\"https://example.com/3\">In2</a>\n<h1><span>HeadInA</span></h1>\n<p>Para2InA<br /></p>",
+      "live_html_sha256": "8e38634c4355462d51d741f70401967871e14439b612edd86ad736588a5c1872"
+    },
+    "rc266-07": {
+      "slug": "w121-fix728-07",
+      "source": "Lead [[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] Mid [[a href=\"https://example.com/3\"]]In2[[/a]] End[[/a]] Trail",
+      "source_sha256": "21191a437e3c91814e95674531357862405baa40729cebdcdb62724afa15b136",
+      "saved_source_matches": true,
+      "live_html": "<p>Lead <a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End Trail</p>",
+      "live_html_sha256": "85eb1aaa1123f8f20d9bbbb100bb4714db6137809d498e9804d626193d9884de"
+    },
+    "rc266-08": {
+      "slug": "w121-fix728-08",
+      "source": "[[a href=\"https://example.com/1\"]][[a href=\"https://example.com/2\"]]In1[[/a]][[a href=\"https://example.com/3\"]]In2[[/a]][[/a]]",
+      "source_sha256": "70628c6fc2995220464028abc1e671cac2489baa7266ccc7db372cbe8c0ecff5",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\"></a><a href=\"https://example.com/2\">In1</a><a href=\"https://example.com/3\">In2</a></p>",
+      "live_html_sha256": "e217562173c39c8561c3b163c2042104cf487223baa57523c2f78bca754de823"
+    },
+    "rc266-09": {
+      "slug": "w121-fix728-09",
+      "source": "[[a href=\"https://example.com/1\"]]L1 [[a href=\"https://example.com/2\"]]L2 [[a href=\"https://example.com/3\"]]A[[/a]] x [[a href=\"https://example.com/4\"]]B[[/a]] L2e[[/a]] L1e[[/a]]",
+      "source_sha256": "5ed9013a74fb89d629569da7bb5d536e9ca348b1b3561f22fe317c5c05f96dee",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">L1</a> <a href=\"https://example.com/2\">L2</a> <a href=\"https://example.com/3\">A</a> x <a href=\"https://example.com/4\">B</a> L2e L1e</p>",
+      "live_html_sha256": "1453e0c6b3a8989ab715a8c9c3fd994ac8f6aaa44ffd72c89d698afd57a4eda1"
+    },
+    "rc266-10": {
+      "slug": "w121-fix728-10",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] Mid [[a href=\"https://example.com/3\"]]In2 [[a href=\"https://example.com/4\"]]Deep[[/a]][[/a]] End[[/a]]",
+      "source_sha256": "f4e1108f908ca61edbc7d7500b9056774e9edc1792002ad1ea665d6850d9af7a",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> <a href=\"https://example.com/4\">Deep</a> End</p>",
+      "live_html_sha256": "645e3f088a5d5acfda8684ea6ee2bde8ad2a0d55b41dfe48d3b16b3107ad3824"
+    },
+    "rc266-11": {
+      "slug": "w121-fix728-11",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] Mid [[a href=\"https://example.com/3\"]]In2[[/a]] End",
+      "source_sha256": "35dbc1da7dfd80645502c00f5cab3a51c19159c3f0d6c84cadfed6ee481d9a47",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]In1 Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+      "live_html_sha256": "1b379e1864c87f6fa67e0920d2494f009971aa7bf0319f3c5ef2f689b7dd3bc9"
+    },
+    "rc266-12": {
+      "slug": "w121-fix728-12",
+      "source": "[[a href=\"https://example.com/1\"]]Out [[a href=\"https://example.com/2\"]]In1[[/a]] Mid [[a href=\"https://example.com/3\"]]Unclosed End[[/a]]",
+      "source_sha256": "ec0e67d475d8a56557f36a025e3fc89b1f93f833d6981f97a9cb43726d016de0",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]In1 Mid <a href=\"https://example.com/3\">Unclosed End</a></p>",
+      "live_html_sha256": "4a5f1eb370458c19ebaaedef81eea9668ecfa2c66863f735297c2ca5c837b4ba"
+    },
+    "rc266-13": {
+      "slug": "w121-fix728-13",
+      "source": "[[a href=\"https://example.com/1\"]]\n[[a href=\"https://example.com/2\"]]In1[[/a]]\n[[div]]\nBox\n[[/div]]\n[[a href=\"https://example.com/3\"]]In2[[/a]]\n[[/a]]",
+      "source_sha256": "088f34078f1600ac54e5999fd5007f925cb1dc9820d78abe5cf4af661b7f783f",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\"><br /></a> <a href=\"https://example.com/2\">In1</a></p>\n<div>\n<p>Box</p>\n</div>\n<br />\n<a href=\"https://example.com/3\">In2</a><br />",
+      "live_html_sha256": "8876147a253dba60ef4749a8d137c044cfe2bed35e3676696d4a5d969de864f5"
+    },
+    "rc266-14": {
+      "slug": "w121-fix728-14",
+      "source": "[[a_ href=\"https://example.com/1\"]]\n[[a_ href=\"https://example.com/2\"]]In1[[/a]]\n[[a_ href=\"https://example.com/3\"]]In2[[/a]]\n[[/a]]",
+      "source_sha256": "7679654ccda0d501ae0f765a9fc10c1058d3131a42c846a7d3eb42d774abdb0a",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"https://example.com/1\"></a><a href=\"https://example.com/2\">In1</a><a href=\"https://example.com/3\">In2</a>",
+      "live_html_sha256": "fa6266af6a9c0c985c52862700b7b144b18e299dcf877d6afebfc85c7ff89857"
+    },
+    "rc266-15": {
+      "slug": "w121-fix728-15",
+      "source": "[[a href=\"https://example.com/1\"]]A [[a href=\"https://example.com/2\"]]B[[/a]] [[a href=\"https://example.com/3\"]]C[[/a]][[/a]]\n\n[[a href=\"https://example.com/4\"]]D [[a href=\"https://example.com/5\"]]E[[/a]] [[a href=\"https://example.com/6\"]]F[[/a]][[/a]]",
+      "source_sha256": "e2af67bd8c80540d2df8f565aaa4877b5415f31271c2679b80261950c00d454b",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">A</a> <a href=\"https://example.com/2\">B</a> <a href=\"https://example.com/3\">C</a></p>\n<p><a href=\"https://example.com/4\">D</a> <a href=\"https://example.com/5\">E</a> <a href=\"https://example.com/6\">F</a></p>",
+      "live_html_sha256": "da1d8b4dc135ec158f93dbae869c3fba07bb2f7011553e8e8bb1da27bde4e46c"
+    },
+    "rc266-16": {
+      "slug": "w121-fix728-16",
+      "source": "[[a href=\"https://example.com/1\"]]First[[/a]] Mid [[a href=\"https://example.com/2\"]]Second[[/a]] End[[/a]]",
+      "source_sha256": "6d05039fa7c455d7a9222ad76242ed56d9206ebd6b844ef746cb2db4f0fc761f",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com/1\">First</a> Mid <a href=\"https://example.com/2\">Second</a> End[[/a]]</p>",
+      "live_html_sha256": "2088811bdc30430084a417b715fb3e01cc8d038feb1504e842d7c860de726613"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "rc266-01": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+  "rc266-02": "<p><a href=\"https://example.com/1\">A</a> <a href=\"https://example.com/2\">B</a> C <a href=\"https://example.com/3\">D</a> E <a href=\"https://example.com/4\">F</a> G</p>",
+  "rc266-03": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+  "rc266-04": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End",
+  "rc266-05": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End",
+  "rc266-06": "<a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In</a> Mid <a href=\"https://example.com/3\">In2</a>\n<h1><span>HeadInA</span></h1>\n<p>Para2InA<br /></p>",
+  "rc266-07": "<p>Lead <a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> End Trail</p>",
+  "rc266-08": "<p><a href=\"https://example.com/1\"></a><a href=\"https://example.com/2\">In1</a><a href=\"https://example.com/3\">In2</a></p>",
+  "rc266-09": "<p><a href=\"https://example.com/1\">L1</a> <a href=\"https://example.com/2\">L2</a> <a href=\"https://example.com/3\">A</a> x <a href=\"https://example.com/4\">B</a> L2e L1e</p>",
+  "rc266-10": "<p><a href=\"https://example.com/1\">Out</a> <a href=\"https://example.com/2\">In1</a> Mid <a href=\"https://example.com/3\">In2</a> <a href=\"https://example.com/4\">Deep</a> End</p>",
+  "rc266-11": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]In1 Mid <a href=\"https://example.com/3\">In2</a> End</p>",
+  "rc266-12": "<p><a href=\"https://example.com/1\">Out [[a href=&quot;</a><a href=\"https://example.com/2\">https://example.com/2</a>&quot;]]In1 Mid <a href=\"https://example.com/3\">Unclosed End</a></p>",
+  "rc266-13": "<p><a href=\"https://example.com/1\"><br /></a> <a href=\"https://example.com/2\">In1</a></p>\n<div>\n<p>Box</p>\n</div>\n<br />\n<a href=\"https://example.com/3\">In2</a><br />",
+  "rc266-14": "<a href=\"https://example.com/1\"></a><a href=\"https://example.com/2\">In1</a><a href=\"https://example.com/3\">In2</a>",
+  "rc266-15": "<p><a href=\"https://example.com/1\">A</a> <a href=\"https://example.com/2\">B</a> <a href=\"https://example.com/3\">C</a></p>\n<p><a href=\"https://example.com/4\">D</a> <a href=\"https://example.com/5\">E</a> <a href=\"https://example.com/6\">F</a></p>",
+  "rc266-16": "<p><a href=\"https://example.com/1\">First</a> Mid <a href=\"https://example.com/2\">Second</a> End[[/a]]</p>"
+}
