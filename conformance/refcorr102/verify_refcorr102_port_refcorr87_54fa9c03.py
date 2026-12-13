@@ -56,15 +56,18 @@ CASES = [
         '[[image a.jpg link="\nx"]]',
         '<p>[[image a.jpg link=&quot;<br />\nx&quot;]]</p>',
     ),
+    # REFCORR339 (oc-probe2b-20261214-12): live Wikidot accepts leading
+    # discarded C0 whitespace (\x0B VT / \x0C FF) in non-external link=
+    # values and strips it via stripDiscardedC0 / PHP trim() semantics.
     (
         '2190-image-vt',
         '[[image a.jpg link="\x0bx"]]',
-        '<p>[[image a.jpg link=&quot;x&quot;]]</p>',
+        '<a href="/x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
     ),
     (
         '2190-image-ff',
         '[[image a.jpg link="\fx"]]',
-        '<p>[[image a.jpg link=&quot;x&quot;]]</p>',
+        '<a href="/x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
     ),
     (
         '2190-image-space',
@@ -154,7 +157,7 @@ def main():
     space_toks = image_tokens('2190-image-space')
     if not space_toks or space_toks[0].get('attr', {}).get('link') != ' x':
         failures.append(f'2190-space-token={space_toks}')
-    for cid in ('2190-image-cr', '2190-image-lf', '2190-image-vt', '2190-image-ff'):
+    for cid in ('2190-image-cr', '2190-image-lf'):
         if image_tokens(cid):
             failures.append(f'{cid}:unexpected-image-token')
 

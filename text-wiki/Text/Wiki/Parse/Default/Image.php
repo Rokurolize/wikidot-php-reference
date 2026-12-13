@@ -243,13 +243,15 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // link values containing "://" with leading whitespace (space,
             // tab, CR/LF) are still rejected by the anchored $this->url check
             // immediately below.
-            // Port of 54fa9c031c94 (#2190): the frozen #2190 page measures only
-            // the U+0020 byte. Tab/VT/FF/CR/LF-leading values were not
-            // re-measured, and the snapshot-109 tree rejected them, so keep
-            // that pre-existing boundary instead of widening acceptance for
-            // unmeasured bytes.
+            // REFCORR339 (oc-probe2b-20261214-12): live Wikidot accepts leading
+            // discarded C0 whitespace such as VT (\x0B) in non-external link=
+            // values (stripping it via stripDiscardedC0 / PHP trim() semantics so
+            // link="\x0bx" renders href="/x"), and Prefilter already expands \t
+            // to spaces before Image runs. Keep only the leading CR/LF line-break
+            // rejection here; external URLs with any leading whitespace are still
+            // rejected by the anchored $this->url check immediately below.
             if (isset($options['attr']['link']) && $options['attr']['link'] !== ''
-                && strpos("\t\v\f\r\n", $options['attr']['link'][0]) !== false) {
+                && strpos("\r\n", $options['attr']['link'][0]) !== false) {
                 return $matches[0];
             }
 

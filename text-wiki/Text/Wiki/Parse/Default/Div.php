@@ -333,8 +333,12 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // (`>= $openDepth + 1`); otherwise reject it so the enclosing
                 // `[[div]]` pairs with the swallowed `[[/div]]`.
                 $matchedOp = (preg_match('/\G\[\[div(_?)(\s.*?)?\]\] *\n/msi', $src, $om, 0, $opPos) === 1);
-                // REFCORR213 (#507): also detect [[/div]] swallowed mid-tail before a later `]]`.
-                $swallowsClose = ($matchedOp && isset($om[2]) && preg_match('/\]\].*\[\[\/div(?:\]\]|$)/is', $om[2]) === 1);
+                // REFCORR213 (#507) + REFCORR339 (oc-probe2b-20261214-08): detect any
+                // `[[/div]]` (or trailing `[[/div` whose `]]` terminated the opener)
+                // swallowed inside the DOTALL attribute tail — whether preceded by an
+                // earlier `]]` or directly inside an unclosed `[[div ...` prefix — so
+                // nested opener acceptance follows PCRE `(?R)` backtracking semantics.
+                $swallowsClose = ($matchedOp && isset($om[2]) && preg_match('/\[\[\/div(?:\]\]|$)/i', $om[2]) === 1);
                 $acceptOp = $matchedOp;
                 if ($swallowsClose) {
                     if ($openDepth > 0 && preg_match('/\[\[\/div$/i', $om[2]) === 1) {

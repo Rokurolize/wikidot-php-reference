@@ -1,0 +1,30 @@
+{
+  "provenance": {
+    "round": "REFCORR339",
+    "date": "2026-12-14",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "capture_method": "read-only authenticated AMC list/ListPagesModule separate=yes %%content%% + viewsource/ViewSourceModule (Account A, zero new page saves)",
+    "saved_source_matches": true,
+    "notes": "Live verification of oc-probe2b-20261214-08 (Div.php nested opener [[/div]] swallow detection without requiring a preceding ]]) and oc-probe2b-20261214-12 (Image.php leading discarded C0 whitespace acceptance on non-external link=)."
+  },
+  "cases": {
+    "refcorr339-01": {
+      "slug": "oc-probe2b-20261214-08",
+      "url": "https://sandbox-for-codex.wikidot.com/oc-probe2b-20261214-08",
+      "page_id": 1470306611,
+      "source": "[[div]]\na [[div b[[/div]] c]]\n[[/div]]",
+      "source_sha256": "9c2c7e1ed22d508195d57a44151abf49c6e6267edea494a3839ed2eba15cadf6",
+      "live_html": "<div>a",
+      "saved_source_matches": true
+    },
+    "refcorr339-02": {
+      "slug": "oc-probe2b-20261214-12",
+      "url": "https://sandbox-for-codex.wikidot.com/oc-probe2b-20261214-12",
+      "page_id": 1470306618,
+      "source": "[[image pic.png link=\"\u000bx\"]]",
+      "source_sha256": "4f1898b1138969008f97a15019291d1c07f0214f3b41c1a7f4dec559c54c4c8e",
+      "live_html": "<a href=\"/x\"><img src=\"/local--files/oc-probe2b-20261214-12/pic.png\" alt=\"pic.png\" class=\"image\" /></a>",
+      "saved_source_matches": true
+    }
+  }
+}
