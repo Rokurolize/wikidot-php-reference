@@ -159,11 +159,6 @@ class Text_Wiki_Parse_Emphasis extends Text_Wiki_Parse {
         if ($body === '') {
             return '';
         }
-        // A body that opens or closes in whitespace is not an emphasis pair
-        // on live; keep the original markers literal rather than tokenizing.
-        if (preg_match('/^\s|\s$/', $body)) {
-            return $matches[0];
-        }
         $body = Text_Wiki_Internal_WikidotInlineEdgeHelper::preserveTrailingEmptyAtomSpace($this->wiki, $body);
         $start = $this->wiki->addToken(
             $this->rule, array('type' => 'start')

@@ -80,9 +80,6 @@ class Text_Wiki_Parse_Subscript extends Text_Wiki_Parse {
 
     function parse() {
         if (strpos($this->wiki->source, ',,') === false) {
-            if (strpos($this->wiki->source, "\x0B") !== false) {
-                $this->wiki->source = str_replace("\x0B", '', $this->wiki->source);
-            }
             return;
         }
         $edgeCells = array();

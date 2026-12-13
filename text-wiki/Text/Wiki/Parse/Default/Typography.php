@@ -69,25 +69,6 @@ class Text_Wiki_Parse_Typography extends Text_Wiki_Parse {
      * 
      */
     
-    /**
-     * 
-     * Generates a token entry for the matched text.  Token options are:
-     * 
-     * 'text' => The full matched text, not including the <code></code> tags.
-     * 
-     * @access public
-     *
-     * @param array &$matches The array of matches from parse().
-     *
-     * @return A delimited token number to be used as a placeholder in
-     * the source text.
-     *
-     */
-    
-    function process($matches) {
-
-    }
-
     public function parse() {
         $source = $this->wiki->source;
         
@@ -146,10 +127,10 @@ class Text_Wiki_Parse_Typography extends Text_Wiki_Parse {
         if (strpos($source, '--') !== false) {
             $source = str_replace('--', $tokEnDash, $source);
         }
+        // Allocated unconditionally to keep token IDs byte-identical; the
+        // '--' replacement above has already consumed every '---', so no
+        // separate em-dash replacement can ever fire.
         $tokEmDash = $this->wiki->addToken($this->rule, array('char' => '---'));
-        if (strpos($source, '---') !== false) {
-            $source = str_replace('---', $tokEmDash, $source);
-        }
         
         $this->wiki->source = $source;
     }

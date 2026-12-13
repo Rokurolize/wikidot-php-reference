@@ -133,7 +133,6 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
         }
         $src = $this->wiki->source;
         $n = strlen($src);
-        $delim = $this->wiki->delim;
         $out = '';
         $offset = 0;
         while ($offset < $n && preg_match($this->regex, $src, $m, PREG_OFFSET_CAPTURE, $offset)) {
