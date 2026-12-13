@@ -57,6 +57,46 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
     public $regex = '/\n((: ).*\n)(?!(: |\n))/Us';
 
     /**
+    *
+    * Collapses newlines between a `: ` deflist line ending in a scored
+    * [[a_]] closer and an immediately following Div/Collapsible/Note start
+    * token before matching deflists (REFCORR306 / #892).
+    *
+    */
+    function parse()
+    {
+        $delim = $this->wiki->delim;
+        if (strpos($this->wiki->source, $delim) !== false) {
+            $delimQ = preg_quote($delim, '/');
+            $self = $this;
+            $this->wiki->source = preg_replace_callback(
+                '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')/m',
+                function ($m) use ($self) {
+                    $aId = (int)$m[2];
+                    $bId = (int)$m[4];
+                    $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
+                    $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
+                    if ($aTok === null || $bTok === null
+                        || $aTok[0] !== 'Anchor'
+                        || !isset($aTok[1]['type']) || $aTok[1]['type'] !== 'end'
+                        || empty($aTok[1]['scored'])
+                        || !empty($aTok[1]['scored_bq_wrap'])) {
+                        return $m[0];
+                    }
+                    if (in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
+                        && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start') {
+                        return $m[1] . $m[3];
+                    }
+                    return $m[0];
+                },
+                $this->wiki->source
+            );
+        }
+
+        parent::parse();
+    }
+
+    /**
     * 
     * Generates a replacement for the matched text.  Token options are:
     * 

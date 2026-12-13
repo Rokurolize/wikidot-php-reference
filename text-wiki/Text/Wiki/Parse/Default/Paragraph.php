@@ -968,7 +968,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     // inline content tokenized before Paragraph; when a scored
                     // [[span_]] (or inline run) holds only these tokens before a
                     // block, it stays bare on live Wikidot rather than wrapping in <p>.
-                    if (!$seenBlock && ($ruleLower === 'date' || $ruleLower === 'button'
+                    // REFCORR306 (#891): also recognize Iframe ([[iframe ...]]) as a visible
+                    // pre-Paragraph inline lead token (e.g. via \ continuation or [[span_]]).
+                    if (!$seenBlock && ($ruleLower === 'date' || $ruleLower === 'button' || $ruleLower === 'iframe'
                         || ($ruleLower === 'raw' && !Text_Wiki_Internal_TokenTraits::isWhitespaceRawToken($tok)))) {
                         $seenLead = true;
                     }
