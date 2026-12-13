@@ -771,7 +771,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 $out .= $outerEndTok;
                             }
                         } elseif ($scored && $emitConsumed !== '' && !empty($segScoredFlags[$splitCount])
-                            && preg_match('/(?:^|\n)[ \t]*: [^\n]*$/', $out) === 1
+                            && preg_match('/(?:^|\n)(?:[ \t]*: | *[*#] )[^\n]*$/', $out) === 1
                             && preg_match('/^\n{1,2}(?:[ \t]*\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|collapsible\b|note\b)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z))/i', substr($source, $fullEnd + $consumedLen)) === 1) {
                             // REFCORR307 (#898): mark the outer scored [[/a]] boundary after
                             // trailing text on a `: ` deflist line so Deflist::parse() collapses

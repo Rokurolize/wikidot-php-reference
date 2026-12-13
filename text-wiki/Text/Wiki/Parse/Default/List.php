@@ -255,6 +255,32 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                     },
                     $src
                 );
+                // REFCORR310 (#906): collapse newlines between a native `* ` / `# ` list
+                // line ending in a scored [[a_]] closer (or nested scored tail closer) and
+                // an immediately following Collapsible/Div/Note start or Clearfloat/Horiz token.
+                $this->wiki->source = preg_replace_callback(
+                    '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . ')/m',
+                    function ($m) use ($self) {
+                        $aId = (int)$m[2];
+                        $bId = (int)$m[4];
+                        $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
+                        $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
+                        if ($aTok === null || $bTok === null
+                            || $aTok[0] !== 'Anchor'
+                            || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
+                            || empty($aTok[1]['scored'])
+                            || !empty($aTok[1]['scored_bq_wrap'])) {
+                            return $m[0];
+                        }
+                        if ((in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
+                                && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start')
+                            || in_array($bTok[0], array('Clearfloat', 'Horiz'), true)) {
+                            return $m[1] . $m[3];
+                        }
+                        return $m[0];
+                    },
+                    $this->wiki->source
+                );
             }
             parent::parse();
         }
