@@ -1,0 +1,144 @@
+{
+  "provenance": {
+    "round": "REFCORR303",
+    "issues": [
+      "#882",
+      "#883",
+      "#884"
+    ],
+    "date": "2026-12-13",
+    "account": "Account B",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + PageEditModule textarea verification",
+    "saved_source_matches": true,
+    "case_count": 14
+  },
+  "cases": {
+    "rc303-01": {
+      "slug": "rc303-01",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-01",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> [[a href=\"https://example.com\"]]lnk[[/a]] x[[/a]]\n> [[/a]]\n> end",
+      "source_sha256": "fcdf7e4d17bd84f0f8036868a64391a9d6c530c0f9950ef2bcf1dd28ae939fa1",
+      "live_html": "<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a> x<br />\n[[/a]]<br />\nend</blockquote>",
+      "live_html_sha256": "16ff6ab390271c9ae3c6c981d1092ea0acc34756ecd718a4f7077564fc7ff107",
+      "saved_source_matches": true
+    },
+    "rc303-02": {
+      "slug": "rc303-02",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-02",
+      "source": ">> [[a_ href=\"https://example.com\"]]\n>> [[a href=\"https://example.com\"]]lnk[[/a]] [[*a_ href=\"https://example.com\"]]star[[/a]]\n>> [[/a]]\n>> end",
+      "source_sha256": "b45038798b7ed20c1eb6d3e736807b82eaaa012566f52d8623d9a09039f337ac",
+      "live_html": "<blockquote>\n<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a> [[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]star<br />\n[[/a]]<br />\nend</blockquote>\n</blockquote>",
+      "live_html_sha256": "9db58bae0410dfb79dc2d28d54f12802b581da4587e55e974add73875a634066",
+      "saved_source_matches": true
+    },
+    "rc303-03": {
+      "slug": "rc303-03",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-03",
+      "source": "[[note]]\n[[note]]\n~~~~<\n[[/note]]\n[[/note]]\n\n[[=]]\n>> [[a_ href=\"https://example.com\"]]\n>> [[a href=\"https://example.com\"]]lnk[[/a]] [[*a_ href=\"https://example.com\"]]star[[/a]]\n>> [[/a]]\n>> @<raw2>@\n[[/=]]\n \n[[collapsible show=\"s\" hide=\"h\"]]\n[[span_]]ssp[[/span]]//ital//\n[[/collapsible]]",
+      "source_sha256": "199ef34cd2a2e70dcb0b73a2924fcdaa2763a7d99e950222d686ad1a5d97218d",
+      "live_html": "<div class=\"wiki-note\">\n<p>[[note]]</p>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n</div>\n<br />\n[[/note]]\n<div style=\"text-align: center;\">\n<blockquote>\n<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a> [[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]star<br />\n[[/a]]<br />\n<span style=\"white-space: pre-wrap;\">raw2</span></blockquote>\n</blockquote>\n</div>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><span>ssp</span><em>ital</em></p>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "1d9e0d6550a6311b68fa9193436074cf82768e930753a3744620e79cbacc3a2f",
+      "saved_source_matches": true
+    },
+    "rc303-04": {
+      "slug": "rc303-04",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-04",
+      "source": "> [[a_ href=\"https://example.com\"]]\n> [[a_ href=\"https://example.com\"]]lnk[[/a]]\n> [[/a]]\n> end",
+      "source_sha256": "15bc747de4765b477aec1df818b73c93a032df730eae3542a1a1e2dd24117390",
+      "live_html": "<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>end</blockquote>",
+      "live_html_sha256": "ecdb74bafd738af57627c864ca5fa0396859745db9d4342b1354787e98f59ec6",
+      "saved_source_matches": true
+    },
+    "rc303-05": {
+      "slug": "rc303-05",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-05",
+      "source": "[[a_ href=\"https://example.com\"]]\n> [[a href=\"https://example.com\"]]lnk[[/a]]\n[[/a]]",
+      "source_sha256": "a322faa5b314c5c54c4bf892731a617bd264a8dbef862d9f74d1b2b488ac9aa9",
+      "live_html": "<a href=\"https://example.com\"></a>\n<blockquote><a href=\"https://example.com\">lnk</a></blockquote>",
+      "live_html_sha256": "48de4ca22d441da6aa39ce70f9c0f7c54674cdb5d3a034ce1b00e793545bd4f3",
+      "saved_source_matches": true
+    },
+    "rc303-06": {
+      "slug": "rc303-06",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-06",
+      "source": "foo\\\n[[div]]\n[[a_ href=\"https://example.com\"]]bar[[/a]]\n[[/div]]",
+      "source_sha256": "a5661e69a4a5c12f164a32a2c7ea8e755678ba08fc93e73b659e6f6998c3ea6c",
+      "live_html": "<p>foo[[div]]<a href=\"https://example.com\">bar</a>[[/div]]</p>",
+      "live_html_sha256": "af3eedf52593a2ca4287f330bc21d7253a496a2e8a6536fd4be19b177feb773b",
+      "saved_source_matches": true
+    },
+    "rc303-07": {
+      "slug": "rc303-07",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-07",
+      "source": "[[div]]\nfoo\\\n[[div]]\n[[a_ href=\"https://example.com\"]]bar[[/a]]\n[[/div]]",
+      "source_sha256": "e1c35f4dfb4412b610c15b2de26c555f939c442373b6d8dab22c37d8f072261c",
+      "live_html": "<div>\n<p>foo[[div]]<a href=\"https://example.com\">bar</a></p>\n</div>",
+      "live_html_sha256": "4c35cbbb86f1859bd40154f93432f66de75754201586c19ee027a3f2979dd57d",
+      "saved_source_matches": true
+    },
+    "rc303-08": {
+      "slug": "rc303-08",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-08",
+      "source": "> @<raw2>@\\\n> **bold**\n> [[span_]]ssp[[/span]]\n>@@raw@@\n \n[[code]]\n[[div]]\n[[/code]] _\n[[a_ href=\"https://example.com\"]]\n[[size 120%]]sz[[/size]] @<raw2>@\n[[/a]]\n \n[[div]]\n~~~~>\\\n[[div]]\n[[a_ href=\"https://example.com\"]]\n##red|col## alpha\n[[/a]]\n[[/div]]",
+      "source_sha256": "fa16ad2420a14c03a758e0a5adcecf1f0991a858920f6220ad1f2d700ea5296f",
+      "live_html": "<blockquote><span style=\"white-space: pre-wrap;\">raw2</span>&gt; <strong>bold</strong><span>ssp</span></blockquote>\n<div class=\"code\">\n<pre><code>[[div]]</code></pre></div>\n<br />\n<a href=\"https://example.com\"><span style=\"font-size:120%;\">sz</span> <span style=\"white-space: pre-wrap;\">raw2</span></a>\n<div>\n<p>~~~~&gt;[[div]]<a href=\"https://example.com\"><span style=\"color: red\">col</span> alpha</a></p>\n</div>",
+      "live_html_sha256": "7545f879c9ab173022b05c2a3d1b0aa4c304c68eb677d70ae85ae249b40a7ac7",
+      "saved_source_matches": true
+    },
+    "rc303-09": {
+      "slug": "rc303-09",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-09",
+      "source": "foo\\\n[[div]]\n[[span_]]bar[[/span]]\n[[/div]]\n\nbaz\\\n[[div]]\nunclosed",
+      "source_sha256": "0b8a7ab35d784375a30ded6ea1d276d104f939c20a17aea398cca99d3af2a3ad",
+      "live_html": "<p>foo[[div]]<span>bar</span>[[/div]]</p>\n<p>baz[[div]]<br />\nunclosed</p>",
+      "live_html_sha256": "69fde410b2230ced58135984128a348f32e08fc1929aebe309dc3d444634b232",
+      "saved_source_matches": true
+    },
+    "rc303-10": {
+      "slug": "rc303-10",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-10",
+      "source": "foo\\\n[[div]]\nbar\n[[/div]]",
+      "source_sha256": "870d4abcc3558a279434e1c12a4168bcd5674f182103b8c62bd646f34fecb3e6",
+      "live_html": "foo\n<div>\n<p>bar</p>\n</div>",
+      "live_html_sha256": "306251edf2d81ce8cbd42b928cfc1ddb9d9cf720aac4cb675a59e5328dfd898f",
+      "saved_source_matches": true
+    },
+    "rc303-11": {
+      "slug": "rc303-11",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-11",
+      "source": "[[a href=\"https://example.com\"]]unclosed [[a_ href=\"https://example.com\"]]slnk[[/a]]\n\npara\n\n[[/a]]",
+      "source_sha256": "9073065c9addcab0e775b59b23626aed343cf17c69080704c8b748ad6ca83338",
+      "live_html": "<p><a href=\"https://example.com\">unclosed</a> <a href=\"https://example.com\">slnk</a></p>\npara",
+      "live_html_sha256": "f098d65842cdf90dc768ee66f2252fbe9aa5497281fba0fe978a247304dd0b70",
+      "saved_source_matches": true
+    },
+    "rc303-12": {
+      "slug": "rc303-12",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-12",
+      "source": "~~~~>\n \n[[a href=\"https://example.com\"]]unclosed a [[a_ href=\"https://example.com\"]]slnk[[/a]]\n\n: **t2** : alpha\n\n[[table]][[row]][[cell]]\n[[span_]]\n//ital// [[# a1]]\n[[/span]]\n[[/cell]][[/row]][[/table]]\n \n[[*a_ href=\"https://example.com\"]]\n[!-- c --]\n[[span_]]ssp[[/span]]\n[[/a]]",
+      "source_sha256": "c502a8cb2e6789bf3dc9f0581cedc7223a8861730c15bdf4d6165a212e062ed9",
+      "live_html": "<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\n<p><a href=\"https://example.com\">unclosed a</a> <a href=\"https://example.com\">slnk</a></p>\n<dl>\n<dt><strong>t2</strong></dt>\n<dd>alpha</dd>\n</dl>\n<table>\n<tr>\n<td><span><em>ital</em> <a name=\"a1\"></a></span></td>\n</tr>\n</table>\n[[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]<span>ssp</span>",
+      "live_html_sha256": "6ce4ce7b27bc1d3327a49b53f4e47166c8d314b73965eb6c423312c4d28bf890",
+      "saved_source_matches": true
+    },
+    "rc303-13": {
+      "slug": "rc303-13",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-13",
+      "source": "[[a href=\"https://example.com\"]]unclosed [[a_ href=\"https://example.com\"]]slnk[[/a]]\n\np1\n\np2\n\n[[/a]]",
+      "source_sha256": "8bf0f3825234619f1c8ff8984c5eb9256f25e30acd4c90d4876cd3b06f79bce8",
+      "live_html": "<p><a href=\"https://example.com\">unclosed</a> <a href=\"https://example.com\">slnk</a></p>\n<p>p1</p>\np2",
+      "live_html_sha256": "ebe2cf403612717ff79c8681ffba930db86cf868d3a7d1c8eb083d1e98bc20ee",
+      "saved_source_matches": true
+    },
+    "rc303-14": {
+      "slug": "rc303-14",
+      "url": "https://sandbox-for-codex.wikidot.com/rc303-14",
+      "source": "[[a href=\"https://example.com\"]]unclosed [[a_ href=\"https://example.com\"]]slnk[[/a]]\n\npara",
+      "source_sha256": "2efbd17b3c1070b84b544b5bf1cde9262f5d5e4a1f280c4c9b8fbe9a06db9842",
+      "live_html": "<p><a href=\"https://example.com\">unclosed [[a_ href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]slnk</p>\n<p>para</p>",
+      "live_html_sha256": "fd3f5fc487c6964292d53646737fb5276a70a419111b2c396a22999d1a3ba63d",
+      "saved_source_matches": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "rc303-01": "<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a> x<br />\n[[/a]]<br />\nend</blockquote>",
+  "rc303-02": "<blockquote>\n<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a> [[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]star<br />\n[[/a]]<br />\nend</blockquote>\n</blockquote>",
+  "rc303-03": "<div class=\"wiki-note\">\n<p>[[note]]</p>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n</div>\n<br />\n[[/note]]\n<div style=\"text-align: center;\">\n<blockquote>\n<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a> [[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]star<br />\n[[/a]]<br />\n<span style=\"white-space: pre-wrap;\">raw2</span></blockquote>\n</blockquote>\n</div>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p><span>ssp</span><em>ital</em></p>\n</div>\n</div>\n</div>",
+  "rc303-04": "<blockquote><a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>end</blockquote>",
+  "rc303-05": "<a href=\"https://example.com\"></a>\n<blockquote><a href=\"https://example.com\">lnk</a></blockquote>",
+  "rc303-06": "<p>foo[[div]]<a href=\"https://example.com\">bar</a>[[/div]]</p>",
+  "rc303-07": "<div>\n<p>foo[[div]]<a href=\"https://example.com\">bar</a></p>\n</div>",
+  "rc303-08": "<blockquote><span style=\"white-space: pre-wrap;\">raw2</span>&gt; <strong>bold</strong><span>ssp</span></blockquote>\n<div class=\"code\">\n<pre><code>[[div]]</code></pre></div>\n<br />\n<a href=\"https://example.com\"><span style=\"font-size:120%;\">sz</span> <span style=\"white-space: pre-wrap;\">raw2</span></a>\n<div>\n<p>~~~~&gt;[[div]]<a href=\"https://example.com\"><span style=\"color: red\">col</span> alpha</a></p>\n</div>",
+  "rc303-09": "<p>foo[[div]]<span>bar</span>[[/div]]</p>\n<p>baz[[div]]<br />\nunclosed</p>",
+  "rc303-10": "foo\n<div>\n<p>bar</p>\n</div>",
+  "rc303-11": "<p><a href=\"https://example.com\">unclosed</a> <a href=\"https://example.com\">slnk</a></p>\npara",
+  "rc303-12": "<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\n<p><a href=\"https://example.com\">unclosed a</a> <a href=\"https://example.com\">slnk</a></p>\n<dl>\n<dt><strong>t2</strong></dt>\n<dd>alpha</dd>\n</dl>\n<table>\n<tr>\n<td><span><em>ital</em> <a name=\"a1\"></a></span></td>\n</tr>\n</table>\n[[*a_ href=&quot;<a href=\"https://example.com\">https://example.com</a>&quot;]]<span>ssp</span>",
+  "rc303-13": "<p><a href=\"https://example.com\">unclosed</a> <a href=\"https://example.com\">slnk</a></p>\n<p>p1</p>\np2",
+  "rc303-14": "<p><a href=\"https://example.com\">unclosed [[a_ href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]slnk</p>\n<p>para</p>"
+}

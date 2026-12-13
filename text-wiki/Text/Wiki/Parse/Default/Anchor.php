@@ -366,6 +366,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $segments[] = substr($body, $segStart);
 
                         $firstStartTok = null;
+                        $hoistedBqPrefix = false;
                         foreach ($segments as $idx => $segBody) {
                             // REFCORR150 (#281): strip leading [ \t]*\n after a scored
                             // [[a_]] opener and trailing \n before the closing [[/a]]
@@ -377,10 +378,21 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $segBqWrap = false;
                             if ($segIsScored && preg_match('/^[ \t]*\n+/', $segBody, $lm)) {
                                 $segBody = substr($segBody, strlen($lm[0]));
-                                // REFCORR225 (#562) + REFCORR228 (#574): preserve a single leading
-                                // newline before a + heading, > blockquote, ---- horiz, or ~~~~
-                                // clearfloat inside a split scored [[a_]] so line-anchored rules match.
-                                if (preg_match('/^(?:>+ |\+{1,6}\*?[ \t]+|(?:-{4,}|~{4,}[><]?)(?:\n|\z))/', $segBody) === 1) {
+                                // REFCORR303 (#882): when the outer scored [[a_]] already sits on a
+                                // `> ` blockquote line and $segBody is solely a same-depth `>+ ` prefix
+                                // leading into a nested [[a]], strip that prefix so we do not emit
+                                // `\n>` + hoisted space (which breaks Blockquote line matching and
+                                // drops the inner line).
+                                if ($idx === 0 && $idx < $splitCount
+                                    && preg_match('/(?:^|\n)(>+) [^\n]*\z/', $out, $outBqM) === 1
+                                    && preg_match('/^(>+) \z/', $segBody, $segBqM) === 1
+                                    && strlen($segBqM[1]) === strlen($outBqM[1])) {
+                                    $segBody = '';
+                                    $segBqWrap = true;
+                                } elseif (preg_match('/^(?:>+ |\+{1,6}\*?[ \t]+|(?:-{4,}|~{4,}[><]?)(?:\n|\z))/', $segBody) === 1) {
+                                    // REFCORR225 (#562) + REFCORR228 (#574): preserve a single leading
+                                    // newline before a + heading, > blockquote, ---- horiz, or ~~~~
+                                    // clearfloat inside a split scored [[a_]] so line-anchored rules match.
                                     $segBody = "\n" . $segBody;
                                     $segBqWrap = true;
                                     if (preg_match('/^\n\+{1,6}\*?[ \t]+/', $segBody) === 1) {
@@ -412,7 +424,16 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                 }
                             }
                             $segTrail = '';
-                            if ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
+                            if ($idx < $splitCount && preg_match('/^\n>+ \z/', $segBody)) {
+                                // REFCORR303 (#882): hoist a standalone leading blockquote prefix
+                                // out of an empty split segment so `>` and its space are not split
+                                // across the closing Anchor token (which breaks Blockquote parsing).
+                                $segTrail = $segBody;
+                                $segBody = '';
+                                if ($scored) {
+                                    $hoistedBqPrefix = true;
+                                }
+                            } elseif ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                                 $segTrail = $tm[0];
                                 $segBody = substr($segBody, 0, -strlen($segTrail));
                             } elseif ($idx === 0 && $idx < $splitCount && $afterExplicitListClose
@@ -555,7 +576,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // REFCORR228 (#578): preserve trailing newline when consumed tail ends
                             // with a block line (+ heading, > blockquote, ----, ~~~~) so the next
                             // line is not merged into the heading/block.
-                            if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
+                            if (preg_match('/(?:^|\n)(>+) [^\n]*\z/', $out, $outBqC) === 1
+                                && preg_match('/^\n(' . preg_quote($outBqC[1], '/') . ') \z/', $emitConsumed) === 1) {
+                                $emitConsumed = '';
+                            } elseif (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
                                 $consumedEndsWithBlock = true;
                             } else {
                                 $emitConsumed = preg_replace('/[ \t\n]+\z/', '', $emitConsumed);
@@ -578,7 +602,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             // the preceding split-anchor run bare (no <p> wrapper).
                             $consumedStartsBlock = !$consumedStartsEarlyBlock
                                 && (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $emitConsumed) === 1);
-                            if ($consumedStartsBlock && isset($lastSegEndTok) && $firstStartTok !== null) {
+                            if (($consumedStartsBlock || $hoistedBqPrefix) && isset($lastSegEndTok) && $firstStartTok !== null) {
                                 $this->wiki->vars['scored_anchors'][$lastSegEndTok] = $firstStartTok;
                             }
                             if (!$consumedStartsEarlyBlock && !$consumedStartsBlock && substr($emitConsumed, 0, 1) === "\n" && substr($emitConsumed, 0, 2) !== "\n\n") {
@@ -710,7 +734,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $outerEndTok = $this->wiki->addToken($this->rule, $outerEndOpts);
                             $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
                             $out .= $outerEndTok;
-                        } elseif (!$scored && $lastSegScored && ($consumedEndsWithBlock || $consumedStartsBlock)
+                        } elseif (!$scored && $lastSegScored && ($consumedEndsWithBlock || $consumedStartsBlock || substr($emitConsumed, 0, 2) === "\n\n")
                             && $emitConsumed !== '' && isset($lastSegStartTok) && isset($lastSegEndTok)) {
                             // REFCORR233 (#602) + REFCORR236 (#613): when an unscored outer [[a]] wraps
                             // a scored inner [[a_]] whose consumed tail starts or ends with a block,
@@ -746,8 +770,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     $lastSegScored = ($splitCount > 0) ? !empty($segScoredFlags[$splitCount]) : $scored;
                     if ($lastSegScored) {
                         $afterScored = substr($source, $nextPos);
-                        $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out) === 1);
+                        $nestedInBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $nbqm) === 1);
                         $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible)|\[\[note\b|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
+                        if ($nestedInBqLine
+                            && preg_match('/^\n(' . preg_quote($nbqm[1], '/') . ') (?!>)(?=[^\n])/s', $afterScored, $nbqNext)) {
+                            $nextPos += strlen($nbqNext[0]);
+                            $nextIsBlock = true;
+                        }
                         // REFCORR302 (#877): if the following line is `[[/div]]` closing a `[[div]]`
                         // whose opener newline was already collapsed onto this scored anchor (leaving
                         // `[[div...]]` literal on the current line), `[[/div]]` is also literal text.
