@@ -403,6 +403,12 @@ class Text_Wiki_Internal_ExprEvaluator
             }
             if ($arity === 1) {
                 $a = array_pop($stack);
+                if ($a === null) {
+                    // REFCORR285 (#807): live propagates null through unary
+                    // operators (!, +, -) rather than coercing to 1/0.
+                    $stack[] = null;
+                    continue;
+                }
                 switch ($tok['code']) {
                     case 'u+': $stack[] = +$a; break;
                     case 'u-': $stack[] = -$a; break;
@@ -418,6 +424,13 @@ class Text_Wiki_Internal_ExprEvaluator
                 case '-':  $stack[] = $a - $b; break;
                 case '*':  $stack[] = $a * $b; break;
                 case '/':
+                    // REFCORR285 (#807): live only raises division-by-zero for
+                    // numeric 0/0.0; non-numeric falsy divisors (null, false)
+                    // return false instead of a run-time error.
+                    if ($b === null || $b === false) {
+                        $stack[] = false;
+                        break;
+                    }
                     if ((float) $b == 0.0) {
                         return 'run-time error: division by zero';
                     }
@@ -427,6 +440,12 @@ class Text_Wiki_Internal_ExprEvaluator
                     // REFCORR91 (#2342 j7-09, j7-10) + REFCORR95 (#2526): live
                     // checks `$b == 0` before integer coercion, so `5 % 0` raises
                     // `rest-division by zero` while `5 % 0.5` yields `false`.
+                    // REFCORR285 (#807): non-numeric falsy divisors (null, false)
+                    // return false instead of rest-division by zero.
+                    if ($b === null || $b === false) {
+                        $stack[] = false;
+                        break;
+                    }
                     if ((float) $b == 0.0) {
                         return 'run-time error: rest-division by zero';
                     }

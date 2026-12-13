@@ -1,0 +1,16 @@
+{"id": "w144-fix807-01", "source": "X=[[#expr !null]]", "source_sha256": "fb80b1d42a5a7976a5a1e69d920ccdba7e8230da9e623b4f35f4fc6aa482e7d7"}
+{"id": "w144-fix807-02", "source": "X=[[#expr !NULL]]", "source_sha256": "440a5897fef3c77b6962f11b71ccb0683abfac98d230e2d50be546905dc808c5"}
+{"id": "w144-fix807-03", "source": "X=[[#expr +null]] Y=[[#expr -null]]", "source_sha256": "f67705701b40b4ee39e1bd97f7ec6d658bcb498f74d50df8f01c0ee8edf219b1"}
+{"id": "w144-fix807-04", "source": "X=[[#expr !!null]] Y=[[#expr +-null]] Z=[[#expr -+NULL]]", "source_sha256": "6a3836198393e4e5e9a093818f60308bd13080563937b5336d06d017ff9281e3"}
+{"id": "w144-fix807-05", "source": "A=[[#expr !false]] B=[[#expr !true]] C=[[#expr +false]] D=[[#expr -true]]", "source_sha256": "e714e4df12f0e424c7a6c45783dbd049245b29364f1d470f52c72c61933f34d5"}
+{"id": "w144-fix807-06", "source": "A=[[#ifexpr !null | T | F]] B=[[#ifexpr !NULL | T | F]] C=[[#ifexpr !false | T | F]] D=[[#ifexpr !true | T | F]]", "source_sha256": "102e620715d2f93f327f55cc6ec1a12a8cebd1d33ca389d92e14fe04d0007a87"}
+{"id": "w144-fix807-07", "source": "A=[[#expr (!null)+1]] B=[[#expr (-null)+5]] C=[[#expr (+null)==0]] D=[[#expr (!null)==null]]", "source_sha256": "2c516b4d4f059512da35a85206ef553de09cf26dc9c538b283a3340e63373d44"}
+{"id": "w144-fix807-08", "source": "A=[[#expr null+1]] B=[[#expr 1+null]] C=[[#expr null*2]] D=[[#expr null-3]]", "source_sha256": "a097645ee1f9de9df9e625cc3912c6cbe5ad9a8931065be8e23a0196cc13bf8f"}
+{"id": "w144-fix807-09", "source": "A=[[#expr null==0]] B=[[#expr null==null]] C=[[#expr null!=0]] D=[[#expr null!=1]]", "source_sha256": "5bfe6ee187fb4c5a1535f80d54272d80ac357a4a0525a44a51cb1336aaf9621c"}
+{"id": "w144-fix807-10", "source": "A=[[#expr null&&true]] B=[[#expr null||true]] C=[[#expr true&&null]] D=[[#expr false||null]]", "source_sha256": "ac42a0a51253c4f376b656968d65920b5cd427ea911e4b67ae7262cc73a1365b"}
+{"id": "w144-fix807-11", "source": "A=[[#expr abs(null)]] B=[[#expr min(null, 1)]] C=[[#expr max(null, 1)]] D=[[#expr min(null, -1)]]", "source_sha256": "746f760134eeeb7be5cf90eaa04b27333a9719c581d1d557fedca79c3480fb9e"}
+{"id": "w144-fix807-12", "source": "A=[[#expr !(null)]] B=[[#expr -(null)]] C=[[#expr +(null)]]", "source_sha256": "44bb51d02a442015220ee8d59a69e4e900b942be56000524630e44e8786af38b"}
+{"id": "w144-fix807-13", "source": "A=[[#expr !null && true]] B=[[#expr !null || false]] C=[[#expr !null || true]]", "source_sha256": "bb02385eb3e88f08cefa42e0c1856aa637c72d5561c4e9413164e6cde5163d9f"}
+{"id": "w144-fix807-14", "source": "A=[[#expr 1/null]] B=[[#expr 1/false]] C=[[#expr 1/0.0]] D=[[#expr 5%null]] E=[[#expr 5%false]] F=[[#expr null/2]] G=[[#expr null^2]] H=[[#expr 2^null]]", "source_sha256": "320fc2dd7970b53bfe3559b6f36110d269f84fe4950d7c724c6155a17220cfbe"}
+{"id": "w144-fix807-15", "source": "A=[[#ifexpr +null | T | F]] B=[[#ifexpr -null | T | F]] C=[[#ifexpr !!null | T | F]]", "source_sha256": "9281ae6e1ab4c89d99fbde4174b664535c452603288733f792d5068bf2b3a632"}
+{"id": "w144-fix807-16", "source": "A=[[#expr !0]] B=[[#expr !1]] C=[[#expr !!0]] D=[[#expr !!1]] E=[[#expr -0]] F=[[#expr +0]]", "source_sha256": "6e3ad6bd576418c8e26eca86c0ffcfc7865ba7db99372a809638e264343ff00b"}

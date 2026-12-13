@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "round": "REFCORR285",
+    "issue": "#807",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%)",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "w144-fix807-01": {
+      "slug": "w144-fix807-01",
+      "source": "X=[[#expr !null]]",
+      "source_sha256": "fb80b1d42a5a7976a5a1e69d920ccdba7e8230da9e623b4f35f4fc6aa482e7d7",
+      "live_html": "<p>X=</p>",
+      "live_html_sha256": "0bb6a8d5afd0961ae4c8072048ac3863ce5b4365bd1f3d769d27380779641cd2",
+      "saved_source_matches": true
+    },
+    "w144-fix807-02": {
+      "slug": "w144-fix807-02",
+      "source": "X=[[#expr !NULL]]",
+      "source_sha256": "440a5897fef3c77b6962f11b71ccb0683abfac98d230e2d50be546905dc808c5",
+      "live_html": "<p>X=</p>",
+      "live_html_sha256": "0bb6a8d5afd0961ae4c8072048ac3863ce5b4365bd1f3d769d27380779641cd2",
+      "saved_source_matches": true
+    },
+    "w144-fix807-03": {
+      "slug": "w144-fix807-03",
+      "source": "X=[[#expr +null]] Y=[[#expr -null]]",
+      "source_sha256": "f67705701b40b4ee39e1bd97f7ec6d658bcb498f74d50df8f01c0ee8edf219b1",
+      "live_html": "<p>X= Y=</p>",
+      "live_html_sha256": "c0e1b7fefa41856e330a23ec34fcf8edff03da6ec0ae86fcc91a6293bace538f",
+      "saved_source_matches": true
+    },
+    "w144-fix807-04": {
+      "slug": "w144-fix807-04",
+      "source": "X=[[#expr !!null]] Y=[[#expr +-null]] Z=[[#expr -+NULL]]",
+      "source_sha256": "6a3836198393e4e5e9a093818f60308bd13080563937b5336d06d017ff9281e3",
+      "live_html": "<p>X= Y= Z=</p>",
+      "live_html_sha256": "8353e7b4602c4b4dca83b690b770d80aaecd09a6da257e77ec262e8715123b89",
+      "saved_source_matches": true
+    },
+    "w144-fix807-05": {
+      "slug": "w144-fix807-05",
+      "source": "A=[[#expr !false]] B=[[#expr !true]] C=[[#expr +false]] D=[[#expr -true]]",
+      "source_sha256": "e714e4df12f0e424c7a6c45783dbd049245b29364f1d470f52c72c61933f34d5",
+      "live_html": "<p>A=1&#160;B=0&#160;C=0 D=-1</p>",
+      "live_html_sha256": "e8625d8ce4aa0a5c7ae53cbd4e357ced83b68524c615a3a19306d7d80eb84211",
+      "saved_source_matches": true
+    },
+    "w144-fix807-06": {
+      "slug": "w144-fix807-06",
+      "source": "A=[[#ifexpr !null | T | F]] B=[[#ifexpr !NULL | T | F]] C=[[#ifexpr !false | T | F]] D=[[#ifexpr !true | T | F]]",
+      "source_sha256": "102e620715d2f93f327f55cc6ec1a12a8cebd1d33ca389d92e14fe04d0007a87",
+      "live_html": "<p>A=F B=F C=T D=F</p>",
+      "live_html_sha256": "f2cf6270913b5107d1de8fda692f02e73aa52d253fa6adeac410532dbf4ff046",
+      "saved_source_matches": true
+    },
+    "w144-fix807-07": {
+      "slug": "w144-fix807-07",
+      "source": "A=[[#expr (!null)+1]] B=[[#expr (-null)+5]] C=[[#expr (+null)==0]] D=[[#expr (!null)==null]]",
+      "source_sha256": "2c516b4d4f059512da35a85206ef553de09cf26dc9c538b283a3340e63373d44",
+      "live_html": "<p>A=1&#160;B=5&#160;C=true D=true</p>",
+      "live_html_sha256": "289a1973a436d161c61354235ca8e78fbaf9311577f0dd1ab2288c399970ef52",
+      "saved_source_matches": true
+    },
+    "w144-fix807-08": {
+      "slug": "w144-fix807-08",
+      "source": "A=[[#expr null+1]] B=[[#expr 1+null]] C=[[#expr null*2]] D=[[#expr null-3]]",
+      "source_sha256": "a097645ee1f9de9df9e625cc3912c6cbe5ad9a8931065be8e23a0196cc13bf8f",
+      "live_html": "<p>A=1&#160;B=1&#160;C=0 D=-3</p>",
+      "live_html_sha256": "c362d22098e7a56fbf0cfee12fcc0210c4bbb5a196f762aac92fca9a7976f8c4",
+      "saved_source_matches": true
+    },
+    "w144-fix807-09": {
+      "slug": "w144-fix807-09",
+      "source": "A=[[#expr null==0]] B=[[#expr null==null]] C=[[#expr null!=0]] D=[[#expr null!=1]]",
+      "source_sha256": "5bfe6ee187fb4c5a1535f80d54272d80ac357a4a0525a44a51cb1336aaf9621c",
+      "live_html": "<p>A=true B=true C=false D=true</p>",
+      "live_html_sha256": "bf5a820e9ed9ea06949fe029d89e32a56146cee070d5b8a5cb34ec432ac5741f",
+      "saved_source_matches": true
+    },
+    "w144-fix807-10": {
+      "slug": "w144-fix807-10",
+      "source": "A=[[#expr null&&true]] B=[[#expr null||true]] C=[[#expr true&&null]] D=[[#expr false||null]]",
+      "source_sha256": "ac42a0a51253c4f376b656968d65920b5cd427ea911e4b67ae7262cc73a1365b",
+      "live_html": "<p>A=false B=true C=false D=false</p>",
+      "live_html_sha256": "74dc9e0536ae0b5616aa6d68a68e6d8c70efa7951ee2ba4cf5138a376ffd7209",
+      "saved_source_matches": true
+    },
+    "w144-fix807-11": {
+      "slug": "w144-fix807-11",
+      "source": "A=[[#expr abs(null)]] B=[[#expr min(null, 1)]] C=[[#expr max(null, 1)]] D=[[#expr min(null, -1)]]",
+      "source_sha256": "746f760134eeeb7be5cf90eaa04b27333a9719c581d1d557fedca79c3480fb9e",
+      "live_html": "<p>A=0&#160;B=0&#160;C=1 D=0</p>",
+      "live_html_sha256": "7e941bffa644e21519a882594efa17e3b768eb36f6819706616e09ca4319d326",
+      "saved_source_matches": true
+    },
+    "w144-fix807-12": {
+      "slug": "w144-fix807-12",
+      "source": "A=[[#expr !(null)]] B=[[#expr -(null)]] C=[[#expr +(null)]]",
+      "source_sha256": "44bb51d02a442015220ee8d59a69e4e900b942be56000524630e44e8786af38b",
+      "live_html": "<p>A= B= C=</p>",
+      "live_html_sha256": "0432ea8faa2679541e2e1291b26ac49e83c4bfe99dd346ef9db1f7b3f78ebbfb",
+      "saved_source_matches": true
+    },
+    "w144-fix807-13": {
+      "slug": "w144-fix807-13",
+      "source": "A=[[#expr !null && true]] B=[[#expr !null || false]] C=[[#expr !null || true]]",
+      "source_sha256": "bb02385eb3e88f08cefa42e0c1856aa637c72d5561c4e9413164e6cde5163d9f",
+      "live_html": "<p>A=false B=false C=true</p>",
+      "live_html_sha256": "6fc6189feabdb4d693ed48b48254551b2d6071c3d8bbccb96cdec3e3acc6fe49",
+      "saved_source_matches": true
+    },
+    "w144-fix807-14": {
+      "slug": "w144-fix807-14",
+      "source": "A=[[#expr 1/null]] B=[[#expr 1/false]] C=[[#expr 1/0.0]] D=[[#expr 5%null]] E=[[#expr 5%false]] F=[[#expr null/2]] G=[[#expr null^2]] H=[[#expr 2^null]]",
+      "source_sha256": "320fc2dd7970b53bfe3559b6f36110d269f84fe4950d7c724c6155a17220cfbe",
+      "live_html": "<p>A=false B=false C=run-time error: division by zero D=false E=false F=0 G=0&#160;H=1</p>",
+      "live_html_sha256": "1f3fcf6f0d85388b58f5546ecc3360f29f6f93c40b0240f49639f58d836e273d",
+      "saved_source_matches": true
+    },
+    "w144-fix807-15": {
+      "slug": "w144-fix807-15",
+      "source": "A=[[#ifexpr +null | T | F]] B=[[#ifexpr -null | T | F]] C=[[#ifexpr !!null | T | F]]",
+      "source_sha256": "9281ae6e1ab4c89d99fbde4174b664535c452603288733f792d5068bf2b3a632",
+      "live_html": "<p>A=F B=F C=F</p>",
+      "live_html_sha256": "db0b309ae53e5634749f03eaf991b227644c44d0e039761fcd9a53fa7737169f",
+      "saved_source_matches": true
+    },
+    "w144-fix807-16": {
+      "slug": "w144-fix807-16",
+      "source": "A=[[#expr !0]] B=[[#expr !1]] C=[[#expr !!0]] D=[[#expr !!1]] E=[[#expr -0]] F=[[#expr +0]]",
+      "source_sha256": "6e3ad6bd576418c8e26eca86c0ffcfc7865ba7db99372a809638e264343ff00b",
+      "live_html": "<p>A=1&#160;B=0&#160;C=0 D=1&#160;E=0&#160;F=0</p>",
+      "live_html_sha256": "8b9db14e3db47341dcdaeb76489ddeef7915b76411603f1d9b2f80a3c1a95b61",
+      "saved_source_matches": true
+    }
+  }
+}

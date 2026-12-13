@@ -1,0 +1,18 @@
+{
+  "w144-fix807-01": "<p>X=</p>",
+  "w144-fix807-02": "<p>X=</p>",
+  "w144-fix807-03": "<p>X= Y=</p>",
+  "w144-fix807-04": "<p>X= Y= Z=</p>",
+  "w144-fix807-05": "<p>A=1&#160;B=0&#160;C=0 D=-1</p>",
+  "w144-fix807-06": "<p>A=F B=F C=T D=F</p>",
+  "w144-fix807-07": "<p>A=1&#160;B=5&#160;C=true D=true</p>",
+  "w144-fix807-08": "<p>A=1&#160;B=1&#160;C=0 D=-3</p>",
+  "w144-fix807-09": "<p>A=true B=true C=false D=true</p>",
+  "w144-fix807-10": "<p>A=false B=true C=false D=false</p>",
+  "w144-fix807-11": "<p>A=0&#160;B=0&#160;C=1 D=0</p>",
+  "w144-fix807-12": "<p>A= B= C=</p>",
+  "w144-fix807-13": "<p>A=false B=false C=true</p>",
+  "w144-fix807-14": "<p>A=false B=false C=run-time error: division by zero D=false E=false F=0 G=0&#160;H=1</p>",
+  "w144-fix807-15": "<p>A=F B=F C=F</p>",
+  "w144-fix807-16": "<p>A=1&#160;B=0&#160;C=0 D=1&#160;E=0&#160;F=0</p>"
+}
