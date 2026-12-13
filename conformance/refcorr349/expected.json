@@ -1,0 +1,7 @@
+{
+  "refcorr349-01": "<ol>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>q</p>\n</blockquote>\n: a : b</li>\n</ol>",
+  "refcorr349-02": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>",
+  "refcorr349-03": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li style=\"list-style: none\">intro\n<hr />\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ol>\n</div>\n</div>\n</div>",
+  "refcorr349-04": "<p>[[/ul]]</p>\n<div>\n<p></p>\n</div>\n<br />\n[[table]]\n<table class=\"z\">\n<tr>\n<td>v</td>\n</tr>\n</table>",
+  "refcorr349-05": "<h1 id=\"toc0\"><span>Title </span></h1>\n<dl>\n<dt>term</dt>\n<dd><span class=\"math-inline\">$x^2$</span> <a href=\"https://example.com\">https://example.com</a></dd>\n</dl>"
+}

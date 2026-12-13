@@ -434,7 +434,8 @@ class Text_Wiki_Internal_TableadvHelper
             return $replacement;
         }
         $n = strlen($src);
-        if ($offset > 0 && $src[$offset - 1] === "\n") {
+        if ($offset > 0 && $src[$offset - 1] === "\n"
+            && strncasecmp($replacement, '[[table', 7) !== 0) {
             $replacement = "\n" . $replacement;
         }
         $end = $offset + strlen($full);
