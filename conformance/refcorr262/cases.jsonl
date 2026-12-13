@@ -1,0 +1,12 @@
+{"id": "rc262-01", "source": "P3 _\n+* H1", "desc": "Minimal #716 repro: prose + Break before +* H1"}
+{"id": "rc262-02", "source": "Lead _\n++* H2", "desc": "Prose + Break before ++* H2"}
+{"id": "rc262-03", "source": "Lead _\n+++* H3", "desc": "Prose + Break before +++* H3"}
+{"id": "rc262-04", "source": "P\n+* H1", "desc": "Single newline (no Break) before +* H1"}
+{"id": "rc262-05", "source": "P _\n+-- H1", "desc": "Prose + Break before +-- literal line"}
+{"id": "rc262-06", "source": "P _\n+ H1", "desc": "Control: prose + Break before numbered + H1"}
+{"id": "rc262-07", "source": "[[div]]\nP _\n+* H1\n[[/div]]", "desc": "Prose + Break before +* H1 inside [[div]]"}
+{"id": "rc262-08", "source": "> P _\n> +* H1", "desc": "Prose + Break before +* H1 inside > blockquote"}
+{"id": "rc262-09", "source": "[[f<toc]]\nP3 _\n+* H1", "desc": "Original Fuzzer #121 witness shape with [[f<toc]]"}
+{"id": "rc262-10", "source": "[[note]]\nP _\n+* H1\n[[/note]]", "desc": "Prose + Break before +* H1 inside [[note]]"}
+{"id": "rc262-11", "source": "**bold** _\n+* H1\nTail", "desc": "Formatted lead + Break before +* H1 + trailing paragraph"}
+{"id": "rc262-12", "source": "[[ul]][[li]]P _\n+* H1[[/li]][[/ul]]", "desc": "Prose + Break before +* H1 inside explicit [[ul]][[li]]"}
