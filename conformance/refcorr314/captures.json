@@ -1,0 +1,169 @@
+{
+  "provenance": {
+    "round": "REFCORR314",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T08:53:55.834993+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#920"
+    ]
+  },
+  "cases": {
+    "rc314-01": {
+      "slug": "rc314-01",
+      "issue": "#920",
+      "desc": "#920 minimal repro: : deflist + [[a_]] wrapping ---- + blank line + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\n\nend",
+      "source_sha256": "9f00ffee62643026ab54af4b610372ac631438344cc7c60f2aa48c51866377b0",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:36.557819+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\nend</dd>\n</dl>",
+      "live_html_sha256": "cec2717aaa691e65c0944fe9523b72d17b12c6697b2888d15d25bee2403f3152"
+    },
+    "rc314-02": {
+      "slug": "rc314-02",
+      "issue": "#920",
+      "desc": "#920 single newline: : deflist + [[a_]] wrapping ---- + single newline + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\nend",
+      "source_sha256": "4d006d6b483744ab2edb71df18bb63f4add1126e73ac0ba927cb0b4640c87f30",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:39.129180+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\nend</dd>\n</dl>",
+      "live_html_sha256": "cec2717aaa691e65c0944fe9523b72d17b12c6697b2888d15d25bee2403f3152"
+    },
+    "rc314-03": {
+      "slug": "rc314-03",
+      "issue": "#920",
+      "desc": "#920 clearfloat ~~~~: : deflist + [[a_]] wrapping ~~~~ + blank line + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n~~~~\n[[/a]]\n\nend",
+      "source_sha256": "af7157ebb8e5c1fd416727865c03742a80612c995dfc1f20d3e4d5127493329d",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:44.652695+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+      "live_html_sha256": "67f1aaaea7a56cef854c1dea194d1e1a802a47531954b8a7bddbd34cd3b030b3"
+    },
+    "rc314-04": {
+      "slug": "rc314-04",
+      "issue": "#920",
+      "desc": "#920 clearfloat ~~~~<: : deflist + [[a_]] wrapping ~~~~< + blank line + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n~~~~<\n[[/a]]\n\nend",
+      "source_sha256": "fd1409be55ecadbca1a9b8dd93721c73003f1767addded6c44eed5aae5de1a2a",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:47.310982+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+      "live_html_sha256": "1fe63394191e8e81f55540e73f64fc72d6a1112eeb6899aaea7cb1c696114ab9"
+    },
+    "rc314-05": {
+      "slug": "rc314-05",
+      "issue": "#920",
+      "desc": "#920 clearfloat ~~~~>: : deflist + [[a_]] wrapping ~~~~> + blank line + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n~~~~>\n[[/a]]\n\nend",
+      "source_sha256": "045b64232aa724631f743717ae6762dcc9d8409d9651cb7c3baf1f8dd9c03373",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:52.787766+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+      "live_html_sha256": "2d5d0423f2fc76390ec5deede82b8aa9e4d70b7dbf31a182ef3122aa18539538"
+    },
+    "rc314-06": {
+      "slug": "rc314-06",
+      "issue": "#920",
+      "desc": "#920 EOF: : deflist + [[a_]] wrapping ---- at EOF",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]",
+      "source_sha256": "914142a1c22b5107f887fbccefadf01b25b5e0c199e3f5d1ab3ce44f1ea27b0c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:55.394042+00:00",
+      "live_html": ": t1 : d1<a href=\"https://example.com\"></a>\n<hr />",
+      "live_html_sha256": "afba79fb39aad49f1fda186d72119484afafa34bbd4fd55f2308b88ab8d3f4bf"
+    },
+    "rc314-07": {
+      "slug": "rc314-07",
+      "issue": "#920",
+      "desc": "#920 next deflist item (single newline) after [[a_]] wrapping ----",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\n: t2 : d2",
+      "source_sha256": "28f5d19a5ca61f7940a57a44c17ce49d2e0234bbafcc22a6521a771dafd4b5c2",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:51:58.111023+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n: t2 : d2</dd>\n</dl>",
+      "live_html_sha256": "6b88f1832e75f9ced7c0a0d26386d454222fbfad337c7dac76288b8f7b4349f9"
+    },
+    "rc314-08": {
+      "slug": "rc314-08",
+      "issue": "#920",
+      "desc": "#920 next deflist item (blank line) after [[a_]] wrapping ----",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\n\n: t2 : d2",
+      "source_sha256": "62787ab92da0a0dfd2c2462a898c69ae27ee9cf75b0eb33383a070f59b9ff2e8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:03.517687+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n: t2 : d2</dd>\n</dl>",
+      "live_html_sha256": "6b88f1832e75f9ced7c0a0d26386d454222fbfad337c7dac76288b8f7b4349f9"
+    },
+    "rc314-09": {
+      "slug": "rc314-09",
+      "issue": "#920",
+      "desc": "#920 native list (single newline) after [[a_]] wrapping ----",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\n* li1",
+      "source_sha256": "3977820738d84c78da6df388ac7f1003c8268512f40f68b3775c8aa8901b7cbe",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:06.196667+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n* li1</dd>\n</dl>",
+      "live_html_sha256": "ee86098746148278a637ee94c2e757d5594c18e8bab5efab5c54d6cd9c4b76f7"
+    },
+    "rc314-10": {
+      "slug": "rc314-10",
+      "issue": "#920",
+      "desc": "#920 native list (blank line) after [[a_]] wrapping ----",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\n\n* li1",
+      "source_sha256": "450c1c4af8442be2b004f352b59a71dd1735188f02950958054b896308f49473",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:11.623025+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n* li1</dd>\n</dl>",
+      "live_html_sha256": "ee86098746148278a637ee94c2e757d5594c18e8bab5efab5c54d6cd9c4b76f7"
+    },
+    "rc314-11": {
+      "slug": "rc314-11",
+      "issue": "#920",
+      "desc": "#920 blockquote inside [[a_]] after : deflist + blank line + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\n> quoted\n[[/a]]\n\nend",
+      "source_sha256": "875446f4a89fdaf213667e5063fc60577bc5df69c2a72774460eab6e9fe7fd5e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:14.342037+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a></dd>\n</dl>\n<p>quoted</p>\nend",
+      "live_html_sha256": "ecbcb3b27de743c057653f1254fdbaacd363bdb31badaa701e8c0af6b5262a28"
+    },
+    "rc314-12": {
+      "slug": "rc314-12",
+      "issue": "#920",
+      "desc": "#920 full fz221-10 combo: : deflist + [[a_]] mid + * li1 + [[a_]] ---- + end",
+      "source": ": t1 : d1\n[[a_ href=\"https://example.com\"]]\nmid\n[[/a]]\n* li1\n[[a_ href=\"https://example.com/2\"]]\n----\n[[/a]]\n\nend",
+      "source_sha256": "7af0eb050486d476f837058087b214e10d377c159b649e461db9c468457fbe8c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:19.753830+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\">mid</a>* li1<a href=\"https://example.com/2\"></a>\n<hr />\nend</dd>\n</dl>",
+      "live_html_sha256": "53487a1d171835aa5f6e658e2df6de0b8432e90d2284728237a0dc9fbe7db507"
+    },
+    "rc314-13": {
+      "slug": "rc314-13",
+      "issue": "#920",
+      "desc": "#920 control: unscored [[a]] wrapping ---- after : deflist + blank line + end",
+      "source": ": t1 : d1\n[[a href=\"https://example.com\"]]\n----\n[[/a]]\n\nend",
+      "source_sha256": "1bb1f7d5909b4802fea0764f0777042f88c19f397ebaa650c2bd46d8354aaa77",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:22.422294+00:00",
+      "live_html": "<dl>\n<dt>t1</dt>\n<dd>d1</dd>\n</dl>\n<p><a href=\"https://example.com\"></a></p>\n<hr />\n<p><a href=\"https://example.com\"></a></p>\n<p>end</p>",
+      "live_html_sha256": "f8a140dc3627f52d7d10ab5e3c232967e2ab27e735b1beb574de8ee83e0ab98e"
+    },
+    "rc314-14": {
+      "slug": "rc314-14",
+      "issue": "#920",
+      "desc": "#920 control: plain prose + [[a_]] wrapping ---- + blank line + end",
+      "source": "prose\n[[a_ href=\"https://example.com\"]]\n----\n[[/a]]\n\nend",
+      "source_sha256": "5aeca1fe660655d042020a44a9c84a5298089b04252e33c32269b8f2ce844a8f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T08:52:25.174790+00:00",
+      "live_html": "prose<a href=\"https://example.com\"></a>\n<hr />\nend",
+      "live_html_sha256": "c6458069262e8b918effd410c6ac5cb7d1deac5975ca92eb82ace7f9fcbcec0d"
+    }
+  }
+}

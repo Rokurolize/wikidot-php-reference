@@ -1,0 +1,16 @@
+{
+  "rc314-01": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\nend</dd>\n</dl>",
+  "rc314-02": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\nend</dd>\n</dl>",
+  "rc314-03": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+  "rc314-04": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+  "rc314-05": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<div style=\"clear:right; height: 0px; font-size: 1px\"></div>\nend</dd>\n</dl>",
+  "rc314-06": ": t1 : d1<a href=\"https://example.com\"></a>\n<hr />",
+  "rc314-07": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n: t2 : d2</dd>\n</dl>",
+  "rc314-08": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n: t2 : d2</dd>\n</dl>",
+  "rc314-09": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n* li1</dd>\n</dl>",
+  "rc314-10": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a>\n<hr />\n* li1</dd>\n</dl>",
+  "rc314-11": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\"></a></dd>\n</dl>\n<p>quoted</p>\nend",
+  "rc314-12": "<dl>\n<dt>t1</dt>\n<dd>d1<a href=\"https://example.com\">mid</a>* li1<a href=\"https://example.com/2\"></a>\n<hr />\nend</dd>\n</dl>",
+  "rc314-13": "<dl>\n<dt>t1</dt>\n<dd>d1</dd>\n</dl>\n<p><a href=\"https://example.com\"></a></p>\n<hr />\n<p><a href=\"https://example.com\"></a></p>\n<p>end</p>",
+  "rc314-14": "prose<a href=\"https://example.com\"></a>\n<hr />\nend"
+}
