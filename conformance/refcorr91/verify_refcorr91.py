@@ -85,6 +85,11 @@ def main():
     # before/after-render.jsonl untouched as historical snapshot-114 provenance.
     SUPERSEDED_REFCORR102 = {
         'var-2342-expr-rparen-const': '<p>run-time error: too many values in the stack</p>',
+        # REFCORR291 addendum (#836): var-2339-max-trailing-comma (`[[#expr max(-5,)]]`)
+        # was an unverified mechanism variation in REFCORR91, superseded by saved-page
+        # live evidence in conformance/refcorr291 (w159-rc291-03): live pops null on
+        # stack underflow and PHP max([null, -5.0]) yields -5.
+        'var-2339-max-trailing-comma': '<p>-5</p>',
     }
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED_REFCORR102.get(cid, want)]

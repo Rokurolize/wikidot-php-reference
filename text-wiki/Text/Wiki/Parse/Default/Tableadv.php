@@ -648,12 +648,17 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $exposeSpans = array();
             if (stripos($spanText, '[[/') !== false
                 && preg_match_all($strayCloserRe, $spanText, $cm, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+                $seenRowEnds = array();
                 foreach ($cm as $m) {
                     $rtid = (int) $m[2][0];
+                    if (isset($seenRowEnds[$rtid])) {
+                        continue;
+                    }
                     if (isset($this->wiki->tokens[$rtid])
                         && $this->wiki->tokens[$rtid][0] === $this->rule
                         && isset($this->wiki->tokens[$rtid][1]['type'])
                         && $this->wiki->tokens[$rtid][1]['type'] === 'rowEnd') {
+                        $seenRowEnds[$rtid] = true;
                         $exposeSpans[] = array($m[1][1], strlen($m[1][0]));
                     }
                 }
@@ -684,7 +689,16 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     while (strpos($body, $ph) !== false || isset($map[$ph])) {
                         $ph .= 'X';
                     }
-                    $map[$ph] = substr($spanText, $subCur);
+                    // REFCORR291 (#838): strip a leading newline immediately after
+                    // the exposed stray closer so a second stray [[/cell]] inside
+                    // the same inner <tr> is foster-parented without a spurious <br />.
+                    $tailText = substr($spanText, $subCur);
+                    if (preg_match('/^
++(?=\[\[\/(?:h)?cell\]\])/i', $tailText) === 1) {
+                        $tailText = ltrim($tailText, "
+");
+                    }
+                    $map[$ph] = $tailText;
                     $out .= $ph;
                 }
             }
@@ -888,6 +902,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $bodyStart = $openStart + strlen($op[0][0]);
             $matched = false;
             $seenCloses = 0;
+            $nestedRetryOnly = false;
             foreach ($closes[0] as $cl) {
                 $closeStart = $cl[1];
                 if ($closeStart < $bodyStart) {
@@ -896,15 +911,23 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $seenCloses++;
                 if ($seenCloses === 1) {
                     $firstBody = substr($source, $bodyStart, $closeStart - $bodyStart);
-                    if (stripos($firstBody, '[[table') !== false
-                        || preg_match('~\[\[(?:cell|hcell)(?:\s[^\]]*)?\]\](?:(?!\[\[/(?:cell|hcell)\]\]).)*\z~si', $firstBody) !== 1) {
+                    $hasNested = (stripos($firstBody, '[[table') !== false);
+                    $hasUnclosedCell = (preg_match('~\[\[(?:cell|hcell)(?:\s[^\]]*)?\]\](?:(?!\[\[/(?:cell|hcell)\]\]).)*\z~si', $firstBody) === 1);
+                    if (!$hasUnclosedCell && !$hasNested) {
                         break;
+                    }
+                    if ($hasNested) {
+                        $nestedRetryOnly = true;
                     }
                     continue;
                 }
                 $closeEnd = $closeStart + strlen($cl[0]);
                 $candidateFull = substr($source, $openStart, $closeEnd - $openStart);
                 $candidateBody = substr($source, $bodyStart, $closeStart - $bodyStart);
+                if ($nestedRetryOnly
+                    && preg_match('~\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\z~i', $candidateBody) !== 1) {
+                    continue;
+                }
                 $processed = $this->process(array($candidateFull, $head, $candidateBody));
                 if ($processed !== $candidateFull) {
                     $this->clearPrecedingScoredAnchor($source, $openStart);

@@ -266,10 +266,10 @@ class Text_Wiki_Internal_ExprEvaluator
                 continue;
             }
             if ($val === ',') {
-                if ($prevKind === 'lparen' || $prevKind === 'comma') {
-                    // REFCORR91 (#2339): empty comma slot evaluates to 0.
-                    $output[] = array('type' => 'num', 'val' => 0.0);
-                }
+                // REFCORR291 (#836): live Wikidot does not push synthetic 0.0 for
+                // empty comma slots; evalRpn() pops $argc values via array_pop()
+                // (yielding null on underflow, or consuming an earlier operand).
+
                 $found = false;
                 while (count($opStack) > 0) {
                     $top = $opStack[count($opStack) - 1];
@@ -291,10 +291,6 @@ class Text_Wiki_Internal_ExprEvaluator
                 continue;
             }
             if ($val === ')') {
-                if ($prevKind === 'comma') {
-                    // REFCORR91 (#2339): trailing comma argument (e.g. min(1,)) supplies 0.
-                    $output[] = array('type' => 'num', 'val' => 0.0);
-                }
                 $found = false;
                 while (count($opStack) > 0) {
                     $top = $opStack[count($opStack) - 1];
@@ -377,9 +373,9 @@ class Text_Wiki_Internal_ExprEvaluator
                 if ($name === 'abs' && $argc > 1) {
                     return 'run-time error: too many arguments for function "abs"(1 -> ' . $argc . ')';
                 }
-                if (count($stack) < $argc) {
-                    return 'run-time error: too few arguments for function "' . $name . '"(' . $argc . ' -> ' . count($stack) . ')';
-                }
+                // REFCORR291 (#836): pop $argc values directly (array_pop yields
+                // null on stack underflow, matching live min/max on empty comma
+                // slots such as min(0 * -1,) -> 0 and 1 + max(0 * -1,) -> '+' error).
                 $args = array();
                 for ($k = 0; $k < $argc; $k++) {
                     array_unshift($args, array_pop($stack));

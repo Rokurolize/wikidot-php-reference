@@ -33,3 +33,7 @@ Zero older verifiers required reconciliation; all 65 pre-existing verifiers cont
 ## Addendum (REFCORR102)
 
 Mechanism variation `var-2342-expr-rparen-const` (`[[#expr (2)PI]]`, originally an unverified harness variation) was subsequently superseded by saved-page live evidence in `Rokurolize/wikidot-php-reference#130` (`https://sandbox-for-codex.wikidot.com/ad7-preproc-20261208-224833-d06a6b09`, rev 0 / `revision_id=1548887079`) and fixed in `conformance/refcorr102/`: live Wikidot does not insert implicit `*` between `)` and constants, so `(2)PI` yields `<p>run-time error: too many values in the stack</p>` (while `(2)3` still yields `<p>6</p>`). Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched as provenance; `verify_refcorr91.py` verifies `var-2342-expr-rparen-const` against the REFCORR102 expectation.
+
+## Addendum (REFCORR291)
+
+Mechanism variation `var-2339-max-trailing-comma` (`[[#expr max(-5,)]]`, originally an unverified harness variation) was subsequently superseded by saved-page live evidence in `Rokurolize/wikidot-php-reference#836` (`https://sandbox-for-codex.wikidot.com/w159-rc291-03`, `conformance/refcorr291/`): live Wikidot does not push synthetic `0.0` for empty comma slots and instead pops `null` on stack underflow, so `max(-5,)` evaluates `max([null, -5.0])` → `<p>-5</p>`. Historical `expected.json`, `before-render.jsonl`, and `after-render.jsonl` remain untouched as provenance; `verify_refcorr91.py` verifies `var-2339-max-trailing-comma` against the REFCORR291 expectation.

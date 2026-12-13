@@ -1,0 +1,137 @@
+{
+  "provenance": {
+    "round": "REFCORR291",
+    "issues": [
+      836,
+      837,
+      838
+    ],
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "C",
+    "method": "list/ListPagesModule separate=yes %%content%%",
+    "saved_source_matches": true,
+    "captured_at_utc": "2026-12-13T04:08:24Z"
+  },
+  "cases": {
+    "refcorr291-01": {
+      "slug": "w159-rc291-01",
+      "source": "a=[[#expr max(0 * -1,)]] b=[[#expr min(0 * -1,)]] c=[[#expr max(,0 * -1)]] d=[[#expr min(,0 * -1)]] e=[[#expr max(0 * -1, 0)]] f=[[#expr max(0, 0 * -1)]]",
+      "source_sha256": "f616459a0ccd6ee08e2e8f3b7236964ca5819cb4d26720face961f86b601a95e",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=0 c=0 d=0 e=-0 f=0</p>",
+      "live_html_sha256": "413ffe76af1fe29990f1b082764bb3ffc57f1b4fe7d94ba9b72089796e5646bc"
+    },
+    "refcorr291-02": {
+      "slug": "w159-rc291-02",
+      "source": "a=[[#expr 1 + max(0 * -1,)]] b=[[#expr 10 + min(0 * -1,)]] c=[[#expr 1 + max(, 0 * -1)]] d=[[#expr max(-1,)]] e=[[#expr min(1,)]]",
+      "source_sha256": "579e172a95679bd096933313fa886226da5f19610f37acdb4e3d26b913161322",
+      "saved_source_matches": true,
+      "live_html": "<p>a=run-time error: too few parameters for operator &quot;+&quot; (2 -&gt; 1) b=run-time error: too few parameters for operator &quot;+&quot; (2 -&gt; 1) c=run-time error: too few parameters for operator &quot;+&quot; (2 -&gt; 1) d=-1 e=0</p>",
+      "live_html_sha256": "f9015721b1ab3d3b1b732ec2b4f3b893d8ebf24b80b02b127e2b6bdc82205207"
+    },
+    "refcorr291-03": {
+      "slug": "w159-rc291-03",
+      "source": "[[#expr max(-5,)]]",
+      "source_sha256": "3427963d7762a115cf9f0aef16e77d5466062022b837bbc6803dd9738bdff62e",
+      "saved_source_matches": true,
+      "live_html": "<p>-5</p>",
+      "live_html_sha256": "5292b38d4709f245c03969a8fdaeca126784780c912ffa8e14172aa7de35ece5"
+    },
+    "refcorr291-04": {
+      "slug": "w159-rc291-04",
+      "source": "a=[[#expr min(,)]] b=[[#expr max(,)]] c=[[#expr min(,,)]] d=[[#expr max(,,)]] e=[[#expr min(1,,2)]] f=[[#expr max(-3,,-1)]]",
+      "source_sha256": "9879bcb024c14569a31d54b675d067deee3316037b71d3346f7f0aee5c1dc496",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=0 c=0 d=0 e=0 f=-1</p>",
+      "live_html_sha256": "d5ecb93608686c4da7badb968b138db91d8d942eee0b77ca4a112449e1e21ea2"
+    },
+    "refcorr291-05": {
+      "slug": "w159-rc291-05",
+      "source": "a=[[#expr min(1, 2,)]] b=[[#expr max(-5, -2,)]] c=[[#expr min(, -5, -2)]] d=[[#expr max(, -5, -2)]]",
+      "source_sha256": "6072a2b2ca041a779b52114379511678c92d0be9814130e69dfb5dba79ba5c0d",
+      "saved_source_matches": true,
+      "live_html": "<p>a=0&#160;b=-2 c=0 d=-2</p>",
+      "live_html_sha256": "09f9061d0ac6a54a83716ed1523e9f5cf33e26346c58e88356066f732ee00079"
+    },
+    "refcorr291-06": {
+      "slug": "w159-rc291-06",
+      "source": "a=[[#ifexpr max(0 * -1,) | T | F]] b=[[#ifexpr max(-5,) | T | F]] c=[[#ifexpr min(1,) | T | F]]",
+      "source_sha256": "f34faa38a148cabf6c45f9742239086f6202104849ee231c9f18bfc2fb58d49a",
+      "saved_source_matches": true,
+      "live_html": "<p>a=F b=T c=F</p>",
+      "live_html_sha256": "4934f214c48d44022d763c0a721ffc1ecfb5899fa908ff902a1261fbbfa7d58b"
+    },
+    "refcorr291-07": {
+      "slug": "w159-rc291-07",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/row]]\n[[/row]]\n[[/table]]\n[[/table]]\nAfterRow\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "541c439b76787ad784c78383e87179154086facd06476ad222a07444077e2ea5",
+      "saved_source_matches": true,
+      "live_html": "[[/row]]<br />\n[[/table]]<br />\n[[/table]]<br />\nAfterRow<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]Inner</td>\n</tr>\n</table>",
+      "live_html_sha256": "9eef5c845cb4a79ab182c541e769401c2dcd715d86dd65700dd82cff76670a45"
+    },
+    "refcorr291-08": {
+      "slug": "w159-rc291-08",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/row]]\n[[/row]]\n[[/table]]\n[[/table]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "6b012abb5df6d88feeca832179eb68c2855af67accd4c79f411d9362afecd9f2",
+      "saved_source_matches": true,
+      "live_html": "[[/row]]<br />\n[[/table]]<br />\n[[/table]]<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]Inner</td>\n</tr>\n</table>",
+      "live_html_sha256": "8e2ac858af978c4cb317d8ab903b42a2ca87f6e8c95fe0e2bf6a8564c64fb94f"
+    },
+    "refcorr291-09": {
+      "slug": "w159-rc291-09",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/row]]\n[[/row]]\n[[/table]]\n[[/table]]\nAfterH\n[[/hcell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "0b8fba78bc28dcfdbef3806c25b6934954326a409d42616b67fe306f18b7cae8",
+      "saved_source_matches": true,
+      "live_html": "[[/row]]<br />\n[[/table]]<br />\n[[/table]]<br />\nAfterH<br />\n[[/hcell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>[[table]]<br />\n[[row]]<br />\n[[cell]]Inner</td>\n</tr>\n</table>",
+      "live_html_sha256": "e85fb2a8858e5a7b18f683eef09b0bb24a4a6cc6058f8ca7edab14e104516a64"
+    },
+    "refcorr291-10": {
+      "slug": "w159-rc291-10",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/row]]\n[[/table]]\n[[/cell]]\n[[/row]]\n[[/table]]\n[[table]]\n[[row]]\n[[cell]]Second[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "8d623970128a13d4d9c99eca5ec656199bf2de50036d3f98707819764114c7fa",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n<table>\n<tr>\n<td>Second</td>\n</tr>\n</table>",
+      "live_html_sha256": "b8a19bf45c9c36df329566cf9856e6e2def89841ec9bffa83f96a1de3b04be12"
+    },
+    "refcorr291-11": {
+      "slug": "w159-rc291-11",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterTwo\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "77a78f66d750adc272011354a72476050131d62fdfd54bf5632eb759a912c306",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterTwo<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "live_html_sha256": "f381d3b7ec7e058085155836c09f6d6ce754f5f6de01539eb684873c8f019880"
+    },
+    "refcorr291-12": {
+      "slug": "w159-rc291-12",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]]\n[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterThree\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "8af914e5b432bdd5f717812b5dceb21853ab0fa466ebabf2103ccf65badf2170",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>[[/cell]]<br />\n[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterThree<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "live_html_sha256": "6adea1d5d94b174701fb81847e711ad64a955bc47f5c6df5ee2b84cc8acdfe4d"
+    },
+    "refcorr291-13": {
+      "slug": "w159-rc291-13",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/cell]][[/cell]]\n[[/row]]\n[[/table]]\nAfterSame\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2e6b480cd02fe867b841b8a42772c90795670cd10853f50e9377231a8963516d",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterSame<br />\n[[/cell]]</td>\n</tr>\n</table>",
+      "live_html_sha256": "040071f2c2dca59396a0edc95677f8cddb69bb938821ca73a4d6be5717129533"
+    },
+    "refcorr291-14": {
+      "slug": "w159-rc291-14",
+      "source": "[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]Inner[[/cell]]\n[[/hcell]]\n[[/cell]]\n[[/row]]\n[[/table]]\nAfterHC\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "654704cdb985e3db1f752556b128eaf67daa1385f349895e6ed6a070c3fb1a8d",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>[[/cell]]\n<table>\n<tr>\n<td>Inner</td>\n</tr>\n</table>\nAfterHC<br />\n[[/cell]]</th>\n</tr>\n</table>",
+      "live_html_sha256": "3df0521f72e16ef8b5b4712fe0198cf9a1c825c879b03be30c4401b46d0e1cd1"
+    },
+    "refcorr291-15": {
+      "slug": "w159-rc291-15",
+      "source": "[[table]]\n[[row]]\n[[cell]]Top[[/cell]]\n[[/cell]]\n[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "03f312ffe1b819fb2d48e5352589aac6822cf047def164dd5d4494202fd07333",
+      "saved_source_matches": true,
+      "live_html": "[[/cell]]<br />\n[[/cell]]\n<table>\n<tr>\n<td>Top</td>\n</tr>\n</table>",
+      "live_html_sha256": "3fc9925112c7840185bdd06705969085adc3be42095d418b8d2b2b77a958c9f6"
+    }
+  }
+}
