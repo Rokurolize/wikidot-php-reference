@@ -525,8 +525,29 @@ class Text_Wiki_Internal_TableadvHelper
         // REFCORR85 / REFCORR97 (#2617): an attributeless opener whose body
         // begins with an adjacent or horizontally-spaced plain [[table]] is
         // not a table, allowing the inner [[table]]...[[/table]] to parse.
-        $afterSpaces = ltrim(substr($src, $bodyStart), " \t");
-        if ($om[1] === '' && strncasecmp(substr($afterSpaces, 0, 9), '[[table]]', 9) === 0) {
+        // REFCORR340: generalize to attributed inner openers, mirroring
+        // Tableadv::process(): a plain opener is not a table before a
+        // plain or attributed next opener (horizontal space or at most
+        // one LF for plain, no seam or at most one LF for attributed),
+        // and an attributed opener is not a table only before an
+        // attributed next opener on an adjacent/LF seam. This preserves
+        // the REFCORR202 live attributed-outer triple and the
+        // REFCORR85/118 boundaries while allowing the last opener in a
+        // run (e.g. [[table]][[table class="t"]]...) to parse with its
+        // own attributes and earlier openers to stay literal.
+        $scanRest = substr($src, $bodyStart);
+        $afterSpaces = ltrim($scanRest, " \t");
+        $afterLf = null;
+        if (substr($afterSpaces, 0, 1) === "\n") {
+            $afterLf = ltrim(substr($afterSpaces, 1), " \t");
+        }
+        $plainInner = ($om[1] === ''
+            && (strncasecmp(substr($afterSpaces, 0, 9), '[[table]]', 9) === 0
+                || ($afterLf !== null && strncasecmp(substr($afterLf, 0, 9), '[[table]]', 9) === 0)));
+        $attrRe = '/^\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i';
+        $attrInner = (preg_match($attrRe, $scanRest) === 1
+            || ($afterLf !== null && preg_match($attrRe, $afterLf) === 1));
+        if ($plainInner || $attrInner) {
             return $memo[$bk] = false;
         }
         $c = self::scanBody($src, $bodyStart, $memo, $bodyStart);
