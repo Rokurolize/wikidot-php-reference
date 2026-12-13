@@ -452,9 +452,13 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             // lines, preserving only `$listLineBoundary` (superseding synthetic
             // refcorr102::p19_deflist_two_items / p19_deflist_then_para and
             // refcorr114::ak016_ctrl_deflist_two_items).
+            // REFCORR334 (#978): an inline Anchor:start token (`[[a ...]]`) is not
+            // a block boundary; scored [[span_]] collapses the trailing newline
+            // before Anchor:start on `* `/`# `/`: ` lines just as on live Wikidot.
             $tokenBoundary = ($afterOffset < strlen($source)
                 && $source[$afterOffset] === $this->wiki->delim
-                && !$afterIsBqStart);
+                && !$afterIsBqStart
+                && !($afterRule === 'Anchor' && $afterType === 'start'));
             // REFCORR302 (#880): live Wikidot collapses the trailing EOF newline
             // on native `* ` / `# ` list lines ending in scored `[[span_]]` (so
             // `* y [[span_]]z[[/span]]` and `# bar\n# [[span_]]baz[[/span]]` at EOF

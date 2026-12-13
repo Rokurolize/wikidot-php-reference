@@ -1,0 +1,17 @@
+{
+  "refcorr334-01": "<ul>\n<li>li1 <a href=\"#a1\"></a>\n<hr /></li>\n</ul>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n: t1 : d1\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<hr />",
+  "refcorr334-02": "* li1 <a href=\"#a1\"></a>\n<hr />",
+  "refcorr334-03": "<ol>\n<li>li1 <a href=\"#a1\"></a>\n<hr /></li>\n</ol>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "refcorr334-04": "<dl>\n<dt>t1</dt>\n<dd>d1 <a href=\"#a1\"></a>\n<hr /></dd>\n</dl>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>",
+  "refcorr334-05": "<ul>\n<li>li1 <a href=\"#a1\"></a>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n</li>\n</ul>\n<hr />",
+  "refcorr334-06": "<ul>\n<li>li1 <a href=\"#a1\"></a></li>\n</ul>\n<hr />\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"#a1\"></a></div>\n<p><a href=\"#a1\"></a></p>",
+  "refcorr334-07": "<blockquote>q1 <a href=\"#a1\"></a>\n<blockquote>\n<p>q2</p>\n</blockquote>\n<p>q3</p>\n</blockquote>\n<ul>\n<li>li1</li>\n</ul>\n<p>q4</p>",
+  "refcorr334-08": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ul>\n<li><a href=\"#a1\">li1</a></li>\n</ul>\n<p>q3</p>",
+  "refcorr334-09": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ol>\n<li><a href=\"#a1\">li1</a></li>\n</ol>\n<p>q3</p>",
+  "refcorr334-10": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<dl>\n<dt><a href=\"#a1\">t1</a></dt>\n<dd><a href=\"#a1\">d1</a></dd>\n</dl>\n<p>q3</p>",
+  "refcorr334-11": "<blockquote>\n<p>q1 <a href=\"#a1\">q2</a></p>\n</blockquote>\n<ul>\n<li><a href=\"#a1\">li1</a></li>\n</ul>\n<p>q4</p>",
+  "refcorr334-12": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+S171</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-H171</a></div>\n<div class=\"collapsible-block-content\">\n<ul>\n<li>u179</li>\n</ul>\n<p>** uu179 <span class=\"s179\">y179</span><a href=\"#w170\"></a></p>\n<ol>\n<li><a href=\"#w170\">o170</a></li>\n</ol>\n<p><a href=\"#w170\">## oo170 <span class=\"s170\">y170</span><span class=\"s171\"># sl171</span>* u172</a></p>\n<blockquote><a href=\"#w170\"></a>\n<p>bq173</p>\n<blockquote>\n<p>nbq173</p>\n</blockquote>\n</blockquote>\n</div>\n</div>\n</div>",
+  "refcorr334-13": "<ul>\n<li>u1</li>\n</ul>\n<p>** uu1 <span class=\"s1\">y1</span><a href=\"#w1\"></a></p>\n<ol>\n<li><a href=\"#w1\">o1</a></li>\n</ol>\n<p><a href=\"#w1\"></a></p>",
+  "refcorr334-14": "<ul>\n<li>u1 <span class=\"s1\">y1</span><a href=\"#w1\"></a></li>\n</ul>\n<p><a href=\"#w1\">body<br /></a></p>",
+  "refcorr334-15": "<dl>\n<dt>t1</dt>\n<dd>d1 <span class=\"s1\">y1</span><a href=\"#w1\"></a></dd>\n</dl>\n<p><a href=\"#w1\">body<br /></a></p>"
+}

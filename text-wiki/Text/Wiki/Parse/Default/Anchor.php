@@ -992,7 +992,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $scoredHeadingLead = true;
                         }
                     } elseif (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])(?:\n|\z)/', $body) === 1) {
-                        if (preg_match('/^(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])\n*\z/', $body) === 1
+                        // REFCORR334 (#976): also treat multi-line runs of void blocks
+                        // (e.g. `----\n~~~~` or `~~~~\n----`) as $scoredVoidBlockBody so
+                        // Anchor closes before the first void block and List/Deflist glue
+                        // the first void block onto the list/deflist line as on live Wikidot.
+                        if (preg_match('/^(?:(?:-{4,}|~{4,}[><]?|\[\[(?:f[<>])?toc(?: [^\n]*)?\]\])(?:\n+|\z))+\z/', $body) === 1
                             && !(preg_match('/^~{4,}[><]?\n*\z/', $body) === 1 && preg_match('/(?:^|\n)>+ [^\n]*\z/', $out) === 1)) {
                             $body = rtrim($body, "\n");
                             $scoredVoidBlockBody = true;
