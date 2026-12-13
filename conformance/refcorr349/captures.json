@@ -1,0 +1,59 @@
+{
+  "suite": "REFCORR349",
+  "issues": [],
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A single-threaded >=16.0s paced save + authenticated GET #page-content + ViewSourceModule verification",
+  "provenance": "Independent Gemini Oracle-Freeze Phase 6 OOD confirmation batch (5 live-verified probes gem-ood6-01..05)",
+  "cases": [
+    {
+      "id": "refcorr349-01",
+      "slug": "gem-ood6-01",
+      "issue": "",
+      "classification": "control",
+      "source": "[[ol_]]\nintro\n> q\n: a : b\n[[/ol]]",
+      "source_sha256": "1cddf790a5158982ffb21d6821d4a94f54570a7b2e2c78ca4d552b6c10e14d24",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>q</p>\n</blockquote>\n: a : b</li>\n</ol>"
+    },
+    {
+      "id": "refcorr349-02",
+      "slug": "gem-ood6-02",
+      "issue": "",
+      "classification": "control",
+      "source": "[[note]]\n[[ul_]]\nintro\n> q\n: a : b\n[[/ul]]\n[[/note]]",
+      "source_sha256": "d32da70d3e411b5fc715c6c7727586e6ede148998a56bd57392f01b3e055cf07",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr349-03",
+      "slug": "gem-ood6-03",
+      "issue": "",
+      "classification": "control",
+      "source": "[[collapsible show=\"s\" hide=\"h\"]]\n[[ol_]]\nintro\n----\n: a : b\n[[/ol]]\n[[/collapsible]]",
+      "source_sha256": "72d2165b0aacf212b0cbce87bc04c0d79c46bbd203097cc3053d2479d1efe54b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li style=\"list-style: none\">intro\n<hr />\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ol>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr349-04",
+      "slug": "gem-ood6-04",
+      "issue": "",
+      "classification": "divergence",
+      "source": "[[/ul]]\n[[div]]\n[[size 90%]] [[/size]] [[span]][[/span]]\n[[/div]]\n[[table]][[table class=\"z\"]][[row]][[cell]]v[[/cell]][[/row]][[/table]]",
+      "source_sha256": "4af10e2e43b8c5132492c02921b06f773aa82b0d3fbf10f0117ea43b79fd172e",
+      "saved_source_matches": true,
+      "live_html": "<p>[[/ul]]</p>\n<div>\n<p></p>\n</div>\n<br />\n[[table]]\n<table class=\"z\">\n<tr>\n<td>v</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "refcorr349-05",
+      "slug": "gem-ood6-05",
+      "issue": "",
+      "classification": "control",
+      "source": "+ Title [[span]][[/span]]\n: term : [[$ x^2 $]] https://example.com",
+      "source_sha256": "9a5be10f725532dee80f081fd30b3f7d47d233c1d9505e93c2698c14269c3625",
+      "saved_source_matches": true,
+      "live_html": "<h1 id=\"toc0\"><span>Title </span></h1>\n<dl>\n<dt>term</dt>\n<dd><span class=\"math-inline\">$x^2$</span> <a href=\"https://example.com\">https://example.com</a></dd>\n</dl>"
+    }
+  ]
+}
