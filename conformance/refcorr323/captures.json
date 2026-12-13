@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "round": "REFCORR323",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T11:13:01.376423+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#943"
+    ]
+  },
+  "cases": {
+    "rc323-01": {
+      "slug": "rc323-01",
+      "issue": "#943",
+      "desc": "repro 943 empty justify single nl size center",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]",
+      "source_sha256": "4ee8f7f985c0fe4bae66a1a89635766c30ba67f4052300239d4048cd87534a0c",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "3c55cb69518902d6cbffba9f74cb2b46924b6b1a821aeb4479fe3f774a624851"
+    },
+    "rc323-02": {
+      "slug": "rc323-02",
+      "issue": "#943",
+      "desc": "repro 943 nonempty justify single nl size center",
+      "source": "[[==]]\nbody\n[[/==]]\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]",
+      "source_sha256": "e06c6e0a2ffc8ee10ab37d9c8988ecd1a00ae18d686a4b2a9cfcba4f969818be",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\">\n<p>body</p>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "65c02bd8701f2e451e781225a7739291484b2a4ed020bc358b2927964554295a"
+    },
+    "rc323-03": {
+      "slug": "rc323-03",
+      "issue": "#943",
+      "desc": "center end single nl size center",
+      "source": "[[=]]\nfirst\n[[/=]]\n[[size 120%]]\n[[=]]\nsecond\n[[/=]]\n[[/size]]",
+      "source_sha256": "8b7be0e4bef5704e4ece50326e8521135ebf8d9309cca3f61aee7342bd490206",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: center;\">\n<p>first</p>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">second</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "66db03175ff54af611d2169b687fa29751cca252b03f8467dfc5f9cb6c9b7fd5"
+    },
+    "rc323-04": {
+      "slug": "rc323-04",
+      "issue": "#943",
+      "desc": "left end single nl size right",
+      "source": "[[<]]\nleft\n[[/<]]\n[[size 120%]]\n[[>]]\nright\n[[/>]]\n[[/size]]",
+      "source_sha256": "464615b00c4d29aa9808fa4a0fa8bd0bc75f7cd3a37f8d8c61dbc817f4375c78",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: left;\">\n<p>left</p>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: right;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">right</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "ae7c806fb804d67d49a11f7471de2596bcdd679c061fc333ff4ee5164353f1f4"
+    },
+    "rc323-05": {
+      "slug": "rc323-05",
+      "issue": "#943",
+      "desc": "right end single nl size justify",
+      "source": "[[>]]\nright\n[[/>]]\n[[size 150%]]\n[[==]]\njust\n[[/==]]\n[[/size]]",
+      "source_sha256": "c1508d1271c498feed8471e0de24c405e040fbcd08bdeec2aef0a143ee2cda6f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<p>right</p>\n</div>\n<br />\n<span style=\"font-size:150%;\"><br /></span>\n<div style=\"text-align: justify;\"><span style=\"font-size:150%;\"><br />\n<br /></span>\n<p><span style=\"font-size:150%;\">just</span></p>\n</div>\n<span style=\"font-size:150%;\"><br /></span>",
+      "live_html_sha256": "0ee5f243a13a252b5f6ca471fa63868ce2d0d35757d573c4e2759e0bf0015539"
+    },
+    "rc323-06": {
+      "slug": "rc323-06",
+      "issue": "#943",
+      "desc": "justify end single nl span center",
+      "source": "[[==]]\n[[/==]]\n[[span class=\"x\"]]\n[[=]]\nspanned center\n[[/=]]\n[[/span]]",
+      "source_sha256": "3124bdc600851d9dfc3d20244314f0608bad4ea9358ee5989f20de718bdcd9c0",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span class=\"x\"><br /></span>\n<div style=\"text-align: center;\"><span class=\"x\"><br />\n<br /></span>\n<p><span class=\"x\">spanned center</span></p>\n</div>\n<span class=\"x\"><br /></span>",
+      "live_html_sha256": "e658528301d774ee2e1c72bde2413881e2a8d15946ea7726684d3d2072f23b47"
+    },
+    "rc323-07": {
+      "slug": "rc323-07",
+      "issue": "#943",
+      "desc": "justify end blank line size center control",
+      "source": "[[==]]\n[[/==]]\n\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]",
+      "source_sha256": "399267b1e5ffc3bce6ae934f7c771c193669b9adc2940bd591222efd87c6e372",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<p><span style=\"font-size:120%;\"><br /></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "c0b7960375978277b6becb28794ad85ef9e0a6e846077bacc1b9822ac4562645"
+    },
+    "rc323-08": {
+      "slug": "rc323-08",
+      "issue": "#943",
+      "desc": "div end single nl size center",
+      "source": "[[div]]\ndivbody\n[[/div]]\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]",
+      "source_sha256": "8e0810a46c8d7a010ac961c7149f2d7af1e830db19886287b9931d14f5b77c7e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div>\n<p>divbody</p>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\">\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "a2cafb77b1c37fd569df73ea8661e745f270928819df3e33ca832048a391c9e0"
+    },
+    "rc323-09": {
+      "slug": "rc323-09",
+      "issue": "#943",
+      "desc": "note end single nl size center",
+      "source": "[[note]]\nnotebody\n[[/note]]\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]",
+      "source_sha256": "dc3cd10f9d309557e8ba9437fe0893f7dbaa4d86fc38982f2beff0ef6df06d5f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div class=\"wiki-note\">\n<p>notebody</p>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\">\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "523d82289e4cae402da1474ade49150400680b4469be36ed2dfe52646b1245c1"
+    },
+    "rc323-10": {
+      "slug": "rc323-10",
+      "issue": "#943",
+      "desc": "collapsible end single nl size center",
+      "source": "[[collapsible show=\"S\" hide=\"H\"]]\ncolbody\n[[/collapsible]]\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]",
+      "source_sha256": "dad0b3f1af8651888f5bfae899727cf3a91213a34ff1beb630fbcbea64232699",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p>colbody</p>\n</div>\n</div>\n</div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\">\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "f76a26c9aaebf5257c3c73ecb1202e0ae4a7e02486daf08b2be51027aac19d00"
+    },
+    "rc323-11": {
+      "slug": "rc323-11",
+      "issue": "#943",
+      "desc": "justify end single nl size div",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[div]]\nin div\n[[/div]]\n[[/size]]",
+      "source_sha256": "7c50980592269b9999603d3cdd8444ca3210d952b1fe666af774aa3ec9466120",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<div>\n<p><span style=\"font-size:120%;\">in div</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "5cdd43576258c6a6caa0acc56a3b12dd7956e2bccb94908544ccb11dfe69cfe4"
+    },
+    "rc323-12": {
+      "slug": "rc323-12",
+      "issue": "#943",
+      "desc": "justify end single nl size blockquote",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n> in bq\n[[/size]]",
+      "source_sha256": "fc2f8548c1803f18edcc547f857a626ee1b033ce5bc9e1ce3f6fd800546d5da5",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<blockquote>\n<p><span style=\"font-size:120%;\">in bq</span></p>\n</blockquote>",
+      "live_html_sha256": "4c83a10e4e38e9083e7c29c96197f75928ccfb561966bf37d1fadc58f9acb0d3"
+    },
+    "rc323-13": {
+      "slug": "rc323-13",
+      "issue": "#943",
+      "desc": "justify end single nl size hr and center",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n----\n[[=]]\nafter hr\n[[/=]]\n[[/size]]",
+      "source_sha256": "1c924aa528bf8e201c5f18a9626ce8a36c2dd2150bd49f7f4a945f0953c44ded",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<hr />\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">after hr</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "2c437d02dc1b7b9c38961d17fda063c8baf17566b014c24eb34d404b565be156"
+    },
+    "rc323-14": {
+      "slug": "rc323-14",
+      "issue": "#943",
+      "desc": "justify end single nl inline size text",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]inline sized[[/size]]",
+      "source_sha256": "8ebf90ba2718bdd5107e8bc904066b1f8ff4bdb13588d7e2899135033517e30e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\">inline sized</span>",
+      "live_html_sha256": "342cf3c10f3c9c21e196441e841d80d22fac10f5e83c1c026ee0e55e81aa9d30"
+    },
+    "rc323-15": {
+      "slug": "rc323-15",
+      "issue": "#943",
+      "desc": "justify end single nl unclosed size center",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[=]]\nunclosed size\n[[/=]]",
+      "source_sha256": "a07e756dfcd6e1caf2bacb9d6567cc866036cb1c06284381b41e3ad989445474",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n[[size 120%]]<br />\n<div style=\"text-align: center;\">\n<p>unclosed size</p>\n</div>",
+      "live_html_sha256": "c07d5220adc045cb384b1bd9967762a05fa0b5b338949c1b2ef27fd0f2261e1c"
+    },
+    "rc323-16": {
+      "slug": "rc323-16",
+      "issue": "#943",
+      "desc": "repro 943 full fz243 06 combined",
+      "source": "[[==]]\njustified text\n[[=]]\nnested center\n[[/=]]\n[[/==]]\n[[==]]\n[[/==]]\n[[size 120%]]\n[[=]]\nsized center\n[[/=]]\n[[/size]]\n> [[>]]\n> right in bq\n[[/>]]",
+      "source_sha256": "288d6c8193c479b0c42a990e3f0c9b381d0d244a8165b9af7d9d83e8c5b05f51",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:13:01.376423+00:00",
+      "live_html": "<div style=\"text-align: justify;\">\n<p>justified text<br /></p>\n<div style=\"text-align: center;\">\n<p>nested center</p>\n</div>\n</div>\n<br />\n<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br /></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">sized center</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>\n<blockquote>\n<div style=\"text-align: right;\">\n<p>right in bq</p>\n</div>\n</blockquote>",
+      "live_html_sha256": "043166975967b10192755742bebd796173a3f6803da114d7613406eb89cbe1e5"
+    }
+  }
+}

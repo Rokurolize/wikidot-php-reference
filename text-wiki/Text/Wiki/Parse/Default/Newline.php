@@ -372,6 +372,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                     ? $this->wiki->tokens[$tokId[$lastIndex]] : null;
 
                 $directInlineLead = false;
+                $directLeadAfterDivalignEnd = false;
                 if ($edgeTok !== null
                     && isset($spanSizeRules[$edgeTok[0]])
                     && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start') {
@@ -386,6 +387,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                             && isset($prevTok[1]['type']) && $prevTok[1]['type'] === 'end'
                             && isset($blockLeadRules[$prevTok[0]])) {
                             $directInlineLead = true;
+                            if ($prevTok[0] === 'Divalign') {
+                                $directLeadAfterDivalignEnd = true;
+                            }
                         } elseif ($prevTok !== null
                             && preg_match('/\A\n[ \t]*\z/', $between) === 1
                             && $prevTok[0] === 'Size'
@@ -410,7 +414,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                 substr($src, $openerEnd, 200), $bm)) {
                                 $bodyTok = isset($this->wiki->tokens[(int)$bm[1]])
                                     ? $this->wiki->tokens[(int)$bm[1]] : null;
-                                if ($bodyTok !== null && $bodyTok[0] === 'Blockquote') {
+                                if ($bodyTok !== null && $bodyTok[0] === 'Blockquote' && !$directLeadAfterDivalignEnd) {
                                     $directInlineLead = false;
                                 }
                             }
@@ -465,7 +469,7 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                     && !$scopeHasContentParagraphBreak && !$endsAfterWhitespaceOnlyLine;
 
                 $directBeforeBlockedHoriz = false;
-                if ($directInlineLead && $beforeHoriz
+                if ($directInlineLead && $beforeHoriz && !$directLeadAfterDivalignEnd
                     && preg_match_all($placeholder, $after, $directRestTokens, PREG_OFFSET_CAPTURE)) {
                     $directScanDepth = 1;
                     foreach ($directRestTokens[1] as $directTid) {
@@ -499,9 +503,12 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 $scopeOpenedInsideContainer = $scopeFrame['openedInsideContainer'];
 
                 $divalignLeadingBreaks = false;
-                if ($edgeTok !== null && $edgeTok[0] === 'Divalign'
-                    && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start'
-                    && isset($edgeTok[1]['align']) && $edgeTok[1]['align'] === 'center') {
+                $isDivalignStartEdge = ($edgeTok !== null && $edgeTok[0] === 'Divalign'
+                    && isset($edgeTok[1]['type']) && $edgeTok[1]['type'] === 'start');
+                $isCenterDivalignStart = $isDivalignStartEdge
+                    && isset($edgeTok[1]['align']) && $edgeTok[1]['align'] === 'center';
+                if ($isCenterDivalignStart
+                    || ($isDivalignStartEdge && $scopeAfterBlockEnd && $scopePrevBlockRule === 'Divalign')) {
                     $divalignLeadingBreaks = true;
                     if ($scopeTok !== null) {
                         $alreadySupplied = !empty($scopeTok[1]['loose_scope_content_breaks']);
@@ -543,9 +550,18 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                                     }
                                 }
                             }
-                            $alreadySupplied = !$hasOrdinaryText && !$hasBlockquote
+                            $singleNlAfterDivalignEnd = $scopeAfterBlockEnd
+                                && $scopePrevBlockRule === 'Divalign'
+                                && !$hasOrdinaryText && !$hasBlockquote
                                 && preg_match('/\A\s*\z/', $beforeEdgeText) === 1
                                 && substr_count($beforeEdgeText, "\n") === 1;
+                            $alreadySupplied = !$singleNlAfterDivalignEnd
+                                && !$hasOrdinaryText && !$hasBlockquote
+                                && preg_match('/\A\s*\z/', $beforeEdgeText) === 1
+                                && substr_count($beforeEdgeText, "\n") === 1;
+                            if (!$isCenterDivalignStart && !$singleNlAfterDivalignEnd) {
+                                $alreadySupplied = true;
+                            }
 
                             $hasPriorInlineParagraphBreak = false;
                             $scopeSegmentText = preg_replace($placeholder, 'X', $beforeEdge);
@@ -703,7 +719,9 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                         }
                         $scanOffset += strlen($nm[0][0]);
                     }
-                    if ($beforeCenteredDivalign && $divalignSegmentBreaks) {
+                    if (($beforeCenteredDivalign && $divalignSegmentBreaks)
+                        || ($directLeadAfterDivalignEnd && !$crossesEnclosingBlockEnd
+                            && isset($nextTok) && $nextTok !== null && $nextTok[0] === 'Div')) {
                         $beforeCollapsible = false;
                     }
                     if ($directInlineLeadForBreaks || $looseScopeContentBreaks) {
