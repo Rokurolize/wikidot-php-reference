@@ -57,30 +57,6 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
     public $regex = '/\[\[span(\s.[^\]]*)?\]\]((?:(?R)|.)*?)\[\[\/span\]\]/msi';
 
     /**
-     * REFCORR13: the one attribute-value normalizer shared by Div, Span and
-     * the Anchor attribute consumer. Drop the live-discarded C0 class D
-     * (every byte below 0x20 except TAB 9, LF 10, CR 13 and ESC 27; DEL is
-     * kept), collapse runs of space/tab/CR/LF to one space, and trim both
-     * ends over the ctype_space / PCRE \s set. Live applies the same rule to
-     * a Span's technical values; REFCORR12 left them raw, so class, data-*
-     * and type carried authored leading/trailing spaces that live trims
-     * (C-R5F-R1-1/2/3, C-R5F-S1-2). The id path keeps its own u- isolation.
-     */
-    function normalizeValue($value) {
-        return Text_Wiki_Internal_WikidotAttrNormalizer::normalizeValue($value);
-    }
-
-    /**
-     * Live user-id isolation collapses ASCII whitespace and prefixes "u-"
-     * unless the value already begins with it; Unicode separator characters
-     * are literal id characters, not whitespace; VT and FF are discarded
-     * control bytes rather than whitespace.
-     */
-    function isolateId($value) {
-        return Text_Wiki_Internal_WikidotAttrNormalizer::isolateId($value);
-    }
-
-    /**
      *
      * Generates a token entry for the matched text.  Token options are:
      *
