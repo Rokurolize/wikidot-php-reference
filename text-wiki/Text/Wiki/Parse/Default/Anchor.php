@@ -190,13 +190,20 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
         }
 
         $this->collapseEmptyAnchorMultiplicity();
-        $source = $this->wiki->source;
 
         if (!isset($this->wiki->vars['scored_anchors']) || !is_array($this->wiki->vars['scored_anchors'])) {
             $this->wiki->vars['scored_anchors'] = array();
         }
 
         $pattern = '/\[\[a(_)?(?:\s+([^\s\]][^\]]*))?\]\](.*?)\[\[\/a\]\]/si';
+        $openerPattern = '/\[\[a(_)?(?:\s+([^\s\]][^\]]*))?\]\]/si';
+        $anchorTagPattern = '/\[\[a(?:_)?(?:\s+[^\s\]][^\]]*)?\]\]|\[\[\/a\]\]/si';
+
+        for ($pass = 0; $pass < 16; $pass++) {
+        $source = $this->wiki->source;
+        if (stripos($source, '[[a') === false) {
+            return;
+        }
         if (!preg_match_all($pattern, $source, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
             return;
         }
@@ -204,7 +211,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
         $out = '';
         $cursor = 0;
         $srcLen = strlen($source);
-        $openerPattern = '/\[\[a(_)?(?:\s+([^\s\]][^\]]*))?\]\]/si';
+        $hasNestedSiblings = false;
 
         foreach ($matches as $m) {
             $fullStart = $m[0][1];
@@ -238,16 +245,47 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 $consumedLen = 0;
                 $closeCount = 0;
                 $scanOff = 0;
-                while ($closeCount < $numInner
-                    && preg_match('/^(.*?)\[\[\/a\]\]/is', substr($restAfter, $scanOff), $cm)) {
-                    if (preg_match($openerPattern, $cm[1])) {
+                $matchHasSiblings = false;
+                // REFCORR266 (#728): track balanced nested [[a...]]/[[/a]] depth
+                // while scanning $restAfter for matching outer [[/a]] closers so
+                // sibling inner [[a]]...[[/a]] pairs do not prematurely abort the
+                // lookahead; any traversed sibling inner anchors are parsed on a
+                // follow-up pass.
+                while ($closeCount < $numInner) {
+                    $relDepth = 0;
+                    $sawSibling = false;
+                    $foundClose = false;
+                    $tagOff = $scanOff;
+                    while (preg_match($anchorTagPattern, $restAfter, $tm, PREG_OFFSET_CAPTURE, $tagOff)) {
+                        $tokStr = $tm[0][0];
+                        $tokPos = $tm[0][1];
+                        $tokEnd = $tokPos + strlen($tokStr);
+                        if (strncasecmp($tokStr, '[[/a]]', 6) === 0) {
+                            if ($relDepth > 0) {
+                                $relDepth--;
+                            } else {
+                                $part = substr($restAfter, $scanOff, $tokPos - $scanOff);
+                                $consumedText .= $part;
+                                $consumedParts[] = $part;
+                                $scanOff = $tokEnd;
+                                $consumedLen = $scanOff;
+                                $closeCount++;
+                                if ($sawSibling) {
+                                    $hasNestedSiblings = true;
+                                    $matchHasSiblings = true;
+                                }
+                                $foundClose = true;
+                                break;
+                            }
+                        } else {
+                            $relDepth++;
+                            $sawSibling = true;
+                        }
+                        $tagOff = $tokEnd;
+                    }
+                    if (!$foundClose) {
                         break;
                     }
-                    $consumedText .= $cm[1];
-                    $consumedParts[] = $cm[1];
-                    $scanOff += strlen($cm[0]);
-                    $consumedLen = $scanOff;
-                    $closeCount++;
                 }
 
                 // REFCORR96 (#2568): standalone single-case live pages prove
@@ -601,7 +639,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             && (($nextPos < $srcLen && $source[$nextPos] === "\n"
                                     && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
                                     && !preg_match('/^\[\[\/(?:li|ul|ol|div|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
-                                || ($numParts >= 2 && trim(substr($source, $nextPos), "\n") === ''))) {
+                                || (($numParts >= 2 || $matchHasSiblings) && trim(substr($source, $nextPos), "\n") === ''))) {
                             if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
                                 // REFCORR233 (#603) + REFCORR236 (#621): keep trailing \n after block line
                                 // and only emit a post-closer Newline token before non-block text.
@@ -1045,6 +1083,10 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
         }
 
         $this->wiki->source = $out;
+        if (!$hasNestedSiblings) {
+            break;
+        }
+        }
     }
 
     function collapseEmptyAnchorMultiplicity()
