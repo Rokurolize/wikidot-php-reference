@@ -1,0 +1,214 @@
+{
+  "provenance": {
+    "round": "REFCORR324",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "B",
+    "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule textarea verification",
+    "captured_at": "2026-12-13T11:23:23.555649+00:00",
+    "saved_source_matches": true,
+    "issues": [
+      "#945",
+      "#946"
+    ]
+  },
+  "cases": {
+    "rc324-01": {
+      "slug": "rc324-01",
+      "issue": "#945",
+      "desc": "divalign end size before collapsible",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[collapsible show=\"S\" hide=\"H\"]]\nin col\n[[/collapsible]]\n[[/size]]",
+      "source_sha256": "17261ef8c661432d8d2b47b7d6cc4b9c1a62cde12748b079da3afb4f44987cd8",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">in col</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "1435d4c76796dd564e6c675866357927daf8b22cfafe55eef284f234d2dcee1f"
+    },
+    "rc324-02": {
+      "slug": "rc324-02",
+      "issue": "#945",
+      "desc": "divalign end size before tableadv",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[table]][[row]][[cell]]\nc1\n[[/cell]][[/row]][[/table]]\n[[/size]]",
+      "source_sha256": "f683c8dd9ce35156b5a0162a2c179f01e3b67369c30a906482a2717d8696f604",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<br /></span>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>",
+      "live_html_sha256": "fcdf8e37727083f962ed6a30bdb970fbe873443849792a9fb1fccde679e56b26"
+    },
+    "rc324-03": {
+      "slug": "rc324-03",
+      "issue": "#945",
+      "desc": "divalign end span before collapsible and tableadv",
+      "source": "[[=]]\nm\n[[/=]]\n[[span class=\"s\"]]\n[[collapsible show=\"S\" hide=\"H\"]]\ncol\n[[/collapsible]]\n[[/span]]\n[[>]]\nr\n[[/>]]\n[[span class=\"t\"]]\n[[table]][[row]][[cell]]\nc1\n[[/cell]][[/row]][[/table]]\n[[/span]]",
+      "source_sha256": "2486a2dbf62963168bb31e06910f6cd2dba81a2d02f918d20c4a663725f3471b",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: center;\">\n<p>m</p>\n</div>\n<br />\n<span class=\"s\"><br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span class=\"s\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span class=\"s\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span class=\"s\">col</span></p>\n</div>\n</div>\n</div>\n<span class=\"s\"><br /></span><br />\n<div style=\"text-align: right;\">\n<p>r</p>\n</div>\n<br />\n<span class=\"t\"><br />\n<br /></span>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>",
+      "live_html_sha256": "b070944f0499a8435c04e148c4542b65540c11dd783e6766116e6e90d9b41f7e"
+    },
+    "rc324-04": {
+      "slug": "rc324-04",
+      "issue": "#945",
+      "desc": "divalign end size lead text before div",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]lead\n[[div]]\nin div\n[[/div]]\n[[/size]]",
+      "source_sha256": "99af381c80b8a0f42ff66a3d8202f7f05d99a44dd3be914eac807cc7100dda78",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\">lead<br />\n<br /></span>\n<div>\n<p><span style=\"font-size:120%;\">in div</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "4c91d2e74717180e284d68c1afad7361f412eab37938bd09e717e3996c42f32b"
+    },
+    "rc324-05": {
+      "slug": "rc324-05",
+      "issue": "#945",
+      "desc": "divalign end size lead text before collapsible",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]lead\n[[collapsible show=\"S\" hide=\"H\"]]\nin col\n[[/collapsible]]\n[[/size]]",
+      "source_sha256": "28e0c4b245e05ff7d5768211d37668ce30e079dd43c6d39c8783c642f5f58f1e",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\">lead<br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:120%;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></span></div>\n<div class=\"collapsible-block-content\">\n<p><span style=\"font-size:120%;\">in col</span></p>\n</div>\n</div>\n</div>\n<span style=\"font-size:120%;\"><br /></span>",
+      "live_html_sha256": "fe4921e63da178f3b6174c9ae21de6b9adcf1170d98c6e4f0a574ff05c4b1ea9"
+    },
+    "rc324-06": {
+      "slug": "rc324-06",
+      "issue": "#945",
+      "desc": "divalign end size lead text before tableadv",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]lead\n[[table]][[row]][[cell]]\nc1\n[[/cell]][[/row]][[/table]]\n[[/size]]",
+      "source_sha256": "d375a653582ef1800db16640bd54de655c7722959ff3f36e399a5f6802290c90",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\">lead<br />\n<br /></span>\n<table>\n<tr>\n<td>c1</td>\n</tr>\n</table>",
+      "live_html_sha256": "4790a4a58137d159a138592ebde1720e81624b1f8bc0ff3d6e416e6bc26c7053"
+    },
+    "rc324-07": {
+      "slug": "rc324-07",
+      "issue": "#945",
+      "desc": "divalign end span lead text before div",
+      "source": "[[>]]\nr\n[[/>]]\n[[span class=\"s\"]]lead\n[[div]]\nin div\n[[/div]]\n[[/span]]",
+      "source_sha256": "85f711ce0b507d48c3ec152fec5f11a10880d5a52021f7b1c8daabd4406ba09f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<p>r</p>\n</div>\n<br />\n<span class=\"s\">lead<br />\n<br /></span>\n<div>\n<p><span class=\"s\">in div</span></p>\n</div>\n<span class=\"s\"><br /></span>",
+      "live_html_sha256": "3349b43514cb1b834a56f90262395ab1ff55aad0a8c4f6925e876c559f3e7f09"
+    },
+    "rc324-08": {
+      "slug": "rc324-08",
+      "issue": "#945",
+      "desc": "divalign end size before pipetable control",
+      "source": "[[=]]\nmid\n[[/=]]\n[[size 110%]]\n|| a || b ||\n[[/size]]",
+      "source_sha256": "8bda85b90abd5af678e569126e65aa14964e26a5b49e3a48d771f2e2337028f5",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: center;\">\n<p>mid</p>\n</div>\n<br />\n<span style=\"font-size:110%;\"><br /></span>\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>",
+      "live_html_sha256": "f8db99a9e63078d6d5d2a9c1b79768eac06dd1efeb4c71791e9be63c3b087565"
+    },
+    "rc324-09": {
+      "slug": "rc324-09",
+      "issue": "#946",
+      "desc": "divalign end anchor before center",
+      "source": "[[==]]\n[[/==]]\n[[a href=\"#x\"]]\n[[=]]\nanchored center\n[[/=]]\n[[/a]]",
+      "source_sha256": "0dcf5086d0286ea6aaba1070e6e32c81af87dd6e7a89560b03bc0cc3b66939ec",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<a href=\"#x\"><br /></a>\n<div style=\"text-align: center;\">\n<p>anchored center</p>\n</div>\n<br />",
+      "live_html_sha256": "b4c50b1b649145ae9b70480e9228135ed9d032435155918dcbf5b295ebf89336"
+    },
+    "rc324-10": {
+      "slug": "rc324-10",
+      "issue": "#946",
+      "desc": "divalign end anchor before div",
+      "source": "[[>]]\nr\n[[/>]]\n[[a href=\"#y\"]]\n[[div]]\nanchored div\n[[/div]]\n[[/a]]",
+      "source_sha256": "a284cfe77751380a5914e19b84239598c62aa9debd22c45b802894029091a2f0",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: right;\">\n<p>r</p>\n</div>\n<br />\n<a href=\"#y\"><br />\n<br /></a>\n<div>\n<p>anchored div</p>\n</div>\n<br />",
+      "live_html_sha256": "07758d8fd74f688056415258956e1a812fdfe1b5deccf4867f2f69c25981a60e"
+    },
+    "rc324-11": {
+      "slug": "rc324-11",
+      "issue": "#946",
+      "desc": "divalign end anchor before collapsible",
+      "source": "[[==]]\n[[/==]]\n[[a href=\"#c\"]]\n[[collapsible show=\"S\" hide=\"H\"]]\ncol\n[[/collapsible]]\n[[/a]]",
+      "source_sha256": "630e98d0ef9fe75cc54d90eefc6da63003a6278b1ddf2d7f32cc2a5ae81bbaba",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<a href=\"#c\"><br />\n<br /></a>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p>col</p>\n</div>\n</div>\n</div>\n<br />",
+      "live_html_sha256": "aba8af4d3f7c6eefc017dd92a561da6a6d3ffd400338a7e5ded56e81e26580ae"
+    },
+    "rc324-12": {
+      "slug": "rc324-12",
+      "issue": "#946",
+      "desc": "divalign end anchor before right align",
+      "source": "[[==]]\n[[/==]]\n[[a href=\"#r\"]]\n[[>]]\nanchored right\n[[/>]]\n[[/a]]",
+      "source_sha256": "acb6e18308d728a7d8ec85a8e37c412cd8c60cb3350001990bdff257d81fdef7",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<a href=\"#r\"><br /></a>\n<div style=\"text-align: right;\">\n<p>anchored right</p>\n</div>\n<br />",
+      "live_html_sha256": "25211de11ce2557373cf8351dab01b5af8570262139edce11eea1d43b2655e7f"
+    },
+    "rc324-13": {
+      "slug": "rc324-13",
+      "issue": "#946",
+      "desc": "divalign end nested size span before center",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[span class=\"s\"]]\n[[=]]\nnested\n[[/=]]\n[[/span]]\n[[/size]]",
+      "source_sha256": "258b2ca911c1950c1fb885761172059c1cc8b7a2e26702b478a530b4a91f5a93",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<span class=\"s\"><br /></span></span>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">nested</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />",
+      "live_html_sha256": "67ca283b9be37297872da6d0fee9e10959e0b3280e00e557d1436c666d4f157b"
+    },
+    "rc324-14": {
+      "slug": "rc324-14",
+      "issue": "#946",
+      "desc": "divalign end nested span size before right",
+      "source": "[[<]]\nl\n[[/<]]\n[[span class=\"s\"]]\n[[size 120%]]\n[[>]]\nnested right\n[[/>]]\n[[/size]]\n[[/span]]",
+      "source_sha256": "287646880970684bffc1d32392defbbb0abcec9103ebabcb209338ab2960be2b",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: left;\">\n<p>l</p>\n</div>\n<br />\n<span class=\"s\"><br />\n<span style=\"font-size:120%;\"><br /></span></span>\n<div style=\"text-align: right;\"><span class=\"s\"><br />\n<br /></span>\n<p><span class=\"s\">nested right</span></p>\n</div>\n<span class=\"s\"><br /></span><br />",
+      "live_html_sha256": "adcc9e1c90ad9a820691c511320e274e0ef40dc670d12020e09e1fa11c8c7a98"
+    },
+    "rc324-15": {
+      "slug": "rc324-15",
+      "issue": "#946",
+      "desc": "divalign end nested size span before div",
+      "source": "[[==]]\n[[/==]]\n[[size 120%]]\n[[span class=\"s\"]]\n[[div]]\nnested div\n[[/div]]\n[[/span]]\n[[/size]]",
+      "source_sha256": "4c0748f428924ddd1123c003c2fcb324c3c02fb6f6ac0cb213cc4f57e811df43",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<span style=\"font-size:120%;\"><br />\n<span class=\"s\"><br />\n<br /></span></span>\n<div>\n<p><span style=\"font-size:120%;\">nested div</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />",
+      "live_html_sha256": "3728cdaab4ba2e6ce1a280c6173961a835f5f3510999581425cdfd92e2dfa45a"
+    },
+    "rc324-16": {
+      "slug": "rc324-16",
+      "issue": "#946",
+      "desc": "blank line nested size span before center control",
+      "source": "[[==]]\n[[/==]]\n\n[[size 120%]]\n[[span class=\"s\"]]\n[[=]]\nctrl\n[[/=]]\n[[/span]]\n[[/size]]",
+      "source_sha256": "5f46e9cf7d40296fa505b00f6de699d680be2e654b44fc513ae2a7866487ba08",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<p><span style=\"font-size:120%;\"><br />\n<span class=\"s\"><br /></span></span></p>\n<div style=\"text-align: center;\"><span style=\"font-size:120%;\"><br />\n<br /></span>\n<p><span style=\"font-size:120%;\">ctrl</span></p>\n</div>\n<span style=\"font-size:120%;\"><br /></span><br />",
+      "live_html_sha256": "5911a0624951d778cacdf3f7ce78f2f2f31b5425ba7415a7981ce421ce0d7dae"
+    },
+    "rc324-17": {
+      "slug": "rc324-17",
+      "issue": "#946",
+      "desc": "blank line anchor before center and div control",
+      "source": "[[==]]\n[[/==]]\n\n[[a href=\"#x\"]]\n[[=]]\nctrl\n[[/=]]\n[[/a]]\n\n[[a href=\"#y\"]]\n[[div]]\nctrl2\n[[/div]]\n[[/a]]",
+      "source_sha256": "e79e3f2c7a95eba7001c8eb31500344c0858a9e0e69ca56fb7f1398c1e01ab3f",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<p><a href=\"#x\"><br /></a></p>\n<div style=\"text-align: center;\">\n<p>ctrl</p>\n</div>\n<br />\n<p><a href=\"#y\"></a></p>\n<div><a href=\"#y\"></a>\n<p>ctrl2</p>\n</div>\n<br />",
+      "live_html_sha256": "b7490d99237fb7212b42dddab930506fac6a839d2d8d4f27c2aa4f5efcd8eb6d"
+    },
+    "rc324-18": {
+      "slug": "rc324-18",
+      "issue": "#946",
+      "desc": "divalign end anchor lead text before div",
+      "source": "[[==]]\n[[/==]]\n[[a href=\"#z\"]]lead\n[[div]]\nanchored div\n[[/div]]\n[[/a]]",
+      "source_sha256": "36ef5bb42d1c2848bf3efaf751cb033942a73df53e296b567a5d4070a5d7b642",
+      "saved_source_matches": true,
+      "captured_at": "2026-12-13T11:23:23.555649+00:00",
+      "live_html": "<div style=\"text-align: justify;\"></div>\n<br />\n<a href=\"#z\">lead<br />\n<br /></a>\n<div>\n<p>anchored div</p>\n</div>\n<br />",
+      "live_html_sha256": "8a38da10971a3756ef60642f6dd2cbbd6ac9de7aec3ae35638e3d274806b6954"
+    }
+  }
+}
