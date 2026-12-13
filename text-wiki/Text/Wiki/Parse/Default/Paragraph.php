@@ -1328,6 +1328,48 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return false;
     }
 
+    // REFCORR263 (#717): check whether a run has any non-whitespace text or
+    // non-closing token after a native list item closer (bullet_item_end /
+    // number_item_end). When an aligned/floated [[image]] splits the final
+    // native list item into its own trailing run (`text<item_end><list_end>`),
+    // live Wikidot keeps the trailing text bare inside <li> rather than
+    // wrapping it in <p>.
+    protected function runHasNonCloseAfterNativeListItemEnd(array $segments) {
+        $seenItemEnd = false;
+        foreach ($segments as $seg) {
+            if (isset($seg['token'])) {
+                $tid = $seg['token'];
+                if (!isset($this->wiki->tokens[$tid])) {
+                    if ($seenItemEnd) {
+                        return true;
+                    }
+                    continue;
+                }
+                $tok = $this->wiki->tokens[$tid];
+                $ruleLower = strtolower($tok[0]);
+                $ty = Text_Wiki_Internal_TokenTraits::tokenType($tok);
+                $isNativeClose = ($ruleLower === 'list'
+                    && ($ty === 'bullet_item_end' || $ty === 'number_item_end'
+                        || $ty === 'bullet_list_end' || $ty === 'number_list_end'));
+                if (!$seenItemEnd) {
+                    if ($ruleLower === 'list'
+                        && ($ty === 'bullet_item_end' || $ty === 'number_item_end')) {
+                        $seenItemEnd = true;
+                    }
+                    continue;
+                }
+                if (!$isNativeClose) {
+                    return true;
+                }
+                continue;
+            }
+            if ($seenItemEnd && isset($seg['text']) && trim($seg['text']) !== '') {
+                return true;
+            }
+        }
+        return !$seenItemEnd;
+    }
+
     protected function runHasExplicitNoneItemEnd($run) {
         return Text_Wiki_Internal_TokenStream::anyToken(
             $run,
@@ -1408,6 +1450,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 if ($type === 'explicit_list_end' && !empty($tok[1]['no_li_root'])
                     && (($hasExplicitListStart && !$this->runHasScoredAnchorAfterListEnd($segments))
                         || !$this->runHasTrailingTextAfterListEnd($segments))) {
+                    return $run;
+                }
+                if (($type === 'bullet_item_end' || $type === 'number_item_end')
+                    && !$this->runHasNonCloseAfterNativeListItemEnd($segments)) {
                     return $run;
                 }
                 if ($type === 'explicit_br_no_nl'

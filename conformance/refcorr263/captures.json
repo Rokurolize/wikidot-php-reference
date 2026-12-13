@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "round": "REFCORR263",
+    "date": "2026-12-13",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "Account B",
+    "capture_method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule",
+    "saved_source_matches": true,
+    "issues": [
+      "Rokurolize/wikidot-php-reference#717"
+    ]
+  },
+  "cases": {
+    "rc263-01": {
+      "slug": "w117-fix717-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-01",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f<image http://example.com/a.png alt=\"inlist\"]] text",
+      "source_sha256": "b6fde62e79ed3c9df680cf1f6859541ee6807abd282926d0395315ed419bd7b0",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"inlist\" class=\"image\" /></div>\ntext</li>\n</ul>",
+      "live_html_sha256": "218c62606e1978e7bddec1db06126b4d4346fe54f034e336b5c2e8df1de2ee5c",
+      "saved_source_matches": true
+    },
+    "rc263-02": {
+      "slug": "w117-fix717-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-02",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f>image http://example.com/a.png alt=\"r\"]] text",
+      "source_sha256": "bda05014cb6cd57cc72ce2727b7c1dfa69bd29b0499c9ab68f4cac0a3fc8fd0a",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatright\"><img src=\"http://example.com/a.png\" alt=\"r\" class=\"image\" /></div>\ntext</li>\n</ul>",
+      "live_html_sha256": "586dfde80c084cd88cc91e44270e5b249f4daa3cd50a7b3a329639b3f171f491",
+      "saved_source_matches": true
+    },
+    "rc263-03": {
+      "slug": "w117-fix717-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-03",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "# [[=image http://example.com/a.png alt=\"c\"]] text",
+      "source_sha256": "c4b0e086b2372a0927ec20e17f5078583713427de93b98755cf5f64227d6baca",
+      "live_html": "<ol>\n<li>\n<div class=\"image-container aligncenter\"><img src=\"http://example.com/a.png\" alt=\"c\" class=\"image\" /></div>\ntext</li>\n</ol>",
+      "live_html_sha256": "9fa7add0e740d0babbd1899b6f657e46cfcdd2fa0e5dd7d946a55a31e64de170",
+      "saved_source_matches": true
+    },
+    "rc263-04": {
+      "slug": "w117-fix717-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-04",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[<image http://example.com/a.png alt=\"l\"]] text",
+      "source_sha256": "91759d2e734245827481bed6fd78ee46130bfe8c9cbfb8e9e2ba8b914d8fbc2e",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container alignleft\"><img src=\"http://example.com/a.png\" alt=\"l\" class=\"image\" /></div>\ntext</li>\n</ul>",
+      "live_html_sha256": "67c32aab42f20c8424e8a72cca58112743c32480294a8ebaeb440d31dc661057",
+      "saved_source_matches": true
+    },
+    "rc263-05": {
+      "slug": "w117-fix717-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-05",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "# [[>image http://example.com/a.png alt=\"r\"]] text",
+      "source_sha256": "669665c74a58df92d3fe7d0a296be0b4b6e3c9c7cda74fe738894ef33a29856e",
+      "live_html": "<ol>\n<li>\n<div class=\"image-container alignright\"><img src=\"http://example.com/a.png\" alt=\"r\" class=\"image\" /></div>\ntext</li>\n</ol>",
+      "live_html_sha256": "ce544eb6d71140d3f787c1b39dfa3e2ce5b90469be7ee55bcd3dd5fdbf66ebd2",
+      "saved_source_matches": true
+    },
+    "rc263-06": {
+      "slug": "w117-fix717-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-06",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* lead [[f<image http://example.com/a.png alt=\"m\"]] tail",
+      "source_sha256": "acce3ae387d2664d044c9b9b34c0c6472d8199aa1cdc58176d10001e6464930a",
+      "live_html": "<ul>\n<li>lead\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"m\" class=\"image\" /></div>\ntail</li>\n</ul>",
+      "live_html_sha256": "cfb2ad89caae84a4d4a2e3c46d3ff2514a60f83cb5252810f904b1689335b15a",
+      "saved_source_matches": true
+    },
+    "rc263-07": {
+      "slug": "w117-fix717-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-07",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* a\n * [[f<image http://example.com/a.png alt=\"n\"]] nested-tail",
+      "source_sha256": "80925c24fc907f59401d027d65ab2c06776006e00dd9eaff0a1172810ab377b8",
+      "live_html": "<ul>\n<li>a\n<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"n\" class=\"image\" /></div>\nnested-tail</li>\n</ul>\n</li>\n</ul>",
+      "live_html_sha256": "e51625bcc001d5c1c0307fb900cf39b2748a31f6eecee8067f516d4ec93bb1c8",
+      "saved_source_matches": true
+    },
+    "rc263-08": {
+      "slug": "w117-fix717-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-08",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* a\n # [[=image http://example.com/a.png alt=\"n2\"]] nested-num-tail",
+      "source_sha256": "a6500770d9de32b4a698e38aa4cf7daae9845927c2c064723e36fd5942161a83",
+      "live_html": "<ul>\n<li>a\n<ol>\n<li>\n<div class=\"image-container aligncenter\"><img src=\"http://example.com/a.png\" alt=\"n2\" class=\"image\" /></div>\nnested-num-tail</li>\n</ol>\n</li>\n</ul>",
+      "live_html_sha256": "f39bc49441184a24e3019bdf58ca3602b209fb6049c0f88d5e53a0ffbe4d6a08",
+      "saved_source_matches": true
+    },
+    "rc263-09": {
+      "slug": "w117-fix717-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-09",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* a\n * [[f<image http://example.com/a.png alt=\"n3\"]] sub-tail\n* outer-next",
+      "source_sha256": "84f14d9a522869f1710978d757d0cd38ee70e5494ffdde5bde5946a6bee8c855",
+      "live_html": "<ul>\n<li>a\n<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"n3\" class=\"image\" /></div>\nsub-tail</li>\n</ul>\n</li>\n<li>outer-next</li>\n</ul>",
+      "live_html_sha256": "61b3f040b99425013fc50a2ccc32fcd209e09ac0f5a484fab5d155ab0a445ca1",
+      "saved_source_matches": true
+    },
+    "rc263-10": {
+      "slug": "w117-fix717-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-10",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f<image http://example.com/a.png alt=\"i1\"]] text\n* second",
+      "source_sha256": "4c3f3bc9dd57a4d89a0121d8a22a67c52367bfa693167dc582c4c767d35f4306",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\ntext</li>\n<li>second</li>\n</ul>",
+      "live_html_sha256": "243b41acdb15b2e1ad5e069aa68678c15e6052b0045995497df152c9a9ca471f",
+      "saved_source_matches": true
+    },
+    "rc263-11": {
+      "slug": "w117-fix717-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-11",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f<image http://example.com/a.png alt=\"i1\"]] mid [[f>image http://example.com/b.png alt=\"i2\"]] end",
+      "source_sha256": "7cf49c7b88f6f575e17e306bc12ddb021ab38e17c1ff3af84879141b5baa2576",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\n<p>mid</p>\n<div class=\"image-container floatright\"><img src=\"http://example.com/b.png\" alt=\"i2\" class=\"image\" /></div>\nend</li>\n</ul>",
+      "live_html_sha256": "d0b120468924fb848e9fd5ee488b48ccba0fc0216df25666a6f4bd200787591f",
+      "saved_source_matches": true
+    },
+    "rc263-12": {
+      "slug": "w117-fix717-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-12",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f<image http://example.com/a.png alt=\"i1\"]] text _\ncont",
+      "source_sha256": "9b840e192b4ef5a62ad5f1f6c4ac563d0ead2cb6173fc88c5719b6c02743d7ee",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\ntext<br />\ncont</li>\n</ul>",
+      "live_html_sha256": "e7c81a5c035be8acd949f00d33268f9e7516a2fc39fff8218dab3005106c7458",
+      "saved_source_matches": true
+    },
+    "rc263-13": {
+      "slug": "w117-fix717-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-13",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f<image http://example.com/a.png alt=\"i1\"]] text\n\npara-after",
+      "source_sha256": "273e2fb92bb1e55ba91fe1ae253773cc192035b4c86de9bc2c59e2ed9866f9bc",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\ntext</li>\n</ul>\n<p>para-after</p>",
+      "live_html_sha256": "5140f5c587a4451c42a44be3291ec3b4c56553e6e1d33f111d994347a5bc852e",
+      "saved_source_matches": true
+    },
+    "rc263-14": {
+      "slug": "w117-fix717-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-14",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[f<image http://example.com/a.png alt=\"i1\"]] **bold** and //ital//",
+      "source_sha256": "099b12997b76e7f9a93701789455ba1d6262b23628e84a373d268450690f386d",
+      "live_html": "<ul>\n<li>\n<div class=\"image-container floatleft\"><img src=\"http://example.com/a.png\" alt=\"i1\" class=\"image\" /></div>\n<strong>bold</strong> and <em>ital</em></li>\n</ul>",
+      "live_html_sha256": "b7f25900146a0fbe846d9a2d8de8e2dd8dabb6070a1b7eb42803edf0c657d24c",
+      "saved_source_matches": true
+    },
+    "rc263-15": {
+      "slug": "w117-fix717-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-15",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "* [[image http://example.com/a.png alt=\"inline\"]] text",
+      "source_sha256": "ca058436076b37b2b3662c22c8705da149d4a9850e48f1159c491e90328342ae",
+      "live_html": "<ul>\n<li><img src=\"http://example.com/a.png\" alt=\"inline\" class=\"image\" /> text</li>\n</ul>",
+      "live_html_sha256": "29818e2b6658a77f6c6ee67521856fe79ba025e2d2250d60e9703900eb7171bf",
+      "saved_source_matches": true
+    },
+    "rc263-16": {
+      "slug": "w117-fix717-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w117-fix717-16",
+      "issue": "Rokurolize/wikidot-php-reference#717",
+      "source": "> [[f>image http://example.com/b.png alt=\"q\"]] qtext",
+      "source_sha256": "2081dd629ba8aab78044c792a7cd7b6b6e0d3d34e0887264ce93a5c8c4d48c9d",
+      "live_html": "<blockquote>\n<div class=\"image-container floatright\"><img src=\"http://example.com/b.png\" alt=\"q\" class=\"image\" /></div>\n<p>qtext</p>\n</blockquote>",
+      "live_html_sha256": "e4ffeed7600f9b0d53a1ab54fa278a6b10edbe4ddc7a31eae07a05fe43541d3a",
+      "saved_source_matches": true
+    }
+  }
+}
