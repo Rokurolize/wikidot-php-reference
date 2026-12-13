@@ -501,6 +501,28 @@ class Text_Wiki_Internal_TableadvHelper
         return $out . substr($src, $last);
     }
 
+    const PLAIN_OPENER_SEAM_RE = '/^[ \t]*(?:\n[ \t]*)?\[\[table\]\]/i';
+    const ATTR_OPENER_SEAM_RE = '/^(?:\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]|[ \t]*\n[ \t]*\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\])/i';
+
+    /**
+     * REFCORR85/97/118/202/340 shared consecutive-opener seam (single source
+     * of truth for Tableadv::process() and scanBlock() below): a plain outer
+     * opener demotes before a plain inner opener on a horizontal/one-LF seam
+     * or before an attributed inner opener on an adjacent/one-LF seam; an
+     * attributed outer opener demotes only before an attributed inner opener
+     * on an adjacent/one-LF seam. Preserves the REFCORR202 attributed-outer
+     * triple (plain inner openers are swallowed) and the REFCORR340 live pin
+     * [[table]][[table class="t"]]... (first opener literal, last opens).
+     *
+     * @param string $head Outer [[table...]] head ('' for a plain opener)
+     * @param string $body Text immediately after the outer opener
+     * @return bool
+     */
+    public static function isConsecutiveOpenerSeam($head, $body)
+    {
+        return ($head === '' && preg_match(self::PLAIN_OPENER_SEAM_RE, $body) === 1) || preg_match(self::ATTR_OPENER_SEAM_RE, $body) === 1;
+    }
+
     /**
      * Matches one complete [[table...]]...[[/table]] block starting at $p.
      *
@@ -522,32 +544,9 @@ class Text_Wiki_Internal_TableadvHelper
         if (stripos($src, '[[/table]]', $bodyStart) === false) {
             return $memo[$bk] = false;
         }
-        // REFCORR85 / REFCORR97 (#2617): an attributeless opener whose body
-        // begins with an adjacent or horizontally-spaced plain [[table]] is
-        // not a table, allowing the inner [[table]]...[[/table]] to parse.
-        // REFCORR340: generalize to attributed inner openers, mirroring
-        // Tableadv::process(): a plain opener is not a table before a
-        // plain or attributed next opener (horizontal space or at most
-        // one LF for plain, no seam or at most one LF for attributed),
-        // and an attributed opener is not a table only before an
-        // attributed next opener on an adjacent/LF seam. This preserves
-        // the REFCORR202 live attributed-outer triple and the
-        // REFCORR85/118 boundaries while allowing the last opener in a
-        // run (e.g. [[table]][[table class="t"]]...) to parse with its
-        // own attributes and earlier openers to stay literal.
-        $scanRest = substr($src, $bodyStart);
-        $afterSpaces = ltrim($scanRest, " \t");
-        $afterLf = null;
-        if (substr($afterSpaces, 0, 1) === "\n") {
-            $afterLf = ltrim(substr($afterSpaces, 1), " \t");
-        }
-        $plainInner = ($om[1] === ''
-            && (strncasecmp(substr($afterSpaces, 0, 9), '[[table]]', 9) === 0
-                || ($afterLf !== null && strncasecmp(substr($afterLf, 0, 9), '[[table]]', 9) === 0)));
-        $attrRe = '/^\[\[table\s(?:"[^"]*""|"[^"]*"|[^\]])*\]\]/i';
-        $attrInner = (preg_match($attrRe, $scanRest) === 1
-            || ($afterLf !== null && preg_match($attrRe, $afterLf) === 1));
-        if ($plainInner || $attrInner) {
+        // REFCORR85/97/118/202/340: demote consecutive openers (shared
+        // seam invariant in isConsecutiveOpenerSeam() above).
+        if (self::isConsecutiveOpenerSeam($om[1], substr($src, $bodyStart))) {
             return $memo[$bk] = false;
         }
         $c = self::scanBody($src, $bodyStart, $memo, $bodyStart);
