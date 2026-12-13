@@ -1,0 +1,16 @@
+{
+  "rc317-01": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-02": "<div style=\"text-align: right;\">line1 <a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-03": "<div style=\"text-align: center;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-04": "<div style=\"text-align: left;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-05": "<div style=\"text-align: justify;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-06": "<div>line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-07": "<div class=\"wiki-note\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n<p>end</p>",
+  "rc317-08": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr /></div>\n</div>\n</div>\n<p>end</p>",
+  "rc317-09": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<div style=\"clear:both; height: 0px; font-size: 1px\"><a href=\"https://example.com\"></a></div>\n</div>\n<p>end</p>",
+  "rc317-10": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<div style=\"clear:left; height: 0px; font-size: 1px\"><a href=\"https://example.com\"></a></div>\n</div>\n<p>end</p>",
+  "rc317-11": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<div style=\"clear:right; height: 0px; font-size: 1px\"><a href=\"https://example.com\"></a></div>\n</div>\n<p>end</p>",
+  "rc317-12": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<hr />\n<h2><span>Head</span></h2>\n</div>\n<p>end</p>",
+  "rc317-13": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr />\n<p><a href=\"https://example.com\">trail</a></p>\n</div>\n<p>end</p>",
+  "rc317-14": "<div style=\"text-align: right;\">line1<br />\n<a href=\"https://example.com\"></a>\n<h2><a href=\"https://example.com\"><span>Head</span></a></h2>\n<hr />\nafter</div>\n<p>end</p>"
+}
