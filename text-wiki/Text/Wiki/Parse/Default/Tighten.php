@@ -161,7 +161,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // space leaving an inner span can be exposed immediately inside an
         // outer strong/emphasis scope and must propagate outward as well.
         $dq = preg_quote($delim, '/');
-        $edgeChanged = false;
         if ((!empty($hoistStart) || !empty($ejectEnd))
             && strpos($source, ' ') !== false
             && strpos($source, $delim) !== false) {
@@ -199,15 +198,15 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 if ($source === $beforeEdgePass) {
                     break;
                 }
-                $edgeChanged = true;
             }
         }
 
-        // Hoisting and ejecting can create a new run of two spaces; fold
-        // again before the edge trims so both are single-space decisions.
-        if ($edgeChanged && strpos($source, '  ') !== false) {
-            $source = preg_replace('/[ \t]+/', ' ', $source);
-        }
+        // No second whitespace fold after hoisting/ejecting: a hoist-created
+        // double space in a text node is folded by the unconditional Stage 2
+        // libtidy pass (final renders are byte-identical with and without this
+        // fold; only Stage 1 render-raw retains the double space), and the
+        // edge-trim segment pass below only inspects leading/trailing runs,
+        // which a doubled interior space does not affect.
 
         // L1e B3: the regex trims above require the space immediately
         // beside the edge token, so a direct-invisible placeholder (an
