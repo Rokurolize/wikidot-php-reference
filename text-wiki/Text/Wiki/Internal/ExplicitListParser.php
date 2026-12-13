@@ -126,6 +126,10 @@ class Text_Wiki_Internal_ExplicitListParser
                         'in_divalign' => ($this->openTokenDepth($out, 'Divalign') > 0),
                         'in_scored_div' => $this->inScoredDiv($out),
                         'in_table_cell' => $this->isInsideOpenTableCell($out, substr($source, $pos)),
+                        'in_note_or_collapsible_first' => (
+                            preg_match('/' . $d . '(\d+)' . $d . '\s*$/', $out, $ncFirstM) === 1
+                            && ($this->isTok($ncFirstM[1], 'Note', 'start') || $this->isTok($ncFirstM[1], 'Collapsible', 'start'))
+                        ),
                         'in_container' => ($this->openTokenDepth($out, 'Note') > 0 || $this->openTokenDepth($out, 'Collapsible') > 0 || $this->openTabviewDepth($out) > 0 || $this->isInsideOpenTableCell($out, substr($source, $pos))),
                         'in_footnote' => ($this->openTokenDepth($out, 'Footnoteitem') > 0),
                         'pipe_lead' => ($scored && preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?[ \t]*\n(?:[ \t]*\n)*[ \t]*$/', $out) === 1),
@@ -1049,7 +1053,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     $liHasLooseTailBlankPre = !empty($stack[$liFrameIdx]['scored']) && !empty($stack[$liFrameIdx]['in_container'])
                         && $this->hasLooseTailBlankLineAfterLiClose($source, $pos);
-                    $liScored = (!empty($stack[$liFrameIdx]['scored']) && (empty($stack[$liFrameIdx]['in_container']) || $liHasLooseTailBlankPre)) || !empty($stack[$liFrameIdx]['in_scored_div']);
+                    $liScoredInNoteOrCollapsible = (!empty($stack[$liFrameIdx]['in_note_or_collapsible_first']) && empty($stack[$liFrameIdx]['in_table_cell']));
+                    $liScored = (!empty($stack[$liFrameIdx]['scored']) && (empty($stack[$liFrameIdx]['in_container']) || $liScoredInNoteOrCollapsible || $liHasLooseTailBlankPre)) || !empty($stack[$liFrameIdx]['in_scored_div']);
                     // REFCORR250 (#672): re-check whether the enclosing Span/Size is still open
                     // at this [[li]] rather than keeping in_span latched after [[/span]] closed.
                     // REFCORR254 (#686, #687): also detect a [[span]] opened inside $chunk
@@ -1130,6 +1135,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         && preg_match('/^[ \t]*\n?\[\[li(?![_a-z0-9])/i', substr($source, $pos)) === 1);
                     $scoredNonFinalWrap = ($liScored && !$liInSpan && empty($stack[$liFrameIdx]['is_upper'])
                         && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_scored_div'])
+                        && empty($stack[$liFrameIdx]['in_container'])
                         && empty($stack[$liFrameIdx]['loose_wrapped']) && $nextIsRealFollowLi && $wrapLastStrict);
                     $upperSplitBare = (!empty($stack[$liFrameIdx]['is_upper'])
                         && !$liInSpan && empty($stack[$liFrameIdx]['in_div']) && empty($stack[$liFrameIdx]['in_container'])

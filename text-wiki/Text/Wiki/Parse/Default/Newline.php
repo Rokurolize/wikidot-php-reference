@@ -1294,6 +1294,33 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
             && !empty($nextFull[1]['scored'])) {
             return true;
         }
+        // REFCORR331 (#966): a scored [[div_]] ending with a native markdown
+        // list (* / #) followed on the next line by an explicit list ([[ol]]/[[ul]])
+        // emits no <br /> between </div> and <ol>/<ul> on live Wikidot.
+        if ($nextFull !== null && $prevFull !== null
+            && strtolower($prevFull[0]) === 'div'
+            && isset($prevFull[1]['type']) && $prevFull[1]['type'] === 'end'
+            && !empty($prevFull[1]['scored'])
+            && strtolower($nextFull[0]) === 'list'
+            && isset($nextFull[1]['type']) && $nextFull[1]['type'] === 'explicit_list_start') {
+            $divEndStart = strrpos(substr($src, 0, $off), $delim);
+            if ($divEndStart !== false) {
+                $scanPos = $divEndStart - 1;
+                while ($scanPos >= 0 && ($src[$scanPos] === "
+" || $src[$scanPos] === ' ' || $src[$scanPos] === "	")) {
+                    $scanPos--;
+                }
+                if ($scanPos >= 0 && $src[$scanPos] === $delim) {
+                    $beforeDivEnd = $this->_previousToken($src, $scanPos);
+                    if ($beforeDivEnd !== null && strtolower($beforeDivEnd[0]) === 'list'
+                        && isset($beforeDivEnd[1]['type'])
+                        && ($beforeDivEnd[1]['type'] === 'bullet_list_end'
+                            || $beforeDivEnd[1]['type'] === 'number_list_end')) {
+                        return true;
+                    }
+                }
+            }
+        }
         $next = $this->_tokenRuleAt($src, $off + $len, true);
         if ($next !== 'tableadv') {
             return false;
