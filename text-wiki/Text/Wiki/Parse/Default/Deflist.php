@@ -54,7 +54,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
     * 
     */
     
-    public $regex = '/\n((: ).*\n)(?!(: |\n))/Us';
+    public $regex = '/\n(: .*\n)(?!: |\n)/Us';
 
     /**
     *
@@ -103,7 +103,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                 }
                 $this->wiki->source = preg_replace_callback(
                     '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . '[^\n]*' . $delimQ . '(\d+)' . $delimQ . ')(?:\n+(' . $delimQ . '(\d+)' . $delimQ . ')(\n*\z)?)?/m',
-                    function ($m) use ($self, $iter, $delim) {
+                    function ($m) use ($self, $delim) {
                         $sTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
                         $hStart = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
                         $hEnd = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
@@ -267,7 +267,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
         // matches for the various definition-list elements.
         $list = array();
         preg_match_all(
-            '/^(: )(.*)?( : )(.*)?$/Ums',
+            '/^: (.*)? : (.*)?$/Ums',
             $block,
             $list,
             PREG_SET_ORDER
@@ -289,23 +289,21 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
         $return = '';
 
         // start the deflist
-        $options = array('type' => 'list_start');
-        $return .= $this->wiki->addToken($this->rule, $options);
+        $return .= $this->wiki->addToken($this->rule, array('type' => 'list_start'));
 
         // add each term and narrative
-        foreach ($list as $key => $val) {
-            $term = trim($val[2]);
+        foreach ($list as $val) {
+            $term = trim($val[1]);
             $return .= $this->wiki->addToken($this->rule, array('type' => 'term_start')) .
                 $term .
                 $this->wiki->addToken($this->rule, array('type' => 'term_end'));
             $return .= $this->wiki->addToken($this->rule, array('type' => 'narr_start')) .
-                trim($val[4] ?? '') .
+                trim($val[2] ?? '') .
                 $this->wiki->addToken($this->rule, array('type' => 'narr_end'));
         }
 
         // end the deflist
-        $options = array('type' => 'list_end');
-        $return .= $this->wiki->addToken($this->rule, $options);
+        $return .= $this->wiki->addToken($this->rule, array('type' => 'list_end'));
 
         // done!
         return "\n" . $return . "\n\n";
