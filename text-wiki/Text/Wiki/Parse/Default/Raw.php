@@ -126,11 +126,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                             $k++;
                         }
                         $end = $afterClose + 2;
-                        $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
-                        $beforeLine = ($end + 1 < $n && $src[$end] === "\n" && $src[$end + 1] !== "\n");
-                        $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
-                            || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
-                        if ($afterLine || $beforeLine || $inPipeCell) {
+                        if ($this->discardedRawNeedsEmptyToken($src, $i, $end, $n)) {
                             $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
                         }
                         if ($k - $afterClose > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
@@ -308,11 +304,7 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 // `@` bytes stay literal (failing `(?<!@)`), except a final `@`
                 // that opens a complete same-line `@<...>@` (angle raw runs first).
                 $end = $close + 2;
-                $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
-                $beforeLine = ($end + 1 < $n && $src[$end] === "\n" && $src[$end + 1] !== "\n");
-                $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
-                    || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
-                if ($afterLine || $beforeLine || $inPipeCell) {
+                if ($this->discardedRawNeedsEmptyToken($src, $i, $end, $n)) {
                     $out .= $this->wiki->addToken($this->rule, array('text' => ''), false, substr($src, $i, $end - $i));
                 }
                 if ($closeRun > 2 && $this->completeAngleRawAt($src, $n, $k - 1)) {
@@ -478,6 +470,17 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     private function surplusCloser($closeRun) {
         $c = $closeRun;
         return $c <= 3 ? $c : max(0, $c - 4);
+    }
+
+    // Whether a discarded @@...@@ span at [$i,$end) needs an empty Raw token
+    // to preserve line/paragraph breaks or a native || table cell (REFCORR97/98,
+    // REFCORR152, REFCORR160/164): shared by both discarded-span branches.
+    private function discardedRawNeedsEmptyToken($src, $i, $end, $n) {
+        $afterLine = ($i >= 2 && $src[$i - 1] === "\n" && $src[$i - 2] !== "\n");
+        $beforeLine = ($end + 1 < $n && $src[$end] === "\n" && $src[$end + 1] !== "\n");
+        $inPipeCell = ($i >= 2 && $src[$i - 1] === '|' && $src[$i - 2] === '|')
+            || ($end + 1 < $n && $src[$end] === '|' && $src[$end + 1] === '|');
+        return $afterLine || $beforeLine || $inPipeCell;
     }
 
     // REFCORR145 (#267) / REFCORR164 (#335): find the next @@ closer starting
