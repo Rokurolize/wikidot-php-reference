@@ -406,7 +406,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                                     $etype = isset($eopts['type']) ? $eopts['type'] : '';
                                     if ($erule === $this->rule && $etype === 'end') {
                                         $tailNl = '';
-                                    } elseif ($erule === 'Span' && $etype === 'end' && !empty($eopts['scored'])) {
+                                    } elseif (in_array($erule, array('Span', 'Anchor'), true) && $etype === 'end' && !empty($eopts['scored'])) {
                                         $tailNl = '';
                                     }
                                 }

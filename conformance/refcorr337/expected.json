@@ -1,0 +1,4 @@
+{
+  "refcorr337-01": "<div class=\"error-block\">[[module <em>Foo</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><iframe src=\"/oc-probe-20261214-01/html/fdeefc199af3689e08577f77f0ce79d7e39bfa6b-9163471931794497440\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[/module]]<br />\nafter</p>",
+  "refcorr337-02": "<table>\n<tr>\n<td>\n<p>[[table_]][[row_]][[cell_]]</p>\nstray[[/table]]\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n<a href=\"https://example.com\">sp</a>[[/cell]][[/row]]</td>\n</tr>\n</table>"
+}
