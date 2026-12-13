@@ -421,29 +421,25 @@ class Text_Wiki_Internal_ExplicitListParser
                         && (($isRoot && (preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1 || $looseTailBeforeContainerClose))
                             || (!$isRoot && !empty($opener['scored'])))) {
                         $endOpts['no_li_root'] = true;
-                    } elseif ($isRoot && !empty($opener['in_container'])
+                    } elseif ($isRoot
                         && stripos(substr($out, $opener['start_out']), '[[/table]]') !== false
-                        && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1) {
-                        $endOpts['no_li_root'] = true;
-                    } elseif ($isRoot && !$opener['in_div']
-                        && preg_match('/\[\[table(?:\s[^\]]*)?\]\]/i', substr($out, $opener['start_out'])) === 1
-                        && stripos(substr($out, $opener['start_out']), '[[/table]]') !== false
-                        && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1) {
+                        && preg_match('/^[ \t]*\n*[ \t]*\S/', substr($source, $pos)) !== 1
+                        && (!empty($opener['in_container'])
+                            || (!$opener['in_div'] && preg_match('/\[\[table(?:\s[^\]]*)?\]\]/i', substr($out, $opener['start_out'])) === 1))) {
                         $endOpts['no_li_root'] = true;
                     } elseif ($isRoot && $opener['in_div'] && !$opener['in_scored_div'] && !empty($opener['scored'])
                         && preg_match('/\[\[table(?:\s[^\]]*)?\]\]/i', substr($out, $opener['start_out'])) === 1
                         && stripos(substr($out, $opener['start_out']), '[[/table]]') !== false
                         && preg_match('/\[\[\/table\]\][ \t]*\n[ \t]*\n/i', substr($out, $opener['start_out'])) !== 1
                         && preg_match('/^[ \t]*\n*' . $d . '(\d+)' . $d . '/', substr($source, $pos), $divEndM) === 1
-                        && $this->isTok($divEndM[1], 'Div', 'end')) {
+                        && $this->isTokIn($divEndM[1], array('Div' => 'end', 'Note' => 'end', 'Collapsible' => 'end', 'Divalign' => 'end', 'Tabview' => 'tabEnd'))) {
                         $endOpts['no_li_root'] = true;
                     }
                     $listBody = substr($out, $opener['start_out']);
-                    $hasDivEndBeforeLiClose = (preg_match_all('/' . $d . '(\d+)' . $d . '(\s*)\[\[\/li\]\]/i', $listBody, $dlm, PREG_SET_ORDER) > 0);
                     $strayDivEndBeforeLiClose = false;
-                    if ($hasDivEndBeforeLiClose) {
+                    if (preg_match_all('/' . $d . '(\d+)' . $d . '(\s*)\[\[\/li\]\]/i', $listBody, $dlm, PREG_SET_ORDER) > 0) {
                         foreach ($dlm as $dm) {
-                            if ($dm[2] === '' || $this->isTok($dm[1], 'Div', 'end')) {
+                            if ($this->isTok($dm[1], 'Div', 'end')) {
                                 $strayDivEndBeforeLiClose = true;
                                 break;
                             }
@@ -489,12 +485,6 @@ class Text_Wiki_Internal_ExplicitListParser
                             $snbEnd = (count($snbSegs) > 1) ? count($snbSegs) - 1 : 1;
                             $out = substr($out, 0, $chunkStartOut2) . $this->wrapSegmentsInParagraphs($snbSegs, 0, $snbEnd);
                         }
-                    }
-                    if ($isRoot && !empty($opener['crossed_table_post_tail'])
-                        && preg_match('/^[ \t]*\n[ \t]*\n/', substr($source, $pos), $ctNlM) === 1) {
-                        $pos += strlen($ctNlM[0]);
-                        $out .= !empty($opener['scored']) ? ' ' : $this->wiki->addToken('Newline', array());
-                        continue;
                     }
                     $endTok = $this->addListTok('explicit_list_end', $endOpts);
                     $out .= ($noneEnd !== null ? $noneEnd : '') . $bqLiCloseTok . $endTok . $residual;
@@ -734,7 +724,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         && $this->wiki->tokens[(int)$mbEndM[1]][0] === 'Math');
                     $endsWithStandaloneBlock = (preg_match('/' . $d . '(\d+)' . $d . '(?:\n[ \t]*){2,}$/', $chunk, $sbEndM) === 1
                         && isset($this->wiki->tokens[(int)$sbEndM[1]])
-                        && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], array('Horiz', 'Clearfloat'), true));
+                        && in_array($this->wiki->tokens[(int)$sbEndM[1]][0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_STANDALONE_BLOCK_RULES, true));
                     $hadBlankAfterLiClose = ($pos < $srcLen && preg_match('/^\n[ \t]*\n/', substr($source, $pos)) === 1);
                     if ($hadBlankAfterLiClose) {
                         $stack[$liFrameIdx]['had_blank_after_li_close'] = true;
@@ -1319,7 +1309,9 @@ class Text_Wiki_Internal_ExplicitListParser
                 $paddedBody = preg_replace_callback(
                     '/(\n\|\|[^\n]*)\n\n(' . $d . '(\d+)' . $d . ')/',
                     function ($pm) {
-                        return $this->isTok($pm[3], 'Blockquote', 'end')
+                        $tk = isset($this->wiki->tokens[(int)$pm[3]]) ? $this->wiki->tokens[(int)$pm[3]] : null;
+                        return ($tk !== null && in_array($tk[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)
+                            && Text_Wiki_Internal_TokenTraits::isEndType(Text_Wiki_Internal_TokenTraits::tokenType($tk)))
                             ? ($pm[1] . "\n\n\n" . $pm[2])
                             : $pm[0];
                     },
@@ -1464,11 +1456,6 @@ class Text_Wiki_Internal_ExplicitListParser
             }
 
             $rest = substr($source, $afterEnd);
-            if (preg_match('/^(\s*\[\[\/(?:h)?cell\]\]\s*\[\[\/row\]\]\s*\[\[\/table\]\])\n(?=[^\n])/i', $rest, $tm)) {
-                $pLen = strlen($tm[1]);
-                $source = substr($source, 0, $afterEnd + $pLen) . "\n\n" . substr($rest, $pLen + 1);
-                continue;
-            }
             if ($sPos >= 2 && $source[$sPos - 1] === "\n"
                 && preg_match('/(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')$/', substr($source, 0, $sPos - 1), $abm)
                 && preg_match('/^\n(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')/', $rest, $aam)
@@ -1512,13 +1499,10 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = $preA . substr($source, $sPos, $afterEnd - $sPos) . substr($rest, $dropLen);
                 continue;
             }
-            if (preg_match('/^\n(' . $d . '(\d+)' . $d . ')/', $rest, $sm)
-                && ($this->isTok($sm[2], 'Size', 'end') || $this->isTok($sm[2], 'Tabview', 'start'))) {
-                $source = substr($source, 0, $afterEnd) . substr($rest, 1);
-                continue;
-            }
             if (preg_match('/^' . ($scored ? '\n*' : '\n+') . '(' . $d . '(\d+)' . $d . ')(' . $d . '(\d+)' . $d . ')/', $rest, $dm)
-                && $this->isTok($dm[2], 'Newline', '') && $this->isTok($dm[4], 'Div', 'start')) {
+                && $this->isTok($dm[2], 'Newline', '') && isset($this->wiki->tokens[(int)$dm[4]])
+                && in_array($this->wiki->tokens[(int)$dm[4]][0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)
+                && Text_Wiki_Internal_TokenTraits::isStartType(Text_Wiki_Internal_TokenTraits::tokenType($this->wiki->tokens[(int)$dm[4]]))) {
                 $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, strlen($dm[0]) - strlen($dm[3]));
                 continue;
             }
@@ -1588,7 +1572,7 @@ class Text_Wiki_Internal_ExplicitListParser
             }
             $singleNlNextTok = (substr($rest, 0, 1) === "\n" && isset($rest[1]) && $rest[1] === $delim)
                 ? Text_Wiki_Internal_TokenStream::leadingPlaceholderId(substr($rest, 1), $delim) : null;
-            $singleNlInlineTok = ($singleNlNextTok !== null && $this->isTokIn($singleNlNextTok, array('Raw' => null, 'Rawold' => null, 'Span' => 'start')));
+            $singleNlInlineTok = ($singleNlNextTok !== null && isset($this->wiki->tokens[(int)$singleNlNextTok]));
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n"
                 && isset($rest[1]) && ($rest[1] !== $delim || $singleNlInlineTok)
                 && (!empty($info['scored_pipe_lead']) || !$this->isMatchedTableadvCloser(substr($rest, 1), ($scored || (!empty($info['ak_none']) && preg_match('/^\[\[\/div\]\]/i', substr($rest, 1)) === 1)) ? substr($source, 0, $afterEnd) : $beforeSpan))) {
