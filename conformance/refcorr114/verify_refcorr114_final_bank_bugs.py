@@ -58,10 +58,13 @@ CASES = [
         '* [[span_]]x[[/span]] \n* m',
         '<ul>\n<li><span>x</span></li>\n<li>m</li>\n</ul>',
     ),
+    # REFCORR302 (#880) addendum: superseded synthetic pin; live Account B
+    # capture `conformance/refcorr302/captures.json` proves `* [[span_]]x[[/span]]`
+    # at standalone EOF collapses the trailing newline and stays `* <span>x</span>`.
     (
         'ak016_ctrl_bullet_eof',
         '* [[span_]]x[[/span]]',
-        '<ul>\n<li><span>x</span></li>\n</ul>',
+        '* <span>x</span>',
     ),
     (
         'ak036_ctrl_bq_ol_span_underscore',

@@ -455,8 +455,13 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $tokenBoundary = ($afterOffset < strlen($source)
                 && $source[$afterOffset] === $this->wiki->delim
                 && !$afterIsBqStart);
+            // REFCORR302 (#880): live Wikidot collapses the trailing EOF newline
+            // on native `* ` / `# ` list lines ending in scored `[[span_]]` (so
+            // `* y [[span_]]z[[/span]]` and `# bar\n# [[span_]]baz[[/span]]` at EOF
+            // stay unwrapped without `<ul>`/`<ol>`), preserving only `$tokenBoundary`
+            // (e.g. `> # [[span_]]x[[/span]]` before a Blockquote end token).
             $onLineFramedBlock = (($tokenBoundary && strpos($lineBeforeSpan, ': ') === 0)
-                || ($listLineBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
+                || ($tokenBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
         }
         // REFCORR142 (#255): do not collapse a trailing line break before an
         // already-tokenized Heading block token, so a leading scored

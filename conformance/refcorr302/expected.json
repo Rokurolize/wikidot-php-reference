@@ -1,0 +1,18 @@
+{
+  "rc302-01": "<p>[[div]]<a href=\"https://example.com\">bar</a><a href=\"https://example.com\">baz</a>[[/div]]</p>",
+  "rc302-02": "<p><a href=\"https://example.com\">foo</a>[[div]]<a href=\"https://example.com\">bar</a><a href=\"https://example.com\">baz</a>[[/div]]</p>",
+  "rc302-03": "<p><a href=\"https://example.com\"><span style=\"white-space: pre-wrap;\">raw</span></a>[[div]]<a href=\"https://example.com\"><strong>bold</strong></a><a href=\"https://example.com\">slnk</a>[[/div]]</p>\n<table>\n<tr>\n<td>\n<div class=\"wiki-note\">\n<ul>\n<li><strong>bold</strong>\n<ul>\n<li><span style=\"font-size:120%;\">sz</span></li>\n</ul>\n</li>\n</ul>\n</div>\n</td>\n</tr>\n</table>\n<p><br />\n[[&gt;]]</p>\n<div style=\"clear:left; height: 0px; font-size: 1px\"></div>\n<p>[[/&gt;]]</p>",
+  "rc302-04": "<a href=\"https://example.com\">foo</a>\n<div>\n<p>bar</p>\n</div>",
+  "rc302-05": "<ol>\n<li>x<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>bar</li>\n</ol>\n<p><br />\nafter</p>",
+  "rc302-06": "<ul>\n<li>x<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>bar</li>\n</ul>\n<p><br />\nafter</p>",
+  "rc302-07": "<ol>\n<li><a href=\"https://example.com\">slnk</a># <tt>tt</tt>~~~~&gt;[[=]]<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a><strong>bold</strong></li>\n</ol>\n<br />\n[[/=]]<br />\n: t1 : beta<span><span>ssp</span></span>",
+  "rc302-08": "<p>x<a href=\"https://example.com\"></a><a href=\"https://example.com\">lnk</a>bar<br />\n<br />\nafter</p>",
+  "rc302-09": "<a href=\"https://example.com\">unclosed</a><a href=\"https://example.com\">[[a href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]lnk<br />\nalpha",
+  "rc302-10": "<table>\n<tr>\n<td><a href=\"https://example.com\">unclosed</a></td>\n</tr>\n</table>\n<a href=\"https://example.com\">[[a href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]lnk<br />\nalpha",
+  "rc302-11": "<table>\n<tr>\n<td><a href=\"https://example.com\">unclosed a <span>ssp</span></a></td>\n</tr>\n</table>\n<p><a href=\"https://example.com\">[[a href=&quot;</a><a href=\"https://example.com\">https://example.com</a>&quot;]]lnk<br />\nalpha[[=]]</p>\n<hr />\n<p>[[/=]]<br /></p>\n<div style=\"clear:both; height: 0px; font-size: 1px\"></div>\n<p>beta<a href=\"https://example.com\">lnk</a></p>",
+  "rc302-12": "<a href=\"https://example.com\">outer</a><a href=\"https://example.com\">inner</a><br />\nalpha",
+  "rc302-13": "# bar<br />\n# <span>baz</span>",
+  "rc302-14": "* <span>x</span>",
+  "rc302-15": "<dl>\n<dt><strong>t2</strong></dt>\n<dd><span style=\"white-space: pre-wrap;\">raw2</span></dd>\n</dl>\n<ul>\n<li><tt>tt</tt></li>\n</ul>\n<ol>\n<li><a href=\"https://example.com\">slnk</a></li>\n</ol>\n<br />\n##red|unclosed color <a href=\"https://example.com\">slnk</a>[[=]]<span><strong>bold</strong><br />\n<span style=\"white-space: pre-wrap;\">raw</span></span>[[/=]]# <span>sp</span><br />\n# <span>ssp</span>",
+  "rc302-16": "<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>\n<ol>\n<li><span>a</span># b</li>\n</ol>"
+}
