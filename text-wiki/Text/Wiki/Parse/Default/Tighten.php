@@ -180,8 +180,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     && empty($tok[1]['empty'])) {
                     $hasInvisibleContainerCandidate = true;
                 } elseif ($t === 'start') {
-                    if (($rule === 'Div' && empty($tok[1]['vanished']) && $this->invisibleDivContainer($tok))
-                        || ($rule === 'Span' && $this->invisibleSpanContainer($tok))) {
+                    if (($rule === 'Div' && empty($tok[1]['vanished']) && Text_Wiki_Internal_TokenTraits::isInvisibleDivContainer($tok))
+                        || ($rule === 'Span' && Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok))) {
                         $hasInvisibleContainerCandidate = true;
                     }
                 }
@@ -303,10 +303,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * segments. Empty text parts produced by adjacent placeholders are not
      * represented; visibility tests only need non-empty residual bytes.
      */
-    protected function splitResidualSegments($source) {
-        return Text_Wiki_Internal_TokenStream::splitSegments($source, $this->wiki->delim);
-    }
-
     /**
      * L1e B3: edge-space trim through direct-invisible placeholders.
      * After a $trimAfter token (or before a $trimBefore token), skip any
@@ -328,7 +324,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             || strpos($source, $this->wiki->delim) === false) {
             return $source;
         }
-        $segments = $this->splitResidualSegments($source);
+        $segments = Text_Wiki_Internal_TokenStream::splitSegments($source, $this->wiki->delim);
         $count = count($segments);
         $changed = false;
         for ($i = 0; $i < $count; $i++) {
@@ -422,14 +418,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         );
     }
 
-    protected function invisibleDivContainer($tok) {
-        return Text_Wiki_Internal_TokenTraits::isInvisibleDivContainer($tok);
-    }
-
-    protected function invisibleSpanContainer($tok) {
-        return Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok);
-    }
-
     /**
      * Whether a byte range inside a container contributes no rendered
      * element or text. Paragraph shells are transparent only for this
@@ -464,11 +452,11 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                 return false;
             }
             if ($tok[0] === 'Div') {
-                if (!$this->invisibleDivContainer($tok)) {
+                if (!Text_Wiki_Internal_TokenTraits::isInvisibleDivContainer($tok)) {
                     return false;
                 }
             } elseif ($tok[0] === 'Span') {
-                if (!$this->invisibleSpanContainer($tok)) {
+                if (!Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok)) {
                     return false;
                 }
             } elseif ($tok[0] !== 'Paragraph') {
@@ -502,7 +490,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
             return $source;
         }
         for ($pass = 0; $pass < 16; $pass++) {
-            $segments = $this->splitResidualSegments($source);
+            $segments = Text_Wiki_Internal_TokenStream::splitSegments($source, $this->wiki->delim);
             $count = count($segments);
             $remove = array();
             $vanish = array();
@@ -542,7 +530,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     continue;
                 }
                 if ($tok[0] === 'Div' && empty($tok[1]['vanished'])
-                    && $this->invisibleDivContainer($tok)) {
+                    && Text_Wiki_Internal_TokenTraits::isInvisibleDivContainer($tok)) {
                     $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
                     if ($pairEnd !== null
                         && $this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1)) {
@@ -555,7 +543,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                         }
                         $found = true;
                     }
-                } elseif ($tok[0] === 'Span' && $this->invisibleSpanContainer($tok)) {
+                } elseif ($tok[0] === 'Span' && Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok)) {
                     $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
                     if ($pairEnd !== null
                         && $this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1)) {
