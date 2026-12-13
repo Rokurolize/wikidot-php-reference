@@ -274,7 +274,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // pairs non-recursively and still reaches the outer [[/a]].
                 while ($closeCount < $numInner) {
                     $foundClose = false;
-                    foreach (array(true, false) as $balancedMode) {
+                    $modes = ($closeCount === 0) ? array(true, false) : array(true);
+                    foreach ($modes as $balancedMode) {
                         $relDepth = 0;
                         $sawSibling = false;
                         $tagOff = $scanOff;
@@ -331,7 +332,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // REFCORR125 (#198): also split matched mid-line nested anchors
                 // with adjacent closers ($consumedText === ''), while preserving
                 // refcorr94's frozen 3-deep mid-line text-between-closers pin.
-                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false || ($numInner === 1 && $closeCount === 1) || ($closeCount === $numInner && $consumedText === '')) ? $closeCount : 0;
+                $splitCount = ($atBlockStart || strpos($body, "\n\n") !== false || $closeCount === 1 || ($closeCount === $numInner && $consumedText === '')) ? $closeCount : 0;
 
                 if ($splitCount > 0 || $closeCount > 0) {
                     // REFCORR99 (#2626): scored `[[a_]]` with nested `[[a]]` must
@@ -633,7 +634,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     // text before a single newline + outer [[/a]], live preserves that
                                     // trailing newline as a <br /> (Newline token). When terminated by a
                                     // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
-                                    $emitConsumed = substr($emitConsumed, 0, -1)
+                                    // REFCORR271 (#752): preserve explicit ` _\n` break syntax before outer [[/a]].
+                                    $stripTail = (substr($emitConsumed, -3) === " _\n") ? 3 : 1;
+                                    $emitConsumed = substr($emitConsumed, 0, -$stripTail)
                                         . $this->wiki->addToken('Newline', array());
                                 }
                             }
@@ -671,7 +674,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         } elseif (!$scored && !$lastSegScored && substr($emitConsumed, -1) === "\n"
                             && substr($emitConsumed, -2) !== "\n\n"
                             && (($nextPos < $srcLen && $source[$nextPos] === "\n"
-                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || $matchHasSiblings || strpos($emitConsumed, "\n\n") !== false)
+                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || ($matchHasSiblings && preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1) || strpos($emitConsumed, "\n\n") !== false)
                                     && !preg_match('/^\[\[\/(?:li|ul|ol|div|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
                                 || (($numParts >= 2 || $matchHasSiblings) && trim(substr($source, $nextPos), "\n") === ''))) {
                             if (preg_match('/(?:^|\n)(?:>+ [^\n]*|\+{1,6}\*?[ \t]+[^\n]*|-{4,}|~{4,}[><]?)\n\z/', $emitConsumed) === 1) {
@@ -681,6 +684,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                                     && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
                                     && preg_match('/^\n(?:[ \t]*(?:\[\[(?:\/)?(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_?|ol_?|collapsible|note|=|>|<|==|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', substr($source, $nextPos)) !== 1) {
                                     $emitConsumed .= $this->wiki->addToken('Newline', array());
+                                    $consumedLen++;
+                                    $nextPos++;
+                                }
+                            } elseif ($matchHasSiblings && preg_match('/\[\[a_(?:\s+[^\s\]][^\]]*)?\]\][^\n]*\[\[\/a\]\]\n\z/i', $emitConsumed) === 1) {
+                                // REFCORR271 (#752): when an unscored outer [[a]] sibling tail ends with
+                                // a scored [[a_]] + \n before outer [[/a]] + single \n, emit a single
+                                // Newline token and consume the post-closer \n so it does not double up.
+                                $emitConsumed = substr($emitConsumed, 0, -1)
+                                    . $this->wiki->addToken('Newline', array());
+                                if ($nextPos < $srcLen && $source[$nextPos] === "\n"
+                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")) {
                                     $consumedLen++;
                                     $nextPos++;
                                 }
@@ -975,8 +989,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // ($pass > 0), only suppress trailing-\n consumption when the sibling
                 // scored [[a_]] sits on a native list line (`# ` / `* `), so non-list
                 // sibling [[a_]] still collapses \n before `* `, `# `, or `: ` lines.
-                $inListLine = (preg_match('/(?:^|\n)[ \t]*[*#][ \t][^\n]*\z/', $out) === 1);
-                if (($pass === 0 || !$inListLine) && !$nextIsBlock && preg_match(($inBqLine || $pass > 0) ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
+                $inListLine = (preg_match('/(?:^|\n)[ \t]*(?:[*#][ \t]|:[^\n:]*: )[^\n]*\z/', $out) === 1);
+                $trailNlRe = ($pass > 0) ? '/^\n(?=[^\n])/s' : ($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s');
+                if (($pass === 0 || !$inListLine) && !$nextIsBlock && preg_match($trailNlRe, $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                     $scoredCollapsedTrailBreak = true;
                 } elseif ($pass === 0 && !$nextIsBlock && preg_match($inBqLine ? '/^[ \t]+(?=\n*\z)/' : '/^[ \t]+\n*\z/', $afterScored, $nm)) {
@@ -1107,7 +1122,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                     // REFCORR268 (#737, #740): only register pass-0 scored anchors in
                     // scored_anchors; sibling inner [[a_]] parsed on follow-up passes
                     // inside an outer anchor must not suppress <p> wrapping.
-                    if ($scored && ($pass === 0 || (!empty($nextIsBlock) && preg_match('/^\n{1,2}(?:[ \t]*\+{1,6}\*?[ \t]+|-{4,}(?:\n|\z)|>+ )/', $afterScored) === 1))) {
+                    if ($scored && ($pass === 0 || (!empty($nextIsBlock) && empty($inBqLine) && preg_match('/^\n{1,2}(?:[ \t]*(?:\+{1,6}\*?[ \t]+|\[\[(?:collapsible|note)(?:[ \t\n\]]|\z))|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1))) {
                         $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
                         if ($scoredHeadingLead) {
                             $this->wiki->vars['scored_anchors'][$startTok] = $startTok;
