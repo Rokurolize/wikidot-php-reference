@@ -58,11 +58,9 @@ class Text_Wiki_Internal_ExprEvaluator
             if (is_infinite($val)) {
                 return $val > 0 ? 'INF' : '-INF';
             }
-            // REFCORR91 (#2342 j7-06, j7-12): normalize -0.0 to 0 and format
-            // floats with Wikidot's 12-significant-digit PHP precision.
-            if ($val == 0.0) {
-                return '0';
-            }
+            // REFCORR91 (#2342 j7-06, j7-12) + REFCORR290 (#832): format floats
+            // with Wikidot's 12-significant-digit PHP precision while preserving
+            // IEEE -0.0 produced by arithmetic (unary `-` yields +0.0 via `0 - $a`).
             $prevPrec = ini_set('precision', '12');
             try {
                 return (string) $val;
@@ -248,9 +246,8 @@ class Text_Wiki_Internal_ExprEvaluator
                 continue;
             }
             if ($kind === 'func') {
-                if ($prevKind === 'rparen') {
-                    self::pushOp(self::opInfo('*', false), $opStack, $output);
-                }
+                // REFCORR290 (#833): live Wikidot does NOT insert implicit `*`
+                // between `)` and function calls (e.g. `(2)abs(-3)` yields stack error).
                 $opStack[] = array('type' => 'func', 'name' => $val, 'argc' => 0);
                 $prevKind = 'func';
                 continue;
@@ -353,8 +350,9 @@ class Text_Wiki_Internal_ExprEvaluator
                     $stack[] = true;
                 } elseif ($name === 'false') {
                     $stack[] = false;
-                } elseif ($name === 'null' || $name === 'NULL') {
-                    // REFCORR91 (#2342 j7-14, j7-15): null and NULL evaluate to null.
+                } elseif (strtolower($name) === 'null') {
+                    // REFCORR91 (#2342 j7-14, j7-15) + REFCORR290 (#831): live matches
+                    // `null` case-insensitively (`null`, `NULL`, `Null`, `nUlL`).
                     $stack[] = null;
                 } elseif ($name === 'PI') {
                     $stack[] = M_PI;
@@ -410,8 +408,10 @@ class Text_Wiki_Internal_ExprEvaluator
                     continue;
                 }
                 switch ($tok['code']) {
-                    case 'u+': $stack[] = +$a; break;
-                    case 'u-': $stack[] = -$a; break;
+                    case 'u+': $stack[] = 0 + $a; break;
+                    // REFCORR290 (#832): compute unary `-` as `0 - $a` so `-0`,
+                    // `-0.0`, and `-(0 * -1)` produce `+0.0` (`0`) on live Wikidot.
+                    case 'u-': $stack[] = 0 - $a; break;
                     // REFCORR91 (#2342 j7-13): unary `!` returns 1/0 on live Wikidot.
                     case 'u!': $stack[] = $a ? 0 : 1; break;
                 }
