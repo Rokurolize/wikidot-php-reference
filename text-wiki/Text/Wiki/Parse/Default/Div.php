@@ -139,7 +139,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // wrapper: live renders <div><p><br /></p></div> (bank
         // gem-m4-live-results::2406_div_two_ml_raw; ftml 1.42.1 agrees).
         $rawLineRun = 0;
-        if ($args === array() && trim(str_replace("\xFE\xFE", ' ', $content)) === '') {
+        $blankAfterSentinel = ($args === array()
+            && trim(str_replace("\xFE\xFE", ' ', $content)) === '');
+        if ($blankAfterSentinel) {
             $run = 0;
             $max = 0;
             $lineRaw = false;
@@ -172,7 +174,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             }
             $rawLineRun = $max;
         }
-        $vanished = (($args === array()) && trim(str_replace("\xFE\xFE", ' ', $content)) === '' && $rawLineRun < 2)
+        $vanished = ($blankAfterSentinel && $rawLineRun < 2)
             || $nestedEmptyOuterEndId !== null;
 
         $startOpts = array('args' => $args, 'type' => ($vanished && $score !== '') ? 'start_vanished' : 'start');

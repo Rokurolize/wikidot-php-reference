@@ -140,8 +140,9 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      * REFCORR16: linear-time scan replacing the whole-document recursive (?R) preg_replace_callback, whose PCRE JIT stack exhaustion silently wiped large documents (measured on real pages in the package 2.1 holdout). The public $regex remains the definitional pattern; the scanner reproduces the pattern's pairing semantics exactly, including PCRE's preference order at each body position (closer first, then a complete nested block, then one character) and its demotion backtrack: a nested block that leaves the enclosing block unclosable is demoted to literal text so the enclosing block can close at the nested block's closer.
      */
     /**
-     * REFCORR227 (#581): determine whether an open [[size]] span at $offset
-     * requires a real <p>...</p> wrapper around Divalign:start (matching live
+     * REFCORR227 (#581): return array($needsLeadAtom, $inInlineScope) for an
+     * open [[size]] span at $offset: whether it requires a real <p>...</p>
+     * wrapper around Divalign:start (matching live
      * Wikidot's Stage 1 HTML so Stage 2 libtidy emits the <br /><br /> span).
      * Mirrors Newline::_insertDivalignSegmentBreaks() exclusions:
      *  - Ignore [[size]] spans that leaked out of an enclosing block
@@ -149,16 +150,16 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      *  - For center alignment (`=`), defer to Newline::_insertDivalignSegmentBreaks()
      *    when an earlier center Divalign already segmented the open [[size]] span.
      */
-    private function _needsSizeLeadAtom($src, $offset, $marker) {
+    private function _sizeScopeFlags($src, $offset, $marker) {
         $delim = $this->wiki->delim;
         if ($offset <= 0 || strpos($src, $delim) === false) {
-            return false;
+            return array(false, false);
         }
         $prefix = substr($src, 0, $offset);
         $q = preg_quote($delim, '/');
         $pattern = '/' . $q . '(\d+)' . $q . '|\[\[(\/)?collapsible(?:\s[^\]]*)?\]\]|\[\[\/\=\]\]/i';
         if (!preg_match_all($pattern, $prefix, $ms, PREG_OFFSET_CAPTURE)) {
-            return false;
+            return array(false, false);
         }
         static $enclosingBlockRules = array(
             'Div' => true, 'Collapsible' => true,
@@ -233,17 +234,19 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                 }
             }
         }
+        // One scan yields both flags: the lead-atom flag defers to Newline
+        // segmentation for a center block whose first uncrossed scope is
+        // already segmented, while the inline-scope flag (the old second
+        // call with the '>' marker, which never defers) is simply whether
+        // any uncrossed Size/Span scope is open at $offset.
         $isCenter = ($marker === '=');
         foreach ($openSizes as $st) {
             if ($st['crossed']) {
                 continue;
             }
-            if ($isCenter && $st['segmented']) {
-                return false;
-            }
-            return true;
+            return array(!($isCenter && $st['segmented']), true);
         }
-        return false;
+        return array(false, false);
     }
 
     /**
@@ -325,8 +328,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                 $pos = $cand + 1;
                 continue;
             }
-            $inSize = $this->_needsSizeLeadAtom($src, $cand, $m[1][1]);
-            $inInlineScope = $inSize || $this->_needsSizeLeadAtom($src, $cand, '>');
+            list($inSize, $inInlineScope) = $this->_sizeScopeFlags($src, $cand, $m[1][1]);
             $out .= substr($src, $last, $cand - $last);
             $afterEnd = $m[0];
             $endMode = 'none';
