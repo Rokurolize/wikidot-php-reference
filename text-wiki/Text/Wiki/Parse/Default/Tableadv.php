@@ -427,16 +427,8 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             $trailingCells = trim(substr($rowBody, $cellCursor));
             $rowTrailingResidual = '';
             if ($trailingCells !== '') {
-                $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
-                if ($listCellTail !== null) {
-                    $rowTrailingResidual = $listCellTail;
-                } elseif (preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1) {
-                    // REFCORR160 (#326): live's `_handleRow` backtracks to
-                    // a trailing `[[/cell]]`/`[[/hcell]]` (e.g. literal
-                    // `[[cell_]]b[[/cell]]`), leaving it inside `<tr>` to
-                    // be foster-parented before `<table>` by Stage 2 Tidy.
-                    $rowTrailingResidual = Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
-                } else {
+                $rowTrailingResidual = $this->trailingCellResidual($trailingCells);
+                if ($rowTrailingResidual === null) {
                     return $this->rejectOuterOrFallback($matches, $allowNestedScan);
                 }
             }
@@ -488,16 +480,15 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // inside a nested table ($this->nestedDepth > 0), leading text
                 // before [[/cell]]\s*[[/row]] foster-parents before inner <table>
                 // while [[/cell]]\s*[[/row]] trails inner </table> in the outer cell.
+                $fosterPart = null;
+                $tailPart = null;
                 if ($this->nestedDepth > 0
                     && preg_match('~^(.*?)(\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)\z~si', $gap, $nestedGapM) === 1
                 ) {
-                    if (trim($nestedGapM[1]) !== '') {
-                        $this->appendGap($rowsOut, $nestedGapM[1]);
-                    }
-                    $innerCloseTail = trim($nestedGapM[2], "\n");
-                } else {
-                    $this->appendGap($rowsOut, $gap);
+                    $fosterPart = $nestedGapM[1];
+                    $tailPart = $nestedGapM[2];
                 }
+                $this->appendFosterGapOrNestedTail($rowsOut, $innerCloseTail, $gap, $fosterPart, $tailPart);
             } elseif (preg_match('~^\s*\[\[/table\]\](.*)$~si', $gap, $innerCloseMatch)) {
                 // REFCORR167 (#350): when an inner [[table]]...[[/table]] inside
                 // a cell failed to parse and stayed literal, live closes the outer
@@ -512,12 +503,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // the entire $gap foster-parents before <table>; inside a nested table
                 // ($this->nestedDepth > 0), stray[[/table]] foster-parents before the inner
                 // <table> while the outer [[/cell]][[/row]] follows inner </table> in <td>.
-                if ($this->nestedDepth > 0) {
-                    $this->appendGap($rowsOut, $tadvGapM[1]);
-                    $innerCloseTail = trim($tadvGapM[2], "\n");
-                } else {
-                    $this->appendGap($rowsOut, $gap);
-                }
+                $this->appendFosterGapOrNestedTail($rowsOut, $innerCloseTail, $gap, $tadvGapM[1], $tadvGapM[2]);
             } else {
                 return $this->rejectOuterOrFallback($matches, $allowNestedScan);
             }
@@ -1022,6 +1008,28 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
     }
 
+    /**
+     * General trailing-gap invariant shared by the REFCORR199/202/292
+     * (container + cell/row closers) and REFCORR264/267 (invalid inner
+     * [[table]]...stray[[/table]]) branches: a trailing gap after the
+     * final valid row foster-parents before <table>, except that inside
+     * a nested table ($this->nestedDepth > 0) the terminal
+     * [[/cell|hcell]][[/row]] run belongs to the enclosing outer cell
+     * after the inner </table>, so it is returned via $innerCloseTail
+     * while everything before it foster-parents. At top level (or when
+     * no such terminal run was split off) the whole gap foster-parents.
+     * appendGap() already drops whitespace-only parts.
+     */
+    private function appendFosterGapOrNestedTail(&$rowsOut, &$innerCloseTail, $gap, $fosterPart, $tailPart)
+    {
+        if ($this->nestedDepth > 0 && $tailPart !== null) {
+            $this->appendGap($rowsOut, $fosterPart);
+            $innerCloseTail = trim($tailPart, "\n");
+        } else {
+            $this->appendGap($rowsOut, $gap);
+        }
+    }
+
     private function maybeFrameCellGap($source, $start, $end, $d, $skipResidual, &$edits)
     {
         if ($start >= $end) {
@@ -1128,12 +1136,33 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         }
         $lastCell = $cells[count($cells) - 1];
         $trailingCells = trim(substr($rowBody, $lastCell[0][1] + strlen($lastCell[0][0])));
-        if ($trailingCells !== ''
-            && Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki) === null
-            && !(preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1 && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1)) {
+        if ($trailingCells !== '' && $this->trailingCellResidual($trailingCells) === null) {
             return false;
         }
         return true;
+    }
+
+    /**
+     * General invariant for row-body trailing residual (REFCORR111/123/160):
+     * trailing text after the last cell in a row is either a List-end +
+     * stray cell-closer run, or a stray [[/cell|hcell]] preceded by other
+     * text (kept so Stage 2 Tidy foster-parents it before <table>), or
+     * invalid (null). Shared by isValidRowBody() and the row-emission loop.
+     */
+    private function trailingCellResidual($trailingCells) {
+        $listCellTail = Text_Wiki_Internal_TableadvHelper::extractTrailingListEndAndCellCloser($trailingCells, $this->wiki);
+        if ($listCellTail !== null) {
+            return $listCellTail;
+        }
+        if (preg_match('~\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) === 1
+            && preg_match('~\A\[\[/(?:cell|hcell)\]\]\z~i', $trailingCells) !== 1) {
+            // REFCORR160 (#326): live's `_handleRow` backtracks to a trailing
+            // `[[/cell]]`/`[[/hcell]]` (e.g. literal `[[cell_]]b[[/cell]]`),
+            // leaving it inside `<tr>` to be foster-parented before `<table>`
+            // by Stage 2 Tidy.
+            return Text_Wiki_Internal_TableadvHelper::interRowContent($trailingCells);
+        }
+        return null;
     }
 
     private function buildAttrs($text, $owner) {
