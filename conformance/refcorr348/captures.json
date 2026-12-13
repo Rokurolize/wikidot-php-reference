@@ -1,0 +1,69 @@
+{
+  "suite": "REFCORR348",
+  "issues": [],
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A single-threaded >=16.5s paced save + authenticated GET #page-content + ViewSourceModule verification",
+  "provenance": "Independent Gemini Oracle-Freeze Phase 5 OOD confirmation batch (6 live-verified probes gem-ood5-01..06)",
+  "cases": [
+    {
+      "id": "refcorr348-01",
+      "slug": "gem-ood5-01",
+      "issue": "",
+      "classification": "control",
+      "source": "lead\n[[ul]]\n[[li]]a[[/li]]\n[[/ul]]\n[[div]]\nb\n[[/div]]",
+      "source_sha256": "7634e34dc37a4472d168964b44ca119edca8d70cb1d0deda2f70d03dceb09ad0",
+      "saved_source_matches": true,
+      "live_html": "lead<br />\n<ul>\n<li>a</li>\n</ul>\n<br />\n<div>\n<p>b</p>\n</div>"
+    },
+    {
+      "id": "refcorr348-02",
+      "slug": "gem-ood5-02",
+      "issue": "",
+      "classification": "correction",
+      "source": "[[div]]\n[[ul_]]\nintro\n> q\n: a : b\n[[/ul]]\n[[/div]]",
+      "source_sha256": "9f0f5f05fcf09ba424a4884208faafb7c55d3c19002f4ede46e41add90a0b837",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr348-03",
+      "slug": "gem-ood5-03",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[ul_]]\n----\n: a : b\n[[/ul]]\n[[/div]]",
+      "source_sha256": "cd3bc871e64617ff1493f7885dadaa1477732b826bc0e1735eefc6a26263518c",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li style=\"list-style: none; display: inline\">\n<hr />\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr348-04",
+      "slug": "gem-ood5-04",
+      "issue": "",
+      "classification": "control",
+      "source": "[[ul]]\n[[li]]\nlead\n[[ol]]\n[[li]]x[[/li]]\n[[/ol]]\n[[div]]\ny\n[[/div]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "5c4ee28c7ab7d973e2e1e6fe0f1c69effcf44b0da3fb4c5cd0a8f12f50e8125e",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>lead<br />\n<ol>\n<li>x</li>\n</ol>\n<br />\n<div>\n<p>y</p>\n</div>\n<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr348-05",
+      "slug": "gem-ood5-05",
+      "issue": "",
+      "classification": "control",
+      "source": "[[div]]\n[[span]] [[/span]] @<>@\n[[/div]]\n[[table class=\"t\"]][[row]][[cell]]x[[/cell]][[/row]][[/table]]",
+      "source_sha256": "ad4538e3ac1df1cccf7fc933f2ede59ac273e4f70998d5450194249021719620",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p></p>\n</div>\n<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "refcorr348-06",
+      "slug": "gem-ood5-06",
+      "issue": "",
+      "classification": "control",
+      "source": "> + Quoted Head\n> [[$ a + b $]][[footnote]]fn[[/footnote]]",
+      "source_sha256": "1c5c9b747d4c82827ad5841f6cb5dee06037fcb631814c7174ef8364cab8df51",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<h1 id=\"toc0\"><span>Quoted Head</span></h1>\n<p><span class=\"math-inline\">$a + b$</span><sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n</blockquote>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>"
+    }
+  ]
+}
