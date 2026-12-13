@@ -1,0 +1,20 @@
+{
+  "rc282-01": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>IN</td>\n</tr>\n</table>\n</td>\n</tr>\n<tr>\n<td>R2</td>\n</tr>\n</table>",
+  "rc282-02": "<table class=\"t1\" style=\"border:1px solid black\">\n<tr>\n<th style=\"color:blue\" colspan=\"2\">H</th>\n</tr>\n<tr>\n<td rowspan=\"2\">R1</td>\n<td>\n<table>\n<tr>\n<td>IN</td>\n</tr>\n</table>\n</td>\n</tr>\n<tr>\n<td>R2</td>\n</tr>\n</table>",
+  "rc282-03": "<table>\n<tr>\n<th>H1</th>\n</tr>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>IN</td>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n<tr>\n<td>R3</td>\n</tr>\n</table>",
+  "rc282-04": "<ul>\n<li>p1<br />\ncont1\n<p>p2<br />\ncont2</p>\n</li>\n</ul>\n<br />\npara",
+  "rc282-05": "<ol>\n<li>p1<br />\ncont1\n<p>p2<br />\ncont2</p>\n</li>\n</ol>\n<br />\npara",
+  "rc282-06": "<ol>\n<li>p3<br />\ncont3p4</li>\n</ol>",
+  "rc282-07": "<div class=\"wiki-note\">\n<ol>\n<li>[[note]]n1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/note]]</li>\n</ul>\n<p>para</p>",
+  "rc282-08": "<div>\n<ol>\n<li>[[div_]]d1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>",
+  "rc282-09": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+a</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-a</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>[[collapsible show=&quot;+b&quot; hide=&quot;-b&quot;]]c1</li>\n</ol>\n</div>\n</div>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/collapsible]]</li>\n</ul>\n<p>para</p>",
+  "rc282-10": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>",
+  "rc282-11": "<p><a href=\"https://example.com\"></a></p>\n<ol>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ol>\n<p>para</p>",
+  "rc282-12": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>",
+  "rc282-13": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>",
+  "rc282-14": "<p><a href=\"https://example.com\"></a></p>\n<ol>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ol>\n<p>para</p>",
+  "rc282-15": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>",
+  "rc282-16": "<ol>\n<li style=\"list-style: none\">[[li_]]e<br />\nf[[/li]]tail3</li>\n</ol>\n<ul>\n<li>u1</li>\n</ul>",
+  "rc282-17": "<ul>\n<li style=\"list-style: none\">[[li_]]e<br />\nf[[/li]]tail3</li>\n</ul>\n<ol>\n<li>o1</li>\n</ol>",
+  "rc282-18": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]tail2</li>\n</ul>"
+}

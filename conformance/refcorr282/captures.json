@@ -1,0 +1,189 @@
+{
+  "suite": "refcorr282",
+  "account": "A",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "captured_at": "2026-12-13",
+  "method": "authenticated AMC list/ListPagesModule (separate=yes, %%content%%) + edit/PageEditModule saved_source verification",
+  "cases": [
+    {
+      "id": "rc282-01",
+      "issue": "#795",
+      "desc": "2-level nested [[table]] in [[cell]] followed by second outer [[row]]",
+      "slug": "w141-fix795-01",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-01",
+      "source": "[[table]][[row]][[cell]][[table]][[row]][[cell]]IN[[/cell]][[/row]][[/table]][[/cell]][[/row]][[row]][[cell]]R2[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>IN</td>\n</tr>\n</table>\n</td>\n</tr>\n<tr>\n<td>R2</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc282-02",
+      "issue": "#795",
+      "desc": "2-level nested [[table]] with colspan/rowspan/style/class followed by third [[row]]",
+      "slug": "w141-fix795-02",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-02",
+      "source": "[[table class=\"t1\" style=\"border:1px solid black\"]][[row]][[hcell colspan=\"2\" style=\"color:blue\"]]H[[/hcell]][[/row]][[row]][[cell rowspan=\"2\"]]R1[[/cell]][[cell]][[table]][[row]][[cell]]IN[[/cell]][[/row]][[/table]][[/cell]][[/row]][[row]][[cell]]R2[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"t1\" style=\"border:1px solid black\">\n<tr>\n<th style=\"color:blue\" colspan=\"2\">H</th>\n</tr>\n<tr>\n<td rowspan=\"2\">R1</td>\n<td>\n<table>\n<tr>\n<td>IN</td>\n</tr>\n</table>\n</td>\n</tr>\n<tr>\n<td>R2</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc282-03",
+      "issue": "#795",
+      "desc": "2-level nested [[table]] with pre/post text A/B followed by third outer [[row]]",
+      "slug": "w141-fix795-03",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-03",
+      "source": "[[table]][[row]][[hcell]]H1[[/hcell]][[/row]][[row]][[cell]]A[[table]][[row]][[cell]]IN[[/cell]][[/row]][[/table]]B[[/cell]][[/row]][[row]][[cell]]R3[[/cell]][[/row]][[/table]]",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<th>H1</th>\n</tr>\n<tr>\n<td>\n<p>A</p>\n<table>\n<tr>\n<td>IN</td>\n</tr>\n</table>\n<p>B</p>\n</td>\n</tr>\n<tr>\n<td>R3</td>\n</tr>\n</table>"
+    },
+    {
+      "id": "rc282-04",
+      "issue": "#796",
+      "desc": "Unscored [[ul]][[li]] with Break + blank line followed by para",
+      "slug": "w141-fix795-04",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-04",
+      "source": "[[ul]][[li]]p1 _\ncont1\n\np2 _\ncont2[[/li]][[/ul]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>p1<br />\ncont1\n<p>p2<br />\ncont2</p>\n</li>\n</ul>\n<br />\npara"
+    },
+    {
+      "id": "rc282-05",
+      "issue": "#796",
+      "desc": "Unscored [[ol]][[li]] with Break + blank line followed by para",
+      "slug": "w141-fix795-05",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-05",
+      "source": "[[ol]][[li]]p1 _\ncont1\n\np2 _\ncont2[[/li]][[/ol]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>p1<br />\ncont1\n<p>p2<br />\ncont2</p>\n</li>\n</ol>\n<br />\npara"
+    },
+    {
+      "id": "rc282-06",
+      "issue": "#796",
+      "desc": "Control: scored [[ol_]][[li]] with Break + blank line at EOF",
+      "slug": "w141-fix795-06",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-06",
+      "source": "[[ol_]][[li]]p3 _\ncont3\n\np4[[/li]][[/ol]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>p3<br />\ncont3p4</li>\n</ol>"
+    },
+    {
+      "id": "rc282-07",
+      "issue": "#797",
+      "desc": "Crossed [[note]] inside [[ol]][[li]] with blank-line tail + para",
+      "slug": "w141-fix795-07",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-07",
+      "source": "[[note]]\n[[ol]][[li]][[note]]n1[[/note]][[/li]]\n\ntail1[[/ol]]\n[[/note]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ol>\n<li>[[note]]n1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/note]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-08",
+      "issue": "#797",
+      "desc": "Crossed [[div_]] inside [[ol]][[li]] with blank-line tail + para",
+      "slug": "w141-fix795-08",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-08",
+      "source": "[[div_]]\n[[ol]][[li]][[div_]]d1[[/div]][[/li]]\n\ntail1[[/ol]]\n[[/div]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ol>\n<li>[[div_]]d1</li>\n</ol>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/div]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-09",
+      "issue": "#797",
+      "desc": "Crossed [[collapsible]] inside [[ol]][[li]] with blank-line tail + para",
+      "slug": "w141-fix795-09",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-09",
+      "source": "[[collapsible show=\"+a\" hide=\"-a\"]]\n[[ol]][[li]][[collapsible show=\"+b\" hide=\"-b\"]]c1[[/collapsible]][[/li]]\n\ntail1[[/ol]]\n[[/collapsible]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+a</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-a</a></div>\n<div class=\"collapsible-block-content\">\n<ol>\n<li>[[collapsible show=&quot;+b&quot; hide=&quot;-b&quot;]]c1</li>\n</ol>\n</div>\n</div>\n</div>\ntail1\n<ul>\n<li style=\"list-style: none\">[[/collapsible]]</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-10",
+      "issue": "#798",
+      "desc": "Crossed [[a]] inside scored [[ul_]][[li]] inside unscored outer [[a]] + para",
+      "slug": "w141-fix795-10",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-10",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul_]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ul]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-11",
+      "issue": "#798",
+      "desc": "Crossed [[a]] inside scored [[ol_]][[li]] inside unscored outer [[a]] + para",
+      "slug": "w141-fix795-11",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-11",
+      "source": "[[a href=\"https://example.com\"]]\n[[ol_]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ol]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ol>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ol>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-12",
+      "issue": "#798",
+      "desc": "Crossed [[a]] inside scored [[ul_]][[li]] inside unscored outer [[a]] at EOF",
+      "slug": "w141-fix795-12",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-12",
+      "source": "[[a href=\"https://example.com\"]]\n[[ul_]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ul]]\n[[/a]]",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>"
+    },
+    {
+      "id": "rc282-13",
+      "issue": "#799",
+      "desc": "Crossed [[a]] inside unscored [[ul]][[li]] inside scored outer [[a_]] + para",
+      "slug": "w141-fix795-13",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-13",
+      "source": "[[a_ href=\"https://example.com\"]]\n[[ul]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ul]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-14",
+      "issue": "#799",
+      "desc": "Crossed [[a]] inside unscored [[ol]][[li]] inside scored outer [[a_]] + para",
+      "slug": "w141-fix795-14",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-14",
+      "source": "[[a_ href=\"https://example.com\"]]\n[[ol]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ol]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ol>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ol>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-15",
+      "issue": "#799",
+      "desc": "Crossed [[a]] inside scored [[ul_]][[li]] inside scored outer [[a_]] + para",
+      "slug": "w141-fix795-15",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-15",
+      "source": "[[a_ href=\"https://example.com\"]]\n[[ul_]][[li]][[a href=\"https://example.org\"]]x[[/a]][[/li]]\n\ntail1[[/ul]]\n[[/a]]\n\npara",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"https://example.com\"></a></p>\n<ul>\n<li><a href=\"https://example.org\">x</a>tail1</li>\n</ul>\n<p>para</p>"
+    },
+    {
+      "id": "rc282-16",
+      "issue": "#800",
+      "desc": "Scored [[ol_]] no_li_root + Break before scored [[ul_]][[li]]",
+      "slug": "w141-fix795-16",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-16",
+      "source": "[[ol_]][[li_]]e _\nf[[/li]]\n\ntail3[[/ol]]\n\n[[ul_]][[li]]u1[[/li]][[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">[[li_]]e<br />\nf[[/li]]tail3</li>\n</ol>\n<ul>\n<li>u1</li>\n</ul>"
+    },
+    {
+      "id": "rc282-17",
+      "issue": "#800",
+      "desc": "Scored [[ul_]] no_li_root + Break before scored [[ol_]][[li]]",
+      "slug": "w141-fix795-17",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-17",
+      "source": "[[ul_]][[li_]]e _\nf[[/li]]\n\ntail3[[/ul]]\n\n[[ol_]][[li]]o1[[/li]][[/ol]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]e<br />\nf[[/li]]tail3</li>\n</ul>\n<ol>\n<li>o1</li>\n</ol>"
+    },
+    {
+      "id": "rc282-18",
+      "issue": "#800",
+      "desc": "Control: scored [[ul_]] no_li_root + Break before second scored [[ul_]][[li_]]",
+      "slug": "w141-fix795-18",
+      "url": "https://sandbox-for-codex.wikidot.com/w141-fix795-18",
+      "source": "[[ul_]][[li_]]a _\nb[[/li]]\n\ntail1[[/ul]]\n\n[[ul_]][[li_]]c _\nd[[/li]]\n\ntail2[[/ul]]",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li_]]a<br />\nb[[/li]]\n<p>tail1</p>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">[[li_]]c<br />\nd[[/li]]tail2</li>\n</ul>"
+    }
+  ]
+}
