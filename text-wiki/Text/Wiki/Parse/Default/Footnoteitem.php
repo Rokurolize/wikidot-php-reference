@@ -42,9 +42,7 @@ class Text_Wiki_Parse_Footnoteitem extends Text_Wiki_Parse {
 
     public $regex = null;
 
-    function process($matches)
-    {
-
-        return $this->wiki->addToken($this->rule, $options);
-    }
+    // No process(): this rule never scans source ($regex above is null, so
+    // the base parse() is a no-op). Footnoteitem tokens are emitted only by
+    // Footnoteblock, which borrows this rule's name via $fni->rule.
 }

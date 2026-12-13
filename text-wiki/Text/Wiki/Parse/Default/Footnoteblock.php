@@ -42,14 +42,12 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 
 	public $regex = null;
     protected $matchedAtEof = false;
-    protected $matchedAtBof = false;
     protected $matchedBeforeScoredList = false;
     protected $matchedBofBeforeScoredList = false;
     
     function parse(){
     		$this->wiki->vars['empty_footnoteblock_at_eof'] = false;
     		$this->matchedAtEof = false;
-    		$this->matchedAtBof = false;
     		$this->matchedBeforeScoredList = false;
     		$this->matchedBofBeforeScoredList = false;
     		// REFCORR160 (#317) / REFCORR171 (#363): consume trailing horizontal
@@ -62,9 +60,9 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
     			$matchEnd = $matchStart + strlen($m[0][0]);
     			$afterMatch = substr($this->wiki->source, $matchEnd);
     			$beforeMatch = substr($this->wiki->source, 0, $matchStart);
-    			$this->matchedAtBof = (isset($m[1][0]) && $m[1][0] !== '' && trim($beforeMatch, " \t\r\n") === '');
+    			$matchedAtBof = (isset($m[1][0]) && $m[1][0] !== '' && trim($beforeMatch, " \t\r\n") === '');
     			$this->matchedBeforeScoredList = (isset($m[1][0]) && $m[1][0] !== '' && preg_match('/^\n(?:[ \t]*\n)*\[\[(?:ul|ol)_(?:\s[^\]]*)?\]\]/i', $afterMatch) === 1);
-    			$this->matchedBofBeforeScoredList = ($this->matchedAtBof && $this->matchedBeforeScoredList);
+    			$this->matchedBofBeforeScoredList = ($matchedAtBof && $this->matchedBeforeScoredList);
     			$this->matchedAtEof = (isset($m[1][0]) && $m[1][0] !== '' && trim($afterMatch, " \t\r\n") === '');
     			$plain = array();
     			foreach ($m as $k => $v) {

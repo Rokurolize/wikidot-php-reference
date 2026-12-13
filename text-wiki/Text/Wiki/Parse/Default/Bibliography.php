@@ -42,10 +42,8 @@ class Text_Wiki_Parse_Bibliography extends Text_Wiki_Parse {
         $inner = $matches[2];
         $args = $this->getAttrs($matches[1]);
         $title = $args['title'] ?? null;
-        if (($this->wiki->vars['bibitems'] ?? null) == null) {
-            $this->wiki->vars['bibitems'] = array();
-            $this->wiki->vars['bibitemIds'] = array();
-        }
+        // vars['bibitems']/['bibitemIds'] are reset by Text_Wiki::parse()
+        // before any rule runs, so no re-initialisation is needed here.
         // Bibitem (position 22) runs before this rule on live, so a
         // ': label : text' line is already an entry token in the joined
         // body. Walk the body line by line and lay the newline tokens out
@@ -100,10 +98,6 @@ class Text_Wiki_Parse_Bibliography extends Text_Wiki_Parse {
         return "\n" . $this->wiki->addToken($this->rule, array(
             'type' => 'start', 'title' => $title)) . $inside . $this->wiki->addToken($this->rule, array(
             'type' => 'end')) . "\n";
-    }
-
-    function insertBibitem($matches) {
-        return $matches[2];
     }
 
 }

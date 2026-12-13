@@ -45,11 +45,9 @@ class Text_Wiki_Parse_Footnote extends Text_Wiki_Parse {
 
     function process($matches)
     {
-    		if(($this->wiki->vars['footnotes'] ?? null) == null){
-    			$this->wiki->vars['footnotes'] = array();
-    		}
+    		// vars['footnotes'] is reset by Text_Wiki::parse() before any
+    		// rule runs, so no re-initialisation is needed here.
     	 	$id = count($this->wiki->vars['footnotes'])+1;
-   	 	//echo "dup[a]"
    	 	
 	    	$content = trim($matches[1]);
 
