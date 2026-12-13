@@ -408,7 +408,11 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             || ($source[$afterOffset] === $this->wiki->delim
                 && !$afterIsBqStart));
         $onLineFramedBlock = false;
-        if (!$this->earlyRunHasBreak($leadRaw)) {
+        // REFCORR288 (#822): only preserve trailing break for List/Deflist framing
+        // when the scored [[span_]] closes on the same line it opened; if $bodyRaw
+        // spans a line break (e.g. into a `> ` blockquote), the List/Deflist line
+        // already terminated inside $bodyRaw.
+        if (!$this->earlyRunHasBreak($leadRaw) && !$this->earlyRunHasBreak(trim($bodyRaw, "\r\n"))) {
             $lineStart = ($fullOffset > 0)
                 ? strrpos($source, "\n", $fullOffset - strlen($source) - 1)
                 : false;
