@@ -1,0 +1,18 @@
+{"id": "rc257-01", "output": "<p><a href=\"http://example.com/[[$x$]]\">label</a></p>"}
+{"id": "rc257-02", "output": "<p><a href=\"http://example.com/[[$x$]]\" target=\"_blank\">label</a></p>"}
+{"id": "rc257-03", "output": "<p><a href=\"http://example.com/a[[$x$]]b\">label</a></p>"}
+{"id": "rc257-04", "output": "<p><a href=\"http://example.com/[[$x\">label</a></p>"}
+{"id": "rc257-05", "output": "<p><a href=\"http://example.com/[[$x\">y$</a>] label]</p>"}
+{"id": "rc257-06", "output": "<p><a href=\"http://example.com/[[$x$]]/[[$y$]]\">label</a></p>"}
+{"id": "rc257-07", "output": "<p>[<a href=\"http://example.com/\">http://example.com/</a><span class=\"math-inline\">$x$</span> a<span class=\"math-inline\">$y$</span>b]</p>"}
+{"id": "rc257-08", "output": "<p><a href=\"https://example.com/[[$x$]]\">label</a></p>"}
+{"id": "rc257-09", "output": "<p><a href=\"ftp://example.com/[[$x$]]\">label</a></p>"}
+{"id": "rc257-10", "output": "<p><a href=\"/foo/[[$x$]]\">label</a></p>"}
+{"id": "rc257-11", "output": "<p><a href=\"/foo/[[$x$]]\" target=\"_blank\">label</a></p>"}
+{"id": "rc257-12", "output": "<p>before <a href=\"http://example.com/[[$x$]]\">label</a> after</p>"}
+{"id": "rc257-13", "output": "<p>[<a href=\"http://example.com/[[$x$]]\">label</a>]</p>"}
+{"id": "rc257-14", "output": "<p><a href=\"http://example.com/[[$x$]]\">label</a> and <a href=\"http://example.com/ok\">good</a></p>"}
+{"id": "rc257-15", "output": "<p><a href=\"http://example.com/\">http://example.com/</a><span class=\"math-inline\">$x$</span> and <a href=\"http://example.com/a\" target=\"_blank\">http://example.com/a</a><span class=\"math-inline\">$y$</span>b</p>"}
+{"id": "rc257-16", "output": "<p><a href=\"http://example.com/a[[b]]c\">label</a></p>"}
+{"id": "rc257-17", "output": "<p><a href=\"http://example.com/a$]]b\">label</a></p>"}
+{"id": "rc257-18", "output": "<p><a href=\"http://example.com/a]]b\">foo$</a></p>"}

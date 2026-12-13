@@ -305,6 +305,27 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         if (isset($matches[3]) && strpos($matches[3], '[[$') !== false) {
             return $matches[0];
         }
+        // REFCORR257 (#698): a described URL whose href ($matches[2]) contains
+        // an inline-math opener `[[$` that is closed by `$]]` later on the same
+        // line (inside the href, across the label, or after the match) yields
+        // so bare-URL C4 stops at `[[$` and Mathinline claims `[[$...$]]`.
+        // An unclosed `[[$` in the href (no `$]]` on the line) stays claimed.
+        if (isset($matches[2])) {
+            $hrefMathOpen = strpos($matches[2], '[[$');
+            if ($hrefMathOpen !== false) {
+                if ($src !== null && $matchOffset !== null) {
+                    $lineEnd = strpos($src, "\n", $matchOffset);
+                    $lineEnd = ($lineEnd === false) ? strlen($src) : $lineEnd;
+                    $absOpen = $matchOffset + strpos($matches[0], '[[$');
+                    $mathClose = strpos($src, '$]]', $absOpen + 3);
+                    if ($mathClose !== false && $mathClose < $lineEnd) {
+                        return $matches[0];
+                    }
+                } elseif (strpos($matches[2], '$]]', $hrefMathOpen + 3) !== false) {
+                    return $matches[0];
+                }
+            }
+        }
         // REFCORR6 C-SUSPECT3-1 (m1-code): a described match that has
         // swallowed the math closer's `$]` fragment must yield, so
         // Mathinline can claim the whole `[[$ ... $]]` body live
