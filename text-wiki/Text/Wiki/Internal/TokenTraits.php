@@ -175,10 +175,7 @@ class Text_Wiki_Internal_TokenTraits
      */
     public static function isStandaloneOrStartType($type)
     {
-        return $type === 'start'
-            || substr($type, 0, 6) === 'start-'
-            || substr($type, -6) === '_start'
-            || $type === '';
+        return self::isStartType($type) || $type === '';
     }
 
     /**
@@ -324,8 +321,7 @@ class Text_Wiki_Internal_TokenTraits
      */
     public static function isInvisibleDivContainer($tok)
     {
-        return is_array($tok) && isset($tok[1])
-            && isset($tok[1]['args']) && $tok[1]['args'] === array();
+        return self::hasNoArgs($tok);
     }
 
     /**
@@ -336,6 +332,11 @@ class Text_Wiki_Internal_TokenTraits
      * @return bool
      */
     public static function isInvisibleSpanContainer($tok)
+    {
+        return self::hasNoArgs($tok);
+    }
+
+    private static function hasNoArgs($tok)
     {
         return is_array($tok) && isset($tok[1])
             && isset($tok[1]['args']) && $tok[1]['args'] === array();

@@ -232,11 +232,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
     }
 
     /**
-     * Split the final residual source into text and token-placeholder
-     * segments. Empty text parts produced by adjacent placeholders are not
-     * represented; visibility tests only need non-empty residual bytes.
-     */
-    /**
      * L1e B3: edge-space trim through direct-invisible placeholders.
      * After a $trimAfter token (or before a $trimBefore token), skip any
      * run of direct-invisible token segments and all-space text segments,
