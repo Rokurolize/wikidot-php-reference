@@ -115,6 +115,7 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         $external = Text_Wiki_Internal_WikidotPageName::resolveExternalUrl($trimmed, $leadingSpace);
         $url = $external['url'];
         $isAbsPath = $external['isAbsPath'];
+        $emptyPipe = (trim($labelRaw) === '|');
         if ($url !== null) {
             $text = Text_Wiki_Internal_WikidotPageName::resolveExternalLabel(
                 $url,
@@ -123,7 +124,6 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
                 $extra,
                 $labelRaw
             );
-            $emptyPipe = (trim($labelRaw) === '|');
             $options = array(
                 'site' => null,
                 'page' => $emptyPipe ? WDStringUtils::toUnixName($trimmed) : '',
@@ -149,7 +149,7 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
             'anchor' => $anchor,
             'extra' => $extra,
             'url' => null,
-            'textFromTitle' => (trim($labelRaw) === '|') ? true : null,
+            'textFromTitle' => $emptyPipe ? true : null,
         );
         // REFCORR19 F7: carry the leading-star marker into the render rule
         // for a local target.

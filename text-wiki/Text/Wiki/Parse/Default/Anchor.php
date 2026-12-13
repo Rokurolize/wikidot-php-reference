@@ -105,20 +105,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
 
             // C-SUSPECT-XRULE-6: an earlier rule's placeholder in the name
             // leaves the whole bracket form literal on live, with the inner
-            // token resolving in place.
-            if (strpos($name, $this->wiki->delim) !== false) {
-                $out .= $m[0][0];
-                $cursor = $fullStart + $fullLen;
-                continue;
-            }
-
-            if (trim($name) === '') {
-                $out .= $m[0][0];
-                $cursor = $fullStart + $fullLen;
-                continue;
-            }
-
-            if (preg_match('/^[-_A-Za-z0-9.%]+$/', $name)) {
+            // token resolving in place. Empty/whitespace-only names fail
+            // the valid-name pattern below, so they take the same literal
+            // fallthrough as other invalid names.
+            if (strpos($name, $this->wiki->delim) === false
+                && preg_match('/^[-_A-Za-z0-9.%]+$/', $name)) {
                 $tok = $this->process(array($m[0][0], '[[# ', $name, ']]'));
                 $out .= $tok . ($residualCloser ? ']' : '');
                 $cursor = $fullStart + $fullLen;

@@ -40,7 +40,7 @@ class Text_Wiki_Parse_Social extends Text_Wiki_Parse {
     *
     */
 
-    public $regex = '/\[\[social(\s+[^\]]+?)?(?:\]\])/is';
+    public $regex = '/\[\[social(\s+[^\]]+?)?\]\]/is';
 
     function process($matches)
     {
@@ -49,15 +49,9 @@ class Text_Wiki_Parse_Social extends Text_Wiki_Parse {
        	$d = "\xC3\xBE";
        	
        	$out = $d."module \"wiki/social/SocialBookmarksModule\"";
-	    	if($sites!==null && $sites!=='') {$out.=" ".urlencode('sites="'.$sites.'"')." ";}
+	    	if($sites!=='') {$out.=" ".urlencode('sites="'.$sites.'"')." ";}
 	    	$out.=$d;
 	    	
 	    	return $out;
-	    	
-       /* $sites = trim($matches[1]);
-	   	$options = array('sites' => $sites);
-        
-        return $this->wiki->addToken($this->rule, $options);
-        */
     }
 }

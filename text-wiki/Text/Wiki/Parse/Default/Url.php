@@ -245,7 +245,9 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         // there and leave the opener for the Mathinline rule rather than
         // swallowing it into the href. This does not touch pipe handling.
         $url = $matches[3];
-        $trailing = isset($matches[6]) ? $matches[6] : '';
+        // Built regex has no capture group 6; trailing only ever carries
+        // the inline-math tail split out below.
+        $trailing = '';
         // REFCORR95 (#2502): C4 stops a bare URL at an inline-math opener (`[[$`),
         // not at an arbitrary `[[` such as `[[/image]]`.
         $math = strpos($url, '[[$');

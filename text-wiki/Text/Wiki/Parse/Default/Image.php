@@ -204,26 +204,10 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
             // original Wikidot whitelist omitted it entirely. Putting it first in the
             // option array makes the renderer's existing attribute loop emit
             // it in that position without disturbing the other attributes.
-            if (isset($attr['title'])) {
-                $attr2['title'] = $attr['title'];
-            }
-            if (isset($attr['link'])) {
-                $attr2['link'] = $attr['link'];
-            }
-            if (isset($attr['style'])) {
-                $attr2['style'] = $attr['style'];
-            }
-            if (isset($attr['class'])) {
-                $attr2['class'] = $attr['class'];
-            }
-            if (isset($attr['alt'])) {
-                $attr2['alt'] = $attr['alt'];
-            }
-            if (isset($attr['height'])) {
-                $attr2['height'] = $attr['height'];
-            }
-            if (isset($attr['width'])) {
-                $attr2['width'] = $attr['width'];
+            foreach (array('title', 'link', 'style', 'class', 'alt', 'height', 'width') as $attrKey) {
+                if (isset($attr[$attrKey])) {
+                    $attr2[$attrKey] = $attr[$attrKey];
+                }
             }
             if (isset($attr['size'])) {
                 $attr2['size'] = strtolower($attr['size']);
@@ -276,7 +260,6 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
                     if (!preg_match($this->url, $options['attr']['link'])) {
                         return $matches[0];
                     }
-                } elseif (in_array('Wikilink', $this->wiki->disable)) {    //         return $matches[0]; // Wikilink disabled
                 }
             }
 

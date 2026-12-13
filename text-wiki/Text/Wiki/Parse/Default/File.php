@@ -46,7 +46,7 @@ class Text_Wiki_Parse_File extends Text_Wiki_Parse {
     		$file = preg_replace('/[ \t]+/', ' ', trim($matches[1]));
     		$anchor = isset($matches[2]) ? preg_replace('/[ \t]+/', ' ', trim($matches[2])) : '';
       
-      	if($anchor == null || $anchor === ''){
+      	if($anchor === ''){
       		$anchor = $file;
       	}
       
