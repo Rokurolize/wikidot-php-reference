@@ -91,9 +91,8 @@ class Text_Wiki_Parse_Interwiki extends Text_Wiki_Parse {
      */
     
     function process($matches) {
-        $t = substr($matches[1], strpos($matches[1], ':') + 1);
-        $options = array('site' => $matches[2], 
-            'page' => $matches[3], 'text' => $t);
+        $options = array('site' => $matches[2],
+            'page' => $matches[3], 'text' => $matches[3]);
         
         // check if site exists NOW.
         
