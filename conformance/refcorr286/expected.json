@@ -1,0 +1,16 @@
+{
+  "rc286-01": "<blockquote><a href=\"/b2\">a1</a>\n<blockquote>a2</blockquote>\n</blockquote>",
+  "rc286-02": "<blockquote><a href=\"/b2\">a1</a>\n<blockquote>a2</blockquote>\n<p>tail</p>\n</blockquote>",
+  "rc286-03": "<blockquote>\n<blockquote><a href=\"/b2\">a1</a></blockquote>\n<a href=\"/b2\">a2</a></blockquote>",
+  "rc286-04": "<blockquote><a href=\"/b2\">a1</a>\n<blockquote>\n<blockquote>a2</blockquote>\n</blockquote>\n</blockquote>",
+  "rc286-05": "<blockquote>\n<p>pre <a href=\"/b2\">a1</a></p>\n<blockquote><a href=\"/b2\">a2</a></blockquote>\n</blockquote>",
+  "rc286-06": "<blockquote>\n<p><a href=\"/b2\">a1</a></p>\n<blockquote><a href=\"/b2\"></a>\n<p>a2</p>\n</blockquote>\n</blockquote>",
+  "rc286-07": "<blockquote><span>s1</span>\n<blockquote><span>s2</span></blockquote>\n</blockquote>",
+  "rc286-08": "<p><a href=\"/e7\">pre</a></p>\n<blockquote><a href=\"/e7\">q1</a></blockquote>\n<p>after</p>",
+  "rc286-09": "<p><a href=\"/e7\">pre</a></p>\n<blockquote><a href=\"/e7\">inside-q1<br />\ninside-q2</a></blockquote>\n<p>after</p>",
+  "rc286-10": "<p><a href=\"/e7\">pre</a></p>\n<blockquote><a href=\"/e7\"></a>\n<blockquote>q1</blockquote>\n</blockquote>\n<p>after</p>",
+  "rc286-11": "<p><a href=\"/e7\">pre</a></p>\n<blockquote><a href=\"/e7\">q1</a></blockquote>\n<p>after</p>",
+  "rc286-12": "<p><a href=\"/e7\">pre</a></p>\n<blockquote><a href=\"/e7\"></a>\n<p>q1q2</p>\n</blockquote>\n<p>after</p>",
+  "rc286-13": "<p><a href=\"/e7\">pre</a></p>\n<blockquote><a href=\"/e7\"></a>\n<p>q1</p>\n</blockquote>\n<p>after</p>",
+  "rc286-14": "<a href=\"/e7\"></a>\n<blockquote>\n<p>q1</p>\n</blockquote>\nafter"
+}

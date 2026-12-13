@@ -1603,6 +1603,15 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // REFCORR147 (#270): also keep the closing paragraph segment of a
         // multi-paragraph scored [[a_]] bare when $startTok was in an earlier run.
         $rtrimmedRun = rtrim($run, "\r\n");
+        if (!empty($this->wiki->vars['scored_anchor_starts']) && is_array($this->wiki->vars['scored_anchor_starts'])) {
+            $ltrimmedRun = ltrim($run, "\r\n");
+            foreach ($this->wiki->vars['scored_anchor_starts'] as $startTok => $_flag) {
+                $sLen = strlen($startTok);
+                if ($sLen > 0 && substr($ltrimmedRun, 0, $sLen) === $startTok) {
+                    return $run;
+                }
+            }
+        }
         if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
             foreach ($this->wiki->vars['scored_anchors'] as $endTok => $startTok) {
                 if (!empty($this->scopedScoredAnchors[$endTok])) {
