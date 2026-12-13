@@ -1,0 +1,18 @@
+{
+  "rc261-01": "<p>[[table]]stray[[row]][[cell]]</p>\n<ul>\n<li>a</li>\n</ul>\n[[/cell]][[/row]][[/table]]",
+  "rc261-02": "<p>[[table]]<br />\nstray<br />\n[[row]][[cell]]</p>\n<ul>\n<li>a</li>\n</ul>\n[[/cell]][[/row]][[/table]]",
+  "rc261-03": "<p>[[table]][[row]]stray[[cell]]</p>\n<ul>\n<li>a</li>\n</ul>\n[[/cell]][[/row]][[/table]]",
+  "rc261-04": "<p>[[table]]stray[[row]][[cell]]<br /></p>\n<ul>\n<li>a</li>\n</ul>\n[[/cell]][[/row]][[/table]]",
+  "rc261-05": "<table>\n<tr>\n<td>\n<ul>\n<li>a</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "rc261-06": "<table>\n<tr>\n<th>\n<ul>\n<li>a</li>\n</ul>\n</th>\n</tr>\n</table>",
+  "rc261-07": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\na\n<p>b<br />\n[[/li]]</p>\n<ul>\n<li>cd</li>\n</ul>\n</li>\n</ol>",
+  "rc261-08": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\nab<br />\n[[/li]]\n<ul>\n<li>c</li>\n</ul>\n</li>\n</ol>",
+  "rc261-09": "<ol>\n<li style=\"list-style: none\">x<br />\nab<br />\n[[/li]]\n<ul>\n<li>c</li>\n</ul>\n</li>\n</ol>",
+  "rc261-10": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\nab\n<ul>\n<li>c</li>\n</ul>\n</li>\n</ol>",
+  "rc261-11": "<ol>\n<li style=\"list-style: none\">[[li_]]<br />\nab<br />\n[[/li]]</li>\n</ol>",
+  "rc261-12": "<ul>\n<li>outer\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ol>\n</li>\n</ul>\n<br />",
+  "rc261-13": "<ol>\n<li>outer\n<ul>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ul>\n</li>\n</ol>\n<br />",
+  "rc261-14": "<ul>\n<li>outer\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ol>\n</li>\n</ul>",
+  "rc261-15": "<ul>\n<li>outer\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ol>\nafterInner<br /></li>\n</ul>\n<br />",
+  "rc261-16": "<ul>\n<li>outer\n<ol>\n<li>inner1\n<p>inner2<br />\nlooseA</p>\nlooseB</li>\n</ol>\n</li>\n<li>second</li>\n</ul>\n<br />"
+}
