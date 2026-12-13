@@ -150,6 +150,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
     */
     function parseAnchorElements()
     {
+        $this->wiki->vars['scored_anchor_starts'] = array();
         $source = $this->wiki->source;
         if (stripos($source, '[[a') === false) {
             return;
@@ -924,6 +925,9 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // anchor before Table runs so it stays literal inside <blockquote>.
                 $afterScored = substr($source, $fullEnd);
                 $inBqLine = (preg_match('/(?:^|\n)(>+) [^\n]*$/', $out, $bqm) === 1);
+                // REFCORR286 (#810): also detect when the scored anchor body itself
+                // ends on a `> ` blockquote line (opened outside blockquote, closed inside).
+                $endsInBqLine = (!$scoredBqWrap && preg_match('/(?:^|\n)(>+) [^\n]*$/', $m[3][0], $bodyBqm) === 1);
                 $nextIsBlock = (preg_match('/^\n{1,2}(?:[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note|(?:f[<>])?toc(?:[ \t]|\]\]))|\+{1,6}\*?[ \t]+)|-{4,}(?:\n|\z)|~{4,}[><]?(?:\n|\z)|>+ )/i', $afterScored) === 1);
                 if (!$nextIsBlock
                     && preg_match('/^\n{1,2}' . $delimQ . '(\d+)' . $delimQ . '/', $afterScored, $nbm)
@@ -961,7 +965,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 // sibling [[a_]] still collapses \n before `* `, `# `, or `: ` lines.
                 $inListLine = (preg_match('/(?:^|\n)[ \t]*(?:[*#][ \t]|:[^\n:]*: )[^\n]*\z/', $out) === 1);
                 $trailNlRe = ($pass > 0) ? '/^\n(?=[^\n])/s' : ($inBqLine ? '/^\n{1,2}(?=[^\n])/s' : '/^\n{1,2}(?=[^\n]|\z)/s');
-                if (($pass === 0 || !$inListLine) && !$nextIsBlock && preg_match($trailNlRe, $afterScored, $nm)) {
+                if (($pass === 0 || !$inListLine) && !$nextIsBlock && !$endsInBqLine && preg_match($trailNlRe, $afterScored, $nm)) {
                     $nextPos += strlen($nm[0]);
                     $scoredCollapsedTrailBreak = true;
                 } elseif ($pass === 0 && !$nextIsBlock && preg_match($inBqLine ? '/^[ \t]+(?=\n*\z)/' : '/^[ \t]+\n*\z/', $afterScored, $nm)) {
@@ -975,13 +979,13 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $scoredCollapsedTrailBreak = true;
                     }
                 } elseif ($nextIsBlock
-                    && $inBqLine
-                    && preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
-                    if (preg_match('/^\n' . preg_quote($bqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
+                    && ($inBqLine || $endsInBqLine)
+                    && preg_match('/^\n' . preg_quote($inBqLine ? $bqm[1] : $bodyBqm[1], '/') . ' (?!>|-{4,}(?:\n|\z)|[ \t]*(?:\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|table|ul_?|ol_?|collapsible|note|=|>|<|==)|\+{1,6}\*?[ \t]+))[^\n]/i', $afterScored) === 1) {
+                    if (preg_match('/^\n' . preg_quote($inBqLine ? $bqm[1] : $bodyBqm[1], '/') . ' (?=[ \t]*\|\|)/', $afterScored, $bqpm) === 1) {
                         $nextPos += strlen($bqpm[0]);
                     }
-                    // REFCORR141 (#257): defer line joining inside > blockquotes until
-                    // after Blockquote strips the continuation "> " prefix.
+                    // REFCORR141 (#257) + REFCORR286 (#810): defer line joining inside >
+                    // blockquotes until after Blockquote strips the continuation "> " prefix.
                     $bqScoredJoin = true;
                 }
             }
@@ -1096,6 +1100,17 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
                         if ($scoredHeadingLead) {
                             $this->wiki->vars['scored_anchors'][$startTok] = $startTok;
+                        }
+                        // REFCORR286 (#809): when a scored [[a_]] opens at the start of a
+                        // `>+ ` blockquote line and spans across a `>+ ` depth transition in
+                        // $body, register $startTok in scored_anchor_starts so Paragraph keeps
+                        // the opening segment bare (no <p> wrapper) and Stage 2 libtidy
+                        // closes <a> before the nested <blockquote> rather than duplicating it.
+                        if ($pass === 0 && preg_match('/(?:^|\n)>+ \z/', $out) === 1 && preg_match('/\n>+ /', $body) === 1) {
+                            if (!isset($this->wiki->vars['scored_anchor_starts']) || !is_array($this->wiki->vars['scored_anchor_starts'])) {
+                                $this->wiki->vars['scored_anchor_starts'] = array();
+                            }
+                            $this->wiki->vars['scored_anchor_starts'][$startTok] = true;
                         }
                     }
                     $out .= $prefix . $startTok . $body . $endTok . $suffix;
