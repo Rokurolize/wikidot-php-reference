@@ -123,6 +123,24 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         if ($allowNestedScan) {
             $this->nestedDepth++;
             $body = $this->_scanTableadv($body, true);
+            // REFCORR269 (#741): when a nested [[table]]...stray[[/table]]
+            // inside an outer cell has no rejected [[table_]] prefix, retry
+            // pairing it with a subsequent [[/cell]][[/row]][[/table]] closer.
+            if (stripos($body, '[[table') !== false && stripos($body, '[[/table]]') !== false) {
+                $body = preg_replace_callback(
+                    '~(\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\])((?:(?!\[\[table(?:\s|\]\])).)*?\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)(\[\[/table\]\])~si',
+                    function ($m) {
+                        $candFull = $m[1] . $m[3] . $m[4];
+                        $res = $this->process(array($candFull, $m[2], $m[3]), false);
+                        if ($res !== $candFull) {
+                            return "
+" . $res;
+                        }
+                        return $m[0];
+                    },
+                    $body
+                );
+            }
             $this->nestedDepth--;
             $body = $this->maskParsedNestedTables($body, $nestedTableMap);
         }
@@ -358,10 +376,29 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 );
                 // Keep paragraph boundaries when the authored body carries
                 // a blank line, otherwise trim the cell body to its text.
+                // REFCORR269 (#741): when a cell contains a masked nested table
+                // carrying a trailing [[/cell]][[/row]] (or [[/hcell]][[/row]])
+                // residual, keep that residual at the very end of the cell
+                // without a trailing "\n\n" so Paragraph leaves it bare before
+                // </td>/</th> (matching live for both bare and post-table text).
                 if (strpos($content, "\n\n") === false) {
                     $content = trim($content);
                 } else {
-                    $content = "\n\n" . trim($content) . "\n\n";
+                    $trimmedContent = trim($content);
+                    $trailSep = "\n\n";
+                    if (preg_match('/(__TW_TADV_NESTED_\d+X*__)(.*)\z/s', $trimmedContent, $nm) === 1
+                        && isset($nestedTableMap[$nm[1]])
+                        && preg_match('~(\[\[/(?:h)?cell\]\]\[\[/row\]\])\z~i', $nestedTableMap[$nm[1]], $tm) === 1
+                    ) {
+                        $afterPh = trim($nm[2]);
+                        if ($afterPh !== '') {
+                            $nestedTableMap[$nm[1]] = substr($nestedTableMap[$nm[1]], 0, -strlen($tm[1]));
+                            $prefixBeforePh = substr($trimmedContent, 0, strlen($trimmedContent) - strlen($nm[0]));
+                            $trimmedContent = $prefixBeforePh . $nm[1] . $afterPh . "\n" . $tm[1];
+                        }
+                        $trailSep = '';
+                    }
+                    $content = "\n\n" . $trimmedContent . $trailSep;
                 }
                 $cellsOut .= $this->wiki->addToken($this->rule, array(
                     'type' => 'cellStart', 'header' => $isHeader, 'attrs' => $attrs))
@@ -674,8 +711,18 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         // table. That blank line is what makes the following spacer line a
         // new paragraph on live, rather than a <br /> inside the table's
         // paragraph. The grammar itself is unchanged.
+        // REFCORR269 (#741): when an outer [[table]] contains a nested
+        // [[table]]...[[/row]]stray[[/table]] followed by TWO [[/cell]][[/row]][[/table]]
+        // closers (no rejected [[table_]] opener to balance (?R)), the recursive
+        // regex stops at the first [[/cell]][[/row]][[/table]]. Extend that match
+        // to include the trailing outer [[/cell]][[/row]][[/table]] so nested
+        // table parsing sees both closers.
+        $outerRegex = $this->regex;
+        if (preg_match('~\[\[/row\]\][^\s\[][^\[]*\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\]\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\]~si', $this->wiki->source) === 1) {
+            $outerRegex = '~\[\[table((?:"[^"]*""|"[^"]*"|[^\]])*)\]\]((?:(?R)|.)*?)(?:\[\[/table\]\](?=\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*\[\[/table\]\])\s*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)?\[\[/table\]\]~si';
+        }
         $replaced = preg_replace_callback(
-            $this->regex,
+            $outerRegex,
             array($this, 'processPreserveBoundary'),
             $this->wiki->source,
             -1,
