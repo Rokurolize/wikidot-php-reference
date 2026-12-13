@@ -299,7 +299,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                 //    while preserving refcorr94's frozen 3-deep mid-line pin.
                 $atBlockStart = (trim($out, "\n") === ''
                     || substr($out, -2) === "\n\n"
-                    || preg_match('/(?:^|\n|\[\[\/[a-z_]+\]\])\[\[(?:div_?|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
+                    || preg_match('/(?:^|\n|\[\[\/[a-z_]+\]\])\[\[(?:div_?|span_?|size|li|cell|hcell|note|collapsible|tab|quote)(?:\s[^\]]*)?\]\][ \t]*\n$/i', $out) === 1);
                 // REFCORR125 (#198): also split matched mid-line nested anchors
                 // with adjacent closers ($consumedText === ''), while preserving
                 // refcorr94's frozen 3-deep mid-line text-between-closers pin.
@@ -368,7 +368,8 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         $firstStartTok = null;
                         $hoistedBqPrefix = false;
                         $deferOuterCloseTok = null;
-                        $deferOuterListMarker = false;
+                        $deferOuterBlockLine = false;
+                        $deferOuterBareBq = false;
                         foreach ($segments as $idx => $segBody) {
                             // REFCORR150 (#281): strip leading [ \t]*\n after a scored
                             // [[a_]] opener and trailing \n before the closing [[/a]]
@@ -432,18 +433,24 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $segLead = '';
                             $segTrail = '';
                             $segDeferClose = false;
-                            if (!$scored && $splitCount === 1 && $idx === 0) {
+                            if (!$scored && $splitCount >= 1 && $idx === 0) {
                                 $endsBlockMarker = (preg_match('/(?:^|\n)(?:[ \t]*[*#] |(?:\+{1,6}\*?|>+)[ \t]+)\z/', $segBody) === 1);
                                 $hasOpenDivUnderscore = (preg_match('/[ \t]+\z/', $segBody) === 1
                                     && preg_match('/\[\[div_(?:\s[^\]]*)?\]\]/i', $segBody) === 1
                                     && preg_match('/\[\[\/div\]\]/i', $segBody) !== 1);
                                 if ($endsBlockMarker || $hasOpenDivUnderscore) {
-                                    // REFCORR325 (#949): keep an unscored outer [[a]] open across
-                                    // a line-start List/Heading/Blockquote marker or unclosed [[div_]]
-                                    // so block rules parse intact and Stage-2 Tidy closes <a> naturally.
+                                    // REFCORR325 (#949) + REFCORR326 (#951): keep an unscored outer [[a]]
+                                    // open across a line-start List/Heading/Blockquote marker or unclosed
+                                    // [[div_]] (at any nesting depth) so block rules parse intact and
+                                    // Stage-2 Tidy closes <a> naturally.
                                     $segDeferClose = true;
-                                    if (preg_match('/(?:^|\n)[ \t]*[*#] \z/', $segBody) === 1) {
-                                        $deferOuterListMarker = true;
+                                    if ($endsBlockMarker) {
+                                        $deferOuterBlockLine = true;
+                                        if ($splitCount === 1
+                                            && preg_match('/(?:^|\n)>+[ \t]+\z/', $segBody) === 1
+                                            && preg_match('/(?:^|\n)>+[ \t]+[^\n]+\n>+[ \t]+\z/', $segBody) !== 1) {
+                                            $deferOuterBareBq = true;
+                                        }
                                     }
                                 }
                             }
@@ -731,7 +738,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                             $emitConsumed .= $this->wiki->addToken('Newline', array());
                             $consumedLen++;
                             $nextPos++;
-                        } elseif (!$scored && !$lastSegScored && !$deferOuterListMarker && substr($emitConsumed, -1) === "\n"
+                        } elseif (!$scored && !$lastSegScored && !$deferOuterBlockLine && substr($emitConsumed, -1) === "\n"
                             && substr($emitConsumed, -2) !== "\n\n"
                             && (($nextPos < $srcLen && $source[$nextPos] === "\n"
                                     && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1 || strpos(substr($emitConsumed, 0, -1), "\n") !== false)
@@ -765,6 +772,11 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
                         }
                         $out .= $emitConsumed;
                         if ($deferOuterCloseTok !== null) {
+                            if ($deferOuterBareBq && $lastSegScored && isset($lastSegStartTok) && strpos($emitConsumed, "\n") === false) {
+                                // REFCORR326 (#951): preserve scored [[a_]] bare-paragraph suppression
+                                // when the deferred outer </a> sits immediately after the inner [[a_]] line.
+                                $this->wiki->vars['scored_anchors'][$deferOuterCloseTok] = $lastSegStartTok;
+                            }
                             $out .= $deferOuterCloseTok;
                         }
                         // REFCORR150 (#281): when an outer scored [[a_]] wraps a block
