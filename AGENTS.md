@@ -2,57 +2,87 @@
 
 ## Purpose and authority
 
-This repository is a standalone, runnable PHP reference implementation of Wikidot's wikitext parser (71 active parse rules), aligned rule by rule with live Wikidot behavior. Live Wikidot saved-page output is the source of truth rather than the original Text_Wiki source, even when live behavior looks broken, obsolete, or insecure. PagePreview output is provisional because routes like `[[iftags]]` can differ from saved pages; pin changes against saved-page bytes or frozen provenance-backed captures.
+This repository is a standalone, runnable PHP reference implementation of Wikidot's wikitext parser, aligned rule by rule with live Wikidot behavior. Live Wikidot saved-page output is the source of truth rather than the original `Text_Wiki` source, even when live behavior looks broken, obsolete, or insecure. PagePreview output is provisional because routes like `[[iftags]]` can differ from saved pages; pin changes against saved-page bytes or frozen provenance-backed captures.
 
 Work only in this fork (`Rokurolize/wikidot-php-reference`). Upstream `scpwiki` repositories are read-only reference material.
 
 ## Layout
 
-- `text-wiki/` — Working Text_Wiki library: parse rules (`Text/Wiki/Parse/Default/`), Xhtml render rules (`Text/Wiki/Render/Xhtml/`), modular internal helpers (`Text/Wiki/Internal/`, including `Stage2Purifier.php` which owns unconditional Stage 2 `libtidy.so.58` purification and anchor redistribution), and the pipeline frame (`Text/Wiki.php`, owning the 71-rule order, token allocation, module-family renumbering, and literal U+FFFD recovery).
+- `text-wiki/` — Working `Text_Wiki` library: parse rules (`Text/Wiki/Parse/Default/`), Xhtml render rules (`Text/Wiki/Render/Xhtml/`), modular internal helpers (`Text/Wiki/Internal/`, including `Stage2Purifier.php` which owns unconditional Stage 2 `libtidy.so.58` purification and anchor redistribution), and the pipeline frame (`Text/Wiki.php`, owning the fixed parse-rule order, token allocation, module-family renumbering, and literal U+FFFD recovery).
 - `wikidot-root/` — Minimal runtime root (`conf/wikiparser/`, `lib/WDStringUtils.php`, `lib/PEAR.php` shim, and the external `lib/Text_Highlighter/` boundary). Keep parser logic out of `Text_Highlighter`.
 - `harness/` — Offline CLI drivers (`transform.php`, `batch.php`, `probe-source.php`, `state-restricted.php`, `render-restricted.php`, `prefix-source.php`, `rule-bisect.php`, `batch-census.php`, `statics-probe.php`, `pages.php`, `ozone-stubs.php`, `wiki-config.php`). No database, web server, or network access is needed.
-- `conformance/` and `conformance-ufffd/` — Provenance-backed differential records (`refcorrNN/` rounds, `stage2_purify.py` for purifying frozen pre-Stage-2 archive pins, and the U+FFFD family). Historical evidence is append-only: when a later round supersedes an older pin, mark the old expectation superseded and name the new round rather than erasing prior evidence.
+- `scripts/` — Automation and verification runners: `run_conformance.py` (parallel offline verifier runner), `live_sandbox_harness.py` (source SHA-256 deduplication, local batch runner, paced live sandbox capture, and `refcorrNNN` scaffolding), and `test_fleet_tools.py` (offline unit tests for the scripts).
+- `conformance/` and `conformance-ufffd/` — Provenance-backed differential records (`refcorrNNN/` rounds, `superseded_overrides.json` for declarative overrides of superseded historical pins, `stage2_purify.py` for purifying frozen pre-Stage-2 archive pins, and the U+FFFD family). Historical evidence is append-only: never erase or rewrite historical `expected.json`, `captures.json`, or `after-render.jsonl` files.
 
-## Runtime and rendering commands
+## Runtime and frequent commands
 
 Full-fidelity rendering requires PHP 8 with CLI FFI enabled and `libtidy.so.58` (libtidy 5.8.0), plus Python 3 for verifiers. Because Stage 2 `libtidy.so.58` purification runs unconditionally on every render, missing FFI or `libtidy.so.58` causes `Text_Wiki_Internal_Stage2Purifier::purifyRecoveredHtml()` to return the unrepaired Stage 1 HTML fragment, which will fail post-Tidy verifiers and masquerade as a parser diff—confirm FFI and `libtidy.so.58` are active before diagnosing render mismatches. The stock `tidy` CLI uses a different repair pipeline and is not an equivalent oracle. Run verifiers inside the real git checkout because many inspect git tags and history.
 
-Run harness probes from the repo root with a short timeout (e.g. `timeout 5`) so a malformed-input loop cannot wedge the session:
+Run commands from the repository root. Wrap ad-hoc harness probes with a short timeout (e.g. `timeout 5`) so a malformed-input loop cannot wedge the session:
 
 ```sh
+# Single-document render and parse tokens
 printf '%s\n' 'Hello **bold** world.' | timeout 5 php harness/transform.php render
 printf '%s\n' 'Hello **bold** world.' | timeout 5 php harness/transform.php tokens
+
+# JSONL batch oracle (modes: expand, render, render-raw, tokens)
 printf '%s\n' '{"id":"x","source":"Hello **bold** world."}' | timeout 5 php harness/batch.php render
+
+# Syntax-check modified PHP files
+php -l text-wiki/Text/Wiki.php
+
+# Run the full offline conformance suite in parallel (enforces OFFLINE_LOCK=1)
+python3 scripts/run_conformance.py
+
+# Run a targeted subset of verifiers or inspect slowest suites
+python3 scripts/run_conformance.py --filter refcorrNNN
+python3 scripts/run_conformance.py --jobs 16 --slowest 15
+
+# Run offline unit tests for scripts/
+python3 -m unittest scripts/test_fleet_tools.py
 ```
 
-`batch.php` reads JSONL objects (`id`, `source`, optional `tags`) and supports `expand` (Include-only), `render` (full Stage 1 + Stage 2 Tidy Xhtml), `render-raw` (Stage 1 raw Xhtml before Stage 2 Tidy), and `tokens` (parse token table). Restricted probes use the same protocol with a comma-separated rule list (e.g. `timeout 5 php harness/render-restricted.php Paragraph,Strong,Tighten`).
+`harness/batch.php` reads JSONL objects (`id`, `source`, optional `tags` array, optional `page` unix name) and supports `expand` (Include-only), `render` (full Stage 1 + Stage 2 Tidy Xhtml), `render-raw` (Stage 1 raw Xhtml before Stage 2 Tidy), and `tokens` (parse token table). Restricted probes use the same protocol with a comma-separated rule list (e.g. `timeout 5 php harness/render-restricted.php Paragraph,Strong,Tighten`).
+
+Always prefer `python3 scripts/run_conformance.py` over manual shell loops: it runs verifiers in parallel, prioritizes known slow suites to minimize tail latency, isolates any in-place mutator suites serially, and sets `OFFLINE_LOCK=1` and `WIKIDOT_LIVE_DISABLED=1` by default.
 
 ## Adding a REFCORR round
 
-Model new rounds on the newest completed `conformance/refcorrNN/` directory. Keep each round self-contained (`cases.jsonl`, `captures.json`, `expected.json`, `before-render.jsonl`, `after-render.jsonl`, byte-exact `<Rule>.php.before-refcorrNN` copies for touched PHP files, `CORRECTION-REFCORRNN.md`, and an executable `verify_refcorrNN.py`).
+Model new rounds on the newest completed `conformance/refcorrNNN/` directory, or scaffold them with `scripts/live_sandbox_harness.py` (which also indexes existing `conformance/` source SHA-256 hashes to avoid duplicate cases and hard-blocks live network calls whenever `OFFLINE_LOCK=1`, `WIKIDOT_LIVE_DISABLED=1`, or `--local-only` is set). Keep each round self-contained:
 
-Classify cases accurately: `correction` for live-backed fixes, `variation` for mechanism movements that bound scope, and `control` for nonregression boundaries (do not claim live agreement for harness-derived controls). Build the before-renderer by restoring predecessor copies in a temporary directory rather than reverting the working tree. Make the narrowest parser or renderer change that reproduces live behavior; if a deployment boundary prevents reproducing a live quirk, document the evidence and deliberate divergence explicitly.
+- `cases.jsonl`, `captures.json`, `expected.json`, `CORRECTION-REFCORRNNN.md`, and an executable `verify_refcorrNNN.py` that verifies `source_sha256`, `saved_source_matches`, and exact `harness/batch.php render` agreement against both `expected.json` and `captures.json`.
+- If a verifier also replays a predecessor state, restore predecessor copies in a temporary directory rather than mutating the working tree in place.
+
+Classify cases accurately: `correction` for live-backed fixes, `variation` for mechanism movements that bound scope, and `control` for nonregression boundaries (do not claim live agreement for harness-derived controls). Make the narrowest parser or renderer change that reproduces live behavior; if a deployment boundary prevents reproducing a live quirk, document the evidence and deliberate divergence explicitly.
+
+### Superseding older conformance pins
+
+When a new live-backed round supersedes an expectation in an older `refcorrNNN/` suite (for example, an earlier synthetic control or cross-contaminated capture):
+
+- Leave the older suite's `expected.json`, `captures.json`, and `after-render.jsonl` untouched as historical provenance.
+- Add a declarative entry to `conformance/superseded_overrides.json` keyed by suite name (`refcorrNNN`) and `case_id`, with `expected_html`, `superseded_by`, and `reason`.
+- Load overrides in the older `verify_refcorrNNN.py` from `conformance/superseded_overrides.json` rather than hardcoding duplicated inline override dictionaries.
 
 ## Refactoring guardrails and merge gate
 
-Structural cleanup, modularization, or performance work in `text-wiki/` or `harness/` stays within the viability matrix below and passes the automated merge gate (`php-ref-refactor-gate.py` in `orchestrator/tools/`) before merge.
+Structural cleanup, modularization, or performance work in `text-wiki/` or `harness/` stays within the viability matrix below. When running under the external orchestrator, validate with `php-ref-refactor-gate.py` (in the external `orchestrator/tools/` directory) before merge; standalone work in this repository must satisfy the same gates locally.
 
 | Tier | Classification | Permitted scope | Parity constraint |
 | --- | --- | --- | --- |
 | **Tier 1** | Pure equivalence | Dead-code removal, linear-time indexing, local cleanup, docs/comments | Byte-identical `expand`, `tokens`, and `render` output; zero token-ID or HTML drift |
 | **Tier 2** | Quirk-parameterized primitives | Shared scanners, attribute parsers, placeholder-shielding, token/URI helpers | Parameterize every rule-specific live quirk per caller; do not normalize away edge cases |
-| **Tier 3** | Stage 1 / Stage 2 Tidy split | Isolating parse/raw-render (Stage 1) from unconditional FFI `libtidy.so.58` repair (Stage 2 in `Text/Wiki/Internal/Stage2Purifier.php`) | Preserve exact Stage 1 bytes (`render-raw`), unconditional Stage 2 execution (`uncond_prewrap_only`), anchor redistribution, `<iframe>` `playsinline=""` shim, `U+E001` empty pre-wrap span sentinel, and FFI tidy config (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, two save passes, no `tidyCleanAndRepair`) |
+| **Tier 3** | Stage 1 / Stage 2 Tidy split | Isolating parse/raw-render (Stage 1) from unconditional FFI `libtidy.so.58` repair (Stage 2 in `Text/Wiki/Internal/Stage2Purifier.php`) | Preserve exact Stage 1 bytes (`render-raw`), unconditional Stage 2 execution (`purifyStage2()`), anchor redistribution, `<iframe>` boolean attribute shims (`playsinline=""`, `open=""`), gallery `lightbox-jquery.js` `</script>` spacing shim, `$emptyPSentinel` (`U+E002`) handling, and FFI tidy config (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, two save passes, no `tidyCleanAndRepair`) |
 | **Tier 4** | Parity-invariant zones | Code marked `// PARITY-INVARIANT:` in `text-wiki/Text/Wiki.php` (`$rules` order, `renumberModuleFamilyBeforeRaw()`, `renderLiteralUfffdRecovery()`) | Off-limits to cleanup refactors; behavioral changes require live-backed evidence and a dedicated `REFCORR` round |
 
-**Automated merge gate (`php-ref-refactor-gate.py`) and completion criteria:**
+**Merge gate completion criteria:**
 
 - **Gate 0 (Syntax and tier guard):** `php -l` passes on modified files, FFI + `libtidy.so.58` are active, and no unauthorized executable edits touch Tier 4 `// PARITY-INVARIANT:` zones.
 - **Gate 1 (Token and post-parse equivalence):** `harness/batch.php` `tokens`/`expand` outputs match `origin/main` with zero drift.
-- **Gate 2 (Full verifier sweep):** All `conformance/**/verify_*.py` scripts (discovered dynamically via `rg --files conformance | rg '(^|/)verify_[^/]*\.py$' | sort`) pass with 0 failures.
+- **Gate 2 (Full verifier sweep):** `python3 scripts/run_conformance.py` (all `conformance/**/verify_*.py` suites) and `python3 -m unittest scripts/test_fleet_tools.py` pass with 0 failures.
 - **Gate 3 (Corpus render differential):** `harness/batch.php render` matches `origin/main` with 0 byte diffs for Tiers 1–3; any intentional diff is backed by a `REFCORR` round.
 
 ## Pull requests and snapshots
 
-Develop on a focused branch from `origin/main` with single-line unwrapped prose in commit bodies and Markdown. Open PRs against `Rokurolize/wikidot-php-reference` (`main`) with `## Summary`, `## Validation` (exact commands, pass counts, and whether live access was used), and `#### Test plan` sections.
+Develop on a focused branch from `origin/main` with single-line unwrapped prose in commit bodies and Markdown. This repository has no GitHub Actions CI workflows, so run local verification before pushing. Open PRs against `Rokurolize/wikidot-php-reference` (`main`) with `## Summary`, `## Validation` (exact commands, pass counts, and whether live access was used), and `#### Test plan` sections.
 
 When a mission authorizes self-merge, merge to `main`, create an annotated signed `snapshot-NNN` tag on the merge commit naming the snapshot, REFCORR round, mission/findings, and PR number, push the tag, and leave the checkout clean on `main`.
