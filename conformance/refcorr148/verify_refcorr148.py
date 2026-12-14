@@ -48,6 +48,17 @@ def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     return out
 
 
+def load_superseded_overrides(suite: str) -> dict[str, str]:
+    """Return {case_id: expected_html} from conformance/superseded_overrides.json."""
+    data = json.loads(
+        (HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")
+    )
+    return {
+        case_id: entry["expected_html"]
+        for case_id, entry in data.get(suite, {}).items()
+    }
+
+
 def main() -> int:
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     prov = captures.get("provenance", {})
@@ -80,32 +91,7 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
-    # REFCORR160 (#320/#326) addendum: live saved-page verification on
-    # sandbox-for-codex.wikidot.com (w52-s2-ctrl-03) confirmed that an
-    # attributed table with a trailing invalid [[row]] ending in [[/cell]]
-    # renders <table> and foster-parents the trailing row, superseding
-    # REFCORR148's offline-guessed control. Keep historical JSON/JSONL untouched.
-    REFCORR160_SUPERSEDED = {
-        "ctrl-invalid-trailing-row-stays-literal": (
-            '[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n'
-            '[[/row]]\n<table style="width:100%">\n<tr>\n<td>y</td>\n</tr>\n</table>'
-        ),
-    }
-    # REFCORR251 (#673) addendum: live saved-page verification on
-    # sandbox-for-codex.wikidot.com (w111-f102-16, w111-rc251-01, w111-rc251-02)
-    # confirmed that an attributed table with a valid row 0 followed by an
-    # interior invalid [[row]] ending in [[/cell]] keeps row 0 and foster-parents
-    # the interior invalid row instead of backtracking $head past row 0,
-    # superseding REFCORR148's offline-guessed variation. Keep historical
-    # JSON/JSONL untouched.
-    SUPERSEDED = {
-        **REFCORR160_SUPERSEDED,
-        "i271-var-valid-then-invalid-then-valid": (
-            '[[row]]<br />\n[[cell_ class=&quot;r2&quot;]]x[[/cell]]<br />\n'
-            '[[/row]]\n<table style="width:100%">\n<tr>\n<td>a</td>\n</tr>\n'
-            '<tr>\n<td>y</td>\n</tr>\n</table>'
-        ),
-    }
+    SUPERSEDED = load_superseded_overrides(HERE.name)
 
     actual = run_batch(ROOT, cases)
     for c in cases:

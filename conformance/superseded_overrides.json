@@ -1,0 +1,83 @@
+{
+  "refcorr125": {
+    "i198-ctrl-three-deep-midline-text-between-closers": {
+      "expected_html": "<p>x <a href=\"/1\">a</a> <a href=\"/2\">b</a> <a href=\"/3\">c</a> d e</p>",
+      "superseded_by": "REFCORR336",
+      "reason": "REFCORR336 addendum: standalone live capture (refcorr336-05) supersedes REFCORR94's cross-contaminated batch-page pin copied here as a control."
+    }
+  },
+  "refcorr128": {
+    "i207-empty-heading-toc": {
+      "expected_html": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\"></div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc2\">H2</a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc3\">H6</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<div id=\"toc\" class=\"floatright\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Right &amp; 'TOC'</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc2\">H2</a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc3\">H6</a></div>\n</div>\n</div>\n<div id=\"toc\" class=\"floatleft\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">H1</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\"></a></div>\n<div style=\"margin-left: 2em;\"><a href=\"#toc2\">H2</a></div>\n<div style=\"margin-left: 6em;\"><a href=\"#toc3\">H6</a></div>\n</div>\n</div>\n<h1 id=\"toc0\"><span>H1</span></h1>\n<h1><span>Unnumbered</span></h1>\n<h1 id=\"toc1\"></h1>\n<h2 id=\"toc2\"><span>H2</span></h2>\n<h6 id=\"toc3\"><span>H6</span></h6>",
+      "superseded_by": "REFCORR194",
+      "reason": "REFCORR194 (#431) addendum: live Wikidot saved pages (including w39-s8-22, w75-s7-min-05, w75-s7-min-11, w76-s4-c01..c05) confirm numbered whitespace-only heading lines emit <hN id=\"tocN\"></h1> in the body. Keep expected.json and after-render.jsonl untouched as historical provenance."
+    },
+    "i207-empty-h2-shifts-toc": {
+      "expected_html": "<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 2em;\"><a href=\"#toc0\"></a></div>\n<div style=\"margin-left: 3em;\"><a href=\"#toc1\">H3</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n<h2 id=\"toc0\"></h2>\n<h3 id=\"toc1\"><span>H3</span></h3>",
+      "superseded_by": "REFCORR194",
+      "reason": "REFCORR194 (#431) addendum: live Wikidot saved pages (including w39-s8-22, w75-s7-min-05, w75-s7-min-11, w76-s4-c01..c05) confirm numbered whitespace-only heading lines emit <hN id=\"tocN\"></h1> in the body. Keep expected.json and after-render.jsonl untouched as historical provenance."
+    },
+    "i207-ctrl-empty-h2-alone": {
+      "expected_html": "<h2 id=\"toc0\"></h2>",
+      "superseded_by": "REFCORR194",
+      "reason": "REFCORR194 (#431) addendum: live Wikidot saved pages (including w39-s8-22, w75-s7-min-05, w75-s7-min-11, w76-s4-c01..c05) confirm numbered whitespace-only heading lines emit <hN id=\"tocN\"></h1> in the body. Keep expected.json and after-render.jsonl untouched as historical provenance."
+    }
+  },
+  "refcorr130": {
+    "i224-ctrl-ul-single-nl-tabview": {
+      "expected_html": "<ul>\n<li>x</li>\n</ul>\n<script type=\"text/javascript\" src=\"/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-0\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>A</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>hi</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView0 = new YAHOO.widget.TabView('wiki-tabview-0');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "superseded_by": "REFCORR177",
+      "reason": "REFCORR177 (#391) addendum: live saved-page verification on sandbox-for-codex.wikidot.com (w61-s1-min-01, w62-s3-p09) confirmed that explicit [[ul]]...[[/ul]] followed by a single newline and [[tabview]] emits no <br /> between </ul> and <script> (the original w40-s9-26 page had a blank line \\n\\n, not a single newline). Keep historical JSON/JSONL untouched."
+    }
+  },
+  "refcorr146": {
+    "i268-ctrl-scored-span-body-leading-space-same-line": {
+      "expected_html": "x<span class=\"sp\">a<br />\nb</span>",
+      "superseded_by": "REFCORR218",
+      "reason": "REFCORR218 (#526) addendum: these two synthetic (non-live-captured) controls assumed scored [[span_]] hoisted leading inner horizontal whitespace inline. Live Account B captures w93-s2-05 and w93-s2-06 in conformance/refcorr218/captures.json prove live Wikidot drops leading inner spaces on scored [[span_]] (both non-empty and whitespace-only bodies)."
+    },
+    "i268-ctrl-scored-span-ws-only-body": {
+      "expected_html": "<p>ab</p>",
+      "superseded_by": "REFCORR218",
+      "reason": "REFCORR218 (#526) addendum: these two synthetic (non-live-captured) controls assumed scored [[span_]] hoisted leading inner horizontal whitespace inline. Live Account B captures w93-s2-05 and w93-s2-06 in conformance/refcorr218/captures.json prove live Wikidot drops leading inner spaces on scored [[span_]] (both non-empty and whitespace-only bodies)."
+    }
+  },
+  "refcorr147": {
+    "ctrl-i269-nonempty-scored-lead-space-after-blank": {
+      "expected_html": "foo<a href=\"#x\">bar</a>",
+      "superseded_by": "REFCORR307",
+      "reason": "REFCORR307 (#896) addendum: this synthetic (non-live-captured, live_page=\"control\") control assumed scored [[a_]] hoisted leading inner horizontal whitespace after a blank line. Live Account B captures rc307-10..rc307-14 in conformance/refcorr307/captures.json prove live Wikidot drops leading inner spaces on scored [[a_]] after a blank line (both single-line and multiline)."
+    }
+  },
+  "refcorr148": {
+    "ctrl-invalid-trailing-row-stays-literal": {
+      "expected_html": "[[row]]<br />\n[[cell_ class=&quot;r1&quot;]]x[[/cell]]<br />\n[[/row]]\n<table style=\"width:100%\">\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "superseded_by": "REFCORR160",
+      "reason": "REFCORR160 (#320/#326) addendum: live saved-page verification on sandbox-for-codex.wikidot.com (w52-s2-ctrl-03) confirmed that an attributed table with a trailing invalid [[row]] ending in [[/cell]] renders <table> and foster-parents the trailing row, superseding REFCORR148's offline-guessed control. Keep historical JSON/JSONL untouched."
+    },
+    "i271-var-valid-then-invalid-then-valid": {
+      "expected_html": "[[row]]<br />\n[[cell_ class=&quot;r2&quot;]]x[[/cell]]<br />\n[[/row]]\n<table style=\"width:100%\">\n<tr>\n<td>a</td>\n</tr>\n<tr>\n<td>y</td>\n</tr>\n</table>",
+      "superseded_by": "REFCORR251",
+      "reason": "REFCORR251 (#673) addendum: live saved-page verification on sandbox-for-codex.wikidot.com (w111-f102-16, w111-rc251-01, w111-rc251-02) confirmed that an attributed table with a valid row 0 followed by an interior invalid [[row]] ending in [[/cell]] keeps row 0 and foster-parents the interior invalid row instead of backtracking $head past row 0, superseding REFCORR148's offline-guessed variation. Keep historical JSON/JSONL untouched."
+    }
+  },
+  "refcorr153": {
+    "ctrl-i289-trailing-valid-row-with-scored-cell-stays-literal": {
+      "expected_html": "[[row]]<br />\n[[cell_]]c[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>",
+      "superseded_by": "REFCORR160",
+      "reason": "REFCORR160 (#320/#326) addendum: live saved-page verification on sandbox-for-codex.wikidot.com (w52-s2-ctrl-01) confirmed that a trailing invalid [[row]] ending in [[/cell]] renders <table> and foster-parents the trailing row, superseding REFCORR153's offline-guessed control. Keep historical JSON/JSONL untouched."
+    }
+  },
+  "refcorr155": {
+    "ctrl-i294-ol-li-real-pipe-table": {
+      "expected_html": "<ol>\n<li>||a||b||<br /></li>\n</ol>\n<br />",
+      "superseded_by": "REFCORR208",
+      "reason": "Synthetic unverified control superseded by live-verified REFCORR208 (#489, w86-s1-05): first-line literal pipe-table row inside [[li]] preserves trailing <br /> on live."
+    },
+    "ctrl-i295-valid-table-cell-scored-ul_": {
+      "expected_html": "<table>\n<tr>\n<td>lead\n<ul>\n<li>x</li>\n</ul>\n</td>\n</tr>\n</table>",
+      "superseded_by": "REFCORR256",
+      "reason": "Synthetic unverified control ctrl-i295-valid-table-cell-scored-ul_ superseded by live-verified REFCORR256 (#695, w113-f111-06, w113-rc256-09): separate-line cell prose before scored [[ul_]] joins with no <br /> on live Wikidot."
+    }
+  }
+}

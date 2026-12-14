@@ -48,6 +48,17 @@ def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     return out
 
 
+def load_superseded_overrides(suite: str) -> dict[str, str]:
+    """Return {case_id: expected_html} from conformance/superseded_overrides.json."""
+    data = json.loads(
+        (HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")
+    )
+    return {
+        case_id: entry["expected_html"]
+        for case_id, entry in data.get(suite, {}).items()
+    }
+
+
 def main() -> int:
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     prov = captures.get("provenance", {})
@@ -80,16 +91,7 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
-    # REFCORR177 (#391) addendum: live saved-page verification on
-    # sandbox-for-codex.wikidot.com (w61-s1-min-01, w62-s3-p09) confirmed that
-    # explicit [[ul]]...[[/ul]] followed by a single newline and [[tabview]]
-    # emits no <br /> between </ul> and <script> (the original w40-s9-26 page
-    # had a blank line \n\n, not a single newline). Keep historical JSON/JSONL untouched.
-    REFCORR177_SUPERSEDED = {
-        "i224-ctrl-ul-single-nl-tabview": expected["i224-ctrl-ul-single-nl-tabview"].replace(
-            "</ul>\n<br />\n<script", "</ul>\n<script", 1
-        ),
-    }
+    REFCORR177_SUPERSEDED = load_superseded_overrides(HERE.name)
 
     actual = run_batch(ROOT, cases)
     for c in cases:

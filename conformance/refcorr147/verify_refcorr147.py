@@ -22,14 +22,18 @@ BEFORE_MAP = {
     "Paragraph.php.before-refcorr147": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
 }
 
-# REFCORR307 (#896) addendum: this synthetic (non-live-captured, live_page="control")
-# control assumed scored [[a_]] hoisted leading inner horizontal whitespace after a
-# blank line. Live Account B captures rc307-10..rc307-14 in
-# conformance/refcorr307/captures.json prove live Wikidot drops leading inner spaces
-# on scored [[a_]] after a blank line (both single-line and multiline).
-SUPERSEDED_BY_REFCORR307 = {
-    "ctrl-i269-nonempty-scored-lead-space-after-blank": 'foo<a href="#x">bar</a>',
-}
+def load_superseded_overrides(suite: str) -> dict[str, str]:
+    """Return {case_id: expected_html} from conformance/superseded_overrides.json."""
+    data = json.loads(
+        (HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")
+    )
+    return {
+        case_id: entry["expected_html"]
+        for case_id, entry in data.get(suite, {}).items()
+    }
+
+
+SUPERSEDED_BY_REFCORR307 = load_superseded_overrides(HERE.name)
 
 
 def sha256(text: str) -> str:

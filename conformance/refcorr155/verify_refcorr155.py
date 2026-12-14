@@ -48,6 +48,17 @@ def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     return out
 
 
+def load_superseded_overrides(suite: str) -> dict[str, str]:
+    """Return {case_id: expected_html} from conformance/superseded_overrides.json."""
+    data = json.loads(
+        (HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")
+    )
+    return {
+        case_id: entry["expected_html"]
+        for case_id, entry in data.get(suite, {}).items()
+    }
+
+
 def main() -> int:
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     prov = captures.get("provenance", {})
@@ -80,15 +91,7 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
-    # Synthetic unverified control superseded by live-verified REFCORR208 (#489, w86-s1-05):
-    # first-line literal pipe-table row inside [[li]] preserves trailing <br /> on live.
-    # Synthetic unverified control ctrl-i295-valid-table-cell-scored-ul_ superseded by
-    # live-verified REFCORR256 (#695, w113-f111-06, w113-rc256-09): separate-line cell
-    # prose before scored [[ul_]] joins with no <br /> on live Wikidot.
-    superseded_refcorr208 = {
-        "ctrl-i294-ol-li-real-pipe-table": "<ol>\n<li>||a||b||<br /></li>\n</ol>\n<br />",
-        "ctrl-i295-valid-table-cell-scored-ul_": "<table>\n<tr>\n<td>lead\n<ul>\n<li>x</li>\n</ul>\n</td>\n</tr>\n</table>",
-    }
+    superseded_refcorr208 = load_superseded_overrides(HERE.name)
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]

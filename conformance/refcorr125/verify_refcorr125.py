@@ -55,6 +55,17 @@ def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     return out
 
 
+def load_superseded_overrides(suite: str) -> dict[str, str]:
+    """Return {case_id: expected_html} from conformance/superseded_overrides.json."""
+    data = json.loads(
+        (HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")
+    )
+    return {
+        case_id: entry["expected_html"]
+        for case_id, entry in data.get(suite, {}).items()
+    }
+
+
 def main() -> int:
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     prov = captures.get("provenance", {})
@@ -87,11 +98,7 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
-    # REFCORR336 addendum: standalone live capture (refcorr336-05) supersedes
-    # REFCORR94's cross-contaminated batch-page pin copied here as a control.
-    superseded_refcorr336 = {
-        "i198-ctrl-three-deep-midline-text-between-closers": '<p>x <a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>',
-    }
+    superseded_refcorr336 = load_superseded_overrides(HERE.name)
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]
