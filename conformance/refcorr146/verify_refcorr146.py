@@ -21,15 +21,18 @@ BEFORE_MAP = {
     "Span.php.before-refcorr146": "text-wiki/Text/Wiki/Parse/Default/Span.php",
 }
 
-# REFCORR218 (#526) addendum: these two synthetic (non-live-captured) controls
-# assumed scored [[span_]] hoisted leading inner horizontal whitespace inline.
-# Live Account B captures w93-s2-05 and w93-s2-06 in
-# conformance/refcorr218/captures.json prove live Wikidot drops leading inner
-# spaces on scored [[span_]] (both non-empty and whitespace-only bodies).
-SUPERSEDED_BY_REFCORR218 = {
-    "i268-ctrl-scored-span-body-leading-space-same-line": 'x<span class="sp">a<br />\nb</span>',
-    "i268-ctrl-scored-span-ws-only-body": "<p>ab</p>",
-}
+def load_superseded_overrides(suite: str) -> dict[str, str]:
+    """Return {case_id: expected_html} from conformance/superseded_overrides.json."""
+    data = json.loads(
+        (HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")
+    )
+    return {
+        case_id: entry["expected_html"]
+        for case_id, entry in data.get(suite, {}).items()
+    }
+
+
+SUPERSEDED_BY_REFCORR218 = load_superseded_overrides(HERE.name)
 
 
 def sha256(text: str) -> str:
