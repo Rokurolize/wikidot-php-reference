@@ -5,6 +5,7 @@ Runs strictly offline (zero live Wikidot network calls).
 """
 from __future__ import annotations
 
+import io
 import json
 import os
 import subprocess
@@ -12,6 +13,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+from urllib.error import HTTPError
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS_DIR.parent
@@ -126,6 +129,10 @@ class TestLiveSandboxHarness(unittest.TestCase):
         slept = pacer.wait()
         self.assertAlmostEqual(slept, 2.0, places=5)
         self.assertEqual(len(sleeps), 1)
+        now[0] += 1.4  # lock and save latency
+        pacer.mark()
+        now[0] += 0.5
+        self.assertAlmostEqual(pacer.wait(), 2.1)
 
     def test_account_repr_redacts_password(self) -> None:
         acct = lsh.SandboxAccount(label="A", username="tester", password="super-secret-value")
@@ -150,6 +157,55 @@ class TestLiveSandboxHarness(unittest.TestCase):
         extracted = lsh.extract_viewsource_text(vs_body)
         self.assertEqual(extracted, "line 1\n<tag> & **bold**")
         self.assertTrue(lsh.verify_saved_source_matches("line 1\r\n<tag> & **bold**", extracted))
+
+    def test_saved_page_boundaries_and_source_indentation(self) -> None:
+        nested = '<div><div>inner</div></div>\n<div class="page-info-break"></div>\n<p>tail</p>'
+        chrome = '<div class="page-info-break"></div>\n <div class="page-options-container">'
+        for fragment in (nested, "", "<pre>  x\n </pre>"):
+            document = (
+                'WIKIREQUEST.info.pageId = 123;\n<div id="page-content">\n\n'
+                + fragment + '\n</div>\n\n  ' + chrome
+            )
+            self.assertEqual(lsh.extract_saved_page(document), ("123", fragment))
+            with self.assertRaises(lsh.LiveCaptureError):
+                lsh.extract_saved_page(document.split(";", 1)[1])
+            with self.assertRaises(lsh.LiveCaptureError):
+                lsh.extract_saved_page(document.removesuffix(chrome))
+
+        source = '<div class="page-source">\n\t\t &amp;nbsp;<br />\n&lt;x&gt;<br />\n\n</div>'
+        self.assertEqual(lsh.extract_viewsource_text(source), "\t &nbsp;\n<x>\n")
+        box = '<div class="list-pages-box">\n  ' + nested + '\n</div>'
+        self.assertEqual(lsh.extract_listpages_content(box), nested)
+
+    def test_capture_reads_saved_page_once_after_transient_404(self) -> None:
+        account = lsh.SandboxAccount("A", "tester", "fixture")
+        client = lsh.SandboxAMCClient(account)
+        client._logged_in = True
+        document = (
+            b'WIKIREQUEST.info.pageId = 456;\n<div id="page-content">\n<p>x</p>\n</div>\n'
+            b'<div class="page-info-break"></div> <div class="page-options-container">'
+        )
+        missing = HTTPError("https://example.invalid", 404, "Not Found", {}, None)
+        with (
+            mock.patch.object(client, "save_page") as save,
+            mock.patch.object(client.opener, "open", side_effect=[missing, io.BytesIO(document)]) as get,
+            mock.patch.object(client, "amc_post", return_value={
+                "status": "ok", "body": '<div class="page-source">\n\tx\n</div>',
+            }) as amc,
+            mock.patch.object(lsh.time, "sleep") as sleep,
+            mock.patch.dict(os.environ, {"OFFLINE_LOCK": "0", "WIKIDOT_LIVE_DISABLED": "0"}),
+        ):
+            rec = client.capture_case({"id": "one", "source": "x"}, "case-01")
+        save.assert_called_once_with("case-01", "x", title="one")
+        sleep.assert_called_once_with(2)
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(get.call_args.args[0].full_url, rec["url"])
+        amc.assert_called_once_with({"moduleName": "viewsource/ViewSourceModule", "page_id": "456"})
+        self.assertTrue(rec["saved_source_matches"])
+        self.assertEqual(rec["live_html"], "<p>x</p>")
+        with mock.patch.dict(os.environ, {"OFFLINE_LOCK": "1"}):
+            with self.assertRaises(lsh.LiveAccessDisabledError):
+                client.read_saved_page("case-01")
 
     def test_normalize_harness_noise(self) -> None:
         live = (
