@@ -158,6 +158,16 @@ class TestLiveSandboxHarness(unittest.TestCase):
         self.assertEqual(extracted, "line 1\n<tag> & **bold**")
         self.assertTrue(lsh.verify_saved_source_matches("line 1\r\n<tag> & **bold**", extracted))
 
+    def test_viewsource_removes_link_markup_before_entity_decoding(self) -> None:
+        body = (
+            '<div class="page-source">\n\t[[include <a href="/sample">sample</a> | v=1]]<br />\n'
+            '[[include <a href="/alt">alt</a>]] &lt;a href=&quot;/x&quot;&gt;x&lt;/a&gt;\n</div>'
+        )
+        self.assertEqual(
+            lsh.extract_viewsource_text(body),
+            '[[include sample | v=1]]\n[[include alt]] <a href="/x">x</a>',
+        )
+
     def test_saved_page_boundaries_and_source_indentation(self) -> None:
         nested = '<div><div>inner</div></div>\n<div class="page-info-break"></div>\n<p>tail</p>'
         chrome = '<div class="page-info-break"></div>\n <div class="page-options-container">'
