@@ -249,6 +249,56 @@ class TestLiveSandboxHarness(unittest.TestCase):
             )
             self.assertIn("PASS: REFCORR999 verified 2/2 cases.", vproc.stdout)
 
+    def test_sandbox_url_defaults_and_upgrades_http_to_https(self) -> None:
+        self.assertEqual(lsh.DEFAULT_SANDBOX_URL, "https://sandbox-for-codex.wikidot.com")
+        self.assertEqual(
+            lsh.normalize_sandbox_url("http://sandbox-for-codex.wikidot.com/"),
+            "https://sandbox-for-codex.wikidot.com",
+        )
+        self.assertEqual(
+            lsh.normalize_sandbox_url("https://sandbox-for-codex.wikidot.com/"),
+            "https://sandbox-for-codex.wikidot.com",
+        )
+        self.assertEqual(
+            lsh.normalize_sandbox_url("http://127.0.0.1:8797/"),
+            "http://127.0.0.1:8797",
+        )
+        acct = lsh.SandboxAccount(
+            label="A",
+            username="u",
+            password="p",
+            site_url="http://sandbox-for-codex.wikidot.com/",
+        )
+        client = lsh.SandboxAMCClient(acct)
+        self.assertEqual(client.site_url, "https://sandbox-for-codex.wikidot.com")
+
+    def test_preserve_post_redirect_handler_handles_308(self) -> None:
+        import urllib.request
+
+        handler = lsh._PreservePostRedirectHandler()
+        req = urllib.request.Request(
+            "http://sandbox-for-codex.wikidot.com/ajax-module-connector.php",
+            data=b"moduleName=Empty",
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            method="POST",
+        )
+        redirected = handler.redirect_request(
+            req,
+            None,
+            308,
+            "Permanent Redirect",
+            {},
+            "https://sandbox-for-codex.wikidot.com/ajax-module-connector.php",
+        )
+        self.assertIsNotNone(redirected)
+        assert redirected is not None
+        self.assertEqual(redirected.get_method(), "POST")
+        self.assertEqual(redirected.data, b"moduleName=Empty")
+        self.assertEqual(
+            redirected.full_url,
+            "https://sandbox-for-codex.wikidot.com/ajax-module-connector.php",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

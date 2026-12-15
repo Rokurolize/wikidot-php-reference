@@ -49,9 +49,52 @@ DEFAULT_ACCOUNTS_HELPER = (
     / "scripts"
     / "wikidot_sandbox_accounts.py"
 )
-DEFAULT_SANDBOX_URL = "http://sandbox-for-codex.wikidot.com"
+DEFAULT_SANDBOX_URL = "https://sandbox-for-codex.wikidot.com"
 LOGIN_URL = "https://www.wikidot.com/default--flow/login__LoginPopupScreen"
 MIN_PACE_SEC = 2.6
+
+
+def normalize_sandbox_url(url: str) -> str:
+    """Normalize a Wikidot sandbox base URL, upgrading ``http://*.wikidot.com`` to HTTPS."""
+    cleaned = url.strip().rstrip("/")
+    if not cleaned:
+        return DEFAULT_SANDBOX_URL
+    parsed = urllib.parse.urlsplit(cleaned)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme.lower() == "http" and (host == "wikidot.com" or host.endswith(".wikidot.com")):
+        cleaned = urllib.parse.urlunsplit(
+            ("https", parsed.netloc, parsed.path, parsed.query, parsed.fragment)
+        ).rstrip("/")
+    return cleaned
+
+
+class _PreservePostRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Follow HTTP 307/308 redirects while preserving POST method, body, and headers."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        if code in (307, 308):
+            newheaders = {
+                k: v for k, v in req.headers.items() if k.lower() not in ("host",)
+            }
+            return urllib.request.Request(
+                newurl,
+                data=req.data,
+                headers=newheaders,
+                origin_req_host=req.origin_req_host,
+                unverifiable=True,
+                method=req.get_method(),
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
 
 _TRUTHY = frozenset({"1", "true", "yes", "on"})
 
@@ -465,7 +508,7 @@ def load_sandbox_account(
         username=username,
         password=password,
         site=exports.get("WIKIDOT_SANDBOX_SITE", "sandbox-for-codex"),
-        site_url=exports.get("WIKIDOT_SANDBOX_URL", DEFAULT_SANDBOX_URL).rstrip("/"),
+        site_url=normalize_sandbox_url(exports.get("WIKIDOT_SANDBOX_URL", DEFAULT_SANDBOX_URL)),
         email=exports.get("WIKIDOT_EMAIL", ""),
     )
 
@@ -562,12 +605,13 @@ class SandboxAMCClient:
         pacer: Pacer | None = None,
     ) -> None:
         self.account = account
-        self.site_url = account.site_url.rstrip("/")
+        self.site_url = normalize_sandbox_url(account.site_url)
         self.timeout_sec = timeout_sec
         self.pacer = pacer if pacer is not None else Pacer(min_interval_sec=pace_sec)
         self.token7 = secrets.token_hex(16)
         self.cookie_jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(
+            _PreservePostRedirectHandler(),
             urllib.request.HTTPCookieProcessor(self.cookie_jar)
         )
         self._logged_in = False
