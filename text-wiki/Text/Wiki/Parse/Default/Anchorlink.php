@@ -916,131 +916,95 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 }
             }
 
-            $blockLedBare = preg_match('/\[\[\/(?:div|divalign|=|>|collapsible)\]\]\n$/i', $out) === 1;
-            $hasMathBlock = false;
-            if (strpos($body, $this->wiki->delim) !== false) {
-                $delimQ = preg_quote($this->wiki->delim, '/');
-                if (preg_match_all('/' . $delimQ . '([0-9]+)' . $delimQ . '/', $body, $btms)) {
-                    foreach ($btms[1] as $btid) {
-                        $btok = isset($this->wiki->tokens[(int)$btid]) ? $this->wiki->tokens[(int)$btid] : null;
-                        if ($btok !== null && in_array($btok[0], array('Math', 'Bibliography', 'Blockquote', 'Heading', 'Toc', 'Horiz', 'Clearfloat'), true)) {
-                            $hasMathBlock = true;
-                            break;
-                        }
-                    }
-                }
+            // REFCORR350: allocate one pair for the authored anchor. Inserting
+            // new pairs at blank lines hides later block markers (Deflist,
+            // Center) and reopens links after Tidy has closed them. Tidy
+            // already distributes a single pair across ordinary paragraphs.
+            $startOpts = array('type' => 'start', 'attrs' => $attrs);
+            if ($prefix !== '') {
+                $startOpts['edge_lead'] = $prefix;
             }
-            // REFCORR123 (#185, #186): do not pre-split [[a]] at blank lines when
-            // the body holds native list items or a [[math]] block token; let
-            // Stage 2 libtidy redistribute <a> cleanly across blocks.
-            if (!$scored && !$blockLedBare && !$hasMathBlock && strpos($body, "\n\n") !== false && strpos($body, '[[') === false
-                && preg_match('/^\s*\|\|/m', $body) !== 1
-                && preg_match('/^[ \t]*[*#][ \t]/m', $body) !== 1) {
-                // Paragraph split inside plain [[a ...]]...[[/a]]: wrap each paragraph run.
-                $parts = preg_split('/(\n{2,})/', $body, -1, PREG_SPLIT_DELIM_CAPTURE);
-                $rebuilt = '';
-                $lastIdx = count($parts) - 1;
-                foreach ($parts as $idx => $part) {
-                    if ($idx % 2 === 1) {
-                        $rebuilt .= $part;
-                    } else {
-                        $startTok = $this->wiki->addToken('Anchor', array('type' => 'start', 'attrs' => $attrs));
-                        $segEndOpts = array('type' => 'end');
-                        if ($idx === $lastIdx && $suffix !== '') {
-                            $segEndOpts['edge_trail'] = $suffix;
-                        }
-                        $endTok = $this->wiki->addToken('Anchor', $segEndOpts);
-                        $rebuilt .= $startTok . $part . $endTok;
-                    }
+            $endOpts = array('type' => 'end');
+            if ($scoredCollapsedTrailBreak) {
+                $endOpts['scored_collapsed_trail_break'] = true;
+            }
+            if ($suffix !== '') {
+                $endOpts['edge_trail'] = $suffix;
+            }
+            $spansPreBlock = false;
+            $hasBqToken = false;
+            if ($scored) {
+                $startOpts['scored'] = true;
+                $endOpts['scored'] = true;
+                if (!empty($prevIsBlock)) {
+                    $startOpts['scored_after_block'] = true;
                 }
-                $out .= $prefix . $rebuilt . $suffix;
-            } else {
-                $startOpts = array('type' => 'start', 'attrs' => $attrs);
-                if ($prefix !== '') {
-                    $startOpts['edge_lead'] = $prefix;
-                }
-                $endOpts = array('type' => 'end');
-                if ($scoredCollapsedTrailBreak) {
-                    $endOpts['scored_collapsed_trail_break'] = true;
-                }
-                if ($suffix !== '') {
-                    $endOpts['edge_trail'] = $suffix;
-                }
-                $spansPreBlock = false;
-                $hasBqToken = false;
-                if ($scored) {
-                    $startOpts['scored'] = true;
-                    $endOpts['scored'] = true;
-                    if (!empty($prevIsBlock)) {
-                        $startOpts['scored_after_block'] = true;
-                    }
-                    if (strpos($body, $this->wiki->delim) !== false) {
-                        if (preg_match_all('/' . $delimQ . '(\d+)' . $delimQ . '/', $body, $btmAll)) {
-                            foreach ($btmAll[1] as $bTid) {
-                                $bTok = isset($this->wiki->tokens[(int)$bTid]) ? $this->wiki->tokens[(int)$bTid] : null;
-                                if ($bTok !== null && in_array($bTok[0], array('Blockquote', 'Heading', 'Toc', 'Horiz', 'Clearfloat'), true)) {
-                                    $spansPreBlock = true;
-                                    if ($bTok[0] === 'Blockquote') {
-                                        $hasBqToken = true;
-                                    }
+                if (strpos($body, $this->wiki->delim) !== false) {
+                    if (preg_match_all('/' . $delimQ . '(\d+)' . $delimQ . '/', $body, $btmAll)) {
+                        foreach ($btmAll[1] as $bTid) {
+                            $bTok = isset($this->wiki->tokens[(int)$bTid]) ? $this->wiki->tokens[(int)$bTid] : null;
+                            if ($bTok !== null && in_array($bTok[0], array('Blockquote', 'Heading', 'Toc', 'Horiz', 'Clearfloat'), true)) {
+                                $spansPreBlock = true;
+                                if ($bTok[0] === 'Blockquote') {
+                                    $hasBqToken = true;
                                 }
                             }
                         }
-                        if ($spansPreBlock) {
-                            $endOpts['spans_pre_block'] = true;
+                    }
+                    if ($spansPreBlock) {
+                        $endOpts['spans_pre_block'] = true;
+                    }
+                    if ($hasBqToken) {
+                        // REFCORR311 (#909): if $body starts directly with 2+ Blockquote:end
+                        // tokens after non-whitespace text, preserve the single space Tidy
+                        // hoists from nested </blockquote> padding.
+                        if ($prefix === ''
+                            && $out !== ''
+                            && !in_array(substr($out, -1), array("\n", ' ', "\t"), true)
+                            && preg_match('/^' . $delimQ . '(\d+)' . $delimQ . '\s*' . $delimQ . '(\d+)' . $delimQ . '/', $body, $b2m)
+                            && isset($this->wiki->tokens[(int)$b2m[1]], $this->wiki->tokens[(int)$b2m[2]])
+                            && $this->wiki->tokens[(int)$b2m[1]][0] === 'Blockquote'
+                            && isset($this->wiki->tokens[(int)$b2m[1]][1]['type']) && $this->wiki->tokens[(int)$b2m[1]][1]['type'] === 'end'
+                            && $this->wiki->tokens[(int)$b2m[2]][0] === 'Blockquote'
+                            && isset($this->wiki->tokens[(int)$b2m[2]][1]['type']) && $this->wiki->tokens[(int)$b2m[2]][1]['type'] === 'end') {
+                            $prefix = ' ';
                         }
-                        if ($hasBqToken) {
-                            // REFCORR311 (#909): if $body starts directly with 2+ Blockquote:end
-                            // tokens after non-whitespace text, preserve the single space Tidy
-                            // hoists from nested </blockquote> padding.
-                            if ($prefix === ''
-                                && $out !== ''
-                                && !in_array(substr($out, -1), array("\n", ' ', "\t"), true)
-                                && preg_match('/^' . $delimQ . '(\d+)' . $delimQ . '\s*' . $delimQ . '(\d+)' . $delimQ . '/', $body, $b2m)
-                                && isset($this->wiki->tokens[(int)$b2m[1]], $this->wiki->tokens[(int)$b2m[2]])
-                                && $this->wiki->tokens[(int)$b2m[1]][0] === 'Blockquote'
-                                && isset($this->wiki->tokens[(int)$b2m[1]][1]['type']) && $this->wiki->tokens[(int)$b2m[1]][1]['type'] === 'end'
-                                && $this->wiki->tokens[(int)$b2m[2]][0] === 'Blockquote'
-                                && isset($this->wiki->tokens[(int)$b2m[2]][1]['type']) && $this->wiki->tokens[(int)$b2m[2]][1]['type'] === 'end') {
-                                $prefix = ' ';
-                            }
-                            // REFCORR288 (#820) + REFCORR293 (#843, #845): preserve a literal "\n"
-                            // before each Blockquote:end token inside scored $body (unless preceded
-                            // by a Break token) so Stage 2 libtidy matches live's `\n</blockquote>`.
-                            if ($prevIsBlock && $scoredCollapsedTrailBreak) {
-                                $nlTok = null;
-                                $wikiRef = $this->wiki;
-                                $body = preg_replace_callback(
-                                    '/([^\n])?(\n+)(' . $delimQ . '(\d+)' . $delimQ . ')/',
-                                    function ($bm) use ($wikiRef, &$nlTok) {
-                                        $tid = (int)$bm[4];
-                                        if (!isset($wikiRef->tokens[$tid])
-                                            || $wikiRef->tokens[$tid][0] !== 'Blockquote'
-                                            || !isset($wikiRef->tokens[$tid][1]['type'])
-                                            || $wikiRef->tokens[$tid][1]['type'] !== 'end') {
-                                            return $bm[0];
-                                        }
-                                        if ($nlTok === null) {
-                                            $nlTok = $wikiRef->addToken('Anchor', array('type' => 'literal', 'text' => "\n"));
-                                        }
-                                        return $bm[1] . $nlTok . $bm[2] . $bm[3];
-                                    },
-                                    $body
-                                );
-                            }
+                        // REFCORR288 (#820) + REFCORR293 (#843, #845): preserve a literal "\n"
+                        // before each Blockquote:end token inside scored $body (unless preceded
+                        // by a Break token) so Stage 2 libtidy matches live's `\n</blockquote>`.
+                        if ($prevIsBlock && $scoredCollapsedTrailBreak) {
+                            $nlTok = null;
+                            $wikiRef = $this->wiki;
+                            $body = preg_replace_callback(
+                                '/([^\n])?(\n+)(' . $delimQ . '(\d+)' . $delimQ . ')/',
+                                function ($bm) use ($wikiRef, &$nlTok) {
+                                    $tid = (int)$bm[4];
+                                    if (!isset($wikiRef->tokens[$tid])
+                                        || $wikiRef->tokens[$tid][0] !== 'Blockquote'
+                                        || !isset($wikiRef->tokens[$tid][1]['type'])
+                                        || $wikiRef->tokens[$tid][1]['type'] !== 'end') {
+                                        return $bm[0];
+                                    }
+                                    if ($nlTok === null) {
+                                        $nlTok = $wikiRef->addToken('Anchor', array('type' => 'literal', 'text' => "\n"));
+                                    }
+                                    return $bm[1] . $nlTok . $bm[2] . $bm[3];
+                                },
+                                $body
+                            );
                         }
                     }
                 }
-                $startTok = $this->wiki->addToken('Anchor', $startOpts);
-                $endTok = $this->wiki->addToken('Anchor', $endOpts);
-                if ($scored && ($pass === 0 || (!empty($nextIsBlock) && preg_match('/^\n{1,2}[ \t]*\[\[(?:collapsible|note)(?:[ \t\n\]]|\z)/i', $afterScored) === 1))) {
-                    $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
-                    if ($pass === 0 && $hasBqToken && $prevIsBlock) {
-                        $this->wiki->vars['scored_anchor_starts'][$startTok] = true;
-                    }
-                }
-                $out .= $prefix . $startTok . $body . $endTok . $suffix;
             }
+            $startTok = $this->wiki->addToken('Anchor', $startOpts);
+            $endTok = $this->wiki->addToken('Anchor', $endOpts);
+            if ($scored && ($pass === 0 || (!empty($nextIsBlock) && preg_match('/^\n{1,2}[ \t]*\[\[(?:collapsible|note)(?:[ \t\n\]]|\z)/i', $afterScored) === 1))) {
+                $this->wiki->vars['scored_anchors'][$endTok] = $startTok;
+                if ($pass === 0 && $hasBqToken && $prevIsBlock) {
+                    $this->wiki->vars['scored_anchor_starts'][$startTok] = true;
+                }
+            }
+            $out .= $prefix . $startTok . $body . $endTok . $suffix;
 
             $cursor = $nextPos;
         }
