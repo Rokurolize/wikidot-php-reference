@@ -37,6 +37,9 @@ class Text_Wiki_Render_Xhtml_Size extends Text_Wiki_Render {
      */
     
     function token($options) {
+        if (isset($options['ws_pair'])) {
+            return $options['ws_pair'] === 'start' ? '<span>' : '</span>';
+        }
         if ($options['type'] == 'start') {
             $size = $options['size'];
             return '<span style="font-size:' . $size . ';">';

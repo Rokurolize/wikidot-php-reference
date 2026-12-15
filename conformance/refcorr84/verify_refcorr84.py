@@ -201,6 +201,8 @@ def main():
         'control-rawpair-attributed-div': '<div class="x">\n<p></p>\n</div>',
     }
     SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101, **SUPERSEDED_REFCORR107, **SUPERSEDED_REFCORR126}
+    overrides = json.loads((HERE.parent / 'superseded_overrides.json').read_text(encoding='utf-8'))
+    SUPERSEDED_CURRENT.update({cid: pin['expected_html'] for cid, pin in overrides[HERE.name].items()})
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
@@ -313,9 +315,11 @@ def main():
     if '<FF>3<FF>' in src970 or '<FF>4<FF>' in src970:
         mechanism_fail.append('970-empty-paragraph-placeholders-still-reachable')
     src1041 = postparse['1041-target']['post_parse_source']
-    if any(('<FF>%d<FF>' % tid) in src1041 for tid in (1, 2, 3)):
-        mechanism_fail.append('1041-span-placeholders-still-reachable')
-    if src1041 != '<FF>4<FF>x<FF>5<FF>':
+    # REFCORR351 p01 establishes two slots per authored span. Both nested
+    # elements reach Tidy, which still yields the exact 1041 fragment above.
+    if got_stage1['1041-target'] != '<p>x<span><span></span></span></p>':
+        mechanism_fail.append('1041-nested-raw-spans')
+    if src1041 != '<FF>5<FF>x<FF>3<FF><FF>1<FF><FF>2<FF><FF>4<FF><FF>6<FF>':
         mechanism_fail.append('1041-residual-source-shape')
     module_row = postparse['control-module-body-balanced-empty']
     module_tokens = module_row['tokens']

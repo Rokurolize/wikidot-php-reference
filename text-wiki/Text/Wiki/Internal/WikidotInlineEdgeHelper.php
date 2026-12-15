@@ -96,12 +96,10 @@ class Text_Wiki_Internal_WikidotInlineEdgeHelper
     }
 
     /**
-     * Emits an invisible empty-atom token preserving line framing while keeping
-     * any hoisted horizontal whitespace outside the atom (REFCORR29/30/94).
-     * REFCORR138 (#248): when hoisted horizontal whitespace is present, frame
-     * it between two empty-atom tokens so enclosing inline delimiters
-     * (`**`, `//`, `__`, `--`, `^^`, `,,`) see non-whitespace token edges at
-     * both boundaries just as live Wikidot sees `<span> </span>`.
+     * REFCORR351: an authored Span or Size owns two slots even with no
+     * content. Keep the whitespace between them so inline rules see both
+     * boundaries and Tidy can prune the element in context. Retain single
+     * atoms for literal U+FFFD recovery and historical Tighten replays.
      *
      * @param Text_Wiki $wiki
      * @param string    $rule
@@ -117,7 +115,7 @@ class Text_Wiki_Internal_WikidotInlineEdgeHelper
             self::$tightenSupportsInvisibleTrim = is_file($tightenPath)
                 && strpos((string)@file_get_contents($tightenPath), 'trimEdgeSpacesThroughInvisible') !== false;
         }
-        if ($space !== '' && self::$tightenSupportsInvisibleTrim
+        if (self::$tightenSupportsInvisibleTrim
             && strpos($wiki->source, "\xEF\xBF\xBD") === false) {
             return $wiki->addToken($rule, array('type' => 'empty', 'ws_pair' => 'start'))
                 . $space
