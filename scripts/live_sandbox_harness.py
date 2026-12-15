@@ -836,7 +836,7 @@ class SandboxAMCClient:
         page_id, live_html = self.read_saved_page(slug)
         saved_source = self.read_viewsource(slug, page_id=page_id)
         matches = verify_saved_source_matches(source, saved_source)
-        return {
+        rec: dict[str, Any] = {
             "slug": slug,
             "url": f"{self.site_url}/{slug}",
             "page_id": page_id,
@@ -845,6 +845,9 @@ class SandboxAMCClient:
             "live_html": live_html,
             "saved_source_matches": matches,
         }
+        if not matches:
+            rec["saved_source"] = saved_source
+        return rec
 
 
 # ---------------------------------------------------------------------------
@@ -1197,6 +1200,14 @@ def _cmd_capture(args: argparse.Namespace) -> int:
             mismatches.append(cid)
         if not rec["saved_source_matches"]:
             all_sources_matched = False
+            hint = (
+                " (submitted source has trailing whitespace, which Wikidot savePage trims)"
+                if str(case["source"]) != str(case["source"]).rstrip()
+                else ""
+            )
+            sys.stderr.write(
+                f"WARNING: saved_source_matches=False for {cid} ({slug}){hint}\n"
+            )
         captured_cases[cid] = rec
 
     out_payload = {
