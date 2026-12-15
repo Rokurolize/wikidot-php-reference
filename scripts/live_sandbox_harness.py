@@ -5,8 +5,8 @@ Eliminates repeated per-wave boilerplate for wikidot-php-reference Fuzzers and
 Fixers by providing a single tested library + CLI for:
   (a) loading existing ``conformance/`` source SHA-256 hashes (0-duplicate fuzzing),
   (b) running local ``harness/batch.php`` (``render``, ``render-raw``, ``tokens``, ``expand``),
-  (c) paced (>=2.6s) Account A/B/C save + authenticated AMC ``list/ListPagesModule``
-      ``%%content%%`` read + ``viewsource/ViewSourceModule`` ``saved_source_matches``
+  (c) paced (>=2.6s) Account A/B/C save + authenticated saved-page
+      ``#page-content`` read + ``viewsource/ViewSourceModule`` ``saved_source_matches``
       verification via ``wikidot_sandbox_accounts.py``,
   (d) standard harness-noise normalization and unified diffing, and
   (e) automatic ``conformance/refcorrNNN`` scaffolding (``cases.jsonl``,
@@ -33,6 +33,7 @@ import stat
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -542,8 +543,12 @@ class Pacer:
             if remaining > 0:
                 self._sleeper(remaining)
                 slept = remaining
-        self._last_ts = self._clock()
+        self.mark()
         return slept
+
+    def mark(self) -> None:
+        """Start the next interval after a mutation has completed."""
+        self._last_ts = self._clock()
 
 
 def extract_listpages_content(amc_body: str) -> str:
@@ -563,7 +568,27 @@ def extract_listpages_content(amc_body: str) -> str:
     )
     if match2:
         return match2.group(1).strip()
-    raise LiveCaptureError("could not locate .list-pages-item in ListPagesModule response")
+    # separate=no can return the box alone, including for nested content.
+    box = re.fullmatch(r'<div class="list-pages-box">(.*)</div>', amc_body.strip(), re.DOTALL)
+    if box:
+        return box.group(1).strip()
+    raise LiveCaptureError("could not locate ListPagesModule content")
+
+
+def extract_saved_page(document: str) -> tuple[str, str]:
+    """Read the numeric page ID and rendered fragment without reserializing HTML."""
+    page_id = re.search(r"WIKIREQUEST\.info\.pageId\s*=\s*(\d+)\s*;", document)
+    # Delimit by the page chrome. The fragment can contain arbitrary nested
+    # divs, and cutting at its first </div> silently truncates the evidence.
+    content = re.search(
+        r'<div id="page-content">(.*?)</div>\s*<div class="page-info-break"></div>'
+        r'\s*<div class="page-options-container">',
+        document,
+        re.DOTALL,
+    )
+    if not page_id or not content:
+        raise LiveCaptureError("missing saved page ID or #page-content boundary")
+    return page_id[1], content[1].strip("\r\n\t ")
 
 
 def extract_viewsource_text(amc_body: str) -> str:
@@ -580,8 +605,11 @@ def extract_viewsource_text(amc_body: str) -> str:
     raw = re.sub(r"<br\s*/?>\r?\n?", "\n", raw)
     raw = raw.replace("&nbsp;", " ")
     text = html_lib.unescape(raw)
-    # Strip the single leading/trailing wrapper newline ViewSourceModule adds around the block
-    if text.startswith("\n"):
+    # ViewSourceModule indents its first line with a single template tab.
+    # Preserve any further authored whitespace, including leading blank lines.
+    if text.startswith("\n\t"):
+        text = text[2:]
+    elif text.startswith("\n"):
         text = text[1:]
     if text.endswith("\n"):
         text = text[:-1]
@@ -698,16 +726,35 @@ class SandboxAMCClient:
         body = self.read_listpages_body(slug, module_body="%%content%%")
         return extract_listpages_content(body)
 
-    def read_page_id(self, slug: str) -> str:
-        body = self.read_listpages_body(slug, module_body="%%id%%")
-        text = re.sub(r"<[^>]+>", "", extract_listpages_content(body)).strip()
-        if not text.isdigit():
-            raise LiveCaptureError(f"could not resolve numeric page_id for {slug}: {text!r}")
-        return text
+    def read_saved_page(self, slug: str) -> tuple[str, str]:
+        """Fetch the actual saved page. A new page can briefly return 404."""
+        assert_live_allowed()
+        if not self._logged_in:
+            self.login()
+        url = f"{self.site_url}/{urllib.parse.quote(slug, safe=':')}"
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "wikidot-php-reference-live-harness/1.0",
+        })
+        req.add_unredirected_header("Cookie", self._cookie_header())
+        for delay in (0, 2, 4):
+            if delay:
+                time.sleep(delay)
+            try:
+                with self.opener.open(req, timeout=self.timeout_sec) as resp:
+                    return extract_saved_page(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    raise
+                exc.close()
+        raise LiveCaptureError(f"saved page unavailable for {slug}")
 
-    def read_viewsource(self, slug: str) -> str:
+    def read_page_id(self, slug: str) -> str:
+        return self.read_saved_page(slug)[0]
+
+    def read_viewsource(self, slug: str, *, page_id: str | None = None) -> str:
         """Read saved raw wikitext source via ``viewsource/ViewSourceModule``."""
-        page_id = self.read_page_id(slug)
+        if page_id is None:
+            page_id = self.read_page_id(slug)
         data = self.amc_post(
             {
                 "moduleName": "viewsource/ViewSourceModule",
@@ -760,6 +807,7 @@ class SandboxAMCClient:
                 save_fields["revision_id"] = lock["page_revision_id"]
 
             res = self.amc_post(save_fields)
+            self.pacer.mark()
             if res.get("status") == "ok":
                 return
             if res.get("status") == "try_again":
@@ -779,15 +827,16 @@ class SandboxAMCClient:
         case: dict[str, Any],
         slug: str,
     ) -> dict[str, Any]:
-        """Save, read ``%%content%%``, and verify ``saved_source_matches=True``."""
+        """Save, read ``#page-content``, and verify ``saved_source_matches=True``."""
         source = str(case["source"])
         self.save_page(slug, source, title=str(case.get("id", slug)))
-        live_html = self.read_listpages_content(slug)
-        saved_source = self.read_viewsource(slug)
+        page_id, live_html = self.read_saved_page(slug)
+        saved_source = self.read_viewsource(slug, page_id=page_id)
         matches = verify_saved_source_matches(source, saved_source)
         return {
             "slug": slug,
             "url": f"{self.site_url}/{slug}",
+            "page_id": page_id,
             "source": source,
             "source_sha256": sha256_text(source),
             "live_html": live_html,
@@ -1081,7 +1130,7 @@ def _cmd_render(args: argparse.Namespace) -> int:
 def _cmd_capture(args: argparse.Namespace) -> int:
     cases = load_cases_jsonl(args.input)
     if args.dedup:
-        index = load_conformance_source_hashes(repo_root=args.repo_root)
+        index = load_conformance_source_hashes(repo_root=args.repo_root, include_ufffd=True)
         cases, dupes = index.filter_novel(cases)
         if dupes:
             print(
@@ -1089,6 +1138,9 @@ def _cmd_capture(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
 
+    if not args.local_only:
+        # Page-relative resources and self-links depend on the saved slug.
+        cases = [dict(case, page=f"{args.slug_prefix}{idx:02d}") for idx, case in enumerate(cases, 1)]
     local_results = run_local_batch(cases, mode="render", repo_root=args.repo_root)
 
     if args.local_only:
@@ -1125,9 +1177,9 @@ def _cmd_capture(args: argparse.Namespace) -> int:
     captured_cases: dict[str, Any] = {}
     mismatches: list[str] = []
     all_sources_matched = True
-    for idx, case in enumerate(cases, 1):
+    for case in cases:
         cid = str(case["id"])
-        slug = f"{args.slug_prefix}{idx:02d}"
+        slug = case["page"]
         rec = client.capture_case(case, slug)
         local_html = local_results[cid].get("output", "")
         diff = unified_html_diff(
@@ -1151,7 +1203,8 @@ def _cmd_capture(args: argparse.Namespace) -> int:
             "site": account.site_url,
             "account": account.label,
             "slug_prefix": args.slug_prefix,
-            "capture_method": "authenticated AMC list/ListPagesModule %%content%% + viewsource/ViewSourceModule",
+            "pace_seconds": args.pace,
+            "capture_method": "authenticated GET #page-content + viewsource/ViewSourceModule",
             "saved_source_matches": all_sources_matched,
         },
         "summary": {
