@@ -151,11 +151,11 @@ def main():
                          if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 
     mechanism_fail = []
+    # REFCORR352 u03. Tidy supplies the implicit item around loose prose.
     if list_tokens(tokens['ul-loose-before-li']) != [
-            'explicit_none_item_start', 'explicit_none_item_end',
             'explicit_item_start', 'explicit_item_end',
             'explicit_list_start', 'explicit_list_end']:
-        mechanism_fail.append('leading-loose-none-item-sequence')
+        mechanism_fail.append('leading-loose-authored-item-sequence')
     if list_tokens(tokens['ul-loose-between-li']) != [
             'explicit_item_start', 'explicit_item_end',
             'explicit_item_start', 'explicit_item_end',

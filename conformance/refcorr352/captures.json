@@ -1,0 +1,1147 @@
+{
+  "suite": "REFCORR352",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A, sequential saves paced at 5.0s, authenticated GET #page-content and AMC ViewSourceModule by numeric page ID",
+  "cases": [
+    {
+      "id": "refcorr352-b01",
+      "slug": "wpr-261215-yrbf-b-01",
+      "page_id": "1470330462",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: a : b\n[[/ul]]\n\n[[ul_]]\nx\n> q\n: a : b\n[[li]]end[[/li]]\n[[/ul]]",
+      "source_sha256": "9525e0f19f23c071e73ff4d9902999933490760831878e2656d66f11c9a5ae63",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n: a : b</li>\n<li>end</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-b03",
+      "slug": "wpr-261215-yrbf-b-03",
+      "page_id": "1470330464",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]outer\n[[ul_]]\nlead\n> level\n: term : def\n[[/ul]]\n[[/li]]\n[[/ol]]",
+      "source_sha256": "08ebda33fc491fb6fade9d17d53bdad93e39b22c75108a52962044aa3c2a7ed2",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>outer\n<ul>\n<li style=\"list-style: none\">lead\n<blockquote>\n<p>level</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>def</dd>\n</dl>\n</li>\n</ul>\n</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d05",
+      "slug": "wpr-261215-yrbf-d-05",
+      "page_id": "1470330499",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[li]]next[[/li]]\n[[/ul]]",
+      "source_sha256": "453dee39c93cf6d2f6d9a00ada8f5a5b9a9de0643f2b646115220612415015f4",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n: term : desc</li>\n<li>next</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-d06",
+      "slug": "wpr-261215-yrbf-d-06",
+      "page_id": "1470330500",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\n\nafter",
+      "source_sha256": "f8697933390012a39e018ae21bc156cf00d3e5c48b50ed6724c03fe1766c07c3",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\nafter"
+    },
+    {
+      "id": "refcorr352-d07",
+      "slug": "wpr-261215-yrbf-d-07",
+      "page_id": "1470330501",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\nafter",
+      "source_sha256": "90c73d07d0100d59859c87798dabf6eca93c1e2ea617595f3ace7bab7fcc2a8e",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\nafter"
+    },
+    {
+      "id": "refcorr352-d08",
+      "slug": "wpr-261215-yrbf-d-08",
+      "page_id": "1470330502",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\n\n[[ol]]\nEND\n[[/ol]]",
+      "source_sha256": "3b6f85fcea96364e7b92a09cbf6c04ba2e0d9dff3863a3ee975fafedb2a09301",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\n<ol>\n<li style=\"list-style: none\">END</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d09",
+      "slug": "wpr-261215-yrbf-d-09",
+      "page_id": "1470330503",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\n\n[[ol_]]\nx\n> q\n: term : desc\n[[/ol]]",
+      "source_sha256": "665804df80b830144b0bed6dcaf50d71f80bb540beffad531523a16d6a416b51",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\n<ol>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n: term : desc</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d10",
+      "slug": "wpr-261215-yrbf-d-10",
+      "page_id": "1470330504",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\n\n[[ol_]]\nx\n> q\n: term : desc\n[[li]]next[[/li]]\n[[/ol]]",
+      "source_sha256": "c10c24fccbbd55cf577325fe6dbd3a82af353f9037e9d1f2c160188b56a6fe5a",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\n<ol>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n: term : desc</li>\n<li>next</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d11",
+      "slug": "wpr-261215-yrbf-d-11",
+      "page_id": "1470330505",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]\n[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\n[[/li]]\n[[/ol]]",
+      "source_sha256": "d8eb234fb59b065bc12a844fa7e8f2447673216462f4697799bb114e828e2327",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>\n<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\n</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d12",
+      "slug": "wpr-261215-yrbf-d-12",
+      "page_id": "1470330506",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]outer\n[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]\n[[/li]]\n[[/ol]]",
+      "source_sha256": "5f80761ec87944313d1733c356e80448db04c4ea4cd0ce162f4fcf2c3267141f",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>outer\n<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\n</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d15",
+      "slug": "wpr-261215-yrbf-d-15",
+      "page_id": "1470330510",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]lead\n[[ol]]\nx\n> q\n: term : desc\n[[/ol]]\nafter[[/li]]\n[[/ol]]",
+      "source_sha256": "4ae475593463159a3e4d232b3993591fd503bec4e2344e4fa560387d2252ff5f",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>lead<br />\n<ol>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ol>\nafter</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d16",
+      "slug": "wpr-261215-yrbf-d-16",
+      "page_id": "1470330512",
+      "classification": "correction",
+      "source": "[[ol_]]\nintro\n----\n: key : desc\n[[li]]next[[/li]]\n[[/ol]]",
+      "source_sha256": "2fe6bd54c7ba09df46bfb0e5fb851535a2d9d3a8815a6324f74b44c157a9f02e",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">intro\n<hr />\n: key : desc</li>\n<li>next</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d17",
+      "slug": "wpr-261215-yrbf-d-17",
+      "page_id": "1470330513",
+      "classification": "correction",
+      "source": "[[ol_]]\nx\n> quoted\n: word : def\n\nmore\n[[/ol]]",
+      "source_sha256": "88e468fe79cd6e8ccef9d14f5647338730eab355922c048316b2ede48f1bb7e3",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<dl>\n<dt>word</dt>\n<dd>def</dd>\n</dl>\nmore</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-d18",
+      "slug": "wpr-261215-yrbf-d-18",
+      "page_id": "1470330514",
+      "classification": "correction",
+      "source": "[[ol_]]\nx\n> quoted\n: word : def\n\n: term : again\n[[/ol]]",
+      "source_sha256": "dd44b3334e01e628bca60f8db2a1b1aa96bf27b865e0f5fa9bc0fc239e48184e",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<p>: word : def</p>\n: term : again</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-q03",
+      "slug": "wpr-261215-yrbf-q-03",
+      "page_id": "1470335557",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]@@@@ @@@@[[/li]]\n[[li]][[size 107%]][[/size]] [[span]][[/span]][[/li]]\n[[/ol]]\n\n[reader@example.org [[$g$]]]",
+      "source_sha256": "c24a451f77a8cf31c8e401a37e8cabe413c1bfc0642072c19d92400cd970bdc0",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li></li>\n<li></li>\n</ol>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span>"
+    },
+    {
+      "id": "refcorr352-r02",
+      "slug": "wpr-261215-yrbf-r-02",
+      "page_id": "1470335622",
+      "classification": "correction",
+      "source": "[[ul_]]\nintro\n: K : V\n[[/ul]]",
+      "source_sha256": "69472400204882e45d96accfa452a9b1b05bc3ad54f5d8872cadc7a65578eeb0",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">intro<br />\n: K : V</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-r03",
+      "slug": "wpr-261215-yrbf-r-03",
+      "page_id": "1470335623",
+      "classification": "correction",
+      "source": "[[ul_]]\n> quote\n: K : V\n[[/ul]]",
+      "source_sha256": "e8a98b036b513fd54401350a12bbf8ec721292311484869107d155fe2eaa6004",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>quote</p>\n</blockquote>\n: K : V</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-r17",
+      "slug": "wpr-261215-yrbf-r-17",
+      "page_id": "1470335673",
+      "classification": "correction",
+      "source": "[[ul]]\nx\n> q\n: K : V\n[[li]]fin[[/li]]\n[[/ul]]",
+      "source_sha256": "1f8d70e10b5e0b3bae6055ae8766af454e3bb20bf058f9819c8fe372b173e0a6",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>K</dt>\n<dd>V\n<ul>\n<li>fin</li>\n</ul>\n</dd>\n</dl>"
+    },
+    {
+      "id": "refcorr352-r18",
+      "slug": "wpr-261215-yrbf-r-18",
+      "page_id": "1470335674",
+      "classification": "correction",
+      "source": "[[ul_]]\nx\n> q\n: K : V\n[[li]]fin[[/li]]\n[[/ul]]\nnext",
+      "source_sha256": "5d642f8708316fbbd7f5e60637b3bbf4400173eb6885df171d8d113e5ad53e5b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>K</dt>\n<dd>V\n<ul>\n<li>fin</li>\n</ul>\nnext</dd>\n</dl>"
+    },
+    {
+      "id": "refcorr352-r19",
+      "slug": "wpr-261215-yrbf-r-19",
+      "page_id": "1470335675",
+      "classification": "correction",
+      "source": "[[ol_]]\nlead\n> q\n: K : V\n[[/ol]]\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "0f27903b470705b463faa87deb534a5b3a33c4df2ea476c4b83eaa43be7abe3a",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">lead\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>K</dt>\n<dd>V</dd>\n</dl>\n</li>\n</ol>\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span>"
+    },
+    {
+      "id": "refcorr352-s01",
+      "slug": "wpr-261215-yrbf-s-01",
+      "page_id": "1470335681",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]] check\n> line\n\n: name : meaning\n[[/ul]]",
+      "source_sha256": "d9e0d2830775a063c7512723f01165e3c5c554c12acf3522d51d064072f146fc",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li]] check\n<blockquote>\n<p>line</p>\n</blockquote>\n: name : meaning</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-s02",
+      "slug": "wpr-261215-yrbf-s-02",
+      "page_id": "1470335682",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]] check\n: name : meaning\n[[/ul]]",
+      "source_sha256": "4eb6ebfb0179ca81440b2b7e090a3b1ef7549274161906c5593728d07d334a45",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li]] check<br />\n: name : meaning</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-s03",
+      "slug": "wpr-261215-yrbf-s-03",
+      "page_id": "1470335683",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]] check\n+ Header\n: name : meaning\n[[/ul]]",
+      "source_sha256": "a93343e1cfd1336d58bbf95b6cf6f900c6a2a627acbec7356baa8952a25b2a16",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li]] check\n<h1 id=\"toc0\"><span>Header</span></h1>\n: name : meaning</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-s04",
+      "slug": "wpr-261215-yrbf-s-04",
+      "page_id": "1470335684",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]] check\n+ Header\n\n: name : meaning\n[[/ul]]",
+      "source_sha256": "4750d35d8869d0e72c580980783f3b43eda5160d2caa46c8d21476da41941b97",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li]] check\n<h1 id=\"toc0\"><span>Header</span></h1>\n: name : meaning</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-s05",
+      "slug": "wpr-261215-yrbf-s-05",
+      "page_id": "1470335685",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]] check\n----\n: name : meaning\n[[/ul]]",
+      "source_sha256": "f3627a4d757703f43ec90666bfed708024f0eda8c9368e9be6127e67d4623b22",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li]] check\n<hr />\n: name : meaning</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-s06",
+      "slug": "wpr-261215-yrbf-s-06",
+      "page_id": "1470335686",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]] check\n* native\n\n: name : meaning\n[[/ul]]",
+      "source_sha256": "9d890b1eb65fc8628892f59416b2cddbfb7bb5894ef4e704f2cb8bd6366f1c45",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">[[li]] check\n<ul>\n<li>native</li>\n</ul>\n: name : meaning</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-t01",
+      "slug": "wpr-261215-yrbf-t-01",
+      "page_id": "1470335739",
+      "classification": "correction",
+      "source": "[[ol]]\nloose\n[[/ol]]\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "f99c37b9ded0937715f9315980e48aef36ce0a3ba89cef86d4c50c154c74ef9c",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">loose</li>\n</ol>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span>"
+    },
+    {
+      "id": "refcorr352-t08",
+      "slug": "wpr-261215-yrbf-t-08",
+      "page_id": "1470335746",
+      "classification": "correction",
+      "source": "[[ul_]]\nloose\n[[/ul]]\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "900fc078141abbd88ef05ad42903c96e250131b199a555982c4a8f44cfb83892",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">loose</li>\n</ul>\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�5�</span>"
+    },
+    {
+      "id": "refcorr352-u03",
+      "slug": "wpr-261215-yrbf-u-03",
+      "page_id": "1470335779",
+      "classification": "correction",
+      "source": "[[ul]]\n[reader@example.org [[$k$]]]\n[[li]]fin[[/li]]\n[[/ul]]",
+      "source_sha256": "c4098b156983c2a464e975e77ad47baffdc64b4ca9f56ac8e2107ab7faf24e87",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\"><span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span></li>\n<li>fin</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-u20",
+      "slug": "wpr-261215-yrbf-u-20",
+      "page_id": "1470335799",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]x\n> q\n: K : V\nstill[[/li]]\n[[/ol]]",
+      "source_sha256": "4a8d3ab0bef681509fa01b173dfd85ee1553f71bae36d6f94586033745e94687",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>K</dt>\n<dd>V</dd>\n</dl>\nstill</li>\n</ol>\n<br />"
+    },
+    {
+      "id": "refcorr352-u21",
+      "slug": "wpr-261215-yrbf-u-21",
+      "page_id": "1470335800",
+      "classification": "correction",
+      "source": "[[ol_]]\n[[li]]line\n\n[reader@example.org [[$k$]]][[/li]]\n[[/ol]]",
+      "source_sha256": "d67fe572581d84fd503fa6b1da98f07e4a0a260dd2861cfed5f4e69a2eb862cd",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>line<span class=\"wiki-email\">gro.elpmaxe|redaer#�7�</span></li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-v01",
+      "slug": "wpr-261215-yrbf-v-01",
+      "page_id": "1470335808",
+      "classification": "correction",
+      "source": "plain[[ul]][[li]]one[[/li]][[/ul]]",
+      "source_sha256": "8c743e7a24d7a0d0ef2271d978bd85161ce0fb8e04658d1b8a7bcf69f9120e6d",
+      "saved_source_matches": true,
+      "live_html": "plain\n<ul>\n<li>one</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-v05",
+      "slug": "wpr-261215-yrbf-v-05",
+      "page_id": "1470335812",
+      "classification": "correction",
+      "source": "plain\n[[ul]]\n[[li]]one[[/li]]\n[[/ul]]",
+      "source_sha256": "0ad950f0b04ba6f5ee20a79accfbc274fd1724c3bfc38641ef7ac538ffb35bcc",
+      "saved_source_matches": true,
+      "live_html": "plain<br />\n<ul>\n<li>one</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-v13",
+      "slug": "wpr-261215-yrbf-v-13",
+      "page_id": "1470335820",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]hi\n> quoted\n: name : meaning\ncontinued\n[[/li]]\n[[/ul]]",
+      "source_sha256": "5f4175b630693ce6f19c1c69ac884b7535c392a2611eb965a4446568c9f12776",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>hi\n<blockquote>\n<p>quoted</p>\n</blockquote>\n<dl>\n<dt>name</dt>\n<dd>meaning</dd>\n</dl>\ncontinued<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-w01",
+      "slug": "wpr-261215-yrbf-w-01",
+      "page_id": "1470335838",
+      "classification": "correction",
+      "source": "[[div]][[ul]][[li]]check[[/li]][[/div]][[/ul]]",
+      "source_sha256": "03bbcb03b78a53c27a1e6a6d100d050130f2f3681574daa323b2cc174afe5172",
+      "saved_source_matches": true,
+      "live_html": "[[div]]\n<ul>\n<li>check[[/div]]</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-w05",
+      "slug": "wpr-261215-yrbf-w-05",
+      "page_id": "1470335842",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]\nA\n\nB\n[[/li]]\n[[/ul]]",
+      "source_sha256": "ac26e7c20fa7f3aa485914e32a54b853f822817ca78a13abc632fd07d39d1b4e",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>AB<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x01",
+      "slug": "wpr-261215-yrbf-x-01",
+      "page_id": "1470335901",
+      "classification": "correction",
+      "source": "# [[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "86e0b61be1e9bfb9aac871775d0543091073d6f3b62d42487d9b531f6bb616bd",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x02",
+      "slug": "wpr-261215-yrbf-x-02",
+      "page_id": "1470335902",
+      "classification": "correction",
+      "source": "* bullet\n* [[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "ee39d2b84d1427a9bd2304c36597b73421e5c8681874eb632dff0e2115afadb0",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>bullet</li>\n</ul>\n<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x03",
+      "slug": "wpr-261215-yrbf-x-03",
+      "page_id": "1470335903",
+      "classification": "correction",
+      "source": "> * [[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "ebabfd1ed46e5d9c9e1e3408b9d4674c1575534e01f6cd1e2e683ecdd51c00d6",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x04",
+      "slug": "wpr-261215-yrbf-x-04",
+      "page_id": "1470335904",
+      "classification": "correction",
+      "source": "> lead [[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "c03a10f0cd9ec0ff08440bfbfef54169f9d24f831bee948c21f679d670b7e06c",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>lead</blockquote>\n<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x05",
+      "slug": "wpr-261215-yrbf-x-05",
+      "page_id": "1470335905",
+      "classification": "correction",
+      "source": "+ heading [[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "a309db4e5ede2e6d1d67dc2994f52a0cba2d2dcbfa06ba6e2ca027d706fc3a5c",
+      "saved_source_matches": true,
+      "live_html": "<h1 id=\"toc0\"><span>heading</span></h1>\n<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x07",
+      "slug": "wpr-261215-yrbf-x-07",
+      "page_id": "1470335907",
+      "classification": "correction",
+      "source": "hello\n[[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "08151f7b06a6fc3ac73a30ae917ea243d41bd1adda927d6e17454c4be1bd9392",
+      "saved_source_matches": true,
+      "live_html": "hello<br />\n<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x10",
+      "slug": "wpr-261215-yrbf-x-10",
+      "page_id": "1470335910",
+      "classification": "correction",
+      "source": "* > [[ul]]\n[[li]]value[[/li]]\n[[/ul]]",
+      "source_sha256": "c8ae738772994999ae291bfb783f45cd411d04d03938613a19b3bf45fd20b917",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>&gt;</li>\n</ul>\n<ul>\n<li>value</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x13",
+      "slug": "wpr-261215-yrbf-x-13",
+      "page_id": "1470335913",
+      "classification": "correction",
+      "source": "intro\n[[ul]]\n[[li]]\n[[div]]\nx\n[[/div]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "146ffab948a74920909a230077e285f6cce86be4e1b30b2b65fa4efb9a46e37c",
+      "saved_source_matches": true,
+      "live_html": "intro<br />\n<ul>\n<li>\n<div>\n<p>x</p>\n</div>\n<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-x14",
+      "slug": "wpr-261215-yrbf-x-14",
+      "page_id": "1470335914",
+      "classification": "correction",
+      "source": "hello\n[[ul]]\n[[li]]\na\n[[/li]]\n[[/ul]]",
+      "source_sha256": "b0f81eceabf75c7459af413ac19f7a926671d7d16a890ef81b1962f1fed167c9",
+      "saved_source_matches": true,
+      "live_html": "hello<br />\n<ul>\n<li>a<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-y01",
+      "slug": "wpr-261215-yrbf-y-01",
+      "page_id": "1470335927",
+      "classification": "correction",
+      "source": "||[[ul]]\n[[li]]\n[[blockquote]]\n[[blockquote]]\n[[div]]\n[[/div]]\n[[/blockquote]]\n[[/blockquote]]\n[[/li]]\n[[/ul]]||",
+      "source_sha256": "c924c49b1a2847544a6be6bbe51f02f5423ee5a58c28b32a5e533aef3765a3e3",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n</tr>\n</table>\n<p>[[blockquote]]</p>\n<br />\n[[/blockquote]]<br />\n[[/blockquote]]<br />\n||"
+    },
+    {
+      "id": "refcorr352-y02",
+      "slug": "wpr-261215-yrbf-y-02",
+      "page_id": "1470335928",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]\n[[span]]\n[[collapsible]]\n[[code]]\nk\n[[/code]]\n[[/collapsible]]\n[[/span]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "e610720f4919de5008101dbc902b2e595e95343a593aa48b49905f295576113e",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li><span><br />\n<br /></span>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></span></div>\n<div class=\"collapsible-block-content\">\n<div class=\"code\">\n<pre><span><code>k</code></span></pre></div>\n</div>\n</div>\n</div>\n<span><br /></span><br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-y03",
+      "slug": "wpr-261215-yrbf-y-03",
+      "page_id": "1470335929",
+      "classification": "correction",
+      "source": "[[bibliography]]\n: a : A\n[[ul]]\n[[li]]\n: b : B\n[[/bibliography]]\n[[/li]]\n[[/ul]]\nafter",
+      "source_sha256": "eac1a292da20b21161578308e3a01f61996e33808706d97290e7302db9b5ef9b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"bibitems\">\n<div class=\"title\">Bibliography</div>\n<div class=\"bibitem\" id=\"bibitem-1\">1. A</div>\n<ul>\n<li>\n<div class=\"bibitem\" id=\"bibitem-2\">2. B</div>\n</li>\n</ul>\n</div>\n<p>after</p>"
+    },
+    {
+      "id": "refcorr352-z01",
+      "slug": "wpr-261215-yrbf-z-01",
+      "page_id": "1470335949",
+      "classification": "correction",
+      "source": "**[[ul]]\n[[li]]\nalpha\n\n[[code]]\nbody\n[[/code]]\n[[/li]]\n[[/ul]]**",
+      "source_sha256": "81be47035b75c7e0376c91c4e15b782309f273f1e3c4a28007bae7b6d0f64a34",
+      "saved_source_matches": true,
+      "live_html": "<p>**</p>\n<ul>\n<li>alpha\n<div class=\"code\">\n<pre><code>body</code></pre></div>\n<br /></li>\n</ul>\n**"
+    },
+    {
+      "id": "refcorr352-z02",
+      "slug": "wpr-261215-yrbf-z-02",
+      "page_id": "1470335950",
+      "classification": "correction",
+      "source": "**[[ul]]\n[[li]]\nalpha\n\n[[math]]\nbody\n[[/math]]\n[[/li]]\n[[/ul]]**",
+      "source_sha256": "0cc9b57722044dd1b46fc3d5725b48dd0dfec2e6ddf97c0431718f436a87c246",
+      "saved_source_matches": true,
+      "live_html": "<p>**</p>\n<ul>\n<li>alpha<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} body \\end{equation}</div>\n</li>\n</ul>\n**"
+    },
+    {
+      "id": "refcorr352-z03",
+      "slug": "wpr-261215-yrbf-z-03",
+      "page_id": "1470335951",
+      "classification": "correction",
+      "source": "* [[ul]]\n[[li]]bullet[[/li]]\n[[/ul]]",
+      "source_sha256": "c688bf1fb7cb4fe72eee7c24f56e132438706ff4910bf8e1920782cf0eec349b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>bullet</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-z04",
+      "slug": "wpr-261215-yrbf-z-04",
+      "page_id": "1470335952",
+      "classification": "correction",
+      "source": "before [[ul]][[li]]different[[/li]][[/ul]]",
+      "source_sha256": "98cd4ed142a9d4eb94755c9860b7b50d3a6225d14461202aa4320057ac18f9e2",
+      "saved_source_matches": true,
+      "live_html": "before\n<ul>\n<li>different</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-z07",
+      "slug": "wpr-261215-yrbf-z-07",
+      "page_id": "1470335955",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]\nfirst\n\nsecond line\n[[/li]]\n[[/ul]]",
+      "source_sha256": "93f517527f6fd20ce04d8ce3f10874844d3e21d9ef1381955e6351952478b429",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>firstsecond line<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-aa03",
+      "slug": "wpr-261215-yrbf-aa-03",
+      "page_id": "1470336036",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]] line\n> quotation\n: key : value\nextra\n[[/li]]\n[[/ul]]",
+      "source_sha256": "5a5c4d3fddfc0b4a3cd5cd465baa6ed80492cae7be124990b76ed39ae94795ca",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>line\n<blockquote>\n<p>quotation</p>\n</blockquote>\n<dl>\n<dt>key</dt>\n<dd>value</dd>\n</dl>\nextra<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ab03",
+      "slug": "wpr-261215-yrbf-ab-03",
+      "page_id": "1470336116",
+      "classification": "correction",
+      "source": "* [[ol]]\n\n[[/ul]]",
+      "source_sha256": "334f392a60b89053b26d8b50b23c351d54b6ad4368844362efb73d174f3d4974",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ac14",
+      "slug": "wpr-261215-yrbf-ac-14",
+      "page_id": "1470336157",
+      "classification": "correction",
+      "source": "* [[ol]]\n[[li]]mixed[[/li]]\n[[/ol]]",
+      "source_sha256": "df107cd79fd4eefc3646e2a0570a75535e31dc0aeecb270adc6f50626cdda596",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>mixed</li>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ad01",
+      "slug": "wpr-261215-yrbf-ad-01",
+      "page_id": "1470336190",
+      "classification": "correction",
+      "source": "* [[ol]]\nloose\n[[/ol]]",
+      "source_sha256": "2410c1f1949ff04d832888d245fff8a035f3110eee2eec1f99b78ad544abf018",
+      "saved_source_matches": true,
+      "live_html": "loose\n<ul>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ae01",
+      "slug": "wpr-261215-yrbf-ae-01",
+      "page_id": "1470336298",
+      "classification": "correction",
+      "source": "**[[ul]]\n[[li]]\n||[[tabview]]\n[[tab A]]\n----\n[[/tab]]\n[[/tabview]]||\n[[/li]]\n[[/ul]]**",
+      "source_sha256": "135a7129ffe8099ca4067584a863d59b2aa39e6563c7de13524560a214660e91",
+      "saved_source_matches": true,
+      "live_html": "<p>**</p>\n<ul>\n<li>||[[tabview]]<br />\n[[tab A]]\n<hr />\n<p>[[/tab]]<br />\n[[/tabview]]||<br /></p>\n</li>\n</ul>\n**"
+    },
+    {
+      "id": "refcorr352-ae05",
+      "slug": "wpr-261215-yrbf-ae-05",
+      "page_id": "1470336302",
+      "classification": "correction",
+      "source": "[[note]]\n[[ol_]]\n[[li_]]\n[[note]]inside[[/note]]\n[[/li]]\n[[/ol]]\n[[/note]]",
+      "source_sha256": "07c70def4cc0d98e02725788159072c35e04576c4049694b005f1e74e294593d",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ol>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]inside</li>\n</ol>\n</div>\n<br />\n[[/li]]\n<ul>\n<li style=\"list-style: none\">[[/note]]"
+    },
+    {
+      "id": "refcorr352-ae06",
+      "slug": "wpr-261215-yrbf-ae-06",
+      "page_id": "1470336303",
+      "classification": "correction",
+      "source": "[[note]]\n[[ul]]\n[[li_]]\n[[note]]inside[[/note]]\n[[/li]]\n[[/ul]]\n[[/note]]",
+      "source_sha256": "509e4ec92d5ea0170117cab15a80aa21b17c9f816c8bbc15ac5d0e02249cabf8",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]inside</li>\n</ul>\n</div>\n<br />\n[[/li]][[/note]]"
+    },
+    {
+      "id": "refcorr352-ae11",
+      "slug": "wpr-261215-yrbf-ae-11",
+      "page_id": "1470336309",
+      "classification": "correction",
+      "source": "* [[ol]]\nbegin\n\nloose end\n\n[[/ol]]",
+      "source_sha256": "1be48170bb45e95a347a2d420177eace69e9f933b43724160c4fd08902270caf",
+      "saved_source_matches": true,
+      "live_html": "<p>begin</p>\nloose end\n<ul>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ae16",
+      "slug": "wpr-261215-yrbf-ae-16",
+      "page_id": "1470336314",
+      "classification": "correction",
+      "source": "# [[ol]]\n[[li]]u[[/li]]\n[[/ol]]",
+      "source_sha256": "40d5c0cb185d0ae8964325e2a1a7129bc9ea8a860dfa67d9380315ff98be23ee",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>u</li>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-af01",
+      "slug": "wpr-261215-yrbf-af-01",
+      "page_id": "1470336319",
+      "classification": "correction",
+      "source": "****[[ul]]\n[[li]]\n[[hidden]]\n||*** [[hidden]]\n* x\n* \n* y\n* [[/hidden]]**||\n[[/hidden]]\n[[/li]]\n[[/ul]]****",
+      "source_sha256": "4d3be5137f70ce50c631658b2d629762821f53f25fae9f492f1faff6931fd47c",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>[[hidden]]<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td></td>\n</tr>\n</table>\n<ul>\n<li>x</li>\n<li>y</li>\n<li>[[/hidden]]**||</li>\n</ul>\n<p>[[/hidden]]<br /></p>\n</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-af02",
+      "slug": "wpr-261215-yrbf-af-02",
+      "page_id": "1470336349",
+      "classification": "correction",
+      "source": "||* [[ul]]\n* [[li]]\n* ||||**||**[[div]]\n* [[/div]]**||**||||\n* [[/li]]\n* [[/ul]]||",
+      "source_sha256": "dcadcd9345b15779b64ce86c8433a6b41afa2492f7d8ec5886a966db064ea31b",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>*</td>\n<td colspan=\"2\">**</td>\n</tr>\n</table>\n<strong>||</strong>||||||"
+    },
+    {
+      "id": "refcorr352-r10",
+      "slug": "wpr-261215-yrbf-r-10",
+      "page_id": "1470335666",
+      "classification": "variation",
+      "source": "[[ul_]]\nx\n> q\n: K : V\ncontinued\n[[/ul]]",
+      "source_sha256": "a287d9e402eaa4951909448dee288fbb4a49ee70021d6b40513a4bf1365ecb7c",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>K</dt>\n<dd>V</dd>\n</dl>\ncontinued</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-r13",
+      "slug": "wpr-261215-yrbf-r-13",
+      "page_id": "1470335669",
+      "classification": "variation",
+      "source": "[[ul_]]\nx\n> q\n: K : V\n[[/ul]] tail",
+      "source_sha256": "1b9ef24b767ec4a19ac5a966467920442de5229a640ad199be2a2d40a18f1a27",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>K</dt>\n<dd>V</dd>\n</dl>\n</li>\n</ul>\ntail"
+    },
+    {
+      "id": "refcorr352-s09",
+      "slug": "wpr-261215-yrbf-s-09",
+      "page_id": "1470335689",
+      "classification": "variation",
+      "source": "[[ol]]\nlead\n: K : V\n[[li]]fin[[/li]]\n[[/ol]]",
+      "source_sha256": "6d9e857fc2f6c862ec1cef5bb8f0cb16ac406664239646eef2762f17258ec93c",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">lead<br />\n<dl>\n<dt>K</dt>\n<dd>V\n<ul>\n<li>fin</li>\n</ul>\n</dd>\n</dl>\n</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-t03",
+      "slug": "wpr-261215-yrbf-t-03",
+      "page_id": "1470335741",
+      "classification": "variation",
+      "source": "[[ol]]\n[[li]]a0[[/li]]\n[[li]]a1[[/li]]\n[[/ol]]\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "5bef76cbd6a364e4abb7a8b8eda602165ef226d5f8548866d18d6977539923bb",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a0</li>\n<li>a1</li>\n</ol>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span>"
+    },
+    {
+      "id": "refcorr352-t19",
+      "slug": "wpr-261215-yrbf-t-19",
+      "page_id": "1470335757",
+      "classification": "variation",
+      "source": "[reader@example.org [[$m$]]]\n\n[[ul_]]\nloose\n[[/ul]]",
+      "source_sha256": "414c4ea36108c03a214a88c916cb05fd37be5868147c95b8f61b00013a3b0467",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"wiki-email\">gro.elpmaxe|redaer#�3�</span>\n<ul>\n<li style=\"list-style: none\">loose</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-u11",
+      "slug": "wpr-261215-yrbf-u-11",
+      "page_id": "1470335789",
+      "classification": "variation",
+      "source": "[reader@example.org [[$k$]]][[ul]]\n[[li]]A[[/li]]\n[[/ul]]",
+      "source_sha256": "520a6b31f9c9daeefada9ee8cca55ac633ec3813ab930f5117a79f1657a69c67",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span>\n<ul>\n<li>A</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-w13",
+      "slug": "wpr-261215-yrbf-w-13",
+      "page_id": "1470335851",
+      "classification": "variation",
+      "source": "[[ul_]]\nintro\n> text\n: q : w\n[[li]]item\n\nmore[[/li]]\n[[/ul]]",
+      "source_sha256": "3c2ddbf92ff40e0ea531a5f0ba1729ee5ba9811a9fa6b09c6b33dc213f1ff37b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">intro\n<blockquote>\n<p>text</p>\n</blockquote>\n<dl>\n<dt>q</dt>\n<dd>w\n<ul>\n<li>item</li>\n</ul>\n</dd>\n</dl>\nmore</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-y17",
+      "slug": "wpr-261215-yrbf-y-17",
+      "page_id": "1470335943",
+      "classification": "variation",
+      "source": "[[ul]]\n[[li]]B[[/li]]\n[[/ul]]\n\n@@raw@@\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "d9d5a2b040704ba4a5dbf1ec7f4f20e3bedab4af7934d88dff0540e315241388",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>B</li>\n</ul>\n<br />\n<span style=\"white-space: pre-wrap;\">raw</span>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+    },
+    {
+      "id": "refcorr352-z13",
+      "slug": "wpr-261215-yrbf-z-13",
+      "page_id": "1470335962",
+      "classification": "variation",
+      "source": "[[ol_]]\n[reader@example.org [[$k$]]]\n\ny\n[[/ol]]",
+      "source_sha256": "2e1925680d29534554b4cf21530b128869e214c25a3b9213664123d7ab097ad7",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\"><span class=\"wiki-email\">gro.elpmaxe|redaer#�5�</span>y</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-z14",
+      "slug": "wpr-261215-yrbf-z-14",
+      "page_id": "1470335963",
+      "classification": "variation",
+      "source": "[[ol_]]\n[reader@example.org [[$k$]]]\n\ny\n\nz\n[[/ol]]",
+      "source_sha256": "713943ecc57c48f00d8b715e13eb0aa253863d044c5b3ea873451c0da5afce92",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\"><span class=\"wiki-email\">gro.elpmaxe|redaer#�7�</span>\n<p>y</p>\nz</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-aa04",
+      "slug": "wpr-261215-yrbf-aa-04",
+      "page_id": "1470336037",
+      "classification": "variation",
+      "source": "[[ul]]\n[[li]] left\n> quotation\n: key : value\nextra[[/li]]\n[[/ul]]",
+      "source_sha256": "21882a8790a39424b141ec9b09879e75d0be96b7d34b86f7f935f50526896166",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>left\n<blockquote>\n<p>quotation</p>\n</blockquote>\n<dl>\n<dt>key</dt>\n<dd>value</dd>\n</dl>\nextra</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-aa06",
+      "slug": "wpr-261215-yrbf-aa-06",
+      "page_id": "1470336039",
+      "classification": "variation",
+      "source": "intro\n[[ol_]]\nplain\n> quoted\n: Key : definition\n[[li]]second[[/li]]\n[[/ol]]",
+      "source_sha256": "211418186e445d783818caaf2058f7d687d42b76766e9a9adbb8ab73ebf13d63",
+      "saved_source_matches": true,
+      "live_html": "<p>intro</p>\n<ol>\n<li style=\"list-style: none\">plain\n<blockquote>\n<p>quoted</p>\n</blockquote>\n: Key : definition</li>\n<li>second</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-aa08",
+      "slug": "wpr-261215-yrbf-aa-08",
+      "page_id": "1470336042",
+      "classification": "variation",
+      "source": "[[ol]]\nloose\n: A : B\n[[li]]first[[/li]]\n[[li]]second[[/li]]\n[[/ol]]\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "289a515fdc93018e87d73f779c7f8787e358f6e4fe41f67d6ab39a17d5734198",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li style=\"list-style: none\">loose<br />\n<dl>\n<dt>A</dt>\n<dd>B\n<ul>\n<li>first</li>\n<li>second</li>\n</ul>\n</dd>\n</dl>\n</li>\n</ol>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>"
+    },
+    {
+      "id": "refcorr352-ab01",
+      "slug": "wpr-261215-yrbf-ab-01",
+      "page_id": "1470336114",
+      "classification": "variation",
+      "source": "* [[ol class=\"empty\"]]\n[[/ul]]",
+      "source_sha256": "fe17f39bb7c66d9d439574716e8af923f4bed932b37791b227b7692d73a270c8",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>\n<ol class=\"empty\"></ol>\n</li>\n</ul>\n<ul>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ab02",
+      "slug": "wpr-261215-yrbf-ab-02",
+      "page_id": "1470336115",
+      "classification": "variation",
+      "source": "* [[ul]]\n[[/ol]]",
+      "source_sha256": "479d86f6fae793dbbdb33cde167fa65cab42c35a846f4761608c90af15ce5f9c",
+      "saved_source_matches": true,
+      "live_html": "<br />"
+    },
+    {
+      "id": "refcorr352-ac02",
+      "slug": "wpr-261215-yrbf-ac-02",
+      "page_id": "1470336141",
+      "classification": "variation",
+      "source": "start\n[[ul]][[li]]\nabc\n\nxyz\n[[/li]][[/ul]]",
+      "source_sha256": "136179f879c36c5a5b29640e729713c30ca9fa6fa700180d5976bc294b5295fb",
+      "saved_source_matches": true,
+      "live_html": "<p>start<br /></p>\n<ul>\n<li>abcxyz<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ac03",
+      "slug": "wpr-261215-yrbf-ac-03",
+      "page_id": "1470336142",
+      "classification": "variation",
+      "source": "start\n[[ul]][[li]]\n|| header ||\n|| data ||\n[[/li]][[/ul]]",
+      "source_sha256": "82bd2d9e016a2a0efed9f6e2b1bfe926e5dd3e19cb06f0605569bbb889b70dc0",
+      "saved_source_matches": true,
+      "live_html": "start<br />\n<ul>\n<li>|| header ||<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>data</td>\n</tr>\n</table>\n</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ac06",
+      "slug": "wpr-261215-yrbf-ac-06",
+      "page_id": "1470336145",
+      "classification": "variation",
+      "source": "start\n[[ul]][[li]]\n[[div]]\n|| header ||\n|| data ||\n[[/div]]\n[[/li]][[/ul]]",
+      "source_sha256": "46977e60fe70bb3013a649576075070af9a2a2865320320b990f7afd28cae3fb",
+      "saved_source_matches": true,
+      "live_html": "start<br />\n<ul>\n<li>\n<div>\n<table class=\"wiki-content-table\">\n<tr>\n<td>header</td>\n</tr>\n<tr>\n<td>data</td>\n</tr>\n</table>\n</div>\n<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ac15",
+      "slug": "wpr-261215-yrbf-ac-15",
+      "page_id": "1470336160",
+      "classification": "variation",
+      "source": "* [[ul]]\n[[li]]item 02[[/li]]\n[[/ol]]",
+      "source_sha256": "3fbe9acfca2e365b7a7e9f29878f7871447d13d8d5a9f180fc910b0f4fe41e6e",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>item 02</li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ac20",
+      "slug": "wpr-261215-yrbf-ac-20",
+      "page_id": "1470336167",
+      "classification": "variation",
+      "source": "* [[ol_]]\n[[li]]one[[/li]]\n[[/ul]]",
+      "source_sha256": "eaf41fa6f3fc820dce8828f1f3dc0d0205c2e65d085ea310fdb708b815927719",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>one</li>"
+    },
+    {
+      "id": "refcorr352-ad04",
+      "slug": "wpr-261215-yrbf-ad-04",
+      "page_id": "1470336193",
+      "classification": "variation",
+      "source": "* [[ol]]\n[[li]]a[[/li]] between [[li]]b[[/li]] end\n[[/ol]]",
+      "source_sha256": "cba9138cb10d0a6dc4fa0a9490532181d9efebf33ea9cf8a995f3d4547246c45",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a between</li>\n<li>b end</li>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ad06",
+      "slug": "wpr-261215-yrbf-ad-06",
+      "page_id": "1470336195",
+      "classification": "variation",
+      "source": "* [[ol]]\n[[li]]a[[/li]]\ntail\n\n[[/ol]]",
+      "source_sha256": "1e76e50f8b7d26374a01d711df35d1bfd8b1e289ebdf31c24c0a759ce3040f37",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>atail</li>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-ae07",
+      "slug": "wpr-261215-yrbf-ae-07",
+      "page_id": "1470336305",
+      "classification": "variation",
+      "source": "* [[ol]]\n\nloose-two\n[[/ol]]",
+      "source_sha256": "6c28c3c91831b388772fe4956be61454ce865bdeb7d162653b36ec2969132cfc",
+      "saved_source_matches": true,
+      "live_html": "loose-two\n<ul>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-af05",
+      "slug": "wpr-261215-yrbf-af-05",
+      "page_id": "1470336353",
+      "classification": "variation",
+      "source": "* [[ol]]\nopen\n\nnext\n[[/ol]]",
+      "source_sha256": "145190a34356745a0408b6b1833c82250e5e018957c3b48951bc4eca6efa2c15",
+      "saved_source_matches": true,
+      "live_html": "<p>open</p>\nnext\n<ul>\n<li style=\"list-style: none\"><br />"
+    },
+    {
+      "id": "refcorr352-af11",
+      "slug": "wpr-261215-yrbf-af-11",
+      "page_id": "1470336364",
+      "classification": "variation",
+      "source": "[[note]]\n[[ol_]]\n[[li_]]\n[[note]]word[[/note]]\n[[/li]]\n[[/ol]]\n[[/note]]!",
+      "source_sha256": "9949f93fe282656e073df4328a3a9c98bfb6b6c401f03d5eb506dd9f37a687e1",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ol>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]word</li>\n</ol>\n</div>\n<br />\n[[/li]]\n<ul>\n<li style=\"list-style: none\">[[/note]]!"
+    },
+    {
+      "id": "refcorr352-af14",
+      "slug": "wpr-261215-yrbf-af-14",
+      "page_id": "1470336370",
+      "classification": "variation",
+      "source": "**[[ul]]\n[[li]]\n||col\n----\nline||\n[[/li]]\n[[/ul]]**",
+      "source_sha256": "83575f6d4392ac40127cdf6126789215dc803717661d499d8abda4acfa2679f3",
+      "saved_source_matches": true,
+      "live_html": "<p>**</p>\n<ul>\n<li>||col\n<hr />\n<p>line||<br /></p>\n</li>\n</ul>\n**"
+    },
+    {
+      "id": "refcorr352-d04",
+      "slug": "wpr-261215-yrbf-d-04",
+      "page_id": "1470330498",
+      "classification": "control",
+      "source": "[[ul_]]\nx\n> q\n: term : desc\n[[/ul]]",
+      "source_sha256": "514a5883f8e80a28d9a0bec68c0b0b8774b5bc1f5e2b0c62b367a2605d2110aa",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">x\n<blockquote>\n<p>q</p>\n</blockquote>\n: term : desc</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-d13",
+      "slug": "wpr-261215-yrbf-d-13",
+      "page_id": "1470330507",
+      "classification": "control",
+      "source": "[[ol]]\n[[li]]outer\n[[ul_]]\ntext\n[[/ul]]\n[[/li]]\n[[/ol]]",
+      "source_sha256": "d8acb505f95863a0f967b02d7888f49167d9be5e422187031293abb86c8ce900",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>outer\n<ul>\n<li style=\"list-style: none\">text</li>\n</ul>\n</li>\n</ol>\n<br />"
+    },
+    {
+      "id": "refcorr352-d14",
+      "slug": "wpr-261215-yrbf-d-14",
+      "page_id": "1470330508",
+      "classification": "control",
+      "source": "[[ol]]\n[[li]]outer\n[[ul_]]\n> q\n: term : desc\n[[/ul]]\n[[/li]]\n[[/ol]]",
+      "source_sha256": "306c7f7a0a872074ded30b658dc704bb1ba5323902cf11a3c2ec77e58e153523",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>outer\n<ul>\n<li style=\"list-style: none; display: inline\">\n<blockquote>\n<p>q</p>\n</blockquote>\n<dl>\n<dt>term</dt>\n<dd>desc</dd>\n</dl>\n</li>\n</ul>\n</li>\n</ol>"
+    },
+    {
+      "id": "refcorr352-r01",
+      "slug": "wpr-261215-yrbf-r-01",
+      "page_id": "1470335621",
+      "classification": "control",
+      "source": "[[ul_]]\n: K : V\n[[/ul]]",
+      "source_sha256": "3441a374e68cd73488c5274bd23089bfba1f5c8732f0b8471f199032588877a6",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none\">: K : V</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-s07",
+      "slug": "wpr-261215-yrbf-s-07",
+      "page_id": "1470335687",
+      "classification": "control",
+      "source": "[[ul_]]\n[[li]]x\n> q\n: K : V[[/li]]\n[[/ul]]",
+      "source_sha256": "d8119c8fd709a18255a49a3e3f03cde0428fcf556dcc7c3ba291d54dee9e9b0a",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>x\n<blockquote>\n<p>q</p>\n</blockquote>\n: K : V</li>\n</ul>"
+    },
+    {
+      "id": "refcorr352-t17",
+      "slug": "wpr-261215-yrbf-t-17",
+      "page_id": "1470335755",
+      "classification": "control",
+      "source": ": K : V\n\n[reader@example.org [[$k$]]]",
+      "source_sha256": "ac89ac367ca9d19adc55698ad46b5c9a1b404d459e99ea0a8e46f0e209690f43",
+      "saved_source_matches": true,
+      "live_html": "<dl>\n<dt>K</dt>\n<dd>V</dd>\n</dl>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�9�</span></p>"
+    },
+    {
+      "id": "refcorr352-w02",
+      "slug": "wpr-261215-yrbf-w-02",
+      "page_id": "1470335839",
+      "classification": "control",
+      "source": "intro[[ul]]\n[[li]]first[[/li]]\n[[/ul]]\n\nend",
+      "source_sha256": "f2eef9d1fc37ae21d01fde2157392f63930ae4c0fbb942065c0e92b186e5c399",
+      "saved_source_matches": true,
+      "live_html": "<p>intro</p>\n<ul>\n<li>first</li>\n</ul>\n<br />\nend"
+    },
+    {
+      "id": "refcorr352-w07",
+      "slug": "wpr-261215-yrbf-w-07",
+      "page_id": "1470335844",
+      "classification": "control",
+      "source": "[[ul]]\n[[li]]\nA\n\nB\n[[/li]]\n[[/ul]]\n\nend",
+      "source_sha256": "5ef6f8e23b255989cd18c1d32bf11940bb69b28941cab68121f0ad56ecd09439",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>A\n<p>B<br /></p>\n</li>\n</ul>\n<br />\nend"
+    },
+    {
+      "id": "refcorr352-x19",
+      "slug": "wpr-261215-yrbf-x-19",
+      "page_id": "1470335919",
+      "classification": "control",
+      "source": "> intro\n> [[ul]]\n> [[li]]value[[/li]]\n> [[/ul]]",
+      "source_sha256": "29034a9cf7ee53e29cda0b106018c247560502c191fc739f3e086d3920fbd096",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>intro<br />\n<ul>\n<li>value</li>\n</ul>\n<br /></blockquote>"
+    },
+    {
+      "id": "refcorr352-z05",
+      "slug": "wpr-261215-yrbf-z-05",
+      "page_id": "1470335953",
+      "classification": "control",
+      "source": "before [[ul]][[li]]different[[/li]][[/ul]]\n\nnext",
+      "source_sha256": "30efe2ec50630a1a810b8b222efeefd89b90e7b3aaf5026eb9f8ff36dacb96eb",
+      "saved_source_matches": true,
+      "live_html": "<p>before</p>\n<ul>\n<li>different</li>\n</ul>\n<br />\nnext"
+    },
+    {
+      "id": "refcorr352-z06",
+      "slug": "wpr-261215-yrbf-z-06",
+      "page_id": "1470335954",
+      "classification": "control",
+      "source": "[[div]]\nbefore [[ul]][[li]]different[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "30d370de2b25e04579420fddbe0378a2a8ba9e076fc057ef88f3d931e74f8d8d",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p>before</p>\n<ul>\n<li>different</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr352-z17",
+      "slug": "wpr-261215-yrbf-z-17",
+      "page_id": "1470335966",
+      "classification": "control",
+      "source": "[[ol]]\n[[li]]hi[[/li]]\n[[/ol]]\n\n[[size 110%]]\n\ntext\n[[/size]]",
+      "source_sha256": "13f712f01ddc5981ab846975575f675909cbd8745be93241de2a5bf1ee879426",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>hi</li>\n</ol>\n<br />\n<span style=\"font-size:110%;\"><br />\n<br /></span>\n<p><span style=\"font-size:110%;\">text<br /></span></p>"
+    },
+    {
+      "id": "refcorr352-aa01",
+      "slug": "wpr-261215-yrbf-aa-01",
+      "page_id": "1470336034",
+      "classification": "control",
+      "source": "[[ul]]\n[[li]]\n[[collapsible show=\"S\" hide=\"H\"]]\n[[ol_]]\n[[li_]]bound-x[[/li_]]\n[[/ol_]]\n[[/collapsible]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "03d6d175a23299be30cf1ab1981a0e173d4851ab55ba706adae68b8e3074f65b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">S</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">H</a></div>\n<div class=\"collapsible-block-content\">\n<p>[[ol_]]<br />\n[[li_]]bound-x[[/li_]]<br />\n[[/ol_]]</p>\n</div>\n</div>\n</div>\n<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ab04",
+      "slug": "wpr-261215-yrbf-ab-04",
+      "page_id": "1470336117",
+      "classification": "control",
+      "source": "[[div class=\"case-ak-106\"]]\n* [[ol]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "09c5fe6077e96cc8f8c8c4b8935fe08103596ad43769a94da8cd12bcbfb4d030",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"case-ak-106\"></div>"
+    },
+    {
+      "id": "refcorr352-ab05",
+      "slug": "wpr-261215-yrbf-ab-05",
+      "page_id": "1470336118",
+      "classification": "control",
+      "source": "[[div class=\"case-ak-004\"]]\n* [[ul]]\n[[li]]x[[/li]]\n[[/ul]]\n[[/div]]",
+      "source_sha256": "2b49526833c3e04e8994bcb53cb52f9c6e76cb377caf616ffd7c96f3f906477b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"case-ak-004\">\n<ul>\n<li>x</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr352-ab08",
+      "slug": "wpr-261215-yrbf-ab-08",
+      "page_id": "1470336121",
+      "classification": "control",
+      "source": "[[div]][[ul]][[li]]a[[/li]][[/div]][[/ul]]\n\nNOTE_MARKER",
+      "source_sha256": "31ec4ba765d5b9abd43bfff17da3fdc9dfdeb067db6496df9b9e793f358f56a6",
+      "saved_source_matches": true,
+      "live_html": "<p>[[div]]</p>\n<ul>\n<li>a[[/div]]</li>\n</ul>\n<br />\nNOTE_MARKER"
+    },
+    {
+      "id": "refcorr352-ab09",
+      "slug": "wpr-261215-yrbf-ab-09",
+      "page_id": "1470336123",
+      "classification": "control",
+      "source": "lead[[ul]][[li]]a[[/li]][[/ul]]\n\nNOTE_MARKER",
+      "source_sha256": "07c38f0c50f5558b98908bfceaafec3fe405df0e1967c4dd2f3aeb6449e666e6",
+      "saved_source_matches": true,
+      "live_html": "<p>lead</p>\n<ul>\n<li>a</li>\n</ul>\n<br />\nNOTE_MARKER"
+    },
+    {
+      "id": "refcorr352-ab10",
+      "slug": "wpr-261215-yrbf-ab-10",
+      "page_id": "1470336125",
+      "classification": "control",
+      "source": "[[div class=\"case-inline-ul-prose-eof\"]]\nbefore [[ul]][[li]]a[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "40878800c83374865687305352918058e59e62a6a0d929cb16e37c5f3a22bdfa",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"case-inline-ul-prose-eof\">\n<p>before</p>\n<ul>\n<li>a</li>\n</ul>\n</div>"
+    },
+    {
+      "id": "refcorr352-ab11",
+      "slug": "wpr-261215-yrbf-ab-11",
+      "page_id": "1470336126",
+      "classification": "control",
+      "source": "[[div_ class=\"l352\"]]\n[[ul]][[li class=\"l352tag\"]]\n[[=]]\n||~ A ||\n|| Bj ||\n[[/=]]\n[[/li]][[/ul]]",
+      "source_sha256": "bbdadf42e82bc26b8eedf8fede433c8ced369ef1c9c017e68b34a9ab13a4ece2",
+      "saved_source_matches": true,
+      "live_html": "<p>[[div_ class=&quot;l352&quot;]]<br /></p>\n<ul>\n<li class=\"l352tag\">\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>A</th>\n</tr>\n<tr>\n<td>Bj</td>\n</tr>\n</table>\n</div>\n<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ac04",
+      "slug": "wpr-261215-yrbf-ac-04",
+      "page_id": "1470336143",
+      "classification": "control",
+      "source": "start\n[[ul]][[li]]\n[[=]]\n|| header ||\n|| data ||\n[[/=]]\n[[/li]][[/ul]]",
+      "source_sha256": "c638d5e0e4394ce58ceb734c35a61a4086562ff34332567765e469e611b49514",
+      "saved_source_matches": true,
+      "live_html": "<p>start<br /></p>\n<ul>\n<li>\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<td>header</td>\n</tr>\n<tr>\n<td>data</td>\n</tr>\n</table>\n</div>\n<br /></li>\n</ul>\n<br />"
+    },
+    {
+      "id": "refcorr352-ac12",
+      "slug": "wpr-261215-yrbf-ac-12",
+      "page_id": "1470336152",
+      "classification": "control",
+      "source": "[[ol]]\n[[li]]one[[/li]]\n[[/ul]]",
+      "source_sha256": "6066624b76b368a6fb8e37f4b9ee2c06125f24da14e4c59eeecbec43199b02bd",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>one</li>\n</ol>\n<br />"
+    },
+    {
+      "id": "refcorr352-ad16",
+      "slug": "wpr-261215-yrbf-ad-16",
+      "page_id": "1470336249",
+      "classification": "control",
+      "source": "[[ol]]\n[[li]]last[[/li]]\nlast tail\n[[/ol]]",
+      "source_sha256": "9605540c891bd063582805acceb671aa3df6fdea91e35b57083024a86fc3e53c",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>lastlast tail</li>\n</ol>\n<br />"
+    },
+    {
+      "id": "refcorr352-af03",
+      "slug": "wpr-261215-yrbf-af-03",
+      "page_id": "1470336351",
+      "classification": "control",
+      "source": "[[ul_]][[li]]lead\n\n|| c1 || check ||\n\ntail[[/li]][[/ul]]\n[[>]]\nafter\n[[/>]]",
+      "source_sha256": "9c6d85cd2e4dfab1ce90b1a247b8b6c588c23b4534d6bcf6b13bc993c70c9f90",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>lead\n<table class=\"wiki-content-table\">\n<tr>\n<td>c1</td>\n<td>check</td>\n</tr>\n</table>\n<p>tail</p>\n</li>\n</ul>\n<div style=\"text-align: right;\">\n<p>after</p>\n</div>"
+    },
+    {
+      "id": "refcorr352-af12",
+      "slug": "wpr-261215-yrbf-af-12",
+      "page_id": "1470336368",
+      "classification": "control",
+      "source": "[[note]]\n[[ul_]]\n[[li_]]\n[[note]]word[[/note]]\n[[/li]]\n[[/ul]]\n[[/note]]",
+      "source_sha256": "fa98e7550fb9b495a2ee93d6c4b3abbeeb39a1d7db6cb4d4b1b92314407cae9b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li style=\"list-style: none\">[[li_]]<br />\n[[note]]word</li>\n</ul>\n</div>\n<br />\n[[/li]][[/note]]"
+    }
+  ]
+}

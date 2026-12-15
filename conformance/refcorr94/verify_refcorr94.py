@@ -107,22 +107,9 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    # REFCORR96 addendum: Rokurolize/ftml#2568 proves on standalone single-case
-    # saved live pages (ftml-anchor-exact-20261207-104204-plain-one-close-start-79866b71)
-    # that unclosed inner `[[a...]]` openers stay literal rather than splitting
-    # into sibling <a> elements (REFCORR94's batch capture was cross-contaminated).
-    # Keep expected.json, captures.json, and after-render.jsonl untouched as
-    # historical snapshot-117 provenance.
-    SUPERSEDED_REFCORR96 = {
-        'i2458-anchor-one-close': '<p><a href="/A">x[[a href=&quot;/B&quot;]]y</a></p>',
-        'i2458-anchor-space-one-close': '<p><a href="/A">x [[a href=&quot;/B&quot;]]y</a></p>',
-        # REFCORR336 addendum: standalone live page (refcorr336-05) proves 3-deep
-        # mid-line matched nested [[a]] splits into sibling <a> elements; REFCORR94's
-        # batch capture was cross-contaminated because the two preceding unclosed
-        # i2458 cases on the same batch page consumed this case's extra [[/a]] closers.
-        'i2458-anchor-three-deep-midline': '<p>x <a href="/1">a</a> <a href="/2">b</a> <a href="/3">c</a> d e</p>',
-    }
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != SUPERSEDED_REFCORR96.get(cid, want)]
+    pins = json.loads((ROOT / "conformance/superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in pins["refcorr94"].items()}
+    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != overrides.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -138,7 +125,7 @@ def main():
             capture_fail.append(cid + ':source-sha')
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
-        if cid not in SUPERSEDED_REFCORR96 and norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
+        if cid not in overrides and norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
     tmp, base = baseline_tree()
@@ -148,7 +135,7 @@ def main():
         tmp.cleanup()
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
-    correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR96 and baseline.get(cid) == got.get(cid)]
+    correction_fail = [cid for cid in corrections if cid not in overrides and baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
     # User-avatar parity addendum: harness/ozone-stubs.php fixed double-escaped
     # &amp;amp;size=small&amp;amp;timestamp=0 -> &amp;size=small&amp;timestamp=0;
@@ -156,7 +143,7 @@ def main():
     def _reconcile_avatar(s):
         return s.replace('&amp;amp;size=small&amp;amp;timestamp=0', '&amp;size=small&amp;timestamp=0')
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != _reconcile_avatar(want)]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED_REFCORR96.get(cid, want)]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != overrides.get(cid, want)]
 
     chain_fail = []
     for snap, (rel, want_sha) in RESTORE_MAP.items():

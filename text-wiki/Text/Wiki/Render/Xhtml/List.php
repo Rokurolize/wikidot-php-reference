@@ -128,7 +128,10 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
         case 'explicit_list_end':
             $listTag = (isset($options['list_type']) && $options['list_type'] === 'ol') ? 'ol' : 'ul';
             $trail = isset($options['trail']) ? $options['trail'] : '';
-            return '</' . $listTag . '>' . $trail;
+            // Like a native list, a real closing tag ends the last item.
+            // A synthetic list boundary can continue an item across it.
+            $itemEnd = !empty($options['close_item']) ? "</li>\n" : '';
+            return $itemEnd . '</' . $listTag . '>' . $trail;
 
         case 'explicit_item_start':
             $attrs = isset($options['attrs']) && is_array($options['attrs']) ? $options['attrs'] : array();

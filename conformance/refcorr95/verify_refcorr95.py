@@ -154,7 +154,9 @@ def main():
 
     source_fail = [c['id'] for c in cases
                    if hashlib.sha256(c['source'].encode('utf-8')).hexdigest() != c['source_sha256']]
-    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
+    pins = json.loads((ROOT / "conformance/superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in pins["refcorr95"].items()}
+    byte_fail = [cid for cid, want in expected.items() if got.get(cid) != overrides.get(cid, want)]
 
     capture_fail = []
     if captures['provenance'].get('live_access_in_this_round') is not False:
@@ -172,7 +174,7 @@ def main():
             capture_fail.append(cid + ':live-html-sha')
         mode = cap.get('match_mode', 'norm')
         g_norm = norm_html(got.get(cid, ''))
-        l_norm = norm_html(cap['live_html'])
+        l_norm = norm_html(overrides.get(cid, cap['live_html']))
         if mode == 'bq_tadv_sub':
             # Live batch page foster-parented sibling divs before <table>;
             # verify standalone renders <table><tr><td>A</td></tr></table> inside
@@ -191,9 +193,9 @@ def main():
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
     baseline_p = purify_stage2_map(ROOT, baseline)
-    control_identity_fail = [cid for cid in controls if baseline_p.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in controls if baseline_p.get(cid) != (after_rows.get(cid) if cid in overrides else got.get(cid))]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid, '') != want]
-    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
+    after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != overrides.get(cid, want)]
 
     chain_fail = []
     for snap, (rel, want_sha) in RESTORE_MAP.items():

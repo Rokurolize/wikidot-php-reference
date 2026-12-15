@@ -42,9 +42,14 @@ EXPECTED = {
 
 
 def main() -> int:
+    pins = json.loads((ROOT / "conformance/superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in pins["refcorr108"].items()}
+    saved = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))["cases"]
+    cases = {**CASES, **{cid: saved[cid]["source"] for cid in overrides}}
+    expected = {**EXPECTED, **overrides}
     payload = "".join(
         json.dumps({"id": cid, "source": src}, ensure_ascii=False) + "\n"
-        for cid, src in CASES.items()
+        for cid, src in cases.items()
     )
     proc = subprocess.run(
         ["php", str(ROOT / "harness" / "batch.php"), "render"],
@@ -62,7 +67,7 @@ def main() -> int:
             actual[row["id"]] = row.get("output", "").strip()
 
     failures = []
-    for cid, exp in EXPECTED.items():
+    for cid, exp in expected.items():
         got = actual.get(cid)
         if got != exp:
             failures.append(f"{cid}: output mismatch\n  expected: {exp!r}\n  actual:   {got!r}")
@@ -72,7 +77,7 @@ def main() -> int:
             print("FAIL:", msg, file=sys.stderr)
         return 1
 
-    print(f"PASS: REFCORR108 ak-098 verified {len(EXPECTED)}/{len(EXPECTED)} cases (2 ak-098 + 4 controls).")
+    print(f"PASS: REFCORR108 verified {len(expected)}/{len(expected)} cases including isolated list boundaries.")
     return 0
 
 
