@@ -217,6 +217,26 @@ class TestLiveSandboxHarness(unittest.TestCase):
             with self.assertRaises(lsh.LiveAccessDisabledError):
                 client.read_saved_page("case-01")
 
+    def test_capture_case_records_saved_source_on_mismatch(self) -> None:
+        acct = lsh.SandboxAccount(label="A", username="u", password="p")
+        client = lsh.SandboxAMCClient(acct)
+        client._logged_in = True
+        document = (
+            b'WIKIREQUEST.info.pageId = 789;\n<div id="page-content">\n<p>x</p>\n</div>\n'
+            b'<div class="page-info-break"></div> <div class="page-options-container">'
+        )
+        with (
+            mock.patch.object(client, "save_page"),
+            mock.patch.object(client.opener, "open", return_value=io.BytesIO(document)),
+            mock.patch.object(client, "amc_post", return_value={
+                "status": "ok", "body": '<div class="page-source">\n\tx\n</div>',
+            }),
+            mock.patch.dict(os.environ, {"OFFLINE_LOCK": "0", "WIKIDOT_LIVE_DISABLED": "0"}),
+        ):
+            rec = client.capture_case({"id": "ws", "source": "x\n"}, "case-ws")
+        self.assertFalse(rec["saved_source_matches"])
+        self.assertEqual(rec["saved_source"], "x")
+
     def test_normalize_harness_noise(self) -> None:
         live = (
             '<a id="footnoteref-721728-1" onclick="scroll(\'footnote-721728-1\')">1</a>'
