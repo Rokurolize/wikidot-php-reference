@@ -45,6 +45,9 @@ class Text_Wiki_Render_Xhtml_Span extends Text_Wiki_Render {
      */
 
     function token($options) {
+        if (isset($options['ws_pair'])) {
+            return $options['ws_pair'] === 'start' ? '<span>' : '</span>';
+        }
         if ($options['type'] == 'start') {
             $argstr = Text_Wiki_Internal_WikidotAttrNormalizer::renderAttrs($options['args']);
             return '<span' . $argstr . '>';

@@ -79,5 +79,24 @@
       "superseded_by": "REFCORR256",
       "reason": "Synthetic unverified control ctrl-i295-valid-table-cell-scored-ul_ superseded by live-verified REFCORR256 (#695, w113-f111-06, w113-rc256-09): separate-line cell prose before scored [[ul_]] joins with no <br /> on live Wikidot."
     }
+  },
+  "refcorr84": {
+    "variation-rawpair-unattributed-div": {
+      "expected_html": "<div>\n<p></p>\n</div>",
+      "superseded_by": "REFCORR351",
+      "reason": "Saved pages i01 and i02 retain the paragraph inside a bare div when two empty Raw elements surround horizontal whitespace."
+    },
+    "variation-span-inner-emptyraw": {
+      "expected_html": "<p>x<span> </span></p>",
+      "superseded_by": "REFCORR351",
+      "reason": "Saved page k01 retains the outer span and one space after x when it contains two space-separated empty Raw elements."
+    }
+  },
+  "refcorr341": {
+    "refcorr341-08": {
+      "expected_html": "<div>\n<p></p>\n</div>",
+      "superseded_by": "REFCORR351",
+      "reason": "Saved pages i01 and i02 retain the paragraph inside a bare div when two empty Raw elements surround horizontal whitespace."
+    }
   }
 }

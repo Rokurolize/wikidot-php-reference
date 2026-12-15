@@ -131,7 +131,8 @@ def main():
     #    space claim — the saved live capture has no space before <script>
     got_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(ROOT, 'render-raw', cases).items()}
     mechanism_fail = []
-    if '<span style="white-space: pre-wrap;">&gt;</span>@<br />\n</p>' not in got_stage1.get('w9-88-raw-basic', ''):
+    # REFCORR351 keeps the following empty Raw element through Stage 1.
+    if '<span style="white-space: pre-wrap;">&gt;</span>@<br />\n<span style="white-space: pre-wrap;"></span></p>' not in got_stage1.get('w9-88-raw-basic', ''):
         mechanism_fail.append('w9-88-raw-basic:missing-trailing-br')
     if not got_stage1.get('w9-68-tabview-p08-view-class', '').startswith(' class=&quot;x&quot; class=&quot;x&quot;<script'):
         mechanism_fail.append('w9-68-tabview-p08-view-class:unexpected-space-before-script')

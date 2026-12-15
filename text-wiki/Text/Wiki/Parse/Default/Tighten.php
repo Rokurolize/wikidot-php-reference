@@ -208,18 +208,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // edge-trim segment pass below only inspects leading/trailing runs,
         // which a doubled interior space does not affect.
 
-        // Record paragraphs holding >= 2 space-separated standalone empty
-        // inline elements before edge-space trimming strips the separating
-        // space (REFCORR341): on live, Stage 2 libtidy prunes both empty
-        // inline elements while keeping the enclosing <div><p></p></div>.
-        $spacedEmptyInlineParagraphs = $hasInvisibleContainerCandidate
-            ? $this->findSpacedEmptyInlineParagraphs($source)
-            : array();
-
-        // L1e B3: the regex trims above require the space immediately
-        // beside the edge token, so a direct-invisible placeholder (an
-        // empty Span/Size atom) between the edge and the space blocks the
-        // trim. Run the segment pass for that intervening-invisible case.
+        // REFCORR351: trim through zero-output placeholders only. Even
+        // an empty inline element can protect a space until Tidy drops it.
         $source = $this->trimEdgeSpacesThroughInvisible($source, $trimAfter, $trimBefore);
 
         // REFCORR84: propagation of invisible-only content is a final
@@ -233,7 +223,7 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
         // paragraphs generally: a standalone empty paragraph and one inside
         // an attributed div are established neighboring behavior.
         if ($hasInvisibleContainerCandidate) {
-            $source = $this->suppressInvisibleOnlyContainers($source, $spacedEmptyInlineParagraphs);
+            $source = $this->suppressInvisibleOnlyContainers($source);
         }
 
         $this->wiki->source = $source;
@@ -409,92 +399,14 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
     }
 
     /**
-     * Find Paragraph start token ids whose pre-trim body contains >= 2
-     * standalone empty inline elements separated by horizontal whitespace
-     * (rule-agnostic across Span/Size/Anchor, REFCORR341).
-     *
-     * On live Wikidot, Stage 2 libtidy prunes two space-separated empty inline
-     * elements (including empty angle-Raw `@<>@` and whitespace-only wrappers
-     * `ws_pair` paired with another empty inline element) while preserving the
-     * enclosing <div><p></p></div>, whereas a single empty element, adjacent
-     * empty elements without separating space, a single whitespace-only wrapper
-     * (`ws_pair`), or non-element Raw pairs (`@@@@ @@@@`) are pruned with their
-     * attributeless div.
-     */
-    protected function findSpacedEmptyInlineParagraphs($source) {
-        $preserved = array();
-        if (strpos($source, ' ') === false || strpos($source, $this->wiki->delim) === false) {
-            return $preserved;
-        }
-        $segments = Text_Wiki_Internal_TokenStream::splitSegments($source, $this->wiki->delim);
-        $count = count($segments);
-        for ($i = 0; $i < $count; $i++) {
-            $tok = $this->residualToken($segments, $i);
-            if ($tok === null || $tok[0] !== 'Paragraph'
-                || !isset($tok[1]['type']) || $tok[1]['type'] !== 'start') {
-                continue;
-            }
-            $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
-            if ($pairEnd === null) {
-                continue;
-            }
-            $seenFirst = false;
-            $sawSpaceAfterFirst = false;
-            $matched = false;
-            for ($j = $i + 1; $j < $pairEnd; $j++) {
-                $inner = $this->residualToken($segments, $j);
-                if ($inner !== null && Text_Wiki_Internal_TokenTraits::isStandaloneEmptyInlineElement($inner)) {
-                    if ($seenFirst && $sawSpaceAfterFirst) {
-                        $matched = true;
-                        break;
-                    }
-                    $seenFirst = true;
-                } elseif ($seenFirst && isset($segments[$j]['text'])
-                    && strpos($segments[$j]['text'], ' ') !== false) {
-                    $sawSpaceAfterFirst = true;
-                }
-            }
-            if ($matched && isset($segments[$i]['token'])) {
-                $preserved[(int)$segments[$i]['token']] = true;
-            }
-            $i = $pairEnd;
-        }
-        return $preserved;
-    }
-
-    /**
-     * Collect preserved Paragraph start ids inside a residual range.
-     */
-    protected function preservedParagraphStartsInRange($segments, $startIndex, $endIndex, array $spacedEmptyInlineParagraphs) {
-        if (empty($spacedEmptyInlineParagraphs)) {
-            return array();
-        }
-        $preserved = array();
-        for ($i = $startIndex; $i <= $endIndex; $i++) {
-            if (isset($segments[$i]['token'])) {
-                $tid = (int)$segments[$i]['token'];
-                if (isset($spacedEmptyInlineParagraphs[$tid])) {
-                    $preserved[] = $tid;
-                }
-            }
-        }
-        return $preserved;
-    }
-
-    /**
      * Suppress empty attributeless div/span containers after all rules have
      * composed. Div pairs are marked with the established vanished flag so
      * their block-boundary token ownership remains visible in the token
      * stream; their now-invisible interior placeholders are removed only
-     * after paragraph formation is complete. Attributeless span pairs are
-     * removed outright because the Span rule's own empty form is likewise a
-     * zero-output atom and no renderer flag exists for a vanished pair.
-     * REFCORR341 exception: a Div whose invisible interior holds a
-     * Paragraph wrapping both a Size empty atom and a Span empty atom is
-     * not vanished; that paragraph is shielded through Stage 2 instead
-     * (see preservedParagraphStartsInRange()).
+     * after paragraph formation is complete. Remove an attributeless span
+     * here only when its body has no Stage 1 element or visible text.
      */
-    protected function suppressInvisibleOnlyContainers($source, array $spacedEmptyInlineParagraphs = array()) {
+    protected function suppressInvisibleOnlyContainers($source) {
         // Literal-U+FFFD recovery owns placeholder adjacency and can leak token
         // indexes. Do not delete or reframe placeholders in that recovery
         // surface; the same conservative boundary already keeps empty-Raw
@@ -547,31 +459,14 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                     $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);
                     if ($pairEnd !== null
                         && $this->isInvisibleResidualRange($segments, $i + 1, $pairEnd - 1)) {
-                        $preservedParagraphs = $this->preservedParagraphStartsInRange(
-                            $segments, $i + 1, $pairEnd - 1, $spacedEmptyInlineParagraphs);
-                        if (!empty($preservedParagraphs)) {
-                            // REFCORR341: do not vanish this Div. Its
-                            // paragraph shell survives live tidy, so shield
-                            // that paragraph through Stage 2 with the
-                            // existing empty-paragraph sentinel instead of
-                            // removing the interior placeholders.
-                            if (!isset($this->wiki->vars['preserveEmptyRawPairParagraphs'])
-                                || !is_array($this->wiki->vars['preserveEmptyRawPairParagraphs'])) {
-                                $this->wiki->vars['preserveEmptyRawPairParagraphs'] = array();
-                            }
-                            foreach ($preservedParagraphs as $paraTid) {
-                                $this->wiki->vars['preserveEmptyRawPairParagraphs'][$paraTid] = true;
-                            }
-                        } else {
-                            $startTid = $segments[$i]['token'];
-                            $endTid = $segments[$pairEnd]['token'];
-                            $vanish[$startTid] = true;
-                            $vanish[$endTid] = true;
-                            for ($j = $i + 1; $j < $pairEnd; $j++) {
-                                $remove[$j] = true;
-                            }
-                            $found = true;
+                        $startTid = $segments[$i]['token'];
+                        $endTid = $segments[$pairEnd]['token'];
+                        $vanish[$startTid] = true;
+                        $vanish[$endTid] = true;
+                        for ($j = $i + 1; $j < $pairEnd; $j++) {
+                            $remove[$j] = true;
                         }
+                        $found = true;
                     }
                 } elseif ($tok[0] === 'Span' && Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok)) {
                     $pairEnd = $this->residualPairEnd($segments, $i, $count - 1);

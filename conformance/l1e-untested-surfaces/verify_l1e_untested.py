@@ -108,16 +108,17 @@ B_CASES = [
      '<span style="text-decoration: line-through;"><sup><sub>'
      '<span style="color: red"><span><span style="font-size:120%;">x</span>'
      '</span></span></sub></sup></span></span></em></strong></p>\n\n'),
+    # REFCORR351 keeps authored empty wrappers until Tidy sees their whitespace.
     ("heading-ws-atom", "+ [[span]] [[/span]]\n\nbody",
-     '\n<h1 id="toc0"></h1>\n<p>body</p>\n\n'),
+     '\n<h1 id="toc0"><span><span> </span></span></h1>\n<p>body</p>\n\n'),
     ("heading-empty-atom", "+ [[span]][[/span]]\n\nbody",
-     '\n<h1 id="toc0"></h1>\n<p>body</p>\n\n'),
+     '\n<h1 id="toc0"><span><span></span></span></h1>\n<p>body</p>\n\n'),
     ("div-ws-atom-edge", "[[div]]\n[[span]] [[/span]]x\n[[/div]]tail",
-     '<div><p>x</p>\n\n</div>\ntail'),
+     '<div><p><span> </span>x</p>\n\n</div>\ntail'),
     ("div-visible-atom-edge", "[[div]]\n[[span]]y [[/span]]x\n[[/div]]tail",
      '<div><p><span>y</span> x</p>\n\n</div>\ntail'),
     ("div-ws-atom-trail-edge", "[[div]]\nx [[span]] [[/span]]\n[[/div]]tail",
-     '<div><p>x</p>\n\n</div>\ntail'),
+     '<div><p>x <span> </span></p>\n\n</div>\ntail'),
 ]
 _, bout = batch("render-raw", [(n, s) for n, s, _ in B_CASES])
 for name, _src, exact in B_CASES:
@@ -126,12 +127,19 @@ for name, _src, exact in B_CASES:
 # --- C. Finals for B2/B3 are the pre-fix tidy finals --------------------
 _, cout = batch("render", [
     ("heading-ws-atom", "+ [[span]] [[/span]]\n\nbody"),
+    ("heading-empty-atom", "+ [[span]][[/span]]\n\nbody"),
+    ("div-ws-atom-trail-edge", "[[div]]\nx [[span]] [[/span]]\n[[/div]]tail"),
     ("div-ws-atom-edge", "[[div]]\n[[span]] [[/span]]x\n[[/div]]tail"),
 ])
 check("C:heading-final", cout.get("heading-ws-atom") == '<h1 id="toc0"></h1>\n<p>body</p>',
       f"got {cout.get('heading-ws-atom')!r}")
 check("C:div-final", cout.get("div-ws-atom-edge") == "<div>\n<p>x</p>\n</div>\ntail",
       f"got {cout.get('div-ws-atom-edge')!r}")
+
+check("C:heading-empty-final", cout.get("heading-empty-atom") == '<h1 id="toc0"></h1>\n<p>body</p>',
+      f"got {cout.get('heading-empty-atom')!r}")
+check("C:div-trail-final", cout.get("div-ws-atom-trail-edge") == "<div>\n<p>x</p>\n</div>\ntail",
+      f"got {cout.get('div-ws-atom-trail-edge')!r}")
 
 # --- D. Multi-call state restart (footnote / TOC / equation) ------------
 FN = "[[footnote]]n1[[/footnote]] [[footnote]]n2[[/footnote]]"

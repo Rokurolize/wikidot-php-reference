@@ -104,19 +104,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             $attr,
             array('keep_empty_data' => true)
         );
-        // REFCORR30: an attributed horizontal-whitespace-only body is an
-        // invisible atom on live, not a served empty element and not deleted
-        // text. Keeping one token preserves the line position for
-        // Newline/Paragraph while the renderer emits nothing. This is the
-        // Span sibling of REFCORR29's whitespace-only Size atom. A truly
-        // empty attributed span remains visible (test/span/empty-id-preserved),
-        // while an unattributed one is still elided.
-        // REFCORR94 (#2457): retain hoisted horizontal whitespace outside the
-        // empty atom so inline `a[[span ...]]   [[/span]]b` preserves a
-        // separating space (`a b`) while Tighten still trims standalone edges.
-        // REFCORR221 (#539): Stage 2 Tidy preserves empty <span> elements that
-        // carry an `id` attribute (`<span id="u-..."></span>`), so do not elide
-        // horizontal-whitespace-only spans with `id` into an emptyAtom.
+        // REFCORR351: keep both boundaries of an empty or whitespace-only
+        // span until Tidy processes adjacent text. An id can survive even
+        // on an empty span, so retain its full attributes (REFCORR221).
         if (preg_match('/\A[ \t]+\z/', $matches[2]) === 1 && !empty($args) && !isset($args['id'])) {
             return $this->emitEmptyAtom($leadSpace);
         }

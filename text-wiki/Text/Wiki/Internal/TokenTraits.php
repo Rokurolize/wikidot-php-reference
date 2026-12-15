@@ -251,7 +251,9 @@ class Text_Wiki_Internal_TokenTraits
         if (!is_array($tok) || !isset($tok[0])) {
             return false;
         }
-        if (self::isTriviaToken($tok)) {
+        // REFCORR351: empty Raw and paired Span/Size emit real elements.
+        // Only synthetic framing atoms (e.g. Divalign) remain transparent.
+        if (self::isCommentToken($tok)) {
             return true;
         }
         $opts = self::tokenOpts($tok);
@@ -259,36 +261,13 @@ class Text_Wiki_Internal_TokenTraits
             return true;
         }
         if (($tok[0] === 'Span' || $tok[0] === 'Size')
-            && isset($opts['type']) && $opts['type'] === 'empty') {
+            && isset($opts['type']) && $opts['type'] === 'empty' && !isset($opts['ws_pair'])) {
             return true;
         }
         if ($tok[0] === 'Paragraph' && !empty($opts['divalign_shell'])) {
             return true;
         }
         return false;
-    }
-
-    /**
-     * Whether a token represents a standalone empty inline HTML element
-     * (e.g. `[[span]][[/span]]`, `[[size 120%]][[/size]]`, `@<>@`, or the
-     * closing half of a whitespace-only wrapper pair `ws_pair` so one
-     * `[[span]] [[/span]]` counts once rather than twice).
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isStandaloneEmptyInlineElement($tok)
-    {
-        if (!is_array($tok) || !isset($tok[0])) {
-            return false;
-        }
-        $opts = self::tokenOpts($tok);
-        if (($tok[0] === 'Span' || $tok[0] === 'Size' || $tok[0] === 'Anchor')
-            && isset($opts['type']) && $opts['type'] === 'empty') {
-            return !isset($opts['ws_pair']) || $opts['ws_pair'] !== 'start';
-        }
-        return $tok[0] === 'Raw' && !empty($opts['angle'])
-            && isset($opts['text']) && $opts['text'] === '';
     }
 
     /**
