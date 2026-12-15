@@ -603,6 +603,9 @@ def extract_viewsource_text(amc_body: str) -> str:
     raw = match.group(1)
     # ViewSourceModule encodes newlines as <br /> + literal newline and spaces as &nbsp;
     raw = re.sub(r"<br\s*/?>\r?\n?", "\n", raw)
+    # ViewSource turns include targets and page links into clickable
+    # anchors. Remove only its markup, before decoding authored entities.
+    raw = re.sub(r'<a\b[^>]*>(.*?)</a>', r'\1', raw, flags=re.DOTALL)
     raw = raw.replace("&nbsp;", " ")
     text = html_lib.unescape(raw)
     # ViewSourceModule indents its first line with a single template tab.
