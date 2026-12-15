@@ -135,7 +135,10 @@ def main() -> int:
             got[row['id']] = row.get('output', '').rstrip('\n')
 
     failures = []
+    pins = json.loads((ROOT / "conformance/superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in pins["refcorr102"].items()}
     for cid, _, want in CASES:
+        want = overrides.get(cid, want)
         actual = got.get(cid)
         if actual != want:
             failures.append((cid, want, actual))

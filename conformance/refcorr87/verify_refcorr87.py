@@ -2,14 +2,16 @@
 """Verify REFCORR87 live-audit pins (#2162, #2184, #2190, #2195)."""
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
+
+PREDECESSOR = "4746323f9d1a9d053eaae7f71b18ea845254d8d6"
 
 RESTORE_MAP = {
     'Mathinline.parse.php.before-refcorr87': (
@@ -55,16 +57,6 @@ def run_batch(root, mode, cases):
             row = json.loads(line)
             out[row['id']] = row.get('output', '')
     return out
-
-
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr87-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
-    return tmp, base
 
 
 def main():
@@ -135,11 +127,10 @@ def main():
         if got.get(cid) != SUPERSEDED.get(cid, cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-    finally:
-        tmp.cleanup()
+    baseline_raw = replay_predecessor(
+        HERE, PREDECESSOR, {name: target for name, (target, _) in RESTORE_MAP.items()},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
@@ -169,15 +160,15 @@ def main():
                 if isinstance(v, list) and v[0] == 'Image']
     if not img_toks or img_toks[0].get('attr', {}).get('link') != ' x':
         mechanism_fail.append(f'2190-image-token={img_toks}')
-    # Explicit no-li two-run has no Paragraph tokens
-    noli2_para = [v for v in json.loads(tokens['2184-ul-noli-two-runs']).values()
+    # REFCORR352 z13/z14. Each terminated run allocates a pair, including
+    # the run starting at the opener. Tidy removes the outer paragraph.
+    noli2_para = [v[1].get('type') for v in json.loads(tokens['2184-ul-noli-two-runs']).values()
                   if isinstance(v, list) and v[0] == 'Paragraph']
-    if noli2_para:
-        mechanism_fail.append(f'2184-two-run-wrapped={noli2_para}')
-    # Explicit no-li three-run wraps only interior t2 in one Paragraph pair
+    if noli2_para != ['start', 'end']:
+        mechanism_fail.append(f'2184-two-run-para={noli2_para}')
     noli3_para = [v[1].get('type') for v in json.loads(tokens['2184-ul-noli-three-runs']).values()
                   if isinstance(v, list) and v[0] == 'Paragraph']
-    if noli3_para != ['start', 'end']:
+    if noli3_para != ['start', 'end'] * 2:
         mechanism_fail.append(f'2184-three-run-para={noli3_para}')
 
     chain_fail = []

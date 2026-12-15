@@ -1082,6 +1082,12 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return $start . $trimmedRun . $end . "\n\n";
     }
 
+    private function isExplicitListToken($key) {
+        $tok = $this->wiki->tokens[$key] ?? null;
+        return $tok !== null && $tok[0] === 'List'
+            && str_starts_with(Text_Wiki_Internal_TokenTraits::tokenType($tok), 'explicit_');
+    }
+
     function process($matches) {
         $run = $matches[0];
         $delim = $this->wiki->delim;
@@ -1104,6 +1110,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $blockLeadSkipMap = $this->blockLeadSkipMap;
         $hasDiv = false;
         $hasExplicitListStart = false;
+        $hasInlineList = false;
         $hasBlockquoteStart = false;
         $hasSkippedBlock = false;
         $hasAnchor = false;
@@ -1139,6 +1146,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     $hasBlockquoteStart = true;
                 }
             } elseif ($ruleLower === 'list') {
+                if (!empty($tok[1]['inline_paragraph'])) {
+                    $hasInlineList = true;
+                }
                 if ($type === 'explicit_none_item_end'
                     && !$this->runHasTrailingTextAfterListEnd($segments)) {
                     return $run;
@@ -1216,13 +1226,23 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             && $this->runHasExplicitQuoteListLeadSegments($segments)) {
             return $run;
         }
-        if ($hasSkippedBlock && $this->runIsBlockLeadSegments($segments)) {
+        // REFCORR352. Explicit list delimiters in prose do not establish
+        // a block lead. Keep nested native lists, definitions and quotations
+        // visible to both lead tests. The paragraph itself still wraps the
+        // original token stream, even when Tidy will discard its shell.
+        $blockSegments = $segments;
+        if ($hasInlineList) {
+            $blockSegments = array_filter($segments, function ($seg) {
+                return !isset($seg['token']) || !$this->isExplicitListToken($seg['token']);
+            });
+        }
+        if ($hasSkippedBlock && $this->runIsBlockLeadSegments($blockSegments)) {
             return $run;
         }
         if ($hasAnchor && $this->runHasDirectNamedAnchorContainerLeadSegments($segments)) {
             return $run;
         }
-        if ($hasSkippedBlock && $this->runIsEmptyLeadBlockLeadSegments($segments)) {
+        if ($hasSkippedBlock && $this->runIsEmptyLeadBlockLeadSegments($blockSegments)) {
             return $run;
         }
         if ($hasHoriz && $this->runHasTextBreakHorizLeadSegments($segments)) {
@@ -1360,6 +1380,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         // it will not be marked as a paragraph)
         $token_type = strtolower($this->wiki->tokens[$key][0]);
         
+        if ($hasInlineList && $this->isExplicitListToken($key)) {
+            return $this->wrapParagraphRun($trimmedRun);
+        }
         if (isset($this->skipMap[$token_type])) {
             if ($token_type === 'divalign') {
                 if ($trimmedRun === $delim . $key . $delim) {
