@@ -315,7 +315,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
 
         // add each term and narrative
         foreach ($list as $val) {
-            $term = trim($val[1]);
+            $term = trim($val[1] ?? '');
             $return .= $this->wiki->addToken($this->rule, array('type' => 'term_start')) .
                 $term .
                 $this->wiki->addToken($this->rule, array('type' => 'term_end'));
