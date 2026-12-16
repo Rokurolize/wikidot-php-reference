@@ -133,16 +133,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
         // paragraph. The pair is now claimed with a 'vanished' flag
         // and the renderer suppresses the tags instead. Record:
         // conformance-refphp/contain/CORRECTION-CSTAGE2-2.md.
-        // REFCORR121: an attributeless div is suppressed on live
-        // only when its body renders nothing. A paragraph run of >= 2 lines
-        // that each hold an empty cross-line raw (sentinel byte) keeps the
-        // wrapper: live renders <div><p><br /></p></div> (bank
-        // gem-m4-live-results::2406_div_two_ml_raw; ftml 1.42.1 agrees).
-        $blankAfterSentinel = ($args === array()
-            && trim(str_replace("\xFE\xFE", ' ', $content)) === '');
-        $hasAdjacentRawLines = $blankAfterSentinel
-            && preg_match('/\xFE\xFE[ \t\r\xFE]*\n[ \t\r\xFE]*\xFE\xFE/', $content) === 1;
-        $vanished = ($blankAfterSentinel && !$hasAdjacentRawLines)
+        // REFCORR354: a cross-line raw is an ordinary placeholder.
+        // Paragraph and Tidy handle its line spacing like any other raw.
+        $vanished = ($args === array() && trim($content) === '')
             || $nestedEmptyOuterEndId !== null;
 
         $startOpts = array('args' => $args, 'type' => ($vanished && $score !== '') ? 'start_vanished' : 'start');

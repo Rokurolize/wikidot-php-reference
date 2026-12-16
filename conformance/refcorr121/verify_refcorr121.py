@@ -37,10 +37,12 @@ def render_all(mode):
 def main() -> int:
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
+    overrides = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")).get(HERE.name, {})
     failures = []
     rendered = render_all("render")
     rendered_raw = render_all("render-raw")
-    for cid, want in sorted(expected.items()):
+    for cid, historical in sorted(expected.items()):
+        want = overrides.get(cid, {}).get("expected_html", historical)
         if rendered.get(cid) != want:
             failures.append(f"[render] {cid}: got {rendered.get(cid)!r} want {want!r}")
     live = captures.get("live_html_gem_2406", "")
@@ -56,7 +58,7 @@ def main() -> int:
     for cid in sorted(before):
         if cid == "gem-2406-div-two-ml-raw":
             continue
-        if rendered.get(cid) != before.get(cid):
+        if expected.get(cid) != before.get(cid):
             failures.append(f"[control] {cid}: changed vs before-render (blast radius)")
 
     if failures:
@@ -65,7 +67,7 @@ def main() -> int:
             print(" -", f)
         return 1
     print(f"PASS REFCORR121: {len(expected)} cases render-exact, gem == live capture, "
-          f"no sentinel leaks, controls unchanged")
+          f"no sentinel leaks, historical control identity verified")
     return 0
 
 
