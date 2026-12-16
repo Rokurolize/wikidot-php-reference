@@ -282,7 +282,12 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             }
                             $segLead = '';
                             $segTrail = '';
-                            $segDeferClose = false;
+                            // REFCORR368: keep the scored outer close after the
+                            // unscored child's tail. Its placeholder separates
+                            // two line feeds without claiming either one before
+                            // Div and List. Tidy closes the outer link at the
+                            // nested opener.
+                            $segDeferClose = $scored && $idx === 0 && empty($segScoredFlags[$splitCount]);
                             if (!$scored && $idx === 0) {
                                 $delimQSeg3 = preg_quote($this->wiki->delim, '/');
                                 $endsBqStartTok = (preg_match('/' . $delimQSeg3 . '(\d+)' . $delimQSeg3 . '\n*\z/', $segBody, $bqsm) === 1
@@ -311,7 +316,10 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                 }
                             }
                             if ($segDeferClose) {
-                                // Keep $segBody intact and defer $eTok until after $emitConsumed.
+                                if ($scored && trim($segBody, " \t") === '') {
+                                    $segBody = '';
+                                }
+                                // Emit the close after $emitConsumed below.
                             } elseif ($idx < $splitCount && preg_match('/[ \t]+$/', $segBody, $tm)) {
                                 $segTrail = $tm[0];
                                 $segBody = substr($segBody, 0, -strlen($segTrail));
@@ -361,7 +369,10 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             $lastSegStartTok = $sTok;
                             $lastSegEndTok = $eTok;
                             if ($segScored) {
-                                $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                                // Only an immediate close marks a scored paragraph boundary.
+                                if (!$segDeferClose) {
+                                    $this->wiki->vars['scored_anchors'][$eTok] = $sTok;
+                                }
                                 if ($segBqWrap) {
                                     $this->wiki->vars['scored_anchors'][$sTok] = $sTok;
                                 }
@@ -378,15 +389,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             // REFCORR228 (#572): when a scored [[a_]] wraps a + heading followed
                             // immediately by a nested scored [[a_]], live emits an empty outer
                             // <a></a> after the heading before opening the inner <a>.
-                            $delimQ0 = preg_quote($this->wiki->delim, '/');
-                            $nextUnscoredBeforeBlock = (empty($segScoredFlags[$idx + 1])
-                                && $idx === $splitCount - 1
-                                && isset($consumedParts[0])
-                                && (preg_match($blockTailRe12, $consumedParts[0]) === 1
-                                    || (preg_match('/^\n*' . $delimQ0 . '(\d+)' . $delimQ0 . '/', $consumedParts[0], $ebm0) === 1
-                                        && isset($this->wiki->tokens[(int)$ebm0[1]])
-                                        && in_array($this->wiki->tokens[(int)$ebm0[1]][0], $earlyPreBlockTypes, true))));
-                            if ($segHeadingLead && $idx < $splitCount && (!empty($segScoredFlags[$idx + 1]) || $nextUnscoredBeforeBlock)) {
+                            if ($segHeadingLead && $idx < $splitCount && !empty($segScoredFlags[$idx + 1])) {
                                 $dupS = $this->wiki->addToken('Anchor', array('type' => 'start', 'attrs' => $segAttrs[$idx], 'scored' => true));
                                 $dupE = $this->wiki->addToken('Anchor', array('type' => 'end', 'scored' => true));
                                 $this->wiki->vars['scored_anchors'][$dupE] = $dupS;
@@ -500,10 +503,9 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                 $consumedStartsEarlyBlock = true;
                                 $emitConsumed = ltrim($emitConsumed, "\n");
                             }
-                            // REFCORR231 (#594): preserve leading newline before a block line
-                            // (+ heading, ----, ~~~~, > blockquote, block tag) after an inner
-                            // unscored [[/a]] so line-anchored block rules still match, and keep
-                            // the preceding split-anchor run bare (no <p> wrapper).
+                            // Classify the block lead before consuming the line feeds.
+                            // This affects Paragraph. Later line-based rules only see
+                            // the joined text after the inner close (REFCORR368).
                             $consumedStartsPreBlock = !$consumedStartsEarlyBlock
                                 && (preg_match('/^\n+' . $delimQ . '(\d+)' . $delimQ . '/', $emitConsumed, $empb) === 1
                                     && isset($this->wiki->tokens[(int)$empb[1]])
@@ -514,12 +516,14 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             if ($consumedStartsBlock && isset($lastSegEndTok) && $firstStartTok !== null) {
                                 $this->wiki->vars['scored_anchors'][$lastSegEndTok] = $firstStartTok;
                             }
-                            if (!$consumedStartsEarlyBlock && !$consumedStartsBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
+                            if (!$consumedStartsEarlyBlock && preg_match('/^\n{1,2}(?=[^\n])/s', $emitConsumed, $clm)) {
                                 $emitConsumed = substr($emitConsumed, strlen($clm[0]));
                             }
                             if (substr($emitConsumed, -1) === "\n") {
-                                if (trim($emitConsumed, " \t\n") === '') {
-                                    $emitConsumed = substr($emitConsumed, 0, -1);
+                                // A line-feed-only gap is consumed. Spaces in the
+                                // tail keep the line boundary before the outer close.
+                                if (ltrim($emitConsumed, "\n") === '') {
+                                    $emitConsumed = '';
                                 } elseif (((preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n+\z/', $emitConsumed, $ecbm2) === 1
                                         && isset($this->wiki->tokens[(int)$ecbm2[1]])
                                         && in_array($this->wiki->tokens[(int)$ecbm2[1]][0], $preBlockTypes, true))
@@ -542,31 +546,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                                     // newline before the outer [[/a]], strip the trailing newline
                                     // without emitting <br />.
                                     $emitConsumed = substr($emitConsumed, 0, -1);
-                                } elseif (substr($emitConsumed, -2) !== "\n\n") {
-                                    // REFCORR219 (#533) + REFCORR222 (#549): when a scored [[a_]] splits
-                                    // around an unscored nested [[a]]...[[/a]] and has non-whitespace tail
-                                    // text before a single newline + outer [[/a]], live preserves that
-                                    // trailing newline as a <br /> (Newline token). When terminated by a
-                                    // blank line (\n\n), leave \n\n intact so Paragraph splits into <p>.
-                                    // REFCORR271 (#752): preserve explicit ` _\n` break syntax before outer [[/a]].
-                                    // REFCORR302 (#878): when this split [[a_]] joined onto a native `* ` / `# `
-                                    // list line and is followed by a single newline after the outer [[/a]], keep
-                                    // the tail's `\n` literal so List closes `<li>...</li></ol>` cleanly, and
-                                    // place the `<br />` (Newline token) after `\n` (consuming the post-outer `\n`).
-                                    $afterOuter878 = $fullEnd + $consumedLen;
-                                    $onNativeListLine878 = (preg_match('/(?:^|\n)[ \t]*[*#] [^\n]*\z/', $out) === 1);
-                                    if ($onNativeListLine878
-                                        && substr($emitConsumed, -3) !== " _\n"
-                                        && $afterOuter878 < $srcLen
-                                        && $source[$afterOuter878] === "\n"
-                                        && ($afterOuter878 + 1 >= $srcLen || $source[$afterOuter878 + 1] !== "\n")) {
-                                        $emitConsumed .= $this->wiki->addToken('Newline', array());
-                                        $consumedLen++;
-                                    } else {
-                                        $stripTail = (substr($emitConsumed, -3) === " _\n") ? 3 : 1;
-                                        $emitConsumed = substr($emitConsumed, 0, -$stripTail)
-                                            . $this->wiki->addToken('Newline', array());
-                                    }
                                 }
                             }
                         }
@@ -578,18 +557,6 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         // tag. Later rules may consume that tag or leave it
                         // in the source. Both line breaks still count.
                         $nextPos = $fullEnd + $consumedLen;
-                        // REFCORR222 (#549): when a scored [[a_]] with nested [[a]] ends its
-                        // consumed tail with a blank line (\n\n) followed by a single \n +
-                        // non-[[a_]] text after the outer [[/a]], live keeps the outer </a> on
-                        // the new paragraph's first line so that single \n renders as <br />\n.
-                        if ($scored && !$lastSegScored && substr($emitConsumed, -2) === "\n\n"
-                            && $nextPos < $srcLen && $source[$nextPos] === "\n"
-                            && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n")
-                            && !preg_match('/^\[\[a_/i', substr($source, $nextPos + 1))) {
-                            $emitConsumed .= $this->wiki->addToken('Newline', array());
-                            $consumedLen++;
-                            $nextPos++;
-                        }
                         $delimQ6 = preg_quote($this->wiki->delim, '/');
                         $nextIsBqEnd = (preg_match('/^\n+' . $delimQ6 . '(\d+)' . $delimQ6 . '/', substr($source, $nextPos), $nbqem) === 1
                             && isset($this->wiki->tokens[(int)$nbqem[1]])
@@ -635,7 +602,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         }
                         $out .= $emitConsumed;
                         if ($deferOuterCloseTok !== null) {
-                            $deferredOuterCloseTokens[] = $deferOuterCloseTok;
+                            $deferredOuterCloseTokens[$deferOuterCloseTok] = true;
                             if ($deferOuterBareBq && $lastSegScored && isset($lastSegStartTok) && strpos($emitConsumed, "\n") === false) {
                                 // REFCORR326 (#951): preserve scored [[a_]] bare-paragraph suppression
                                 // when the deferred outer </a> sits immediately after the inner [[a_]] line.
@@ -647,7 +614,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         // construct (e.g. [[table]]) via a nested anchor and has trailing
                         // text before its outer [[/a]], emit the outer scored closer after
                         // $consumedText so Paragraph keeps that trailing run bare.
-                        if ($scored && $emitConsumed !== '' && $firstStartTok !== null
+                        if ($deferOuterCloseTok === null && $scored && $emitConsumed !== '' && $firstStartTok !== null
                             && ($hasUnscoredInterBreak
                                 || $consumedEndsWithBlock
                                 || ($lastSegScored && preg_match('/\[\[(?:table|div_?|ul_?|ol_?|collapsible|note|tabview)\b/i', $body) === 1))) {
@@ -658,7 +625,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             $outerEndTok = $this->wiki->addToken('Anchor', $outerEndOpts);
                             $this->wiki->vars['scored_anchors'][$outerEndTok] = $firstStartTok;
                             $out .= $outerEndTok;
-                        } elseif ($scored && $emitConsumed !== ''
+                        } elseif ($deferOuterCloseTok === null && $scored && $emitConsumed !== ''
                             && preg_match('/\[\[\/(?:=|>|<|==|span)\]\]\z/i', $emitConsumed) === 1) {
                             $out .= $this->wiki->addToken('Anchor', array('type' => 'end'));
                         } elseif (!$scored && $lastSegScored && ($consumedEndsWithBlock || $consumedStartsBlock || substr($emitConsumed, 0, 2) === "\n\n")
@@ -729,7 +696,10 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '\n{1,2}$/', $out, $am)) {
                     $atok = isset($this->wiki->tokens[(int)$am[1]]) ? $this->wiki->tokens[(int)$am[1]] : null;
                     if ($atok !== null && $atok[0] === 'Anchor' && !isset($atok[1]['name'])) {
-                        $prevIsAnchor = true;
+                        // A deferred close follows the real inner link. The next
+                        // scored opener can still absorb its preceding line feed.
+                        $prevToken = $this->wiki->delim . $am[1] . $this->wiki->delim;
+                        $prevIsAnchor = !isset($deferredOuterCloseTokens[$prevToken]);
                     }
                 }
                 if (preg_match('/' . $delimQ . '(\d+)' . $delimQ . '(\n{1,4})\z/', $out, $fbm)
@@ -849,7 +819,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 $inListLine = (preg_match('/(?:^|\n)[ \t]*(?:[*#][ \t]|:[^\n:]*: )[^\n]*\z/', $out) === 1);
                 $sibInsideDeferredOuter = false;
                 if ($pass > 0 && !empty($deferredOuterCloseTokens)) {
-                    foreach ($deferredOuterCloseTokens as $dTok) {
+                    foreach ($deferredOuterCloseTokens as $dTok => $_) {
                         if (strpos($afterScored, $dTok) !== false) {
                             $sibInsideDeferredOuter = true;
                             break;
