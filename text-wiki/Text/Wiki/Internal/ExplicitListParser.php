@@ -1298,7 +1298,7 @@ class Text_Wiki_Internal_ExplicitListParser
     protected function isUnscopedList(array $frame)
     {
         return empty($frame['is_upper']) && empty($frame['in_span'])
-            && empty($frame['in_div']) && empty($frame['in_token_container']) && empty($frame['in_footnote']);
+            && empty($frame['in_div']) && empty($frame['in_token_container']);
     }
 
     protected function isInlineContinuation($id)
@@ -1324,10 +1324,10 @@ class Text_Wiki_Internal_ExplicitListParser
             $bodySpan = substr($source, $bodyStart, $ePos - $bodyStart);
             $afterList = ltrim(substr($source, $ePos + strlen($eTok)), "\n");
             $following = Text_Wiki_Internal_TokenStream::leadingPlaceholderId($afterList, $delim);
-            // An explicit root list shares its paragraph run with adjoining
-            // prose. Keep block and split-size framing independent.
+            // REFCORR360. A blank line can terminate a paragraph inside
+            // the list even if a block follows the list. Leave the block
+            // tokens in the run for Paragraph to inspect.
             if (!empty($info['unscoped'])
-                && ($following === null || $this->isInlineContinuation($following))
                 && !($following !== null && $this->isTok($following, 'Size', 'start')
                     && preg_match('/^' . $d . '\d+' . $d . '\n{2,}/', $afterList))) {
                 $startId = Text_Wiki_Internal_TokenStream::singlePlaceholderId($sTok, $delim);
@@ -1460,9 +1460,8 @@ class Text_Wiki_Internal_ExplicitListParser
                             $delim
                         );
                         $followedByDivBreak = (!$listHasBlankSep
-                            && preg_match('/^' . $d . '(\d+)' . $d . $d . '(\d+)' . $d . '/', $restAfter, $dmLead) === 1
-                            && $this->isTok($dmLead[1], 'Newline', '')
-                            && $this->isTok($dmLead[2], 'Div', 'start'));
+                            && preg_match('/^\n\n' . $d . '(\d+)' . $d . '/', $restAfter, $dmLead) === 1
+                            && $this->isTok($dmLead[1], 'Div', 'start'));
                         $bareAtBoundary = ($wsOnlyAtBof && !$wsBofFollowedByTable)
                             || $followedByDivBreak
                             || ($hasPriorLineOrList
@@ -1557,8 +1556,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     $source = substr($source, 0, $afterEnd) . substr($rest, 1);
                 } elseif (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
-                    $source = substr($source, 0, $afterEnd) . $this->addListTok('explicit_br_no_nl')
-                        . $this->addListTok('explicit_raw_nl', array('allow_strike' => true)) . substr($rest, strlen($rm[1]));
+                    $source = substr($source, 0, $afterEnd) . "\n" . substr($rest, strlen($rm[1]));
                 } else {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                     $source = substr($source, 0, $afterEnd) . substr($rest, strlen($rm[1]));
@@ -1580,6 +1578,16 @@ class Text_Wiki_Internal_ExplicitListParser
                 } elseif (empty($this->wiki->vars['empty_footnoteblock_at_eof'])) {
                     $source = substr($source, 0, $afterEnd) . "\n";
                 }
+                continue;
+            }
+            // Plain list ends consume one LF of block padding. Scored
+            // ends consume the run. In particular Div has already doubled
+            // its leading LF, and a footnote adds two before the item end.
+            // Any surviving LF still belongs to the later line rules.
+            if ($following !== null && !$this->isInlineContinuation($following)
+                && ($this->isTok($following, 'Div', 'start') || !empty($info['unscoped']))
+                && preg_match('/^\n+(?=' . $d . ')/', $rest, $pad)) {
+                $source = substr($source, 0, $afterEnd) . substr($rest, $scored ? strlen($pad[0]) : 1);
                 continue;
             }
             if (!$scored && ($this->isOnlyBlockquoteEnds($rest, $d)

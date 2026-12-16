@@ -121,7 +121,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $hasTableadv = false;
         $hasInlineListLead = false;
         $hasScopedAnchorContainer = false;
-        $hasFootnoteParabreak = false;
         foreach ($this->wiki->tokens as $tok) {
             $r = isset($tok[0]) ? $tok[0] : '';
             if ($r === 'Tableadv') {
@@ -131,8 +130,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             } elseif ($r === 'Tabview' || $r === 'Collapsible' || $r === 'Divalign'
                 || ($r === 'Div' && empty($tok[1]['scored']))) {
                 $hasScopedAnchorContainer = true;
-            } elseif ($r === 'Footnoteitem' && isset($tok[1]['type']) && $tok[1]['type'] === 'parabreak') {
-                $hasFootnoteParabreak = true;
             }
         }
         if ($hasTableadv) {
@@ -150,46 +147,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if ($hasInlineListLead) {
             $this->collapseInlineListLeadSeparators();
         }
-        if ($hasFootnoteParabreak) {
-            $this->pruneUnwrappedFootnoteParabreaks();
-        }
-    }
-
-    /**
-     * REFCORR186 (#418): Footnoteblock inserts a Footnoteitem(parabreak) token
-     * before the first blank line in a footnote body so a following <p> keeps
-     * its separating newline after Tighten. When Paragraph leaves the chunk
-     * after that blank line unwrapped (e.g. a lead line before a pipe table),
-     * keeping the parabreak newline emits a spurious space in Stage 2 libtidy.
-     * Drop any parabreak token not followed by a Paragraph start or block-level
-     * token.
-     */
-    protected function pruneUnwrappedFootnoteParabreaks() {
-        $delim = $this->wiki->delim;
-        $d = preg_quote($delim, '/');
-        $pattern = '/(' . $d . '(\d+)' . $d . ')([ \t]*\n[ \t\n]*)(?=' . $d . '(\d+)' . $d . ')?/';
-        $self = $this;
-        $this->wiki->source = preg_replace_callback($pattern, function ($m) use ($self) {
-            $tok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
-            if ($tok === null || $tok[0] !== 'Footnoteitem'
-                || !isset($tok[1]['type']) || $tok[1]['type'] !== 'parabreak') {
-                return $m[0];
-            }
-            if (isset($m[4]) && $m[4] !== '') {
-                $nextTok = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
-                if ($nextTok !== null) {
-                    $nextRule = strtolower($nextTok[0]);
-                    $nextType = Text_Wiki_Internal_TokenTraits::tokenType($nextTok);
-                    if (($nextRule === 'paragraph' && $nextType === 'start')
-                        || (isset($self->skipMap[$nextRule])
-                            && $nextRule !== 'image'
-                            && ($nextRule === 'math' || Text_Wiki_Internal_TokenTraits::isStandaloneOrStartType($nextType)))) {
-                        return $m[0];
-                    }
-                }
-            }
-            return $m[3];
-        }, $this->wiki->source);
     }
 
     /**
@@ -1130,6 +1087,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             $ruleLower = strtolower($rule);
             $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
 
+            // The final run reaching the item closer stays bare, including
+            // a list tail joined to it by the list's closing delimiter.
+            if ($rule === 'Footnoteitem' && $type === 'end') {
+                return $run;
+            }
             if ($rule === 'Heading' && $type === 'end' && !empty($tok[1]['collapsible_crossing'])) {
                 return $run;
             }
