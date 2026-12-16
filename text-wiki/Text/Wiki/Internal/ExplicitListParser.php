@@ -1440,7 +1440,11 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $prevEnd, $leadSepLen, $sepTok);
                             }
                         }
-                    } else {
+                    } elseif (empty($info['unscoped'])) {
+                        // REFCORR361. Only previously framed item bodies need
+                        // this separator. In ordinary flow keep the authored
+                        // LF for Newline. A synthetic blank line here splits
+                        // the paragraph before an inline list opener.
                         $hasQuote = $this->hasTok(substr($source, $sPos, $ePos - $sPos), 'Blockquote', 'start');
                         $restAfter = substr($source, $afterEnd);
                         $wsOnlyAtBof = (trim(substr($source, 0, $prevEnd)) === '');
