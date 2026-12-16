@@ -1087,9 +1087,10 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             $ruleLower = strtolower($rule);
             $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
 
-            // The final run reaching the item closer stays bare, including
-            // a list tail joined to it by the list's closing delimiter.
-            if ($rule === 'Footnoteitem' && $type === 'end') {
+            // A list closer can join the final item run to the enclosing
+            // block end. The resulting run stays bare (REFCORR360, 363).
+            if ($type === 'end' && ($rule === 'Footnoteitem'
+                || ($hasInlineList && in_array($rule, array('Div', 'Note', 'Collapsible'), true)))) {
                 return $run;
             }
             if ($rule === 'Heading' && $type === 'end' && !empty($tok[1]['collapsible_crossing'])) {

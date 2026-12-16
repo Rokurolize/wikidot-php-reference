@@ -823,8 +823,6 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 $out .= $m[1][0];
             } elseif ($this->_afterExplicitItemBeforeBlock($src, $off, strlen($m[0][0]))) {
                 $out .= $m[1][0];
-            } elseif ($this->_afterBlockBeforeExplicitItemEnd($src, $off, strlen($m[0][0]))) {
-                $out .= $m[1][0];
             } elseif ($this->_betweenBlocks($src, $off, strlen($m[0][0]))) {
                 $out .= $m[0][0];
             } else {
@@ -1205,27 +1203,6 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
                 'blockquote', 'center', 'collapsible', 'deflist', 'div', 'divalign',
                 'gallery', 'heading', 'list', 'note', 'table', 'tableadv'
             ), true);
-    }
-
-    private function _afterBlockBeforeExplicitItemEnd($src, $off, $len)
-    {
-        $prev = $this->_previousToken($src, $off);
-        if ($prev === null || !isset($prev[1]['type']) || $prev[1]['type'] !== 'end'
-            || !in_array(strtolower($prev[0]), array(
-                'blockquote', 'center', 'collapsible', 'deflist', 'div', 'divalign',
-                'gallery', 'heading', 'list', 'note', 'table', 'tableadv'
-            ), true)) {
-            return false;
-        }
-        $next = $this->_nextBlockToken($src, $off + $len);
-        if ($next === null || strtolower($next[0]) !== 'list'
-            || !isset($next[1]['type']) || $next[1]['type'] !== 'explicit_item_end') {
-            return false;
-        }
-        if (!empty($next[1]['omit_close']) && in_array(strtolower($prev[0]), array('collapsible', 'div', 'divalign', 'note'), true)) {
-            return false;
-        }
-        return true;
     }
 
     private function _betweenBlocks($src, $off, $len)
