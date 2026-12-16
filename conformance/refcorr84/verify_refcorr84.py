@@ -270,10 +270,17 @@ def main():
     )
     baseline_stage1 = {cid: v.rstrip('\n') for cid, v in baseline_raw.items()}
     baseline = purify_stage2_map(ROOT, baseline_stage1)
-    got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
-
-    correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
-    variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
+    got_stage1 = {cid: value.rstrip("\n") for cid, value in run_batch(ROOT, "render-raw", cases).items()}
+    # REFCORR362 lets Tidy remove empty divs again. Check the original
+    # Stage 1 movement on the two contemporary trees. Current final HTML
+    # and token ownership are still checked independently above and below.
+    historical = replay_predecessor(
+        HERE, '066f09fff591ac91df20616beebe774d19b98b4f', {},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
+    moved = {cid for cid, html in historical.items() if html.rstrip('\n') != baseline_stage1[cid]}
+    correction_fail = [cid for cid in CORRECTIONS if cid not in moved]
+    variation_fail = [cid for cid in VARIATIONS if cid not in moved]
     control_identity_fail = [cid for cid in CONTROLS
                              if cid not in SUPERSEDED_CURRENT and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items()
@@ -293,15 +300,18 @@ def main():
     tok968 = json.loads(tokens['968-target'])
     if not all(tok968[str(tid)][1].get('vanished') for tid in (1, 2, 3, 4)):
         mechanism_fail.append('968-divs-not-all-vanished')
+    # REFCORR362 preserves all wrappers for Tidy, including nested pairs.
     src968 = postparse['968-target']['post_parse_source']
-    if '<FF>3<FF>' in src968 or '<FF>4<FF>' in src968:
-        mechanism_fail.append('968-inner-placeholders-still-reachable')
+    if (got_stage1['968-target'] != '<div><div></div></div>'
+            or '<FF>3<FF>' not in src968 or '<FF>4<FF>' not in src968):
+        mechanism_fail.append('968-inner-elements-missing-from-stage1')
     tok970 = json.loads(tokens['970-target'])
     if not tok970['1'][1].get('vanished') or not tok970['2'][1].get('vanished'):
         mechanism_fail.append('970-outer-div-not-vanished')
     src970 = postparse['970-target']['post_parse_source']
-    if '<FF>3<FF>' in src970 or '<FF>4<FF>' in src970:
-        mechanism_fail.append('970-empty-paragraph-placeholders-still-reachable')
+    if (got_stage1['970-target'] != '<div><p></p>\n\n</div>'
+            or '<FF>3<FF>' not in src970 or '<FF>4<FF>' not in src970):
+        mechanism_fail.append('970-empty-paragraph-elements-missing-from-stage1')
     src1041 = postparse['1041-target']['post_parse_source']
     # REFCORR351 p01 establishes two slots per authored span. Both nested
     # elements reach Tidy, which still yields the exact 1041 fragment above.
@@ -325,8 +335,9 @@ def main():
     if not a2['3'][1].get('scored') or not a2['4'][1].get('scored'):
         mechanism_fail.append('a2-inner-scored-flags-missing')
     srca2 = postparse['variation-a2-scored-inner-emptydiv']['post_parse_source']
-    if '<FF>3<FF>' in srca2 or '<FF>4<FF>' in srca2:
-        mechanism_fail.append('a2-scored-inner-placeholders-still-reachable')
+    if (got_stage1['variation-a2-scored-inner-emptydiv'] != '<div><div></div></div>'
+            or '<FF>3<FF>' not in srca2 or '<FF>4<FF>' not in srca2):
+        mechanism_fail.append('a2-scored-inner-elements-missing-from-stage1')
 
     before = (HERE / 'Tighten.php.before-refcorr84').read_bytes()
     before_sha_ok = hashlib.sha256(before).hexdigest() == BEFORE_SHA256
@@ -342,8 +353,8 @@ def main():
     print('  exact live fragment oracle:    %s failures=%s' % ('pass' if not exact_fragment_fail else 'fail', exact_fragment_fail))
     print('  one-purify canonical fidelity: %d/%d failures=%s' % (len(CORRECTIONS) - len(canonical_fail), len(CORRECTIONS), canonical_fail))
     print('  canonicalization sanity:       %s failures=%s' % ('pass' if not canonical_sanity_fail else 'fail', canonical_sanity_fail))
-    print('  correction movement:           %d/%d failures=%s' % (len(CORRECTIONS) - len(correction_fail), len(CORRECTIONS), correction_fail))
-    print('  mechanism variation movement:  %d/%d failures=%s' % (len(VARIATIONS) - len(variation_fail), len(VARIATIONS), variation_fail))
+    print('  historical correction movement:           %d/%d failures=%s' % (len(CORRECTIONS) - len(correction_fail), len(CORRECTIONS), correction_fail))
+    print('  historical variation movement:  %d/%d failures=%s' % (len(VARIATIONS) - len(variation_fail), len(VARIATIONS), variation_fail))
     print('  control byte identity:         %d/%d failures=%s' % (len(CONTROLS) - len(control_identity_fail), len(CONTROLS), control_identity_fail))
     print('  before-render replay pins:     %d/%d failures=%s' % (len(before_rows) - len(before_replay_fail), len(before_rows), before_replay_fail))
     print('  after-render record pins:      %d/%d failures=%s' % (len(after_rows) - len(after_record_fail), len(after_rows), after_record_fail))

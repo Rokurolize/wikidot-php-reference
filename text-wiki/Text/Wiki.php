@@ -1675,7 +1675,7 @@ class Text_Wiki {
         }
 
         static $blockBoundaryRules = array(
-            'Div' => true, 'Divalign' => true, 'Center' => true, 'Blockquote' => true,
+            'Divalign' => true, 'Center' => true, 'Blockquote' => true,
         );
 
         // Linear C-level split on $this->delim replaces the byte-by-byte PHP
@@ -1751,16 +1751,6 @@ class Text_Wiki {
         // post-rendering activity
         if (is_object($this->formatObj[$format])) {
             $output .= $this->formatObj[$format]->post();
-        }
-
-        // Tier A note: this </div> newline shim is retained (unlike the
-        // other post-render shims above it historically sat beside). In
-        // crossed heading/div Stage-1 output (e.g. <span>Head</div>tail),
-        // libtidy.so.58 does not reproduce the space that the shimmed
-        // </div>\ntail form tidies to, so removing it caused byte diffs
-        // (heading/captures::p23-div-barrier-inline, corpus p01564).
-        if (strpos($output, '</div>') !== false) {
-            $output = preg_replace('/<\/div>(?!þmodule)(?=[^<\s])/', "</div>\n", $output);
         }
 
 		// this is a nasty hack... should be put somewhere else, e.g. Postfilter?

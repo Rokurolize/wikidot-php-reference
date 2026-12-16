@@ -121,20 +121,9 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             }
         }
 
-        // REFCORR2 correction C-STAGE2-2: an empty div whose head
-        // carries no effective attribute is suppressed on live, but
-        // the suppressed pair still counts as a block boundary for
-        // what follows: the text after it is not paragraph-wrapped
-        // and a leading newline becomes a break (probes
-        // muse-probe-refcorr2-divn-s5, s10, s11 and the R2
-        // empty-plain and score-empty captures). The earlier
-        // reference returned only the doubled leading newline and
-        // claimed no tokens, which made the following text a fresh
-        // paragraph. The pair is now claimed with a 'vanished' flag
-        // and the renderer suppresses the tags instead. Record:
-        // conformance-refphp/contain/CORRECTION-CSTAGE2-2.md.
-        // REFCORR354: a cross-line raw is an ordinary placeholder.
-        // Paragraph and Tidy handle its line spacing like any other raw.
+        // Empty pairs remain block boundaries for paragraph formation
+        // (REFCORR2). Keep the flag for later parse rules. Tidy removes
+        // the rendered element after repairing crossed inline tags.
         $vanished = ($args === array() && trim($content) === '')
             || $nestedEmptyOuterEndId !== null;
 
@@ -238,16 +227,14 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 break;
             }
             if ($clPos !== false && ($opPos === false || $clPos < $opPos)) {
-                if (preg_match('/\G\[\[\/div\]\] */i', $src, $cm, 0, $clPos)) {
-                    $end = $clPos + strlen($cm[0]);
-                    $events[] = array('type' => 'C', 'start' => $clPos, 'end' => $end);
-                    if ($openDepth > 0) {
-                        $openDepth--;
-                    }
-                    $cursor = $end;
-                } else {
-                    $cursor = $clPos + 8;
+                // The closer ends at its brackets. Whitespace after it
+                // belongs to the following text, even in a heading.
+                $end = $clPos + strlen('[[/div]]');
+                $events[] = array('type' => 'C', 'start' => $clPos, 'end' => $end);
+                if ($openDepth > 0) {
+                    $openDepth--;
                 }
+                $cursor = $end;
             } else {
                 // REFCORR123 (#184) + REFCORR137 (#244) + REFCORR150 (#280):
                 // If an opener match swallowed `[[/div]]` at the end of its

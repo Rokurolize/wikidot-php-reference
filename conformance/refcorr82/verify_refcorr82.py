@@ -2,10 +2,8 @@
 """Verify the REFCORR82 nested-empty-div disappearance pins."""
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -54,16 +52,6 @@ def run_batch(root, mode, cases):
             row = json.loads(line)
             out[row['id']] = row.get('output', '')
     return out
-
-
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr82-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    shutil.copyfile(HERE / 'Div.php.before-refcorr82',
-                    base / 'text-wiki' / 'Text' / 'Wiki' / 'Parse' / 'Default' / 'Div.php')
-    return tmp, base
 
 
 def canonical_reference(html):
@@ -123,6 +111,7 @@ def main():
     before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
     sys.path.insert(0, str(ROOT / 'conformance'))
+    from replay_predecessor import replay_predecessor
     from stage2_purify import purify_stage2_map
     expected = purify_stage2_map(ROOT, expected)
     before_rows = purify_stage2_map(ROOT, before_rows)
@@ -192,17 +181,23 @@ def main():
     if canonical_reference('<div><div></div></div>') != '':
         canonical_sanity_fail.append('purify-pass-did-not-drop-empty-nested-div-fixture')
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-        baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
-    finally:
-        tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
-    got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
-
-    correction_fail = [cid for cid in CORRECTIONS if baseline_raw.get(cid) == got_raw.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
-    variation_fail = [cid for cid in VARIATIONS if baseline_raw.get(cid) == got_raw.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
+    baseline_raw = replay_predecessor(
+        HERE, '00542d43b3a5a45937af26743c953fb2598fa569',
+        {'Div.php.before-refcorr82': 'text-wiki/Text/Wiki/Parse/Default/Div.php'},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
+    baseline_stage1 = {cid: v.rstrip('\n') for cid, v in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, baseline_stage1)
+    # REFCORR362 lets Tidy remove empty divs again. Check the original
+    # Stage 1 movement on the two contemporary trees. Current final HTML
+    # and token ownership are still checked independently above and below.
+    historical = replay_predecessor(
+        HERE, '6310aa1812ae0261b4a308004309297a2e635ba1', {},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
+    moved = {cid for cid, html in historical.items() if html.rstrip('\n') != baseline_stage1[cid]}
+    correction_fail = [cid for cid in CORRECTIONS if cid not in moved]
+    variation_fail = [cid for cid in VARIATIONS if cid not in moved]
     control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
     superseded_byte_fail = [cid for cid in SUPERSEDED if got.get(cid) != '']
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
@@ -247,8 +242,8 @@ def main():
     print('  frozen live absence oracle:    %s failures=%s' % ('pass' if not live_absence_fail else 'fail', live_absence_fail))
     print('  one-purify canonical fidelity: %d/%d failures=%s' % (1 - len(canonical_fail), 1, canonical_fail))
     print('  canonicalization sanity:       %s failures=%s' % ('pass' if not canonical_sanity_fail else 'fail', canonical_sanity_fail))
-    print('  correction movement:           %d/%d failures=%s' % (len(CORRECTIONS) - len(correction_fail), len(CORRECTIONS), correction_fail))
-    print('  mechanism variation movement:  %d/%d failures=%s' % (len(VARIATIONS) - len(variation_fail), len(VARIATIONS), variation_fail))
+    print('  historical correction movement:           %d/%d failures=%s' % (len(CORRECTIONS) - len(correction_fail), len(CORRECTIONS), correction_fail))
+    print('  historical variation movement:  %d/%d failures=%s' % (len(VARIATIONS) - len(variation_fail), len(VARIATIONS), variation_fail))
     print('  control byte identity:         %d/%d failures=%s' % (len(CONTROLS) - len(control_identity_fail), len(CONTROLS), control_identity_fail))
     print('  superseded neighbour empty:    %s failures=%s' % ('pass' if not superseded_byte_fail else 'fail', superseded_byte_fail))
     print('  before-render replay pins:     %d/%d failures=%s' % (len(before_rows) - len(before_replay_fail), len(before_rows), before_replay_fail))
