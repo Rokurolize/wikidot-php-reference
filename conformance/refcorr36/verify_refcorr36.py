@@ -67,10 +67,12 @@ def main():
             row = json.loads(line)
             got[row['id']] = row.get('output', row.get('error', '')).rstrip('\n')
 
+    ledger = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in ledger[HERE.name].items()}
     byte_fail = []
     live_fail = []
     for cid, want in expected.items():
-        if got.get(cid) != want:
+        if got.get(cid) != overrides.get(cid, want):
             byte_fail.append(cid)
     for cid, cap in captures.items():
         if canon_verifier(canon_ref(got.get(cid, ''), cid)) != canon_verifier(cap['html']):

@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared linear-time memoized recursive (?R) + demotion-backtrack paired-tag
- * scanner for Wikidot block/inline tags (Span, Size, Div).
+ * scanner for Wikidot block/inline tags (Span, Size, Div, Tableadv).
  *
  * Replaces PCRE recursive (?R) patterns that exhaust the JIT stack on large
  * documents (REFCORR15 / REFCORR16) while preserving exact PCRE pairing and
@@ -26,9 +26,10 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
      * @param string   $src
      * @param array    $config
      * @param callable $callback Receives array($fullMatch, $group1, $body).
+     * @param bool $withOffset Pass the match byte offset as a second argument.
      * @return string
      */
-    public static function scanPaired($src, $config, $callback)
+    public static function scanPaired($src, $config, $callback, $withOffset = false)
     {
         $n = strlen($src);
         $out = '';
@@ -48,7 +49,7 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
                 continue;
             }
             $out .= substr($src, $last, $cand - $last);
-            $out .= call_user_func($callback, $m[1]);
+            $out .= $withOffset ? $callback($m[1], $cand) : $callback($m[1]);
             $last = $m[0];
             $pos = $m[0];
         }
@@ -101,6 +102,11 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
      */
     private static function scanBody($src, $pos, $config, &$memo)
     {
+        // A nested match can end at the last byte of a trimmed cell.
+        // Let its parent try the same closer after demoting that opener.
+        if ($pos >= strlen($src)) {
+            return false;
+        }
         $sk = 's' . $pos;
         if (array_key_exists($sk, $memo)) {
             return $memo[$sk];
@@ -108,7 +114,8 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
         if (preg_match($config['close_regex'], $src, $cm, 0, $pos)) {
             return $memo[$sk] = array($pos, $pos + strlen($cm[0]));
         }
-        if (stripos($src, $config['open_prefix'], $pos) === $pos) {
+        $prefix = $config['open_prefix'];
+        if (substr_compare($src, $prefix, $pos, strlen($prefix), true) === 0) {
             $sub = self::scanBlock($src, $pos, $config, $memo);
             if ($sub !== false) {
                 $rest = self::scanBody($src, $sub[0], $config, $memo);

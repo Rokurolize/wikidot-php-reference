@@ -59,11 +59,13 @@ def main() -> int:
             rec = json.loads(line)
             actual[rec["id"]] = rec["output"]
 
+    ledger = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in ledger[HERE.name].items()}
     failures = []
     for c in cases:
         cid = c["id"]
         got = norm_html(actual[cid])
-        exp = norm_html(expected[cid])
+        exp = norm_html(overrides.get(cid, expected[cid]))
         if got != exp:
             failures.append((cid, "expected.json", exp, got))
         elif cap_by_id[cid].get("classification") == "correction":

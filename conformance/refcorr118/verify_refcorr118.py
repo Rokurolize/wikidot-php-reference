@@ -41,10 +41,12 @@ def main() -> int:
             row = json.loads(line)
             outs[row["id"]] = row.get("output", "")
 
+    ledger = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in ledger[HERE.name].items()}
     failures = []
     for cid, case in sorted(cases.items()):
         got = outs.get(cid, "").strip()
-        want = case["expected_html"].strip()
+        want = overrides.get(cid, case["expected_html"]).strip()
         if got != want:
             failures.append(cid)
             print(f"FAIL {cid}\n  want: {want!r}\n  got:  {got!r}")

@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """Verify REFCORR205: Wave 84 Slot 1 live-parity fixes for issues #477 and #479.
 
-Offline verifier (zero live HTTP calls): validates captures.json provenance,
-cases.jsonl SHA-256 pins, expected.json byte-exact renders against the current
-tree, normalized live capture agreement, after-render.jsonl consistency, and
-before-render.jsonl replay via temporary restoration of
-Newline.php.before-refcorr205 and TableadvHelper.php.before-refcorr205.
+Check the saved evidence and current render, then replay the frozen
+before-render pins with the complete archived predecessor tree.
 """
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP = {
     "Newline.php.before-refcorr205": "text-wiki/Text/Wiki/Parse/Default/Newline.php",
@@ -104,18 +102,13 @@ def main() -> int:
         if norm_tabview(got or "") != norm_tabview(live_html):
             failures.append(f"{cid}: normalized live_html mismatch")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        for before_name, rel_dst in BEFORE_MAP.items():
-            shutil.copy2(HERE / before_name, tmp / rel_dst)
-        replayed = run_batch(tmp, cases)
-        for c in cases:
-            cid = c["id"]
-            if replayed.get(cid) != before_rec.get(cid):
-                failures.append(f"{cid}: before-render.jsonl replay mismatch")
+    replayed = replay_predecessor(
+        HERE, "c68b46f2969487dce59fbb02fd37756fde49e02a", BEFORE_MAP, run_batch, cases,
+    )
+    for c in cases:
+        cid = c["id"]
+        if replayed.get(cid) != before_rec.get(cid):
+            failures.append(f"{cid}: before-render.jsonl replay mismatch")
 
     if failures:
         for f in failures:

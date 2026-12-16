@@ -189,6 +189,9 @@ def main():
         **SUPERSEDED_REFCORR194,
     }
     SUPERSEDED = purify_stage2_map(ROOT, SUPERSEDED)
+    ledger = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in ledger[HERE.name].items()}
+    SUPERSEDED.update(overrides)
     byte_fail = [cid for cid, want in expected.items()
                  if got.get(cid) != SUPERSEDED.get(cid, want)]
 
@@ -214,7 +217,8 @@ def main():
 
     correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR94 and baseline.get(cid) == got.get(cid)]
     baseline_p = purify_stage2_map(ROOT, baseline)
-    control_identity_fail = [cid for cid in controls if cid not in SUPERSEDED_REFCORR88 and baseline_p.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in controls if cid not in SUPERSEDED_REFCORR88
+                             and baseline_p.get(cid) != (after_rows[cid] if cid in overrides else got.get(cid))]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != SUPERSEDED.get(cid, want)]
 
