@@ -161,14 +161,10 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
                 $lineEnd = $contentLen;
             }
             $line = substr($content, $lineStart, $lineEnd - $lineStart);
-            $isEmptyRaw = false;
-            if ((preg_match($emptyRawLine, $line, $rawMatch)
+            $isEmptyRaw = preg_match($emptyRawLine, $line, $rawMatch)
                 && isset($this->wiki->tokens[(int)$rawMatch[1]])
                 && $this->wiki->tokens[(int)$rawMatch[1]][0] === 'Raw'
-                && $this->wiki->tokens[(int)$rawMatch[1]][1]['text'] === '')
-                || $line === "\xFE\xFE") {
-                $isEmptyRaw = true;
-            }
+                && in_array($this->wiki->tokens[(int)$rawMatch[1]][1]['text'], array('', "\n"), true);
             if ($seenVisible && $isEmptyRaw) {
                 $nextStart = $lineEnd + 1;
                 $nextLine = '';
@@ -270,9 +266,5 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
                 $oldSource, $scanConfig, array($this, 'process')
             );
         } while ($oldSource != $this->wiki->source);
-        // REFCORR121: the cross-line empty-raw sentinel is
-        // flattened in Newline (immediately before Paragraph) instead, so Div
-        // can still tell a raw-derived space from source whitespace.
-        // The sentinel is deliberately left in the source here.
     }
 }

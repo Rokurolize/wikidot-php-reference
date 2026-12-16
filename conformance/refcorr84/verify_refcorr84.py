@@ -2,14 +2,15 @@
 """Verify the REFCORR84 invisible-only empty-element propagation pins."""
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 CENSUS = Path('/home/roku/.local/state/wikijump/muse-bhl/post-agy-finish/lanes/ref-census-cn')
 sys.path.insert(0, str(CENSUS))
 import census_compare_cn as cc
@@ -126,16 +127,6 @@ def run_probe_source(root, cases):
     return out
 
 
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr84-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    shutil.copyfile(HERE / 'Tighten.php.before-refcorr84',
-                    base / 'text-wiki' / 'Text' / 'Wiki' / 'Parse' / 'Default' / 'Tighten.php')
-    return tmp, base
-
-
 def canonical_reference(html):
     rc, tidy = cc.rc.run_tidy(html)
     cc.rc.cleanup_tidy_tmp()
@@ -158,7 +149,6 @@ def main():
     sys.path.insert(0, str(ROOT / 'conformance'))
     from stage2_purify import purify_stage2_map
     expected = purify_stage2_map(ROOT, expected)
-    before_rows = purify_stage2_map(ROOT, before_rows)
     after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
@@ -194,10 +184,6 @@ def main():
     # `<div class="x">\n<p></p>\n</div>` (matching expected.json before bare
     # libtidy.so.58 erasure).
     SUPERSEDED_REFCORR126 = {
-        'control-rawpair-attributed-div': '<div class="x">\n<p></p>\n</div>',
-    }
-    SUPERSEDED_BEFORE_REFCORR126 = {
-        'variation-rawpair-unattributed-div': '<div>\n<p></p>\n</div>',
         'control-rawpair-attributed-div': '<div class="x">\n<p></p>\n</div>',
     }
     SUPERSEDED_CURRENT = {**SUPERSEDED_REFCORR88, **SUPERSEDED_REFCORR101, **SUPERSEDED_REFCORR107, **SUPERSEDED_REFCORR126}
@@ -275,13 +261,15 @@ def main():
     if canonical_reference('<p>x<span></span></p>') != '<p>x</p>':
         canonical_sanity_fail.append('purify-pass-did-not-drop-empty-span-fixture')
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-        baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
-    finally:
-        tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    # The predecessor predates unconditional purification. Compare its
+    # original bytes directly, then purify once for final-render controls.
+    baseline_raw = replay_predecessor(
+        HERE, '67fe49d305465c469c78bfe6bdc4661f41a124d8',
+        {'Tighten.php.before-refcorr84': 'text-wiki/Text/Wiki/Parse/Default/Tighten.php'},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
+    baseline_stage1 = {cid: v.rstrip('\n') for cid, v in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, baseline_stage1)
     got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
@@ -289,7 +277,7 @@ def main():
     control_identity_fail = [cid for cid in CONTROLS
                              if cid not in SUPERSEDED_CURRENT and baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items()
-                          if baseline.get(cid) != SUPERSEDED_BEFORE_REFCORR126.get(cid, want)]
+                          if baseline_stage1.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items()
                          if got.get(cid) != SUPERSEDED_CURRENT.get(cid, want)]
 

@@ -262,5 +262,19 @@
       "superseded_by": "REFCORR352",
       "reason": "REFCORR352 (refcorr352-ab03, refcorr352-ab04). Page 1470241324 enclosed the native and explicit lists in a div. At standalone EOF the unscored closer leaves one LF."
     }
+  },
+  "refcorr121": {
+    "image-crossline-raw": {
+      "expected_html": "<p>[[image <a href=\"http://e/\">http://e/</a><br />\n]]</p>",
+      "superseded_by": "REFCORR354",
+      "reason": "REFCORR354 bh01 and bh02 show that an LF-only Raw still leaves a placeholder in the image head. The earlier sentinel leak control synthesized a parsed image."
+    }
+  },
+  "refcorr152": {
+    "i288-glued-angle-crossline-next-line-text": {
+      "expected_html": "<p>leadafter</p>",
+      "superseded_by": "REFCORR354",
+      "reason": "REFCORR354 bh15 and bg09 show that the suppressed Raw drops the trailing LF as well. ViewSource of the cited page 1470267231 contains i288-live-witness-glued-angle-crossline-raw, a different input."
+    }
   }
 }

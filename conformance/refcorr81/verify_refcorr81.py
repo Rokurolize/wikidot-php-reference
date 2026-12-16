@@ -2,14 +2,15 @@
 """Verify the REFCORR81 Raw-residue angle-raw segmentation pins."""
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
+
 CENSUS = Path('/home/roku/.local/state/wikijump/muse-bhl/post-agy-finish/lanes/ref-census-cn')
 sys.path.insert(0, str(CENSUS))
 import census_compare_cn as cc
@@ -49,16 +50,6 @@ def run_batch(root, mode, cases):
     return out
 
 
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr81-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    shutil.copyfile(HERE / 'Raw.php.before-refcorr81',
-                    base / 'text-wiki' / 'Text' / 'Wiki' / 'Parse' / 'Default' / 'Raw.php')
-    return tmp, base
-
-
 def canonical_reference(html):
     rc, tidy = cc.rc.run_tidy(html)
     cc.rc.cleanup_tidy_tmp()
@@ -91,7 +82,8 @@ def main():
                    if hashlib.sha256(c['source'].encode()).hexdigest() != c['source_sha256']]
     # REFCORR85 addendum: control-doubleat-outside (`@@foo @<x>@ bar@@`) was
     # superseded by 1901-double-at-containing-complete-angle-raw (live discards
-    # a double-at raw containing a complete angle raw, emitting "" and 0 tokens).
+    # a double-at raw containing a complete angle raw). REFCORR354 shows that
+    # the empty final render still consumed both tokens.
     SUPERSEDED_REFCORR85 = {'control-doubleat-outside': ''}
     # REFCORR140 (#250) addendum: synthetic scope controls
     # control-valid-run2-overlap (`@@<<>>@@`) and control-valid-run3-overlap
@@ -130,11 +122,10 @@ def main():
         if live_canonical != ref_canonical:
             canonical_fail.append(cid)
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-    finally:
-        tmp.cleanup()
+    baseline_raw = replay_predecessor(
+        HERE, 'snapshot-102', {'Raw.php.before-refcorr81': 'text-wiki/Text/Wiki/Parse/Default/Raw.php'},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got_raw.get(cid)]
@@ -156,20 +147,19 @@ def main():
         raws = raw_tokens(tokens[cid])
         if sum(1 for tok in raws if tok[1].get('angle') is True and tok[1].get('text') == '<>') != 1:
             mechanism_fail.append(cid + ':missing-angle-raw')
-    if len(raw_tokens(tokens['1092'])) != 2 or raw_tokens(tokens['1092'])[0][1].get('text') != 'x':
-        mechanism_fail.append('1092:x-then-angle-pairing')
+    # REFCORR354 be01..be03 expose the token IDs in saved email labels.
+    for cid, angle in [('1092', '<>'), ('variation-close4-angle', 'z'), ('control-doubleat-outside', 'x')]:
+        pair = raw_tokens(tokens[cid])
+        plain = '' if cid == 'control-doubleat-outside' else 'x'
+        if [token[1] for token in pair] != [{'text': angle, 'angle': True}, {'text': plain}]:
+            mechanism_fail.append(cid + ':angle-before-double-at')
     if any(tok[1].get('text') == '' for tok in raw_tokens(tokens['1098'])):
         mechanism_fail.append('1098:empty-owner-leak')
-    if len(raw_tokens(tokens['control-doubleat-outside'])) != 0:
-        mechanism_fail.append('control:doubleat-ownership')
     # REFCORR140 (#250) addendum: control-valid-run2-overlap (`@@<<>>@@`) now
     # resolves the glued `@<<>>@` angle raw (`<>`, angle=True) between literal `@`.
     rt = raw_tokens(tokens['control-valid-run2-overlap'])
     if len(rt) != 1 or rt[0][1].get('text') != '<>' or rt[0][1].get('angle') is not True:
         mechanism_fail.append('control:valid-run2-double-raw')
-    vt = raw_tokens(tokens['variation-close4-angle'])
-    if len(vt) != 2 or vt[0][1].get('text') != 'x' or vt[1][1].get('text') != 'z' or vt[1][1].get('angle') is not True:
-        mechanism_fail.append('variation:close4-angle-pairing')
 
     before = (HERE / 'Raw.php.before-refcorr81').read_bytes()
     before_sha_ok = hashlib.sha256(before).hexdigest() == BEFORE_SHA256
