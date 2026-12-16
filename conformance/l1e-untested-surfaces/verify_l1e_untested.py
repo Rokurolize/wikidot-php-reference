@@ -113,12 +113,13 @@ B_CASES = [
      '\n<h1 id="toc0"><span><span> </span></span></h1>\n<p>body</p>\n\n'),
     ("heading-empty-atom", "+ [[span]][[/span]]\n\nbody",
      '\n<h1 id="toc0"><span><span></span></span></h1>\n<p>body</p>\n\n'),
+    # REFCORR362 leaves the authored tail adjacent to the closing tag.
     ("div-ws-atom-edge", "[[div]]\n[[span]] [[/span]]x\n[[/div]]tail",
-     '<div><p><span> </span>x</p>\n\n</div>\ntail'),
+     '<div><p><span> </span>x</p>\n\n</div>tail'),
     ("div-visible-atom-edge", "[[div]]\n[[span]]y [[/span]]x\n[[/div]]tail",
-     '<div><p><span>y</span> x</p>\n\n</div>\ntail'),
+     '<div><p><span>y</span> x</p>\n\n</div>tail'),
     ("div-ws-atom-trail-edge", "[[div]]\nx [[span]] [[/span]]\n[[/div]]tail",
-     '<div><p>x <span> </span></p>\n\n</div>\ntail'),
+     '<div><p>x <span> </span></p>\n\n</div>tail'),
 ]
 _, bout = batch("render-raw", [(n, s) for n, s, _ in B_CASES])
 for name, _src, exact in B_CASES:

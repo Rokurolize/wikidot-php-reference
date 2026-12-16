@@ -402,8 +402,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * Suppress empty attributeless div/span containers after all rules have
      * composed. Div pairs are marked with the established vanished flag so
      * their block-boundary token ownership remains visible in the token
-     * stream; their now-invisible interior placeholders are removed only
-     * after paragraph formation is complete. Remove an attributeless span
+     * stream. Keep the interior for Tidy to repair and drop nested empty
+     * elements in document order (REFCORR362). Remove an attributeless span
      * here only when its body has no Stage 1 element or visible text.
      */
     protected function suppressInvisibleOnlyContainers($source) {
@@ -463,9 +463,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
                         $endTid = $segments[$pairEnd]['token'];
                         $vanish[$startTid] = true;
                         $vanish[$endTid] = true;
-                        for ($j = $i + 1; $j < $pairEnd; $j++) {
-                            $remove[$j] = true;
-                        }
                         $found = true;
                     }
                 } elseif ($tok[0] === 'Span' && Text_Wiki_Internal_TokenTraits::isInvisibleSpanContainer($tok)) {
