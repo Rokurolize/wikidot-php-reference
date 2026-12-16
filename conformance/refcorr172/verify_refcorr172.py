@@ -4,19 +4,19 @@
 Offline verifier (zero live HTTP calls): validates captures.json provenance,
 cases.jsonl SHA-256 pins, expected.json byte-exact renders against the current
 tree, after-render.jsonl consistency, and before-render.jsonl replay via
-temporary restoration of Paragraph.php.before-refcorr172,
-Size.php.before-refcorr172, and Collapsible.php.before-refcorr172.
+the complete archived predecessor.
 """
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP = {
     "Paragraph.php.before-refcorr172": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
@@ -94,16 +94,9 @@ def main() -> int:
         if got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        for src_name, rel_dst in BEFORE_MAP.items():
-            src_file = HERE / src_name
-            assert src_file.is_file(), f"missing {src_file}"
-            shutil.copy2(src_file, tmp / rel_dst)
-        before_actual = run_batch(tmp, cases)
+    before_actual = replay_predecessor(
+        HERE, "dea07f6135ee2f217abadb352b0b3d5659eb047c", BEFORE_MAP, run_batch, cases,
+    )
 
     corrections = 0
     variations = 0

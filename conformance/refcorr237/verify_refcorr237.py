@@ -10,14 +10,15 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP: dict[str, str] = {
     "Divalign.php.before-refcorr237": "text-wiki/Text/Wiki/Parse/Default/Divalign.php"
@@ -121,26 +122,22 @@ def main() -> int:
             if line.strip()
         )
     }
-    with tempfile.TemporaryDirectory(prefix="refcorr237_before_") as td:
-        tmp_root = Path(td)
-        for sub in ("text-wiki", "wikidot-root", "harness"):
-            shutil.copytree(ROOT / sub, tmp_root / sub)
-        for src_name, rel_dst in BEFORE_MAP.items():
-            shutil.copy2(HERE / src_name, tmp_root / rel_dst)
-        replayed = run_batch(tmp_root, cases)
-        for c in cases:
-            cid = c["id"]
-            assert norm_html(replayed[cid]) == norm_html(before_rec[cid]), (
-                f"before-render replay mismatch for {cid}"
+    replayed = replay_predecessor(
+        HERE, "a954f4be8d0556b27bb2f33e7563058d16c0d2ab", BEFORE_MAP, run_batch, cases,
+    )
+    for c in cases:
+        cid = c["id"]
+        assert norm_html(replayed[cid]) == norm_html(before_rec[cid]), (
+            f"before-render replay mismatch for {cid}"
+        )
+        if c.get("role") == "correction":
+            assert norm_html(replayed[cid]) != norm_html(expected[cid]), (
+                f"correction case {cid} did not change between before and after"
             )
-            if c.get("role") == "correction":
-                assert norm_html(replayed[cid]) != norm_html(expected[cid]), (
-                    f"correction case {cid} did not change between before and after"
-                )
-            elif c.get("role") == "control":
-                assert norm_html(replayed[cid]) == norm_html(expected[cid]), (
-                    f"control case {cid} unexpectedly changed between before and after"
-                )
+        elif c.get("role") == "control":
+            assert norm_html(replayed[cid]) == norm_html(expected[cid]), (
+                f"control case {cid} unexpectedly changed between before and after"
+            )
 
     print("PASS: REFCORR237 verified {}/{} cases.".format(len(cases), len(cases)))
     return 0

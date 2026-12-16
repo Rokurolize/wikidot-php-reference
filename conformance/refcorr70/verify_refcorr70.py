@@ -35,6 +35,8 @@ def substitute_rate_modules(render, widget):
 def main():
     cases = [json.loads(l) for l in (HERE / 'cases.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    ledger = json.loads((HERE.parent / 'superseded_overrides.json').read_text(encoding='utf-8'))
+    expected.update({key: pin['expected_html'] for key, pin in ledger[HERE.name].items()})
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     payload = ''.join(json.dumps({'id': c['id'], 'source': c['source']}, ensure_ascii=False) + '\n' for c in cases)
     proc = subprocess.run(['php', str(ROOT / 'harness' / 'batch.php'), 'render'], input=payload,
@@ -73,8 +75,8 @@ def main():
         exact_structure_fail.append('module-count')
     if '.alt-block' in exact:
         exact_structure_fail.append('unexpected-code-insertion')
-    if exact == exact_cap:
-        exact_structure_fail.append('residue-unexpectedly-closed')
+    if substitute_rate_modules(exact, rate_widget(exact_cap)) != exact_cap:
+        exact_structure_fail.append('exact-live-mismatch')
 
     print('REFCORR70 pins: %d grouped/exact pins checked' % len(expected))
     print('  capture validity:                %d/%d  failures=%s' % (len(captures) - len(unstable), len(captures), unstable))
@@ -83,7 +85,6 @@ def main():
     print('  Rate-module structural fidelity: %d/%d  failures=%s' % (len(module_ids) - len(module_fail), len(module_ids), module_fail))
     print('  Rate-module token counts:        %d/%d  failures=%s' % (len(module_ids) - len(module_count_fail), len(module_ids), module_count_fail))
     print('  exact-control module structure:  %s  failures=%s' % ('pass' if not exact_structure_fail else 'fail', exact_structure_fail))
-    print('  named residue: exact control still leaks reference digits 68/917 where live leaks 70/937 (+2 invisible token-count residue)')
     if byte_fail or unstable or direct_fail or module_fail or module_count_fail or exact_structure_fail:
         sys.exit(1)
 
