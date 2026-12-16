@@ -65,14 +65,13 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
             $args['class'] = $attr['class'];
         }
         
-        // divide tabs - look for [[tab]]]...[[/tab]]
-        
-
+        // REFCORR367: reserve the shared boundary pair before the
+        // per-tab starts. Only the shared end enters the source, but
+        // the start still advances every subsequent token ID.
+        $this->wiki->addToken($this->rule, array(
+            'type' => 'tabStart', 'tabviewId' => $elId));
         $this->_endTabToken = $this->wiki->addToken($this->rule, array(
             'type' => 'tabEnd', 'tabviewId' => $elId));
-        
-        // find tabs
-        
 
         $content = preg_replace_callback(';\[\[tab(\s+[^\]]+?)?((?:\s+[a-z0-9\-_]+="[^"]+")+)?\]\](.*?)\[\[\/tab\]\]\n*;msi', array(
             $this, '_handleTab'), $content);
