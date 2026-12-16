@@ -353,6 +353,16 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             }
         }
         $rows = $validRows;
+        // REFCORR355: the outer match must include the end of the
+        // final row. A rejected tail cannot reserve row or cell IDs.
+        $lastRow = $rows[count($rows) - 1][0];
+        $gap = substr($body, $lastRow[1] + strlen($lastRow[0]));
+        $innerCloseTail = null;
+        $afterRows = $this->trailingRowContent($gap, $matches[0], $innerCloseTail);
+        if ($afterRows === null) {
+            return $this->rejectOuterOrFallback($matches, $allowNestedScan);
+        }
+
         $rowsOut = '';
         $rowCursor = $rows[0][0][1];
         foreach ($rows as $row) {
@@ -460,8 +470,29 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 . $this->wiki->addToken($this->rule, array('type' => 'rowEnd'));
             $rowCursor = $row[0][1] + strlen($row[0][0]);
         }
-        $gap = substr($body, $rowCursor);
-        $innerCloseTail = null;
+        $rowsOut .= $afterRows;
+
+        $tableAttrs = $this->buildAttrs($head, 'table');
+        $startOpts = array('type' => 'start', 'attrs' => $tableAttrs);
+        $start = $this->wiki->addToken($this->rule, $startOpts);
+        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+        if (!empty($nestedTableMap)) {
+            $rowsOut = strtr($rowsOut, $nestedTableMap);
+            if ($innerCloseTail !== null) {
+                $innerCloseTail = strtr($innerCloseTail, $nestedTableMap);
+            }
+        }
+        if ($innerCloseTail !== null) {
+            $sep = ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") ? "\n" : '';
+            return $start . $rowsOut . $end . $sep . $innerCloseTail;
+        }
+        return $start . $rowsOut . $end;
+    }
+
+    /** Return the fostered suffix, or null when the table cannot match. */
+    private function trailingRowContent($gap, $full, &$innerCloseTail)
+    {
+        $afterRows = '';
         if (trim($gap) !== '') {
             // REFCORR153 (#289) + REFCORR156 (#301) + REFCORR160 (#320, #326) +
             // REFCORR186 (#417): when trailing non-row content after the final
@@ -489,7 +520,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 $trCursor = $tr[0][1] + strlen($tr[0][0]);
             }
             if ($validTrailingRows && trim(substr($gap, $trCursor)) === '') {
-                $this->appendGap($rowsOut, $gap);
+                $this->appendGap($afterRows, $gap);
             } elseif (Text_Wiki_Internal_TableadvHelper::isTrailingContainerAndCellRowClosers($gap, $this->wiki)) {
                 // REFCORR199 (#460) + REFCORR202 (#471) + REFCORR292 (#841): when
                 // an unclosed nested [[table]] or stray [[row]]/[[cell]] inside a
@@ -508,13 +539,13 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                     $fosterPart = $nestedGapM[1];
                     $tailPart = $nestedGapM[2];
                 }
-                $this->appendFosterGapOrNestedTail($rowsOut, $innerCloseTail, $gap, $fosterPart, $tailPart);
+                $this->appendFosterGapOrNestedTail($afterRows, $innerCloseTail, $gap, $fosterPart, $tailPart);
             } elseif (preg_match('~^\s*\[\[/table\]\](.*)$~si', $gap, $innerCloseMatch)) {
                 // REFCORR167 (#350): when an inner [[table]]...[[/table]] inside
                 // a cell failed to parse and stayed literal, live closes the outer
                 // table at that inner [[/table]] and leaves the remaining suffix
                 // plus the outer [[/table]] literal after the table.
-                $outerCloser = substr($matches[0], -strlen('[[/table]]'));
+                $outerCloser = substr($full, -strlen('[[/table]]'));
                 $innerCloseTail = $innerCloseMatch[1] . $outerCloser;
             } elseif (preg_match('~^(.*\[\[/table\]\])(.*\[\[/(?:h)?cell\]\]\s*\[\[/row\]\]\s*)\z~si', $gap, $tadvGapM) === 1) {
                 // REFCORR264 (#720) + REFCORR267 (#729, #730): when an invalid inner
@@ -523,27 +554,12 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
                 // the entire $gap foster-parents before <table>; inside a nested table
                 // ($this->nestedDepth > 0), stray[[/table]] foster-parents before the inner
                 // <table> while the outer [[/cell]][[/row]] follows inner </table> in <td>.
-                $this->appendFosterGapOrNestedTail($rowsOut, $innerCloseTail, $gap, $tadvGapM[1], $tadvGapM[2]);
+                $this->appendFosterGapOrNestedTail($afterRows, $innerCloseTail, $gap, $tadvGapM[1], $tadvGapM[2]);
             } else {
-                return $this->rejectOuterOrFallback($matches, $allowNestedScan);
+                return null;
             }
         }
-
-        $tableAttrs = $this->buildAttrs($head, 'table');
-        $startOpts = array('type' => 'start', 'attrs' => $tableAttrs);
-        $start = $this->wiki->addToken($this->rule, $startOpts);
-        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
-        if (!empty($nestedTableMap)) {
-            $rowsOut = strtr($rowsOut, $nestedTableMap);
-            if ($innerCloseTail !== null) {
-                $innerCloseTail = strtr($innerCloseTail, $nestedTableMap);
-            }
-        }
-        if ($innerCloseTail !== null) {
-            $sep = ($innerCloseTail !== '' && $innerCloseTail[0] === "\n") ? "\n" : '';
-            return $start . $rowsOut . $end . $sep . $innerCloseTail;
-        }
-        return $start . $rowsOut . $end;
+        return $afterRows;
     }
 
     /**
