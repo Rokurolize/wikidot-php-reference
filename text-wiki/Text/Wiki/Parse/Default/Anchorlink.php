@@ -574,6 +574,9 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         // ends with a single newline immediately followed by a newline after
                         // the outer [[/a]], emit a Newline token so the two newlines do not
                         // fuse into a synthetic blank line (\n\n) that splits into a new <p>.
+                        // REFCORR364. This also holds before a literal closing
+                        // tag. Later rules may consume that tag or leave it
+                        // in the source. Both line breaks still count.
                         $nextPos = $fullEnd + $consumedLen;
                         // REFCORR222 (#549): when a scored [[a_]] with nested [[a]] ends its
                         // consumed tail with a blank line (\n\n) followed by a single \n +
@@ -612,8 +615,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             && substr($emitConsumed, -2) !== "\n\n"
                             && !$nextIsBqEnd
                             && (($nextPos < $srcLen && $source[$nextPos] === "\n"
-                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1 || strpos(substr($emitConsumed, 0, -1), "\n") !== false)
-                                    && !preg_match('/^\[\[\/(?:li|ul|ol|cell|hcell|row|table|tab|tabview|collapsible)\]\]/i', substr($source, $nextPos + 1)))
+                                    && ($nextPos + 1 >= $srcLen || $source[$nextPos + 1] !== "\n" || preg_match('/(?:^|\n)[ \t]*:[^\n:]*: [^\n]*\z/', $out) !== 1 || strpos(substr($emitConsumed, 0, -1), "\n") !== false))
                                 || (($numParts >= 1 || $matchHasSiblings) && trim(substr($source, $nextPos), "\n") === ''))) {
                             if ($matchHasSiblings && preg_match('/\[\[a_(?:\s.[^\]]*)?\]\][^\n]*\[\[\/a\]\]\n\z/si', $emitConsumed) === 1) {
                                 $emitConsumed = substr($emitConsumed, 0, -1)
