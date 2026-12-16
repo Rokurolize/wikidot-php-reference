@@ -864,6 +864,36 @@
       "live_html": "<ul>\n<li>lead\n<table>\n<tr>\n<td>delta</td>\n</tr>\n</table>\n<p>after</p>\n</li>\n</ul>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span>"
     },
     {
+      "id": "refcorr364-dr01",
+      "slug": "wpr-261215-yrbf-dr-01",
+      "page_id": "1470340658",
+      "classification": "correction",
+      "source": "[[div_ class=\"colmod-block\"]]\n[[ul]][[li class=\"folded\"]][[ul]]_[[/ul]][[div class=\"colmod-link-top\"]]\n[[/div]][[/div]]\n[[=]]\n||~ Anomaly Class ||\n|| Astaroth ||\n[[/=]]\n[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "99e488f409377bac13681c5d8b4c8f644e15e08e312f0cb3339d51d845afaa5c",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br />\n[[/div]]"
+    },
+    {
+      "id": "refcorr364-dr02",
+      "slug": "wpr-261215-yrbf-dr-02",
+      "page_id": "1470340659",
+      "classification": "correction",
+      "source": "[[div_ class=\"colmod-block\"]]\n[[ul]][[li class=\"folded\"]][[ul]]_[[/ul]][[div class=\"colmod-link-top\"]]\n[[/div]][[/div]]\n[[>]]\n||~ Anomaly Class ||\n|| Astaroth ||\n[[/>]]\n[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "249bf78959138dca20f63075930f43fc06b9e88db25b344f464c7200917c6fa3",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: right;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br />\n[[/div]]"
+    },
+    {
+      "id": "refcorr364-dr04",
+      "slug": "wpr-261215-yrbf-dr-04",
+      "page_id": "1470340661",
+      "classification": "correction",
+      "source": "[[div_ class=\"colmod-block\"]]\n[[ul]][[li class=\"folded\"]][[ul]]_[[/ul]][[div class=\"colmod-link-top\"]]\n[[/div]][[/div]]\n[[=]]\ninside\n[[/=]]\n[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "41ef99c3ef49eab80b887208110a44820c4644866cab4bb66cf753806ae11e5e",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: center;\">\n<p>inside</p>\n</div>\n<br />\n[[/div]]"
+    },
+    {
       "id": "refcorr364-do09",
       "slug": "wpr-261215-yrbf-do-09",
       "page_id": "1470340424",
@@ -1032,6 +1062,26 @@
       "source_sha256": "9b295e0865f7f1397e1c84f20f5a79238ed7e4d4212901bdb405a5dfe6e8bcf2",
       "saved_source_matches": true,
       "live_html": "<div>\n<ul>\n<li>X[[tt]]t[[/tt]]</li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+    },
+    {
+      "id": "refcorr364-dr05",
+      "slug": "wpr-261215-yrbf-dr-05",
+      "page_id": "1470340663",
+      "classification": "control",
+      "source": "[[div class=\"colmod-block\"]]\n[[ul]][[li class=\"folded\"]][[ul]]_[[/ul]][[div class=\"colmod-link-top\"]]\n[[/div]][[/div]]\n[[=]]\n||~ Anomaly Class ||\n|| Astaroth ||\n[[/=]]\n[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "2dbad9ed61c882149dc3fb4483fff660dec38405194a25343c98fa451eb5efed",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br />\n[[/div]]"
+    },
+    {
+      "id": "refcorr364-dr06",
+      "slug": "wpr-261215-yrbf-dr-06",
+      "page_id": "1470340664",
+      "classification": "control",
+      "source": "[[div_ class=\"colmod-block\"]]\n[[ul]][[li class=\"folded\"]][[ul]]_[[/ul]][[div class=\"colmod-link-top\"]]\n[[/div]]\n[[=]]\n||~ Anomaly Class ||\n|| Astaroth ||\n[[/=]]\n[[/li]][[/ul]]\n[[/div]]",
+      "source_sha256": "8568eac79965327ff95e1d694b6bf29f30921ba7562b36d8996027048d99d5ce",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n<br />\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br /></li>\n</ul>\n</div>"
     }
   ]
 }

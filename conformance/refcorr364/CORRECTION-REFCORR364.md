@@ -12,6 +12,12 @@ Preserve the item text and its line feeds for Newline and Paragraph. A container
 
 In a split pair of ordinary nested anchors, the two line feeds on either side of the consumed outer closing tag are distinct. The anchor rule must preserve that separation even when the next line starts with a closing tag. The do cases vary the following tag and whether it is consumed. dn01 requires both parts of this change. The first anchor contains two breaks, the paragraph after the heading ends in two breaks, and the unmatched closing tag follows the list without a break.
 
+## External bank
+
+The bank also replays issue2240-full without its enclosing div. An authenticated reread of [the full source](https://sandbox-for-codex.wikidot.com/ftml-refill12-tables-20261208-035008-6861f266) (page 1470234867, archived revision 1548873593) confirms that wrapper. Both revisions of the parser match the full 3,484-character page. dr01 saves the extracted example alone and confirms the single trailing break before its literal div closer. dr02 and dr04 vary the alignment and its body. dr05 and dr06 vary the enclosing div and its closing tag.
+
+The separate dr03 probe removes the alignment entirely. Both versions leave the final literal closer outside a paragraph after the resulting pipe table. Its saved page wraps the closer in a paragraph. That table boundary needs a separate investigation.
+
 ## Historical evidence
 
 The REFCORR85 capture for 1900-list-heading-anchor-cross contains a fragment ending at the heading. An authenticated reread of [the original page](https://sandbox-for-codex.wikidot.com/probe-audit-20261207-s6) (page 1470223899) confirmed the archived source at offset 6341. The complete section between the S6CASE_1900_03_li_heading_flat_div_anchor markers agrees with the corrected renderer in context, including toc12. This is a section comparison. Other sections include unrelated module dispatch and uppercase markup.

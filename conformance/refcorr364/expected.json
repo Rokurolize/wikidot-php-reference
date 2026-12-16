@@ -85,6 +85,9 @@
   "refcorr364-dp22": "<div class=\"wiki-note\">\n<ul>\n<li>a\n<p>[[note]]in</p>\n</li>\n</ul>\n</div>\n<p>b</p>\n<p>ctail [[/note]]</p>\n<p>para</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>",
   "refcorr364-dp23": "<div>\n<ul>\n<li>a\n<p>[[div]]in</p>\n</li>\n</ul>\n</div>\n<p>b</p>\n<p>ctail [[/div]]</p>\n<p>para</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>",
   "refcorr364-dp26": "<ul>\n<li>lead\n<table>\n<tr>\n<td>delta</td>\n</tr>\n</table>\n<p>after</p>\n</li>\n</ul>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span>",
+  "refcorr364-dr01": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br />\n[[/div]]",
+  "refcorr364-dr02": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: right;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br />\n[[/div]]",
+  "refcorr364-dr04": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: center;\">\n<p>inside</p>\n</div>\n<br />\n[[/div]]",
   "refcorr364-do09": "<p>t <a href=\"#a\">a<br /></a> <a href=\"#b\">b</a><br />\n<br />\n[[/other]]</p>\n<p>after</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>",
   "refcorr364-do10": "<p>t <a href=\"#a\">a</a><a href=\"#b\">b</a> z<br />\n<br />\n[[/other]]</p>\n<p>after</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>",
   "refcorr364-do11": "<p>t <a href=\"#a\">a<br /></a> <a href=\"#b\">b</a><br />\n<br />\n[[/div]]</p>\n<p>after</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>",
@@ -101,5 +104,7 @@
   "refcorr364-dh10": "<p><span><br />\ngamma212<br /></span></p>\n<ul>\n<li><span>a<br />\n<br /></span>\n<p><span>b</span></p>\n</li>\n</ul>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>",
   "refcorr364-do28": "<div>\n<ul>\n<li>X<span>t</span></li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>",
   "refcorr364-do29": "<div>\n<ul>\n<li>X[[note]]t[[/note]]</li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>",
-  "refcorr364-do30": "<div>\n<ul>\n<li>X[[tt]]t[[/tt]]</li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+  "refcorr364-do30": "<div>\n<ul>\n<li>X[[tt]]t[[/tt]]</li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>",
+  "refcorr364-dr05": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n</li>\n</ul>\n</div>\n<br />\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br />\n[[/div]]",
+  "refcorr364-dr06": "<div class=\"colmod-block\">\n<ul>\n<li class=\"folded\">\n<ul>\n<li style=\"list-style: none\">_</li>\n</ul>\n<div class=\"colmod-link-top\"></div>\n<br />\n<div style=\"text-align: center;\">\n<table class=\"wiki-content-table\">\n<tr>\n<th>Anomaly Class</th>\n</tr>\n<tr>\n<td>Astaroth</td>\n</tr>\n</table>\n</div>\n<br /></li>\n</ul>\n</div>"
 }

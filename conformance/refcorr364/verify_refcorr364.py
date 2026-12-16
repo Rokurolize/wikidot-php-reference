@@ -15,7 +15,7 @@ def main():
     capture = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     live = {r["id"]: r for r in capture["cases"]}
     ids = [c["id"] for c in cases]
-    if (len(ids) != 103 or len(set(ids)) != len(ids) or len(capture["cases"]) != len(ids)
+    if (len(ids) != 108 or len(set(ids)) != len(ids) or len(capture["cases"]) != len(ids)
             or set(ids) != set(live) or set(ids) != set(expected)):
         raise SystemExit("Inconsistent REFCORR364 case IDs")
     for c in cases:
