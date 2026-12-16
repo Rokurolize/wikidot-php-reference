@@ -126,6 +126,11 @@
       "expected_html": "before\n<ul>\n<li>a</li>\n</ul>\n<br />",
       "superseded_by": "REFCORR352",
       "reason": "REFCORR352 (refcorr352-z04, refcorr352-z06). The REFCORR94 batch page wrapped this source in a div. On an isolated page the leading prose stays bare and the final LF produces a break."
+    },
+    "i2498-nested-tadv-bq-list": {
+      "expected_html": "<table>\n<tr>\n<td>\n<blockquote>\n<p>q</p>\n</blockquote>\n<table>\n<tr>\n<td>inner</td>\n</tr>\n</table>\n<ul>\n<li>li1</li>\n</ul>\n</td>\n</tr>\n</table>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cf01 verifies the same source before a separate marker paragraph. The original p30 fragment at revision 1548881466 depends on the earlier unclosed table in p10. The complete saved page pwave01 and reduced pair ch02 reproduce the historic bytes. The isolated fragment nests the inner table."
     }
   },
   "refcorr168": {
@@ -275,6 +280,64 @@
       "expected_html": "<p>leadafter</p>",
       "superseded_by": "REFCORR354",
       "reason": "REFCORR354 bh15 and bg09 show that the suppressed Raw drops the trailing LF as well. ViewSource of the cited page 1470267231 contains i288-live-witness-glued-angle-crossline-raw, a different input."
+    }
+  },
+  "refcorr340": {
+    "refcorr340-05": {
+      "expected_html": "<p>[[table]]</p>\n<table class=\"i\">\n<tr>\n<td>A</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc05 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    },
+    "refcorr340-06": {
+      "expected_html": "<table class=\"x\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc06 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    },
+    "refcorr340-08": {
+      "expected_html": "<p>[[table]]</p>\n<table class=\"a\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]][[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc08 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    },
+    "refcorr340-09": {
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc09 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    },
+    "refcorr340-11": {
+      "expected_html": "<table class=\"a\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc11 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    },
+    "refcorr340-14": {
+      "expected_html": "<p>[[table]]</p>\n<table class=\"t\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc14 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    }
+  },
+  "refcorr118": {
+    "attributed-inner-control": {
+      "expected_html": "<p>[[table]]</p>\n<table class=\"i\">\n<tr>\n<td>A</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc05 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    },
+    "two-newline-seam-control": {
+      "expected_html": "<p>[[table]]</p>\n<table>\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc09 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    }
+  },
+  "refcorr85": {
+    "control-tableadv-attributed": {
+      "expected_html": "<table class=\"x\">\n<tr>\n<td>x</td>\n</tr>\n</table>\n<p>[[/table]]</p>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 cc06 verifies the same source before a separate marker paragraph. An inner table can start after an invalid outer opener, and a whitespace-introduced table head may extend to the first viable row. This supersedes a synthetic control."
+    }
+  },
+  "refcorr36": {
+    "F1000_CELL": {
+      "expected_html": "<br />\n[[/collapsible]]<br />\n[[/cell]]<br />\n[[/row]]\n<table>\n<tr>\n<td style=\"text-align: center; border: 1px solid gray; padding: 1px;\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><span style=\"font-size:smaller;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;2001-AL120の詳細</a></span></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><span style=\"font-size:smaller;\"><a class=\"collapsible-block-link\" href=\"javascript:;\">-&nbsp;2001-AL120の詳細</a></span></div>\n<div class=\"collapsible-block-content\"><br />\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\"><span style=\"font-size:smaller;\">軌道成分</span></th>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">軌道長半径</span></th>\n<td><span style=\"font-size:smaller;\">5.6779724 AU</span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">公転周期</span></th>\n<td><span style=\"font-size:smaller;\">12.17年</span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">平均軌道速度</span></th>\n<td><span style=\"font-size:smaller;\">13.58km/s</span></td>\n</tr>\n<tr>\n<th colspan=\"2\"><span style=\"font-size:smaller;\">物理成分</span></th>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">直径</span></th>\n<td><span style=\"font-size:smaller;\">1134.9km</span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">質量</span></th>\n<td><span style=\"font-size:smaller;\">4.164 x 10<sup>21</sup>kg</span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">表面重力</span></th>\n<td><span style=\"font-size:smaller;\">2.03m/s<sup>2</sup></span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">自転周期</span></th>\n<td><span style=\"font-size:smaller;\">12.880014h</span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">スペクトル分類</span></th>\n<td><span style=\"font-size:smaller;\">G</span></td>\n</tr>\n<tr>\n<th><span style=\"font-size:smaller;\">表面温度</span></th>\n<td><span style=\"font-size:smaller;\">40K - 396K</span></td>\n</tr>\n</table>\n</div>\n</div>\n</div>\n</td>\n</tr>\n</table>",
+      "superseded_by": "REFCORR358",
+      "reason": "REFCORR358 ce06 verifies the same source before a separate marker paragraph. The isolated cell reduction now matches the saved page while retaining the original canonical content check."
     }
   }
 }
