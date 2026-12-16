@@ -34,12 +34,12 @@ if (!function_exists('ref_page_id')) {
     function ref_page_id($page) { return 1000 + crc32((string) ($page ?? '')) % 1000; }
 }
 
-// The pre-created live sandbox page whose special-character title minted the
-// empty-pipe textFromTitle witnesses (muse-probe-agy-hunt-h06a). The page
-// source is registered in ref_page_map(); the title lives here because the
-// DB_PagePeer stub owns getTitleOrUnixName().
+// Sandbox titles for the empty-pipe textFromTitle fixtures. Page sources
+// live in ref_page_map(), while DB_PagePeer owns getTitleOrUnixName().
 if (!isset($GLOBALS['REF_PAGE_TITLES'])) {
     $GLOBALS['REF_PAGE_TITLES'] = array(
+        'muse-probe-r2link-free-exists' => 'probe exists',
+        'muse-probe-r2link-free-exists2' => 'probe exists2',
         'muse-probe-agy-hunt-title-target' => 'Hunt\'s "Title" & <Test>',
     );
 }
