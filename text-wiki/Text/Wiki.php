@@ -988,110 +988,85 @@ class Text_Wiki {
             'Code' => 0, 'Form' => 0
         );
 
-        $needsRenumber = false;
+        // Forms are represented by a token per line. Visible form lines
+        // stay in their original bucket, but lines swallowed by a module
+        // have no allocation on the saved page.
+        $claimable = $rawFamily + array('Form' => 0);
         $hasModuleBeforeCompact = false;
-        $hasRawBeforeCompact = false;
+        $hasClaimable = false;
         foreach ($this->tokens as $token) {
             $rule = isset($token[0]) ? $token[0] : '';
             if (isset($moduleFamily[$rule])) {
                 $hasModuleBeforeCompact = true;
-            } elseif (isset($rawFamily[$rule])) {
-                $hasRawBeforeCompact = true;
+            } elseif (isset($claimable[$rule])) {
+                $hasClaimable = true;
             }
         }
-        $needsRenumber = $hasModuleBeforeCompact && $hasRawBeforeCompact;
-        if (!$needsRenumber) {
+        if (!$hasModuleBeforeCompact || !$hasClaimable) {
             return;
         }
 
-        // In live allocation order the module family claims its body before
-        // Raw/Rawold/Html can scan it. The original Wikidot composition used above may
-        // already have allocated such an opaque token inside a module body.
-        // That token is not reachable from the post-parse source (the module
-        // token owns the body), so compact it away and restore the authored
-        // body bytes in the owning module option before renumbering. This is
-        // allocation-only unless a corrupted delimiter later probes the token
-        // numbering, which is exactly the behavior REFCORR70 pins.
+        // REFCORR70, REFCORR353: the module family claims both arguments
+        // and body before Raw. Restoring one span can expose earlier opaque
+        // placeholders inside it (e.g. Raw inside Rawold).
         $moduleOwned = array();
         $delim = $this->delim;
         $placeholderRegex = '/' . preg_quote($delim, '/') . '(\d+)'
             . preg_quote($delim, '/') . '/';
+        $restore = function ($m) use ($claimable, &$moduleOwned) {
+            $id = (int)$m[1];
+            $rule = $this->tokens[$id][0] ?? '';
+            if (!isset($claimable[$rule]) || strpos($this->source, $m[0]) !== false) {
+                return $m[0];
+            }
+            $span = $this->tokenSource[$id] ?? null;
+            if ($rule === 'Form') {
+                // Newlines already separate the placeholders. A blank
+                // line has no text option and contributes zero bytes.
+                $span = $this->tokens[$id][1]['text'] ?? '';
+            } elseif ($span === null && $rule === 'Rawold' && isset($this->tokens[$id][1]['text'])) {
+                $span = '``' . $this->tokens[$id][1]['text'] . '``';
+            }
+            if ($span === null) {
+                return $m[0];
+            }
+            $moduleOwned[$id] = true;
+            return $span;
+        };
         foreach ($this->tokens as $ownerId => $ownerToken) {
-            $ownerRule = isset($ownerToken[0]) ? $ownerToken[0] : '';
-            if (!isset($moduleFamily[$ownerRule])
-                || !isset($ownerToken[1]['module_body'])
-                || !is_string($ownerToken[1]['module_body'])) {
+            $ownerRule = $ownerToken[0] ?? '';
+            if (!isset($moduleFamily[$ownerRule])) {
                 continue;
             }
-            if (!preg_match_all($placeholderRegex, $ownerToken[1]['module_body'], $bodyPlaceholders)) {
-                continue;
-            }
-            foreach (array_unique($bodyPlaceholders[1]) as $candId) {
-                $candId = intval($candId);
-                if (!isset($this->tokens[$candId])) {
+            foreach (array('attr', 'module_body') as $field) {
+                $span = $ownerToken[1][$field] ?? null;
+                if (!is_string($span) || strpos($span, $delim) === false) {
                     continue;
                 }
-                $candRule = isset($this->tokens[$candId][0]) ? $this->tokens[$candId][0] : '';
-                if (!isset($rawFamily[$candRule])) {
-                    continue;
-                }
-                $ph = $delim . $candId . $delim;
-                if (strpos($this->source, $ph) === false) {
-                    $moduleOwned[$candId] = true;
-                }
+                // Each original span can reference only earlier tokens.
+                do {
+                    $before = $span;
+                    $span = preg_replace_callback($placeholderRegex, $restore, $span);
+                } while ($span !== $before && strpos($span, $delim) !== false);
+                $this->tokens[$ownerId][1][$field] = $span;
             }
         }
-        if ($moduleOwned) {
-            foreach ($this->tokens as $ownerId => $ownerToken) {
-                if (!isset($ownerToken[1]['module_body'])
-                    || !is_string($ownerToken[1]['module_body'])) {
-                    continue;
-                }
-                foreach (array_keys($moduleOwned) as $candId) {
-                    if (!isset($this->tokens[$candId])) {
-                        continue;
-                    }
-                    $ph = $this->delim . $candId . $this->delim;
-                    if (strpos($ownerToken[1]['module_body'], $ph) === false) {
-                        continue;
-                    }
-                    $replacement = null;
-                    if (isset($this->tokenSource[$candId])) {
-                        $replacement = $this->tokenSource[$candId];
-                    } elseif ($this->tokens[$candId][0] === 'Rawold'
-                        && isset($this->tokens[$candId][1]['text'])) {
-                        $replacement = '``' . $this->tokens[$candId][1]['text'] . '``';
-                    }
-                    if ($replacement === null) {
-                        unset($moduleOwned[$candId]);
-                        continue;
-                    }
-                    $ownerToken[1]['module_body'] = str_replace(
-                        $ph, $replacement, $ownerToken[1]['module_body']);
-                }
-                $this->tokens[$ownerId] = $ownerToken;
-            }
-            foreach (array_keys($moduleOwned) as $candId) {
-                $ph = $this->delim . $candId . $this->delim;
-                foreach ($this->tokens as $token) {
-                    if (isset($token[1]) && strpos(serialize($token[1]), $ph) !== false) {
-                        unset($moduleOwned[$candId]);
-                        break;
-                    }
-                }
-                if (isset($moduleOwned[$candId])) {
-                    foreach ($this->tokenSource as $span) {
-                        if (is_string($span) && strpos($span, $ph) !== false) {
-                            unset($moduleOwned[$candId]);
-                            break;
-                        }
-                    }
+        // Visit outer owners first. A surviving owner keeps its children
+        // reachable through its options or its recorded source.
+        krsort($moduleOwned, SORT_NUMERIC);
+        foreach (array_keys($moduleOwned) as $candId) {
+            $ph = $delim . $candId . $delim;
+            foreach ($this->tokens as $token) {
+                if (isset($token[1]) && strpos(serialize($token[1]), $ph) !== false) {
+                    continue 2;
                 }
             }
-            foreach (array_keys($moduleOwned) as $candId) {
-                unset($this->tokens[$candId]);
-                unset($this->tokenSource[$candId]);
+            foreach ($this->tokenSource as $span) {
+                if (is_string($span) && strpos($span, $ph) !== false) {
+                    continue 2;
+                }
             }
+            unset($this->tokens[$candId], $this->tokenSource[$candId]);
         }
 
         $buckets = array(0 => array(), 1 => array(), 2 => array(), 3 => array());
