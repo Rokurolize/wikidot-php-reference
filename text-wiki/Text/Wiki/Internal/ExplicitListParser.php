@@ -55,9 +55,6 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     if ((stripos($source, '[[/ul]]', $pos) === false && stripos($source, '[[/ol]]', $pos) === false)
                         || (!$isUpper && $unabsorbedOnStack > 0 && $remainingListClosers <= $unabsorbedOnStack)) {
-                        if (count($stack) > 0 && !empty($stack[count($stack) - 1]['scored']) && empty($stack[count($stack) - 1]['in_li'])) {
-                            $chunk = $this->neutralizeScoredLoosePipes($chunk);
-                        }
                         $out .= $chunk . $m[0][0];
                         continue;
                     }
@@ -122,9 +119,6 @@ class Text_Wiki_Internal_ExplicitListParser
                 } else {
                     $depth = count($stack);
                     if ($depth <= 0 || $scored) {
-                        if ($depth > 0 && !empty($stack[$depth - 1]['scored']) && empty($stack[$depth - 1]['in_li'])) {
-                            $chunk = $this->neutralizeScoredLoosePipes($chunk);
-                        }
                         $out .= $chunk . $m[0][0];
                         continue;
                     }
@@ -158,15 +152,11 @@ class Text_Wiki_Internal_ExplicitListParser
                             $stack[$depth - 2]['li_depth']++;
                             $stack[$depth - 2]['li_has_nested_li'] = true;
                         }
-                        if (!empty($top['scored']) && empty($top['in_li'])) {
-                            $chunk = $this->neutralizeScoredLoosePipes($chunk);
-                        }
                         $out .= $chunk . $m[0][0];
                         continue;
                     }
                     if (!empty($top['scored']) && !$top['in_li']) {
                         $chunk = rtrim($chunk, "\n");
-                        $chunk = $this->neutralizeScoredLoosePipes($chunk);
                     } elseif (substr($chunk, -1) === "\n") {
                         $chunk = substr($chunk, 0, -1);
                     }
@@ -385,9 +375,6 @@ class Text_Wiki_Internal_ExplicitListParser
                     if (!$opener['in_li'] && strpos($chunk, "
 ") !== false) {
                         $chunk = preg_replace('/[ \t]+(\n[ \t]*\n)/', '$1', $chunk);
-                    }
-                    if (!empty($opener['scored']) && !$opener['in_li']) {
-                        $chunk = $this->neutralizeScoredLoosePipes($chunk);
                     }
                     $out .= $chunk;
                     array_splice($stack, $foundIdx);
@@ -617,9 +604,6 @@ class Text_Wiki_Internal_ExplicitListParser
 ") !== false) {
                             $chunk = preg_replace('/[ \t]+(\n[ \t]*\n)/', '$1', $chunk);
                         }
-                        if ($depth > 0 && !empty($stack[$depth - 1]['scored']) && empty($stack[$depth - 1]['in_li'])) {
-                            $chunk = $this->neutralizeScoredLoosePipes($chunk);
-                        }
                         $out .= $chunk . $m[0][0];
                         $preserveScoredNoLiBlank = false;
                         if ($depth > 0 && !empty($stack[$depth - 1]['scored']) && empty($stack[$depth - 1]['has_li'])) {
@@ -787,13 +771,10 @@ class Text_Wiki_Internal_ExplicitListParser
                             . $this->addListTok('explicit_list_end', array('list_type' => $stack[$liFrameIdx]['emit_type'], 'trail' => ''))
                             . implode("
 ", $upperSplitBareSegs);
-                    } elseif (!$this->usesParagraphRule($stack[$liFrameIdx])
-                        || !empty($stack[$liFrameIdx]['pipe_lead'])
-                        || preg_match('/\n\|\|[^\n]*\|\|[ \t]*(?:\n|$)/', $chunk)) {
-                        // Ordinary items keep their LF runs for Deflist,
-                        // Newline and Paragraph. Pipe rows on their own
-                        // line need framing (REFCORR352). The later Tableadv
-                        // rule handles bracket tables directly (REFCORR364).
+                    } elseif (!$this->usesParagraphRule($stack[$liFrameIdx])) {
+                        // Only these legacy contexts still rebuild item segments.
+                        // Otherwise keep authored LF runs intact for Table,
+                        // Tableadv, Newline and Paragraph (REFCORR364–365).
                         $chunk = $this->formatLiChunk($chunk, $liInSpan, $liScored && !$scoredNonFinalWrap && !$upperFollowLiTrailing && !$scoredTrailingTableDivalign, $wrapLast || $scoredTrailingTableDivalign, $preserveLastBlank || $scoredTrailingSpaceBlank, !$wrapLastStrict, !$nextIsFollowLi, ($liOpenScoredSpan && !$liOpenSize) && !$spanBlankLooseTail, $scoredPipeLeadBlank);
                     }
                     $crossedTableClose = !empty($stack[$liFrameIdx]['in_table_cell'])
@@ -1346,7 +1327,7 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $sPos - 1, 1, "\n\n");
                             }
                         } else {
-                            if (empty($info['scored_li_had_blank']) || $prevLineHasPipe) {
+                            if (empty($info['scored_li_had_blank'])) {
                                 $this->wiki->tokens[$endKey][1]['no_li_root'] = true;
                                 if (!$prevLineHasPipe) {
                                     $scoredLeadNoLiRoot = true;
@@ -1355,7 +1336,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
                             }
-                            if (empty($info['scored_li_had_blank']) || (!$prevLineHasPipe && !empty($info['paragraph_flow']))) {
+                            if (empty($info['scored_li_had_blank']) || !empty($info['paragraph_flow'])) {
                                 $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $prevEnd, $leadSepLen, '');
                             } else {
                                 if (!$prevLineHasPipe
@@ -1612,17 +1593,6 @@ class Text_Wiki_Internal_ExplicitListParser
             }
         }
         return $source;
-    }
-    protected function neutralizeScoredLoosePipes($chunk)
-    {
-        if (strpos($chunk, "\n||") === false) {
-            return $chunk;
-        }
-        return preg_replace_callback('/(?:\n\|\|[^\n]*)+\z/', function ($m) {
-            return preg_replace_callback('/\n(?=\|\|)/', function () {
-                return $this->wiki->addToken('Newline', array());
-            }, $m[0]);
-        }, $chunk);
     }
     protected function prevLineEndsValidTableadv($prevLine, $beforeSpan)
     {
