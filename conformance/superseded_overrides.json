@@ -339,5 +339,12 @@
       "superseded_by": "REFCORR358",
       "reason": "REFCORR358 ce06 verifies the same source before a separate marker paragraph. The isolated cell reduction now matches the saved page while retaining the original canonical content check."
     }
+  },
+  "refcorr151": {
+    "i279-collapsible-lead-scored-ol-blank-li": {
+      "expected_html": "<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>gamma212</p>\n<ol>\n<li>ab</li>\n</ol>\n</div>\n</div>\n</div>",
+      "superseded_by": "REFCORR363",
+      "reason": "The cited w45-s7-26 and w45-s7-min-12 pages have different sources. REFCORR363 dh01 adds a separate math marker to this exact reduction. The scored closer joins the last item run to the collapsible end. dj01 and dj10–12 confirm <li>ab</li> without the marker at EOF."
+    }
   }
 }
