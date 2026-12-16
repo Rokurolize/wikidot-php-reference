@@ -112,6 +112,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         'in_scored_div' => $ctx['in_scored_div'],
                         'in_table_cell' => $inTableCell,
                         'in_container' => ($ctx['in_container'] || $inTableCell),
+                        // REFCORR359. Tableadv has not run yet. A cell can
+                        // constrain layout without establishing token scope.
+                        'in_token_container' => $ctx['in_container'],
                         'in_footnote' => $ctx['in_footnote'],
                         'pipe_lead' => ($scored && preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?[ \t]*\n(?:[ \t]*\n)*[ \t]*$/', $out) === 1),
                     );
@@ -1295,7 +1298,7 @@ class Text_Wiki_Internal_ExplicitListParser
     protected function isUnscopedList(array $frame)
     {
         return empty($frame['is_upper']) && empty($frame['in_span'])
-            && empty($frame['in_div']) && empty($frame['in_container']) && empty($frame['in_footnote']);
+            && empty($frame['in_div']) && empty($frame['in_token_container']) && empty($frame['in_footnote']);
     }
 
     protected function isInlineContinuation($id)
@@ -1385,7 +1388,9 @@ class Text_Wiki_Internal_ExplicitListParser
                 $prevLineEndsTableClose = $this->prevLineEndsValidTableadv($prevLine, $beforeSpan);
                 $prevLineHasPipe = (strpos($prevLine, '||') !== false);
                 $prevLineIsDeflist = (substr($prevLine, 0, 2) === ': ');
-                if ($scored && $insideCell && !$prevLineHasPipe) {
+                if ($scored && $insideCell && preg_match('/\[\[h?cell(?:\s[^\]]*)?\]\]$/i', $prevLine)) {
+                    $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $prevEnd, $leadSepLen, '');
+                } elseif ($scored && $insideCell && !$prevLineHasPipe) {
                     $cellSameLineMatch = (preg_match('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]((?:(?!\[\[\/?(?:h)?cell\b).)+)$/i', $prevLine, $cellLeadM) === 1);
                     $cellPrevProse = $cellSameLineMatch ? $cellLeadM[1] : (preg_match('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $prevLine) === 1 ? '' : $prevLine);
                     if ($cellPrevProse !== '' && $cellPrevProse !== '--'
@@ -1421,7 +1426,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             if ($prevLineHasPipe) {
                                 $info['scored_pipe_lead'] = true;
                             }
-                            if (empty($info['scored_li_had_blank'])) {
+                            if (empty($info['scored_li_had_blank']) || (!$prevLineHasPipe && !empty($info['unscoped']))) {
                                 $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $prevEnd, $leadSepLen, '');
                             } else {
                                 if (!$prevLineHasPipe
@@ -1588,7 +1593,7 @@ class Text_Wiki_Internal_ExplicitListParser
             $singleNlInlineTok = ($singleNlNextTok !== null && isset($this->wiki->tokens[(int)$singleNlNextTok]));
             if (substr($rest, 0, 1) === "\n" && substr($rest, 0, 2) !== "\n\n"
                 && isset($rest[1]) && ($rest[1] !== $delim || $singleNlInlineTok)
-                && (!empty($info['scored_pipe_lead']) || !$this->isMatchedTableadvCloser(substr($rest, 1), ($scored || (!empty($info['ak_none']) && preg_match('/^\[\[\/div\]\]/i', substr($rest, 1)) === 1)) ? substr($source, 0, $afterEnd) : $beforeSpan))) {
+                && (!empty($info['scored_pipe_lead']) || !$this->isOpenContainerCloser(substr($rest, 1), ($scored || (!empty($info['ak_none']) && preg_match('/^\[\[\/div\]\]/i', substr($rest, 1)) === 1)) ? substr($source, 0, $afterEnd) : $beforeSpan))) {
                 if (!$scored) {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
                 } elseif ($scoredLeadNoLiRoot || !empty($chainEndKeys)) {
@@ -1596,6 +1601,13 @@ class Text_Wiki_Internal_ExplicitListParser
                 }
                 $bqSep = !empty($info['bq_closed_in_li']) ? "\n\n" : '';
                 $source = substr($source, 0, $afterEnd) . $bqSep . substr($rest, 1);
+                continue;
+            }
+            // A scored list consumes the entire LF run before a raw
+            // closer, even when its name is unknown. Deflist sees the
+            // joined line before Tableadv can recognize a cell.
+            if ($scored && preg_match('/^\n{2,}(?=\[\[\/)/', $rest, $sep)) {
+                $source = substr($source, 0, $afterEnd) . substr($rest, strlen($sep[0]));
                 continue;
             }
             if (preg_match('/^\n{2,}/', $rest, $nm)) {
@@ -1688,16 +1700,14 @@ class Text_Wiki_Internal_ExplicitListParser
         $cellCloses = preg_match_all('/\[\[\/(?:h)?cell\]\]/i', $tblSlice, $_c2);
         return ($rowOpens >= 1 && $rowOpens === $rowCloses && $cellOpens >= 1 && $cellOpens === $cellCloses);
     }
-    protected function isMatchedTableadvCloser($text, $beforeSpan)
+    protected function isOpenContainerCloser($text, $beforeSpan)
     {
-        if (!preg_match('/^\[\[\/(h?cell|row|table|div|collapsible|tab|tabview)\]\]/i', $text, $m)) {
+        if (!preg_match('/^\[\[\/(div|collapsible|tab|tabview)\]\]/i', $text, $m)) {
             return false;
         }
         $tag = strtolower($m[1]);
         $tokMap = array('div' => 'Div', 'collapsible' => 'Collapsible', 'tab' => 'Tabview', 'tabview' => 'Tabview');
-        if (isset($tokMap[$tag])) { return $this->openTokenDepth($beforeSpan, $tokMap[$tag]) > 0; }
-        if ($tag === 'cell' || $tag === 'hcell') { return $this->isInsideOpenTableCell($beforeSpan, $text); }
-        return preg_match_all('/\[\[' . $tag . '(?:\s[^\]]*)?\]\]/i', $beforeSpan, $_m1) > preg_match_all('/\[\[\/' . $tag . '\]\]/i', $beforeSpan, $_m2);
+        return $this->openTokenDepth($beforeSpan, $tokMap[$tag]) > 0;
     }
     protected function hasStrayBlockCloser($chunk, $delim)
     {
