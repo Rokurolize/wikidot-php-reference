@@ -112,19 +112,30 @@ def observations(html):
     return out
 
 
-def mask_named_exact_residue(html):
-    h = re.sub(r'S\d{2}LN5', 'SXXLN5', html or '')
-    h = re.sub(r'</div>\d{3}o&lt;1S', '</div>XXXo&lt;1S', h)
-    return h
+def aligned_tokens(frozen):
+    """REFCORR366 adds one ordinary pair after the first alignment opener."""
+    tokens = json.loads(frozen)
+    for name, opts in tokens.values():
+        if name == 'Paragraph':
+            opts.pop('divalign_shell', None)
+    pair = [['Paragraph', {'type': side}] for side in ('start', 'end')]
+    values = list(tokens.values())
+    index = values.index(pair[0])
+    assert values[index:index + 2] == pair
+    values[index + 2:index + 2] = pair
+    return json.dumps(dict(enumerate(values, 1)), separators=(',', ':'))
 
 
 def main():
     cases = load_jsonl(HERE / 'cases.jsonl')
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
+    ledger = json.loads((HERE.parent / 'superseded_overrides.json').read_text(encoding='utf-8'))
+    expected.update({key: pin['expected_html'] for key, pin in ledger[HERE.name].items()})
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
     expected_tokens = {r['id']: r['output'] for r in load_jsonl(HERE / 'tokens.jsonl')}
     ref70_caps = json.loads((REF70 / 'captures.json').read_text(encoding='utf-8'))
-    ref70_expected = json.loads((REF70 / 'expected.json').read_text(encoding='utf-8'))
+    ref70_expected = ledger['refcorr70']['exact']['expected_html']
+    expected_tokens['exact-nofnb'] = aligned_tokens(expected_tokens['exact-nofnb'])
 
     got_render = run_batch('render', cases)
     got_tokens = run_batch('tokens', cases)
@@ -167,23 +178,13 @@ def main():
     exact_failures = []
     if exact != ref70_caps['exact']['html']:
         exact_failures.append('ablated-live-differs-from-unablated-live')
-    if got_render['exact-nofnb'] != ref70_expected['exact']:
+    if got_render['exact-nofnb'] != ref70_expected:
         exact_failures.append('ablated-reference-differs-from-unablated-reference')
     obs_live = observations(exact)
-    obs_ref = observations(exact_ref)
     if obs_live.get('before_ln5') != '70' or obs_live.get('after_s6ms') != ['937', '937']:
         exact_failures.append('live-digit-pin')
-    if obs_ref.get('before_ln5') != '68' or obs_ref.get('after_s6ms') != ['917', '917']:
-        exact_failures.append('reference-digit-pin')
-    if len(exact) != len(exact_ref):
-        exact_failures.append('exact-length-difference')
-    else:
-        char_diffs = [(i, exact_ref[i], exact[i]) for i in range(len(exact)) if exact[i] != exact_ref[i]]
-        if [(r, l) for _i, r, l in char_diffs] != [('6', '7'), ('8', '0'), ('1', '3'), ('1', '3')]:
-            exact_failures.append('non-digit-or-extra-byte-difference')
-    exact_masked_fail = []
-    if canonical(mask_named_exact_residue(exact)) != canonical(mask_named_exact_residue(exact_ref)):
-        exact_masked_fail.append('exact-nofnb')
+    if exact_ref != exact:
+        exact_failures.append('unmasked-live-byte-difference')
 
     zero_family_fail = []
     for cid in ['fnb-before', 'fnb-after', 'exact-nofnb', 'newline-ladder']:
@@ -199,12 +200,10 @@ def main():
     print('  one-purify canonical controls:      %d/%d  failures=%s' % (len(exact_ids) - len(canonical_fail), len(exact_ids), canonical_fail))
     print('  empty-footnoteblock zero-shift:     %s  failures=%s' % ('pass' if not fnb_fail else 'fail', fnb_fail))
     print('  newline-ladder zero-shift:          %s  failures=%s' % ('pass' if not ladder_fail else 'fail', ladder_fail))
-    print('  exact-ablation digit residue pin:   %s  failures=%s' % ('pass' if not exact_failures else 'fail', exact_failures))
-    print('  exact ablation masked canonical:    %s  failures=%s' % ('pass' if not exact_masked_fail else 'fail', exact_masked_fail))
+    print('  unmasked exact-ablation live pin:   %s  failures=%s' % ('pass' if not exact_failures else 'fail', exact_failures))
     print('  zero Footnoteblock token pin:       %s  failures=%s' % ('pass' if not zero_family_fail else 'fail', zero_family_fail))
-    print('  adjudication: measurement closure; no parser correction (Footnoteblock and Newline/Paragraph invisible-allocation hypotheses ruled out)')
     if (byte_fail or token_fail or invalid or exact_fail or canonical_fail or fnb_fail or ladder_fail
-            or exact_failures or exact_masked_fail or zero_family_fail):
+            or exact_failures or zero_family_fail):
         sys.exit(1)
 
 

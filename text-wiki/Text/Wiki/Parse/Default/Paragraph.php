@@ -1026,13 +1026,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         return !$seenItemEnd;
     }
 
-    /**
-     * Wrap a trimmed paragraph run in start/end tokens. Every wrapping
-     * site in process() emits the identical token pair and "\n\n" trailer;
-     * $extraOpts carries the rare site-specific flag (divalign shell).
-     */
-    protected function wrapParagraphRun($trimmedRun, array $extraOpts = array()) {
-        $opts = array_merge(array('type' => 'start'), $extraOpts);
+    protected function wrapParagraphRun($trimmedRun) {
+        $opts = array('type' => 'start');
         $start = $this->wiki->addToken($this->rule, $opts);
         $opts['type'] = 'end';
         $end = $this->wiki->addToken($this->rule, $opts);
@@ -1072,7 +1067,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $hasSkippedBlock = false;
         $hasAnchor = false;
         $hasHoriz = false;
-        $hasSpanEnd = false;
 
         foreach ($segments as $seg) {
             if (!isset($seg['token'])) {
@@ -1145,8 +1139,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 return $run;
             } elseif ($ruleLower === 'image' && empty($tok[1]['align'])) {
                 return $run;
-            } elseif ($rule === 'Span' && $type === 'end') {
-                $hasSpanEnd = true;
             } elseif ($ruleLower === 'anchor') {
                 $hasAnchor = true;
             } elseif ($ruleLower === 'horiz') {
@@ -1347,22 +1339,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             return $this->wrapParagraphRun($trimmedRun);
         }
         if (isset($this->skipMap[$token_type])) {
-            if ($token_type === 'divalign') {
-                if ($trimmedRun === $delim . $key . $delim) {
-                    return $this->wrapParagraphRun($trimmedRun, array('divalign_shell' => true));
-                }
-                // REFCORR91 (#2343) / REFCORR180 (#400): when a Divalign end
-                // token shares a run with a closing Span token (e.g.
-                // `</div><br /></span>`) or was cross-paired out of a
-                // Blockquote (`> [[>]]` closed by `[[/>]]` outside blockquote),
-                // live wraps the run in <p>...</p> so Stage 2 libtidy preserves
-                // the trailing `<p><br />\nC</p>` after discarding the orphan
-                // `</div>`.
-                if (isset($this->wiki->tokens[$key][1]['type'])
-                    && $this->wiki->tokens[$key][1]['type'] === 'end'
-                    && ($hasSpanEnd || !empty($this->wiki->tokens[$key][1]['crossed_blockquote']))) {
-                    return $this->wrapParagraphRun($trimmedRun);
-                }
+            // REFCORR366: alignment boundaries take ordinary paragraphs,
+            // including when joined to prose or an inline list. Another
+            // block in the run can still suppress the paragraph.
+            if ($token_type === 'divalign' && (!$hasSkippedBlock || $hasInlineList)) {
+                return $this->wrapParagraphRun($trimmedRun);
             }
             // this type of token should not have paragraphs applied to it.
             // return the entire matched text.

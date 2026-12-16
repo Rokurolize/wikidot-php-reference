@@ -56,7 +56,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
      *
      */
     
-    function process($matches, $inSize = false, $endMode = 'none') {
+    function process($matches) {
         $align = $matches[1];
         $content = $matches[2];
         
@@ -75,58 +75,9 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         
         $start = $this->wiki->addToken($this->rule, $options);
         
-        // REFCORR180 (#400): detect when this Divalign block was opened inside
-        // a Blockquote and closed outside it (unmatched Blockquote:end in body).
-        $endOpts = array('type' => 'end');
-        $delim = $this->wiki->delim;
-        if (strpos($content, $delim) !== false
-            && preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $content, $tms)) {
-            $bqDepth = 0;
-            foreach ($tms[1] as $tidStr) {
-                $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
-                if ($tok !== null && $tok[0] === 'Blockquote' && isset($tok[1]['type'])) {
-                    if ($tok[1]['type'] === 'start') {
-                        $bqDepth++;
-                    } elseif ($tok[1]['type'] === 'end') {
-                        $bqDepth--;
-                        if ($bqDepth < 0) {
-                            $endOpts['crossed_blockquote'] = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        $end = $this->wiki->addToken($this->rule, $endOpts);
-        
-        // REFCORR227 (#581): when Divalign sits inside an open [[size]] span,
-        // live Wikidot wraps standalone Divalign:start in real <p>...</p> rather
-        // than silent divalign_shell, so Stage 2 libtidy emits
-        // <span style="font-size:...;"><br />\n<br /></span> inside the div.
-        // Prepending an empty-rendering Size atom prevents Paragraph's
-        // divalign_shell suppression without altering rendered Stage 1 HTML.
-        $leadAtom = $inSize
-            ? $this->wiki->addToken('Size', array('type' => 'empty'))
-            : '';
-        // REFCORR232 (#599): when Divalign:end inside an open [[size]]/[[span]]
-        // sits in a standalone paragraph run (followed by blank line \n\n) or
-        // immediately precedes a consecutive alignment block (single \n),
-        // Stage 1 HTML wraps the run starting at </div> in <p>...</p> so Stage 2
-        // Tidy places <p><span id="u-..."></span></p> inside the closing <div>.
-        // When the following block is a segmented center [[=]] (where Newline's
-        // _insertDivalignSegmentBreaks() already supplies the two <br />s),
-        // emit an empty <p></p> before Divalign:end so Paragraph does not also
-        // wrap the following Divalign:start in an orphan </p>.
-        $endAtom = '';
-        if ($endMode === 'size_atom') {
-            $endAtom = $this->wiki->addToken('Size', array('type' => 'empty'));
-        } elseif ($endMode === 'empty_p') {
-            $endAtom = $this->wiki->addToken('Span', array('type' => 'start', 'args' => array()))
-                . $this->wiki->addToken('Span', array('type' => 'end'))
-                . "\n\n";
-        }
-        return $leadAtom . $start . "\n\n" . $content . "\n\n" . $endAtom . $end;
-    
+        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+
+        return $start . "\n\n" . $content . "\n\n" . $end;
     }
 
     function parse() {
@@ -139,175 +90,6 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
     /**
      * REFCORR16: linear-time scan replacing the whole-document recursive (?R) preg_replace_callback, whose PCRE JIT stack exhaustion silently wiped large documents (measured on real pages in the package 2.1 holdout). The public $regex remains the definitional pattern; the scanner reproduces the pattern's pairing semantics exactly, including PCRE's preference order at each body position (closer first, then a complete nested block, then one character) and its demotion backtrack: a nested block that leaves the enclosing block unclosable is demoted to literal text so the enclosing block can close at the nested block's closer.
      */
-    /**
-     * REFCORR227 (#581): return array($needsLeadAtom, $inInlineScope) for an
-     * open [[size]] span at $offset: whether it requires a real <p>...</p>
-     * wrapper around Divalign:start (matching live
-     * Wikidot's Stage 1 HTML so Stage 2 libtidy emits the <br /><br /> span).
-     * Mirrors Newline::_insertDivalignSegmentBreaks() exclusions:
-     *  - Ignore [[size]] spans that leaked out of an enclosing block
-     *    (Div, Footnoteitem, Footnoteblock, or literal [[collapsible]]).
-     *  - For center alignment (`=`), defer to Newline::_insertDivalignSegmentBreaks()
-     *    when an earlier center Divalign already segmented the open [[size]] span.
-     */
-    private function _sizeScopeFlags($src, $offset, $marker) {
-        $delim = $this->wiki->delim;
-        if ($offset <= 0 || strpos($src, $delim) === false) {
-            return array(false, false);
-        }
-        $prefix = substr($src, 0, $offset);
-        $q = preg_quote($delim, '/');
-        $pattern = '/' . $q . '(\d+)' . $q . '|\[\[(\/)?collapsible(?:\s[^\]]*)?\]\]|\[\[\/\=\]\]/i';
-        if (!preg_match_all($pattern, $prefix, $ms, PREG_OFFSET_CAPTURE)) {
-            return array(false, false);
-        }
-        static $enclosingBlockRules = array(
-            'Div' => true, 'Collapsible' => true,
-            'Footnoteitem' => true, 'Footnoteblock' => true,
-        );
-        $blockBalance = 0;
-        $openSizes = array();
-        foreach ($ms[0] as $i => $wholem) {
-            $text = $wholem[0];
-            if ($text[0] === $delim) {
-                $tid = (int)$ms[1][$i][0];
-                $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
-                if ($tok === null || !isset($tok[1]['type'])) {
-                    continue;
-                }
-                $rule = $tok[0];
-                $type = $tok[1]['type'];
-                if (isset($enclosingBlockRules[$rule])) {
-                    if ($type === 'start') {
-                        $blockBalance++;
-                    } elseif ($type === 'end') {
-                        $blockBalance--;
-                        foreach ($openSizes as $k => $st) {
-                            if ($blockBalance < $st['block_balance0']) {
-                                $openSizes[$k]['crossed'] = true;
-                            }
-                        }
-                    }
-                } elseif ($rule === 'Size' || $rule === 'Span') {
-                    // REFCORR230 (#587): track both Size and Span inline scopes.
-                    if ($type === 'start') {
-                        $openSizes[] = array(
-                            'rule' => $rule,
-                            'block_balance0' => $blockBalance,
-                            'crossed' => false,
-                            'segmented' => false,
-                        );
-                    } elseif ($type === 'end') {
-                        for ($k = count($openSizes) - 1; $k >= 0; $k--) {
-                            if ($openSizes[$k]['rule'] === $rule) {
-                                array_splice($openSizes, $k, 1);
-                                break;
-                            }
-                        }
-                    }
-                } elseif ($rule === 'Divalign' && $type === 'end') {
-                    // Already-processed center Divalign:end segments open sizes.
-                    $prevTok = isset($this->wiki->tokens[$tid - 1]) ? $this->wiki->tokens[$tid - 1] : null;
-                    if ($prevTok && $prevTok[0] === 'Divalign'
-                        && isset($prevTok[1]['align']) && $prevTok[1]['align'] === 'center') {
-                        foreach ($openSizes as $k => $st) {
-                            if (!$st['crossed']) {
-                                $openSizes[$k]['segmented'] = true;
-                            }
-                        }
-                    }
-                }
-            } elseif (strncasecmp($text, '[[/collapsible', 14) === 0) {
-                $blockBalance--;
-                foreach ($openSizes as $k => $st) {
-                    if ($blockBalance < $st['block_balance0']) {
-                        $openSizes[$k]['crossed'] = true;
-                    }
-                }
-            } elseif (strncasecmp($text, '[[collapsible', 13) === 0) {
-                $blockBalance++;
-            } elseif ($text === '[[/=]]') {
-                foreach ($openSizes as $k => $st) {
-                    if (!$st['crossed']) {
-                        $openSizes[$k]['segmented'] = true;
-                    }
-                }
-            }
-        }
-        // One scan yields both flags: the lead-atom flag defers to Newline
-        // segmentation for a center block whose first uncrossed scope is
-        // already segmented, while the inline-scope flag (the old second
-        // call with the '>' marker, which never defers) is simply whether
-        // any uncrossed Size/Span scope is open at $offset.
-        $isCenter = ($marker === '=');
-        foreach ($openSizes as $st) {
-            if ($st['crossed']) {
-                continue;
-            }
-            return array(!($isCenter && $st['segmented']), true);
-        }
-        return array(false, false);
-    }
-
-    /**
-     * REFCORR237 (#622): return true when $offset lies inside an already-tokenized
-     * enclosing Divalign:start...Divalign:end block (i.e. Pass 2+ nested alignment).
-     */
-    private function _inEnclosingDivalign($src, $offset) {
-        return $this->_tokenDepthPositive($src, $offset, 'Divalign');
-    }
-
-    /**
-     * REFCORR243 (#645): return true when $offset lies inside an already-tokenized
-     * open Anchor:start...Anchor:end block.
-     */
-    private function _inOpenAnchor($src, $offset) {
-        return $this->_tokenDepthPositive($src, $offset, 'Anchor');
-    }
-
-    private function _tokenDepthPositive($src, $offset, $rule) {
-        $delim = $this->wiki->delim;
-        if ($offset <= 0 || strpos($src, $delim) === false) {
-            return false;
-        }
-        $prefix = substr($src, 0, $offset);
-        $q = preg_quote($delim, '/');
-        if (!preg_match_all('/' . $q . '(\d+)' . $q . '/', $prefix, $ms)) {
-            return false;
-        }
-        $depth = 0;
-        foreach ($ms[1] as $tidStr) {
-            $tok = isset($this->wiki->tokens[(int)$tidStr]) ? $this->wiki->tokens[(int)$tidStr] : null;
-            if ($tok !== null && $tok[0] === $rule && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'start') {
-                    $depth++;
-                } elseif ($tok[1]['type'] === 'end' && $depth > 0) {
-                    $depth--;
-                }
-            }
-        }
-        return $depth > 0;
-    }
-
-    /**
-     * REFCORR241 (#636): return true when an alignment block's body contains an
-     * unclosed alignment opener whose matching closer appears after $afterEnd
-     * (interleaved/crossed alignment closers such as [[=]]..[[>]]..[[/=]]..[[/>]]).
-     */
-    private function _hasInterleavedDivalign($body, $src, $afterEnd) {
-        if (!preg_match_all('/(?:^|\n)\[\[(=|<|>|==)\]\]\n/', $body, $om)) {
-            return false;
-        }
-        $tail = substr($src, $afterEnd);
-        foreach ($om[1] as $marker) {
-            $close = '[[/' . $marker . ']]';
-            if (strpos($body, $close) === false && strpos($tail, $close) !== false) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private function _scanDivalign($src) {
         $n = strlen($src);
         $out = '';
@@ -328,35 +110,8 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
                 $pos = $cand + 1;
                 continue;
             }
-            list($inSize, $inInlineScope) = $this->_sizeScopeFlags($src, $cand, $m[1][1]);
             $out .= substr($src, $last, $cand - $last);
-            $afterEnd = $m[0];
-            $endMode = 'none';
-            if ($inInlineScope && $afterEnd < $n && $src[$afterEnd] === "\n") {
-                if ($afterEnd + 1 < $n && $src[$afterEnd + 1] === "\n") {
-                    $endMode = 'size_atom';
-                } elseif (preg_match('/\G\[\[(=|<|>|==)\]\]\n/', $src, $nextM, 0, $afterEnd + 1)) {
-                    $nextMarker = $nextM[1];
-                    $nextSegmentedCenter = ($nextMarker === '=' && ($m[1][1] === '=' || !$inSize));
-                    $endMode = $nextSegmentedCenter ? 'empty_p' : 'size_atom';
-                } elseif ($this->_inEnclosingDivalign($src, $cand)
-                    || $this->_hasInterleavedDivalign($m[1][2], $src, $afterEnd)) {
-                    // REFCORR237 (#622): a nested alignment block inside an open
-                    // [[span]]/[[size]] followed by tail text before the outer
-                    // alignment closer needs <p>...</p> around Divalign:end + tail
-                    // so Stage 2 Tidy preserves the trailing <br /><br /> before </div>.
-                    // REFCORR241 (#636): same when alignment closers are interleaved.
-                    $endMode = 'size_atom';
-                }
-            } elseif ($afterEnd < $n && $src[$afterEnd] === "\n"
-                && $this->_inEnclosingDivalign($src, $cand)
-                && $this->_inOpenAnchor($src, $cand)) {
-                // REFCORR243 (#645): nested Divalign inside an open [[a]] whose
-                // closing </div> is followed by a scored [[a_]] before the outer
-                // Divalign:end needs <p>...</p> so Stage 2 Tidy preserves <br /><br />.
-                $endMode = 'size_atom';
-            }
-            $out .= $this->process($m[1], $inSize, $endMode);
+            $out .= $this->process($m[1]);
             $last = $m[0];
             $pos = $m[0];
         }

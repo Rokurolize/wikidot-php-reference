@@ -264,9 +264,6 @@ class Text_Wiki_Internal_TokenTraits
             && isset($opts['type']) && $opts['type'] === 'empty' && !isset($opts['ws_pair'])) {
             return true;
         }
-        if ($tok[0] === 'Paragraph' && !empty($opts['divalign_shell'])) {
-            return true;
-        }
         return false;
     }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify REFCORR102 Newline::_insertDivalignSegmentBreaks() pins (Rokurolize/wikidot-php-reference#126).
+"""Verify REFCORR102 alignment pins (Rokurolize/wikidot-php-reference#126).
 
 Pinned against saved live Wikidot batch page:
   - URL: https://sandbox-for-codex.wikidot.com/ad6-realworld-top30-20261208-223759-826c7688
@@ -91,7 +91,9 @@ def main() -> int:
             got[row['id']] = row.get('output', '').rstrip('\n')
 
     failures = []
+    ledger = json.loads((ROOT / "conformance/superseded_overrides.json").read_text(encoding="utf-8"))
     for cid, _, want in CASES:
+        want = ledger["refcorr102"].get(cid, {}).get("expected_html", want)
         actual = got.get(cid)
         if actual != want:
             failures.append((cid, want, actual))
