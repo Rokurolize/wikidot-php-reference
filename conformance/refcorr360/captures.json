@@ -1,0 +1,1167 @@
+{
+  "suite": "REFCORR360",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A, sequential saves paced at 5.0s, authenticated GET #page-content and AMC ViewSourceModule by numeric page ID",
+  "cases": [
+    {
+      "id": "refcorr360-cj27",
+      "slug": "wpr-261215-yrbf-cj-27",
+      "page_id": "1470337763",
+      "classification": "correction",
+      "source": "[[footnote]]a\n [!-- gap --]\nb[[/footnote]]\n\n[reader@example.org [[$cm$]]]",
+      "source_sha256": "82d01c8b3a4ad946e864c30251ec0d30f4bbef6295edb21750f9cc99249e38d3",
+      "saved_source_matches": true,
+      "live_html": "<p><sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl04",
+      "slug": "wpr-261215-yrbf-cl-04",
+      "page_id": "1470337815",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "9be5d955b23dabe9793292413f9223d1f3a0d567cc6f2df4824347a56aae82ba",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl05",
+      "slug": "wpr-261215-yrbf-cl-05",
+      "page_id": "1470337816",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n \nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "abdd8f1656745cbb27b4e1be3f3eb0c9e37065a4e2ccb9eb63793fd0c636ed0a",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl06",
+      "slug": "wpr-261215-yrbf-cl-06",
+      "page_id": "1470337817",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n [!--x--]\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "ebbf364ef02eaba444de9a0a141a4e876e631390e8d57763df20a18a3dcb7222",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl12",
+      "slug": "wpr-261215-yrbf-cl-12",
+      "page_id": "1470337825",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\nc\n\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "0b84dc72473c85cbaac822c5fd384047e111f8f12b0daa416e8b2a73b206f74b",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>c</p>\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl14",
+      "slug": "wpr-261215-yrbf-cl-14",
+      "page_id": "1470337827",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n[!--z--]\n\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "f4a576c697777ece7faebb7457563281d2aba9dc8b2de36a54a0117c0664adba",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl17",
+      "slug": "wpr-261215-yrbf-cl-17",
+      "page_id": "1470337830",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\n[[div]]\nq\n[[/div]][[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "ee3067cf52b3432f60436c05f2aa08ff2e51e168bff15c02c94b094dedf8a14c",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<div>\n<p>q</p>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl18",
+      "slug": "wpr-261215-yrbf-cl-18",
+      "page_id": "1470337831",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\n* one[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "568f8a6e1b7d314fec6a7512946f6562e941392758b0ec526cb9eebef640d327",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>one</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl19",
+      "slug": "wpr-261215-yrbf-cl-19",
+      "page_id": "1470337832",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\n> q[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "4f081fdd61cd553827807fe1efc1ab287a286a0bf6796c2d5f0f41bef70fbb13",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<blockquote>\n<p>q</p>\n</blockquote>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl21",
+      "slug": "wpr-261215-yrbf-cl-21",
+      "page_id": "1470337834",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\n----\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "cbbd52cba5d68be8f1308ff4351c39942fd830fe687acc3ba290909670e2b8ad",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<hr />\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl22",
+      "slug": "wpr-261215-yrbf-cl-22",
+      "page_id": "1470337835",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\n[[$x$]][[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "47c8434b72b40d8096a555bcbdd01b686dd27f1935e4bc52645f76cb909ba634",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p><span class=\"math-inline\">$x$</span></p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl23",
+      "slug": "wpr-261215-yrbf-cl-23",
+      "page_id": "1470337836",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\n@@x@@[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "6434195c00ecdbdb96465d58ce19874155e08b02a4370f486920137c71ce0bf3",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p><span style=\"white-space: pre-wrap;\">x</span></p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl28",
+      "slug": "wpr-261215-yrbf-cl-28",
+      "page_id": "1470337841",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\nb[[/footnote]][[footnoteblock title=\"End\"]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "a57b7c00c92573b9f2b54d8c7de61bd49f8c8e9dba4ef5eacdf85fe34529a8cf",
+      "saved_source_matches": true,
+      "live_html": "W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup><br />\n<div class=\"footnotes-footer\">\n<div class=\"title\">End</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>b</p>\n</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+    },
+    {
+      "id": "refcorr360-cl30",
+      "slug": "wpr-261215-yrbf-cl-30",
+      "page_id": "1470337844",
+      "classification": "correction",
+      "source": "W[[footnote]]a\n\nk\n\nb[[/footnote]][[footnoteblock title=\"End\"]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "2376f4398048a94e03a4fc00bb1eaf6d8f1a01bd8ea36a98791f870ba65482d5",
+      "saved_source_matches": true,
+      "live_html": "W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup><br />\n<div class=\"footnotes-footer\">\n<div class=\"title\">End</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>k</p>\n<p>b</p>\n</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cp01",
+      "slug": "wpr-261215-yrbf-cp-01",
+      "page_id": "1470337984",
+      "classification": "correction",
+      "source": "Intro[[footnote]]prefix\n\nsecond\n\nthird[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "633aa29285dc933fffc16c580b83839b10513155f2efe04f6526462f63b838e3",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. prefix\n<p>second</p>\n<p>third</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp04",
+      "slug": "wpr-261215-yrbf-cp-04",
+      "page_id": "1470337988",
+      "classification": "correction",
+      "source": "Intro[[footnote]]lead\n\n[[a href=\"#top\"]]A[[/a]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "d125b6dc17d4badf6565afc56929cd72cacad791936f1adf91f002832528cb73",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. lead\n<p><a href=\"#top\">A</a></p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp05",
+      "slug": "wpr-261215-yrbf-cp-05",
+      "page_id": "1470337989",
+      "classification": "correction",
+      "source": "Intro[[footnote]]lead\n\n||a||b||[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "041ba5fe1787f0c0ec74ce5447eb7beffd5364e6a812377a8735a5c94e70d020",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. lead\n<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp07",
+      "slug": "wpr-261215-yrbf-cp-07",
+      "page_id": "1470337991",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[table]][[row]][[cell]]b[[/cell]][[/row]][[/table]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "f7a3d70f9baec0b8054ddc4a71bc3d337349d2f6a742fd7ae21f428642b1c105",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<table>\n<tr>\n<td>b</td>\n</tr>\n</table>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp10",
+      "slug": "wpr-261215-yrbf-cp-10",
+      "page_id": "1470337994",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[code]]\nb\n[[/code]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "968f378c20572f4d2979984ab05df4bda622b5f275abeb2dc5294d6585b3a2d9",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>[[code]]<br />\nb<br />\n[[/code]]</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp12",
+      "slug": "wpr-261215-yrbf-cp-12",
+      "page_id": "1470337996",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[note]]\nb\n[[/note]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "095af5ecf58896b9cc0ce7f12c008f9594408eab077c12a587847ec41682d2b3",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<div class=\"wiki-note\">\n<p>b</p>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp14",
+      "slug": "wpr-261215-yrbf-cp-14",
+      "page_id": "1470337998",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n: k : v[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "ca31940b6ad706a1541ef86cd954faee2894eca726adfde76deba8cce8840747",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<dl>\n<dt>k</dt>\n<dd>v</dd>\n</dl>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp16",
+      "slug": "wpr-261215-yrbf-cp-16",
+      "page_id": "1470338000",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n\n \n@@ @@[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "9acba914b80760036ad2e704a42ddeca12647f3a44130bc16b1ade8b23de958c",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p><span style=\"white-space: pre-wrap;\">&#32;</span></p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp19",
+      "slug": "wpr-261215-yrbf-cp-19",
+      "page_id": "1470338003",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n@@@@\n\nb[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "19a1bab28473bfc3ca0490b6877d114ad1ffc49822710db280a3962980e919cd",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp20",
+      "slug": "wpr-261215-yrbf-cp-20",
+      "page_id": "1470338005",
+      "classification": "correction",
+      "source": "Intro[[footnote]]1\n\n2[[/footnote]] then Intro[[footnote]]3\n\n4[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "93b453fb646871793340be140a087f96e13d6268ab3bc6f655781fbd3a2dd6a4",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> then Intro<sup class=\"footnoteref\"><a id=\"footnoteref-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-2')\">2</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. 1\n<p>2</p>\n</div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>. 3\n<p>4</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp22",
+      "slug": "wpr-261215-yrbf-cp-22",
+      "page_id": "1470338007",
+      "classification": "correction",
+      "source": "Intro[[footnote]]1\n\n2[[/footnote]] then Intro[[footnote]]3\n\n4\n\n5[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "101e5045d3c86d9455099129496d0cec1540111ed4fb90c62b9672a82e5d4a36",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> then Intro<sup class=\"footnoteref\"><a id=\"footnoteref-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-2')\">2</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. 1\n<p>2</p>\n</div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>. 3\n<p>4</p>\n<p>5</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp25",
+      "slug": "wpr-261215-yrbf-cp-25",
+      "page_id": "1470338010",
+      "classification": "correction",
+      "source": "Intro[[footnote]]X\n\nY[[/footnote]]\n[[footnoteblock title=\"Notes\"]]\n\n[[footnoteblock]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "56c89ef6f088f0db4a820e741874a45b934b4fbdd410381c77a4b092613fbbf2",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Notes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. X\n<p>Y</p>\n</div>\n</div>\n<p>[[footnoteblock]]</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cp26",
+      "slug": "wpr-261215-yrbf-cp-26",
+      "page_id": "1470338011",
+      "classification": "correction",
+      "source": "Intro[[footnote]]X\n\nY[[/footnote]]\n[[footnoteblock]]\n\nnextIntro[[footnote]]X\n\nY[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "b0e4b4dafc33d80f242637bc76f1939a2ff19c970c9b883ed3a22261cefb03f5",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. X\n<p>Y</p>\n</div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>. X\n<p>Y</p>\n</div>\n</div>\n<p>nextIntro<sup class=\"footnoteref\"><a id=\"footnoteref-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-2')\">2</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>"
+    },
+    {
+      "id": "refcorr360-cr03",
+      "slug": "wpr-261215-yrbf-cr-03",
+      "page_id": "1470338052",
+      "classification": "correction",
+      "source": "Intro[[footnote]][[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "96fa46be33f6e0e4743ce355af57dec31ffcf46217713f1d957e7d2206836763",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>bc</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr04",
+      "slug": "wpr-261215-yrbf-cr-04",
+      "page_id": "1470338054",
+      "classification": "correction",
+      "source": "Intro[[footnote]][[ul]]\n[[li]]b\n\nc\n\nd[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "615da0930473e6595ff40b916e3c6cdf34b997aa3e6aefa405d8bebc564ca11e",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>b\n<p>c</p>\nd</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr05",
+      "slug": "wpr-261215-yrbf-cr-05",
+      "page_id": "1470338055",
+      "classification": "correction",
+      "source": "Intro[[footnote]][[ul]]\n[[li]]b\n> q[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "9957e70ba0877f41ab9243681a6a96c908882336a047a3d911b56cdfc2130d7e",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>b\n<blockquote>q</blockquote>\n</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr08",
+      "slug": "wpr-261215-yrbf-cr-08",
+      "page_id": "1470338059",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "d1a0f1797531639773b741011c442b28cd32e8e750ea647e2180d6e2b2d95dec",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<ul>\n<li>bc</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr11",
+      "slug": "wpr-261215-yrbf-cr-11",
+      "page_id": "1470338063",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "4aae3f47686e61d922f8f1c3fcf89142234f39bdb343ec7b25b0a8bc5c1baaeb",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr14",
+      "slug": "wpr-261215-yrbf-cr-14",
+      "page_id": "1470338066",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc\n\nd[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "178dbeccb75763c3fecfbe85c603f8a8fab4a298fc67edd65f29b779f08e2ac2",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b\n<p>c</p>\nd</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr18",
+      "slug": "wpr-261215-yrbf-cr-18",
+      "page_id": "1470338070",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul_]]\n[[li]]b\n\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "bd9aee668530522fc1d320b8e85546ac2d5ee7c11e530ab41cf5f367dd157b22",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>bc</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr19",
+      "slug": "wpr-261215-yrbf-cr-19",
+      "page_id": "1470338072",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul_]]\n[[li]]b\n\nc\n\nd[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "027bfccb779a71ce02f5f0a99bac3d0171b98621e950e50bb8caa760252fd3dd",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b\n<p>c</p>\nd</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr26",
+      "slug": "wpr-261215-yrbf-cr-26",
+      "page_id": "1470338081",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\nnext[[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "00bf298c2b4e06e70b8f33697a3311d254e8f1fcf5f30950b574adfe4af720e3",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\nnext</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr27",
+      "slug": "wpr-261215-yrbf-cr-27",
+      "page_id": "1470338082",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\n\nnext[[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "b34f71250d799f0da32652d483572a1e0d5eeb2d485c29705b9e0a8644f7bc2b",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\n<br />\nnext</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr28",
+      "slug": "wpr-261215-yrbf-cr-28",
+      "page_id": "1470338083",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]next[[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "92d0e2b08a1e6b54b9958560266687351bffdd877bac03ad478668ff604280b1",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\nnext</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr29",
+      "slug": "wpr-261215-yrbf-cr-29",
+      "page_id": "1470338084",
+      "classification": "correction",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "e1065868c5ecd7cc9c064d21f868f1119ec8e532804cf3821a1c39c5bafba729",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�22�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>bc</li>\n</ul>\n<br />\n<ul>\n<li>z</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct01",
+      "slug": "wpr-261215-yrbf-ct-01",
+      "page_id": "1470338110",
+      "classification": "correction",
+      "source": "[[note]]\n[[ul]]\n[[li]]\n[[span]]\nn[[footnote]]\n[[ul]]\n[[li]]\n[[blockquote]]\n[[table]]\n[[row]]\n[[cell]]\n[[table]]\n[[row]]\n[[cell]]\nx\n\ny\n[[/cell]]\n[[/row]]\n[[/table]]\n[[/cell]]\n[[/row]]\n[[/table]]\n[[/blockquote]]\n[[/li]]\n[[/ul]]\n[[/footnote]]\n[[/span]]\n[[/li]]\n[[/ul]]\n[[/note]]\n[[footnoteblock]]",
+      "source_sha256": "a478ba54236a5099e1b9740a89fe4f71aa21506e2c5686f383f56f545d638bc5",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<ul>\n<li><span><br />\nn<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup><br /></span><br /></li>\n</ul>\n</div>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>[[blockquote]]\n<table>\n<tr>\n<td>\n<table>\n<tr>\n<td>\n<p>x</p>\n<p>y</p>\n</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>\n[[/blockquote]]<br /></li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct02",
+      "slug": "wpr-261215-yrbf-ct-02",
+      "page_id": "1470338111",
+      "classification": "correction",
+      "source": "n[[footnote]][[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "987d94a4a5128a3591e738775db75e9a9e5220173c745efab47aff45012d8957",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>ab</li>\n</ul>\n<ul>\n<li>z</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct03",
+      "slug": "wpr-261215-yrbf-ct-03",
+      "page_id": "1470338112",
+      "classification": "correction",
+      "source": "n[[footnote]][[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "609123f7e33a6af049abe33a7174a298a5efda298e148be1eea7ffec4f1c64d9",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�02�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>ab</li>\n</ul>\n<br />\n<ul>\n<li>z</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct09",
+      "slug": "wpr-261215-yrbf-ct-09",
+      "page_id": "1470338119",
+      "classification": "correction",
+      "source": "n[[footnote]]head\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "7d0363cde64253df0cca7712b427f5b536423902492d5d74675bcb54ed1aa985",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�22�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. head\n<ul>\n<li>ab</li>\n</ul>\n<br />\n<ul>\n<li>z</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct10",
+      "slug": "wpr-261215-yrbf-ct-10",
+      "page_id": "1470338120",
+      "classification": "correction",
+      "source": "n[[footnote]]head\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n\n\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "be66ec8626faf93c3295f31a78e628edeedda8a2e96014987e9f2c500f930eb2",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�22�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. head\n<ul>\n<li>ab</li>\n</ul>\n<br />\n<ul>\n<li>z</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct14",
+      "slug": "wpr-261215-yrbf-ct-14",
+      "page_id": "1470338124",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]][[ul]]\n[[li]]z[[/li]]\n[[/ul]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "5510c5b27927be0bdf23c9e69944afadbfd686a58c8694a8b87c2db4a5470cbe",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n<ul>\n<li>z</li>\n</ul>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span>"
+    },
+    {
+      "id": "refcorr360-ct16",
+      "slug": "wpr-261215-yrbf-ct-16",
+      "page_id": "1470338126",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "25bfc32f935767e66e6fac367dc49215c1a9877bee9c7bc8e14ad4101ca40bce",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n<br />\n<ul>\n<li>z</li>\n</ul>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span>"
+    },
+    {
+      "id": "refcorr360-ct22",
+      "slug": "wpr-261215-yrbf-ct-22",
+      "page_id": "1470338132",
+      "classification": "correction",
+      "source": "n[[footnote]]note\n\n[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n> q[[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "b2e4fc1f9cd90a98b8f26b5acf857cdc62358c2281547df21a0d3940257ea0a4",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�12�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. note\n<ol>\n<li>ab</li>\n</ol>\n<br />\n<blockquote>\n<p>q</p>\n</blockquote>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct27",
+      "slug": "wpr-261215-yrbf-ct-27",
+      "page_id": "1470338138",
+      "classification": "correction",
+      "source": "n[[footnote]]note\n\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n> q[[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "e0da29be9bdf8532b4bdf28835cf1fc5b8c4b14d6a153e1da9b8fc720d59ef04",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. note\n<ul>\n<li>ab</li>\n</ul>\n<blockquote>\n<p>q</p>\n</blockquote>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct29",
+      "slug": "wpr-261215-yrbf-ct-29",
+      "page_id": "1470338140",
+      "classification": "correction",
+      "source": "n[[footnote]]a\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]][[/footnote]] n[[footnote]]c\n\nd[[/footnote]]\n[[footnoteblock title=\"List notes\"]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "bfea0f2b7ee381174d12c9ef7bd1951c25080ad0362dc40abe9b64a40c70cdf1",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> n<sup class=\"footnoteref\"><a id=\"footnoteref-2\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-2')\">2</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">List notes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>ab</li>\n</ul>\n<br /></div>\n<div class=\"footnote-footer\" id=\"footnote-2\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-2')\">2</a>. c\n<p>d</p>\n</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�22�</span></p>"
+    },
+    {
+      "id": "refcorr360-cu01",
+      "slug": "wpr-261215-yrbf-cu-01",
+      "page_id": "1470338146",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n> edge[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "024ade6d0a8d6fbd03c674ac1d4d8237c1302db434b40b22364e92e524c513a8",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�12�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>ab</li>\n</ul>\n<br />\n<blockquote>\n<p>edge</p>\n</blockquote>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu02",
+      "slug": "wpr-261215-yrbf-cu-02",
+      "page_id": "1470338147",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n> edge[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "cdf409cbee7c50bac7327f6432096bbac332d54a151c41f0b686c684487d6075",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ol>\n<li>ab</li>\n</ol>\n<blockquote>\n<p>edge</p>\n</blockquote>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu03",
+      "slug": "wpr-261215-yrbf-cu-03",
+      "page_id": "1470338148",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n+ An H[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "272da0c7b86481b5a7f2ef182c56c7e2f40dad9b4f427ef9b97f35603df62a93",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>ab</li>\n</ul>\n<br />\n<h1 id=\"toc0\"><span>An H</span></h1>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu06",
+      "slug": "wpr-261215-yrbf-cu-06",
+      "page_id": "1470338151",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n----[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "82279d73d32420202d7395824f19d16d389714ab733cf5a78b167ce843a73a3c",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ol>\n<li>ab</li>\n</ol>\n<hr /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu07",
+      "slug": "wpr-261215-yrbf-cu-07",
+      "page_id": "1470338152",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n* item[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "1b8d14d29d8bee0ff9da2e4468b70ae03b3498bcb305174e81d2cfc30a01cb8e",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�22�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n<ul>\n<li>item</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu09",
+      "slug": "wpr-261215-yrbf-cu-09",
+      "page_id": "1470338154",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n: t : v[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "8329d6bcf37db5cb40daba3017ee184468680f9087170256c57336304acbf081",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n: t : v</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu11",
+      "slug": "wpr-261215-yrbf-cu-11",
+      "page_id": "1470338156",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[div]]\nbody\n[[/div]][[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "943046cbf5d87749b266c8c46f45085c6de19b3c79d9fe74e3117d3d46cbe82b",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�12�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>ab</li>\n</ul>\n<br />\n<div>\n<p>body</p>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu12",
+      "slug": "wpr-261215-yrbf-cu-12",
+      "page_id": "1470338157",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[div]]\nbody\n[[/div]][[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "6c21726542d850ebe78fcfcd5ba78326b55902c1ddbca05659801982a3894abf",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ol>\n<li>ab</li>\n</ol>\n<div>\n<p>body</p>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu14",
+      "slug": "wpr-261215-yrbf-cu-14",
+      "page_id": "1470338159",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[note]]\nbody\n[[/note]][[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "883c74626c94e960aaebe10311e0678ebfb45aa8945bd9f74ad3e6ed89499a1f",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ol>\n<li>ab</li>\n</ol>\n<div class=\"wiki-note\">\n<p>body</p>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu15",
+      "slug": "wpr-261215-yrbf-cu-15",
+      "page_id": "1470338160",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n||a||b||[[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "ced6fccb550d82c700b6c9fab2cd1da91069ac0021fb644e1ab0edcd7b9647fa",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n||a||b||</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu17",
+      "slug": "wpr-261215-yrbf-cu-17",
+      "page_id": "1470338162",
+      "classification": "correction",
+      "source": "Text[[footnote]]n\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[math]]\nx\n[[/math]][[/footnote]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "5f082391ac9180ab2ee0eed8a86595616ff04f2ea15f959cf7fe4ddcc13fb6ae",
+      "saved_source_matches": true,
+      "live_html": "<p>Text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�02�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. n\n<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n[[math]]<br />\nx<br />\n[[/math]]</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu19",
+      "slug": "wpr-261215-yrbf-cu-19",
+      "page_id": "1470338201",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n> edge\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "3135436d83b81563c0233bb1d2adec3abc414b493411bb04d09800d50829ee30",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab</li>\n</ul>\n<br />\n<blockquote>\n<p>edge</p>\n</blockquote>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cu20",
+      "slug": "wpr-261215-yrbf-cu-20",
+      "page_id": "1470338202",
+      "classification": "correction",
+      "source": "[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n> edge\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "2c42e2f642755b8a60073448361b933fbe91caa53f606d62d5907f0ff22a6e41",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab</li>\n</ol>\n<blockquote>\n<p>edge</p>\n</blockquote>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cu25",
+      "slug": "wpr-261215-yrbf-cu-25",
+      "page_id": "1470338207",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n* item\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "794ecf82d69d5b2b95d689f11205eae66cf06a65d8fc5b80992d65617265fdd2",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n<ul>\n<li>item</li>\n</ul>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>"
+    },
+    {
+      "id": "refcorr360-cu29",
+      "slug": "wpr-261215-yrbf-cu-29",
+      "page_id": "1470338211",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[div]]\nbody\n[[/div]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "12d6d5323df7f72918f090cfe5781b0e8397166ad653eb177bc42f8212232031",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab</li>\n</ul>\n<br />\n<div>\n<p>body</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cu30",
+      "slug": "wpr-261215-yrbf-cu-30",
+      "page_id": "1470338212",
+      "classification": "correction",
+      "source": "[[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[div]]\nbody\n[[/div]]\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "fb58294e66a789a85acebd494f16a633139ab13dc01dc1b1bdad09b8f78d0cf2",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab</li>\n</ol>\n<div>\n<p>body</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv02",
+      "slug": "wpr-261215-yrbf-cv-02",
+      "page_id": "1470338214",
+      "classification": "correction",
+      "source": "[[ul]]\n[[li]]\n**[[hidden]]\n[[table]]\n[[row]]\n[[cell]]\nn[[footnote]]\n[[note]]\n[[=]]\n[[hidden]]\n+ h\n[[/hidden]]\n[[/=]]\n[[/note]]\n[[/footnote]]\n[[/cell]]\n[[/row]]\n[[/table]]\n[[/hidden]]**\n[[/li]]\n[[/ul]]\n[[footnoteblock]]",
+      "source_sha256": "7d5c0769b5e2186d9453ce18beb85cd3de0e1db21616ef51b63fab55b13eba30",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>**[[hidden]]\n<table>\n<tr>\n<td>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></td>\n</tr>\n</table>\n[[/hidden]]**<br /></li>\n</ul>\n<br />\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<div class=\"wiki-note\">\n<div style=\"text-align: center;\">\n<p>[[hidden]]</p>\n<h1 id=\"toc0\"><span>h</span></h1>\n<p>[[/hidden]]</p>\n</div>\n</div>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cv05",
+      "slug": "wpr-261215-yrbf-cv-05",
+      "page_id": "1470338217",
+      "classification": "correction",
+      "source": "lead\n[[ul_]]\n[[li]]a[[/li]]\n[[/ul]]\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "5d33c8e6965283030a30c382cbaf3958beb9de7b28053f5cd81f4dd309392bfa",
+      "saved_source_matches": true,
+      "live_html": "lead\n<ul>\n<li>a</li>\n</ul>\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv07",
+      "slug": "wpr-261215-yrbf-cv-07",
+      "page_id": "1470338221",
+      "classification": "correction",
+      "source": "lead\n[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "4217fe575055a404c0fa838d8cced59a0aea91bb5aa99c8870bcae68ec99c800",
+      "saved_source_matches": true,
+      "live_html": "<p>lead</p>\n<ul>\n<li>ab</li>\n</ul>\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv10",
+      "slug": "wpr-261215-yrbf-cv-10",
+      "page_id": "1470338224",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "3ab4ae2147014c17d7360418a5be80894940cbcc0cd81510480103c8c4f5a375",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab</li>\n</ol>\n<br />\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv12",
+      "slug": "wpr-261215-yrbf-cv-12",
+      "page_id": "1470338227",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]][[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "7312d49520da3825a8dc0191607c13a0b0249ec1b13023b9892224de8192cdde",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab</li>\n</ol>\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv14",
+      "slug": "wpr-261215-yrbf-cv-14",
+      "page_id": "1470338229",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "f843a93e748730dcd7ef4d6b1d34aff514636d190d13aab8da1508b7cda92980",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a\n<p>b</p>\n</li>\n</ol>\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv15",
+      "slug": "wpr-261215-yrbf-cv-15",
+      "page_id": "1470338230",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "b5daca5b6dfc3cca4e1e45808f2616634dfb196527d2907544332a67fe7e0df2",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab</li>\n</ul>\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv18",
+      "slug": "wpr-261215-yrbf-cv-18",
+      "page_id": "1470338233",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[!-- gap --]\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "520b2d1fdb0f7461e8d00ee34b3a929aa6449048fb0c754bc31fbbf12f84ad9b",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab</li>\n</ol>\n<br />\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv20",
+      "slug": "wpr-261215-yrbf-cv-20",
+      "page_id": "1470338235",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ol]][[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "ea3047fd8ee57843e829c0a246b60b8d50aa775a70dd323c0126c09391e03874",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv21",
+      "slug": "wpr-261215-yrbf-cv-21",
+      "page_id": "1470338236",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ul]][[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "cea548f6f439c83935f18f5ca1ac07980816e296cdb55b4367f53a0f41123934",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv22",
+      "slug": "wpr-261215-yrbf-cv-22",
+      "page_id": "1470338238",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ol]]\n[[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "3c9ede0ec9ad2a7ce685730d16671470deb7b07135c49244d01cabe148d4c51e",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>ab<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ol>\n<br />\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv23",
+      "slug": "wpr-261215-yrbf-cv-23",
+      "page_id": "1470338240",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ul]]\n[[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "b2f4a7ab4ab70c047e04d13542a0393cedfb356b4f00a99f6bfa6bc2cdb1b04f",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv24",
+      "slug": "wpr-261215-yrbf-cv-24",
+      "page_id": "1470338241",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ol]]\n\n[[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "7ef976eca8d7a2ec3d2ceb007c67be68699999fa7c1c5ca3d4a28555b4c1e5bd",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a\n<p>b<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n</li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv25",
+      "slug": "wpr-261215-yrbf-cv-25",
+      "page_id": "1470338242",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ul]]\n\n[[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "cb8ddd7aa0cdee4e8f5b5d7813d31d9a73c592770c96757a5df67ba57c1017d7",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv26",
+      "slug": "wpr-261215-yrbf-cv-26",
+      "page_id": "1470338243",
+      "classification": "correction",
+      "source": "[[ol]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ol]]\n\n\n[[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "f9efab5d6c00d1223fd194908dc393c647b5fadd87aef4f966d6d71ee861b647",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a\n<p>b<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n</li>\n</ol>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv27",
+      "slug": "wpr-261215-yrbf-cv-27",
+      "page_id": "1470338244",
+      "classification": "correction",
+      "source": "[[ul_]]\n[[li]]a\n\nb[[footnote]]fn[[/footnote]][[/li]]\n[[/ul]]\n\n\n[[footnoteblock]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "823589adba7dd65f42028f3f67e71c015e28ed8807598dda775e88d5bccdfb7a",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></li>\n</ul>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. fn</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr360-cl03",
+      "slug": "wpr-261215-yrbf-cl-03",
+      "page_id": "1470337814",
+      "classification": "variation",
+      "source": "W[[footnote]]a\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "cb8610639684e02e26b9f653d1d6b385e427d921696c40cf28cce457a4ba3993",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl07",
+      "slug": "wpr-261215-yrbf-cl-07",
+      "page_id": "1470337818",
+      "classification": "variation",
+      "source": "W[[footnote]]a\n[!--x--]\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "b8af697d6fdc746c5fc9b6926807a787e8341df49f65b8b99fe76ddae880b210",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl09",
+      "slug": "wpr-261215-yrbf-cl-09",
+      "page_id": "1470337820",
+      "classification": "variation",
+      "source": "W[[footnote]]a\n@@@@\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "738f41e69969d35d4d60f9beec07de6a3d055a9c091a95c250bdd45ad63cae41",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl13",
+      "slug": "wpr-261215-yrbf-cl-13",
+      "page_id": "1470337826",
+      "classification": "variation",
+      "source": "W[[footnote]]a\n[[span]]x[[/span]]\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "5d7bdde980c36b5c8817c1fc8732e9f2bd1a82e056ed1c3983a5d074c469f270",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<span>x</span><br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl16",
+      "slug": "wpr-261215-yrbf-cl-16",
+      "page_id": "1470337829",
+      "classification": "variation",
+      "source": "W[[footnote]]a\n\n[[span_]]q[[/span]][[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "6240a73a82696b7de48f3ed9f0f05da176914f926d88324ff79f73e92b3da19a",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<span>q</span></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp02",
+      "slug": "wpr-261215-yrbf-cp-02",
+      "page_id": "1470337986",
+      "classification": "variation",
+      "source": "Intro[[footnote]]first\n\n[[span_]]joined[[/span]]\n\nlast[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "19c559b1946fa84f8e0e6f010e9d6fbc485360e7ccde4afba094747bdf5de69f",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. first<span>joined</span>last</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp03",
+      "slug": "wpr-261215-yrbf-cp-03",
+      "page_id": "1470337987",
+      "classification": "variation",
+      "source": "Intro[[footnote]]lead\n\n[[a_ href=\"#top\"]]A[[/a]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "07634ee188f586067a9c9a004204cda90a03f87ce71ea880e903ac316374ed98",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. lead<a href=\"#top\">A</a></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp08",
+      "slug": "wpr-261215-yrbf-cp-08",
+      "page_id": "1470337992",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n\n[[ul_]]\n[[li]]b[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "6ded6ceb9ca93ddb5cb0f55f8b8a17f3321a5e3620b47ab4de8b978d5a57aee5",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp09",
+      "slug": "wpr-261215-yrbf-cp-09",
+      "page_id": "1470337993",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "545130cb786f8bc4643fd2f3169b968b6701ad714192259fcbf53c1ade8c8405",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>bc</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cp18",
+      "slug": "wpr-261215-yrbf-cp-18",
+      "page_id": "1470338002",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n_ b[[/footnote]]\n\n[reader@example.org [[$fp$]]]",
+      "source_sha256": "b1eff5a0f067fa99c4626ab160132e299a0b9c6dc47c5ca8a625e2f2c7c6047a",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n_ b</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr02",
+      "slug": "wpr-261215-yrbf-cr-02",
+      "page_id": "1470338051",
+      "classification": "variation",
+      "source": "Intro[[footnote]][[ul]]\n[[li]]b\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "049ad66b40757caae88eb471022390f6f6a003a945a0ea2a6a3388461fb45ec5",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>b<br />\nc</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr06",
+      "slug": "wpr-261215-yrbf-cr-06",
+      "page_id": "1470338056",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n[[ul]]\n[[li]]b[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "3b5ae7caac036878a50849f3f33734b1c37ea17b2ee27603bb9cc6065c854154",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�61�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<ul>\n<li>b</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr13",
+      "slug": "wpr-261215-yrbf-cr-13",
+      "page_id": "1470338065",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "6668dda1fa6dd8e3e1f7b82fd02decbf698808f899637cc977feb64dc4db2672",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>bc</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr15",
+      "slug": "wpr-261215-yrbf-cr-15",
+      "page_id": "1470338067",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n\n[[ul]]\n[[li]]b\n> q[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "83a8ba67a28185dd76c463c06df06854873dbb2046b7c4015da300088ce7df4d",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b\n<blockquote>q</blockquote>\n</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr16",
+      "slug": "wpr-261215-yrbf-cr-16",
+      "page_id": "1470338068",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n\n[[ul_]]\n[[li]]b[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "ddd8e08fcdf51e51ce71346f400119a53229cffa5e5cdaaa14c12627e83d9381",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr17",
+      "slug": "wpr-261215-yrbf-cr-17",
+      "page_id": "1470338069",
+      "classification": "variation",
+      "source": "Intro[[footnote]]a\n\n[[ul_]]\n[[li]]b\nc[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "c6ef96ab24a3b1b19d0509d9b2ff6da08e8a001f6a83a5d8949d296797283356",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<ul>\n<li>b<br />\nc</li>\n</ul>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct06",
+      "slug": "wpr-261215-yrbf-ct-06",
+      "page_id": "1470338116",
+      "classification": "variation",
+      "source": "n[[footnote]][[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n\n[[ol_]]\n[[li]]z[[/li]]\n[[/ol]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "1df8df3f6ff27ba62efea75f16214bd0e3020ee299eb5506b389aabfe5ea39b3",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ol>\n<li>ab</li>\n</ol>\n<ol>\n<li>z</li>\n</ol>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct08",
+      "slug": "wpr-261215-yrbf-ct-08",
+      "page_id": "1470338118",
+      "classification": "variation",
+      "source": "n[[footnote]]head\n\n[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n[[ul]]\n[[li]]z[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "958f8e41a4d9ce676007129a0f709ffd638b03243d4a239c774af6837df3e807",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�12�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. head\n<ul>\n<li>ab</li>\n</ul>\n<ul>\n<li>z</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct18",
+      "slug": "wpr-261215-yrbf-ct-18",
+      "page_id": "1470338128",
+      "classification": "variation",
+      "source": "n[[footnote]]note\n\n[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n[[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "b92d17206069b81e7e6f76497d1b5340a15bee9fab24216ac05818509f682e75",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. note\n<ol>\n<li>ab</li>\n</ol>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-ct19",
+      "slug": "wpr-261215-yrbf-ct-19",
+      "page_id": "1470338129",
+      "classification": "variation",
+      "source": "n[[footnote]]note\n\n[[ol]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n\n[[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "52f123069bbe052910b4ac8cc0ffd337b1745f28bf0957afd5f9408f01bcc78d",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�71�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. note\n<ol>\n<li>ab</li>\n</ol>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cu27",
+      "slug": "wpr-261215-yrbf-cu-27",
+      "page_id": "1470338209",
+      "classification": "variation",
+      "source": "[[ul]]\n[[li]]a\n\nb[[/li]]\n[[/ul]]\n: t : v\n\n[reader@example.org [[$Fq$]]]",
+      "source_sha256": "16367a28698ddd725032d764d26a5bdf0ad74e34ec8e4d911c0a27634905729b",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a\n<p>b</p>\n</li>\n</ul>\n: t : v\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+    },
+    {
+      "id": "refcorr360-cv01",
+      "slug": "wpr-261215-yrbf-cv-01",
+      "page_id": "1470338213",
+      "classification": "variation",
+      "source": "> [[ul]]\n[[li]]u[[/li]]\n[[/ul]]\n[[div]]\nd\n[[/div]]",
+      "source_sha256": "77a18c8c2bf7a7d1592cd12ba500380e9022b867e98b7d6af576b750f34df6f8",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>u</li>\n</ul>\n<br />\n<div>\n<p>d</p>\n</div>"
+    },
+    {
+      "id": "refcorr360-cv03",
+      "slug": "wpr-261215-yrbf-cv-03",
+      "page_id": "1470338215",
+      "classification": "variation",
+      "source": "> [[ul]]\n[[li]]u[[/li]]\n[[/ul]]\n[[div]]\nx\n[[/div]]",
+      "source_sha256": "a5b31b45b05988459b1c1a57efcdc078692628d2fa0535083ee126609f0ebbc4",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>u</li>\n</ul>\n<br />\n<div>\n<p>x</p>\n</div>"
+    },
+    {
+      "id": "refcorr360-cv04",
+      "slug": "wpr-261215-yrbf-cv-04",
+      "page_id": "1470338216",
+      "classification": "variation",
+      "source": "lead\n[[ol]]\n[[li]]a[[/li]]\n[[/ol]]\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "98d4eb5df0324f8e22cf838f57efe7558b050095cf150599f3f77669a5305cce",
+      "saved_source_matches": true,
+      "live_html": "lead<br />\n<ol>\n<li>a</li>\n</ol>\n<br />\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    },
+    {
+      "id": "refcorr360-cl01",
+      "slug": "wpr-261215-yrbf-cl-01",
+      "page_id": "1470337812",
+      "classification": "control",
+      "source": "W[[footnote]]ab[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "ff9415ad18b3e8b9d5fac0e570b882b428d86afdb22fcea22d0668cef88d06d4",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. ab</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl02",
+      "slug": "wpr-261215-yrbf-cl-02",
+      "page_id": "1470337813",
+      "classification": "control",
+      "source": "W[[footnote]]a b[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "f479543c2b345c55877d3d9d6e3c1b5c05f4e28ff4d8bf93fa57d6f22c7d61d1",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a b</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl08",
+      "slug": "wpr-261215-yrbf-cl-08",
+      "page_id": "1470337819",
+      "classification": "control",
+      "source": "W[[footnote]]a\n @@ @@\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "18ab05e046fe519608a6e3761035bfcd14697e33fbaccdaa878734f2aa7748d5",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a<br />\n<span style=\"white-space: pre-wrap;\">&#32;</span><br />\nb</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cl20",
+      "slug": "wpr-261215-yrbf-cl-20",
+      "page_id": "1470337833",
+      "classification": "control",
+      "source": "W[[footnote]]a\n----\nb[[/footnote]]\n\n[reader@example.org [[$foot$]]]",
+      "source_sha256": "1df803a88563f0a1634a5c583fec46762c133e63b596b5bf2e15d39a472884c5",
+      "saved_source_matches": true,
+      "live_html": "<p>W<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. a\n<hr />\n<p>b</p>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr01",
+      "slug": "wpr-261215-yrbf-cr-01",
+      "page_id": "1470338050",
+      "classification": "control",
+      "source": "Intro[[footnote]][[ul]]\n[[li]]b[[/li]]\n[[/ul]][[/footnote]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "04583c9d9b6793f0dd8923031759c5591d942f1d96033a0626ca2e51adbd05cb",
+      "saved_source_matches": true,
+      "live_html": "<p>Intro<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ul>\n<li>b</li>\n</ul>\n<br /></div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cr21",
+      "slug": "wpr-261215-yrbf-cr-21",
+      "page_id": "1470338075",
+      "classification": "control",
+      "source": "[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "88b1b521570aa2b645cd53aaf1552a49554ec172cf172bdb9910a62958413592",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span>"
+    },
+    {
+      "id": "refcorr360-cr22",
+      "slug": "wpr-261215-yrbf-cr-22",
+      "page_id": "1470338076",
+      "classification": "control",
+      "source": "a\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "af09a2e97b70d7921588c6450007ff864001f7448e5d81c8293cbaa2f14383ac",
+      "saved_source_matches": true,
+      "live_html": "<p>a</p>\n<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\n<br />\n<span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span>"
+    },
+    {
+      "id": "refcorr360-cr23",
+      "slug": "wpr-261215-yrbf-cr-23",
+      "page_id": "1470338077",
+      "classification": "control",
+      "source": "[[div]]\na\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\n[[/div]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "e51c3f7a695ce3b4451827191b8c2929fb6790856024300c4c64927b09fa5dd4",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<p>a</p>\n<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>"
+    },
+    {
+      "id": "refcorr360-cr25",
+      "slug": "wpr-261215-yrbf-cr-25",
+      "page_id": "1470338080",
+      "classification": "control",
+      "source": "[[note]]\na\n\n[[ul]]\n[[li]]b\n\nc[[/li]]\n[[/ul]]\n[[/note]]\n\n[reader@example.org [[$Fli$]]]",
+      "source_sha256": "1f0d870d1df1e119ad9f64e8b362238fd4bdb46a71aae709388c2ee2eb514c07",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"wiki-note\">\n<p>a</p>\n<ul>\n<li>b\n<p>c</p>\n</li>\n</ul>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�51�</span></p>"
+    },
+    {
+      "id": "refcorr360-ct07",
+      "slug": "wpr-261215-yrbf-ct-07",
+      "page_id": "1470338117",
+      "classification": "control",
+      "source": "n[[footnote]][[ol_]]\n[[li]]a\n\nb[[/li]]\n[[/ol]]\n\n\n[[ol_]]\n[[li]]z[[/li]]\n[[/ol]][[/footnote]]\n\n[reader@example.org [[$Foot2$]]]",
+      "source_sha256": "cf5351260592b4157e18841b1366f4990f74cf823867b0122acb8764b9f0645a",
+      "saved_source_matches": true,
+      "live_html": "<p>n<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>.\n<ol>\n<li>ab</li>\n</ol>\n<ol>\n<li>z</li>\n</ol>\n</div>\n</div>"
+    },
+    {
+      "id": "refcorr360-cv08",
+      "slug": "wpr-261215-yrbf-cv-08",
+      "page_id": "1470338222",
+      "classification": "control",
+      "source": "[[ol]]\n[[li]]a[[/li]]\n[[/ol]]\n[[div]]\nD\n[[/div]]\n\n[reader@example.org [[$Dv$]]]",
+      "source_sha256": "92630b6fdc33366b71b5dd757401384c16bd7e00e216a6815f47e0426868787f",
+      "saved_source_matches": true,
+      "live_html": "<ol>\n<li>a</li>\n</ol>\n<br />\n<div>\n<p>D</p>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>"
+    }
+  ]
+}

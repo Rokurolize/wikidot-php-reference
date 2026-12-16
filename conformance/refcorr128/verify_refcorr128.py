@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """Verify REFCORR128: Wave 40 Slot 5 live-parity fixes for issues #204-#207.
 
-Offline verifier (zero live HTTP calls): validates captures.json provenance,
-cases.jsonl SHA-256 pins, expected.json byte-exact renders against the current
-tree, after-render.jsonl consistency, and before-render.jsonl replay via
-temporary restoration of all 4 *.before-refcorr128 snapshots.
+Check the saved evidence and current render, then replay the frozen
+before-render pins with the complete archived predecessor tree.
 """
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP = {
     "Gallery.parse.php.before-refcorr128": "text-wiki/Text/Wiki/Parse/Default/Gallery.php",
@@ -105,16 +104,9 @@ def main() -> int:
         if got != superseded_refcorr194.get(cid, after_rec.get(cid)):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        for src_name, rel_dst in BEFORE_MAP.items():
-            src_file = HERE / src_name
-            assert src_file.is_file(), f"missing {src_file}"
-            shutil.copy2(src_file, tmp / rel_dst)
-        before_actual = run_batch(tmp, cases)
+    before_actual = replay_predecessor(
+        HERE, "13e02aa73a3711f5bed8001534903698a7641ed4", BEFORE_MAP, run_batch, cases,
+    )
 
     corrections = 0
     controls = 0

@@ -98,8 +98,8 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                     && $this->wiki->tokens[$startId][1]['type'] === 'start'
                     && isset($this->wiki->tokens[$startId][1]['args'])
                     && $this->wiki->tokens[$startId][1]['args'] === array()
-                    && isset($matches[6])) {
-                    $openStart = intval($matches[6]);
+                    && isset($matches[5])) {
+                    $openStart = intval($matches[5]);
                     $startPlaceholder = $this->wiki->delim . $startId . $this->wiki->delim;
                     $phLen = strlen($startPlaceholder);
                     $srcLen = strlen($this->wiki->source);
@@ -190,7 +190,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 // `$end`, orphaning `</div>` outside `<dl>` (splitting consecutive
                 // `: ` items, closing enclosing `[[collapsible]]` early, and turning
                 // trailing text into `<br />` instead of `<p>`).
-                $inlineOwner = ($matches[1] === '' && !empty($matches[7]));
+                $inlineOwner = ($matches[1] === '' && !empty($matches[6]));
                 // REFCORR156 (#308): a scored [[div_]] whose final line before
                 // [[/div]] is a `||` simple table row does not emit a trailing
                 // newline before the Div end token on live Wikidot, so Table.php
@@ -202,14 +202,6 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             return $matches[1] . $matches[1] . $start . $body . $end;
         }
 
-        if (!empty($matches[5])) {
-            $leadBreak = $this->wiki->addToken('Newline', array(), false, "\n");
-            return $leadBreak . $start . "
-
-" . $content . "
-
-" . $end;
-        }
         return $matches[1] . $matches[1] . $start . "
 
 " . $content . "
@@ -332,44 +324,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                 $openEv['attrs'],
                 substr($src, $openEv['end'], $closeEv['start'] - $openEv['end']),
             );
-            if ($openEv['leadNl'] !== '') {
-                $p = $openEv['start'];
-                while ($p > 0) {
-                    $ch = $src[$p - 1];
-                    if ($ch === ' ' || $ch === "\t" || $ch === "\n" || $ch === "\r" || $ch === "\f") {
-                        $p--;
-                    } else {
-                        break;
-                    }
-                }
-                if ($p >= 7) {
-                    $tail7 = strtolower(substr($src, $p - 7, 7));
-                    if ($tail7 === '[[/ul]]' || $tail7 === '[[/ol]]') {
-                        $closeTag = substr($tail7, 3, 2);
-                        $beforeClose = substr($src, 0, $p - 7);
-                        $listStack = array();
-                        if (preg_match_all('/\[\[(?:(ul|ol)_?(?:\s[^\]]*)?|\/(ul|ol))\]\]/i', $beforeClose, $lm, PREG_SET_ORDER)) {
-                            foreach ($lm as $entry) {
-                                if ($entry[1] !== '') {
-                                    $listStack[] = strtolower($entry[1]);
-                                } else {
-                                    $tag = strtolower($entry[2]);
-                                    for ($si = count($listStack) - 1; $si >= 0; $si--) {
-                                        if ($listStack[$si] === $tag) {
-                                            array_splice($listStack, $si);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (in_array($closeTag, $listStack, true)) {
-                            $matches[5] = true;
-                        }
-                    }
-                }
-            }
-            $matches[6] = $openEv['start'];
+            $matches[5] = $openEv['start'];
             $gap = substr($src, $lastCopied, $openEv['start'] - $lastCopied);
             // REFCORR222 (#551): on live Wikidot, indented standalone [!-- ... --]
             // comments between consecutive [[div]] blocks leave only spaces that
@@ -387,7 +342,7 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
             $outLineStart = strrpos($out, "\n");
             $outLinePos = ($outLineStart === false) ? 0 : $outLineStart + 1;
             $outLinePrefix = substr($out, $outLinePos);
-            $matches[7] = (preg_match('/^(?:\|\||: | *[\*#] )/', $outLinePrefix) === 1);
+            $matches[6] = (preg_match('/^(?:\|\||: | *[\*#] )/', $outLinePrefix) === 1);
             $out .= $this->process($matches);
             // REFCORR178 (#389): a scored explicit list ([[ul_]]/[[ol_]]) immediately
             // following [[/div]] on the next line (at top level or inside a blockquote)

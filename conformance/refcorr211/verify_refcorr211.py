@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """Verify REFCORR211: Wave 88 Slot 1 live-parity fixes for #499, #500, #501, #502, #503.
 
-Offline verifier (zero live HTTP calls): validates captures.json provenance,
-cases.jsonl SHA-256 pins, normalized live-vs-expected parity, expected.json
-byte-exact renders against the current tree, after-render.jsonl consistency,
-and before-render.jsonl replay via temporary restoration of
-Footnoteblock.php.before-refcorr211 and ExplicitListParser.php.before-refcorr211.
+Check the saved evidence and current render, then replay the frozen
+before-render pins with the complete archived predecessor tree.
 """
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP = {
     "Footnoteblock.php.before-refcorr211": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
@@ -113,22 +111,18 @@ def main() -> int:
             f"after-render != expected for {cid}"
         )
 
-    with tempfile.TemporaryDirectory(prefix="refcorr211_before_") as td:
-        tmp_root = Path(td)
-        for sub in ("text-wiki", "wikidot-root", "harness"):
-            shutil.copytree(ROOT / sub, tmp_root / sub)
-        for src_name, rel_dst in BEFORE_MAP.items():
-            shutil.copy2(HERE / src_name, tmp_root / rel_dst)
-        replayed = run_batch(tmp_root, cases)
-        for c in cases:
-            cid = c["id"]
-            assert norm_seeds(replayed[cid]) == norm_seeds(before_rec[cid]), (
-                f"before-render replay mismatch for {cid}:\n  got={replayed[cid]!r}\n  rec={before_rec[cid]!r}"
+    replayed = replay_predecessor(
+        HERE, "84b4f28589091c6d03f2e4b64b2ad06fce87cfc3", BEFORE_MAP, run_batch, cases,
+    )
+    for c in cases:
+        cid = c["id"]
+        assert norm_seeds(replayed[cid]) == norm_seeds(before_rec[cid]), (
+            f"before-render replay mismatch for {cid}:\n  got={replayed[cid]!r}\n  rec={before_rec[cid]!r}"
+        )
+        if c["role"] == "correction":
+            assert norm_seeds(replayed[cid]) != norm_seeds(expected[cid]), (
+                f"correction case {cid} did not change between before and after"
             )
-            if c["role"] == "correction":
-                assert norm_seeds(replayed[cid]) != norm_seeds(expected[cid]), (
-                    f"correction case {cid} did not change between before and after"
-                )
 
     print(
         "PASS: REFCORR211 verified 18/18 cases (5 corrections + 8 variations + 5 controls for #499-#503; before-render replay 100% matched)."
