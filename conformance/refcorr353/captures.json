@@ -1,0 +1,517 @@
+{
+  "suite": "REFCORR353",
+  "site": "https://sandbox-for-codex.wikidot.com",
+  "capture_method": "Account A, sequential saves paced at 5.0s, authenticated GET #page-content and AMC ViewSourceModule by numeric page ID",
+  "cases": [
+    {
+      "id": "refcorr353-bi02",
+      "slug": "wpr-261215-yrbf-bi-02",
+      "page_id": "1470336787",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@@key@@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "c9383ad7b3c77f8399a438e1ddf7f4ee41b8892855121e20e11d6506538452ab",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi03",
+      "slug": "wpr-261215-yrbf-bi-03",
+      "page_id": "1470336788",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@<key>@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "1c66b1cb2aa29139ed21ea36e0f2e39b70e605a2ddf9a9ef236bd4a93e8d7d67",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi05",
+      "slug": "wpr-261215-yrbf-bi-05",
+      "page_id": "1470336790",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"``key``\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "fcb825f50b540dc680e4f1f1fc81088dae9c1e259c9da3e5f42876648777ee8f",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi06",
+      "slug": "wpr-261215-yrbf-bi-06",
+      "page_id": "1470336791",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@<one>@ @@two@@ @<three>@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "52e69985c827ed56eba55b51f2c0ffbcf87f1527250aa9274db27f8999635180",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi10",
+      "slug": "wpr-261215-yrbf-bi-10",
+      "page_id": "1470336797",
+      "classification": "correction",
+      "source": "[[module654 MarkProbe arg=\"@@head@@\"]]\n@@text@@\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "804571b6c905e2be0fe41933526612e0b96fdbf3b386f7ad839a250e1b31b54b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi11",
+      "slug": "wpr-261215-yrbf-bi-11",
+      "page_id": "1470336798",
+      "classification": "correction",
+      "source": "[[MODULE654 MarkProbe h=\"@<one>@\" v=\"@@two@@\"]]\n@@@<z>@@@\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "fd7a4073d535c1554c7134c84b27c1404493b2a395368ffc6bcdbec443ba82d5",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi12",
+      "slug": "wpr-261215-yrbf-bi-12",
+      "page_id": "1470336799",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@@key@@\"]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "53c6971e0a2529d8ca297fb160827d3fadf480287c645ed02cec026e2f34bb10",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi13",
+      "slug": "wpr-261215-yrbf-bi-13",
+      "page_id": "1470336800",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@@key@@\"]]\nno closer @@plain@@\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "2b08f2078ba6aae864ebdba7c22cdcce795c1dad3137d38f7dd47445409a63e1",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>no closer <span style=\"white-space: pre-wrap;\">plain</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�7�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi15",
+      "slug": "wpr-261215-yrbf-bi-15",
+      "page_id": "1470336802",
+      "classification": "correction",
+      "source": "@@before@@\n[[module MarkProbe arg=\"@@key@@\" b=\"@<h>@\"]]\n@@@<first>@@@\n[[/module]]\n@@after@@\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "fa0a4f471d2a5e12d97b25e37cff1765b22830103b73f779b4b0a5aaf64e7999",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">before</span></p>\n<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">after</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi16",
+      "slug": "wpr-261215-yrbf-bi-16",
+      "page_id": "1470336803",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@@key@@\"]]\n[[code]]\nline\n[[/code]]\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "0c699db87c7826c6d0260f87252e2f1553d910c6dceaa6558cf6eeb5d79276f0",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>line</code></pre></div>\n<br />\n[[/module]]\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi17",
+      "slug": "wpr-261215-yrbf-bi-17",
+      "page_id": "1470336804",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"@@key@@\"]]\n[[module Inner arg=\"@<t>@\"]]\n@@x@@\n[[/module]]\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "7aa4d2f19bf2285f31a7d6b31eddf19578bc57fa24e04fc0c856d11e6f79fee6",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�5�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi18",
+      "slug": "wpr-261215-yrbf-bi-18",
+      "page_id": "1470336805",
+      "classification": "correction",
+      "source": "[[module MarkProbe]]\n``@<a>@``\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "d6d3c836de4162debb491b5c4929e9751f296d186997510c021ebb47bf303102",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi19",
+      "slug": "wpr-261215-yrbf-bi-19",
+      "page_id": "1470336806",
+      "classification": "correction",
+      "source": "[[module MarkProbe arg=\"``@@z@@``\"]]\nplain\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "26e663e27933cd3f8d8be67ceeecc768fec373de07e2100e14def2d96090dc01",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bl09",
+      "slug": "wpr-261215-yrbf-bl-09",
+      "page_id": "1470336877",
+      "classification": "correction",
+      "source": "[[module M_Hold arg=\"@@x@@\"]]\n[[form]]\nk: z\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "7e2fb3fe6c3fec085aca360c1d653d66079a9e9f99f6a2faf892821ba5c2fd54",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>M_Hold</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm05",
+      "slug": "wpr-261215-yrbf-bm-05",
+      "page_id": "1470336888",
+      "classification": "correction",
+      "source": "[[module F_Probe]]\n[[form]]\nx: 1\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "b107cb0756bf2190e6cd127dc846fff53e865afb1f86945b4d4e10ccd7f7ac31",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm06",
+      "slug": "wpr-261215-yrbf-bm-06",
+      "page_id": "1470336889",
+      "classification": "correction",
+      "source": "[[module F_Probe]]\n[[form]]\nx: 1\ny: 2\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "5db78fa3e75d09fdbf65b7958786767614974c64dabac95ffef26f12d7ca24e8",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm07",
+      "slug": "wpr-261215-yrbf-bm-07",
+      "page_id": "1470336890",
+      "classification": "correction",
+      "source": "[[module F_Probe]]\n[[form]]\nx: 1\n\ny: 2\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "e1c78e60eb791786e7b201f3dfc946da0f1078e3c2be408680fa6a5afb91a682",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm08",
+      "slug": "wpr-261215-yrbf-bm-08",
+      "page_id": "1470336891",
+      "classification": "correction",
+      "source": "[[module F_Probe]]\n[[form]]\nx: @@a@@\n---\nfield: @<x>@\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "722ee42f47a357a1dafb7437e4a070ff4c0da4b0523ae2d990778779582aa1a4",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm10",
+      "slug": "wpr-261215-yrbf-bm-10",
+      "page_id": "1470336893",
+      "classification": "correction",
+      "source": "[[module F_Probe]]\n[[form]]\nk: 1\n[[/form]]\n[[form]]\ny: 2\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "7a997547f9daa337facaa55c53bfe0bbe8af91888b2c2a077ce118265444ef08",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm18",
+      "slug": "wpr-261215-yrbf-bm-18",
+      "page_id": "1470336903",
+      "classification": "correction",
+      "source": "[[MODULE654 F_Probe]]\n[[form]]\nk: 1\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "3f5cca4db2239f1986114a3a7496f1efe5d196e4784e20f3405dc39c9ce16a23",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bn01",
+      "slug": "wpr-261215-yrbf-bn-01",
+      "page_id": "1470336911",
+      "classification": "correction",
+      "source": "[[module LastForm]]\n[[form]]\na\n[[code]]\nfoo\n[[/code]]\nb\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "353815b7bd06a96384fa0a7e7143f1f2f8deb50220da95d1730d401c632a593c",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>LastForm</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�5�</span></p>"
+    },
+    {
+      "id": "refcorr353-bn09",
+      "slug": "wpr-261215-yrbf-bn-09",
+      "page_id": "1470336920",
+      "classification": "correction",
+      "source": "[[module LastForm x=\"@@x@@\"]]\n[[form]]\nx: @@raw@@\n[[/form]]\n[[/module]]\n\n@<tail>@\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "52f98d3be1d4991f4c4d869401bc5f5b3ebdcae64dea3517264dde474989fcd7",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>LastForm</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">tail</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�7�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi08",
+      "slug": "wpr-261215-yrbf-bi-08",
+      "page_id": "1470336795",
+      "classification": "variation",
+      "source": "[[module MarkProbe arg=\"@@@@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "6e35a6aae44c5f8cded621bdff020483ab4b005fb019b420c1a99cf18e4604a0",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi09",
+      "slug": "wpr-261215-yrbf-bi-09",
+      "page_id": "1470336796",
+      "classification": "variation",
+      "source": "[[module MarkProbe arg=\"@@a\n@@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "bab57b2222762fcf20fa644b7d7193166d274af6d47d75bf57e57710150320d4",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bl05",
+      "slug": "wpr-261215-yrbf-bl-05",
+      "page_id": "1470336872",
+      "classification": "variation",
+      "source": "[[module M_Hold\narg=\"@@one@@\"\nid=\"@<two>@\"]]\n@@x@@ / @@y@@\n[[/module]]\n\n@@visible@@\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "a3235511f57f5c1d8f0bfaf26b3f49453ea9175d1a195a438cf4c243ef6b7d38",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>M_Hold</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">visible</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�7�</span></p>"
+    },
+    {
+      "id": "refcorr353-bl06",
+      "slug": "wpr-261215-yrbf-bl-06",
+      "page_id": "1470336873",
+      "classification": "variation",
+      "source": "@@same@@\n[[module M_Hold arg=\"@@same@@\"]]\n@@same@@\n[[/module]]\n@@same@@\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "8741dba0241b9465a0e1a716eb01bb2cbb149430d72bf138aa910ebdc979b69f",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">same</span></p>\n<div class=\"error-block\">[[module <em>M_Hold</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">same</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span></p>"
+    },
+    {
+      "id": "refcorr353-bl08",
+      "slug": "wpr-261215-yrbf-bl-08",
+      "page_id": "1470336876",
+      "classification": "variation",
+      "source": "[[module M_Hold arg=\"@@x@@\"]]\nline\n[[code]]\nhidden\n[[/code]]\n@@body@@\n[[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "9f73d83abffd74b0a29316b59530b98720c2039eff1e4d2d035a9a62a3224304",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>M_Hold</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>line</p>\n<div class=\"code\">\n<pre><code>hidden</code></pre></div>\n<br />\n<span style=\"white-space: pre-wrap;\">body</span><br />\n[[/module]]\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span></p>"
+    },
+    {
+      "id": "refcorr353-bl10",
+      "slug": "wpr-261215-yrbf-bl-10",
+      "page_id": "1470336878",
+      "classification": "variation",
+      "source": "[[iftags +none]]\n[[module M_Hold arg=\"@@x@@\"]]\n@@other@@\n[[/module]]\n[[/iftags]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "a714145eae67778b482145f623aca6e096f20a7ea72f0c58702effd1f08cd3b1",
+      "saved_source_matches": true,
+      "live_html": "<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm09",
+      "slug": "wpr-261215-yrbf-bm-09",
+      "page_id": "1470336892",
+      "classification": "variation",
+      "source": "[[module F_Probe]]\na\n[[form]]\nkey: @@x@@\n[[/form]]\nend\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "dbe197a7ca7bdd9c3e9a376a40ca8664199eab0028091130008851ba0de3c725",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm11",
+      "slug": "wpr-261215-yrbf-bm-11",
+      "page_id": "1470336894",
+      "classification": "variation",
+      "source": "[[module F_Probe]]\n[[form]]\nline\n[[/form]]\n[[/module]]\n\n[[form]]\nvisible: x\n[[/form]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "7b872d2d875172002e144291e6227a5ffa766815b2ad399417d5990fd82b4b85",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">visible:&#32;x</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�11�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm22",
+      "slug": "wpr-261215-yrbf-bm-22",
+      "page_id": "1470336907",
+      "classification": "variation",
+      "source": "[[iftags +absent]]\n[[module F_Probe]]\n[[form]]\nx: y\n[[/form]]\n[[/module]]\n[[/iftags]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "8015f963e23608912fbd10ac6bd66ec5212ac0ed29be90b486f305ff3db272e1",
+      "saved_source_matches": true,
+      "live_html": "<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bn05",
+      "slug": "wpr-261215-yrbf-bn-05",
+      "page_id": "1470336916",
+      "classification": "variation",
+      "source": "[[module LastForm]]\n[[form]]\n[[module Nested]]\n@@q@@\n[[/module]]\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "d2b7d2678dc3f2f085aa141169d6a1df4538c04e7c8bf5980a50fb1df14f74ca",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>LastForm</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bn13",
+      "slug": "wpr-261215-yrbf-bn-13",
+      "page_id": "1470336924",
+      "classification": "variation",
+      "source": "[[module LastForm]]\n[[form]]\n---\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "c090e545612213230e4cb51861a69a08be93037353a1aab9159ceb7d40353992",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>LastForm</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bn15",
+      "slug": "wpr-261215-yrbf-bn-15",
+      "page_id": "1470336926",
+      "classification": "variation",
+      "source": "[[div]]\n[[module LastForm]]\n[[form]]\na: 5\n[[/form]]\n[[/module]]\n[[/div]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "98cfc9360ded6392766b030961e42bc14f2ba08aa35084a4cfef748d1751352f",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<div class=\"error-block\">[[module <em>LastForm</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi01",
+      "slug": "wpr-261215-yrbf-bi-01",
+      "page_id": "1470336786",
+      "classification": "control",
+      "source": "[[module MarkProbe arg=\"plain\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "4628aab50550b4503da7958d52da2aeda1d70d5ce307034ea86837c831dc5711",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi04",
+      "slug": "wpr-261215-yrbf-bi-04",
+      "page_id": "1470336789",
+      "classification": "control",
+      "source": "[[module MarkProbe arg=\"@@@<key>@@@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "25ef470677095ca16e22e2e17377a80ab5cc116d6c3693e37a0c46552ef90184",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi07",
+      "slug": "wpr-261215-yrbf-bi-07",
+      "page_id": "1470336792",
+      "classification": "control",
+      "source": "[[module MarkProbe arg=\"@@a @<x>@@<y>@ b@@\"]]\nbody\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "abf2b1a3239f704ee59e7a11150482953b1bc48816a6ff1bf50f5b7a461ad045",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi14",
+      "slug": "wpr-261215-yrbf-bi-14",
+      "page_id": "1470336801",
+      "classification": "control",
+      "source": "prefix [[module MarkProbe arg=\"@@key@@\"]] suffix\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "b55667c6fbe6792956f76465572432c94e4f18388be258431720425042850223",
+      "saved_source_matches": true,
+      "live_html": "<p>prefix [[module MarkProbe arg=&quot;<span style=\"white-space: pre-wrap;\">key</span>&quot;]] suffix</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span></p>"
+    },
+    {
+      "id": "refcorr353-bi20",
+      "slug": "wpr-261215-yrbf-bi-20",
+      "page_id": "1470336807",
+      "classification": "control",
+      "source": "[[module MarkProbe]]\n``@@a @<z>@ b@@``\n[[/module]]\n\n[reader@example.org [[$b$]]]",
+      "source_sha256": "a454abb017d747a5d588e7df9e17fd9909f0cc1f858208d63910dafedc6873e5",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>MarkProbe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bf06",
+      "slug": "wpr-261215-yrbf-bf-06",
+      "page_id": "1470336719",
+      "classification": "control",
+      "source": "[[module EchoBox]]\n@@plain@@\n[[/module]]\n\n[reader@example.org [[$m$]]]",
+      "source_sha256": "c70ca8b5a72a8abd2a9e2c710c3a2b5aa605fd97bc7f731babbaee4b86beef23",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>EchoBox</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bf07",
+      "slug": "wpr-261215-yrbf-bf-07",
+      "page_id": "1470336720",
+      "classification": "control",
+      "source": "[[module EchoBox]]\n@<x>@\n[[/module]]\n\n[reader@example.org [[$m$]]]",
+      "source_sha256": "012a302c528e8c2843fa0ba7217b1b5d900febedf722d2137842308c18e68a9f",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>EchoBox</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�4�</span></p>"
+    },
+    {
+      "id": "refcorr353-bf15",
+      "slug": "wpr-261215-yrbf-bf-15",
+      "page_id": "1470336728",
+      "classification": "control",
+      "source": "[[module EchoBox]]\n[[code]]\n@@a @<b>@ c@@\n[[/code]]\n[[/module]]\n\n[reader@example.org [[$m$]]]",
+      "source_sha256": "917bdfa7c66a1e2e54b1e8e25d1f10d6c1b38eb02747619da008f47528e909e2",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>EchoBox</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>@@a @&lt;b&gt;@ c@@</code></pre></div>\n<br />\n[[/module]]\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�6�</span></p>"
+    },
+    {
+      "id": "refcorr353-bl12",
+      "slug": "wpr-261215-yrbf-bl-12",
+      "page_id": "1470336880",
+      "classification": "control",
+      "source": "inline [[module M_Hold arg=\"@@x@@\"]] @@body@@ [[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "9a94b3c599ce3a09d0f54ddff742cb12e962fec7bd7074d1f82c5816cacfab1a",
+      "saved_source_matches": true,
+      "live_html": "<p>inline [[module M_Hold arg=&quot;<span style=\"white-space: pre-wrap;\">x</span>&quot;]] <span style=\"white-space: pre-wrap;\">body</span> [[/module]]</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�7�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm01",
+      "slug": "wpr-261215-yrbf-bm-01",
+      "page_id": "1470336884",
+      "classification": "control",
+      "source": "[[form]]\nx: 1\n[[/form]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "93a4219615fe33632ecaece2a8929a9808324d48fa915cf8dc045dc19226bef1",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">x:&#32;1</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�01�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm03",
+      "slug": "wpr-261215-yrbf-bm-03",
+      "page_id": "1470336886",
+      "classification": "control",
+      "source": "[[form]]\nx: 1\n\ny: 2\n[[/form]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "cb3612d943bda75ce97efe360ce9cd9baa8b94d07528a95f056dda4896c3adf5",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">x:&#32;1</span><br />\n<br />\n<span style=\"white-space: pre-wrap;\">y:&#32;2</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�41�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm12",
+      "slug": "wpr-261215-yrbf-bm-12",
+      "page_id": "1470336895",
+      "classification": "control",
+      "source": "[[form]]\na\n[[module F_Probe]]\nx\n[[/module]]\nb\n[[/form]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "2acc1d52f9646c3170a7537c87f4a748869420558ac50a89720130dcbcd29b27",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">a</span><br />\n<span style=\"white-space: pre-wrap;\">[[module&#32;F_Probe]]</span><br />\n<span style=\"white-space: pre-wrap;\">x</span><br />\n<span style=\"white-space: pre-wrap;\">[[/module]]</span><br />\n<span style=\"white-space: pre-wrap;\">b</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm14",
+      "slug": "wpr-261215-yrbf-bm-14",
+      "page_id": "1470336897",
+      "classification": "control",
+      "source": "[[form]]\nq: 1\n[[module F_Probe]]\nx\n[[/module]]\nz: 2\n[[/form]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "d7ab4a412a2a6ffe09e314c549383de16add1bf22d6717e0daa256d9a98ff0e7",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">q:&#32;1</span><br />\n<span style=\"white-space: pre-wrap;\">[[module&#32;F_Probe]]</span><br />\n<span style=\"white-space: pre-wrap;\">x</span><br />\n<span style=\"white-space: pre-wrap;\">[[/module]]</span><br />\n<span style=\"white-space: pre-wrap;\">z:&#32;2</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�81�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm15",
+      "slug": "wpr-261215-yrbf-bm-15",
+      "page_id": "1470336898",
+      "classification": "control",
+      "source": "[[form]]\na\n[[code]]\nx\n[[/code]]\nb\n[[/form]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "006845986d2e25dc667c2bdbf61149320cb4c155a4089b9353f20199f88fd3f7",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">a</span><br />\n<br />\n<br />\n<br />\n<span style=\"white-space: pre-wrap;\">b</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�91�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm17",
+      "slug": "wpr-261215-yrbf-bm-17",
+      "page_id": "1470336902",
+      "classification": "control",
+      "source": "[[module F_Probe]]\n[[code]]\na\n[[/code]]\n[[form]]\nlabel: raw\n[[/form]]\n[[/module]]\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "2ef0a1d2942099c03ea0302b57ae5085adebb6c5c055bd01c348f50b9cc8a66b",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"code\">\n<pre><code>a</code></pre></div>\n<br />\n<span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">label:&#32;raw</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span><br />\n[[/module]]\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>"
+    },
+    {
+      "id": "refcorr353-bm19",
+      "slug": "wpr-261215-yrbf-bm-19",
+      "page_id": "1470336904",
+      "classification": "control",
+      "source": "[[module F_Probe]]\n[[form]]\nk: 1\n[[/form]]\nno closer\n\n[reader@example.org [[$f$]]]",
+      "source_sha256": "d7c9bee43dc3455feabe67630d3907a3866dc37f8f4781e40ee9c12be9b7d2e2",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>F_Probe</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">k:&#32;1</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span><br />\nno closer</p>\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�21�</span></p>"
+    },
+    {
+      "id": "refcorr353-bn14",
+      "slug": "wpr-261215-yrbf-bn-14",
+      "page_id": "1470336925",
+      "classification": "control",
+      "source": "[[module LastForm]]\n[[form]]\nline\n[[/form]]\n[[code]]\nvisible\n[[/code]]\n[[/module]]\n\n[reader@example.org [[$h$]]]",
+      "source_sha256": "63f2c6e33fb047b45660cafc5017f875f2958b82f20ef64cb151440bb13d40b5",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">[[module <em>LastForm</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p><span style=\"white-space: pre-wrap;\">[[form]]</span><br />\n<span style=\"white-space: pre-wrap;\">line</span><br />\n<span style=\"white-space: pre-wrap;\">[[/form]]</span></p>\n<div class=\"code\">\n<pre><code>visible</code></pre></div>\n<br />\n[[/module]]\n<p><span class=\"wiki-email\">gro.elpmaxe|redaer#�31�</span></p>"
+    }
+  ]
+}
