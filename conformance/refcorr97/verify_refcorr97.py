@@ -3,14 +3,15 @@
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 RESTORE_MAP = {
     'Break.parse.php.before-refcorr97': (
@@ -76,16 +77,6 @@ def run_batch(root, mode, cases):
     return out
 
 
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr97-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
-    return tmp, base
-
-
 def main():
     cases = load_jsonl(HERE / 'cases.jsonl')
     byid = {c['id']: c for c in cases}
@@ -98,7 +89,6 @@ def main():
     sys.path.insert(0, str(ROOT / 'conformance'))
     from stage2_purify import purify_stage2_map
     expected = purify_stage2_map(ROOT, expected)
-    before_rows = purify_stage2_map(ROOT, before_rows)
     after_rows = purify_stage2_map(ROOT, after_rows)
 
     got_raw = run_batch(ROOT, 'render', cases)
@@ -137,18 +127,20 @@ def main():
         if norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-        baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
-    finally:
-        tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    # snapshot-119 predates unconditional Stage 2. Replay its original
+    # bytes before applying the later Tabview and purification changes.
+    baseline_raw = replay_predecessor(
+        HERE, 'snapshot-119', {k: rel for k, (rel, _) in RESTORE_MAP.items()},
+        lambda tree, rows: run_batch(tree, 'render', rows), cases,
+    )
+    baseline_stage1 = {cid: v.rstrip('\n') for cid, v in baseline_raw.items()}
+    baseline = {cid: _reconcile_tabview(value)
+                for cid, value in purify_stage2_map(ROOT, baseline_stage1).items()}
     got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
-    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid, '') != _reconcile_tabview(want)]
+    before_replay_fail = [cid for cid, want in before_rows.items() if baseline_stage1.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != _reconcile_tabview(want)]
 
     chain_fail = []

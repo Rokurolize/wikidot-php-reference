@@ -28,9 +28,8 @@ require_once __DIR__ . '/../../Internal/TokenStream.php';
  * dropped, an empty value is omitted, id carries the user-id prefix u-, and
  * data-* keys are lower-cased. The original Wikidot implementation kept only class and
  * forced a style attribute into every token, and additionally stripped
- * visibility:hidden and display:none from style; live preserves both. A span
- * with no attributes and an empty (or whitespace-only) body is elided
- * entirely on live rather than emitting an empty element.
+ * visibility:hidden and display:none from style; live preserves both. Empty
+ * spans retain their token pair until HTML repair, which may elide them.
  *
  * @category Text
  *
@@ -110,10 +109,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         if (preg_match('/\A[ \t]+\z/', $matches[2]) === 1 && !empty($args) && !isset($args['id'])) {
             return $this->emitEmptyAtom($leadSpace);
         }
-        if (trim($content) === '' && $content !== "\n" && empty($args)) {
-            if (preg_match('/\A\n{2,}\z/', $content) === 1) {
-                return $content;
-            }
+        // REFCORR357: keep internal line breaks even with no visible text.
+        // Two adjacent LFs can split paragraphs across the span boundaries.
+        if ($content === '' && empty($args)) {
             return $this->emitEmptyAtom($leadSpace, $trailSpace);
         }
         $options = array('args' => $args, 'type' => 'start');
@@ -353,19 +351,10 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
             && strpbrk($trailRaw, "\r\n") !== false);
         $trailCollapsedOut = $trailCollapsed;
         $trail = $trailCollapsed ? '' : $trailRaw;
-        $inner = trim(preg_replace('/\A[ \t]*(?=\r|\n)/', '', $bodyRaw), "\r\n");
-        $commentDelimQ = preg_quote($this->wiki->delim, '/');
-        while (preg_match('/\A' . $commentDelimQ . '(\d+)' . $commentDelimQ . '[ \t]*[\r\n]+/', $inner, $cm)
-            && isset($this->wiki->tokens[(int)$cm[1]])
-            && $this->wiki->tokens[(int)$cm[1]][0] === 'Comment') {
-            $inner = substr($inner, strlen($cm[0]));
-        }
-        while (preg_match('/[\r\n]+' . $commentDelimQ . '(\d+)' . $commentDelimQ . '[ \t]*\z/', $inner, $cm)
-            && isset($this->wiki->tokens[(int)$cm[1]])
-            && $this->wiki->tokens[(int)$cm[1]][0] === 'Comment') {
-            $inner = substr($inner, 0, strlen($inner) - strlen($cm[0]));
-        }
-        $inner = trim($inner, "\r\n");
+        // Scored spans strip blank lines and indentation at both edges,
+        // including spaces left by Comment (REFCORR215, REFCORR357).
+        // Let process() handle horizontal space on the content lines.
+        $inner = preg_replace('/\A[ \t\n]*\n|\n[ \t\n]*\z/', '', $bodyRaw);
         $span = $this->process(array(
             $full,
             $attrRaw,
