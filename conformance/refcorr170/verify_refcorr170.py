@@ -4,18 +4,19 @@
 Offline verifier (zero live HTTP calls): validates captures.json provenance,
 cases.jsonl SHA-256 pins, expected.json byte-exact renders against the current
 tree, after-render.jsonl consistency, and before-render.jsonl replay via
-temporary restoration of ExplicitListParser.php.before-refcorr170.
+the complete archived predecessor and its matching table parser.
 """
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP = {
     "ExplicitListParser.php.before-refcorr170": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
@@ -94,16 +95,9 @@ def main() -> int:
         if got != overrides.get(cid, after_rec.get(cid)):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        for src_name, rel_dst in BEFORE_MAP.items():
-            src_file = HERE / src_name
-            assert src_file.is_file(), f"missing {src_file}"
-            shutil.copy2(src_file, tmp / rel_dst)
-        before_actual = run_batch(tmp, cases)
+    before_actual = replay_predecessor(
+        HERE, "2ee09593c41443813cdfa2e1d0cd909cf233ab65", BEFORE_MAP, run_batch, cases,
+    )
 
     corrections = 0
     controls = 0

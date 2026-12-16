@@ -82,16 +82,18 @@ def main() -> int:
         if not cap or cap["source"] != c["source"]:
             failures.append(f"{cid}: captures.json mismatch")
 
+    ledger = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))
+    overrides = {cid: row["expected_html"] for cid, row in ledger[HERE.name].items()}
     actual = run_batch(ROOT, cases)
     for c in cases:
         cid = c["id"]
-        got = actual.get(cid)
-        if got != expected[cid]:
-            failures.append(
-                f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}"
-            )
-        if got != after_rec.get(cid):
+        if expected[cid] != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
+        want = overrides.get(cid, expected[cid])
+        if actual.get(cid) != want:
+            failures.append(
+                f"{cid}: current render mismatch\n  want: {want!r}\n  got: {actual.get(cid)!r}"
+            )
 
     before_actual = replay_predecessor(HERE, PREDECESSOR, BEFORE_MAP, run_batch, cases)
 

@@ -51,162 +51,6 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
     
     public $regex = '/\n((\|\|).*)(\n)(?!(\|\|))/Us';
 
-    protected $insideExplicitLi = false;
-
-    /**
-     * Track whether each matched pipe table sits inside an open explicit [[li]]
-     * so trailing text on the next line inside the same [[li]] is not split into
-     * a separate <p> by a synthetic blank line (REFCORR161 #325).
-     */
-    function parse()
-    {
-        $source = $this->wiki->source;
-        if (strpos($source, '||') === false) {
-            return;
-        }
-        $delim = $this->wiki->delim;
-        $d = preg_quote($delim, '/');
-        $offset = 0;
-        $out = '';
-        $liDepth = 0;
-        $listDepth = 0;
-        while (preg_match($this->regex, $source, $matches, PREG_OFFSET_CAPTURE, $offset)) {
-            $matchPos = $matches[0][1];
-            $matchStr = $matches[0][0];
-            $gap = substr($source, $offset, $matchPos - $offset);
-            if (strpos($gap, $delim) !== false && preg_match_all('/' . $d . '(\d+)' . $d . '/', $gap, $tm)) {
-                foreach ($tm[1] as $tid) {
-                    $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
-                    if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])) {
-                        if ($tok[1]['type'] === 'explicit_item_start') {
-                            $liDepth++;
-                        } elseif ($tok[1]['type'] === 'explicit_item_end' && $liDepth > 0) {
-                            $liDepth--;
-                        } elseif ($tok[1]['type'] === 'explicit_list_start') {
-                            $listDepth++;
-                        } elseif ($tok[1]['type'] === 'explicit_list_end' && $listDepth > 0) {
-                            $listDepth--;
-                        }
-                    }
-                }
-            }
-            $liDepthBefore = $liDepth;
-            $listDepthBefore = $listDepth;
-            $matchClosesLi = false;
-            $matchClosesList = false;
-            if (strpos($matchStr, $delim) !== false && preg_match_all('/' . $d . '(\d+)' . $d . '/', $matchStr, $tm2)) {
-                foreach ($tm2[1] as $tid) {
-                    $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
-                    if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])) {
-                        if ($tok[1]['type'] === 'explicit_item_start') {
-                            $liDepth++;
-                        } elseif ($tok[1]['type'] === 'explicit_item_end') {
-                            $matchClosesLi = true;
-                            if ($liDepth > 0) {
-                                $liDepth--;
-                            }
-                        } elseif ($tok[1]['type'] === 'explicit_list_start') {
-                            $listDepth++;
-                        } elseif ($tok[1]['type'] === 'explicit_list_end') {
-                            $matchClosesList = true;
-                            if ($listDepth > 0) {
-                                $listDepth--;
-                            }
-                        }
-                    }
-                }
-            }
-            $this->insideExplicitLi = (!$matchClosesLi && !$matchClosesList
-                && ($liDepthBefore > 0 || $listDepthBefore > 0)
-                && !$this->explicitListHasTrailingContent(
-                    $source,
-                    $matchPos + strlen($matchStr),
-                    $listDepth,
-                    $delim,
-                    $d
-                ));
-            $plainMatches = array();
-            foreach ($matches as $k => $v) {
-                $plainMatches[$k] = $v[0];
-            }
-            $out .= $gap . $this->process($plainMatches);
-            $offset = $matchPos + strlen($matchStr);
-            // REFCORR177 (#390): inside an explicit list, Table::process() omits
-            // trailing newlines; consume any immediately following blank-line
-            // newlines (unless leading into Blockquote:end, REFCORR170 #361) so
-            // Newline does not emit a spurious <br /> after </table>.
-            if ($this->insideExplicitLi && $offset < strlen($source) && $source[$offset] === "\n") {
-                $afterNlPos = $offset;
-                while ($afterNlPos < strlen($source) && $source[$afterNlPos] === "\n") {
-                    $afterNlPos++;
-                }
-                $nextIsBqEnd = (preg_match('/\G' . $d . '(\d+)' . $d . '/', $source, $bqm, 0, $afterNlPos) === 1
-                    && isset($this->wiki->tokens[(int)$bqm[1]])
-                    && $this->wiki->tokens[(int)$bqm[1]][0] === 'Blockquote'
-                    && isset($this->wiki->tokens[(int)$bqm[1]][1]['type'])
-                    && $this->wiki->tokens[(int)$bqm[1]][1]['type'] === 'end');
-                if (!$nextIsBqEnd) {
-                    $offset = $afterNlPos;
-                }
-            }
-        }
-        $this->insideExplicitLi = false;
-        $this->wiki->source = $out . substr($source, $offset);
-    }
-
-    /**
-     * REFCORR179 (#397): check whether the enclosing explicit list's closing
-     * explicit_list_end is immediately followed on the same line by non-whitespace
-     * trailing content (e.g. spliced prose after [[/ul]]). When trailing content
-     * follows, live Wikidot's Table::process() trailing \n\n splits the post-table
-     * tail into a <p>-wrapped run instead of leaving it bare.
-     */
-    protected function explicitListHasTrailingContent($source, $startOffset, $listDepth, $delim, $d)
-    {
-        if ($listDepth <= 0) {
-            return false;
-        }
-        $pos = $startOffset;
-        $len = strlen($source);
-        $depth = $listDepth;
-        $endPos = null;
-        while ($pos < $len) {
-            $nextDelim = strpos($source, $delim, $pos);
-            if ($nextDelim === false) {
-                return false;
-            }
-            $closeDelim = strpos($source, $delim, $nextDelim + 1);
-            if ($closeDelim === false) {
-                return false;
-            }
-            $idStr = substr($source, $nextDelim + 1, $closeDelim - $nextDelim - 1);
-            $pos = $closeDelim + 1;
-            if (!ctype_digit($idStr) || !isset($this->wiki->tokens[(int)$idStr])) {
-                continue;
-            }
-            $tok = $this->wiki->tokens[(int)$idStr];
-            if ($tok[0] === 'List' && isset($tok[1]['type'])) {
-                if ($tok[1]['type'] === 'explicit_list_start') {
-                    $depth++;
-                } elseif ($tok[1]['type'] === 'explicit_list_end') {
-                    $depth--;
-                    if ($depth <= 0) {
-                        $endPos = $pos;
-                        break;
-                    }
-                }
-            }
-        }
-        if ($endPos === null || $endPos >= $len) {
-            return false;
-        }
-        $nlPos = strpos($source, "
-", $endPos);
-        $lineTail = ($nlPos === false) ? substr($source, $endPos) : substr($source, $endPos, $nlPos - $endPos);
-        $stripped = preg_replace('/' . $d . '\d+' . $d . '/', '', $lineTail);
-        return (trim($stripped) !== '');
-    }
-
     /**
     * 
     * Generates a replacement for the matched text.
@@ -259,7 +103,6 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         
         // rows are separated by newlines in the matched text
         $rows = explode("\n", $matches[1]);
-        $trailingClosers = '';
         
         // loop through each row
         foreach ($rows as $rowIdx => $row) {
@@ -278,48 +121,7 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
             
             // get the number of cells (columns) in this row
             $last = count($cell) - 1;
-            // REFCORR95 (#2500 p13) / REFCORR131 (#221) / REFCORR144 (#261):
-            // when a simple table ends an explicit [[li]], List has already placed
-            // explicit_item_end / explicit_list_end tokens after the final `||` on
-            // the last row. ExplicitListParser may also append post-list tokens
-            // (Newline, explicit_br_no_nl, explicit_raw_nl) or spliced following
-            // prose directly after explicit_list_end on that same line. Preserve
-            // the leading list closers when nothing non-whitespace follows, and
-            // preserve both the closers and the post-list tail when the leading
-            // closer run terminates with explicit_list_end; when a following
-            // [[li]]...[[/li]] is swallowed after explicit_item_end (#221), live
-            // Wikidot drops the entire tail including the trailing closers.
-            if ($rowIdx === count($rows) - 1 && $last >= 1 && $cell[$last] !== ''
-                && strpos($cell[$last], $this->wiki->delim) !== false) {
-                $d = preg_quote($this->wiki->delim, '/');
-                $candidateClosers = '';
-                $lastCloserType = null;
-                $pos = 0;
-                $len = strlen($cell[$last]);
-                while ($pos < $len) {
-                    if (preg_match('/\G[ \t]*' . $d . '(\d+)' . $d . '/', $cell[$last], $m, 0, $pos)) {
-                        $tid = $m[1];
-                        $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
-                        if ($tok !== null && $tok[0] === 'List' && isset($tok[1]['type'])
-                            && ($tok[1]['type'] === 'explicit_item_end' || $tok[1]['type'] === 'explicit_list_end')) {
-                            $candidateClosers .= $this->wiki->delim . $tid . $this->wiki->delim;
-                            $lastCloserType = $tok[1]['type'];
-                            $pos += strlen($m[0]);
-                            continue;
-                        }
-                    }
-                    break;
-                }
-                $remainder = substr($cell[$last], $pos);
-                if ($candidateClosers !== '') {
-                    if (trim($remainder) === '') {
-                        $trailingClosers .= $candidateClosers;
-                    } elseif ($lastCloserType === 'explicit_list_end') {
-                        $trailingClosers .= $candidateClosers . $remainder;
-                    }
-                }
-            }
-            
+
             // is this more than the current column count?
             // (we decrease by 1 because we never use cell zero)
             if ($last - 1 > $num_cols) {
@@ -430,13 +232,10 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                 )
             );
         
-        // we're done!
-        if ($trailingClosers !== '') {
-            return "\n$return" . $trailingClosers . "\n";
-        }
-        if ($this->insideExplicitLi) {
-            return "\n$return";
-        }
+        // REFCORR365. The row regex consumes the terminating LF.
+        // Keep the usual paragraph boundary even inside a list. A
+        // closer on the next line is outside this match, while one
+        // after the last pipe on the same line is part of its tail.
         return "\n$return\n\n";
     }
 }

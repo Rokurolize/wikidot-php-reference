@@ -358,5 +358,12 @@
       "superseded_by": "REFCORR364",
       "reason": "REFCORR364 dn01 saves this example alone with the final LF removed by save normalization. The nested links keep both breaks before the item closes. The unmatched literal div closer follows the list with no extra break. dn02 confirms the same fragment and token count."
     }
+  },
+  "refcorr144": {
+    "ctrl-nested-outer-mid-li": {
+      "expected_html": "<ul>\n<li>outer1<br />\n<ul>\n<li>inner<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</table>\n</li>\n</ul>\n</li>\n<li>outer2</li>\n</ul>\n<br />",
+      "superseded_by": "REFCORR365",
+      "reason": "The control had no live HTML and ended at the table. REFCORR365 du03 appends a token marker to the original source. Both lists close, the second outer item survives and the marker follows the final break. du04 through du11 vary the row ending and list opener."
+    }
   }
 }
