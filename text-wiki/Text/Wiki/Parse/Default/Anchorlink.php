@@ -13,17 +13,16 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
 
     public const REUSE_SAFE = true;
 
-    private function isCommentOrSpaceOnly($seg, $delimQ)
+    // A scored opener consumes the line breaks and indentation before it
+    // (REFCORR222, REFCORR357). Preserve spaces at the end of the text line.
+    // Pure LF runs have separate block-boundary handling below.
+    private function stripPrecedingIndentation(&$out)
     {
-        $rest = preg_replace_callback(
-            '/' . $delimQ . '(\d+)' . $delimQ . '/',
-            function ($m) {
-                $tok = isset($this->wiki->tokens[(int)$m[1]]) ? $this->wiki->tokens[(int)$m[1]] : null;
-                return ($tok !== null && $tok[0] === 'Comment') ? '' : $m[0];
-            },
-            $seg
-        );
-        return preg_match('/^[ \t\r\n]*$/', $rest) === 1;
+        if (preg_match('/\n[ \t\n]*\z/', $out, $m) && strpbrk($m[0], " \t") !== false) {
+            $out = substr($out, 0, -strlen($m[0]));
+            return true;
+        }
+        return false;
     }
 
     function parse()
@@ -204,13 +203,8 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             // strip all 1-3 newlines so scored [[a_]] joins cleanly without <br />.
                             $out = substr($out, 0, -strlen($fbm[2]));
                         } else {
-                            // REFCORR222 (#555): strip trailing comment-only lines before scored [[a_]]
-                            // so preceding newline stripping reaches the actual preceding non-comment line.
-                            if (preg_match('/((?:\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+)\z/', $out, $pcm)
-                                && strpos($pcm[1], $this->wiki->delim) !== false
-                                && $this->isCommentOrSpaceOnly($pcm[1], $delimQ)) {
-                                $out = substr($out, 0, -strlen($pcm[1]));
-                            } elseif (preg_match('/([^\n])(\n+)\z/s', $out, $pm)) {
+                            if (!$this->stripPrecedingIndentation($out)
+                                && preg_match('/([^\n])(\n+)\z/s', $out, $pm)) {
                                 $out = substr($out, 0, -strlen($pm[2]));
                             }
                         }
@@ -749,14 +743,10 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     // all intervening newlines so scored [[a_]] joins cleanly onto the block.
                     $out = substr($out, 0, -strlen($fbm[2]));
                     $prevIsBlock = true;
-                } elseif (!$prevIsAnchor) {
-                    if (preg_match('/((?:\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*)+)\z/', $out, $pcm)
-                        && strpos($pcm[1], $this->wiki->delim) !== false
-                        && $this->isCommentOrSpaceOnly($pcm[1], $delimQ)) {
-                        $out = substr($out, 0, -strlen($pcm[1]));
-                        } elseif (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
+                } elseif (!$prevIsAnchor && !$this->stripPrecedingIndentation($out)) {
+                    if (preg_match('/([^\n])(\n{1,2})\z/s', $out, $pm)) {
                         $out = substr($out, 0, -strlen($pm[2]));
-                        } elseif (preg_match('/([^\n])(\n{3,})\z/s', $out, $pm)) {
+                    } elseif (preg_match('/([^\n])(\n{3,})\z/s', $out, $pm)) {
                         $bqDepth = 0;
                         if (strpos($out, $this->wiki->delim) !== false
                             && preg_match_all('/' . $delimQ . '(\d+)' . $delimQ . '/', $out, $bqmOut)) {
@@ -773,21 +763,16 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                         }
                         if ($bqDepth > 0) {
                             $out = substr($out, 0, -strlen($pm[2]));
-                                }
+                        }
                     }
                 }
-                // Strip leading and trailing blank lines / standalone Comment lines
-                // inside the scored anchor body. Blockquote, Heading, Toc, Horiz, and
-                // Clearfloat have already tokenized before Anchorlink runs.
-                while (preg_match('/\A((?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\n+)/', $body, $lm)
-                    && $this->isCommentOrSpaceOnly($lm[1], $delimQ)) {
+                // A token always interrupts a blank line. Comments have
+                // already been removed and can leave literal indentation.
+                if (preg_match('/\A[ \t\n]*\n/', $body, $lm)) {
                     $body = substr($body, strlen($lm[0]));
                     $bodyStartIsSourceLineStart = true;
                 }
-                while (preg_match('/\n(?:[ \t]|' . $delimQ . '\d+' . $delimQ . ')*\z/', $body, $tm)
-                    && $this->isCommentOrSpaceOnly($tm[0], $delimQ)) {
-                    $body = substr($body, 0, strlen($body) - strlen($tm[0]));
-                }
+                $body = preg_replace('/\n[ \t\n]*\z/', '', $body);
             }
 
             // Boundary horizontal space movement (spaces/tabs at body edges).
