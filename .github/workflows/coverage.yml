@@ -37,7 +37,8 @@ jobs:
           sudo ldconfig
 
       - name: Verify FFI can load libtidy.so.58
-        run: php -r 'exit(FFI::cdef("void* tidyCreate(void);", "/usr/lib/x86_64-linux-gnu/libtidy.so.58") ? 0 : 1);'
+        run: |
+          php -r 'exit(FFI::cdef("void* tidyCreate(void);", "/usr/lib/x86_64-linux-gnu/libtidy.so.58") ? 0 : 1);'
 
       - name: Measure corpus coverage
         run: python3 scripts/run_coverage.py
