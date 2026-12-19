@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure line coverage of the PHP reference implementation over the conformance corpus.
 
-Runs every case in conformance/*/cases.jsonl through harness/batch.php under PCOV, once per batch mode (render, tokens, expand, render-raw), merges the per-mode line maps, and writes a Clover XML report plus a plain-text summary under coverage/. A line counts as covered when any mode executed it. The reported surface is the implementation itself: text-wiki/ and wikidot-root/ (harness and scripts are tooling and are excluded).
+Runs every case in conformance/*/cases.jsonl through harness/batch.php under PCOV, once per batch mode (render, tokens, expand, render-raw), merges the per-mode line maps, and writes an lcov report plus a plain-text summary under coverage/. A line counts as covered when any mode executed it. The reported surface is the implementation itself: text-wiki/ and wikidot-root/ (harness and scripts are tooling and are excluded). The report format is lcov because Codecov never posted commit statuses for the Clover dialect this script originally emitted; the merged data behind the report is unchanged.
 
 Requires PHP with the pcov extension and, for faithful render modes, CLI FFI with libtidy.so.58 reachable by Text/Wiki/Internal/Stage2Purifier.php. The run fails loudly when a mode produces no coverage data or when the Stage 2 FFI path did not engage (the FFI::cdef line of Stage2Purifier.php uncovered while its failure branch is covered), because a render without libtidy silently degrades to the unrepaired Stage 1 fragment and its coverage would be fiction.
 
@@ -15,7 +15,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODES = ("render", "tokens", "expand", "render-raw")
@@ -93,37 +92,23 @@ def check_stage2(merged):
         )
 
 
-def write_clover(merged, path):
-    coverage = ET.Element("coverage")
-    project = ET.SubElement(coverage, "project")
-    total_stmts = 0
+def write_lcov(merged, path):
+    total_lines = 0
     total_covered = 0
-    for rel in sorted(merged):
-        lines = merged[rel]
-        covered = sum(1 for hits in lines.values() if hits > 0)
-        total_stmts += len(lines)
-        total_covered += covered
-        file_el = ET.SubElement(project, "file", {"name": rel})
-        for ln in sorted(lines):
-            ET.SubElement(file_el, "line", {
-                "num": str(ln), "type": "stmt", "count": str(max(lines[ln], 0)),
-            })
-        ET.SubElement(file_el, "metrics", {
-            "loc": str(len(lines)), "ncloc": str(len(lines)), "classes": "0",
-            "methods": "0", "coveredmethods": "0", "conditionals": "0",
-            "coveredconditionals": "0", "statements": str(len(lines)),
-            "coveredstatements": str(covered), "elements": str(len(lines)),
-            "coveredelements": str(covered),
-        })
-    ET.SubElement(project, "metrics", {
-        "files": str(len(merged)), "loc": str(total_stmts), "ncloc": str(total_stmts),
-        "classes": "0", "methods": "0", "coveredmethods": "0", "conditionals": "0",
-        "coveredconditionals": "0", "statements": str(total_stmts),
-        "coveredstatements": str(total_covered), "elements": str(total_stmts),
-        "coveredelements": str(total_covered),
-    })
-    ET.ElementTree(coverage).write(path, encoding="utf-8", xml_declaration=True)
-    return total_covered, total_stmts
+    with open(path, "w", encoding="utf-8") as out:
+        for rel in sorted(merged):
+            lines = merged[rel]
+            covered = sum(1 for hits in lines.values() if hits > 0)
+            total_lines += len(lines)
+            total_covered += covered
+            out.write("TN:\n")
+            out.write(f"SF:{rel}\n")
+            for ln in sorted(lines):
+                out.write(f"DA:{ln},{max(lines[ln], 0)}\n")
+            out.write(f"LF:{len(lines)}\n")
+            out.write(f"LH:{covered}\n")
+            out.write("end_of_record\n")
+    return total_covered, total_lines
 
 
 def main():
@@ -137,7 +122,7 @@ def main():
         maps = [run_mode(args.php, mode, corpus, tmpdir) for mode in MODES]
     merged = merge(maps)
     check_stage2(merged)
-    covered, total = write_clover(merged, os.path.join(args.out, "clover.xml"))
+    covered, total = write_lcov(merged, os.path.join(args.out, "lcov.info"))
     pct = 100.0 * covered / total if total else 0.0
     summary = (
         f"corpus cases: {count} (modes: {', '.join(MODES)})\n"

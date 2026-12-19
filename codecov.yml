@@ -11,3 +11,52 @@ coverage:
       default:
         informational: true
 comment: false
+
+# The ignore list below removes code that the configured pipeline cannot
+# reach, so the reported headline measures the configured pipeline's real
+# surface. The configured instance runs a fixed 72-rule list
+# (harness/wiki-config.php plus the Text_Wiki defaults). Every entry is
+# class B of the coverage scoping record (unreachable through the
+# configured pipeline; no live capture can exercise it):
+#
+# - The parse rules Bold, Italic, Function, Phplookup, Moduledelimiter,
+#   and Postfilter are not in the 72-rule list and their files are never
+#   loaded (Wikidot folds bold and italic into Strong and Emphasis).
+# - Wikilink is in the list but the production-mirroring harness config
+#   disables it with disableRule('wikilink'), so neither its parse rule
+#   nor its render rule can ever fire.
+# - The render rules Bold, Box, Font, Function, Italic, Moduledelimiter,
+#   Phplookup, and Postfilter render token types the pipeline never
+#   produces.
+# - wikidot-root/lib/PEAR.php is a shim whose executable surface beyond
+#   its declaration lines is fallback branches the configured pipeline
+#   never takes.
+#
+# Two known residues cannot be expressed at path granularity and stay in
+# the reported surface: the rule-management API family in Text/Wiki.php
+# (insertRule, deleteRule, changeRule, enableRule; the harness drives the
+# pipeline directly and never calls them), and the Stage 2 FFI-failure
+# fallback lines inside purifyRecoveredHtml() in
+# text-wiki/Text/Wiki/Internal/Stage2Purifier.php (class C; they run
+# only when FFI or libtidy.so.58 is missing, the degraded configuration
+# this repository treats as invalid, and the rest of that file is live
+# surface). The Text_Highlighter boundary under wikidot-root/lib/ is a
+# separate decision and is deliberately not listed here.
+ignore:
+  - "text-wiki/Text/Wiki/Parse/Default/Bold.php"
+  - "text-wiki/Text/Wiki/Parse/Default/Italic.php"
+  - "text-wiki/Text/Wiki/Parse/Default/Function.php"
+  - "text-wiki/Text/Wiki/Parse/Default/Phplookup.php"
+  - "text-wiki/Text/Wiki/Parse/Default/Moduledelimiter.php"
+  - "text-wiki/Text/Wiki/Parse/Default/Postfilter.php"
+  - "text-wiki/Text/Wiki/Parse/Default/Wikilink.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Bold.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Box.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Font.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Function.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Italic.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Moduledelimiter.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Phplookup.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Postfilter.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Wikilink.php"
+  - "wikidot-root/lib/PEAR.php"
