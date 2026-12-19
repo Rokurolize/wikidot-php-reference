@@ -45,7 +45,7 @@ def run_mode(php, mode, corpus, tmpdir):
         php,
         "-d", "pcov.enabled=1",
         "-d", f"pcov.directory={REPO}",
-        os.path.join(REPO, "scripts", "coverage_batch.php"),
+        os.path.join(REPO, "scripts", "pcov_batch.php"),
         mode,
         out_json,
     ]
