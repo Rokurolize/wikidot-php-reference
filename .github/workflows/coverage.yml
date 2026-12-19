@@ -28,12 +28,11 @@ jobs:
           ini-values: ffi.enable=true
           coverage: pcov
 
-      - name: Build libtidy 5.8.0 (Stage 2 purification loads libtidy.so.58)
+      - name: Install libtidy 5.8.0 (Stage 2 purification loads libtidy.so.58)
         run: |
-          curl -fsSL https://github.com/htacg/tidy-html5/archive/refs/tags/5.8.0.tar.gz | tar xz
-          cmake -S tidy-html5-5.8.0 -B tidy-build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIB=ON
-          cmake --build tidy-build -j
-          sudo install -m 755 "$(find tidy-build -name 'libtidy.so.5*' -type f | head -1)" /usr/lib/x86_64-linux-gnu/libtidy.so.58
+          curl -fsSL https://archive.ubuntu.com/ubuntu/pool/main/t/tidy-html5/libtidy58_5.8.0-2.1_amd64.deb -o libtidy58.deb
+          dpkg-deb -x libtidy58.deb tidy-pkg
+          sudo install -m 755 tidy-pkg/usr/lib/x86_64-linux-gnu/libtidy.so.5.8.0 /usr/lib/x86_64-linux-gnu/libtidy.so.58
           sudo ldconfig
 
       - name: Verify FFI can load libtidy.so.58
