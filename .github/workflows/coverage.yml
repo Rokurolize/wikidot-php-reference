@@ -40,6 +40,18 @@ jobs:
         run: |
           php -r 'exit(FFI::cdef("void* tidyCreate(void);", "/usr/lib/x86_64-linux-gnu/libtidy.so.58") ? 0 : 1);'
 
+      - name: Debug isolation probe (temporary)
+        run: |
+          set +e
+          head -20 conformance/refcorr368/cases.jsonl > /tmp/probe.jsonl
+          php -v | head -1
+          echo "--- plain render, no pcov"
+          php harness/batch.php render < /tmp/probe.jsonl > /dev/null; echo "exit=$?"
+          echo "--- pcov render"
+          php -d pcov.enabled=1 -d pcov.directory=$PWD scripts/coverage_batch.php render /tmp/probe-cov.json < /tmp/probe.jsonl > /dev/null; echo "exit=$?"
+          echo "--- pcov tokens"
+          php -d pcov.enabled=1 -d pcov.directory=$PWD scripts/coverage_batch.php tokens /tmp/probe-cov2.json < /tmp/probe.jsonl > /dev/null; echo "exit=$?"
+
       - name: Measure corpus coverage
         run: python3 scripts/run_coverage.py
 
