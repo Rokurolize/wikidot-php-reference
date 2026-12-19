@@ -13,11 +13,14 @@ if (!extension_loaded('pcov')) {
     exit(2);
 }
 $mode = $argv[1] ?? '';
-$out = $argv[2] ?? '';
-if ($mode === '' || $out === '') {
+if ($mode === '' || ($argv[2] ?? '') === '') {
     fwrite(STDERR, "usage: coverage_batch.php <mode> <output.json>\n");
     exit(2);
 }
+// harness/batch.php is included in this same scope and assigns its own
+// $out and $mode per case, so the destination path travels in $GLOBALS
+// under a name the harness never touches.
+$GLOBALS['__coverage_batch_out'] = $argv[2];
 $repo = dirname(__DIR__);
 \pcov\start();
 $argv = array('batch.php', $mode);
@@ -25,6 +28,7 @@ $argc = 2;
 include $repo . '/harness/batch.php';
 $data = \pcov\collect();
 \pcov\stop();
+$out = $GLOBALS['__coverage_batch_out'];
 $json = json_encode($data);
 if ($json === false || file_put_contents($out, $json) === false || !is_file($out)) {
     fwrite(STDERR, "coverage_batch.php: failed to write coverage data to $out\n");
