@@ -30,10 +30,10 @@ jobs:
 
       - name: Build libtidy 5.8.0 (Stage 2 purification loads libtidy.so.58)
         run: |
-          curl -fsSL https://github.com/htacg/tidy-html5/releases/download/5.8.0/tidy-html5-5.8.0.tar.gz | tar xz
+          curl -fsSL https://github.com/htacg/tidy-html5/archive/refs/tags/5.8.0.tar.gz | tar xz
           cmake -S tidy-html5-5.8.0 -B tidy-build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIB=ON
           cmake --build tidy-build -j
-          sudo install -m 755 tidy-build/libtidy.so.5.8.0 /usr/lib/x86_64-linux-gnu/libtidy.so.58
+          sudo install -m 755 "$(find tidy-build -name 'libtidy.so.5*' -type f | head -1)" /usr/lib/x86_64-linux-gnu/libtidy.so.58
           sudo ldconfig
 
       - name: Verify FFI can load libtidy.so.58
