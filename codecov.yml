@@ -1,0 +1,13 @@
+# Codecov is informational in this repository: the coverage workflow
+# uploads corpus line coverage for visibility, and neither the project
+# nor the patch status is a merge gate or a required check. The merge
+# gate remains the local verification recorded in AGENTS.md.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+comment: false

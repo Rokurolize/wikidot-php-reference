@@ -85,6 +85,6 @@ Structural cleanup, modularization, or performance work in `text-wiki/` or `harn
 
 ## Pull requests and snapshots
 
-Develop on a focused branch from `origin/main` with single-line unwrapped prose in commit bodies and Markdown. This repository has no GitHub Actions CI workflows, so run local verification before pushing. Open PRs against `Rokurolize/wikidot-php-reference` (`main`) with `## Summary`, `## Validation` (exact commands, pass counts, and whether live access was used), and `#### Test plan` sections.
+Develop on a focused branch from `origin/main` with single-line unwrapped prose in commit bodies and Markdown. The only GitHub Actions workflow is the informational Codecov coverage upload (`.github/workflows/coverage.yml`), which is not a merge gate, so run local verification before pushing. Open PRs against `Rokurolize/wikidot-php-reference` (`main`) with `## Summary`, `## Validation` (exact commands, pass counts, and whether live access was used), and `#### Test plan` sections.
 
 When a mission authorizes self-merge, merge to `main`, create an annotated signed `snapshot-NNN` tag on the merge commit naming the snapshot, REFCORR round, mission/findings, and PR number, push the tag, and leave the checkout clean on `main`.

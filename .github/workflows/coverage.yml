@@ -1,0 +1,49 @@
+name: Coverage
+
+# Informational only: this workflow measures line coverage of the PHP
+# reference implementation over the conformance corpus and uploads the
+# report to Codecov. It is not a merge gate; the repository's merge gate
+# remains the local verification recorded in AGENTS.md. No status from
+# this workflow is a required check.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP with PCOV
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: pcov
+          ini-values: ffi.enable=true
+          coverage: pcov
+
+      - name: Install libtidy 5.8.0 (Stage 2 purification loads libtidy.so.58)
+        run: |
+          curl -fsSL https://archive.ubuntu.com/ubuntu/pool/main/t/tidy-html5/libtidy58_5.8.0-2.1_amd64.deb -o libtidy58.deb
+          dpkg-deb -x libtidy58.deb tidy-pkg
+          sudo install -m 755 tidy-pkg/usr/lib/x86_64-linux-gnu/libtidy.so.5.8.0 /usr/lib/x86_64-linux-gnu/libtidy.so.58
+          sudo ldconfig
+
+      - name: Verify FFI can load libtidy.so.58
+        run: |
+          php -r 'exit(FFI::cdef("void* tidyCreate(void);", "/usr/lib/x86_64-linux-gnu/libtidy.so.58") ? 0 : 1);'
+
+      - name: Measure corpus coverage
+        run: python3 scripts/run_coverage.py
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: coverage/clover.xml
+          fail_ci_if_error: false
