@@ -9,14 +9,15 @@ Span.php.before-refcorr176.
 """
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP = {
     "Tableadv.php.before-refcorr176": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php",
@@ -97,15 +98,7 @@ def main() -> int:
         if after_rec.get(cid) != expected.get(cid):
             failures.append(f"{cid}: after-render.jsonl != expected.json")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        tmp.mkdir()
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        (tmp / "wikidot-root").symlink_to(ROOT / "wikidot-root", target_is_directory=True)
-        for snap, rel in BEFORE_MAP.items():
-            shutil.copy2(HERE / snap, tmp / rel)
-        actual_before = run_batch(tmp, cases)
+    actual_before = replay_predecessor(HERE, "13a8c9117599d708e173f23a08e79e10278093c6", BEFORE_MAP, run_batch, cases)
 
     for c in cases:
         cid = c["id"]

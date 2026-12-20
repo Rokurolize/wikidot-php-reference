@@ -10,13 +10,15 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
-import tempfile
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 BEFORE_MAP: dict[str, str] = {
     "Tableadv.php.before-refcorr239": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php",
@@ -120,22 +122,16 @@ def main() -> int:
             if line.strip()
         )
     }
-    with tempfile.TemporaryDirectory(prefix="refcorr239_before_") as td:
-        tmp_root = Path(td)
-        for sub in ("text-wiki", "wikidot-root", "harness"):
-            shutil.copytree(ROOT / sub, tmp_root / sub)
-        for src_name, rel_dst in BEFORE_MAP.items():
-            shutil.copy2(HERE / src_name, tmp_root / rel_dst)
-        replayed = run_batch(tmp_root, cases)
-        for c in cases:
-            cid = c["id"]
-            assert norm_html(replayed[cid]) == norm_html(before_rec[cid]), (
-                f"before-render replay mismatch for {cid}"
+    replayed = replay_predecessor(HERE, "f6d3a5e4f242a89662ea755d2170881004f15319", BEFORE_MAP, run_batch, cases)
+    for c in cases:
+        cid = c["id"]
+        assert norm_html(replayed[cid]) == norm_html(before_rec[cid]), (
+            f"before-render replay mismatch for {cid}"
+        )
+        if c.get("role") in ("correction", "variation"):
+            assert norm_html(replayed[cid]) != norm_html(expected[cid]), (
+                f"{c.get('role')} case {cid} did not change between before and after"
             )
-            if c.get("role") in ("correction", "variation"):
-                assert norm_html(replayed[cid]) != norm_html(expected[cid]), (
-                    f"{c.get('role')} case {cid} did not change between before and after"
-                )
 
     print("PASS: REFCORR239 verified {}/{} cases.".format(len(cases), len(cases)))
     return 0
