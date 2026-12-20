@@ -2,14 +2,15 @@
 """Verify REFCORR85 (24 clusters / 62 live-contradicted cases + 10 controls)."""
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
 
 RESTORE_MAP = {
     'Anchor.php.before-refcorr85': 'text-wiki/Text/Wiki/Parse/Default/Anchor.php',
@@ -62,25 +63,6 @@ def run_batch(tree_root, mode, cases):
             row = json.loads(line)
             out[row['id']] = row.get('output', '')
     return out
-
-
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr85-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, rel in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
-    # REFCORR88 addendum: restore snapshot-107 Wiki.php in the baseline copy so
-    # REFCORR88's $sawEmbedIframe purify trigger does not alter snapshot-107 replay.
-    # REFCORR93 addendum: also restore snapshot-107 Heading.php so REFCORR93's
-    # empty-heading omission (#2396) does not alter snapshot-107 replay.
-    for extra_rel in ('text-wiki/Text/Wiki.php', 'text-wiki/Text/Wiki/Parse/Default/Heading.php'):
-        proc = subprocess.run(['git', 'show', f'snapshot-107:{extra_rel}'],
-                              cwd=ROOT, capture_output=True)
-        if proc.returncode == 0:
-            (base / extra_rel).write_bytes(proc.stdout)
-    return tmp, base
 
 
 def main():
@@ -208,11 +190,7 @@ def main():
         if hashlib.sha256(cap['live_html'].encode('utf-8')).hexdigest() != cap['live_html_sha256']:
             capture_fail.append(cid + ':live-html-sha')
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-    finally:
-        tmp.cleanup()
+    baseline_raw = replay_predecessor(HERE, 'snapshot-107', RESTORE_MAP, lambda tree, cs: run_batch(tree, 'render', cs), cases)
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR94 and baseline.get(cid) == got.get(cid)]
