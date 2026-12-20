@@ -26,22 +26,36 @@ comment: false
 #   disables it with disableRule('wikilink'), so neither its parse rule
 #   nor its render rule can ever fire.
 # - The render rules Bold, Box, Font, Function, Italic, Moduledelimiter,
-#   Phplookup, and Postfilter render token types the pipeline never
-#   produces.
+#   Phplookup, Postfilter, Social, and Include render token types the
+#   configured pipeline never produces (zero addToken calls; Social.php
+#   rewrites [[social]] to a [[module]] call and Include.php emits
+#   [[div class="error-block"]] directly).
 # - wikidot-root/lib/PEAR.php is a shim whose executable surface beyond
 #   its declaration lines is fallback branches the configured pipeline
 #   never takes.
+# - Class D (external boundary): wikidot-root/lib/Text_Highlighter/** is
+#   excluded per AGENTS.md ("Keep parser logic out of Text_Highlighter").
+#   Generator.php (481 missed) is an offline grammar tool requiring PEAR
+#   XML/Parser.php, Renderer/Console.php (32 missed) is a CLI-only
+#   renderer, and MYSQL.php (15 missed) is not in Render/Xhtml/Code.php's
+#   $langs map. The corpus already executes CPP.php, HTML.php, and PHP.php
+#   at 17/17 (100%). All 13 accepted grammars (php, cpp, css, html, diff,
+#   dtd, java, javascript, sql, perl, python, ruby, xml) are already
+#   verified against live Wikidot PagePreview in ftml/test/code/highlight-*
+#   (commit 41fe5c409); a 1-op grouped saved-page verification covering all
+#   13 types plus xhtml/mysql/c/text/apache/rust is queued once the rolling
+#   24h UTC sandbox capture budget opens.
 #
 # Two known residues cannot be expressed at path granularity and stay in
 # the reported surface: the rule-management API family in Text/Wiki.php
-# (insertRule, deleteRule, changeRule, enableRule; the harness drives the
-# pipeline directly and never calls them), and the Stage 2 FFI-failure
-# fallback lines inside purifyRecoveredHtml() in
-# text-wiki/Text/Wiki/Internal/Stage2Purifier.php (class C; they run
-# only when FFI or libtidy.so.58 is missing, the degraded configuration
-# this repository treats as invalid, and the rest of that file is live
-# surface). The Text_Highlighter boundary under wikidot-root/lib/ is a
-# separate decision and is deliberately not listed here.
+# (insertRule L720-767, deleteRule L785-790, changeRule L808-814,
+# enableRule L830-835; 37 missed lines, confirmed Class B because the
+# harness drives the pipeline directly and never calls them), and the
+# Stage 2 FFI-failure fallback lines inside purifyRecoveredHtml() in
+# text-wiki/Text/Wiki/Internal/Stage2Purifier.php (Class C: L37, L43, L65,
+# L68-70; 6 missed lines, confirmed uncovered while FFI::cdef L67 is
+# covered; they run only when FFI or libtidy.so.58 is missing, and the
+# rest of that file is live Class A surface).
 ignore:
   - "text-wiki/Text/Wiki/Parse/Default/Bold.php"
   - "text-wiki/Text/Wiki/Parse/Default/Italic.php"
@@ -54,9 +68,12 @@ ignore:
   - "text-wiki/Text/Wiki/Render/Xhtml/Box.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Font.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Function.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Include.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Italic.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Moduledelimiter.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Phplookup.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Postfilter.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Social.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Wikilink.php"
   - "wikidot-root/lib/PEAR.php"
+  - "wikidot-root/lib/Text_Highlighter/**"
