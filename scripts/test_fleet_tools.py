@@ -217,6 +217,20 @@ class TestLiveSandboxHarness(unittest.TestCase):
             with self.assertRaises(lsh.LiveAccessDisabledError):
                 client.read_saved_page("case-01")
 
+    def test_extract_saved_page_strips_page_tags_chrome(self) -> None:
+        doc = (
+            'WIKIREQUEST.info.pageId = 1470374991;\n'
+            '<div id="page-content">\n'
+            '<div><p>yes</p></div>\n'
+            '</div>\n\n\n'
+            '<div class="page-tags"><a href="/system:page-tags/tag/a#pages">a</a></div>\n'
+            '<div class="page-info-break"></div>\n'
+            '<div class="page-options-container">'
+        )
+        pid, html = lsh.extract_saved_page(doc)
+        self.assertEqual(pid, "1470374991")
+        self.assertEqual(html, "<div><p>yes</p></div>")
+
     def test_capture_case_records_saved_source_on_mismatch(self) -> None:
         acct = lsh.SandboxAccount(label="A", username="u", password="p")
         client = lsh.SandboxAMCClient(acct)
@@ -236,6 +250,70 @@ class TestLiveSandboxHarness(unittest.TestCase):
             rec = client.capture_case({"id": "ws", "source": "x\n"}, "case-ws")
         self.assertFalse(rec["saved_source_matches"])
         self.assertEqual(rec["saved_source"], "x")
+
+    def test_capture_case_sets_tags_via_save_tags(self) -> None:
+        acct = lsh.SandboxAccount(label="A", username="u", password="p")
+        client = lsh.SandboxAMCClient(acct)
+        client._logged_in = True
+        before_doc = (
+            b'WIKIREQUEST.info.pageId = 321;\n<div id="page-content">\n<p>before</p>\n</div>\n'
+            b'<div class="page-info-break"></div> <div class="page-options-container">'
+        )
+        after_doc = (
+            b'WIKIREQUEST.info.pageId = 321;\n<div id="page-content">\n<p>yes</p>\n</div>\n'
+            b'<div class="page-info-break"></div> <div class="page-options-container">'
+        )
+        with (
+            mock.patch.object(client, "save_page") as save,
+            mock.patch.object(
+                client.opener,
+                "open",
+                side_effect=[io.BytesIO(before_doc), io.BytesIO(after_doc)],
+            ),
+            mock.patch.object(
+                client,
+                "amc_post",
+                side_effect=[
+                    {"status": "ok"},
+                    {"status": "ok", "body": '<div class="page-source">\n\tx\n</div>'},
+                ],
+            ) as amc,
+            mock.patch.dict(os.environ, {"OFFLINE_LOCK": "0", "WIKIDOT_LIVE_DISABLED": "0"}),
+        ):
+            rec = client.capture_case({"id": "tag-one", "source": "x", "tags": ["a", "b"]}, "tag-01")
+        save.assert_called_once_with("tag-01", "x", title="tag-one")
+        self.assertEqual(
+            amc.call_args_list[0].args[0],
+            {
+                "action": "WikiPageAction",
+                "event": "saveTags",
+                "moduleName": "Empty",
+                "pageId": "321",
+                "tags": "a b",
+            },
+        )
+        self.assertEqual(
+            amc.call_args_list[1].args[0],
+            {"moduleName": "viewsource/ViewSourceModule", "page_id": "321"},
+        )
+        self.assertEqual(rec["tags"], ["a", "b"])
+        self.assertEqual(rec["live_html"], "<p>yes</p>")
+        self.assertTrue(rec["saved_source_matches"])
+
+    def test_save_tags_raises_with_message_on_error(self) -> None:
+        acct = lsh.SandboxAccount(label="A", username="u", password="p")
+        client = lsh.SandboxAMCClient(acct)
+        client._logged_in = True
+        with (
+            mock.patch.object(
+                client,
+                "amc_post",
+                return_value={"status": "form_errors", "message": "bad tag"},
+            ),
+            mock.patch.dict(os.environ, {"OFFLINE_LOCK": "0", "WIKIDOT_LIVE_DISABLED": "0"}),
+        ):
+            with self.assertRaisesRegex(lsh.LiveCaptureError, r"saveTags failed.*form_errors \(bad tag\)"):
+                client.save_tags("321", ["a"])
 
     def test_normalize_harness_noise(self) -> None:
         live = (
