@@ -35,5 +35,9 @@ function ref_page_map() {
         // stub, disclosed in conformance-refphp/R2-NOTES.md.
         'muse-probe-r2notes-x-inc-src' =>
             "included [[footnote]]from include[[/footnote]] text",
+        // REFCORR370 (round 32 wpr-p7r32-02, page 1470374545): attachment-free
+        // saved page so [[gallery]] hits DB_FilePeer::select() -> empty error
+        // block instead of DB_PagePeer::selectByName() -> "Error selecting page.".
+        'wpr-p7r32-02' => "[[gallery]]",
     );
 }
