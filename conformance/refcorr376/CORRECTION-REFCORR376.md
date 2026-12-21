@@ -1,7 +1,10 @@
-# REFCORR376
+# REFCORR376 — Empty include targets
 
-[The saved sandbox page](https://sandbox-for-codex.wikidot.com/ftml-coverage-b1-20261222-7eac-01) has page ID 1470381744 and revision 0 (ID 1549181146), saved at 2026-12-21T22:18:23Z. ViewSource matched the submitted source.
+Account A used the repository sandbox harness with a five-second minimum interval. The first B1 read-back replaced a form feed with a space and dropped a vertical tab. Saving the returned source again gave an exact match and identical HTML. The boundary matrix omits a triple-space variant that failed source read-back. Only the two verified revisions are pinned.
 
-The 415 labeled links, six code blocks and set-tags listener agree with the reference. The listener retains U+2029. The 46 user probes include a control. Thirty-nine resolved and seven returned inline errors. The batch driver accepts an optional user directory keyed by lookup slug, using the existing REF_USERS stub contract. Each case starts with a fresh directory. The capture supplies 20 accounts and three null entries. Missing accounts expose the original input and error, so their normalized lookup key is inferred from the reference.
+Two spaces or a tab before the immediate closing brackets trigger the missing-page message for an empty target. A single space, newline or pipe argument remains literal. The reference now routes the empty target through its ordinary missing-page renderer. Registering the existing fixture page also distinguishes no attachments from a missing page. Both Flickr lookups failed on Wikidot despite the public photo being accessible. Neither success path is attested.
 
-The verifier compares the complete saved HTML byte for byte and checks that the next case receives the default directory.
+Saved page URL, page ID, revision number, revision ID and UTC timestamp follow.
+
+- https://sandbox-for-codex.wikidot.com/wpr-refcorr376-b1-27df586c 1470381737 2 1549181137 2026-12-21T22:16:45+00:00
+- https://sandbox-for-codex.wikidot.com/wpr-refcorr376-edges-27df586c 1470381743 1 1549181142 2026-12-21T22:17:11+00:00
