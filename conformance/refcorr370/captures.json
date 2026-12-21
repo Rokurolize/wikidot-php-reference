@@ -1,0 +1,38 @@
+{
+  "provenance": {
+    "round": "REFCORR370",
+    "date": "2026-12-21",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "source_artifact": "capture-round32-20261221/out.json",
+    "base_commit": "73d53f8ad65fa654f70dac57ac202b2044f701f0",
+    "live_access_in_this_round": false,
+    "saved_source_matches": true
+  },
+  "cases": [
+    {
+      "id": "refcorr370-gal-local-empty",
+      "slug": "wpr-p7r32-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-02",
+      "page_id": "1470374545",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:08Z",
+      "saved_source_matches": true,
+      "source": "[[gallery]]",
+      "source_sha256": "2e1fa80e22bbbc83b0a8ce41a4793c4b84cb339a08b38ac307f3e04e680207d7",
+      "live_html": "<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>"
+    },
+    {
+      "id": "refcorr370-gal-tokens",
+      "slug": "wpr-p7r32-03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-03",
+      "page_id": "1470374549",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:14Z",
+      "saved_source_matches": true,
+      "source": "[[gallery size=\"small\"]]\n: [[span]]x[[/span]]\n: [[size 90%]]pic.png[[/size]] alt=\"p\" link=\"page-a\"\n: https://example.com/[[size 100%]]a[[/size]].png\n: https://example.com/[# b].png\n: [https://example.com/u.png]\n[[/gallery]]",
+      "source_sha256": "fb67d3280b5bf4a3deb97539374343b6bf982a49ce5747c2a8202bf9d0654f72",
+      "live_html": "<div class=\"gallery-box\" id=\"gallery-box-124127\">\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"\" class=\"with-lb\"><img src=\"\" alt=\"\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"page-a\" class=\"with-lb\"><img src=\"\" alt=\"p\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"\" class=\"with-lb\"><img src=\"\" alt=\"\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"https://example.com/[#\" class=\"with-lb\"><img src=\"https://example.com/[#\" alt=\"\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"[https://example.com/u.png]\" class=\"with-lb\"><img src=\"[https://example.com/u.png]\" alt=\"\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-124127 a.with-lb').lightBox();    \n});         \n//]]>\n</script>"
+    }
+  ]
+}
