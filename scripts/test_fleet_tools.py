@@ -109,6 +109,20 @@ class TestLiveSandboxHarness(unittest.TestCase):
         tokens = lsh.run_local_batch([cases[0]], mode="tokens", repo_root=REPO_ROOT)
         self.assertIn("Strong", tokens["c1"]["output"])
 
+    def test_stage2_repeated_fragment_respects_empty_paragraph_sentinel(self) -> None:
+        probe = """
+            require 'text-wiki/Text/Wiki/Internal/Stage2Purifier.php';
+            $html = '<p>marker</p>';
+            foreach ([null, 'marker', null] as $sentinel) {
+                echo json_encode(Text_Wiki_Internal_Stage2Purifier::purifyStage2($html, $sentinel)), PHP_EOL;
+            }
+        """
+        output = subprocess.check_output(["php", "-r", probe], cwd=REPO_ROOT, text=True)
+        first, stripped, repeated = map(json.loads, output.splitlines())
+        self.assertIn("marker", first)
+        self.assertNotIn("marker", stripped)
+        self.assertEqual(first, repeated)
+
     def test_pacer_enforces_minimum_interval(self) -> None:
         with self.assertRaises(ValueError):
             lsh.Pacer(min_interval_sec=1.0)

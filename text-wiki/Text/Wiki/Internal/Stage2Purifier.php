@@ -79,6 +79,13 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
             );
         }
 
+        static $fragments = array();
+        static $fragmentBytes = 0;
+        $cacheable = $emptyPSentinel === null && is_string($code) && strlen($code) <= 4096;
+        if ($cacheable && isset($fragments[$code])) {
+            return $fragments[$code];
+        }
+
         $head = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
         $tail = ' </body><!--wrapdelimiter--></html>';
         $wrapped = $head . $code . $tail;
@@ -171,6 +178,15 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         }
         if ($emptyPSentinel !== null) {
             $out = str_replace($emptyPSentinel, '', $out);
+        }
+        if ($cacheable && strlen($out) <= 8192) {
+            $bytes = strlen($code) + strlen($out);
+            if (count($fragments) >= 4096 || $fragmentBytes + $bytes > 2097152) {
+                $fragments = array();
+                $fragmentBytes = 0;
+            }
+            $fragments[$code] = $out;
+            $fragmentBytes += $bytes;
         }
         return $out;
     }

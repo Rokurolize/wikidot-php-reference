@@ -322,7 +322,7 @@ def run_local_batch(
 
     batch_script = repo_root / "harness" / "batch.php"
     proc = subprocess.run(
-        [php_bin, str(batch_script), mode],
+        [php_bin, "-d", "pcov.enabled=0", str(batch_script), mode],
         input="".join(lines),
         text=True,
         capture_output=True,
@@ -944,7 +944,7 @@ def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
         for c in cases
     )
     proc = subprocess.run(
-        ["php", str(repo_root / "harness" / "batch.php"), "render"],
+        ["php", "-d", "pcov.enabled=0", str(repo_root / "harness" / "batch.php"), "render"],
         input=payload,
         text=True,
         capture_output=True,
