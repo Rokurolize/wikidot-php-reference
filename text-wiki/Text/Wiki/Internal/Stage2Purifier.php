@@ -3,23 +3,21 @@
  * Stage 2 HTML recovery and libtidy.so.58 FFI purification subsystem
  * extracted from Text_Wiki.
  *
- * Owns anchor redistribution across opaque constructs and live
- * Wikidot's libtidy-backed purifyRecoveredHtml() pipeline. Stage 2 runs
- * unconditionally in Text_Wiki::render(), so no trigger predicates remain.
+ * Owns live Wikidot's libtidy-backed purifyRecoveredHtml() pipeline. Stage 2
+ * runs unconditionally in Text_Wiki::render(), so no trigger predicates remain.
  */
 class Text_Wiki_Internal_Stage2Purifier
 {
 
     /**
-     * Stage 2 Tidy purification boundary: applies anchor redistribution across
-     * opaque constructs followed by live's libtidy-backed purifyRecoveredHtml().
+     * Stage 2 Tidy purification boundary: runs live's libtidy-backed
+     * purifyRecoveredHtml().
      *
      * @param string $html Stage 1 raw XHTML fragment.
      * @return string The Stage 2 purified XHTML.
      */
     public static function purifyStage2($html, $emptyPSentinel = null)
     {
-        $html = self::redistributeAnchorAcrossOpaqueConstructs($html);
         return self::purifyRecoveredHtml($html, $emptyPSentinel);
     }
 
@@ -176,60 +174,4 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         }
         return $out;
     }
-
-
-
-
-
-
-    public static function redistributedUnknownModuleErrorAnchor($atag, $content)
-    {
-        $pos = strpos($content, '<a');
-        if ($pos === false) {
-            $before = rtrim($content);
-            $whitespace = substr($content, strlen($before));
-            $rest = '';
-        } else {
-            $head = substr($content, 0, $pos);
-            $before = rtrim($head);
-            $whitespace = substr($head, strlen($before));
-            $rest = substr($content, $pos);
-        }
-        return '<div class="error-block">' . $atag . $before . '</a>' . $atag . '</a>' . $whitespace . $rest . '</div>';
-    }
-
-    public static function redistributeAnchorAcrossOpaqueConstructs($html)
-    {
-        // REFCORR350: the parser no longer creates synthetic paragraph
-        // anchors. Identical neighboring hrefs can be independent links.
-        $html = preg_replace_callback('/(?<atag><a\b[^>]*>)<div class="error-block">(?<first>\[\[module <em>.*?)<\/div><\/a>(?<middle>(?:\s*(?P=atag)<div class="error-block">\[\[module <em>.*?<\/div><\/a>)+)\s*<p>(?P=atag)(?<trail>.*?)<\/a><\/p>/s',
-            function ($m) {
-                $atag = $m['atag'];
-                $middle = preg_replace('/' . preg_quote($atag, '/') . '(<div class="error-block">)/', '$1', $m['middle']);
-                $middle = preg_replace('/(<\/div>)<\/a>/', '$1', $middle);
-                $out = self::redistributedUnknownModuleErrorAnchor($atag, $m['first']) . $middle;
-                if ($m['trail'] !== '') {
-                    $out .= '<p>' . $m['trail'] . '</p>';
-                }
-                return $out;
-            }, $html);
-        $html = preg_replace_callback('/(?<atag><a\b[^>]*>)<div class="error-block">(\[\[module <em>.*?)<\/div><\/a><p>(?P=atag)(.*?)<\/a><\/p>/s',
-            function ($m) {
-                $out = self::redistributedUnknownModuleErrorAnchor($m['atag'], $m[2]);
-                if ($m[3] !== '') {
-                    $out .= '<p>' . $m[3] . '</p>';
-                }
-                return $out;
-            }, $html);
-        return preg_replace_callback('/(?<atag><a\b[^>]*>)(þmodule.*?þ)<\/a><p>(?P=atag)(.*?)<\/a><\/p>/s',
-            function ($m) {
-                $out = $m['atag'] . $m[2] . '</a>';
-                if ($m[3] !== '') {
-                    $out .= '<p>' . $m[3] . '</p>';
-                }
-                return $out;
-            }, $html);
-    }
-
-
 }
