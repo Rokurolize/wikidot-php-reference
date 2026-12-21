@@ -29,20 +29,29 @@ SURFACE_PREFIXES = ("text-wiki/", "wikidot-root/")
 
 def archived_cases():
     """Read nested capture collections omitted by the top-level JSONL loop."""
-    def records(value):
+    def records(value, key=None):
         if isinstance(value, dict):
             if isinstance(value.get("source"), str):
-                yield value
+                yield value.get("id", key), value
             else:
-                for child in value.values():
-                    yield from records(child)
+                for name, child in value.items():
+                    yield from records(child, name)
         elif isinstance(value, list):
             for child in value:
                 yield from records(child)
 
     root = Path(REPO) / "conformance"
     for path in sorted(root.glob("*/*/**/captures.json")):
-        for index, row in enumerate(records(json.loads(path.read_bytes()))):
+        probes = {}
+        inputs = path.with_name("probe-cases.jsonl")
+        if inputs.exists():
+            for line in inputs.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    probe = json.loads(line)
+                    if probe["id"] in probes:
+                        raise ValueError(f"{inputs}: duplicate probe {probe['id']}")
+                    probes[probe["id"]] = probe
+        for index, (capture_id, row) in enumerate(records(json.loads(path.read_bytes()))):
             if row.get("saved_source_matches") is not True or not isinstance(row.get("html"), str):
                 continue
             if not row.get("source_sha256") or not row.get("html_sha256"):
@@ -50,8 +59,21 @@ def archived_cases():
             for key in ("source", "html"):
                 if hashlib.sha256(row[key].encode()).hexdigest() != row[key + "_sha256"]:
                     raise ValueError(f"{path} record {index}: incorrect {key} digest")
-            yield {"id": f"{path.relative_to(root)}:{index}", "source": row["source"],
-                   "page": row.get("fullname", ""), "tags": row.get("tags", [])}
+            probe = probes.get(capture_id, {})
+            if any(k in probe for k in ("tags", "users", "files")) and probe.get("source") != row["source"]:
+                raise ValueError(f"{inputs}: missing or mismatched source for {capture_id}")
+            case = {"id": f"{path.relative_to(root)}:{index}", "source": row["source"],
+                    "page": row.get("fullname", ""), "tags": row.get("tags", [])}
+            for field in ("tags", "users", "files"):
+                if field in probe or field in row:
+                    case[field] = probe.get(field, row.get(field))
+            if path.parent == root / "refval/user":
+                # Saved error-inline responses. The stub otherwise invents an account.
+                missing = {"p05": "nonexistent-refval-xyz-99999", "p06": "nonexistent-refval-xyz-99999",
+                           "p14": "a", "p15": "b-xss-b", "p17": "wikidot"}
+                if capture_id in missing:
+                    case["users"] = {missing[capture_id]: None}
+            yield case
 
 
 def build_corpus(tmpdir):

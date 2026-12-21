@@ -45,6 +45,40 @@ class TestCoverage(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, key + " digest"):
                     list(cov.archived_cases())
 
+    def test_split_probe_fixtures_require_matching_source(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(cov, "REPO", root):
+            path = Path(root) / "conformance/next/iftags/captures.json"
+            path.parent.mkdir(parents=True)
+            row = dict(source="input", html="output", saved_source_matches=True)
+            for key in ("source", "html"):
+                row[key + "_sha256"] = hashlib.sha256(row[key].encode()).hexdigest()
+            path.write_text(json.dumps({"tagged": row}))
+            inputs = path.with_name("probe-cases.jsonl")
+            probe = dict(id="tagged", source="input", tags=["alpha"])
+            inputs.write_text(json.dumps(probe))
+            case, = cov.archived_cases()
+            self.assertEqual(case["tags"], ["alpha"])
+            inputs.write_text(json.dumps(dict(probe, source="different")))
+            with self.assertRaisesRegex(ValueError, "mismatched source"):
+                list(cov.archived_cases())
+
+    def test_archived_tag_and_missing_user_replay(self):
+        expected = {}
+        for group in ("next/iftags", "refval/user"):
+            path = Path(group) / "captures.json"
+            rows = json.loads((REPO_ROOT / "conformance" / path).read_bytes())
+            for index, row in enumerate(rows.values()):
+                if group == "next/iftags" or "does not match any existing user name" in row["html"]:
+                    expected[f"{path}:{index}"] = row["html"]
+        cases = [case for case in cov.archived_cases() if case["id"] in expected]
+        self.assertEqual(len(cases), 30)
+        output = subprocess.check_output(
+            ["php", "harness/batch.php", "render"], cwd=REPO_ROOT, timeout=5, text=True,
+            env=dict(os.environ, OFFLINE_LOCK="1", WIKIDOT_LIVE_DISABLED="1"),
+            input="".join(json.dumps(case) + "\n" for case in cases))
+        actual = [json.loads(line) for line in output.splitlines()]
+        self.assertEqual({row["id"]: row["output"] for row in actual}, expected)
+
     def test_failed_native_validation_stops_before_fault_injection(self):
         with tempfile.TemporaryDirectory() as root, mock.patch.object(sys, "argv", ["cov", "--out", root]), \
                 mock.patch.object(cov, "build_corpus", return_value=("corpus", 1)), \
