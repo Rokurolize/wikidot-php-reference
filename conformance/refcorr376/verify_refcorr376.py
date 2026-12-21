@@ -26,3 +26,18 @@ for case, row in zip(cases, rows):
     assert digest == case["source_sha256"] == pin["source_sha256"], key
     assert row["output"] == expected[key] == pin["live_html"], key
 print("REFCORR376: 2 saved cases match exactly")
+
+# Page existence and the include source share the harness page map.
+# Compare against expanding the captured body directly, including Include's padding.
+b1 = captures["refcorr376-b1"]
+inputs = [
+    {"id": "indirect", "source": "[[include " + b1["slug"] + "]]"},
+    {"id": "direct", "source": "\n\n" + b1["source"] + "\n\n"},
+]
+expanded = subprocess.run(
+    ["php", "harness/batch.php", "expand"], cwd=HERE.parents[1],
+    input="".join(json.dumps(item) + "\n" for item in inputs),
+    capture_output=True, text=True, check=True, timeout=10,
+)
+indirect, direct = [json.loads(line)["output"] for line in expanded.stdout.splitlines()]
+assert indirect == direct and direct.strip()
