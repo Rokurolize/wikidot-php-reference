@@ -84,10 +84,14 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr90-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
+    archive = subprocess.check_output(
+        ['git', 'archive', '--format=tar', 'snapshot-112', 'text-wiki', 'wikidot-root', 'harness'],
+        cwd=ROOT,
+    )
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
     for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
+        if (HERE / snap).read_bytes() != (base / rel).read_bytes():
+            raise ValueError(f'{snap} differs from snapshot-112 in {rel}')
     return tmp, base
 
 
@@ -151,7 +155,7 @@ def main():
         baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
     finally:
         tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, {cid: value.rstrip('\n') for cid, value in baseline_raw.items()})
     got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
     # REFCORR95 addendum (#2501): scored [[span_]] tokenization moved into

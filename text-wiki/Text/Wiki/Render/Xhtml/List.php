@@ -151,12 +151,6 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
         case 'explicit_none_item_end':
             return "</li>\n";
 
-        case 'explicit_inline_wrapper_start':
-            return '<li style="list-style: none; display: inline">' . "\n";
-
-        case 'explicit_inline_wrapper_end':
-            return "\n</li>\n";
-
         case 'explicit_br_no_nl':
             return '<br />';
 
@@ -164,10 +158,6 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
             return "\n";
 
         case 'explicit_empty':
-            if (!empty($options['inline_empty']) && !empty($options['list_type'])) {
-                $listTag = ($options['list_type'] === 'ol') ? 'ol' : 'ul';
-                return '<' . $listTag . '></' . $listTag . '>';
-            }
         default:
             return '';
         }

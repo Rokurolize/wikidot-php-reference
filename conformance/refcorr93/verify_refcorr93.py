@@ -68,10 +68,14 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr93-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
+    archive = subprocess.check_output(
+        ['git', 'archive', '--format=tar', 'snapshot-115', 'text-wiki', 'wikidot-root', 'harness'],
+        cwd=ROOT,
+    )
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
     for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
+        if (HERE / snap).read_bytes() != (base / rel).read_bytes():
+            raise ValueError(f'{snap} differs from snapshot-115 in {rel}')
     return tmp, base
 
 
@@ -148,7 +152,7 @@ def main():
         baseline_raw = run_batch(base, 'render', cases)
     finally:
         tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, {cid: value.rstrip('\n') for cid, value in baseline_raw.items()})
 
     correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR94 and cid not in SUPERSEDED_REFCORR194 and baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]

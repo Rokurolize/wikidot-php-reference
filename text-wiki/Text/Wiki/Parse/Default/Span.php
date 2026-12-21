@@ -142,6 +142,8 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         if (stripos($this->wiki->source, '[[span') === false) {
             return;
         }
+        // REFCORR273 (#761): \s. requires at least two chars after [[span(_)?
+        // so a bare [[span_ ]] with a single space stays literal.
         $tagPattern = '/\[\[span(_)?((?:\s.[^\]]*)?)\]\]|\[\[\/span\]\]/is';
         do {
             $oldSource = $this->wiki->source;
@@ -185,11 +187,6 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 } else {
                     $isScored = (isset($ev[1]) && $ev[1][0] !== '');
                     $attr = isset($ev[2][0]) ? $ev[2][0] : '';
-                    // REFCORR273 (#761): require at least one non-space char after whitespace
-                    // in [[span...]] (a bare [[span_ ]] with single space stays literal).
-                    if ($attr !== '' && strlen($attr) === 1 && ($attr === ' ' || $attr === "\t" || $attr === "\r" || $attr === "\n")) {
-                        continue;
-                    }
                     if ($remCloses[$idx + 1] < count($stack) + 1) {
                         continue;
                     }
