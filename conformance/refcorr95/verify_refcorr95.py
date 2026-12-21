@@ -128,10 +128,14 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr95-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
+    archive = subprocess.check_output(
+        ['git', 'archive', '--format=tar', 'snapshot-117', 'text-wiki', 'wikidot-root', 'harness'],
+        cwd=ROOT,
+    )
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
     for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
+        if (HERE / snap).read_bytes() != (base / rel).read_bytes():
+            raise ValueError(f'{snap} differs from snapshot-117 in {rel}')
     return tmp, base
 
 

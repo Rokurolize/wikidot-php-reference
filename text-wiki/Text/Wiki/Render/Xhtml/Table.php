@@ -49,7 +49,7 @@ class Text_Wiki_Render_Xhtml_Table extends Text_Wiki_Render {
     function token($options)
     {
         // make nice variable names (type, attr, span)
-        $span = $rowspan = 1;
+        $span = 1;
         extract($options);
 
         // Free format is an optional caller-supplied attribute fragment; when
@@ -72,15 +72,6 @@ class Text_Wiki_Render_Xhtml_Table extends Text_Wiki_Render {
 
         case 'table_end':
             return "</table>";
-            break;
-
-        case 'caption_start':
-            $css = $this->formatConf(' class="%s"', 'css_caption');
-            return "<caption$css$format>\n";
-            break;
-
-        case 'caption_end':
-            return "</caption>\n";
             break;
 
         case 'row_start':
@@ -111,11 +102,6 @@ class Text_Wiki_Render_Xhtml_Table extends Text_Wiki_Render {
             // add the column span
             if ($span > 1) {
                 $html .= " colspan=\"$span\"";
-            }
-
-            // add the row span
-            if ($rowspan > 1) {
-                $html .= " rowspan=\"$rowspan\"";
             }
 
             // add alignment

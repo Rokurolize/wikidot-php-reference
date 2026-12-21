@@ -86,34 +86,6 @@ class Text_Wiki_Internal_TokenStream
     }
 
     /**
-     * Find all token placeholders in `$text` with byte offsets and lengths.
-     * Each entry is array('id' => int, 'offset' => int, 'length' => int, 'raw' => string).
-     *
-     * @param string $text
-     * @param string $delim
-     * @return array
-     */
-    public static function findAll($text, $delim = "\xFF")
-    {
-        if (strpos($text, $delim) === false) {
-            return array();
-        }
-        if (!preg_match_all(self::pattern($delim), $text, $ms, PREG_OFFSET_CAPTURE)) {
-            return array();
-        }
-        $out = array();
-        foreach ($ms[0] as $i => $wholem) {
-            $out[] = array(
-                'id'     => (int)$ms[1][$i][0],
-                'offset' => $wholem[1],
-                'length' => strlen($wholem[0]),
-                'raw'    => $wholem[0],
-            );
-        }
-        return $out;
-    }
-
-    /**
      * Return all integer token ids referenced by placeholders in `$text`.
      *
      * @param string $text

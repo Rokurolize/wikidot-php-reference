@@ -201,21 +201,6 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
-     * Whether a token is a strictly empty Raw token (`text === ''`).
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isEmptyRawToken($tok)
-    {
-        return is_array($tok)
-            && isset($tok[0])
-            && $tok[0] === 'Raw'
-            && isset($tok[1]['text'])
-            && $tok[1]['text'] === '';
-    }
-
-    /**
      * Whether a token is a Raw token with missing or whitespace-only text.
      *
      * @param mixed $tok
@@ -227,17 +212,6 @@ class Text_Wiki_Internal_TokenTraits
             && isset($tok[0])
             && strtolower($tok[0]) === 'raw'
             && (!isset($tok[1]['text']) || trim($tok[1]['text']) === '');
-    }
-
-    /**
-     * Whether a token is a trivia token (Comment or strictly empty Raw).
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isTriviaToken($tok)
-    {
-        return self::isCommentToken($tok) || self::isEmptyRawToken($tok);
     }
 
     /**

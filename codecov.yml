@@ -25,11 +25,13 @@ comment: false
 # - Wikilink is in the list but the production-mirroring harness config
 #   disables it with disableRule('wikilink'), so neither its parse rule
 #   nor its render rule can ever fire.
-# - The render rules Bold, Box, Font, Function, Italic, Moduledelimiter,
-#   Phplookup, Postfilter, Social, and Include render token types the
-#   configured pipeline never produces (zero addToken calls; Social.php
-#   rewrites [[social]] to a [[module]] call and Include.php emits
-#   [[div class="error-block"]] directly).
+# - The render rules Anchorlink, Bold, Box, Comment, Concatlines,
+#   Divprefilter, Expr, Font, Function, Ifexpr, Iftags, Include, Italic,
+#   Moduledelimiter, Phplookup, Postfilter, Prefilter, Social, and Tighten
+#   render token types the configured pipeline never produces (zero
+#   addToken calls for those rule names; Anchorlink emits Anchor/Newline/Span,
+#   Social.php rewrites [[social]] to a [[module]] call, and Include.php
+#   emits [[div class="error-block"]] directly).
 # - wikidot-root/lib/PEAR.php is a shim whose executable surface beyond
 #   its declaration lines is fallback branches the configured pipeline
 #   never takes.
@@ -42,9 +44,9 @@ comment: false
 #   at 17/17 (100%). All 13 accepted grammars (php, cpp, css, html, diff,
 #   dtd, java, javascript, sql, perl, python, ruby, xml) are already
 #   verified against live Wikidot PagePreview in ftml/test/code/highlight-*
-#   (commit 41fe5c409); a 1-op grouped saved-page verification covering all
-#   13 types plus xhtml/mysql/c/text/apache/rust is queued once the rolling
-#   24h UTC sandbox capture budget opens.
+#   (commit 41fe5c409) and verified on saved page wpr-p7-code-langs-01
+#   (page 1470372767, rev 0, 2026-12-20T19:12:47Z; mysql/c/text/apache/rust
+#   remain plain <pre><code>).
 #
 # Two known residues cannot be expressed at path granularity and stay in
 # the reported surface: the rule-management API family in Text/Wiki.php
@@ -64,16 +66,25 @@ ignore:
   - "text-wiki/Text/Wiki/Parse/Default/Moduledelimiter.php"
   - "text-wiki/Text/Wiki/Parse/Default/Postfilter.php"
   - "text-wiki/Text/Wiki/Parse/Default/Wikilink.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Anchorlink.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Bold.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Box.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Comment.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Concatlines.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Divprefilter.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Expr.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Font.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Function.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Ifexpr.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Iftags.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Include.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Italic.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Moduledelimiter.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Phplookup.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Postfilter.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Prefilter.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Social.php"
+  - "text-wiki/Text/Wiki/Render/Xhtml/Tighten.php"
   - "text-wiki/Text/Wiki/Render/Xhtml/Wikilink.php"
   - "wikidot-root/lib/PEAR.php"
   - "wikidot-root/lib/Text_Highlighter/**"
