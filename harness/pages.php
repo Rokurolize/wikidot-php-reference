@@ -39,5 +39,9 @@ function ref_page_map() {
         // saved page so [[gallery]] hits DB_FilePeer::select() -> empty error
         // block instead of DB_PagePeer::selectByName() -> "Error selecting page.".
         'wpr-p7r32-02' => "[[gallery]]",
+        // REFCORR371 (round 33 wpr-p7r33-04, page 1470374665): attachment-free
+        // saved page so [[include wpr-p7r32-02]] hits DB_FilePeer::select() ->
+        // empty error block instead of "Error selecting page.".
+        'wpr-p7r33-04' => "",
     );
 }
