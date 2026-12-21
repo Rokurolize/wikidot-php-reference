@@ -80,10 +80,14 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr94-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
+    archive = subprocess.check_output(
+        ['git', 'archive', '--format=tar', 'snapshot-116', 'text-wiki', 'wikidot-root', 'harness'],
+        cwd=ROOT,
+    )
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
     for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
+        if (HERE / snap).read_bytes() != (base / rel).read_bytes():
+            raise ValueError(f'{snap} differs from snapshot-116 in {rel}')
     return tmp, base
 
 
@@ -133,16 +137,11 @@ def main():
         baseline_raw = run_batch(base, 'render', cases)
     finally:
         tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, {cid: value.rstrip('\n') for cid, value in baseline_raw.items()})
 
     correction_fail = [cid for cid in corrections if cid not in overrides and baseline.get(cid) == got.get(cid)]
     control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
-    # User-avatar parity addendum: harness/ozone-stubs.php fixed double-escaped
-    # &amp;amp;size=small&amp;amp;timestamp=0 -> &amp;size=small&amp;timestamp=0;
-    # keep before-render.jsonl untouched as historical provenance and reconcile here.
-    def _reconcile_avatar(s):
-        return s.replace('&amp;amp;size=small&amp;amp;timestamp=0', '&amp;size=small&amp;timestamp=0')
-    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != _reconcile_avatar(want)]
+    before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != overrides.get(cid, want)]
 
     chain_fail = []

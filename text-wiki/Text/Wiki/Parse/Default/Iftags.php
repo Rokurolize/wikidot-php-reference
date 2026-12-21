@@ -145,17 +145,13 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
         if (stripos($src, '[[#if') === false && stripos($src, '[[#expr') === false) {
             return;
         }
-        $unifiedExpr = method_exists('Text_Wiki_Parse_Ifexpr', 'evalBody');
         $this->wiki->source = preg_replace_callback(
             '/\[\[#(ifexpr|expr|if)([ \t])(.*?)\]\]/si',
-            function ($m) use ($unifiedExpr) {
+            function ($m) {
                 $name = $m[1];
                 $lower = strtolower($name);
                 $interior = $m[3];
                 if ($lower === 'ifexpr') {
-                    if (!$unifiedExpr) {
-                        return $m[0];
-                    }
                     // Live Wikidot is case-sensitive: wrong-case #IFEXPR/#IfExpr
                     // matches the parser-function dispatcher and renders empty.
                     if ($name !== 'ifexpr') {
@@ -164,9 +160,6 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
                     return Text_Wiki_Parse_Ifexpr::evalBody($interior);
                 }
                 if ($lower === 'expr') {
-                    if (!$unifiedExpr) {
-                        return $m[0];
-                    }
                     if ($name !== 'expr') {
                         return '';
                     }
