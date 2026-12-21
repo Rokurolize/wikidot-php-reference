@@ -329,6 +329,41 @@ class TestLiveSandboxHarness(unittest.TestCase):
             with self.assertRaisesRegex(lsh.LiveCaptureError, r"saveTags failed.*form_errors \(bad tag\)"):
                 client.save_tags("321", ["a"])
 
+    def test_capture_case_empty_tags_clears_tags(self) -> None:
+        acct = lsh.SandboxAccount(label="A", username="u", password="p")
+        client = lsh.SandboxAMCClient(acct)
+        client._logged_in = True
+        doc = (
+            b'WIKIREQUEST.info.pageId = 654;\n<div id="page-content">\n<p>x</p>\n</div>\n'
+            b'<div class="page-info-break"></div> <div class="page-options-container">'
+        )
+        with (
+            mock.patch.object(client, "save_page"),
+            mock.patch.object(client.opener, "open", side_effect=[io.BytesIO(doc), io.BytesIO(doc)]),
+            mock.patch.object(
+                client,
+                "amc_post",
+                side_effect=[
+                    {"status": "ok"},
+                    {"status": "ok", "body": '<div class="page-source">\n\tx\n</div>'},
+                ],
+            ) as amc,
+            mock.patch.dict(os.environ, {"OFFLINE_LOCK": "0", "WIKIDOT_LIVE_DISABLED": "0"}),
+        ):
+            rec = client.capture_case({"id": "clear-tags", "source": "x", "tags": []}, "tag-clear")
+        self.assertEqual(
+            amc.call_args_list[0].args[0],
+            {
+                "action": "WikiPageAction",
+                "event": "saveTags",
+                "moduleName": "Empty",
+                "pageId": "654",
+                "tags": "",
+            },
+        )
+        self.assertEqual(rec["tags"], [])
+        self.assertTrue(rec["saved_source_matches"])
+
     def test_normalize_harness_noise(self) -> None:
         live = (
             '<a id="footnoteref-721728-1" onclick="scroll(\'footnote-721728-1\')">1</a>'

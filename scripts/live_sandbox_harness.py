@@ -870,7 +870,7 @@ class SandboxAMCClient:
         tags = [str(t) for t in raw_tags] if isinstance(raw_tags, list) else None
         self.save_page(slug, source, title=str(case.get("id", slug)))
         page_id, live_html = self.read_saved_page(slug)
-        if tags:
+        if tags is not None:
             self.save_tags(page_id, tags)
             page_id, live_html = self.read_saved_page(slug)
         saved_source = self.read_viewsource(slug, page_id=page_id)
