@@ -394,7 +394,8 @@ class TestLiveSandboxHarness(unittest.TestCase):
                 {
                     "id": "t1",
                     "role": "correction",
-                    "source": "Hello **offline** test.",
+                    "source": "Hello **offline** test. [[user xay]] [[user xiy]]\u2029end",
+                    "users": {"xay": {"id": 123, "name": "Recorded"}, "xiy": None},
                 },
                 {
                     "id": "t2",
@@ -430,6 +431,11 @@ class TestLiveSandboxHarness(unittest.TestCase):
             self.assertEqual(cap_data["mode"], "local-only")
             self.assertTrue(cap_data["stage2_tidy_active"])
             self.assertEqual(cap_data["case_count"], 2)
+            html = cap_data["cases"]["t1"]["local_html"]
+            self.assertIn("userInfo(123)", html)
+            self.assertIn(">Recorded</a>", html)
+            self.assertIn("<em>xiy</em> does not match", html)
+            self.assertIn("\u2029end", html)
 
             # Scaffold a synthetic REFCORR999 inside an isolated fake repo root
             # with symlinks to text-wiki, wikidot-root, harness and run its verifier!
