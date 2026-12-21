@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "round": "REFCORR377",
+    "account": "A",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "pace_seconds": 5,
+    "capture_method": "SandboxAMCClient.capture_case + ViewSource + PageRevisionListModule"
+  },
+  "cases": {
+    "refcorr377-attached": {
+      "slug": "wpr-refcorr376-b1-27df586c",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-refcorr376-b1-27df586c",
+      "page_id": "1470381737",
+      "source": "[[include |x=y]]\n\n[[include missing-zz-62 |k= ]]\n\n[[include missing-zz-62]]\n\n[[div class=\"@@x@@\" data-x=\"@@y@@\" 1=\"z\"]]\nX\n[[/div]]\n\n[[a href=\"x\" 1=\"y\"]]Y[[/a]]\n\n[[gallery]]\n\n[[gallery size=\"original\"]]\n\n[[image :first]]\n\n[[image flickr:55706818220]]\n\n[[gallery]]\n: flickr:55706818220\n[[/gallery]]\n\n[[a href=\"x\" class=\"@@x@@\" data-x=\"@@x@@\"]]x[[/a]]\n\n[[a href=\"y\" class=\"[!-- hi --]\" data-x=\"[!-- ok --]\"]]y[[/a]]\n\n[[a href=\"\"]]empty[[/a]]\n\n[[a href=\"*\"]]star[[/a]]\n\n[[include  ]]",
+      "source_sha256": "0e7498f0a8c9c6fd67913e0d57ab48652639c5d55057a2043b636f596a97c8e9",
+      "live_html": "<p>[[include |x=y]]</p>\n<div class=\"error-block\">\n<p>Included page &quot;missing-zz-62&quot; does not exist (<a href=\"/missing-zz-62/edit/true\">create it now</a>)</p>\n</div>\n<div class=\"error-block\">\n<p>Included page &quot;missing-zz-62&quot; does not exist (<a href=\"/missing-zz-62/edit/true\">create it now</a>)</p>\n</div>\n<div class=\"\" data-x=\"\">\n<p>X</p>\n</div>\n<p><a href=\"x\">Y</a></p>\n<div class=\"gallery-box\" id=\"gallery-box-775713\">\n<div class=\"gallery-item thumbnail\">\n<table>\n<tr>\n<td><a href=\"/local--resized-images/wpr-refcorr376-b1-27df586c/test-image.png/medium.jpg\"><img src=\"/local--resized-images/wpr-refcorr376-b1-27df586c/test-image.png/thumbnail.jpg\" alt=\"\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-775713 a').lightBox();    \n});         \n//]]>\n</script>\n<div class=\"gallery-box\" id=\"gallery-box-511108\">\n<div class=\"gallery-item original\">\n<table>\n<tr>\n<td><a href=\"/local--resized-images/wpr-refcorr376-b1-27df586c/test-image.png/medium.jpg\"><img src=\"/local--resized-images/wpr-refcorr376-b1-27df586c/test-image.png/medium.jpg\" alt=\"\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-511108 a').lightBox();    \n});         \n//]]>\n</script><img src=\"/local--files/wpr-refcorr376-b1-27df586c/test-image.png\" alt=\"test-image.png\" class=\"image\" /><span class=\"error-inline\">Cannot fetch Flickr photo (id: 55706818220). The photo either does not exist, or is private</span>\n<div class=\"error-block\">Error fetching flickr image (id: $s) info. The file does not exist, is private or other problem.</div>\n<p><a class=\"\" data-x=\"\" href=\"x\">x</a></p>\n<p><a data-x=\"\" href=\"y\">y</a></p>\n<p><a href=\"\">empty</a></p>\n<p><a href=\"\">star</a></p>\n<div class=\"error-block\">\n<p>Included page &quot;&quot; does not exist (<a href=\"//edit/true\">create it now</a>)</p>\n</div>",
+      "saved_source_matches": true,
+      "revision": 4,
+      "revision_id": "1549181185",
+      "timestamp": "2026-12-21T22:22:04Z",
+      "files": [
+        "test-image.png"
+      ]
+    }
+  }
+}

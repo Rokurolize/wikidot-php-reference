@@ -45,6 +45,8 @@ $makeWiki = function () use ($mode) {
 };
 $wiki = $reuseWiki ? $makeWiki() : null;
 
+// Attachments belong to a captured revision, not permanently to a slug.
+$baseFiles = $GLOBALS['REF_FILES'] ?? array();
 while (($line = fgets(STDIN)) !== false) {
     $line = trim($line);
     if ($line === '') continue;
@@ -64,6 +66,10 @@ while (($line = fgets(STDIN)) !== false) {
     $caseTags = (isset($case['tags']) && is_array($case['tags'])) ? $case['tags'] : array();
     // REFCORR85: optional per-case page unix name.
     $casePageName = isset($case['page']) ? (string) $case['page'] : '';
+    $GLOBALS['REF_FILES'] = $baseFiles;
+    if (isset($case['files']) && is_array($case['files'])) {
+        $GLOBALS['REF_FILES'][ref_page_id($casePageName)] = $case['files'];
+    }
     // Input stage: line-ending normalization (R2-INCLUDE.md C1).
     $src = str_replace("\r\n", "\n", $src);
     // Lone \r is NOT normalized here: it is still present at the
