@@ -5,11 +5,17 @@ Runs every case in conformance/*/cases.jsonl through harness/batch.php under PCO
 
 Requires PHP with the pcov extension and, for faithful render modes, CLI FFI with libtidy.so.58 reachable by Text/Wiki/Internal/Stage2Purifier.php. The run fails loudly when a mode produces no coverage data or when the Stage 2 FFI path did not engage (the FFI::cdef line of Stage2Purifier.php uncovered while its failure branch is covered), because a render without libtidy silently degrades to the unrepaired Stage 1 fragment and its coverage would be fiction.
 
+Nested saved-page archives are replayed only when both hashes and the source read-back
+are present. Additional PHP contract tests run in separate processes after validating
+the normal Stage 2 map. Negative FFI tests cannot satisfy that validation.
+
 Usage: python3 scripts/run_coverage.py [--php php] [--out coverage]
 Exit status is 0 on a complete measurement; coverage percentage itself never fails the run.
 """
 
 import argparse
+import hashlib
+from pathlib import Path
 import json
 import os
 import subprocess
@@ -19,6 +25,55 @@ import tempfile
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODES = ("render", "tokens", "expand", "render-raw")
 SURFACE_PREFIXES = ("text-wiki/", "wikidot-root/")
+
+
+def archived_cases():
+    """Read nested capture collections omitted by the top-level JSONL loop."""
+    def records(value, key=None):
+        if isinstance(value, dict):
+            if isinstance(value.get("source"), str):
+                yield value.get("id", key), value
+            else:
+                for name, child in value.items():
+                    yield from records(child, name)
+        elif isinstance(value, list):
+            for child in value:
+                yield from records(child)
+
+    root = Path(REPO) / "conformance"
+    for path in sorted(root.glob("*/*/**/captures.json")):
+        probes = {}
+        inputs = path.with_name("probe-cases.jsonl")
+        if inputs.exists():
+            for line in inputs.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    probe = json.loads(line)
+                    if probe["id"] in probes:
+                        raise ValueError(f"{inputs}: duplicate probe {probe['id']}")
+                    probes[probe["id"]] = probe
+        for index, (capture_id, row) in enumerate(records(json.loads(path.read_bytes()))):
+            if row.get("saved_source_matches") is not True or not isinstance(row.get("html"), str):
+                continue
+            if not row.get("source_sha256") or not row.get("html_sha256"):
+                continue
+            for key in ("source", "html"):
+                if hashlib.sha256(row[key].encode()).hexdigest() != row[key + "_sha256"]:
+                    raise ValueError(f"{path} record {index}: incorrect {key} digest")
+            probe = probes.get(capture_id, {})
+            if any(k in probe for k in ("tags", "users", "files")) and probe.get("source") != row["source"]:
+                raise ValueError(f"{inputs}: missing or mismatched source for {capture_id}")
+            case = {"id": f"{path.relative_to(root)}:{index}", "source": row["source"],
+                    "page": row.get("fullname", ""), "tags": row.get("tags", [])}
+            for field in ("tags", "users", "files"):
+                if field in probe or field in row:
+                    case[field] = probe.get(field, row.get(field))
+            if path.parent == root / "refval/user":
+                # Saved error-inline responses. The stub otherwise invents an account.
+                missing = {"p05": "nonexistent-refval-xyz-99999", "p06": "nonexistent-refval-xyz-99999",
+                           "p14": "a", "p15": "b-xss-b", "p17": "wikidot"}
+                if capture_id in missing:
+                    case["users"] = {missing[capture_id]: None}
+            yield case
 
 
 def build_corpus(tmpdir):
@@ -35,13 +90,21 @@ def build_corpus(tmpdir):
                     if line.strip():
                         out.write(line if line.endswith("\n") else line + "\n")
                         count += 1
+        for case in archived_cases():
+            out.write(json.dumps(case) + "\n")
+            count += 1
     return corpus, count
 
 
 def run_mode(php, mode, corpus, tmpdir):
     out_json = os.path.join(tmpdir, f"cov-{mode}.json")
+    flags = []
+    if mode in ("no-ffi", "empty-save"):
+        flags = ["-n", "-d", "extension=pcov"]
+    elif mode == "disabled-ffi":
+        flags = ["-d", "ffi.enable=0"]
     cmd = [
-        php,
+        php, *flags,
         "-d", "pcov.enabled=1",
         "-d", f"pcov.directory={REPO}",
         os.path.join(REPO, "scripts", "pcov_batch.php"),
@@ -51,7 +114,8 @@ def run_mode(php, mode, corpus, tmpdir):
     env = dict(os.environ, OFFLINE_LOCK="1", WIKIDOT_LIVE_DISABLED="1")
     with open(corpus, encoding="utf-8") as stdin:
         proc = subprocess.run(cmd, stdin=stdin, stdout=subprocess.DEVNULL,
-                              stderr=subprocess.PIPE, text=True, env=env, cwd=REPO)
+                              stderr=subprocess.PIPE, text=True, env=env, cwd=REPO,
+                              timeout=180 if mode in MODES else 15)
     if proc.returncode != 0 or not os.path.isfile(out_json) or os.path.getsize(out_json) == 0:
         sys.stderr.write(proc.stderr)
         raise SystemExit(f"run_coverage: mode {mode} produced no coverage data (exit {proc.returncode})")
@@ -120,8 +184,10 @@ def main():
     with tempfile.TemporaryDirectory() as tmpdir:
         corpus, count = build_corpus(tmpdir)
         maps = [run_mode(args.php, mode, corpus, tmpdir) for mode in MODES]
+        check_stage2(merge(maps))
+        for mode in ("contracts", "no-ffi", "disabled-ffi", "empty-save"):
+            maps.append(run_mode(args.php, mode, os.devnull, tmpdir))
     merged = merge(maps)
-    check_stage2(merged)
     covered, total = write_lcov(merged, os.path.join(args.out, "lcov.info"))
     pct = 100.0 * covered / total if total else 0.0
     summary = (

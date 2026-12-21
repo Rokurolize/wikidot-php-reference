@@ -229,16 +229,11 @@ class Text_Wiki_Parse_Math extends Text_Wiki_Parse {
         }
         $nextOpen = strpos($src, '[[', $pos + 1);
         $nextClose = stripos($src, "\n[[/math]]", $pos + 1);
-        if ($nextOpen === false && $nextClose === false) {
+        // A closer contains "[[", so no opener bytes means no closer either.
+        if ($nextOpen === false) {
             return $memo[$sk] = false;
         }
-        if ($nextOpen === false) {
-            $next = $nextClose;
-        } elseif ($nextClose === false) {
-            $next = $nextOpen;
-        } else {
-            $next = min($nextOpen, $nextClose);
-        }
+        $next = $nextClose === false ? $nextOpen : min($nextOpen, $nextClose);
         return $memo[$sk] = $this->_mathBody($src, $next, $skip, $memo);
     }
 }

@@ -65,7 +65,7 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
         $aligns = array('=' => 'center', '<' => 'left', 
             '>' => 'right', '==' => 'justify');
         
-        $align = $aligns[$align];
+        $align = $aligns[$align] ?? null;
         
         if (!$align) {
             return;

@@ -23,9 +23,23 @@ if ($mode === '' || ($argv[2] ?? '') === '') {
 $GLOBALS['__coverage_batch_out'] = $argv[2];
 $repo = dirname(__DIR__);
 \pcov\start();
-$argv = array('batch.php', $mode);
-$argc = 2;
-include $repo . '/harness/batch.php';
+if (in_array($mode, array('no-ffi', 'disabled-ffi', 'empty-save'), true)) {
+    require $repo . '/scripts/coverage/purifier.php';
+} elseif ($mode === 'contracts') {
+    // Empty stdin initializes the same include path and stubs as the corpus.
+    $argv = array('batch.php', 'render');
+    $argc = 2;
+    include $repo . '/harness/batch.php';
+    require $repo . '/scripts/coverage/contracts.php';
+    require $repo . '/scripts/coverage/render.php';
+    require $repo . '/scripts/coverage/parser.php';
+    require $repo . '/scripts/coverage/blocks.php';
+    $mode = 'contracts';
+} else {
+    $argv = array('batch.php', $mode);
+    $argc = 2;
+    include $repo . '/harness/batch.php';
+}
 $data = \pcov\collect();
 \pcov\stop();
 $out = $GLOBALS['__coverage_batch_out'];
