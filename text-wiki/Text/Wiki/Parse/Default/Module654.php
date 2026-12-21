@@ -49,7 +49,9 @@ class Text_Wiki_Parse_Module654 extends Text_Wiki_Parse {
     // does with its " *\n". Legacy Wikidot artifact; name charset (leading digit,
     // slash), case-insensitive opener and [[/module]] closer were probed and
     // need no change.
-    public $regex = "/^\[\[module654\s([a-z0-9_\-\/]+)(\s+.*?)?\]\][ \t]*\n(?:(.+?)^\[\[\/module\]\])?/ims";
+    // REFCORR375 (live 1470375234): match one-or-more whitespace bytes after
+    // module654, matching sibling Module.php's REFCORR85 regex.
+    public $regex = "/^\[\[module654\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\][ \t]*\n(?:(.+?)^\[\[\/module\]\])?/ims";
 
     /**
      * 

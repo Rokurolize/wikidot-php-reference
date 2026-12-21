@@ -1,0 +1,36 @@
+{
+  "provenance": {
+    "round": "REFCORR375",
+    "date": "2026-12-21",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "source_capture": "capture-round37-20261221/out.json",
+    "window_utc": "2026-12-21T05:39:57Z..2026-12-21T05:40:07Z",
+    "pace_seconds": 5.0,
+    "capture_method": "authenticated GET #page-content + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "predecessor": "snapshot-168"
+  },
+  "cases": {
+    "raw_double_space_outer": {
+      "slug": "wpr-p7r37-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r37-01",
+      "page_id": "1470375234",
+      "source": "[[module  a]]\n[[/module]]\n[[module b]]\n[[/module]]\ntrail",
+      "source_sha256": "2743a5d399218f3e7b8a27077c1a1574c3cda66ad570a4c1a4b187e4776c9ec3",
+      "live_html": "<div class=\"error-block\">[[module <em>a</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>trail</p>",
+      "live_html_sha256": "3b73d6013fd047d757212d0a4192668a0ea5bfe3aa7c8c4400ef5a60f8d97a76",
+      "saved_source_matches": true
+    },
+    "css_empty_then_nope": {
+      "slug": "wpr-p7r37-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r37-02",
+      "page_id": "1470375235",
+      "source": "[[module css]]\n[[/module]]\n[[module nope]]\n[[/module]]\ntrail",
+      "source_sha256": "19d03c8c09f467714e56482164328e3e50f0f3be52a117994e69a8c8973c1e7b",
+      "live_html": "<p>trail</p>",
+      "live_html_sha256": "3a7a81aa8a76559b6e2d5295dec1fcf16adcddf77c40a6ac225834406767f4c7",
+      "saved_source_matches": true
+    }
+  }
+}
