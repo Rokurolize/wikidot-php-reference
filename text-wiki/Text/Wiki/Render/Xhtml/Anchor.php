@@ -41,12 +41,6 @@ class Text_Wiki_Render_Xhtml_Anchor extends Text_Wiki_Render {
             if ($options['type'] === 'scored_tail_end') {
                 return '';
             }
-            if ($options['type'] === 'invalid_named') {
-                $lead = isset($options['lead']) ? $options['lead'] : '';
-                $text = isset($options['text']) ? htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8') : '';
-                $trail = isset($options['trail']) ? $options['trail'] : '';
-                return '[' . $lead . '<a href="javascript:;">' . $text . '</a>' . $trail . ']';
-            }
             if ($options['type'] === 'literal') {
                 return isset($options['text']) ? htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8') : '';
             }
