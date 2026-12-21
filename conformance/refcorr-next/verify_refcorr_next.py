@@ -57,10 +57,15 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr-next-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    shutil.copyfile(HERE / 'Anchor.php.before-refcorr-next',
-                    base / 'text-wiki' / 'Text' / 'Wiki' / 'Parse' / 'Default' / 'Anchor.php')
+    archive = subprocess.check_output(
+        ['git', 'archive', '--format=tar', 'snapshot-104', 'text-wiki', 'wikidot-root', 'harness'],
+        cwd=ROOT,
+    )
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
+    before = (HERE / 'Anchor.php.before-refcorr-next').read_bytes()
+    target = base / 'text-wiki' / 'Text' / 'Wiki' / 'Parse' / 'Default' / 'Anchor.php'
+    if before != target.read_bytes():
+        raise ValueError('Anchor.php.before-refcorr-next differs from snapshot-104')
     return tmp, base
 
 
@@ -173,7 +178,7 @@ def main():
         baseline_stage1 = {cid: v.rstrip('\n') for cid, v in run_batch(base, 'render-raw', cases).items()}
     finally:
         tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, {cid: value.rstrip('\n') for cid, value in baseline_raw.items()})
     got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
     correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]

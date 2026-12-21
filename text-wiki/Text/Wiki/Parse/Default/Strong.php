@@ -63,7 +63,6 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
     // the pair match; process() emits no tokens for it, so nothing renders and
     // the surrounding line structure is untouched.
     public $regex = "/\*\*\*\*|\*\*([^\s\n](?:.*[^\s\n])?)\*\*/U";
-    protected static $anchorSupportsEdgeLead = null;
 
     /**
      * 
@@ -134,63 +133,9 @@ class Text_Wiki_Parse_Strong extends Text_Wiki_Parse {
 
         parent::parse();
 
-        // REFCORR138 (#247): Colortext::parse() already restores Anchor
-        // edge_lead inside `<Anchor_start> <Anchor_end>` before Strong runs,
-        // so parent::parse() handles `**[[a]] [[/a]]y**` without a second pass
-        // that falsely wraps authored `** [[a]][[/a]] text**`. Retain the
-        // legacy pass only when a historical before-replay overlays an older
-        // Anchor.php that lacks edge_lead support.
-        if (self::$anchorSupportsEdgeLead === null) {
-            $anchorSrc = (string)@file_get_contents(__DIR__ . '/Anchor.php');
-            if (strpos($anchorSrc, 'parseAnchorElements') !== false) {
-                self::$anchorSupportsEdgeLead = (strpos($anchorSrc, "'edge_lead'") !== false);
-            } else {
-                $anchorLinkSrc = (string)@file_get_contents(__DIR__ . '/Anchorlink.php');
-                self::$anchorSupportsEdgeLead = (strpos($anchorLinkSrc, "'edge_lead'") !== false);
-            }
-        }
-        if (!self::$anchorSupportsEdgeLead) {
-            $delim = preg_quote($this->wiki->delim, '/');
-            $placeholder = $delim . '\d+' . $delim;
-            $regex = '/\*\*([ \t]+((?:' . $placeholder . ')+)[ \t]*[^\s\n](?:.*[^\s\n])?)\*\*/U';
-            $this->wiki->source = preg_replace_callback(
-                $regex,
-                array(&$this, 'processLeadingTokenBody'),
-                $this->wiki->source
-            );
-        }
         if ($guarded) {
             $this->wiki->source = str_replace("\x0B", '', $this->wiki->source);
         }
-    }
-
-    function processLeadingTokenBody($matches)
-    {
-        $body = $matches[1];
-        $delim = preg_quote($this->wiki->delim, '/');
-        if (!preg_match('/^[ \t]+(' . $delim . '(\d+)' . $delim . ')(' . $delim . '(\d+)' . $delim . ')/', $body, $m)) {
-            return $matches[0];
-        }
-        $startId = (int)$m[2];
-        $endId = (int)$m[4];
-        $startTok = isset($this->wiki->tokens[$startId]) ? $this->wiki->tokens[$startId] : null;
-        $endTok = isset($this->wiki->tokens[$endId]) ? $this->wiki->tokens[$endId] : null;
-        if ($startTok === null || $endTok === null
-            || $startTok[0] !== 'Anchor' || $endTok[0] !== 'Anchor'
-            || !isset($startTok[1]['type']) || $startTok[1]['type'] !== 'start'
-            || !isset($endTok[1]['type']) || $endTok[1]['type'] !== 'end') {
-            return $matches[0];
-        }
-
-        $rest = substr($body, strlen($m[0]));
-        $visible = preg_replace('/' . $delim . '\d+' . $delim . '/', '', $rest);
-        if (trim($visible) === '') {
-            return $matches[0];
-        }
-
-        $start = $this->wiki->addToken($this->rule, array('type' => 'start'));
-        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
-        return $start . $body . $end;
     }
 
     function process($matches) {
