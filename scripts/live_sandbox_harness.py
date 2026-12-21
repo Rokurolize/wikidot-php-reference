@@ -581,7 +581,9 @@ def extract_saved_page(document: str) -> tuple[str, str]:
     # Delimit by the page chrome. The fragment can contain arbitrary nested
     # divs, and cutting at its first </div> silently truncates the evidence.
     content = re.search(
-        r'<div id="page-content">(.*?)</div>\s*<div class="page-info-break"></div>'
+        r'<div id="page-content">(.*?)</div>\s*'
+        r'(?:<div class="page-tags">.*?</div>\s*)?'
+        r'<div class="page-info-break"></div>'
         r'\s*<div class="page-options-container">',
         document,
         re.DOTALL,
@@ -825,15 +827,52 @@ class SandboxAMCClient:
                     continue
             raise LiveCaptureError(f"savePage failed for {slug}: {res.get('status')}")
 
+    def save_tags(
+        self,
+        page_id: str,
+        tags: list[str] | tuple[str, ...],
+        *,
+        max_retries: int = 2,
+    ) -> None:
+        """Set page tags via ``WikiPageAction/saveTags`` with >=2.6s pacing."""
+        assert_live_allowed()
+        joined = " ".join(str(t) for t in tags)
+        for attempt in range(max_retries + 1):
+            self.pacer.wait()
+            res = self.amc_post(
+                {
+                    "action": "WikiPageAction",
+                    "event": "saveTags",
+                    "moduleName": "Empty",
+                    "pageId": str(page_id),
+                    "tags": joined,
+                }
+            )
+            self.pacer.mark()
+            if res.get("status") == "ok":
+                return
+            if res.get("status") == "try_again" and attempt < max_retries:
+                continue
+            detail = res.get("message")
+            suffix = f" ({detail})" if detail else ""
+            raise LiveCaptureError(
+                f"saveTags failed for page {page_id}: {res.get('status')}{suffix}"
+            )
+
     def capture_case(
         self,
         case: dict[str, Any],
         slug: str,
     ) -> dict[str, Any]:
-        """Save, read ``#page-content``, and verify ``saved_source_matches=True``."""
+        """Save, optionally set tags, read ``#page-content``, and verify source."""
         source = str(case["source"])
+        raw_tags = case.get("tags")
+        tags = [str(t) for t in raw_tags] if isinstance(raw_tags, list) else None
         self.save_page(slug, source, title=str(case.get("id", slug)))
         page_id, live_html = self.read_saved_page(slug)
+        if tags:
+            self.save_tags(page_id, tags)
+            page_id, live_html = self.read_saved_page(slug)
         saved_source = self.read_viewsource(slug, page_id=page_id)
         matches = verify_saved_source_matches(source, saved_source)
         rec: dict[str, Any] = {
@@ -845,6 +884,8 @@ class SandboxAMCClient:
             "live_html": live_html,
             "saved_source_matches": matches,
         }
+        if tags is not None:
+            rec["tags"] = tags
         if not matches:
             rec["saved_source"] = saved_source
         return rec

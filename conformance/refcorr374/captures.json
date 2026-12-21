@@ -1,0 +1,72 @@
+{
+  "provenance": {
+    "round": "REFCORR374",
+    "date": "2026-12-21",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "source_captures": [
+      "capture-round36-20261221/out.json",
+      "capture-round36b-20261221/out.json"
+    ],
+    "pace_seconds": 5.0,
+    "capture_method": "authenticated GET #page-content + viewsource/ViewSourceModule (+ WikiPageAction/saveTags for r36-iftags-tags)",
+    "saved_source_matches": true,
+    "predecessor": "snapshot-165"
+  },
+  "cases": {
+    "r36-iftags-tags": {
+      "slug": "wpr-p7r36-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r36-01",
+      "page_id": "1470374991",
+      "source": "[[iftags a]]yes[[/iftags]]\n\n[[iftags -a]]no[[/iftags]]",
+      "source_sha256": "f737edbbb16df4a73df9e1600c57aeb84b840257bc667d07d3ed0d08bac77717",
+      "live_html": "<p>yes</p>",
+      "live_html_sha256": "3003432bb21b9d04cb06c916c63199874e81bd1f491e6808b1aac1f16dac6f3c",
+      "saved_source_matches": true,
+      "tags": [
+        "a"
+      ],
+      "raw_out_json_live_html_sha256": "791da33b1c79bacf38ae2bac1d983dbff87735ef564338cc6e6c748bf627fe3b"
+    },
+    "r36-ent-attr-tab": {
+      "slug": "wpr-p7r36b-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r36b-01",
+      "page_id": "1470374992",
+      "source": "@<&abc; &; &#; &#xZ; &#x1234567; &foo&gt;; &tail>@\n\n[[span id=\"``x``\" class=\"``y``\" style=\"``z``\" data-a=\"``w``\"]]t[[/span]]\n\n[[tabview]]\n[[tab @@x@@]]b[[/tab]]\n[[/tabview]]",
+      "source_sha256": "b22ab1696a0933c771b98d0344a7e910c78a6a8567d7271ebb8c4159cd6c574d",
+      "live_html": "<p><span style=\"white-space: pre-wrap;\">&amp;abc;&#32;&amp;;&#32;&amp;#;&#32;&amp;#xZ;&#32;&amp;#x1234567;&#32;&amp;foo&gt;;&#32;&amp;tail</span></p>\n<p><span id=\"\" class=\"\" style=\"\" data-a=\"\">t</span></p>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-d2056d6b32246c8724293e9f820fcdc5\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>b</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewd2056d6b32246c8724293e9f820fcdc5 = new YAHOO.widget.TabView('wiki-tabview-d2056d6b32246c8724293e9f820fcdc5');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>",
+      "live_html_sha256": "e7c08b5258ba6372777ce9e28e01f26071cc1215042daa37fd5d27bfc4aec129",
+      "saved_source_matches": true
+    },
+    "r36-code-memo": {
+      "slug": "wpr-p7r36b-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r36b-02",
+      "page_id": "1470374993",
+      "source": "[[code]]\n[[code]]\nx\n[[/code]]\n[[code]]\ny",
+      "source_sha256": "6ebdb1d0550d6c126cc71adf2de075efe7071f359df0aed288b27fc466b7f617",
+      "live_html": "<div class=\"code\">\n<pre><code>[[code]]\nx</code></pre></div>\n<br />\n[[code]]<br />\ny",
+      "live_html_sha256": "ff95a881ad70f111c159e0b22bd13ee6da4cb3c159ebafd7d8fe8b748b150ff3",
+      "saved_source_matches": true
+    },
+    "r36-math-memo": {
+      "slug": "wpr-p7r36b-03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r36b-03",
+      "page_id": "1470374994",
+      "source": "[[math]]\n[[math+]]\nx\n[[/math]]\n\n[[math]]\n[[math]]\nx\n[[/math]]\n[[math]]\ny\n[[/math]]\n[[math]]\nz",
+      "source_sha256": "aae729806f679f852342c0df2234cd075ad5d1c3e63ba0980f90aa3e5c4d5043",
+      "live_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{equation} [[math+]] x \\end{equation}</div>\n<span class=\"equation-number\">(2)</span>\n<div class=\"math-equation\" id=\"equation-2\">\\begin{equation} [[math]] x [[/math]] [[math]] y \\end{equation}</div>\n<p>[[math]]<br />\nz</p>",
+      "live_html_sha256": "bdbf6ff584e115ea0d30d1a95a5dea5af0eb8ef78610f289b7e94d42beda252f",
+      "saved_source_matches": true
+    },
+    "r36-divalign-memo": {
+      "slug": "wpr-p7r36b-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r36b-04",
+      "page_id": "1470374995",
+      "source": "[[=]]\n[[=]]\nx\n[[/=]]\n[[=]]\ny",
+      "source_sha256": "b17c367cba28700685bacf0098112e7d501389a11827a938e45f9c342fa2067e",
+      "live_html": "<div style=\"text-align: center;\">\n<p>[[=]]<br />\nx</p>\n</div>\n<br />\n[[=]]<br />\ny",
+      "live_html_sha256": "ef3d2cb85e67bf0d26a86c505314a43dffe30899eea74a41124a5ada504f89f0",
+      "saved_source_matches": true
+    }
+  }
+}
