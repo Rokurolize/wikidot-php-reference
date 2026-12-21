@@ -5,6 +5,7 @@ Runs strictly offline (zero live Wikidot network calls).
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -23,6 +24,35 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import live_sandbox_harness as lsh
 import run_conformance as rc
+import run_coverage as cov
+
+
+class TestCoverage(unittest.TestCase):
+    def test_nested_archive_requires_exact_readback_and_both_digests(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(cov, "REPO", root):
+            path = Path(root) / "conformance/group/subgroup/captures.json"
+            path.parent.mkdir(parents=True)
+            row = dict(source="測試", html="content", saved_source_matches=True,
+                       fullname="page", tags=["tag"])
+            for key in ("source", "html"):
+                row[key + "_sha256"] = hashlib.sha256(row[key].encode()).hexdigest()
+            path.write_text(json.dumps({"records": [row, dict(row, saved_source_matches=False),
+                                                      dict(row, html_sha256=None)]}))
+            case, = cov.archived_cases()
+            self.assertEqual((case["source"], case["page"], case["tags"]), ("測試", "page", ["tag"]))
+            for key in ("source", "html"):
+                path.write_text(json.dumps([{**row, key: "altered"}]))
+                with self.assertRaisesRegex(ValueError, key + " digest"):
+                    list(cov.archived_cases())
+
+    def test_failed_native_validation_stops_before_fault_injection(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(sys, "argv", ["cov", "--out", root]), \
+                mock.patch.object(cov, "build_corpus", return_value=("corpus", 1)), \
+                mock.patch.object(cov, "run_mode", return_value={}) as run:
+            with self.assertRaisesRegex(SystemExit, "Stage2Purifier"):
+                cov.main()
+            self.assertEqual([call.args[1] for call in run.call_args_list], list(cov.MODES))
+
 
 
 class TestRunConformance(unittest.TestCase):

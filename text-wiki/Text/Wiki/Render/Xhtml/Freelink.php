@@ -95,7 +95,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
         if ($callback) {
             $exists = call_user_func($callback, $page);
         } else {
-            $list =& $this->getConf('pages');
+            $list = $this->getConf('pages');
             $exists = is_array($list) ? in_array($page, $list) : true;
         }
 

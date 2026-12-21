@@ -158,7 +158,7 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
                 continue;
             }
             $depth = 0;
-            $matchCloseIdx = -1;
+            // Each depth increment reserves a closer for the outer opener.
             for ($j = $idx + 1; $j < $nEv; $j++) {
                 if ($events[$j]['type'] === 'O') {
                     if ($closersFrom[$j + 1] >= $depth + 2) {
@@ -171,10 +171,6 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
                     }
                     $depth--;
                 }
-            }
-            if ($matchCloseIdx === -1) {
-                $idx++;
-                continue;
             }
             $pairs[] = array($openEv, $events[$matchCloseIdx]);
             $idx = $matchCloseIdx + 1;

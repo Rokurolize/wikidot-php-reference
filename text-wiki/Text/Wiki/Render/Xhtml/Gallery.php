@@ -79,9 +79,6 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
       		
       		// parse sources
       		$sources = explode("\n", $sources);
-      		if(count($sources) === 0){
-      			return '<div class="error-block">'._('Sorry, no images found.').'</div>';
-      		}
       		
       		$out = '<div class="gallery-box" id="gallery-box-' . $galleryId . '">';
       		
@@ -155,10 +152,8 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 		            if($size == "original"){
 		            	$src = $osrc;	
 		            }
-		        }elseif(strpos($src, '://') !== false){
-		        	$attr['link'] = $src;
 		        }else{
-		        		return '<div class="error-block">Sorry, format for gallery item:<pre>'.$row.'</pre> is not supported.</div>';	
+                    $attr['link'] = $src;
 		        }
 		        
 		       if (isset($attr['link'])) {

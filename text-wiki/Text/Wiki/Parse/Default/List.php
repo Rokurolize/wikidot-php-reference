@@ -242,16 +242,15 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
                     '/(\n[ ]*[*#] [^\n]*\n)((?:' . $d . '\d+' . $d . '\n)+)(?=[ ]*[*#] )/s',
                     function ($m) use ($self, $delim) {
                         $tids = Text_Wiki_Internal_TokenStream::findAllIds($m[2], $delim);
-                        if (!empty($tids)) {
-                            foreach ($tids as $tid) {
-                                $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
-                                if (!Text_Wiki_Internal_TokenTraits::isCommentToken($tok)) {
-                                    return $m[0];
-                                }
+                        // Preserve the original bytes on a failed scan or a non-comment.
+                        $commentsOnly = !empty($tids);
+                        foreach ($tids as $tid) {
+                            if (!Text_Wiki_Internal_TokenTraits::isCommentToken($self->wiki->tokens[$tid] ?? null)) {
+                                $commentsOnly = false;
+                                break;
                             }
-                            return $m[1] . "  \n";
                         }
-                        return $m[0];
+                        return $commentsOnly ? $m[1] . "  \n" : $m[0];
                     },
                     $src
                 );
