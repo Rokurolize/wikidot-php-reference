@@ -140,7 +140,7 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
             }
             list($blockEndRel, $refRun, $args) = $block;
             $blockEnd = $matchEnd + $blockEndRel;
-            $resolved = $this->refResolveRef($refRun);
+            $resolved = ($refRun === '') ? array(null, '') : $this->refResolveRef($refRun);
             if ($resolved === null) {
                 // Resolution failure (a charset gate): the
                 // block stays literal; F1 resumption as
@@ -255,6 +255,12 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
         }
         $refRun = substr($text, $refStart, $i - $refStart);
         if ($refRun === '') {
+            // REFCORR376: a second horizontal space (or a tab) can
+            // supply the empty target, but a pipe or LF cannot.
+            if (preg_match('/^\]\](?:\n|\z)/', substr($text, $i, 3))
+                && preg_match('/^(?: {2,}|[ \t]*\t[ \t]*)$/D', substr($text, 0, $i))) {
+                return array($i + 2, '', array());
+            }
             return null;
         }
         // block end (G1): first ]] followed by a grammar

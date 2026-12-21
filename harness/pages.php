@@ -47,5 +47,7 @@ function ref_page_map() {
         // saved page so [[include _default:wpr-p7r32-02]] hits DB_FilePeer::select() ->
         // empty error block instead of "Error selecting page.".
         'wpr-p7r35-02' => "",
+        // REFCORR376: existing sandbox page without attachments.
+        'wpr-refcorr376-b1-27df586c' => "",
     );
 }
