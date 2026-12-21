@@ -53,6 +53,7 @@ while (($line = fgets(STDIN)) !== false) {
     $case = json_decode($line, true);
     $id = $case['id'];
     $src = $case['source'];
+    $GLOBALS["REF_USERS"] = is_array($case["users"] ?? null) ? $case["users"] : array();
     if (function_exists('ref_reset_stubs')) {
         ref_reset_stubs();
     }

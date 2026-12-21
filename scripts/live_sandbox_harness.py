@@ -289,12 +289,18 @@ def load_cases_jsonl(path: Path) -> list[dict[str, Any]]:
     return cases
 
 
+def _jsonl_record(row: dict[str, Any]) -> str:
+    return json.dumps(row, ensure_ascii=False).translate(
+        {0x85: "\\u0085", 0x2028: "\\u2028", 0x2029: "\\u2029"}
+    )
+
+
 def write_cases_jsonl(path: Path, cases: Sequence[dict[str, Any]]) -> None:
     """Write case dicts to a JSONL file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as fh:
         for case in cases:
-            fh.write(json.dumps(case, ensure_ascii=False) + "\n")
+            fh.write(_jsonl_record(case) + "\n")
 
 
 def run_local_batch(
@@ -314,7 +320,7 @@ def run_local_batch(
     lines: list[str] = []
     for case in cases:
         rec: dict[str, Any] = {"id": case["id"], "source": case["source"]}
-        for key in ("tags", "page", "files"):
+        for key in ("tags", "page", "users", "files"):
             if case.get(key) is not None:
                 rec[key] = case[key]
         lines.append(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -936,7 +942,7 @@ def norm_html(html: str) -> str:
 def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     payload = "".join(
         json.dumps(
-            {{k: c[k] for k in ("id", "source", "tags", "page", "files") if k in c}},
+            {{k: c[k] for k in ("id", "source", "tags", "page", "users", "files") if k in c}},
             ensure_ascii=False,
         )
         + "\\n"
@@ -1169,7 +1175,7 @@ def _cmd_render(args: argparse.Namespace) -> int:
         write_cases_jsonl(args.out, rows)
     else:
         for row in rows:
-            print(json.dumps(row, ensure_ascii=False))
+            print(_jsonl_record(row))
     return 0
 
 
