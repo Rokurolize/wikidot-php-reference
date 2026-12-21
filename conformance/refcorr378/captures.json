@@ -1,13 +1,13 @@
 {
   "provenance": {
-    "round": "REFCORR377",
+    "round": "REFCORR378",
     "account": "A",
     "site": "https://sandbox-for-codex.wikidot.com",
     "pace_seconds": 5,
     "capture_method": "SandboxAMCClient.capture_case + ViewSource + PageRevisionListModule"
   },
   "cases": {
-    "refcorr377-attached": {
+    "refcorr378-attached": {
       "slug": "wpr-refcorr376-b1-27df586c",
       "url": "https://sandbox-for-codex.wikidot.com/wpr-refcorr376-b1-27df586c",
       "page_id": "1470381737",

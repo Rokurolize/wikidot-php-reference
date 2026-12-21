@@ -35,4 +35,4 @@ result = subprocess.run(["php", "harness/batch.php", "render"], cwd=HERE.parents
                         input=payload, text=True, capture_output=True, check=True, timeout=10)
 rows = [json.loads(line) for line in result.stdout.splitlines()]
 assert [row["output"] for row in rows] == [before, expected, before]
-print("REFCORR377: populated gallery and both empty controls matched")
+print("REFCORR378: populated gallery and both empty controls matched")

@@ -97,7 +97,7 @@ class TestLiveSandboxHarness(unittest.TestCase):
         self.assertEqual([c["id"] for c in dupes], ["dup1", "nov1-batch-dup"])
 
     def test_local_batch_preserves_attachment_fixture(self) -> None:
-        suite = REPO_ROOT / "conformance" / "refcorr377"
+        suite = REPO_ROOT / "conformance" / "refcorr378"
         case = json.loads((suite / "cases.jsonl").read_text(encoding="utf-8"))
         expected = json.loads((suite / "expected.json").read_text(encoding="utf-8"))
         rendered = lsh.run_local_batch([case], repo_root=REPO_ROOT)

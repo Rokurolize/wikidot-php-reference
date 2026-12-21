@@ -257,7 +257,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     		
     		foreach($files as $file){
     			
-                // REFCORR377: discovery links to the medium derivative,
+                // REFCORR378: discovery links to the medium derivative,
                 // which is also the preview for size="original".
                 $base = '/local--resized-images/' . $pageName . '/' . $file->getFilename() . '/';
                 $href = $base . 'medium.jpg';
