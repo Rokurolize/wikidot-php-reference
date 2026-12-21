@@ -257,19 +257,16 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     		
     		foreach($files as $file){
     			
-    			$src = '/local--resized-images/'.
-					$pageName.'/'.$file->getFilename().'/'.$size.'.jpg';
-    			$href = 'local--files/'.$pageName.'/'.$file->getFilename();
-    			
-    			if($size == "original"){
-		            $src = $href;
-		         
-		        }
-    			
-    			$out .= '<div class="gallery-item '.$size.'">';	
+                // REFCORR378: discovery links to the medium derivative,
+                // which is also the preview for size="original".
+                $base = '/local--resized-images/' . $pageName . '/' . $file->getFilename() . '/';
+                $href = $base . 'medium.jpg';
+                $src = $size === 'original' ? $href : $base . $size . '.jpg';
+
+                $out .= '<div class="gallery-item '.$size.'">';
     			$out .= '<table><tr><td>';
-    			$out .= '<a href="'.$this->escapeUriAttr($href).'" class="with-lb">';
-    			$out .= '<img src="'.$this->escapeUriAttr($src).'" alt="" class="gallery-image-size-'.$size.'"/>';
+                $out .= '<a href="'.$this->escapeUriAttr($href).'">';
+                $out .= '<img src="'.$this->escapeUriAttr($src).'" alt=""/>';
     			$out .= '</a>';
     			$out .= '</td></tr></table>';
     			$out .= '</div>';
@@ -281,7 +278,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
     		    $out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
     		        . '<script type="text/javascript">' . "\n"
     		        . 'jQuery(function(){' . "\n"
-    		        . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
+                    . "jQuery('#gallery-box-" . $galleryId . " a').lightBox();    \n"
     		        . '});         ' . "\n"
     		        . '</script>';
     		}

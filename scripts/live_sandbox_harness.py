@@ -320,7 +320,7 @@ def run_local_batch(
     lines: list[str] = []
     for case in cases:
         rec: dict[str, Any] = {"id": case["id"], "source": case["source"]}
-        for key in ("tags", "page", "users"):
+        for key in ("tags", "page", "users", "files"):
             if case.get(key) is not None:
                 rec[key] = case[key]
         lines.append(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -942,7 +942,7 @@ def norm_html(html: str) -> str:
 def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     payload = "".join(
         json.dumps(
-            {{k: c[k] for k in ("id", "source", "tags", "page", "users") if k in c}},
+            {{k: c[k] for k in ("id", "source", "tags", "page", "users", "files") if k in c}},
             ensure_ascii=False,
         )
         + "\\n"
