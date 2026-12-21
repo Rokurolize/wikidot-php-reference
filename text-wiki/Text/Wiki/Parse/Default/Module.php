@@ -90,7 +90,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         // REFCORR88 (#2219): a blank-line/whitespace-only body does not
         // consume [[/module]] on live; leave the closer literal like an
         // empty zero-byte body.
-        if ($rawBody !== '' && (trim($rawBody) === '' || $this->textHasTokenRule($rawBody, 'Html'))) {
+        if ($rawBody !== '' && (trim($rawBody) === '' || $this->textHasTokenRule($rawBody, 'Html') || $this->textHasTokenRule($rawBody, 'Module'))) {
             $moduleName = trim($matches[1]);
             $attr = trim($matches[2]);
             $options = array('moduleName' => $moduleName, 'attr' => $attr,

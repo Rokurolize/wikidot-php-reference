@@ -1,0 +1,53 @@
+{
+  "provenance": {
+    "round": "REFCORR372",
+    "date": "2026-12-21",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "source_artifacts": [
+      "capture-round33-20261221/out.json",
+      "capture-round34-20261221/out.json"
+    ],
+    "base_commit": "ad9ac6422cbb9b4c9284b53a86a981226ed154e5",
+    "live_access_in_this_round": false,
+    "saved_source_matches": true
+  },
+  "cases": [
+    {
+      "id": "refcorr372-stage2-opq",
+      "slug": "wpr-p7r33-06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r33-06",
+      "page_id": "1470374667",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T03:05:18Z",
+      "saved_source_matches": true,
+      "source": "[[a href=\"#x\"]]\n[[module nope]]\n[[/module]]\ntrail[[/a]]\n\n[[a href=\"#x\"]]\n[[module nope]]\n[[/module]]\n[[module nope2]]\n[[/module]]\ntrail\n[[/a]]\n\n[[$ [[tabview]][[tab t]][[span]]x[[/span]][[/tab]][[/tabview]] $]]\n\n[[$ [https://example.com/a lbl] $]]\n\n[[$ [[div]] [[span]]x[[/span]] [[/div]] $]]\n\n[[$ ``x`` $]]",
+      "source_sha256": "22b681ac8203436fa3b4b8770f498dd63ce789f76cd410088183c5499a222472",
+      "live_html": "<p><a href=\"#x\"></a></p>\n<div class=\"error-block\"><a href=\"#x\">[[module <em>nope</em>]] No such module, please</a><a href=\"#x\"></a> <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"error-block\">[[module <em>nope2</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>[[/module]]<br />\ntrail<br /></p>\n<p><span class=\"math-inline\">$$</span></p>\n<p><span class=\"math-inline\">$[https://example.com/a lbl]$</span></p>\n<p><span class=\"math-inline\">$$</span></p>\n<p><span class=\"math-inline\">$$</span></p>"
+    },
+    {
+      "id": "refcorr372-triple-empty",
+      "slug": "wpr-p7r34-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r34-01",
+      "page_id": "1470374691",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T03:13:54Z",
+      "saved_source_matches": true,
+      "source": "[[module nope]]\n[[/module]]\ntrail1\n[[module nope]]\n[[/module]]\n[[module nope2]]\n[[/module]]\ntrail2",
+      "source_sha256": "941e12442e3a821a8e551e08ffc096be5f30bd609dcc86227f2d126f61686d3c",
+      "live_html": "<div class=\"error-block\">[[module <em>nope</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<div class=\"error-block\">[[module <em>nope2</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>[[/module]]<br />\ntrail2</p>"
+    },
+    {
+      "id": "refcorr372-empty-then-body",
+      "slug": "wpr-p7r34-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r34-02",
+      "page_id": "1470374692",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T03:14:00Z",
+      "saved_source_matches": true,
+      "source": "[[module nope]]\n[[/module]]\ntrail1\n[[module nope2]]\ninner2\n[[/module]]\ntrail2",
+      "source_sha256": "6448be94d9746d00bbcb95a3e2e5401ea6e15978dbb3fbf20867dfe6cecef651",
+      "live_html": "<div class=\"error-block\">[[module <em>nope</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>[[/module]]<br />\ntrail1</p>\n<div class=\"error-block\">[[module <em>nope2</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>trail2</p>"
+    }
+  ]
+}
