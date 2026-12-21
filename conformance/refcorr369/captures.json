@@ -1,0 +1,104 @@
+{
+  "provenance": {
+    "round": "REFCORR369",
+    "date": "2026-12-21",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "capture_method": "live_sandbox_harness SandboxAMCClient.capture_case (authenticated save + GET #page-content + viewsource/ViewSourceModule)",
+    "saved_source_matches": true,
+    "notes": "P7 Class A coverage round (7 live-verified matching cases; 2 live-vs-reference mismatches flagged in CORRECTION-REFCORR369.md and excluded pending dedicated fixes)."
+  },
+  "cases": [
+    {
+      "id": "refcorr369-gal-basic",
+      "slug": "wpr-p7r32-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-01",
+      "page_id": "1470374542",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:05Z",
+      "classification": "control",
+      "source": "[[gallery size=\"original\"]]\n: photo.png\n: *https://example.com/a.jpg\n: https://example.com/b.jpg link=\"*https://example.org\"\n[[/gallery]]\n\n[[gallery size=\"small\"]]\n: photo.png alt=\"p\" link=\"page-a\"\n: /other-page/pic.png link=\"*other\"\n: https://example.com/c.png link=\"*https://example.net\"\n[[/gallery]]",
+      "source_sha256": "9b76502fdea345831bfe739e9c68d9d0f40734332df1c4253a2713018788dc2f",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"gallery-box\" id=\"gallery-box-310148\">\n<div class=\"gallery-item original\">\n<table>\n<tr>\n<td><a href=\"/local--files/wpr-p7r32-01/photo.png\" class=\"with-lb\"><img src=\"/local--files/wpr-p7r32-01/photo.png\" alt=\"\" class=\"gallery-image-size-original\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item original\">\n<table>\n<tr>\n<td><a href=\"https://example.com/a.jpg\" target=\"_blank\"><img src=\"https://example.com/a.jpg\" alt=\"\" class=\"gallery-image-size-original\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item original\">\n<table>\n<tr>\n<td><a href=\"https://example.com/b.jpg\" class=\"with-lb\"><img src=\"https://example.com/b.jpg\" alt=\"\" class=\"gallery-image-size-original\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-310148 a.with-lb').lightBox();    \n});         \n//]]>\n</script>\n<div class=\"gallery-box\" id=\"gallery-box-238015\">\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"page-a\" class=\"with-lb\"><img src=\"/local--resized-images/wpr-p7r32-01/photo.png/small.jpg\" alt=\"p\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"other\" target=\"_blank\"><img src=\"/local--resized-images/other-page/pic.png/small.jpg\" alt=\"\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n<div class=\"gallery-item small\">\n<table>\n<tr>\n<td><a href=\"https://example.com/c.png\" class=\"with-lb\"><img src=\"https://example.com/c.png\" alt=\"\" class=\"gallery-image-size-small\" /></a></td>\n</tr>\n</table>\n</div>\n</div>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/lightbox-jquery.js\"></script>\n<script type=\"text/javascript\">\n//<![CDATA[\n\njQuery(function(){\njQuery('#gallery-box-238015 a.with-lb').lightBox();    \n});         \n//]]>\n</script>"
+    },
+    {
+      "id": "refcorr369-gal-flickr",
+      "slug": "wpr-p7r32-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-04",
+      "page_id": "1470374552",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:20Z",
+      "classification": "control",
+      "source": "[[gallery size=\"original\"]]\n: flickr:999999999999\n: flickr:notanid\n[[/gallery]]",
+      "source_sha256": "4e11755b9f34b87a29908e5f78f41f7e15fd6361cc5fa832f87a9cf7f1692136",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">Error fetching flickr image (id: $s) info. The file does not exist, is private or other problem.</div>"
+    },
+    {
+      "id": "refcorr369-img-local-align",
+      "slug": "wpr-p7r32-05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-05",
+      "page_id": "1470374556",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:27Z",
+      "classification": "control",
+      "source": "[[image doc.pdf]]\n\n[[image pic.png size=\"small\"]]\n\n[[image other-page/doc.pdf]]\n\n[[image other-page/pic.png size=\"medium\" link=\"#\"]]\n\n[[image other-page/pic2.png link=\"#frag\"]]\n\n[[image other-page/pic3.png link=\"SomePage\"]]\n\n[[image other-page/pic4.png link=\"*https://example.com/a b\"]]\n\n[[<image https://example.com/a.png]]\n\n[[>image https://example.com/b.png]]\n\n[[=image https://example.com/c.png]]\n\n[[f<image https://example.com/d.png]]\n\n[[f>image https://example.com/e.png]]",
+      "source_sha256": "0ff83797fd341216987371d2ea96c0cba32393c15421ca7851f307477a759f81",
+      "saved_source_matches": true,
+      "live_html": "<a href=\"/local--files/wpr-p7r32-05/doc.pdf\"><img src=\"/local--resized-images/wpr-p7r32-05/doc.pdf/medium.jpg\" alt=\"doc.pdf\" class=\"image\" /></a><a href=\"/local--files/wpr-p7r32-05/pic.png\"><img src=\"/local--resized-images/wpr-p7r32-05/pic.png/small.jpg\" alt=\"pic.png\" class=\"image\" /></a><a href=\"/local--files/other-page/doc.pdf\"><img src=\"/local--resized-images/other-page/doc.pdf/medium.jpg\" alt=\"doc.pdf\" class=\"image\" /></a><a href=\"javascript:;\"><img src=\"/local--resized-images/other-page/pic.png/medium.jpg\" alt=\"pic.png\" class=\"image\" /></a><a href=\"#frag\"><img src=\"/local--files/other-page/pic2.png\" alt=\"pic2.png\" class=\"image\" /></a><a href=\"/SomePage\"><img src=\"/local--files/other-page/pic3.png\" alt=\"pic3.png\" class=\"image\" /></a><a href=\"https://example.com/a%20b\" target=\"_blank\"><img src=\"/local--files/other-page/pic4.png\" alt=\"pic4.png\" class=\"image\" /></a>\n<div class=\"image-container alignleft\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\n<div class=\"image-container alignright\"><img src=\"https://example.com/b.png\" alt=\"b.png\" class=\"image\" /></div>\n<div class=\"image-container aligncenter\"><img src=\"https://example.com/c.png\" alt=\"c.png\" class=\"image\" /></div>\n<div class=\"image-container floatleft\"><img src=\"https://example.com/d.png\" alt=\"d.png\" class=\"image\" /></div>\n<div class=\"image-container floatright\"><img src=\"https://example.com/e.png\" alt=\"e.png\" class=\"image\" /></div>"
+    },
+    {
+      "id": "refcorr369-img-first-flickr",
+      "slug": "wpr-p7r32-06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-06",
+      "page_id": "1470374558",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:33Z",
+      "classification": "control",
+      "source": "[[image :first]]\n\n[[image flickr:999999999999]]",
+      "source_sha256": "c56234be70d22a08a04e993250b3490aa66765812c0299dd9b474fca2b766787",
+      "saved_source_matches": true,
+      "live_html": "<span class=\"error-inline\">Cannot fetch Flickr photo (id: 999999999999). The photo either does not exist, or is private</span>"
+    },
+    {
+      "id": "refcorr369-iftags-nested",
+      "slug": "wpr-p7r32-07",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-07",
+      "page_id": "1470374559",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:40Z",
+      "classification": "control",
+      "source": "[[iftags +a -b]]\nhit\n[[/iftags]]\n\n[[iftags a b]]\nany\n[[/iftags]]\n\n[[iftags +missing]]\n[[iftags +inner]]\nno\n[[/iftags]]\n[[/iftags]]\n\n[[iftags +missing]]\ntext\n[[iftags +inner]]x[[/iftags]]\n[[/iftags]]",
+      "source_sha256": "eb75accebc1ad19337d991fd58b960a5e3afb4783a8a8a3da7b82fda468206b5",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    {
+      "id": "refcorr369-opq-mathinline",
+      "slug": "wpr-p7r32-08",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-08",
+      "page_id": "1470374560",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:46Z",
+      "classification": "control",
+      "source": "[[$ [[div]]f[[/div]] $]]\n\n[[$ [[# anc]] $]]\n\n[[$ [[a href=\"#x\"]]g[[/a]] $]]\n\n[[$ [[footnote]]f[[/footnote]] $]]\n\n[[$ [[size 90%]]s[[/size]] $]]\n\n[[$ [[div_]]\n[[=]]\nq\n[[/=]]\n[[/div]] $]]\n\n[[$ [!--c--] a+b $]]\n\n[[$ [[tabview]][[tab t]]x[[/tab]][[/tabview]] $]]",
+      "source_sha256": "a7f4781266773fd752866bdb0218e9e9e3d1c99602c0766ac37e3a38d05d6a94",
+      "saved_source_matches": true,
+      "live_html": "<p><span class=\"math-inline\">$[[div]]f[[/div]]$</span></p>\n<p><span class=\"math-inline\">$$</span></p>\n<p><span class=\"math-inline\">$$</span></p>\n<p><span class=\"math-inline\">$$</span></p>\n<p><span class=\"math-inline\">$$</span></p>\n<span class=\"math-inline\">$$</span>\n<p><span class=\"math-inline\">$a+b$</span></p>\n<p><span class=\"math-inline\">$[[tabview]][[tab t]]x[[/tab]][[/tabview]]$</span></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div>\n</div>"
+    },
+    {
+      "id": "refcorr369-para-def-heading",
+      "slug": "wpr-p7r32-09",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r32-09",
+      "page_id": "1470374561",
+      "rev_id": 0,
+      "captured_at": "2026-12-21T02:22:52Z",
+      "classification": "control",
+      "source": "[[ul_]]\n[[li]]: a\n[[ul]][[li]]b[[/li]][[/ul]] : d[[/li]]\n[[/ul]]\n\n[[ul]]\n[[li]]: a\n[[ul]][[li]]b[[/li]][[/ul]] : d[[/li]]\n[[/ul]]\n\n[[span_]]s[[/span]]\n+ H\n\n[[a_ href=\"#x\"]]a[[/a]]\n+ H2\n\n: x : [[span]]s[[/span]]\n+ H3",
+      "source_sha256": "fa1c2ef500ef12eb6045d87a702a5ad933ba8044ed82333649707ed4f8d3c200",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>: a<br />\n<ul>\n<li>b</li>\n</ul>\n: d</li>\n</ul>\n<ul>\n<li>: a<br />\n<ul>\n<li>b</li>\n</ul>\n: d</li>\n</ul>\n<span>s</span>\n<h1 id=\"toc0\"><span>H</span></h1>\n<a href=\"#x\">a</a>\n<h1 id=\"toc1\"><span>H2</span></h1>\n<dl>\n<dt>x</dt>\n<dd><span>s</span></dd>\n</dl>\n<h1 id=\"toc2\"><span>H3</span></h1>"
+    }
+  ]
+}
