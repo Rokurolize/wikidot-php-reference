@@ -1,0 +1,86 @@
+{
+  "provenance": {
+    "round": "REFCORR373",
+    "date": "2026-12-21",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "source_capture": "capture-round35-20261221/out.json",
+    "file_mtime_utc": "2026-12-21T03:41:25Z",
+    "pace_seconds": 5.0,
+    "capture_method": "authenticated GET #page-content + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "predecessor": "snapshot-164"
+  },
+  "cases": {
+    "r35-mod654-html": {
+      "slug": "wpr-p7r35-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-01",
+      "page_id": "1470374783",
+      "source": "[[module outer]]\n[[module inner]]\nx\n[[/module]]\n[[html]]\n<b>hi</b>\n[[/html]]\n[[/module]]",
+      "source_sha256": "4a850e31845a8c10de4385163608e5620aac230d649159b843c30a53ef38c318",
+      "live_html": "<div class=\"error-block\">[[module <em>outer</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>",
+      "live_html_sha256": "76975787ea19de3f8a94be4b97e23b7a72139cd33caebed1f279417c8b5f6287",
+      "saved_source_matches": true
+    },
+    "r35-inc-dot-default": {
+      "slug": "wpr-p7r35-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-02",
+      "page_id": "1470374784",
+      "source": "[[include :sandbox-for-codex.wikidot.com.:wpr-p7r32-02]]\n\n[[include _default:wpr-p7r32-02]]",
+      "source_sha256": "0a447fbb97ef44231754ee3f6e16e4ebb49a3a97c9710ba147a56a79aef672a6",
+      "live_html": "<div class=\"error-block\">\n<p>Site sandbox-for-codex.wikidot.com. cannot be found.</p>\n</div>\n<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>",
+      "live_html_sha256": "c26d567971ae055fdabe6548fdf4f67b63a5cb78c409ed05ca6ee7f0f54441fe",
+      "saved_source_matches": true
+    },
+    "r35-iftags-expr-memo": {
+      "slug": "wpr-p7r35-03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-03",
+      "page_id": "1470374785",
+      "source": "[[#EXPR 1]]\n\n[[iftags+a]]x[[/iftags]]\n\n[[iftags +a]][[iftags +b]]y[[/iftags]][[iftags +c]]z",
+      "source_sha256": "2e6de0fb7c7a27f0344ce4ae12cf573412bed33af351b31e7dcf977ddb17dbf0",
+      "live_html": "<p>[[iftags+a]]x[[/iftags]]</p>\n<p>[[iftags +c]]z</p>",
+      "live_html_sha256": "9b037fc10f20285962c31aba0dc588b3a36fe9045e8eea40c9eed640169153ca",
+      "saved_source_matches": true
+    },
+    "r35-size-raw-img-eof": {
+      "slug": "wpr-p7r35-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-04",
+      "page_id": "1470374786",
+      "source": "[[size 100%]]a\n@@@@\nb\n[[<image http://example.com/a.png]]\n[[/size]]\n\n[[size 100%]]a\n@@@@\nb[[/size]]",
+      "source_sha256": "aa2b0e876c702e890616c77f788dc96fc4281fc3b43e1aa13403ff9c61b78e19",
+      "live_html": "<p><span style=\"font-size:100%;\">a<br />\n<br />\nb</span></p>\n<div class=\"image-container alignleft\"><img src=\"http://example.com/a.png\" alt=\"a.png\" class=\"image\" /></div>\n<p><span style=\"font-size:100%;\">a<br />\n<br />\nb</span></p>",
+      "live_html_sha256": "c090083074e43bc99e344f0965ac2b8777abed9e5dd9c2b8feb7e96807f4a4b3",
+      "saved_source_matches": true
+    },
+    "r35-alink-deflist": {
+      "slug": "wpr-p7r35-05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-05",
+      "page_id": "1470374787",
+      "source": "[[footnote]]f[[/footnote]]\n[[footnoteblock]]\n\n[[a_]]\n[[a]]x[[/a]]\n[[/a]]\n\n[[a target=\"``x``\"]]a[[/a]]\n\n[[a href=\"#``x``\"]]a[[/a]]\n\n[[a href=\"a:b c\"]]x[[/a]]\n\n: [[span_]]x[[/span]]\n+ h\n\n----",
+      "source_sha256": "ead9bba4f550aef2e3f7e9baea5d2b4814ddd88aa64bfe962168ebbafd7b4b02",
+      "live_html": "<p><sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup></p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. f</div>\n</div>\n<a href=\"\"></a><a href=\"\">x</a>\n<p><a href=\"\" target=\"\">a</a></p>\n<p><a href=\"\">a</a></p>\n<p><a href=\"a:b-c\">x</a></p>\n<hr />",
+      "live_html_sha256": "50deb31acd10d7cbc4e411608c46c2318c9f56dd257652bcc698024dfc34b4cb",
+      "saved_source_matches": true
+    },
+    "r35-el-nested-li-ul": {
+      "slug": "wpr-p7r35-06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-06",
+      "page_id": "1470374788",
+      "source": "[[ul]]\n[[li]]x[[li]]y[[/li]][[ul]]\n[[li]]a[[/li]]\n[[/ul]][[/li]]\n[[/ul]]",
+      "source_sha256": "4103b4d354de727adc8ca52aa8afd1fa61110cdde9f67ef866f05b85bf8bd87b",
+      "live_html": "<ul>\n<li>x[[li]]y[[/li]]\n<ul>\n<li>a</li>\n</ul>\n</li>\n</ul>\n<br />",
+      "live_html_sha256": "39091b76d1056ac20275ac11316e2ded7fad12787f3701e9d76eaf5173882734",
+      "saved_source_matches": true
+    },
+    "r35-ufffd-span-div": {
+      "slug": "wpr-p7r35-07",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-p7r35-07",
+      "page_id": "1470374789",
+      "source": "a�[[span]][[/span]]b\n\na�[[div]]\n\n[[/div]]b",
+      "source_sha256": "604574a53021f9eb0a58af2190fea76653cbf73e3f9f542dda5fdb1dbe5349b4",
+      "live_html": "<p>a12b</p>\na34b",
+      "live_html_sha256": "009f0c18a3d8e53e9df32ed1dca54d62a85a7d481001802866797e11be5aef22",
+      "saved_source_matches": true
+    }
+  }
+}

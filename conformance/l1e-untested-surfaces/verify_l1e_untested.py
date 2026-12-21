@@ -177,10 +177,13 @@ check("F:blockskiplist-per-instance",
 # run ("a13" for the first case). Gated output must equal the 2ecf738
 # baseline raw+final for every UFFFD shape (verified against a baseline
 # worktree at 2ecf738 during the fix).
+# REFCORR373 (live 1470374789): emptyAtom emits its two-token Span pair even
+# with U+FFFD present, so Stage 1 retains <span> </span> while the B3 gate
+# in Tighten.php still preserves the separating space and prevents leaks.
 G_RAW = {
-    "ufffd-at-paraend": ("a\ufffd [[span]] [[/span]]", "<p>a </p>\n\n"),
-    "ufffd-at-parastart": ("[[span]] [[/span]]\ufffdd", "<p> d</p>\n\n"),
-    "ufffd-mid": ("x\ufffd [[span]] [[/span]]y", "<p>x  y</p>\n\n"),
+    "ufffd-at-paraend": ("a\ufffd [[span]] [[/span]]", "<p>a <span> </span></p>\n\n"),
+    "ufffd-at-parastart": ("[[span]] [[/span]]\ufffdd", "<p><span> </span>d</p>\n\n"),
+    "ufffd-mid": ("x\ufffd [[span]] [[/span]]y", "<p>x <span> </span>y</p>\n\n"),
 }
 _, gout_raw = batch("render-raw", [(n, s) for n, (s, _e) in G_RAW.items()])
 _, gout_fin = batch("render", [(n, s) for n, (s, _e) in G_RAW.items()])

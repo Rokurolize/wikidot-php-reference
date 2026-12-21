@@ -115,8 +115,7 @@ class Text_Wiki_Internal_WikidotInlineEdgeHelper
             self::$tightenSupportsInvisibleTrim = is_file($tightenPath)
                 && strpos((string)@file_get_contents($tightenPath), 'trimEdgeSpacesThroughInvisible') !== false;
         }
-        if (self::$tightenSupportsInvisibleTrim
-            && strpos($wiki->source, "\xEF\xBF\xBD") === false) {
+        if (self::$tightenSupportsInvisibleTrim) {
             return $wiki->addToken($rule, array('type' => 'empty', 'ws_pair' => 'start'))
                 . $space
                 . $wiki->addToken($rule, array('type' => 'empty', 'ws_pair' => 'end'));

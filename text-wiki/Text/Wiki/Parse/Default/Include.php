@@ -463,16 +463,13 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
         return array(null, $this->refNormalize($s));
     }
 
-    // R3: canonical_include_site. One trailing dot is stripped
-    // for the test; a <slug>.wikidot.com host (case-insensitive
-    // suffix, slug of [A-Za-z0-9-]+) canonicalizes to the slug
-    // with its case preserved; anything else is returned as-is.
+    // R3: canonical_include_site. A <slug>.wikidot.com host
+    // (case-insensitive suffix, slug of [A-Za-z0-9-]+) canonicalizes to
+    // the slug with its case preserved; anything else (including a
+    // trailing dot, live 1470374784) is returned as-is.
     function refCanonicalSite($raw)
     {
         $t = trim($raw);
-        if ($t !== '' && $t[strlen($t) - 1] === '.') {
-            $t = substr($t, 0, -1);
-        }
         if (preg_match('/^([A-Za-z0-9-]+)\.wikidot\.com$/i', $t, $m)) {
             return $m[1];
         }
