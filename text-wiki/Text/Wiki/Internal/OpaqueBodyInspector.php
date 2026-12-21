@@ -169,32 +169,4 @@ class Text_Wiki_Internal_OpaqueBodyInspector {
         $out .= substr($bytes, $pos);
         return array(false, $out);
     }
-
-    /**
-     * Collect all token tuples referenced by direct placeholders in $bytes
-     * whose rule name equals $ruleName.
-     *
-     * @param Text_Wiki $wiki Active parser instance.
-     * @param string $bytes Body bytes to inspect.
-     * @param string $ruleName Target rule name.
-     * @return array List of matching token tuples.
-     */
-    public static function collectTokensByRule($wiki, $bytes, $ruleName)
-    {
-        $matched = array();
-        if (strpos($bytes, $wiki->delim) === false) {
-            return $matched;
-        }
-        $d = preg_quote($wiki->delim, '/');
-        if (!preg_match_all('/' . $d . '(\d+)' . $d . '/', $bytes, $ph)) {
-            return $matched;
-        }
-        foreach ($ph[1] as $tid) {
-            $tok = isset($wiki->tokens[$tid]) ? $wiki->tokens[$tid] : null;
-            if ($tok !== null && isset($tok[0]) && $tok[0] === $ruleName) {
-                $matched[] = $tok;
-            }
-        }
-        return $matched;
-    }
 }

@@ -20,6 +20,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent))
+from replay_predecessor import replay_predecessor
+
+BEFORE_REVISION = '820eb053de8a'
 
 BEFORE_MAP = {
     "Anchor.php.before-refcorr233": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
@@ -103,14 +107,7 @@ def main() -> int:
         if norm_live(after_rec.get(cid, "")) != norm_live(expected[cid]):
             failures.append(f"{cid}: after-render.jsonl != expected")
 
-    with tempfile.TemporaryDirectory(prefix="verify_refcorr233_") as td:
-        tmp_root = Path(td)
-        shutil.copytree(ROOT / "text-wiki", tmp_root / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp_root / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp_root / "harness")
-        for bak, rel in BEFORE_MAP.items():
-            shutil.copy2(HERE / bak, tmp_root / rel)
-        before_live = run_batch(tmp_root, cases)
+    before_live = replay_predecessor(HERE, BEFORE_REVISION, BEFORE_MAP, run_batch, cases)
 
     for c in cases:
         cid = c["id"]

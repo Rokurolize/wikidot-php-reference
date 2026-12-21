@@ -138,9 +138,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if ($hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
             // The scoped set is consumed only via $this->scopedScoredAnchors in
             // process() below. Publishing it in $this->wiki->vars as
-            // 'scoped_scored_anchors' was dead: its sole reader (Colortext's
-            // bq_scored_join branch) is gated on a flag no rule sets since the
-            // Anchorlink split removed the bq_scored_join setter.
+            // 'scoped_scored_anchors' was dead after the Anchorlink split
+            // removed the bq_scored_join setter (and Colortext's reader was
+            // subsequently removed).
             $this->collectScopedScoredAnchors();
         }
         parent::parse();
