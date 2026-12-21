@@ -1,0 +1,36 @@
+{
+  "provenance": {
+    "round": "REFCORR376",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "pace_seconds": 5,
+    "capture_method": "SandboxAMCClient.capture_case + ViewSource + PageRevisionListModule",
+    "predecessor": "c4bd3b6f"
+  },
+  "cases": {
+    "refcorr376-b1": {
+      "slug": "wpr-refcorr376-b1-27df586c",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-refcorr376-b1-27df586c",
+      "page_id": "1470381737",
+      "source": "[[include |x=y]]\n\n[[include missing-zz-62 |k= ]]\n\n[[include missing-zz-62]]\n\n[[div class=\"@@x@@\" data-x=\"@@y@@\" 1=\"z\"]]\nX\n[[/div]]\n\n[[a href=\"x\" 1=\"y\"]]Y[[/a]]\n\n[[gallery]]\n\n[[gallery size=\"original\"]]\n\n[[image :first]]\n\n[[image flickr:55706818220]]\n\n[[gallery]]\n: flickr:55706818220\n[[/gallery]]\n\n[[a href=\"x\" class=\"@@x@@\" data-x=\"@@x@@\"]]x[[/a]]\n\n[[a href=\"y\" class=\"[!-- hi --]\" data-x=\"[!-- ok --]\"]]y[[/a]]\n\n[[a href=\"\"]]empty[[/a]]\n\n[[a href=\"*\"]]star[[/a]]\n\n[[include  ]]",
+      "source_sha256": "0e7498f0a8c9c6fd67913e0d57ab48652639c5d55057a2043b636f596a97c8e9",
+      "live_html": "<p>[[include |x=y]]</p>\n<div class=\"error-block\">\n<p>Included page &quot;missing-zz-62&quot; does not exist (<a href=\"/missing-zz-62/edit/true\">create it now</a>)</p>\n</div>\n<div class=\"error-block\">\n<p>Included page &quot;missing-zz-62&quot; does not exist (<a href=\"/missing-zz-62/edit/true\">create it now</a>)</p>\n</div>\n<div class=\"\" data-x=\"\">\n<p>X</p>\n</div>\n<p><a href=\"x\">Y</a></p>\n<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>\n<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>\n<span class=\"error-inline\">Cannot fetch Flickr photo (id: 55706818220). The photo either does not exist, or is private</span>\n<div class=\"error-block\">Error fetching flickr image (id: $s) info. The file does not exist, is private or other problem.</div>\n<p><a class=\"\" data-x=\"\" href=\"x\">x</a></p>\n<p><a data-x=\"\" href=\"y\">y</a></p>\n<p><a href=\"\">empty</a></p>\n<p><a href=\"\">star</a></p>\n<div class=\"error-block\">\n<p>Included page &quot;&quot; does not exist (<a href=\"//edit/true\">create it now</a>)</p>\n</div>",
+      "saved_source_matches": true,
+      "revision": 2,
+      "revision_id": "1549181137",
+      "timestamp": "2026-12-21T22:16:45+00:00"
+    },
+    "refcorr376-edges": {
+      "slug": "wpr-refcorr376-edges-27df586c",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-refcorr376-edges-27df586c",
+      "page_id": "1470381743",
+      "source": "0\n[[include]]\n\n1\n[[include ]]\n\n2\n[[include  ]]\n\n3\n[[include\t]]\n\n4\n[[include\n]]\n\n5\n[[include |k=x]]\n\n6\n[[include  |k=x]]",
+      "source_sha256": "87a1eea5bad68dbc3765ae3aef05443c103d211ab50aaa0db9ae5562e4ede2c2",
+      "live_html": "<p>0<br />\n[[include]]</p>\n<p>1<br />\n[[include ]]</p>\n<p>2</p>\n<div class=\"error-block\">\n<p>Included page &quot;&quot; does not exist (<a href=\"//edit/true\">create it now</a>)</p>\n</div>\n<p>3</p>\n<div class=\"error-block\">\n<p>Included page &quot;&quot; does not exist (<a href=\"//edit/true\">create it now</a>)</p>\n</div>\n<p>4<br />\n[[include<br />\n]]</p>\n<p>5<br />\n[[include |k=x]]</p>\n<p>6<br />\n[[include |k=x]]</p>",
+      "saved_source_matches": true,
+      "revision": 1,
+      "revision_id": "1549181142",
+      "timestamp": "2026-12-21T22:17:11+00:00"
+    }
+  }
+}
