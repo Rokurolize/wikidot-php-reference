@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "round": "REFCORR379",
+    "date": "2026-12-22",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "pace_seconds": 5.0,
+    "capture_method": "authenticated GET #page-content + viewsource/ViewSourceModule",
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr379-math-subarray": {
+      "slug": "www-doc-fix-ftml-20261222-subarray-math-env",
+      "url": "https://sandbox-for-codex.wikidot.com/www-doc-fix-ftml-20261222-subarray-math-env",
+      "page_id": "1470382885",
+      "source": "[[math type=\"subarray\"]]\nx\n[[/math]]\n\n[[math]]\n\\begin{subarray} x \\end{subarray}\n[[/math]]\n\n[[math type=\"array\"]]\nx\n[[/math]]\n\n[[$ \\begin{subarray} x \\end{subarray} $]]",
+      "source_sha256": "8cf693f7ba1c0d52167336281d194901a052e5308d7b6a34c64ddd2ec7d999dd",
+      "live_html": "<span class=\"equation-number\">(1)</span>\n<div class=\"math-equation\" id=\"equation-1\">\\begin{subarray} x \\end{subarray}</div>\n<span class=\"equation-number\">(2)</span>\n<div class=\"math-equation\" id=\"equation-2\">\\begin{subarray} x \\end{subarray}</div>\n<span class=\"equation-number\">(3)</span>\n<div class=\"math-equation\" id=\"equation-3\">\\begin{array} x \\end{array}</div>\n<p><span class=\"math-inline\">$\\begin{subarray} x \\end{subarray}$</span></p>",
+      "saved_source_matches": true,
+      "stable": true,
+      "revision": 0,
+      "revision_id": "1549186913",
+      "timestamp": "2026-12-22T08:05:31Z"
+    }
+  }
+}

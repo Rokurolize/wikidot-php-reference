@@ -86,7 +86,7 @@ class Text_Wiki_Render_Xhtml_Math extends Text_Wiki_Render {
             'eqnarray', 'align', 'equation', 'gather', 'multline', 'matrix',
             'pmatrix', 'bmatrix', 'Bmatrix', 'vmatrix', 'Vmatrix',
             'smallmatrix', 'cases', 'split', 'gathered', 'aligned',
-            'alignedat', 'alignat', 'array'
+            'alignedat', 'alignat', 'array', 'subarray'
         );
 
         if (preg_match('/^\\\\begin\{([A-Za-z0-9*]+)\}(.*)\\\\end\{\1\}$/s', $source, $m)) {
