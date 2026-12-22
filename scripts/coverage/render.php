@@ -101,5 +101,41 @@ function checkArchivedRenderers() {
     checkContract(str_contains($row['html'], $start . $m[2] . $end), 'literal invalid color');
 }
 
+// The live Flickr lookups in REFCORR376/378 failed even for the public photo,
+// so Image.php and Gallery.php success branches have no saved-page oracle.
+// This contract injects the harness FlickrHandler response fixture and checks
+// only the reference's own response handling: buildPhotoURL supplies src and
+// urls.url[0]._value becomes the link. The fixture shape is defined here.
+function checkFlickrSuccessPaths() {
+    $w = new Text_Wiki();
+    $w->vars['footnotes'] = array();
+    $w->loadFormatObj('Xhtml');
+    $GLOBALS['REF_FLICKR'] = array(
+        '55706818220' => array(
+            '_attributes' => array('server' => '65535', 'id' => '55706818220', 'secret' => 'abc123'),
+            'urls' => array('url' => array(array('_value' => 'https://www.flickr.com/photos/nasahqphoto/55706818220/'))),
+        ),
+    );
+    try {
+        $w->loadRenderObj('Xhtml', 'Image');
+        $image = $w->renderObj['Image']->token(array(
+            'src' => 'flickr:55706818220_abc123',
+            'attr' => array(),
+        ));
+        checkContract(str_contains($image, 'src="http://static.flickr.com/65535/55706818220_abc123.jpg"'), 'flickr image URL');
+        checkContract(str_contains($image, 'href="https://www.flickr.com/photos/nasahqphoto/55706818220/"'), 'flickr image link');
+        $w->loadRenderObj('Xhtml', 'Gallery');
+        $gallery = $w->renderObj['Gallery']->token(array(
+            'sources' => ": flickr:55706818220 alt=\"flickr-photo\"",
+            'size' => 'medium',
+        ));
+        checkContract(str_contains($gallery, 'src="http://static.flickr.com/65535/55706818220_abc123.jpg"'), 'flickr gallery URL');
+        checkContract(str_contains($gallery, 'href="https://www.flickr.com/photos/nasahqphoto/55706818220/"'), 'flickr gallery link');
+    } finally {
+        unset($GLOBALS['REF_FLICKR']);
+    }
+}
+
 checkRenderOptions();
+checkFlickrSuccessPaths();
 checkArchivedRenderers();

@@ -117,13 +117,7 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
         $isAbsPath = $external['isAbsPath'];
         $emptyPipe = (trim($labelRaw) === '|');
         if ($url !== null) {
-            $text = Text_Wiki_Internal_WikidotPageName::resolveExternalLabel(
-                $url,
-                $trimmed,
-                $isAbsPath,
-                $extra,
-                $labelRaw
-            );
+            $text = Text_Wiki_Internal_WikidotPageName::resolveExternalLabel($url, $trimmed, $isAbsPath, $extra, $labelRaw);
             $options = array(
                 'site' => null,
                 'page' => $emptyPipe ? WDStringUtils::toUnixName($trimmed) : '',
