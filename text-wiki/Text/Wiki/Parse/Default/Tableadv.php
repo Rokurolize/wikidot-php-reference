@@ -239,9 +239,6 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     private function buildAttrs($text, $owner)
     {
-        return Text_Wiki_Internal_TableadvHelper::buildAttrs(
-            $this->getAttrs(trim($text)),
-            $owner
-        );
+        return Text_Wiki_Internal_TableadvHelper::buildAttrs($this->getAttrs(trim($text)), $owner);
     }
 }

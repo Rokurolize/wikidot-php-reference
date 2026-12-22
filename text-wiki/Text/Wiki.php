@@ -1141,12 +1141,9 @@ class Text_Wiki {
             return $modified ? implode($delim, $parts) : $text;
         };
 
+        // Both callers guard with is_array(), so only arrays reach this closure.
         $rewriteInPlace = function (&$val) use (&$rewriteInPlace, $rewriteString, $delim) {
-            if (is_string($val)) {
-                if (strpos($val, $delim) !== false) {
-                    $val = $rewriteString($val);
-                }
-            } elseif (is_array($val)) {
+            if (is_array($val)) {
                 foreach ($val as &$child) {
                     if (is_string($child)) {
                         if (strpos($child, $delim) !== false) {
