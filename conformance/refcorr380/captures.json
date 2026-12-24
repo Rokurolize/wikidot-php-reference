@@ -72,6 +72,19 @@
       "captured_at": "2026-12-24T03:02:39+00:00",
       "stable": true,
       "timestamp": "2026-12-24T03:02:39+00:00"
+    },
+    "incomplete-head": {
+      "slug": "dh26-b7f9-incomplete-head",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-incomplete-head",
+      "page_id": "1470389822",
+      "source": "FIRST\n[[module ListPages category=\"dh26b7f9absent\" limit=\"1\" name=\"unterminated\nBODY|%%fullname%%\n[[/module]]\nLAST",
+      "source_sha256": "8d77e715115553ca7eb62848bc34598e7109f7b01958aac235df5a5071419d9a",
+      "live_html": "<p>FIRST</p>\n<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>\n<p>LAST</p>",
+      "saved_source_matches": true,
+      "revision_id": 0,
+      "captured_at": "2026-12-24T03:21:06+00:00",
+      "stable": true,
+      "timestamp": "2026-12-24T03:21:06+00:00"
     }
   },
   "routes": [
