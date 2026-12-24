@@ -49,6 +49,11 @@ class Text_Wiki_Render_Xhtml_Module extends Text_Wiki_Render {
             'frontforum', 'membershipapply', 'sitechanges', 'userinfo',
             'listdrafts', 'watchers', 'miniactivethreads', 'minirecentposts',
             'minirecentthreads',
+            'pages', 'pagesbytag', 'ratedpages',
+            'previouspage', 'nextpage', 'searchusers',
+            'searchall', 'sendinvitations', 'adsenseunit',
+            'membershipbypassword', 'clone', 'forumminirecentthreads',
+            'forumminirecentposts', 'forumminiactivethreads',
         );
         if (in_array(strtolower($moduleName), $callerRuntime, true)) {
             return '';

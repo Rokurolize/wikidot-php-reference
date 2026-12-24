@@ -1,0 +1,181 @@
+{
+  "provenance": {
+    "round": "REFCORR380",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "pace_seconds": 5,
+    "capture_method": "HTTP saved page + viewsource/ViewSourceModule",
+    "saved_source_matches": true,
+    "date": "2026-12-24"
+  },
+  "cases": {
+    "row-names": {
+      "slug": "dh26-b7f9-row-names",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-row-names",
+      "page_id": "1470389777",
+      "source": "[[module ListPages category=\"*\" fullname=\"main:about\" separate=\"yes\"]]\n%%name%% | %%slug%% | %%page_name%% | %%fullname%% | %%full_slug%% | %%page_unix_name%% | %%full_page_name%% | %%not_a_field%%\n[[/module]]\n\n[[module ListPages category=\"*\" fullname=\"main:about\" separate=\"no\"]]\n%%name%% | %%slug%% | %%page_name%% | %%fullname%% | %%full_slug%% | %%page_unix_name%% | %%full_page_name%% | %%not_a_field%%\n[[/module]]\n\n[[module ListPages category=\"*\" fullname=\"main:about\" separate=\"yes\"]]\n[[body]]%%name%% | %%slug%% | %%page_name%% | %%fullname%% | %%full_slug%% | %%page_unix_name%% | %%full_page_name%% | %%not_a_field%%[[/body]]\n[[/module]]",
+      "source_sha256": "9db975120f229c37670c0237c4ea842b31ad0badcdeeb403aa9880fc10a784a5",
+      "live_html": "<div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<p>about | %%slug%% | about | main:about | %%full_slug%% | main:about | main:about | %%not_a_field%%</p>\n</div>\n    \n    \n    \n    </div><div class=\"list-pages-box\">    \n\n<p>about | %%slug%% | about | main:about | %%full_slug%% | main:about | main:about | %%not_a_field%%</p>\n\n    \n    \n    \n    </div><div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<p>about | %%slug%% | about | main:about | %%full_slug%% | main:about | main:about | %%not_a_field%%</p>\n</div>\n    \n    \n    \n    </div>",
+      "saved_source_matches": true,
+      "revision_id": 0,
+      "captured_at": "2026-12-24T02:55:04+00:00",
+      "stable": true,
+      "timestamp": "2026-12-24T02:55:04+00:00"
+    },
+    "code-routes": {
+      "slug": "dh26-b7f9-code-routes",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-code-routes",
+      "page_id": "1470389782",
+      "source": "[[code]]\nfirst dh26\n[[/code]]\n\n[[code type=\"css\"]]\n.dh26 { color: blue; }\n[[/code]]\n\n[[html]]\n<p>dh26 html sample</p>\n[[/html]]",
+      "source_sha256": "bb21f230468d8924da1d43f40d1d3a123c050b9e973d42408c42fe5d5572b597",
+      "live_html": "<div class=\"code\">\n<pre><code>first dh26</code></pre></div>\n<div class=\"code\">\n<div class=\"hl-main\">\n<pre><span class=\"hl-identifier\">.dh26</span><span class=\"hl-code\"> </span><span class=\"hl-brackets\">{</span><span class=\"hl-code\"> </span><span class=\"hl-reserved\">color:</span><span class=\"hl-code\"> </span><span class=\"hl-var\">blue</span><span class=\"hl-code\">; </span><span class=\"hl-brackets\">}</span></pre></div>\n</div>\n<p><iframe src=\"/dh26-b7f9-code-routes/html/7fdfcad79f7efadc4c70eb0f3e14b3be9ac05fae-688186090480442634\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>",
+      "saved_source_matches": true,
+      "revision_id": 0,
+      "captured_at": "2026-12-24T02:56:49+00:00",
+      "stable": true,
+      "timestamp": "2026-12-24T02:56:49+00:00"
+    },
+    "search-options": {
+      "slug": "dh26-b7f9-search-options",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-search-options",
+      "page_id": "1470389785",
+      "source": "[[module Search]]\n\n----\n\n[[module Search mini=\"true\"]]\n\n----\n\n[[module Search mini=\"false\"]]",
+      "source_sha256": "2155be14830e9db1c0ca9b60614ef62151b4081ecd0e9479f805e6ca202dff8e",
+      "live_html": "<div class=\"error-block\">Search is temporarily unavailable, we are working to bring it online!</div>\n<hr />\n<div class=\"error-block\">Search is temporarily unavailable, we are working to bring it online!</div>\n<hr />\n<div class=\"error-block\">Search is temporarily unavailable, we are working to bring it online!</div>",
+      "saved_source_matches": true,
+      "revision_id": 0,
+      "captured_at": "2026-12-24T02:58:09+00:00",
+      "stable": true,
+      "timestamp": "2026-12-24T02:58:09+00:00"
+    },
+    "theme-list": {
+      "slug": "dh26-b7f9-theme-list",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-theme-list",
+      "page_id": "1470389787",
+      "source": "[[module ThemePreviewer]]",
+      "source_sha256": "d820b184601317e37fb925bf8d9127a321bec42b544fedb83c118c06124d98e0",
+      "live_html": "<div style=\"text-align: center\">\n\t<form action=\"javascript:;\">\n\t\t<select class=\"select\"\n\t\t\tonchange=\"window.location.href=window.location.href.replace(/\\?.*$/, '').replace(/\\/*(theme_id\\/[0-9]*\\/*)?$/, '/theme_id/'+this.value).replace(/\\/theme_id\\/$/, '');\">\n            \t\t\t\t\t\t\t<option  value=\"6651\">Basic</option>\n\t\t\t\t\t\t\t<option  value=\"6258\">Bloo</option>\n\t\t\t\t\t\t\t<option  value=\"6650\">Bloo - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"25\">Cappuccino</option>\n\t\t\t\t\t\t\t<option  value=\"26\">Cappuccino - side bar on right</option>\n\t\t\t\t\t\t\t<option  value=\"2\">Clean</option>\n\t\t\t\t\t\t\t<option  value=\"3\">Clean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"56\">Co</option>\n\t\t\t\t\t\t\t<option  value=\"121\">Co - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"5\">Flannel</option>\n\t\t\t\t\t\t\t<option  value=\"9\">Flannel Nature</option>\n\t\t\t\t\t\t\t<option  value=\"10\">Flannel Nature - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"6\">Flannel - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"7\">Flannel Ocean</option>\n\t\t\t\t\t\t\t<option  value=\"8\">Flannel Ocean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"57\">Flower Blossom</option>\n\t\t\t\t\t\t\t<option  value=\"75\">Flower Blossom - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"54\">Gila</option>\n\t\t\t\t\t\t\t<option  value=\"55\">Gila - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"58\">Localize</option>\n\t\t\t\t\t\t\t<option  value=\"59\">Localize - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2439\">Shiny</option>\n\t\t\t\t\t\t\t<option  value=\"2440\">Shiny - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2437\">Webbish</option>\n\t\t\t\t\t\t\t<option  value=\"2438\">Webbish - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"122\">Webbish (older)</option>\n\t\t\t\t\t\t\t<option  value=\"123\">Webbish (older) - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"8248876\">Custom Standard Theme</option>\n\t\t\t\t\t\t\t<option  value=\"8248877\">Global CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248878\">My Colors</option>\n\t\t\t\t\t\t\t<option  value=\"8248879\">Private Site CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248880\">Standard Black</option>\n\t\t\t\t\t\t\t<option selected=\"selected\" value=\"8248881\">Standard Blue</option>\n\t\t\t\t\t\t\t<option  value=\"8248882\">Standard Green</option>\n\t\t\t\t\t\t\t<option  value=\"8248883\">Standard Orange</option>\n\t\t\t\t\t\t\t<option  value=\"8248884\">Standard Purple</option>\n\t\t\t\t\t\t\t<option  value=\"8248885\">Standard Red</option>\n\t\t\t\t\t\t\t<option  value=\"8248886\">Standard White</option>\n\t\t\t\t\t\t\t<option  value=\"8248887\">Standard Yellow</option>\n\t\t\t\t\t\t\t<option  value=\"8248888\">Std Black-Narrow Sidebar</option>\n\t\t\t\t\t</select>\n\t</form>\n</div>",
+      "saved_source_matches": true,
+      "revision_id": 0,
+      "captured_at": "2026-12-24T02:59:27+00:00",
+      "stable": true,
+      "timestamp": "2026-12-24T02:59:27+00:00"
+    },
+    "registration": {
+      "slug": "dh26-b7f9-registration",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-registration",
+      "page_id": "1470389792",
+      "source": "DH00\n\n[[module Pages limit=\"0\"]]\n\nDH01\n\n[[module PagesByTag tag=\"dh26b7f9absent\"]]\n\nDH02\n\n[[module RatedPages category=\"dh26b7f9absent\"]]\n\nDH03\n\n[[module PreviousPage tags=\"+dh26b7f9absent\"]]\n\nDH04\n\n[[module NextPage tags=\"+dh26b7f9absent\"]]\n\nDH05\n\n[[module SearchUsers]]\n\nDH06\n\n[[module SearchAll]]\n\nDH07\n\n[[module SendInvitations]]\n\nDH08\n\n[[module AdSenseUnit]]\n\nDH09\n\n[[module MembershipByPassword]]\n\nDH10\n\n[[module Clone]]\n\nDH11\n\n[[module ForumMiniRecentThreads limit=\"2.5\"]]\n\nDH12\n\n[[module ForumMiniRecentPosts limit=\"2.5\"]]\n\nDH13\n\n[[module ForumMiniActiveThreads limit=\"2.5\"]]\n\nDH14\n\n[[module Dh26Nonexistent]]\n\nDHEND",
+      "source_sha256": "23704a1e9c92fc342d40f42c9dd45c24c4ee49d77199d4629c9647c037946caf",
+      "live_html": "<p>DH00</p>\n<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>\n<p>DH01</p>\n<a name=\"pages\"></a>\n<h2>List of pages tagged with <em>dh26b7f9absent</em>:</h2> \n\n\n<div class=\"pages-list\" id=\"tagged-pages-list\">\n\t</div>\n\n\n<p>DH02</p>\n<div class=\"error-block\">The category can not be found.</div>\n<p>DH03</p>\n<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>\n<p>DH04</p>\n<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>\n<p>DH05</p>\n<div class=\"error-block\">User search has been (temporarily) disabled. Sorry!</div>\n<p>DH06</p>\n<div class=\"search-box\">\n\n\t<div class=\"query-area\">\n\t\t<form action=\"dummy\" id=\"search-form-all\">\n\t\t\t<div>\n\t\t\t\t<input class=\"text\" type=\"text\" size=\"30\" name=\"query\" id=\"search-form-all-input\" value=\"\"/>\n\t\t\t\t<input class=\"button\" type=\"submit\" value=\"Search\"/>\n\t\t\t</div>\n\t\t\t<div style=\"margin-top:5px;\">\n\t\t\t\t<input id=\"search-all-pf\" class=\"radio\" type=\"radio\" name=\"area\" value=\"pf\" checked=\"checked\"/><label for=\"search-all-pf\">pages and forums</label>\n\t\t\t\t<input id=\"search-all-p\" class=\"radio\" type=\"radio\" name=\"area\" value=\"p\" /><label for=\"search-all-p\">pages only</label>\n\t\t\t\t<input id=\"search-all-f\" class=\"radio\" type=\"radio\" name=\"area\" value=\"f\" /><label for=\"search-all-f\">forums only</label>\n\t\t\t</div>\n\t\t\t\n\t\t\t\n\t\t</form>\n\t</div>\n\n\t\n\t\t\n\t\t\n\t\n\t<div class=\"search-results\">\n\n    \t    \t\t    \t\n\t</div>\n\n\t\n</div>\n<p>DH07</p>\n<div class=\"error-block\">Inviting users has been disabled due to severe abuse. Admins can still send email invitations via <a href=\"/_admin\">site admin dashboard</a>.</div>\n<p>DH08</p>\n\n<p>DH09</p>\n<div id=\"membership-by-password-box\">\n\t\t\t<div class=\"error-block\">\n\t\t\tYou can not apply.<br/>\n\t\t\t\t\t\t\t\t\t\tIt seems you already are a member of this site.\t\t\t\t\t\t\t\t</div>\n\t\n</div>\n<p>DH10</p>\n<a class=\"button\" href=\"javascript:;\" \n  onclick=\"WIKIDOT.modules.CloneModule.click(event, 5301522);\">Clone this site</a>\n<p>DH11</p>\n<div class=\"error-block\">An error occurred when processing your request.</div>\n<p>DH12</p>\n<div class=\"error-block\">An error occurred when processing your request.</div>\n<p>DH13</p>\n<div class=\"forum-mini-stat\">\n\t</div>\n<p>DH14</p>\n<div class=\"error-block\">[[module <em>Dh26Nonexistent</em>]] No such module, please <a href=\"https://www.wikidot.com/doc:modules\" target=\"_blank\">check available modules</a> and fix this page.</div>\n<p>DHEND</p>",
+      "saved_source_matches": true,
+      "revision_id": 0,
+      "captured_at": "2026-12-24T03:02:39+00:00",
+      "stable": true,
+      "timestamp": "2026-12-24T03:02:39+00:00"
+    }
+  },
+  "routes": [
+    {
+      "status": 302,
+      "location": "https://sandbox-for-codex.wdfiles.com/local--code/dh26-b7f9-code-routes/2",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-code-routes/code/2",
+      "captured_at": "2026-12-24T03:01:15+00:00",
+      "page_id": "1470389782",
+      "revision_id": 0
+    },
+    {
+      "status": 302,
+      "location": "https://sandbox-for-codex.wdfiles.com/local--code/dh26-b7f9-code-routes",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-code-routes/code",
+      "captured_at": "2026-12-24T03:01:14+00:00",
+      "page_id": "1470389782",
+      "revision_id": 0
+    },
+    {
+      "status": 302,
+      "location": "https://sandbox-for-codex.wdfiles.com/local--code_/dh26-b7f9-code-routes/2",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-code-routes/code_/2",
+      "captured_at": "2026-12-24T03:01:16+00:00",
+      "page_id": "1470389782",
+      "revision_id": 0
+    },
+    {
+      "status": 302,
+      "location": "https://sandbox-for-codex.wdfiles.com/local--code_/dh26-b7f9-code-routes",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-code-routes/code_",
+      "captured_at": "2026-12-24T03:01:15+00:00",
+      "page_id": "1470389782",
+      "revision_id": 0
+    },
+    {
+      "status": 302,
+      "location": "https://sandbox-for-codex.wdfiles.com/local--html/dh26-b7f9-code-routes/7fdfcad79f7efadc4c70eb0f3e14b3be9ac05fae-688186090480442634/sandbox-for-codex.wikidot.com/",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-code-routes/html/7fdfcad79f7efadc4c70eb0f3e14b3be9ac05fae-688186090480442634",
+      "captured_at": "2026-12-24T03:01:17+00:00",
+      "page_id": "1470389782",
+      "revision_id": 0
+    },
+    {
+      "status": 200,
+      "location": "",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-theme-list",
+      "captured_at": "2026-12-24T03:01:11+00:00",
+      "page_id": "1470389787",
+      "revision_id": 0,
+      "live_html": "<div style=\"text-align: center\">\n\t<form action=\"javascript:;\">\n\t\t<select class=\"select\"\n\t\t\tonchange=\"window.location.href=window.location.href.replace(/\\?.*$/, '').replace(/\\/*(theme_id\\/[0-9]*\\/*)?$/, '/theme_id/'+this.value).replace(/\\/theme_id\\/$/, '');\">\n            \t\t\t\t\t\t\t<option  value=\"6651\">Basic</option>\n\t\t\t\t\t\t\t<option  value=\"6258\">Bloo</option>\n\t\t\t\t\t\t\t<option  value=\"6650\">Bloo - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"25\">Cappuccino</option>\n\t\t\t\t\t\t\t<option  value=\"26\">Cappuccino - side bar on right</option>\n\t\t\t\t\t\t\t<option  value=\"2\">Clean</option>\n\t\t\t\t\t\t\t<option  value=\"3\">Clean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"56\">Co</option>\n\t\t\t\t\t\t\t<option  value=\"121\">Co - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"5\">Flannel</option>\n\t\t\t\t\t\t\t<option  value=\"9\">Flannel Nature</option>\n\t\t\t\t\t\t\t<option  value=\"10\">Flannel Nature - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"6\">Flannel - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"7\">Flannel Ocean</option>\n\t\t\t\t\t\t\t<option  value=\"8\">Flannel Ocean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"57\">Flower Blossom</option>\n\t\t\t\t\t\t\t<option  value=\"75\">Flower Blossom - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"54\">Gila</option>\n\t\t\t\t\t\t\t<option  value=\"55\">Gila - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"58\">Localize</option>\n\t\t\t\t\t\t\t<option  value=\"59\">Localize - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2439\">Shiny</option>\n\t\t\t\t\t\t\t<option  value=\"2440\">Shiny - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2437\">Webbish</option>\n\t\t\t\t\t\t\t<option  value=\"2438\">Webbish - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"122\">Webbish (older)</option>\n\t\t\t\t\t\t\t<option  value=\"123\">Webbish (older) - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"8248876\">Custom Standard Theme</option>\n\t\t\t\t\t\t\t<option  value=\"8248877\">Global CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248878\">My Colors</option>\n\t\t\t\t\t\t\t<option  value=\"8248879\">Private Site CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248880\">Standard Black</option>\n\t\t\t\t\t\t\t<option selected=\"selected\" value=\"8248881\">Standard Blue</option>\n\t\t\t\t\t\t\t<option  value=\"8248882\">Standard Green</option>\n\t\t\t\t\t\t\t<option  value=\"8248883\">Standard Orange</option>\n\t\t\t\t\t\t\t<option  value=\"8248884\">Standard Purple</option>\n\t\t\t\t\t\t\t<option  value=\"8248885\">Standard Red</option>\n\t\t\t\t\t\t\t<option  value=\"8248886\">Standard White</option>\n\t\t\t\t\t\t\t<option  value=\"8248887\">Standard Yellow</option>\n\t\t\t\t\t\t\t<option  value=\"8248888\">Std Black-Narrow Sidebar</option>\n\t\t\t\t\t</select>\n\t</form>\n</div>",
+      "styles": [
+        "bootstrap-base"
+      ]
+    },
+    {
+      "status": 200,
+      "location": "",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-theme-list/theme_id/25",
+      "captured_at": "2026-12-24T03:01:12+00:00",
+      "page_id": "1470389787",
+      "revision_id": 0,
+      "live_html": "<div style=\"text-align: center\">\n\t<form action=\"javascript:;\">\n\t\t<select class=\"select\"\n\t\t\tonchange=\"window.location.href=window.location.href.replace(/\\?.*$/, '').replace(/\\/*(theme_id\\/[0-9]*\\/*)?$/, '/theme_id/'+this.value).replace(/\\/theme_id\\/$/, '');\">\n            \t\t\t\t\t\t\t<option  value=\"6651\">Basic</option>\n\t\t\t\t\t\t\t<option  value=\"6258\">Bloo</option>\n\t\t\t\t\t\t\t<option  value=\"6650\">Bloo - no side bar</option>\n\t\t\t\t\t\t\t<option selected=\"selected\" value=\"25\">Cappuccino</option>\n\t\t\t\t\t\t\t<option  value=\"26\">Cappuccino - side bar on right</option>\n\t\t\t\t\t\t\t<option  value=\"2\">Clean</option>\n\t\t\t\t\t\t\t<option  value=\"3\">Clean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"56\">Co</option>\n\t\t\t\t\t\t\t<option  value=\"121\">Co - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"5\">Flannel</option>\n\t\t\t\t\t\t\t<option  value=\"9\">Flannel Nature</option>\n\t\t\t\t\t\t\t<option  value=\"10\">Flannel Nature - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"6\">Flannel - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"7\">Flannel Ocean</option>\n\t\t\t\t\t\t\t<option  value=\"8\">Flannel Ocean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"57\">Flower Blossom</option>\n\t\t\t\t\t\t\t<option  value=\"75\">Flower Blossom - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"54\">Gila</option>\n\t\t\t\t\t\t\t<option  value=\"55\">Gila - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"58\">Localize</option>\n\t\t\t\t\t\t\t<option  value=\"59\">Localize - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2439\">Shiny</option>\n\t\t\t\t\t\t\t<option  value=\"2440\">Shiny - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2437\">Webbish</option>\n\t\t\t\t\t\t\t<option  value=\"2438\">Webbish - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"122\">Webbish (older)</option>\n\t\t\t\t\t\t\t<option  value=\"123\">Webbish (older) - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"8248876\">Custom Standard Theme</option>\n\t\t\t\t\t\t\t<option  value=\"8248877\">Global CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248878\">My Colors</option>\n\t\t\t\t\t\t\t<option  value=\"8248879\">Private Site CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248880\">Standard Black</option>\n\t\t\t\t\t\t\t<option  value=\"8248881\">Standard Blue</option>\n\t\t\t\t\t\t\t<option  value=\"8248882\">Standard Green</option>\n\t\t\t\t\t\t\t<option  value=\"8248883\">Standard Orange</option>\n\t\t\t\t\t\t\t<option  value=\"8248884\">Standard Purple</option>\n\t\t\t\t\t\t\t<option  value=\"8248885\">Standard Red</option>\n\t\t\t\t\t\t\t<option  value=\"8248886\">Standard White</option>\n\t\t\t\t\t\t\t<option  value=\"8248887\">Standard Yellow</option>\n\t\t\t\t\t\t\t<option  value=\"8248888\">Std Black-Narrow Sidebar</option>\n\t\t\t\t\t</select>\n\t</form>\n</div>",
+      "styles": [
+        "base",
+        "cappuccino"
+      ]
+    },
+    {
+      "status": 200,
+      "location": "",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-theme-list/theme_id/6651",
+      "captured_at": "2026-12-24T03:01:12+00:00",
+      "page_id": "1470389787",
+      "revision_id": 0,
+      "live_html": "<div style=\"text-align: center\">\n\t<form action=\"javascript:;\">\n\t\t<select class=\"select\"\n\t\t\tonchange=\"window.location.href=window.location.href.replace(/\\?.*$/, '').replace(/\\/*(theme_id\\/[0-9]*\\/*)?$/, '/theme_id/'+this.value).replace(/\\/theme_id\\/$/, '');\">\n            \t\t\t\t\t\t\t<option selected=\"selected\" value=\"6651\">Basic</option>\n\t\t\t\t\t\t\t<option  value=\"6258\">Bloo</option>\n\t\t\t\t\t\t\t<option  value=\"6650\">Bloo - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"25\">Cappuccino</option>\n\t\t\t\t\t\t\t<option  value=\"26\">Cappuccino - side bar on right</option>\n\t\t\t\t\t\t\t<option  value=\"2\">Clean</option>\n\t\t\t\t\t\t\t<option  value=\"3\">Clean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"56\">Co</option>\n\t\t\t\t\t\t\t<option  value=\"121\">Co - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"5\">Flannel</option>\n\t\t\t\t\t\t\t<option  value=\"9\">Flannel Nature</option>\n\t\t\t\t\t\t\t<option  value=\"10\">Flannel Nature - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"6\">Flannel - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"7\">Flannel Ocean</option>\n\t\t\t\t\t\t\t<option  value=\"8\">Flannel Ocean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"57\">Flower Blossom</option>\n\t\t\t\t\t\t\t<option  value=\"75\">Flower Blossom - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"54\">Gila</option>\n\t\t\t\t\t\t\t<option  value=\"55\">Gila - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"58\">Localize</option>\n\t\t\t\t\t\t\t<option  value=\"59\">Localize - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2439\">Shiny</option>\n\t\t\t\t\t\t\t<option  value=\"2440\">Shiny - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2437\">Webbish</option>\n\t\t\t\t\t\t\t<option  value=\"2438\">Webbish - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"122\">Webbish (older)</option>\n\t\t\t\t\t\t\t<option  value=\"123\">Webbish (older) - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"8248876\">Custom Standard Theme</option>\n\t\t\t\t\t\t\t<option  value=\"8248877\">Global CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248878\">My Colors</option>\n\t\t\t\t\t\t\t<option  value=\"8248879\">Private Site CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248880\">Standard Black</option>\n\t\t\t\t\t\t\t<option  value=\"8248881\">Standard Blue</option>\n\t\t\t\t\t\t\t<option  value=\"8248882\">Standard Green</option>\n\t\t\t\t\t\t\t<option  value=\"8248883\">Standard Orange</option>\n\t\t\t\t\t\t\t<option  value=\"8248884\">Standard Purple</option>\n\t\t\t\t\t\t\t<option  value=\"8248885\">Standard Red</option>\n\t\t\t\t\t\t\t<option  value=\"8248886\">Standard White</option>\n\t\t\t\t\t\t\t<option  value=\"8248887\">Standard Yellow</option>\n\t\t\t\t\t\t\t<option  value=\"8248888\">Std Black-Narrow Sidebar</option>\n\t\t\t\t\t</select>\n\t</form>\n</div>",
+      "styles": [
+        "base",
+        "basic"
+      ]
+    },
+    {
+      "status": 200,
+      "location": "",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-theme-list/theme_id/8248880",
+      "captured_at": "2026-12-24T03:01:14+00:00",
+      "page_id": "1470389787",
+      "revision_id": 0,
+      "live_html": "<div style=\"text-align: center\">\n\t<form action=\"javascript:;\">\n\t\t<select class=\"select\"\n\t\t\tonchange=\"window.location.href=window.location.href.replace(/\\?.*$/, '').replace(/\\/*(theme_id\\/[0-9]*\\/*)?$/, '/theme_id/'+this.value).replace(/\\/theme_id\\/$/, '');\">\n            \t\t\t\t\t\t\t<option  value=\"6651\">Basic</option>\n\t\t\t\t\t\t\t<option  value=\"6258\">Bloo</option>\n\t\t\t\t\t\t\t<option  value=\"6650\">Bloo - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"25\">Cappuccino</option>\n\t\t\t\t\t\t\t<option  value=\"26\">Cappuccino - side bar on right</option>\n\t\t\t\t\t\t\t<option  value=\"2\">Clean</option>\n\t\t\t\t\t\t\t<option  value=\"3\">Clean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"56\">Co</option>\n\t\t\t\t\t\t\t<option  value=\"121\">Co - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"5\">Flannel</option>\n\t\t\t\t\t\t\t<option  value=\"9\">Flannel Nature</option>\n\t\t\t\t\t\t\t<option  value=\"10\">Flannel Nature - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"6\">Flannel - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"7\">Flannel Ocean</option>\n\t\t\t\t\t\t\t<option  value=\"8\">Flannel Ocean - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"57\">Flower Blossom</option>\n\t\t\t\t\t\t\t<option  value=\"75\">Flower Blossom - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"54\">Gila</option>\n\t\t\t\t\t\t\t<option  value=\"55\">Gila - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"58\">Localize</option>\n\t\t\t\t\t\t\t<option  value=\"59\">Localize - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2439\">Shiny</option>\n\t\t\t\t\t\t\t<option  value=\"2440\">Shiny - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"2437\">Webbish</option>\n\t\t\t\t\t\t\t<option  value=\"2438\">Webbish - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"122\">Webbish (older)</option>\n\t\t\t\t\t\t\t<option  value=\"123\">Webbish (older) - no side bar</option>\n\t\t\t\t\t\t\t<option  value=\"8248876\">Custom Standard Theme</option>\n\t\t\t\t\t\t\t<option  value=\"8248877\">Global CSS</option>\n\t\t\t\t\t\t\t<option  value=\"8248878\">My Colors</option>\n\t\t\t\t\t\t\t<option  value=\"8248879\">Private Site CSS</option>\n\t\t\t\t\t\t\t<option selected=\"selected\" value=\"8248880\">Standard Black</option>\n\t\t\t\t\t\t\t<option  value=\"8248881\">Standard Blue</option>\n\t\t\t\t\t\t\t<option  value=\"8248882\">Standard Green</option>\n\t\t\t\t\t\t\t<option  value=\"8248883\">Standard Orange</option>\n\t\t\t\t\t\t\t<option  value=\"8248884\">Standard Purple</option>\n\t\t\t\t\t\t\t<option  value=\"8248885\">Standard Red</option>\n\t\t\t\t\t\t\t<option  value=\"8248886\">Standard White</option>\n\t\t\t\t\t\t\t<option  value=\"8248887\">Standard Yellow</option>\n\t\t\t\t\t\t\t<option  value=\"8248888\">Std Black-Narrow Sidebar</option>\n\t\t\t\t\t</select>\n\t</form>\n</div>",
+      "styles": [
+        "bootstrap-base"
+      ]
+    },
+    {
+      "status": 200,
+      "location": "",
+      "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-theme-list/theme_id/999999999",
+      "captured_at": "2026-12-24T03:01:13+00:00",
+      "page_id": "1470389787",
+      "revision_id": 0,
+      "live_html": "<div class=\"error-block\">Could not select that theme</div>",
+      "styles": [
+        "bootstrap-base"
+      ]
+    }
+  ]
+}
