@@ -43,7 +43,7 @@ jobs:
         run: python3 scripts/run_coverage.py
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@f3ae39a141e228eca6229d45c094122d5a7962ba # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage/lcov.info
