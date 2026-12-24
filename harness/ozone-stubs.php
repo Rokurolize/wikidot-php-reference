@@ -244,6 +244,11 @@ class ModuleManager {
         'frontforum', 'membershipapply', 'sitechanges', 'userinfo',
         'listdrafts', 'watchers', 'miniactivethreads', 'minirecentposts',
         'minirecentthreads',
+        'pages', 'pagesbytag', 'ratedpages',
+        'previouspage', 'nextpage', 'searchusers',
+        'searchall', 'sendinvitations', 'adsenseunit',
+        'membershipbypassword', 'clone', 'forumminirecentthreads',
+        'forumminirecentposts', 'forumminiactivethreads',
     );
     public static function instance() {
         if (self::$inst === null) {
