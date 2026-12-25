@@ -135,7 +135,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if ($hasTableadv) {
             $this->isolateAdvancedTableBoundaries();
         }
-        if ($hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
+        if ($hasTableadv || $hasScopedAnchorContainer || !empty($this->wiki->vars['scored_anchors'])) {
             // The scoped set is consumed only via $this->scopedScoredAnchors in
             // process() below. Publishing it in $this->wiki->vars as
             // 'scoped_scored_anchors' was dead after the Anchorlink split
@@ -307,12 +307,14 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                             }
                         }
                     }
-                } elseif ($innermost !== 'cell' && $tok[0] === 'Span' && !empty($tok[1]['scored'])
+                } elseif ($tok[0] === 'Span' && !empty($tok[1]['scored'])
                     && isset($tok[1]['type']) && $tok[1]['type'] === 'start') {
-                    // REFCORR162 (#328): Tabview::_handleTab() and Collapsible::process()
+                    // REFCORR162 (#328) + REFCORR385: Tabview::_handleTab(),
+                    // Collapsible::process(), and multi-paragraph Tableadv::cell()
                     // wrap their bodies in fresh \n\n delimiters after Span has run, so
-                    // standalone scored [[span_ ...]] inside [[tab]]/[[collapsible]] keeps
-                    // its <p>...</p> wrapper on live Wikidot.
+                    // standalone scored [[span_ ...]] inside them keeps its <p>...</p>
+                    // wrapper on live Wikidot (single-paragraph cells remain bare via
+                    // the Tableadv structural-token check in process()).
                     $this->scopedScoredSpans[$tid] = true;
                 }
             }

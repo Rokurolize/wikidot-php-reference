@@ -1,0 +1,7 @@
+{
+  "refcorr385-p4-gap-2nl-span-nested": "<table>\n<tr>\n<td>\n<p><span>p1</span></p>\n<p><span>s</span></p>\n<table>\n<tr>\n<td>in</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>",
+  "refcorr385-p6-cell-2nl-span-nonested": "<table>\n<tr>\n<td>\n<p><span>p1</span></p>\n<p><span>s</span></p>\n</td>\n</tr>\n</table>",
+  "refcorr385-p5-gap-div-scored-pre-post": "<table>\n<tr>\n<td>\n<div>\n<p>d</p>\n</div>\n<span>s</span>\n<table>\n<tr>\n<td>in</td>\n</tr>\n</table>\n<a href=\"#1\">lk</a>\n<div>\n<p>e</p>\n</div>\n</td>\n</tr>\n</table>",
+  "refcorr385-p7-lead-trail-sp-table": "<p>foo<br /></p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p><br />\nbar</p>",
+  "refcorr385-p8-span-scored-wrap-table": "<p><span class=\"s\">pre</span></p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<span class=\"s\">post</span>"
+}
