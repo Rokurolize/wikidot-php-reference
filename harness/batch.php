@@ -100,7 +100,7 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['pageName'] = $casePageName;
             $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
             $wiki->parse($src);
-            $resp = array('id' => $id, 'output' => json_encode($wiki->tokens));
+            $resp = array('id' => $id, 'output' => json_encode($wiki->tokens, JSON_INVALID_UTF8_SUBSTITUTE));
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
             if (!empty($stubsHit)) {
                 $resp['stub_mediated'] = true;
