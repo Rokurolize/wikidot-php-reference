@@ -784,11 +784,23 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
 
             $nextPos = $fullEnd;
             $scoredCollapsedTrailBreak = false;
+            $deindentNlLen = 0;
+            $deindentLen = 0;
             if ($scored) {
                 // Consume trailing newlines after scored [[a_]]...[[/a]], EXCEPT do not
                 // pull a following unparsed block directive ([[div_]], [[ul_]], [[ol_]],
                 // [[collapsible]], [[note]]) or already-tokenized Bibliography onto the line.
                 $afterScored = substr($source, $fullEnd);
+                // REFCORR386: live discards the indentation of the next line together
+                // with the line break(s) that follow a scored closer, exactly as
+                // [[span_]] does. Remove it from the probe text; the consumed length
+                // and any kept line break are reconciled with the source below. A
+                // whitespace-only line keeps its spaces (it is not indentation).
+                if (preg_match('/\A\n+([ \t]+)(?=[^\n \t])/', $afterScored, $dim)) {
+                    $deindentNlLen = strlen($dim[0]) - strlen($dim[1]);
+                    $deindentLen = strlen($dim[1]);
+                    $afterScored = substr($afterScored, 0, $deindentNlLen) . substr($afterScored, strlen($dim[0]));
+                }
                 $nextIsBlock = (preg_match('/^\n{1,2}[ \t]*\[\[(?:div_?(?:[ \t][^\n\]]*)?\]\][ \t]*(?:\n|\z)|ul_|ol_|collapsible|note)/i', $afterScored) === 1);
                 if (!$nextIsBlock
                     && preg_match('/^\n{1,4}' . $delimQ . '(\d+)' . $delimQ . '/', $afterScored, $nbm)
@@ -962,6 +974,16 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 }
             }
             $out .= $prefix . $startTok . $body . $endTok . $suffix;
+            if ($deindentLen > 0) {
+                if ($nextPos > $fullEnd) {
+                    // The consumed trail already spans the discarded indentation.
+                    $nextPos += $deindentLen;
+                } else {
+                    // The line break is kept (a block directive follows): keep it, drop the indentation.
+                    $out .= substr($source, $fullEnd, $deindentNlLen);
+                    $nextPos += $deindentNlLen + $deindentLen;
+                }
+            }
 
             $cursor = $nextPos;
         }
