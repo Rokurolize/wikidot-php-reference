@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "round": "REFCORR384",
+    "date": "2026-12-25",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "capture_method": "authenticated GET #page-content, viewsource/ViewSourceModule, and history/PageRevisionListModule",
+    "pace_seconds": 5.0,
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr384-p2-attrs-ws-data-style": {
+      "slug": "wpr-bh-261225-tableadv02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv02",
+      "page_id": "1470395345",
+      "revision_id": "1549236603",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:22:37Z",
+      "source": "[[table class=\"   \" style=\"   \" role=\"   \" type=\"   \" data-=\"1\" data-a:b=\"2\" data-a_b=\"3\" data-a.b=\"4\"]]\n[[row style=\"visibility:hidden;display:none;width:expression(1)\"]]\n[[cell colspan=\" 0 \" rowspan=\"   \"]]a[[/cell]]\n[[cell colspan=\"00\" rowspan=\"2\"]]b[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "2b49feff266841bc918c751aac312acc9057e1430983b00560f87f277404059f",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"\" style=\"\" role=\"\" type=\"\" data-=\"1\" data-a:b=\"2\" data-a_b=\"3\" data-a.b=\"4\">\n<tr style=\"visibility:hidden;display:none;width:expression(1)\">\n<td colspan=\"0\" rowspan=\"\">a</td>\n<td colspan=\"00\" rowspan=\"2\">b</td>\n</tr>\n</table>"
+    },
+    "refcorr384-p1-sp-row-cell-hcell": {
+      "slug": "wpr-bh-261225-tableadv01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv01",
+      "page_id": "1470395344",
+      "revision_id": "1549236600",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:22:30Z",
+      "source": "[[table]]\n[[row]][[cell]]ok[[/cell]][[/row]]\n[[row ]][[cell]]r1[[/cell]][[/row]]\n[[row]][[cell ]]c1[[/cell]][[/row]]\n[[row]][[hcell ]]h1[[/hcell]][[/row]]\n[[row]][[cell]]end[[/cell]][[/row]]\n[[/table]]",
+      "source_sha256": "967f3087d118d8473a0aa9c7b3b19cfe8bd077bb1a9fb13716135ca5a7ebdd21",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>ok</td>\n</tr>\n<tr>\n<td>r1</td>\n</tr>\n<tr>\n<td>c1</td>\n</tr>\n<tr>\n<th>h1</th>\n</tr>\n<tr>\n<td>end</td>\n</tr>\n</table>"
+    },
+    "refcorr384-p3-attrs-raw-tokens": {
+      "slug": "wpr-bh-261225-tableadv03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv03",
+      "page_id": "1470395346",
+      "revision_id": "1549236606",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:22:43Z",
+      "source": "[[table class=\"@@x@@\" id=\"@@y@@\" data-k=\"@@z@@\"]]\n[[row id=\"u-@@y@@\" class=\"pre@@x@@\"]]\n[[cell colspan=\"@@2@@\"]]a[[/cell]]\n[[/row]]\n[[/table]]",
+      "source_sha256": "ee65e74b9cad94551ab4c2fe1e63bb897dac35b89017cd219557523725df2500",
+      "saved_source_matches": true,
+      "live_html": "<table id=\"\" class=\"\" data-k=\"\">\n<tr id=\"\" class=\"\">\n<td colspan=\"\">a</td>\n</tr>\n</table>"
+    }
+  }
+}

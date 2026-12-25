@@ -65,13 +65,13 @@ class Text_Wiki_Internal_TableadvHelper
             'leading_ws_after_strip' => true,
         );
         foreach ($parsed as $key => $value) {
-            // REFCORR8 C-R5-P3-2 / REFCORR9 C-R5B-P3-2 / REFCORR10 C-R5C-P3-1:
+            // REFCORR8 C-R5-P3-2 / REFCORR9 C-R5B-P3-2 / REFCORR10 C-R5C-P3-1 / REFCORR384:
             // exact lower-case `data-` prefix folds to lower case and validates
-            // against [a-z0-9._-]; all other keys use ^[a-z][a-z0-9-]*$.
+            // against [a-z0-9._:-]; all other keys use ^[a-z][a-z0-9-]*$.
             $isData = (strpos($key, 'data-') === 0);
             if ($isData) {
                 $key = strtolower($key);
-                if (preg_match('/^data-[a-z0-9._-]*$/', $key) !== 1) {
+                if (preg_match('/^data-[a-z0-9._:-]*$/', $key) !== 1) {
                     continue;
                 }
             } elseif (preg_match('/^[a-z][a-z0-9-]*$/', $key) !== 1) {
