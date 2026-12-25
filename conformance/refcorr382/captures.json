@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "round": "REFCORR382",
+    "date": "2026-12-25",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "capture_method": "authenticated GET #page-content, viewsource/ViewSourceModule, and history/PageRevisionListModule",
+    "pace_seconds": 5.0,
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr382-p3-tab-ul-deflist": {
+      "slug": "wpr-bh-261225-explist03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist03",
+      "page_id": "1470395157",
+      "revision_id": "1549235823",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:17:04Z",
+      "source": "[[tabview]]\n[[tab t]]\n[[ul]]\n[[li]]a\n\n: t : d[[/li]][[/ul]]\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "111478b42e3653af66087d5324f5e841a2e8563e9650286062aad00306da97a0",
+      "saved_source_matches": true,
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-f0c1133b8319e3f3a96e21b27813f612\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>t</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>a\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewf0c1133b8319e3f3a96e21b27813f612 = new YAHOO.widget.TabView('wiki-tabview-f0c1133b8319e3f3a96e21b27813f612');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    "refcorr382-p4-tab-scored-ul-deflist": {
+      "slug": "wpr-bh-261225-explist04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist04",
+      "page_id": "1470395158",
+      "revision_id": "1549235826",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:17:10Z",
+      "source": "[[tabview]]\n[[tab t]]\n[[ul_]]\n[[li]]a\n\n: t : d[[/li]][[/ul]]\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "e8bc8576cb87d022c5cc95a26a7905185b64972c6110dadc9e7d35f7d936f440",
+      "saved_source_matches": true,
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-280187f6de50209cc5b8a15e830cbefa\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>t</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>a\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView280187f6de50209cc5b8a15e830cbefa = new YAHOO.widget.TabView('wiki-tabview-280187f6de50209cc5b8a15e830cbefa');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    },
+    "refcorr382-p5-tab-scored-ul-pipe": {
+      "slug": "wpr-bh-261225-explist05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist05",
+      "page_id": "1470395159",
+      "revision_id": "1549235829",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:17:17Z",
+      "source": "[[tabview]]\n[[tab t]]\n[[ul_]]\n[[li]]a\n\n||b||[[/li]][[/ul]]\n[[/tab]]\n[[/tabview]]",
+      "source_sha256": "bfa6e7156c80bfd5b19814ec611b54567c11ed0af9ef5d04070e39c25e66ca22",
+      "saved_source_matches": true,
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-32aadeba8c57e497ca37d68451287907\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>t</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<ul>\n<li>a\n<table class=\"wiki-content-table\">\n<tr>\n<td>b</td>\n</tr>\n</table>\n</li>\n</ul>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView32aadeba8c57e497ca37d68451287907 = new YAHOO.widget.TabView('wiki-tabview-32aadeba8c57e497ca37d68451287907');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>"
+    }
+  }
+}

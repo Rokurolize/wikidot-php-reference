@@ -1083,8 +1083,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
 
             // A list closer can join the final item run to the enclosing
             // block end. The resulting run stays bare (REFCORR360, 363).
-            if ($type === 'end' && ($rule === 'Footnoteitem'
-                || ($hasInlineList && in_array($rule, array('Div', 'Note', 'Collapsible'), true)))) {
+            if (($type === 'end' && ($rule === 'Footnoteitem'
+                || ($hasInlineList && in_array($rule, array('Div', 'Note', 'Collapsible'), true))))
+                || ($type === 'tabEnd' && $hasInlineList && $rule === 'Tabview')) {
                 return $run;
             }
             if ($rule === 'Heading' && $type === 'end' && !empty($tok[1]['collapsible_crossing'])) {
