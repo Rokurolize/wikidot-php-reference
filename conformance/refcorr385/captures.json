@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "round": "REFCORR385",
+    "date": "2026-12-25",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "capture_method": "authenticated GET #page-content, viewsource/ViewSourceModule, and history/PageRevisionListModule",
+    "pace_seconds": 5.0,
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr385-p4-gap-2nl-span-nested": {
+      "slug": "wpr-bh-261225-tableadv04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv04",
+      "page_id": "1470395347",
+      "revision_id": "1549236608",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:22:49Z",
+      "source": "[[table]][[row]][[cell]][[span]]p1[[/span]]\n\n[[span_]]s[[/span]][[table]][[row]][[cell]]in[[/cell]][[/row]][[/table]][[/cell]][[/row]][[/table]]",
+      "source_sha256": "2dac0c0d3b513a63cdbb817d47637e79ee7c8338c80a064582ab3203293042af",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p><span>p1</span></p>\n<p><span>s</span></p>\n<table>\n<tr>\n<td>in</td>\n</tr>\n</table>\n</td>\n</tr>\n</table>"
+    },
+    "refcorr385-p6-cell-2nl-span-nonested": {
+      "slug": "wpr-bh-261225-tableadv06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv06",
+      "page_id": "1470395350",
+      "revision_id": "1549236614",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:23:02Z",
+      "source": "[[table]][[row]][[cell]][[span]]p1[[/span]]\n\n[[span_]]s[[/span]][[/cell]][[/row]][[/table]]",
+      "source_sha256": "55099345070181fa47863ad9699fbb09b8ba6542fe9903a1e4e94155a70094ac",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<p><span>p1</span></p>\n<p><span>s</span></p>\n</td>\n</tr>\n</table>"
+    },
+    "refcorr385-p5-gap-div-scored-pre-post": {
+      "slug": "wpr-bh-261225-tableadv05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv05",
+      "page_id": "1470395348",
+      "revision_id": "1549236611",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:22:56Z",
+      "source": "[[table]][[row]][[cell]]\n[[div]]\nd\n[[/div]]\n[[span_]]s[[/span]]\n[[table]][[row]][[cell]]in[[/cell]][[/row]][[/table]]\n[[a_ href=\"#1\"]]lk[[/a]]\n[[div]]\ne\n[[/div]]\n[[/cell]][[/row]][[/table]]",
+      "source_sha256": "6282599e08f3ada0c1b0148aa50a82d768b312c76267477611fac2f658a455cb",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>\n<div>\n<p>d</p>\n</div>\n<span>s</span>\n<table>\n<tr>\n<td>in</td>\n</tr>\n</table>\n<a href=\"#1\">lk</a>\n<div>\n<p>e</p>\n</div>\n</td>\n</tr>\n</table>"
+    },
+    "refcorr385-p7-lead-trail-sp-table": {
+      "slug": "wpr-bh-261225-tableadv07",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv07",
+      "page_id": "1470395351",
+      "revision_id": "1549236616",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:23:09Z",
+      "source": "foo\n [[table]][[row]][[cell]]a[[/cell]][[/row]][[/table]] \nbar",
+      "source_sha256": "9769e4ce247f38adaf6d8e32afec187722ff93152e9c424470e868c78b89e169",
+      "saved_source_matches": true,
+      "live_html": "<p>foo<br /></p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<p><br />\nbar</p>"
+    },
+    "refcorr385-p8-span-scored-wrap-table": {
+      "slug": "wpr-bh-261225-tableadv08",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-tableadv08",
+      "page_id": "1470395352",
+      "revision_id": "1549236618",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T13:23:15Z",
+      "source": "[[span_ class=\"s\"]]pre[[table]][[row]][[cell]]a[[/cell]][[/row]][[/table]]post[[/span]]",
+      "source_sha256": "02541a4084591c076610eb9e6a6817f1dda2ebedc8ff73e847303ce5c1591b0b",
+      "saved_source_matches": true,
+      "live_html": "<p><span class=\"s\">pre</span></p>\n<table>\n<tr>\n<td>a</td>\n</tr>\n</table>\n<span class=\"s\">post</span>"
+    }
+  }
+}
