@@ -1300,6 +1300,7 @@ class Text_Wiki_Internal_ExplicitListParser
                 $prevLineIsDeflist = (substr($prevLine, 0, 2) === ': ');
                 if ($scored && $insideCell && preg_match('/\[\[h?cell(?:\s[^\]]*)?\]\]$/i', $prevLine)) {
                     $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $prevEnd, $leadSepLen, '');
+                    $prevLine = '';
                 } elseif ($scored && $insideCell && !$prevLineHasPipe) {
                     $cellSameLineMatch = (preg_match('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]((?:(?!\[\[\/?(?:h)?cell\b).)+)$/i', $prevLine, $cellLeadM) === 1);
                     $cellPrevProse = $cellSameLineMatch ? $cellLeadM[1] : (preg_match('/\[\[(?:h)?cell(?:\s[^\]]*)?\]\]/i', $prevLine) === 1 ? '' : $prevLine);

@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "round": "REFCORR381",
+    "date": "2026-12-25",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "capture_method": "authenticated GET #page-content, viewsource/ViewSourceModule, and history/PageRevisionListModule",
+    "pace_seconds": 5.0,
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr381-p1-cell-pipe-2nl": {
+      "slug": "wpr-bh-261225-explist01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist01",
+      "page_id": "1470395155",
+      "revision_id": "1549235817",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:16:51Z",
+      "source": "[[table]][[row]][[cell]]a||b[[/cell]][[cell]]\n\n[[ul_]]\n[[li]]c[[/li]][[/ul]][[/cell]][[/row]][[/table]]",
+      "source_sha256": "789aeb750f01393b602e1c37da673d116dfcc3cad685912d80ac48c5c18b3c1f",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>a||b</td>\n<td>\n<ul>\n<li>c</li>\n</ul>\n</td>\n</tr>\n</table>"
+    },
+    "refcorr381-p2-cell-pipe-blank-li": {
+      "slug": "wpr-bh-261225-explist02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist02",
+      "page_id": "1470395156",
+      "revision_id": "1549235819",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:16:58Z",
+      "source": "[[table]][[row]][[cell]]a||b[[/cell]][[cell]]\n[[ul_]]\n[[li]]x\n\ny[[/li]][[/ul]][[/cell]][[/row]][[/table]]",
+      "source_sha256": "50594681cfc29295542e633d561035a7e8b5cab9237e0c8d8ef89ec8fa8b94b6",
+      "saved_source_matches": true,
+      "live_html": "<table>\n<tr>\n<td>a||b</td>\n<td>\n<ul>\n<li>x\n<p>y</p>\n</li>\n</ul>\n</td>\n</tr>\n</table>"
+    }
+  }
+}
