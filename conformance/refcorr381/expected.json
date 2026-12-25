@@ -1,0 +1,4 @@
+{
+  "refcorr381-p1-cell-pipe-2nl": "<table>\n<tr>\n<td>a||b</td>\n<td>\n<ul>\n<li>c</li>\n</ul>\n</td>\n</tr>\n</table>",
+  "refcorr381-p2-cell-pipe-blank-li": "<table>\n<tr>\n<td>a||b</td>\n<td>\n<ul>\n<li>x\n<p>y</p>\n</li>\n</ul>\n</td>\n</tr>\n</table>"
+}
