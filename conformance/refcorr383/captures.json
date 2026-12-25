@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "round": "REFCORR383",
+    "date": "2026-12-25",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "capture_method": "authenticated GET #page-content, viewsource/ViewSourceModule, and history/PageRevisionListModule",
+    "pace_seconds": 5.0,
+    "saved_source_matches": true
+  },
+  "cases": {
+    "refcorr383-p8-upper-ul-closed-li-deflist": {
+      "slug": "wpr-bh-261225-explist08",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist08",
+      "page_id": "1470395163",
+      "revision_id": "1549235835",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:17:36Z",
+      "source": "[[UL]]\n[[li]]a\n\n: t : d[[/li]][[/ul]]",
+      "source_sha256": "726c2098300a74cf4e964b8546062b6ae9565dee02f8c97d3ef9ff293061081c",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a</li>\n</ul>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>"
+    },
+    "refcorr383-p7-upper-ul-noli-blank": {
+      "slug": "wpr-bh-261225-explist07",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist07",
+      "page_id": "1470395162",
+      "revision_id": "1549235833",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:17:29Z",
+      "source": "[[UL]][[li]]a\n\nb[[/ul]]",
+      "source_sha256": "84f7ad8736348539a4321c126c9bec32315d3a882475f179ab2a828facfb022d",
+      "saved_source_matches": true,
+      "live_html": "<p>[[li]]a</p>\nb<br />"
+    },
+    "refcorr383-p6-pipe-scored-ol-blank-li": {
+      "slug": "wpr-bh-261225-explist06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-261225-explist06",
+      "page_id": "1470395161",
+      "revision_id": "1549235831",
+      "revision_number": 0,
+      "timestamp": "2026-12-25T12:17:23Z",
+      "source": "||a||\n[[ol_]]\n[[li]]b\n\nc[[/li]][[/ol]]",
+      "source_sha256": "9b0d1e756a3c8c49c2780e4696094b1b42429181c91c7c138e0f2302914760f2",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\nc\n<ul>"
+    }
+  }
+}
