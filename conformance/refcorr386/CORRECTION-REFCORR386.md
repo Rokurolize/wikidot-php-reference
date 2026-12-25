@@ -12,7 +12,7 @@ The whitespace-only line after the closer in B2 (`B2pre\n[[a_ href="#b2"]]B2x[[/
 
 The fix removes the indentation from the trail probe of the single-anchor path and reconciles the consumed length with the source. When a block directive follows, the line break is kept and only the indentation is dropped. The nested and split-anchor path of the same rule is untouched.
 
-Pages `wpr-bh-261225-span02`, `wpr-bh-261225-span03` and `wpr-bh-261225-span04` are live controls for the Span rule (tag grammar, image and late-rule constructs, mixed nesting and block contexts). All 111 span blocks on the four pages render on live as the reference renders them (page 3 after the token normalisation described below), before and after the fix. `Span.php` is unmodified by this round.
+Pages `wpr-bh-261225-span02`, `wpr-bh-261225-span03` and `wpr-bh-261225-span04` are live controls for the Span rule (tag grammar, image and late-rule constructs, mixed nesting and block contexts). All 108 span blocks on the four pages render on live as the reference renders them (page 3 after the token normalisation described below), before and after the fix. `Span.php` is unmodified by this round.
 
 The six `variation` cases carry minimal inputs whose expected output is the captured in-page fragment of page 1 between its `<hr />` separators. Each was also rendered standalone and equals that fragment. Cases v4, v5 and v6 are the unchanged controls (whitespace-only line, `[[span_]]` followed by text, `[[span_]]` followed by an indented `[[div]]`).
 
