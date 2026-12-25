@@ -346,7 +346,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             if (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
                                 && !$nextIsContainerClose && !$prevEndedExplicitList && !$sameLineAfterLiClose
                                 && !$nestedInUpper) {
-                                $out .= $this->wiki->addToken('Newline', array());
+                                $out .= "\n";
                             }
                             while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
                         } elseif ($pos >= $srcLen) {
@@ -1202,7 +1202,7 @@ class Text_Wiki_Internal_ExplicitListParser
     // across mismatched boundaries. Tidy repairs the resulting HTML.
     protected function usesParagraphRule(array $frame)
     {
-        return empty($frame['is_upper']);
+        return empty($frame['is_upper']) || empty($frame['scored']);
     }
 
     protected function isInlineContinuation($id)

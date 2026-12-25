@@ -1,0 +1,5 @@
+{
+  "refcorr383-p8-upper-ul-closed-li-deflist": "<ul>\n<li>a</li>\n</ul>\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>",
+  "refcorr383-p7-upper-ul-noli-blank": "<p>[[li]]a</p>\nb<br />",
+  "refcorr383-p6-pipe-scored-ol-blank-li": "<table class=\"wiki-content-table\">\n<tr>\n<td>a</td>\n</tr>\n</table>\nc\n<ul>"
+}
