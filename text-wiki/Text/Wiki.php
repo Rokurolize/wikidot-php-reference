@@ -1320,7 +1320,10 @@ class Text_Wiki {
                 while ($j < $n && $bytes[$j] !== "\xFF") {
                     $j++;
                 }
-                $html .= substr($bytes, $i, $j - $i);
+                // The REFCORR396 mark sits between a digit and a delimiter.
+                $run = substr($bytes, $i, $j - $i);
+                $html .= $j < $n && !empty($this->vars['ufffd_after_blanks'])
+                    ? preg_replace('/(?<=\d)\x02\z/', '', $run) : $run;
                 $i = $j;
                 continue;
             }
@@ -1403,9 +1406,6 @@ class Text_Wiki {
         $src = $bytes;
 
         $this->source = $src;
-        if (!empty($this->vars['ufffd_after_blanks'])) {
-            $html = str_replace("\x02", '', $html);
-        }
         return $purify ? $this->purifyRecoveredHtml($html) : $html;
     }
 
@@ -1850,7 +1850,7 @@ class Text_Wiki {
         if (!empty($this->vars['ufffd_after_blanks'])) {
             array_walk_recursive($options, function (&$value) {
                 if (is_string($value)) {
-                    $value = str_replace("\x02", '', $value);
+                    $value = preg_replace('/(?<=\d)\x02(?=\xEF\xBF\xBD|\xFF|\z)/', '', $value);
                 }
             });
         }
