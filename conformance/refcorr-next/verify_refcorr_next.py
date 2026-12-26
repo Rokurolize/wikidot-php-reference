@@ -136,6 +136,9 @@ def main():
     expected = purify_stage2_map(ROOT, expected)
     before_rows = purify_stage2_map(ROOT, before_rows)
     after_rows = purify_stage2_map(ROOT, after_rows)
+    overrides = json.loads((ROOT / 'conformance' / 'superseded_overrides.json').read_text(encoding='utf-8'))
+    for cid, entry in overrides['refcorr-next'].items():
+        expected[cid] = after_rows[cid] = entry['expected_html']
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}

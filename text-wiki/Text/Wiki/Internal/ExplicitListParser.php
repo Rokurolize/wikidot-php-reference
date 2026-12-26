@@ -505,8 +505,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                         $this->explicitBlocks[$startTok] = array(
                             'end_tok' => $endTok,
-                            'paragraph_flow' => $this->usesParagraphRule($opener)
-                                && $this->openTokenDepth(substr($out, 0, $opener['start_out']), 'Blockquote') === 0,
+                            'paragraph_flow' => $this->usesParagraphRule($opener),
                             'end_key' => Text_Wiki_Internal_TokenStream::singlePlaceholderId($endTok, $delim),
                             'scored' => $opener['scored'],
                             'scored_li_had_blank' => !empty($opener['scored_li_had_blank']),
@@ -1414,7 +1413,7 @@ class Text_Wiki_Internal_ExplicitListParser
 
             $rest = substr($source, $afterEnd);
             if ($sPos >= 2 && $source[$sPos - 1] === "\n"
-                && preg_match('/(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')$/', substr($source, 0, $sPos - 1), $abm)
+                && preg_match('/(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')\z/', substr($source, 0, $sPos - 1), $abm)
                 && preg_match('/^\n(' . $d . '(\d+)' . $d . ')\n*(' . $d . '(\d+)' . $d . ')/', $rest, $aam)
                 && $this->isTok($abm[2], 'Blockquote', 'start') && $this->isTok($abm[4], 'Anchor', 'start')
                 && $this->isTok($aam[2], 'Anchor', 'end') && $this->isTok($aam[4], 'Blockquote', 'end')) {

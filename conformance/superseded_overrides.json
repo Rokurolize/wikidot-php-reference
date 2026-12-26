@@ -447,5 +447,24 @@
       "superseded_by": "REFCORR393",
       "reason": "REFCORR393: the pinned render showed error blocks for included pages that exist on live; the harness now has their sources. The live framing assertions are unchanged."
     }
+  },
+  "refcorr-next": {
+    "variation-scored-anchor": {
+      "expected_html": "<p><a href=\"\">**</a>y</p>",
+      "superseded_by": "REFCORR398",
+      "reason": "The pin was harness output. Saved page wpr-bh-mq261226-09 has the same source with an uppercase A, and live drops the space before the scored closer."
+    }
+  },
+  "refcorr119": {
+    "leak-minimal": {
+      "expected_html": "<blockquote>\n<p><a href=\"\"></a></p>\n<p><a href=\"\"></a></p>\n</blockquote>",
+      "superseded_by": "REFCORR398",
+      "reason": "The pin was harness output. Saved page wpr-bh-mq261226-121 has the same source with an uppercase A, and live reopens the anchor across the blank line."
+    },
+    "corpus-quote-row-anchor": {
+      "expected_html": "<blockquote>\n<p><a href=\"#x\"></a></p>\n<p><a href=\"#x\"></a></p>\n<ul>\n<li>x</li>\n</ul>\n</blockquote>",
+      "superseded_by": "REFCORR398",
+      "reason": "The pin was harness output that REFCORR119 recorded as a known difference from the frozen live page. The render now has the live structure."
+    }
   }
 }

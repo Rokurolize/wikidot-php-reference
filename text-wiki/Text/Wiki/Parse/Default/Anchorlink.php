@@ -669,7 +669,8 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                             && preg_match('/(?:^|\n)[^\n]*\[\[div_?(?:[ \t][^\n\]]*)?\]\](?!\n)/i', $out) === 1) {
                             $nextIsBlock = false;
                         }
-                        if (!$nextIsBlock && preg_match('/^\n{1,2}(?=[^\n]|\z)/s', $afterScored, $nm)) {
+                        // The next line loses its indentation too (REFCORR386, REFCORR398).
+                        if (!$nextIsBlock && preg_match('/^\n{1,2}(?:[ \t]+(?=[^\n \t])|(?=[^\n]|\z))/', $afterScored, $nm)) {
                             $nextPos += strlen($nm[0]);
                         } elseif (!$nextIsBlock
                             && preg_match('/^\n{1,4}(?=' . $delimQ7 . '(\d+)' . $delimQ7 . ')/', $afterScored, $ncm)
@@ -872,10 +873,10 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                 }
             }
 
-            // REFCORR190 (#425): when scored [[a_]] collapses a trailing line
-            // break, do not hoist trailing inner horizontal whitespace outside </a>.
+            // REFCORR190 (#425) & REFCORR398: nor does it hoist trailing
+            // inner horizontal whitespace.
             $suffix = '';
-            if ($trailSpace && !$scoredCollapsedTrailBreak) {
+            if ($trailSpace && !$scored) {
                 $nextChar = ($nextPos < $srcLen) ? $source[$nextPos] : '';
                 if ($nextChar !== '' && $nextChar !== "\n" && $nextChar !== ' ' && $nextChar !== "\t") {
                     // REFCORR141 (#254): emit the hoisted trailing space with edge_trail on
