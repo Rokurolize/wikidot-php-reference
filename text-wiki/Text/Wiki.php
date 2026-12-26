@@ -1360,8 +1360,8 @@ class Text_Wiki {
                     // REFCORR396: after a line of blanks live closes the pair
                     // here, so the next placeholder still renders.
                     $digits = substr($bytes, $i + 1, $digitEnd - $i - 1);
-                    if ($origin[$digitEnd] === 'L'
-                        && in_array($digits, $this->vars['ufffd_digits_after_blanks'] ?? array(), true)) {
+                    if ($origin[$digitEnd] === 'L' && !empty($this->vars['ufffd_after_blanks'][$digits])
+                        && array_shift($this->vars['ufffd_after_blanks'][$digits])) {
                         $html .= $digits;
                         $i = $digitEnd + 1;
                         continue;

@@ -53,10 +53,14 @@ class Text_Wiki_Parse_Prefilter extends Text_Wiki_Parse {
         $this->wiki->source = str_replace("\r", "\n",
             $this->wiki->source);
         
-        // REFCORR396: U+FFFD recovery needs to know which marked digits began
-        // a paragraph after a line of blanks, and the next step erases that line.
-        preg_match_all('/^[ \t]+\n\xEF\xBF\xBD(\d+)\xEF\xBF\xBD$/m', $this->wiki->source, $m);
-        $this->wiki->vars['ufffd_digits_after_blanks'] = $m[1];
+        // REFCORR396: U+FFFD recovery needs to know which marked numbers follow
+        // a line of blanks, and the next step erases that line. Each number
+        // maps to one flag per occurrence.
+        preg_match_all('/(?:^([ \t]+)\n)?\xEF\xBF\xBD(\d+)\xEF\xBF\xBD($)?/m', $this->wiki->source, $pairs, PREG_SET_ORDER);
+        $this->wiki->vars['ufffd_after_blanks'] = array();
+        foreach ($pairs as $pair) {
+            $this->wiki->vars['ufffd_after_blanks'][$pair[2]][] = $pair[1] !== '' && isset($pair[3]);
+        }
 
         // trim "whitespace lines" 
         $this->wiki->source = preg_replace("/^\s+$/m", '', $this->wiki->source);
