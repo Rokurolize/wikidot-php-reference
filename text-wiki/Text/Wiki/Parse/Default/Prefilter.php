@@ -54,13 +54,12 @@ class Text_Wiki_Parse_Prefilter extends Text_Wiki_Parse {
             $this->wiki->source);
         
         // REFCORR396: U+FFFD recovery needs to know which marked numbers follow
-        // a line of blanks, and the next step erases that line. Each number
-        // maps to one flag per occurrence.
-        preg_match_all('/(?:^([ \t]+)\n)?\xEF\xBF\xBD(\d+)\xEF\xBF\xBD($)?/m', $this->wiki->source, $pairs, PREG_SET_ORDER);
-        $this->wiki->vars['ufffd_after_blanks'] = array();
-        foreach ($pairs as $pair) {
-            $this->wiki->vars['ufffd_after_blanks'][$pair[2]][] = $pair[1] !== '' && isset($pair[3]);
-        }
+        // a line of blanks, and the next step erases that line. A \x02 inside
+        // the pair records it, so it goes wherever the text goes. addToken()
+        // and the recovery take it out again.
+        $this->wiki->source = preg_replace('/^([ \t]+\n\xEF\xBF\xBD\d+)(?=\xEF\xBF\xBD$)/m', "$1\x02",
+            $this->wiki->source, -1, $marked);
+        $this->wiki->vars['ufffd_after_blanks'] = $marked > 0;
 
         // trim "whitespace lines" 
         $this->wiki->source = preg_replace("/^\s+$/m", '', $this->wiki->source);

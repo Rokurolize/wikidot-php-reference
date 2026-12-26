@@ -1349,6 +1349,10 @@ class Text_Wiki {
                 while ($digitEnd < $n && ctype_digit($bytes[$digitEnd])) {
                     $digitEnd++;
                 }
+                $afterBlanks = $digitEnd < $n && $bytes[$digitEnd] === "\x02";
+                if ($afterBlanks) {
+                    $digitEnd++;
+                }
                 if ($digitEnd < $n && $bytes[$digitEnd] === "\xFF"
                     && ($origin[$digitEnd] === 'O' || $origin[$digitEnd] === 'L')) {
                     $collisionId = (int)substr($bytes, $i + 1, $digitEnd - $i - 1);
@@ -1359,10 +1363,8 @@ class Text_Wiki {
                     }
                     // REFCORR396: after a line of blanks live closes the pair
                     // here, so the next placeholder still renders.
-                    $digits = substr($bytes, $i + 1, $digitEnd - $i - 1);
-                    if ($origin[$digitEnd] === 'L' && !empty($this->vars['ufffd_after_blanks'][$digits])
-                        && array_shift($this->vars['ufffd_after_blanks'][$digits])) {
-                        $html .= $digits;
+                    if ($afterBlanks && $origin[$digitEnd] === 'L') {
+                        $html .= rtrim(substr($bytes, $i + 1, $digitEnd - $i - 1), "\x02");
                         $i = $digitEnd + 1;
                         continue;
                     }
@@ -1401,6 +1403,9 @@ class Text_Wiki {
         $src = $bytes;
 
         $this->source = $src;
+        if (!empty($this->vars['ufffd_after_blanks'])) {
+            $html = str_replace("\x02", '', $html);
+        }
         return $purify ? $this->purifyRecoveredHtml($html) : $html;
     }
 
@@ -1841,6 +1846,14 @@ class Text_Wiki {
 
         // force the options to be an array
         settype($options, 'array');
+
+        if (!empty($this->vars['ufffd_after_blanks'])) {
+            array_walk_recursive($options, function (&$value) {
+                if (is_string($value)) {
+                    $value = str_replace("\x02", '', $value);
+                }
+            });
+        }
 
         // add the token
         $this->tokens[$id] = array(
