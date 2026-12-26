@@ -1,0 +1,12 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-231",
+ "page_id": "1470398822",
+ "revision_id": "1549249663",
+ "timestamp": "2026-12-26T10:07:35Z",
+ "modules": [
+  {
+   "marker": "þmodule \"PageTree\" +module_body%3D%22%255B%255B%252Fdiv%255D%255D%250A%255B%255B%252Fiftags%255D%255D%250A%250A%255B%2521--%2B%257B%2524start%257D%255D%250A%255B%255Bmodule%2BCSS%255D%255D%25E2%2580%25A8%250A.document-swapper%2B%257B%2Bmargin%253A%2B1em%2B0%253B%2B%257D%250A.document-swapper%2B%253E%2Bul%252C%250A.document-swapper%2B%253E%2Bul%2B%253E%2Bli%2B%257B%250A%2B%2B%2B%2Bdisplay%253A%2Bblock%253B%250A%2B%2B%2B%2Bline-height%253A%2Binherit%253B%250A%2B%2B%2B%2Blist-style%253A%2Bnone%253B%250A%2B%2B%2B%2Bmargin%253A%2B0%253B%250A%2B%2B%2B%2Bpadding%253A%2B0%253B%250A%257D%250A.document-swapper%2B.foldable-list-container%2B%257B%2Bdisplay%253A%2Binline-block%253B%2B%257D%250A.document-swapper%2Bli.folded%2B%253E%2B.foldable-list-container%2B%253E%2Ba%253Anth-child%25281%2529%2B%257B%2Bdisplay%253A%2Bnone%253B%2B%257D%250A.document-swapper%2Bli.unfolded%2B%253E%2B.foldable-list-container%2B%253E%2Ba%253Anth-child%25282%2529%2B%257B%2Bdisplay%253A%2Bnone%253B%2B%257D%250A.document-swapper%2Bli.folded%2B%253E%2B.document-swapper-image%2B%257B%2Bdisplay%253A%2Bnone%253B%2B%257D%250A.document-swapper%2Bli.unfolded%2B%253E%2B.document-swapper-transcribed%2B%257B%2Bdisplay%253A%2Bnone%253B%2B%257D%250A.blockquote.docbox-selector%2B%257B%250A%2B%2B%2B%2Bposition%253A%2Brelative%253B%250A%2B%2B%2B%2Bclear%253A%2Bboth%253B%250A%2B%2B%2B%2Bpadding%253A%2B0%253B%250A%2B%2B%2B%2Bmargin-top%253A%2B0%253B%250A%2B%2B%2B%2Bmargin-bottom%253A%2B0.1em%253B%250A%2B%2B%2B%2Bborder%253A%2Bnone%253B%250A%2B%2B%2B%2Bbackground%253A%2Bnone%253B%250A%2B%2B%2B%2Bbox-shadow%253A%2Bnone%253B%250A%257D%250A.docbox-selector%2B%253E%2Ba%2B%257B%2Bfont-size%253A%2B0.85em%253B%2B%257D%250A.blockquote.document-swapper-image%2B%257B%2Bpadding%253A%2B1px%253B%2B%257D%250A.blockquote.document-swapper-image%252C%250A.blockquote.document-swapper-transcribed%2B%257B%250A%2B%2B%2B%2Bmargin-top%253A%2B0%253B%250A%2B%2B%2B%2Bmargin-bottom%253A%2B0%253B%250A%257D%22 þ",
+   "output": "  \n\n\n\t  \n\t\t \n\n\n"
+  }
+ ]
+}

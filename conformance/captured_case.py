@@ -15,7 +15,7 @@ from live_sandbox_harness import normalize_harness_noise
 
 def verify(round_dir):
     root = round_dir.parents[1]
-    cases = [json.loads(line) for line in (round_dir / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
+    cases = [json.loads(line) for line in (round_dir / "cases.jsonl").open(encoding="utf-8")]
     captures = json.loads((round_dir / "captures.json").read_text(encoding="utf-8"))["cases"]
     expected = json.loads((round_dir / "expected.json").read_text(encoding="utf-8"))
     assert {c["id"] for c in cases} == set(captures) == set(expected)

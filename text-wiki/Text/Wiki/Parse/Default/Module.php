@@ -58,6 +58,9 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // and the module name.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
+    // Whether a [[/module]] line follows the match being processed.
+    private $closerFollows = false;
+
     /**
      * 
      * Generates a token entry for the matched text.  Token options are:
@@ -78,9 +81,11 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         do {
             $oldText = ($this->wiki->source);
             if ($this->regex) {
-                $this->wiki->source = preg_replace_callback($this->regex, array(
-                    &$this, 
-                    'process'), $this->wiki->source);
+                $source = $this->wiki->source;
+                $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
+                    $this->closerFollows = preg_match('/^\[\[\/module\]\]/im', $source, $dummy, 0, $m[0][1] + strlen($m[0][0])) === 1;
+                    return $this->process(array_column($m, 0));
+                }, $source, -1, $count, PREG_OFFSET_CAPTURE);
             }
         } while ($oldText !== $this->wiki->source);
     }
@@ -115,7 +120,11 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             // the outer closer literal (C-R5C-P3-2). Give every inline nested
             // opener the newline its grammar requires so the same composition
             // consumes one closer per opener and no residual closer survives.
-            $con = preg_replace('/^(\[\[module[^\]]*\]\])(?! *\n)/mi', "$1\n", $con);
+            // REFCORR395: with no closer left for the outer module, live gives
+            // it this one, and the inline inner opener is only body text.
+            if ($this->closerFollows) {
+                $con = preg_replace('/^(\[\[module[^\]]*\]\])(?! *\n)/mi', "$1\n", $con);
+            }
             return preg_replace('/^\[\[module/', '[[module654', $con);
         }
         
