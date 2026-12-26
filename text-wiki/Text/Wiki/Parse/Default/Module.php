@@ -58,7 +58,8 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // and the module name.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
-    // Whether a [[/module]] line follows the match being processed.
+    // Whether a [[/module]] line that no later module claims follows the match
+    // being processed.
     private $closerFollows = false;
 
     /**
@@ -83,7 +84,16 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             if ($this->regex) {
                 $source = $this->wiki->source;
                 $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
-                    $this->closerFollows = preg_match('/^\[\[\/module\]\]/im', $source, $dummy, 0, $m[0][1] + strlen($m[0][0])) === 1;
+                    preg_match_all('/^\[\[(\/?)module(?=[\s\]])/im', $source, $lines, 0, $m[0][1] + strlen($m[0][0]));
+                    $open = 0;
+                    foreach ($lines[1] as $slash) {
+                        // A closer with no later opener before it belongs here.
+                        $open += $slash === '' ? 1 : -1;
+                        if ($open < 0) {
+                            break;
+                        }
+                    }
+                    $this->closerFollows = $open < 0;
                     return $this->process(array_column($m, 0));
                 }, $source, -1, $count, PREG_OFFSET_CAPTURE);
             }
