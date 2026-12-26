@@ -381,7 +381,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     // Outside an item the list closer absorbs the whole
                     // preceding line break run, just as the opener does.
                     $chunk = $this->usesParagraphRule($opener) && !$opener['in_li']
-                        ? rtrim($chunk, "\n") : $this->trimBeforeListClose($chunk, $d);
+                        ? preg_replace('/\n\s*\z/', '', $chunk) : $this->trimBeforeListClose($chunk, $d);
                     if (!$opener['in_li'] && strpos($chunk, "
 ") !== false) {
                         $chunk = preg_replace('/[ \t]+(\n[ \t]*\n)/', '$1', $chunk);
