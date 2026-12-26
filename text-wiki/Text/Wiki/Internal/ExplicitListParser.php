@@ -76,7 +76,7 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($isUpper && $scored) {
                         $ulSepLen = 0;
                         if (preg_match('/(' . $d . '(\d+)' . $d . ')([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $out . $chunk, $ulLead)
-                            && $this->isTokIn($ulLead[2], array($this->rule => array('bullet_list_end', 'number_list_end'), 'Bibliography' => 'end'))) {
+                            && $this->isTokIn($ulLead[2], array($this->rule => array('bullet_list_end', 'number_list_end'), 'Bibliography' => 'end', 'Blockquote' => 'start'))) {
                             $ulSepLen = strlen($ulLead[3]);
                         } elseif (preg_match('/(?:^|\n)[^\n]*\|\|[^\n]*?([ \t]*\n(?:[ \t]*\n)*[ \t]*)$/', $out . $chunk, $ulPipeLead)) {
                             $ulSepLen = strlen($ulPipeLead[1]);
