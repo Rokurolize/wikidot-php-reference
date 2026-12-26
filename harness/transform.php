@@ -37,8 +37,11 @@ $wiki = ref_configure_wiki(new Text_Wiki());
 // page object and page name) so single-shot renders see the same vars the
 // batch/census drivers and production set; previously Gallery/Iftags read
 // unset vars here and warned under E_ALL.
-$wiki->vars['pageName'] = $argv[2] ?? '';
-$wiki->vars['page'] = new RefPage('', 0, array(), null, $argv[2] ?? '');
+$pageName = $argv[2] ?? '';
+$page = new RefPage($src, ref_page_id($pageName), array(), null, $pageName);
+$GLOBALS['REF_CURRENT_PAGE'] = $pageName === '' ? null : $page;
+$wiki->vars['pageName'] = $pageName;
+$wiki->vars['page'] = $page;
 if ($mode === 'tokens') {
     $wiki->parse($src);
     echo json_encode($wiki->tokens, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE), "\n";

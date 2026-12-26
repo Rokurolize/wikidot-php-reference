@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR388",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr388-mq2-0102": {
+      "slug": "wpr-bh-mq2-102",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2-102",
+      "page_id": "1470399751",
+      "revision_id": "1549253729",
+      "timestamp": "2026-12-26T14:57:54Z",
+      "queue_id": "MQ2-0102",
+      "source": "[[gallery]]",
+      "source_sha256": "2e1fa80e22bbbc83b0a8ce41a4793c4b84cb339a08b38ac307f3e04e680207d7",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>",
+      "live_html_sha256": "f223c7fd51553ce025cbc7608ffddd89fa46a9e4ea115ad9c22c023215a50714"
+    }
+  }
+}

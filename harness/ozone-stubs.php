@@ -124,6 +124,11 @@ class DB_PagePeer {
             return new RefPage($pages[$pageName], ref_page_id($pageName), array(),
                 $titles[$pageName] ?? null, $pageName);
         }
+        // The page being rendered exists on its own site.
+        $current = $GLOBALS['REF_CURRENT_PAGE'] ?? null;
+        if ($current !== null && $current->getUnixName() === $pageName) {
+            return $current;
+        }
         return null;
     }
     // REFCORR13 R13-AGY2 D13: previously missing. The render rules call
