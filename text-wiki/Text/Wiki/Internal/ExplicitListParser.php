@@ -86,6 +86,10 @@ class Text_Wiki_Internal_ExplicitListParser
                                 $chunk = substr($chunk, 0, strlen($chunk) - $ulSepLen);
                             } else {
                                 $out = substr($out, 0, strlen($out) - ($ulSepLen - strlen($chunk)));
+                                foreach (array_keys($stack) as $si) {
+                                    $stack[$si]['start_out'] = min($stack[$si]['start_out'], strlen($out));
+                                    $stack[$si]['li_body_start'] = min($stack[$si]['li_body_start'], strlen($out));
+                                }
                                 $chunk = '';
                             }
                         }
