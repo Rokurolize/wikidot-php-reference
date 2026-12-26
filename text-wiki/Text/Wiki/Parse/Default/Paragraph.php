@@ -1057,7 +1057,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 || ($type === 'tabEnd' && $hasInlineList && $rule === 'Tabview')) {
                 return $run;
             }
-            if ($rule === 'Heading' && $type === 'end' && !empty($tok[1]['collapsible_crossing'])) {
+            // So does a run that ends a heading (REFCORR405).
+            if ($rule === 'Heading' && $type === 'end') {
                 return $run;
             }
             if ($rule === 'Div') {

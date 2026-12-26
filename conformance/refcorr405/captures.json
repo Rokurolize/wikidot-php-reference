@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR405",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr405-mq200": {
+      "slug": "wpr-bh-mq261226-200",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-200",
+      "page_id": "1470398655",
+      "revision_id": "1549248956",
+      "timestamp": "2026-12-26T09:06:59Z",
+      "queue_id": "MQ200",
+      "source": "+ [[f>image x.png class=\"[[x]]\"]]\nz",
+      "source_sha256": "24915e405b62c71abde6adc05f73ba18081f671c2e7feec7b64574bafbfadc34",
+      "saved_source_matches": true,
+      "live_html": "<h1 id=\"toc0\"></h1>\n<div class=\"image-container floatright\">\n<h1 id=\"toc0\"><img src=\"/local--files/wpr-bh-mq261226-200/x.png\" class=\"\" alt=\"x.png\" />&quot;]]</h1>\n</div>\n<p><span>z</span></p>",
+      "live_html_sha256": "fc080defdbd95ae7d8fb4757ea4f850047dbea30f1c54b3b7bfd4565d08cae49"
+    }
+  }
+}
