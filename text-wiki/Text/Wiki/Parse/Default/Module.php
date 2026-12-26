@@ -84,16 +84,9 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             if ($this->regex) {
                 $source = $this->wiki->source;
                 $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
-                    preg_match_all('/^\[\[(?:(\/)module|module\s+[a-z0-9_\-\/]+(?:\s+.*?)?)\]\]/ism', $source, $lines, 0, $m[0][1] + strlen($m[0][0]));
-                    $open = 0;
-                    foreach ($lines[1] as $slash) {
-                        // A closer with no later opener before it belongs here.
-                        $open += $slash === '' ? 1 : -1;
-                        if ($open < 0) {
-                            break;
-                        }
-                    }
-                    $this->closerFollows = $open < 0;
+                    // The rule itself takes out what later modules claim.
+                    $rest = preg_replace($this->regex, '', substr($source, $m[0][1] + strlen($m[0][0])));
+                    $this->closerFollows = preg_match('/^\[\[\/module\]\]/im', $rest) === 1;
                     return $this->process(array_column($m, 0));
                 }, $source, -1, $count, PREG_OFFSET_CAPTURE);
             }
