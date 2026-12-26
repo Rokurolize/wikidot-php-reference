@@ -1,7 +1,9 @@
 <?php
 // R1 harness: drive the standalone Text_Wiki copy (ref-php/text-wiki).
-// Usage: php transform.php render|tokens  < input.wikitext
+// Usage: php transform.php render|tokens [page-slug]  < input.wikitext
 //   render: print the Xhtml output of Text_Wiki::transform
+//   page-slug: unix name of the saved page to render as; local file and
+//     image URLs contain it
 //   tokens: parse only, print the token array as JSON
 // No behavior configuration yet: the default rule list, exactly as
 // WikiTransformation constructs it (new Text_Wiki()).
@@ -35,8 +37,8 @@ $wiki = ref_configure_wiki(new Text_Wiki());
 // page object and page name) so single-shot renders see the same vars the
 // batch/census drivers and production set; previously Gallery/Iftags read
 // unset vars here and warned under E_ALL.
-$wiki->vars['pageName'] = '';
-$wiki->vars['page'] = new RefPage('', 0, array(), null, '');
+$wiki->vars['pageName'] = $argv[2] ?? '';
+$wiki->vars['page'] = new RefPage('', 0, array(), null, $argv[2] ?? '');
 if ($mode === 'tokens') {
     $wiki->parse($src);
     echo json_encode($wiki->tokens, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE), "\n";

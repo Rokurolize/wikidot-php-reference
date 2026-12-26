@@ -65,8 +65,9 @@ while (($line = fgets(STDIN)) !== false) {
     // on the Bibliography owner's evidence (bib51/bib52, probes p11/p12),
     // disclosed in conformance-refphp/R2-NOTES.md. Root-owned stub.
     $caseTags = (isset($case['tags']) && is_array($case['tags'])) ? $case['tags'] : array();
-    // REFCORR85: optional per-case page unix name.
-    $casePageName = isset($case['page']) ? (string) $case['page'] : '';
+    // REFCORR85: optional per-case page unix name. Capture records call the
+    // same thing "slug".
+    $casePageName = (string) ($case['page'] ?? $case['slug'] ?? '');
     $GLOBALS['REF_FILES'] = $baseFiles;
     if (isset($case['files']) && is_array($case['files'])) {
         $GLOBALS['REF_FILES'][ref_page_id($casePageName)] = $case['files'];

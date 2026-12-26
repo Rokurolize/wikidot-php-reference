@@ -43,7 +43,7 @@ python3 scripts/run_conformance.py --jobs 16 --slowest 15
 python3 -m unittest scripts/test_fleet_tools.py
 ```
 
-`harness/batch.php` reads JSONL objects (`id`, `source`, optional `tags` array, optional `page` unix name) and supports `expand` (Include-only), `render` (full Stage 1 + Stage 2 Tidy Xhtml), `render-raw` (Stage 1 raw Xhtml before Stage 2 Tidy), and `tokens` (parse token table). Restricted probes use the same protocol with a comma-separated rule list (e.g. `timeout 5 php harness/render-restricted.php Paragraph,Strong,Tighten`).
+`harness/batch.php` reads JSONL objects (`id`, `source`, optional `tags` array, optional `page` unix name, also accepted as `slug`) and supports `expand` (Include-only), `render` (full Stage 1 + Stage 2 Tidy Xhtml), `render-raw` (Stage 1 raw Xhtml before Stage 2 Tidy), and `tokens` (parse token table). A render that should match a saved page must name the page, because local file and image URLs contain it (`php harness/transform.php render <page>` for a single document). Restricted probes use the same protocol with a comma-separated rule list (e.g. `timeout 5 php harness/render-restricted.php Paragraph,Strong,Tighten`).
 
 Always prefer `python3 scripts/run_conformance.py` over manual shell loops: it runs verifiers in parallel, prioritizes known slow suites to minimize tail latency, isolates any in-place mutator suites serially, and sets `OFFLINE_LOCK=1` and `WIKIDOT_LIVE_DISABLED=1` by default.
 
@@ -52,6 +52,7 @@ Always prefer `python3 scripts/run_conformance.py` over manual shell loops: it r
 Model new rounds on the newest completed `conformance/refcorrNNN/` directory, or scaffold them with `scripts/live_sandbox_harness.py` (which also indexes existing `conformance/` source SHA-256 hashes to avoid duplicate cases and hard-blocks live network calls whenever `OFFLINE_LOCK=1`, `WIKIDOT_LIVE_DISABLED=1`, or `--local-only` is set). Keep each round self-contained:
 
 - `cases.jsonl`, `captures.json`, `expected.json`, `CORRECTION-REFCORRNNN.md`, and an executable `verify_refcorrNNN.py` that verifies `source_sha256`, `saved_source_matches`, and exact `harness/batch.php render` agreement against both `expected.json` and `captures.json`.
+- A round that only pins saved pages can use `conformance/captured_case.py` as its verifier; `refcorr387` is the smallest example.
 - Wikidot's `savePage` trims trailing whitespace and newlines on save, so probe sources ending in trailing `\n` or spaces will fail `saved_source_matches` on ViewSource read-back; avoid trailing whitespace in probe sources unless specifically testing save normalization.
 - If a verifier also replays a predecessor state, use `conformance/replay_predecessor.py` (which extracts a mutually compatible `text-wiki`, `wikidot-root`, and `harness` tree from `git archive` in a temporary directory) rather than mutating the working tree in place or mixing frozen single-file copies with newer sibling files.
 

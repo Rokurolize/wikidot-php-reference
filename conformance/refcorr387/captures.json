@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR387",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr387-mq259": {
+      "slug": "wpr-bh-mq261226-259",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-259",
+      "page_id": "1470398951",
+      "revision_id": "1549250546",
+      "timestamp": "2026-12-26T11:06:22Z",
+      "queue_id": "MQ259",
+      "source": "[[ul]]\n\n[[image x]]\n\n----\n\n[[ul]]\n\n[[f>image x]]\n\n----\n\n[[ul]][[=image x]]",
+      "source_sha256": "943c0a6dd16e891b51d52c40b3d5a21d53e54e279e50594eee9df568e899a3c4",
+      "saved_source_matches": true,
+      "live_html": "<p>[[ul]]</p>\n<a href=\"/local--files/wpr-bh-mq261226-259/x\"><img src=\"/local--resized-images/wpr-bh-mq261226-259/x/medium.jpg\" alt=\"x\" class=\"image\" /></a>\n<hr />\n<p>[[ul]]</p>\n<div class=\"image-container floatright\"><a href=\"/local--files/wpr-bh-mq261226-259/x\"><img src=\"/local--resized-images/wpr-bh-mq261226-259/x/medium.jpg\" alt=\"x\" class=\"image\" /></a></div>\n<hr />\n<p>[[ul]]</p>\n<div class=\"image-container aligncenter\"><a href=\"/local--files/wpr-bh-mq261226-259/x\"><img src=\"/local--resized-images/wpr-bh-mq261226-259/x/medium.jpg\" alt=\"x\" class=\"image\" /></a></div>",
+      "live_html_sha256": "01cc08fad7c3e847152c40207c85b4341ac4961f338e2d3900bed65483f9e497"
+    }
+  }
+}
