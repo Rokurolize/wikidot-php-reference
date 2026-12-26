@@ -25,6 +25,9 @@ def main() -> int:
         if line.strip()
     ]
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
+    overrides = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))
+    for cid, entry in overrides["refcorr371"].items():
+        expected[cid] = entry["expected_html"]
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     cap_by_id = {c["id"]: c for c in captures["cases"]}
 

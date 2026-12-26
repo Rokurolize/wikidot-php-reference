@@ -4,6 +4,7 @@
 Grounded in cached offline live Wikidot captures (zero live HTTP requests):
   - [[*user]] avatar query escaping: refcorr45::exact-credit-backmodule,
     gem-m5-user-slug-live, k5_live_out (single-escaped &amp;size=small, never &amp;amp;).
+    REFCORR389 dropped the &amp;timestamp=0 the harness used to append; live never sends it.
   - [[gallery]]: ftml2066-live-results::gallery-close-exact,
     r2/live-batch::r2-28-gal-items-star-local-ext, gallery/captures::p03..p18
     (gallery-box-<id>, class="with-lb" iff no target="_blank",
@@ -35,7 +36,7 @@ CASES = [
             '<a href="https://www.wikidot.com/user:info/alice" '
             'onclick="WIKIDOT.page.listeners.userInfo(6765735); return false;">'
             '<img class="small" '
-            'src="https://www.wikidot.com/avatar.php?userid=6765735&amp;size=small&amp;timestamp=0" '
+            'src="https://www.wikidot.com/avatar.php?userid=6765735&amp;size=small" '
             'alt="alice" '
             'style="background-image:url(https://www.wikidot.com/userkarma.php?u=6765735)" />'
             '</a>'
@@ -101,7 +102,7 @@ CASES = [
 
 def main() -> int:
     payload = ''.join(
-        json.dumps({'id': cid, 'source': src}, ensure_ascii=False) + '\n'
+        json.dumps({'id': cid, 'source': src, 'users': {'alice': {}}}, ensure_ascii=False) + '\n'
         for cid, src, _ in CASES
     )
     proc = subprocess.run(

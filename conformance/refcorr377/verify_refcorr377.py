@@ -24,7 +24,7 @@ def main():
     assert digest == case["source_sha256"] == capture["source_sha256"]
     assert capture["page_id"] == "1470381744" and capture["revision_id"] == 1549181146
     assert capture["live_html"] == expected[cid]
-    control = {"id": "default", "source": "[[user xay]] [[user xiy]]"}
+    control = {"id": "default", "source": "[[user xay]] [[user xgy]]"}
     batch = [control, case, control]
     result = subprocess.run(
         ["php", "harness/batch.php", "render"],

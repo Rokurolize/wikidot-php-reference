@@ -346,16 +346,32 @@ class RefOzoneUser {
     private $id;
     private $name;
     private $unixName;
+    private $avatarVersion;
 
-    public function __construct($id, $name, $unixName) {
+    public function __construct($id, $name, $unixName, $avatarVersion = null) {
         $this->id = (int) $id;
         $this->name = (string) $name;
         $this->unixName = (string) $unixName;
+        $this->avatarVersion = $avatarVersion;
     }
 
     public function getUserId() { return $this->id; }
     public function getName() { return $this->name; }
     public function getUnixName() { return $this->unixName; }
+    // Content hash live appends to the avatar URL, or null when no capture
+    // shows one for this user.
+    public function getAvatarVersion() { return $this->avatarVersion; }
+}
+
+// The captured Wikidot user directory: unix name => id, display name, avatar
+// hash. "unix_name" is present when the account was renamed and live answers
+// the old name with the new one.
+function ref_live_users() {
+    static $users = null;
+    if ($users === null) {
+        $users = json_decode((string) file_get_contents(__DIR__ . '/live-users.json'), true);
+    }
+    return $users;
 }
 
 class DB_OzoneUserPeer {
@@ -386,14 +402,17 @@ class DB_OzoneUserPeer {
                 return new RefOzoneUser(
                     $u['id'] ?? ref_user_id($unixName),
                     $u['name'] ?? $unixName,
-                    $u['unix_name'] ?? $unixName
+                    $u['unix_name'] ?? $unixName,
+                    $u['avatar'] ?? null
                 );
             }
         }
-        if ($unixName === '') {
-            return null;
+        $user = ref_live_users()[$unixName] ?? null;
+        if ($user === null) {
+            return $unixName === '' ? null
+                : new RefOzoneUser(ref_user_id($unixName), $unixName, $unixName);
         }
-        return new RefOzoneUser(ref_user_id($unixName), $unixName, $unixName);
+        return new RefOzoneUser($user['id'], $user['name'], $user['unix_name'] ?? $unixName, $user['avatar']);
     }
 }
 
@@ -405,9 +424,11 @@ class WDRenderUtils {
         $href = 'https://www.wikidot.com/user:info/' . $unix;
         $onclick = 'WIKIDOT.page.listeners.userInfo(' . $id . '); return false;';
         if (is_array($options) && !empty($options['image'])) {
+            $avatarVersion = $user->getAvatarVersion();
+            $version = $avatarVersion === null ? '' : '&amp;v=' . $avatarVersion;
             return '<span class="printuser avatarhover"><a href="' . $href
                 . '" onclick="' . $onclick . '"><img class="small" src="https://www.wikidot.com/avatar.php?userid='
-                . $id . '&amp;size=small&amp;timestamp=0" alt="' . $name
+                . $id . '&amp;size=small' . $version . '" alt="' . $name
                 . '" style="background-image:url(https://www.wikidot.com/userkarma.php?u='
                 . $id . ')" /></a><a href="' . $href . '" onclick="' . $onclick
                 . '">' . $name . '</a></span>';
