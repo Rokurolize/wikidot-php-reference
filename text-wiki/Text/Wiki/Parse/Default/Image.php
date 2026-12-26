@@ -63,7 +63,11 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
     // (`[[image ]]`) is a real live image with an empty filename (probe p07
     // and pin image/empty-head), so the source group is `.*?` rather than
     // `.+?`. The alignment/name prefix group is unchanged.
-    public $regex = '/(\[\[((?:f)?[<>=])?image\s+)(.*?)\]\]/is';
+    // R2-PARA correction C7 + REFCORR393: the head cannot contain an earlier
+    // rule's token. A raw inline construct (`@@...@@`) in the opener leaves it
+    // literal, and the scan resumes right after, so an unclosed
+    // `[[image a.png] ]` does not swallow a complete image further down.
+    public $regex = '/(\[\[((?:f)?[<>=])?image\s+)([^\xFF]*?)\]\]/is';
 
     /**
      * The regular expressions used to check ecternal urls
@@ -175,17 +179,6 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
         // unchanged because this trims the same whitespace original Wikidot later
         // treats as the source/attribute separator only when it is leading.
         $matches[3] = ltrim($matches[3], "\r\n");
-        // R2-PARA correction C7: a complete raw inline construct (`@@...@@`)
-        // in the opener head makes live reject the whole image block and
-        // leave the opener literal, with the raw token rendered in place
-        // (pin image/raw-head-literal, battery i37-67). By the time this rule
-        // runs the Raw rule has replaced that construct with a delimited
-        // token, so detect the delimiter and bail out with the original
-        // matched text; the token then resolves normally in the source.
-        if (strpos($matches[0], $this->wiki->delim) !== false) {
-            return $matches[0];
-        }
-
         $pos = strpos($matches[3], ' ');
         
         if ($pos === false) {

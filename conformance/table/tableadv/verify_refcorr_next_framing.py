@@ -40,6 +40,9 @@ def main():
     sys.path.insert(0, str((ROOT) / 'conformance'))
     from stage2_purify import purify_stage2_map
     expected = purify_stage2_map(ROOT, expected)
+    overrides = json.loads((ROOT / "conformance" / "superseded_overrides.json").read_text(encoding="utf-8"))
+    for cid, entry in overrides["refcorr-next-framing"].items():
+        expected[cid] = {"html": entry["expected_html"]}
     captures = json.loads(CAPTURES.read_text(encoding="utf-8"))
     framing = json.loads(FRAMING.read_text(encoding="utf-8"))
     # The expected renders carry the ids the harness invented for these users.

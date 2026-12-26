@@ -98,7 +98,11 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
                 // REFCORR88 (#2216): generic <iframe> embeds are normalized by
                 // live's purifyHtml/libtidy pass rather than pre-trimming
                 // quoted attribute edge whitespace.
-                return $content;
+                // REFCORR393: live starts an accepted embed on a new line. Tidy
+                // drops it at the start of a block and keeps it as one space
+                // after inline content, as between the two <iframe>s of a
+                // scored [[div_]].
+                return "\n" . $content;
             }
         }
         
