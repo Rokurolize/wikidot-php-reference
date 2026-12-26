@@ -30,20 +30,25 @@ def main():
     markers = re.findall(r"<p>DH[0-9]{2}</p>", html)
     assert markers == [f"<p>DH{i:02}</p>" for i in range(15)]
     boundary = "\n".join([*markers[:-1], html[html.index(markers[-1]):]])
-    result = subprocess.run(
-        ["php", "harness/batch.php", "render"],
-        cwd=HERE.parents[1],
-        input=json.dumps(case) + "\n",
-        text=True,
-        capture_output=True,
-        timeout=5,
-        check=True,
-    )
-    assert expected[case["id"]] == boundary
+
+    def render(row):
+        result = subprocess.run(
+            ["php", "harness/batch.php", "render"],
+            cwd=HERE.parents[1],
+            input=json.dumps(row) + "\n",
+            text=True,
+            capture_output=True,
+            timeout=5,
+            check=True,
+        )
+        return json.loads(result.stdout)["output"].strip()
+
+    nameless = {key: value for key, value in case.items() if key != "slug"}
+    assert render(nameless) == expected[case["id"]] == boundary
     # REFCORR391: the harness replays the recorded module output, so the render
     # now equals the whole saved page instead of only the parser's part of it.
     overrides = json.loads((HERE.parent / "superseded_overrides.json").read_text())["refcorr380"]
-    output = json.loads(result.stdout)["output"].strip()
+    output = render(case)
     assert output == overrides[case["id"]]["expected_html"] == html.strip()
     print("PASS REFCORR380, 14 runtime calls and one unknown control")
 

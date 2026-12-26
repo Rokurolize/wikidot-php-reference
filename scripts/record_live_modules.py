@@ -34,26 +34,37 @@ def gap(marker):
 
 def record(case_id, case):
     path = OUT / (quote(case["slug"], safe="") + ".json")
+    # Render without the recording being replaced, and keep it if this fails.
+    previous = path.read_bytes() if path.exists() else None
     path.unlink(missing_ok=True)
+    recording = message = None
+    try:
+        recording, message = build(case_id, case)
+    finally:
+        if recording is not None:
+            OUT.mkdir(exist_ok=True)
+            path.write_text(recording, encoding="utf-8")
+        elif previous is not None:
+            path.write_bytes(previous)
+    return message
+
+
+def build(case_id, case):
     source = case["saved_source"] if case.get("saved_source_matches") is False else case["source"]
     pieces = MARKER.split(render(case, source).strip())
     markers = pieces[1::2]
     if not markers:
-        return f"{case_id}: no module marker left"
+        return None, f"{case_id}: no module marker left"
     pattern = "".join(gap(p) if i % 2 else re.escape(p) for i, p in enumerate(pieces))
     match = re.fullmatch(pattern, case["live_html"].strip(), re.S)
     if match is None:
-        return f"{case_id}: the page differs from its capture outside the modules; nothing recorded"
+        return None, f"{case_id}: the page differs from its capture outside the modules; nothing recorded"
     record = {
-        "url": case["url"],
-        "page_id": case["page_id"],
-        "revision_id": case["revision_id"],
-        "timestamp": case["timestamp"],
+        # A capture straight from live_sandbox_harness.py has no revision yet.
+        **{key: case[key] for key in ("url", "page_id", "revision_id", "timestamp") if key in case},
         "modules": [{"marker": m, "output": o} for m, o in zip(markers, match.groups())],
     }
-    OUT.mkdir(exist_ok=True)
-    path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return f"{case_id}: recorded {len(markers)} module(s)"
+    return json.dumps(record, ensure_ascii=False, indent=1) + "\n", f"{case_id}: recorded {len(markers)} module(s)"
 
 
 def main():

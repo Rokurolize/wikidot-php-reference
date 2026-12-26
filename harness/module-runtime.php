@@ -30,7 +30,8 @@ const REF_SILENT_MODULES = array(
 
 function ref_serve_modules($html, $pageName) {
     if ($pageName === '') {
-        return preg_replace_callback(REF_MODULE_MARKER, function ($m) {
+        // One line break stays, as if the marker had never reached Tidy.
+        return preg_replace_callback(substr(REF_MODULE_MARKER, 0, -1) . '\n*/', function ($m) {
             return in_array(strtolower($m[1]), REF_SILENT_MODULES, true) ? '' : $m[0];
         }, $html);
     }
