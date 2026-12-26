@@ -3,7 +3,7 @@
 // Usage: php transform.php render|tokens [page-slug]  < input.wikitext
 //   render: print the Xhtml output of Text_Wiki::transform
 //   page-slug: unix name of the saved page to render as; local file and
-//     image URLs contain it
+//     image URLs contain it, and modules are served only when it is given
 //   tokens: parse only, print the token array as JSON
 // No behavior configuration yet: the default rule list, exactly as
 // WikiTransformation constructs it (new Text_Wiki()).
@@ -20,6 +20,7 @@ ini_set('include_path', $root . PATH_SEPARATOR
 require_once dirname(__DIR__) . '/wikidot-root/lib/WDStringUtils.php';
 require_once __DIR__ . '/ozone-stubs.php';
 require_once $root . '/Text/Wiki.php';
+require_once __DIR__ . '/module-runtime.php';
 
 $mode = $argv[1] ?? 'render';
 require_once __DIR__ . '/pages.php';
@@ -46,6 +47,6 @@ if ($mode === 'tokens') {
     $wiki->parse($src);
     echo json_encode($wiki->tokens, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE), "\n";
 } else {
-    echo $wiki->transform($src, 'Xhtml');
+    echo ref_serve_modules($wiki->transform($src, 'Xhtml'), $pageName);
     echo "\n";
 }

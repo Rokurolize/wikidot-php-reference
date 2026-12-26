@@ -22,6 +22,7 @@ require_once __DIR__ . '/ozone-stubs.php';
 require_once $root . '/Text/Wiki.php';
 require_once __DIR__ . '/wiki-config.php';
 require_once __DIR__ . '/pages.php';
+require_once __DIR__ . '/module-runtime.php';
 
 $mode = $argv[1] ?? 'expand';
 $GLOBALS['REF_PAGES'] = ref_page_map();
@@ -134,7 +135,7 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['bibitemIds'] = array();
             $wiki->vars['pageName'] = $casePageName;
             $wiki->vars['page'] = $casePage;
-            $out = $wiki->transform($src, 'Xhtml');
+            $out = ref_serve_modules($wiki->transform($src, 'Xhtml'), $casePageName);
             $resp = array('id' => $id, 'output' => $out);
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
             if (!empty($stubsHit)) {

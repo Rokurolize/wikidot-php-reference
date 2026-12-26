@@ -1,0 +1,64 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/dh26-b7f9-registration",
+ "page_id": "1470389792",
+ "revision_id": 0,
+ "timestamp": "2026-12-24T03:02:39+00:00",
+ "modules": [
+  {
+   "marker": "þmodule \"Pages\" limit%3D%220%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"PagesByTag\" tag%3D%22dh26b7f9absent%22 þ",
+   "output": "<a name=\"pages\"></a>\n<h2>List of pages tagged with <em>dh26b7f9absent</em>:</h2> \n\n\n<div class=\"pages-list\" id=\"tagged-pages-list\">\n\t</div>\n\n"
+  },
+  {
+   "marker": "þmodule \"RatedPages\" category%3D%22dh26b7f9absent%22 þ",
+   "output": "<div class=\"error-block\">The category can not be found.</div>"
+  },
+  {
+   "marker": "þmodule \"PreviousPage\" tags%3D%22%2Bdh26b7f9absent%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"NextPage\" tags%3D%22%2Bdh26b7f9absent%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"SearchUsers\"þ",
+   "output": "<div class=\"error-block\">User search has been (temporarily) disabled. Sorry!</div>"
+  },
+  {
+   "marker": "þmodule \"SearchAll\"þ",
+   "output": "<div class=\"search-box\">\n\n\t<div class=\"query-area\">\n\t\t<form action=\"dummy\" id=\"search-form-all\">\n\t\t\t<div>\n\t\t\t\t<input class=\"text\" type=\"text\" size=\"30\" name=\"query\" id=\"search-form-all-input\" value=\"\"/>\n\t\t\t\t<input class=\"button\" type=\"submit\" value=\"Search\"/>\n\t\t\t</div>\n\t\t\t<div style=\"margin-top:5px;\">\n\t\t\t\t<input id=\"search-all-pf\" class=\"radio\" type=\"radio\" name=\"area\" value=\"pf\" checked=\"checked\"/><label for=\"search-all-pf\">pages and forums</label>\n\t\t\t\t<input id=\"search-all-p\" class=\"radio\" type=\"radio\" name=\"area\" value=\"p\" /><label for=\"search-all-p\">pages only</label>\n\t\t\t\t<input id=\"search-all-f\" class=\"radio\" type=\"radio\" name=\"area\" value=\"f\" /><label for=\"search-all-f\">forums only</label>\n\t\t\t</div>\n\t\t\t\n\t\t\t\n\t\t</form>\n\t</div>\n\n\t\n\t\t\n\t\t\n\t\n\t<div class=\"search-results\">\n\n    \t    \t\t    \t\n\t</div>\n\n\t\n</div>"
+  },
+  {
+   "marker": "þmodule \"SendInvitations\"þ",
+   "output": "<div class=\"error-block\">Inviting users has been disabled due to severe abuse. Admins can still send email invitations via <a href=\"/_admin\">site admin dashboard</a>.</div>"
+  },
+  {
+   "marker": "þmodule \"AdSenseUnit\"þ",
+   "output": ""
+  },
+  {
+   "marker": "þmodule \"MembershipByPassword\"þ",
+   "output": "<div id=\"membership-by-password-box\">\n\t\t\t<div class=\"error-block\">\n\t\t\tYou can not apply.<br/>\n\t\t\t\t\t\t\t\t\t\tIt seems you already are a member of this site.\t\t\t\t\t\t\t\t</div>\n\t\n</div>"
+  },
+  {
+   "marker": "þmodule \"Clone\"þ",
+   "output": "<a class=\"button\" href=\"javascript:;\" \n  onclick=\"WIKIDOT.modules.CloneModule.click(event, 5301522);\">Clone this site</a>"
+  },
+  {
+   "marker": "þmodule \"ForumMiniRecentThreads\" limit%3D%222.5%22 þ",
+   "output": "<div class=\"error-block\">An error occurred when processing your request.</div>"
+  },
+  {
+   "marker": "þmodule \"ForumMiniRecentPosts\" limit%3D%222.5%22 þ",
+   "output": "<div class=\"error-block\">An error occurred when processing your request.</div>"
+  },
+  {
+   "marker": "þmodule \"ForumMiniActiveThreads\" limit%3D%222.5%22 þ",
+   "output": "<div class=\"forum-mini-stat\">\n\t</div>"
+  }
+ ]
+}

@@ -26,7 +26,7 @@ function checkRenderOptions() {
     foreach (array('Table', 'Tableadv', 'Deflist', 'Form', 'Footnoteblock') as $rule) {
         checkContract($dispatch($rule, array('type' => 'unsupported')) === '', 'unsupported subtype ' . $rule);
     }
-    checkContract($dispatch('Module', array('moduleName' => 'Comments')) === '', 'caller-managed module');
+    checkContract($dispatch('Module', array('moduleName' => 'Comments')) === "\xC3\xBEmodule \"Comments\"\xC3\xBE", 'caller-managed module');
     $dispatch('Anchor', array('type' => 'start'));
     $dispatch('Bibcite', array('label' => 'unknown'));
     $dispatch('Html', array('text' => 'x'));
