@@ -309,7 +309,8 @@ class Text_Wiki_Internal_ExplicitListParser
                                 && $this->isTok($pelm[2], $this->rule, 'explicit_item_end'));
                             // REFCORR394: the closer owns exactly one line break. Text
                             // on the next line joins the last item directly; only a
-                            // blank line leaves a break behind.
+                            // blank line leaves a break behind. A native list brings
+                            // two of its own, which end the paragraph (REFCORR403).
                             $ownsOnlyBreak = preg_match('/^\n[ \t]*\S/', substr($source, $pos)) === 1;
                             $nestedInUpper = ($foundIdx > 0 && !empty($stack[$foundIdx - 1]['is_upper']));
                             // REFCORR399: a list without content leaves its break visible.
@@ -323,7 +324,7 @@ class Text_Wiki_Internal_ExplicitListParser
                             } elseif (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
                                 && !$nextIsContainerClose && !$prevEndedExplicitList && !$ownsOnlyBreak
                                 && !$nestedInUpper) {
-                                $out .= "\n";
+                                $out .= str_repeat("\n", max(1, strspn($source, "\n", $pos) - 1));
                             }
                             while ($pos < $srcLen && $source[$pos] === "\n") { $pos++; }
                         } elseif ($pos >= $srcLen) {
@@ -1263,10 +1264,8 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($cellPrevProse !== '' && $cellPrevProse !== '--'
                         && (substr($cellPrevProse, -1) !== $delim || $prevLineEndsInline)
                         && !$prevLineEndsTableClose) {
-                        $cellListHasPara = !empty($info['scored_li_had_blank']) || $this->hasTok($bodySpan, 'Paragraph');
-                        $cellSep = $cellListHasPara
-                            ? "\n\n"
-                            : $this->addListTok('explicit_raw_nl', array('allow_strike' => true));
+                        // REFCORR403: the opener eats its lead break here as well.
+                        $cellSep = !empty($info['scored_li_had_blank']) || $this->hasTok($bodySpan, 'Paragraph') ? "\n\n" : '';
                         $this->spliceBoundary($source, $sPos, $ePos, $afterEnd, $prevEnd, $leadSepLen, $cellSep);
                     }
                 }
@@ -1337,7 +1336,8 @@ class Text_Wiki_Internal_ExplicitListParser
                 $source = substr($source, 0, $afterEnd) . "\n\n" . substr($rest, strlen($dm[0]) - strlen($dm[3]));
                 continue;
             }
-            if ($scored && preg_match('/^([ \t]*\n(?:[ \t]*\n)*[ \t]*)(' . $d . '(\d+)' . $d . ')/', $rest, $nlNext)
+            // The spaces behind a closer keep the breaks after them (REFCORR403).
+            if ($scored && preg_match('/^(\n+)(' . $d . '(\d+)' . $d . ')/', $rest, $nlNext)
                 && $this->isTokIn($nlNext[3], array($this->rule => array('bullet_list_start', 'number_list_start'), 'Bibliography' => 'start'))) {
                 $source = substr($source, 0, $afterEnd) . substr($rest, strlen($nlNext[1]));
                 continue;

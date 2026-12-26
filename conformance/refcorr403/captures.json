@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "round": "REFCORR403",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr403-mq124": {
+      "slug": "wpr-bh-mq261226-124",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-124",
+      "page_id": "1470398054",
+      "revision_id": "1549247215",
+      "timestamp": "2026-12-26T06:57:15Z",
+      "queue_id": "MQ124",
+      "source": "[[UL]]**a[[/ul]]\n* b**",
+      "source_sha256": "329be1f8b878f39927a6d47ac5c1e732e9fab6a03a26bbf12b20673afcbf09c8",
+      "saved_source_matches": true,
+      "live_html": "<p>**a</p>\n<ul>\n<li>b**</li>\n</ul>",
+      "live_html_sha256": "ce4ae5a9de347f161e5731dcbe663f99beca7c360b1e777eab163cf2cde03ace",
+      "note": "The submitted text had edge whitespace that savePage trimmed; source is the ViewSource read-back."
+    }
+  }
+}
