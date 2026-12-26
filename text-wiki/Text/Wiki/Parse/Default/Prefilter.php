@@ -53,6 +53,11 @@ class Text_Wiki_Parse_Prefilter extends Text_Wiki_Parse {
         $this->wiki->source = str_replace("\r", "\n",
             $this->wiki->source);
         
+        // REFCORR396: U+FFFD recovery needs to know which marked digits began
+        // a paragraph after a line of blanks, and the next step erases that line.
+        preg_match_all('/^[ \t]+\n\xEF\xBF\xBD(\d+)\xEF\xBF\xBD$/m', $this->wiki->source, $m);
+        $this->wiki->vars['ufffd_digits_after_blanks'] = $m[1];
+
         // trim "whitespace lines" 
         $this->wiki->source = preg_replace("/^\s+$/m", '', $this->wiki->source);
         
