@@ -58,8 +58,8 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // and the module name.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
-    // The text behind the match being processed.
-    private $behind = '';
+    // The source and the offset where the match being processed ends.
+    private $matchEnd = array('', 0);
 
     /**
      * 
@@ -83,20 +83,32 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             if ($this->regex) {
                 $source = $this->wiki->source;
                 $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
-                    $this->behind = substr($source, $m[0][1] + strlen($m[0][0]));
+                    $this->matchEnd = array($source, $m[0][1] + strlen($m[0][0]));
                     return $this->process(array_column($m, 0));
                 }, $source, -1, $count, PREG_OFFSET_CAPTURE);
             }
         } while ($oldText !== $this->wiki->source);
     }
 
-    // Whether a [[/module]] line that no later module claims is left behind the
-    // match. The rule itself takes out what later modules claim. A bracket
-    // stands for each match, so that text behind it on the same line does not
-    // start a line.
+    // Whether a [[/module]] line behind the match is left over by the modules
+    // that open there. A module with a blank body claims no closer (REFCORR88).
     private function closerFollows() {
-        $rest = preg_replace($this->regex, ']', ']' . $this->behind);
-        return preg_match('/^\[\[\/module\]\]/im', $rest) === 1;
+        list($source, $offset) = $this->matchEnd;
+        preg_match_all('/^\[\[(?:(\/)module\]\]|module\s+[a-z0-9_\-\/]+(?:\s+.*?)?\]\] *\n)/ism', $source, $lines, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $offset);
+        $bodies = array();
+        foreach ($lines as $line) {
+            if (!isset($line[1])) {
+                $bodies[] = $line[0][1] + strlen($line[0][0]);
+                continue;
+            }
+            do {
+                if (!$bodies) {
+                    return true;
+                }
+                $body = array_pop($bodies);
+            } while (trim(substr($source, $body, $line[0][1] - $body)) === '');
+        }
+        return false;
     }
 
     function process($matches) {
