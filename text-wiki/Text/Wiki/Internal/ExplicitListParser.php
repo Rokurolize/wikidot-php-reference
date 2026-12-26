@@ -849,15 +849,19 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         $crossing = array();
         foreach ($itemPairs as $itemPair) {
-            if ($innermost[$itemPair[0]] !== $innermost[$itemPair[1]]) {
-                $crossing[$itemPair[0]] = $crossing[$itemPair[1]] = true;
+            if ($innermost[$itemPair[0]] === $innermost[$itemPair[1]]) {
+                continue;
+            }
+            $crossing[$itemPair[0]] = $crossing[$itemPair[1]] = true;
+            // The pair has used up a closer that an unpaired opener inside it
+            // would otherwise claim; that opener stays literal.
+            foreach ($items as $item) {
+                if ($item['type'] === 'O' && $item['idx'] > $itemPair[0] && $item['idx'] < $itemPair[1]) {
+                    $crossing[$item['idx']] = false;
+                }
             }
         }
-        // The crossing pair has used up a closer that an opener inside it
-        // would otherwise claim; that opener stays literal.
-        return $crossing ? $crossing + array_fill_keys(array_keys(array_filter($items, function ($item) {
-            return $item['type'] === 'O';
-        })), false) : $crossing;
+        return $crossing;
     }
     protected function countLiClosersInScope(array $matches, $startIdx, $outerDepth = 1, $initialListDepth = 0)
     {
