@@ -258,19 +258,18 @@ class Text_Wiki_Parse_Div extends Text_Wiki_Parse {
                         // so the enclosing div pairs with that [[/div]].
                         $acceptOp = false;
                     } else {
-                        $evEndCheck = $opPos + strlen($om[0]);
-                        $neededClosers = $openDepth + 1;
-                        $foundClosers = 0;
-                        $scanClose = $evEndCheck;
-                        while ($foundClosers < $neededClosers) {
-                            $nextClose = stripos($src, '[[/div]]', $scanClose);
-                            if ($nextClose === false) {
-                                break;
-                            }
-                            $foundClosers++;
-                            $scanClose = $nextClose + 8;
+                        // REFCORR402: the recursion is atomic. This opener takes
+                        // its nested pairs and its own closer first, and the
+                        // enclosing divs need what is left.
+                        preg_match_all('/\[\[div_?(?:\s.*?)?\]\] *\n|(\[\[\/div\]\])/msi', $src, $ahead, PREG_SET_ORDER, $opPos + strlen($om[0]));
+                        $aheadEvents = array(array('type' => 'O', 'index' => 0));
+                        foreach ($ahead as $am) {
+                            $aheadEvents[] = array('type' => isset($am[1]) ? 'C' : 'O', 'index' => count($aheadEvents));
                         }
-                        $acceptOp = ($foundClosers >= $neededClosers);
+                        $aheadPairs = Text_Wiki_Internal_WikidotRecursiveScanner::pairEvents($aheadEvents);
+                        $acceptOp = $aheadPairs && $aheadPairs[0][0]['index'] === 0
+                            && count(array_filter(array_slice($aheadEvents, $aheadPairs[0][1]['index'] + 1),
+                                function ($event) { return $event['type'] === 'C'; })) >= $openDepth;
                     }
                 }
                 if ($acceptOp) {

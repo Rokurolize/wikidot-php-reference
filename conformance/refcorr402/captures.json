@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR402",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr402-mq260": {
+      "slug": "wpr-bh-mq261226-260",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-260",
+      "page_id": "1470398953",
+      "revision_id": "1549250560",
+      "timestamp": "2026-12-26T11:06:58Z",
+      "queue_id": "MQ260",
+      "source": "[[ul]][[OL]][[li]]a\n\nb[[/ul]][[/li]]\n\n----\n\n[[ul]][[OL]][[li]]a\n\n: t : d[[/ul]][[/li]]\n\n----\n\n[[ul]][[OL]][[li]]||a||b||\n\nc[[/ul]][[/li]]",
+      "source_sha256": "134ec205f206792dad6cc1cfd8c42f5c32822eae9bcc14973e46cd5e9cc013ff",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>ab\n<hr />\n<ul>\n<li style=\"list-style: none\">[[OL]]</li>\n<li>a\n<dl>\n<dt>t</dt>\n<dd>d</dd>\n</dl>\n</li>\n</ul>\n<hr />\n<p>[[ul]][[OL]][[li]]||a||b||</p>\n<p>c</p>\n</li>\n</ul>\n[[/li]]",
+      "live_html_sha256": "3e6f21a13679ce9696caf834cf972c043fe51863770b060c99edf40fecfae17b"
+    }
+  }
+}

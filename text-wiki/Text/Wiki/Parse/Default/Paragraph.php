@@ -119,14 +119,11 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $this->scopedScoredSpans = array();
         $this->initSkipMaps();
         $hasTableadv = false;
-        $hasInlineListLead = false;
         $hasScopedAnchorContainer = false;
         foreach ($this->wiki->tokens as $tok) {
             $r = isset($tok[0]) ? $tok[0] : '';
             if ($r === 'Tableadv') {
                 $hasTableadv = true;
-            } elseif ($r === 'List' && !empty($tok[1]['inline_list_lead'])) {
-                $hasInlineListLead = true;
             } elseif ($r === 'Tabview' || $r === 'Collapsible' || $r === 'Divalign'
                 || ($r === 'Div' && empty($tok[1]['scored']))) {
                 $hasScopedAnchorContainer = true;
@@ -144,9 +141,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             $this->collectScopedScoredAnchors();
         }
         parent::parse();
-        if ($hasInlineListLead) {
-            $this->collapseInlineListLeadSeparators();
-        }
     }
 
     /**
@@ -409,33 +403,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     }
 
     /**
-     * REFCORR94 (#2454): List.php injects a synthetic `\n\n` after a
-     * prose line preceding an explicit [[ul]]/[[ol]] so Paragraph wraps the
-     * lead line in <p>...</p>. Once Paragraph finishes, replace that synthetic
-     * `\n\n` with an explicit_raw_nl token so downstream inline rules
-     * (Underline `__`, Strikethrough `--`) can pair across the list.
-     */
-    protected function collapseInlineListLeadSeparators() {
-        $delim = $this->wiki->delim;
-        $d = preg_quote($delim, '/');
-        $pattern = '/(' . $d . '(\d+)' . $d . ')(' . $d . '(\d+)' . $d . ')\n\n(?=' . $d . '(\d+)' . $d . ')/';
-        $self = $this;
-        $this->wiki->source = preg_replace_callback($pattern, function ($m) use ($self) {
-            $brTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
-            $pEndTok = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
-            $listTok = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
-            if ($brTok !== null && $brTok[0] === 'List' && !empty($brTok[1]['inline_list_lead'])
-                && $pEndTok !== null && $pEndTok[0] === 'Paragraph'
-                && isset($pEndTok[1]['type']) && $pEndTok[1]['type'] === 'end'
-                && $listTok !== null && $listTok[0] === 'List'
-                && isset($listTok[1]['type']) && $listTok[1]['type'] === 'explicit_list_start') {
-                return $m[1] . $m[3];
-            }
-            return $m[0];
-        }, $this->wiki->source);
-    }
-
-    /**
      * Advanced-table tokens are hard paragraph boundaries on live even when
      * inline bytes are glued to the token. Newline has already run, so raw
      * blank lines inserted here are paragraph layout only: they cannot become
@@ -590,7 +557,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $seenNewlineBeforeBlock = false;
         $seenCodeInsideExplicitList = false;
         $seenTextInsideExplicitList = false;
-        $seenScoredListLead = false;
         $seenExplicitListEndBeforeBlock = false;
         $seenSplitLeadInsideExplicitList = false;
         $seenStandaloneBlock = false;
@@ -607,9 +573,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 $ruleLower = strtolower($tok[0]);
                 if (!$seenBlock && $ruleLower === 'newline') {
                     $seenNewlineBeforeBlock = true;
-                }
-                if (!$seenBlock && $ruleLower === 'list' && !empty($tok[1]['scored_list_lead'])) {
-                    $seenScoredListLead = true;
                 }
                 if ($firstBlockIsExplicitList && $depth > 0 && $ruleLower === 'code') {
                     $seenCodeInsideExplicitList = true;
@@ -754,7 +717,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         if ($firstBlockIsExplicitList
             && (($depth === 0 && !$seenExplicitListEndBeforeBlock)
                 || $seenTextInsideExplicitList
-                || $seenScoredListLead
                 || ($seenExplicitListEndBeforeBlock && $seenSplitLeadInsideExplicitList))
             && !$seenNewlineBeforeBlock && !$seenCodeInsideExplicitList) {
             return false;
@@ -1124,10 +1086,6 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                 }
                 if (($type === 'bullet_item_end' || $type === 'number_item_end')
                     && !$this->runHasNonCloseAfterNativeListItemEnd($segments)) {
-                    return $run;
-                }
-                if ($type === 'explicit_br_no_nl'
-                    && (!empty($tok[1]['quote_list_lead']) || !empty($tok[1]['bare_list_lead']))) {
                     return $run;
                 }
                 if ($type === 'explicit_list_start') {

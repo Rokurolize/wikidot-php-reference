@@ -85,7 +85,6 @@ function checkListSegments() {
     $end = $w->addToken('Blockquote', array('type'=>'end'));
     checkContract(invokeRule($lists, 'trimBeforeListClose', $end."\n", preg_quote($w->delim, '/')) === $end, 'quote closer');
     checkContract(invokeRule($lists, 'hasTrailingBlankLineAfterListClose', "\n\ntail", 0), 'blank after list');
-    checkContract(!invokeRule($lists, 'hasScoredTrailingSpaceBlankLineAfterLiClose', '', 0), 'absent closer');
     checkContract(!invokeRule($lists, 'isInsideOpenTableCell', '[[tablex]][[cell]]', '[[/cell]][[/table]]'), 'partial table');
     checkContract(!invokeRule($lists, 'prevLineEndsValidTableadv', '[[/table]]', ''), 'unmatched table');
     checkContract(invokeRule($lists, 'countLiClosersInScope', array(array(4=>array('ul'))), 0, 1, 1) === 0, 'closer budget');
