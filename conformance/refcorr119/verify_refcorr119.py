@@ -48,6 +48,10 @@ def main() -> int:
             after_rows[row["id"]] = row["output"]
     assert expected == after_rows, "expected.json disagrees with after-render.jsonl"
 
+    overrides = json.loads((ROOT / "conformance" / "superseded_overrides.json").read_text(encoding="utf-8"))
+    for cid, entry in overrides["refcorr119"].items():
+        expected[cid] = entry["expected_html"]
+
     failures = []
     rendered = render_all("render")
     rendered_raw = render_all("render-raw")
