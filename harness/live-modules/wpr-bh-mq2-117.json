@@ -5,7 +5,11 @@
  "timestamp": "2026-12-26T15:07:01Z",
  "modules": [
   {
-   "marker": "þmodule \"ListPages\" created_by%3D%22LORDXVNV%22+separate%3D%22no%22+order%3D%22rating+desc%22+perPage%3D%22250%22+tags%3D%22%2Bscp%22+prependLine%3D%22%7C%7C%7C%7C%7E+%5B%5Bsize+120%25+module_body%3D%22SCPs%255B%255B%252Fsize%255D%255D%2B%257C%257C%2522%255D%255D%250A%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "marker": "þmodule \"Rate\"þ",
+   "output": "<div class=\"page-rate-widget-box\"><span class=\"rate-points\">rating:&nbsp;<span class=\"number prw54353\">0</span></span><span class=\"rateup btn btn-default\"><a title=\"I like it\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)\">+</a></span><span class=\"cancel btn btn-default\"><a title=\"Cancel my vote\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)\">x</a></span></div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22LORDXVNV%22+separate%3D%22no%22+order%3D%22rating+desc%22+perPage%3D%22250%22+tags%3D%22%2Bscp%22+prependLine%3D%22%7C%7C%7C%7C%7E+%5B%5Bsize+120%25%5D%5DSCPs%5B%5B%2Fsize%5D%5D+%7C%7C%22+module_body%3D%22%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
    "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\"><span style=\"font-size:120%;\">SCPs</span></th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
   },
   {
