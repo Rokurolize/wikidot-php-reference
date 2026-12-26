@@ -85,7 +85,7 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
                     $trailEdgeCells[(int)$tid] = true;
                 }
             } elseif (is_array($tok) && $tok[0] === 'List' && isset($tok[1]['type'])
-                && (($tok[1]['type'] === 'explicit_raw_nl' && empty($tok[1]['allow_strike']))
+                && ($tok[1]['type'] === 'explicit_raw_nl'
                     || ($tok[1]['type'] === 'explicit_empty' && !empty($tok[1]['blank_sep'])))) {
                 $lineBarriers[(int)$tid] = true;
             }
@@ -173,8 +173,7 @@ class Text_Wiki_Parse_Strikethrough extends Text_Wiki_Parse {
             foreach ($tm[1] as $tid) {
                 $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
                 if ($tok !== null && $tok[0] === 'List'
-                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl'
-                    && empty($tok[1]['allow_strike'])) {
+                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
                     return $matches[0] . (isset($matches[2]) ? $matches[2] : '');
                 }
             }
