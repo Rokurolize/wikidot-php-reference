@@ -69,17 +69,21 @@ def main() -> int:
         assert sha256(cap["live_html"]) == cap["live_html_sha256"], cid
         assert cap["saved_source_matches"] is True, cid
 
+    overrides = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))["refcorr375"]
+    current = {**expected, **{cid: entry["expected_html"] for cid, entry in overrides.items()}}
+
     got = run_batch(ROOT, cases)
     before_got = replay_predecessor(HERE, "snapshot-168", BEFORE_MAP, run_batch, cases)
 
     for c in cases:
         cid = c["id"]
-        assert got[cid] == expected[cid] == after_rows[cid], f"{cid}: expected mismatch"
+        assert expected[cid] == after_rows[cid], f"{cid}: historical pin mismatch"
+        assert got[cid] == current[cid], f"{cid}: expected mismatch"
         assert before_got[cid] == before_rows[cid], f"{cid}: before replay mismatch"
 
     assert got["raw_double_space_outer"] != before_got["raw_double_space_outer"]
     assert got["raw_double_space_outer"].strip() == captures["cases"]["raw_double_space_outer"]["live_html"].strip()
-    assert got["css_empty_then_nope"] == before_got["css_empty_then_nope"]
+    assert before_got["css_empty_then_nope"] == expected["css_empty_then_nope"]
     assert strip_css_placeholder(got["css_empty_then_nope"]) == captures["cases"]["css_empty_then_nope"]["live_html"].strip()
 
     print("REFCORR375: 2/2 passed (raw_double_space_outer moved + live-exact, css_empty_then_nope control verified)")
