@@ -346,12 +346,13 @@ class Text_Wiki_Internal_ExplicitListParser
                             $ownsOnlyBreak = preg_match('/^\n[ \t]*\S/', substr($source, $pos)) === 1;
                             $nestedInUpper = ($foundIdx > 0 && !empty($stack[$foundIdx - 1]['is_upper']));
                             // REFCORR399: a list without content leaves its break visible.
-                            if (empty($stack[$foundIdx]['scored'])
+                            // Table and Deflist need the line start itself.
+                            if (!$ownsOnlyBreak && empty($stack[$foundIdx]['scored'])
                                 && trim(preg_replace('/' . $d . '\d+' . $d . '/', '', substr($out, $stack[$foundIdx]['start_out']))) === ''
                                 && !$stack[$foundIdx]['has_li']
                                 && !Text_Wiki_Internal_TokenStream::anyToken(substr($out, $stack[$foundIdx]['start_out']), $this->wiki->tokens,
                                     function ($tk) { return $tk[0] !== $this->rule; }, $delim)) {
-                                $out .= $this->wiki->addToken('Newline', array());
+                                $out .= preg_match('/^(?:\|\||: )/', $afterCloseNl) === 1 ? "\n" : $this->wiki->addToken('Newline', array());
                             } elseif (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
                                 && !$nextIsContainerClose && !$prevEndedExplicitList && !$ownsOnlyBreak
                                 && !$nestedInUpper) {
