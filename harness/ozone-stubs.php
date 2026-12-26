@@ -365,7 +365,8 @@ class RefOzoneUser {
 
 // The captured Wikidot user directory: unix name => id, display name, avatar
 // hash. "unix_name" is present when the account was renamed and live answers
-// the old name with the new one.
+// the old name with the new one. A name outside the directory is an unknown
+// user, as it is on live.
 function ref_live_users() {
     static $users = null;
     if ($users === null) {
@@ -409,8 +410,7 @@ class DB_OzoneUserPeer {
         }
         $user = ref_live_users()[$unixName] ?? null;
         if ($user === null) {
-            return $unixName === '' ? null
-                : new RefOzoneUser(ref_user_id($unixName), $unixName, $unixName);
+            return null;
         }
         return new RefOzoneUser($user['id'], $user['name'], $user['unix_name'] ?? $unixName, $user['avatar']);
     }
