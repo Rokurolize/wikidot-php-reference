@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR397",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr397-mq185": {
+      "slug": "wpr-bh-mq261226-185",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-185",
+      "page_id": "1470398635",
+      "revision_id": "1549248865",
+      "timestamp": "2026-12-26T08:57:52Z",
+      "queue_id": "MQ185",
+      "source": "[[footnote]]a\\\nb[[/footnote]] [[div]]\na\n\\\nb\n[[/div]]",
+      "source_sha256": "fd53499965002cafeda010d854e0f72cbf39e0008b12f22b1017d8daa59736f3",
+      "saved_source_matches": true,
+      "live_html": "<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup>\n<div>\n<p>a<br />\nb</p>\n</div>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. ab</div>\n</div>",
+      "live_html_sha256": "e44d0f53ec95ee9fdb43567818e6b7d913b0a1fe3c1c71f32f9b790a45dbb144"
+    }
+  }
+}
