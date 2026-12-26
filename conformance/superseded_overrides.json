@@ -407,9 +407,9 @@
   },
   "refcorr371": {
     "refcorr371-social-user": {
-      "expected_html": "<p>þmodule &quot;wiki/social/SocialBookmarksModule&quot;þ</p>\n<p>þmodule &quot;wiki/social/SocialBookmarksModule&quot; sites%3D%22delicious+digg%22 þ</p>\n<p><span class=\"printuser avatarhover\"><a href=\"https://www.wikidot.com/user:info/wikidot\" onclick=\"WIKIDOT.page.listeners.userInfo(5502157); return false;\"><img class=\"small\" src=\"https://www.wikidot.com/avatar.php?userid=5502157&amp;size=small\" alt=\"wikidot\" style=\"background-image:url(https://www.wikidot.com/userkarma.php?u=5502157)\" /></a><a href=\"https://www.wikidot.com/user:info/wikidot\" onclick=\"WIKIDOT.page.listeners.userInfo(5502157); return false;\">wikidot</a></span></p>",
-      "superseded_by": "REFCORR389",
-      "reason": "REFCORR389: live avatar URLs never carry the timestamp=0 parameter the harness used to append."
+      "expected_html": "<p>þmodule &quot;wiki/social/SocialBookmarksModule&quot;þ</p>\n<p>þmodule &quot;wiki/social/SocialBookmarksModule&quot; sites%3D%22delicious+digg%22 þ</p>\n<p><span class=\"error-inline\"><em>wikidot</em> does not match any existing user name</span></p>",
+      "superseded_by": "REFCORR390",
+      "reason": "REFCORR390: the captured live page itself renders [[*user wikidot]] as an unknown user; the pinned account was made up by the harness."
     }
   }
 }

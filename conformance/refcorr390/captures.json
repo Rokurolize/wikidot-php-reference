@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "round": "REFCORR390",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr390-mq004": {
+      "slug": "wpr-bh-mq261226-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-04",
+      "page_id": "1470397255",
+      "revision_id": "1549244390",
+      "timestamp": "2026-12-26T02:57:14Z",
+      "queue_id": "MQ004",
+      "source": "%%title_linked%% by [[*user %%created_by%%]] (%%created_at%%)\n[[/module]]",
+      "source_sha256": "7dc59f773915a998b1b86d4720facc5e28c86962ce605a99fc2b823b33ee9b2b",
+      "saved_source_matches": true,
+      "live_html": "<p>%%title_linked%% by <span class=\"error-inline\"><em>%%created_by%%</em> does not match any existing user name</span> (%%created_at%%)<br />\n[[/module]]</p>",
+      "live_html_sha256": "82c501bc01454b5e37145dfc302d7ab21777d50e073dcc6d38b902a28510145b",
+      "note": "The submitted text had edge whitespace that savePage trimmed; source is the ViewSource read-back."
+    }
+  }
+}
