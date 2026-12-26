@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR401",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr401-mq032": {
+      "slug": "wpr-bh-mq261226-32",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-32",
+      "page_id": "1470397411",
+      "revision_id": "1549245028",
+      "timestamp": "2026-12-26T03:56:01Z",
+      "queue_id": "MQ032",
+      "source": "> [[OL_]]t3\n\nt5\n[[/ul]]",
+      "source_sha256": "b9dba49b9d04daecfc686346f856635107517b5bc139b45111b9c9dba6aacc49",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>t3</blockquote>\nt5",
+      "live_html_sha256": "72fba88fd1455c4bd470c37892822db2325d017c45cc81e558addb518b543703"
+    }
+  }
+}
