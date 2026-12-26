@@ -181,10 +181,13 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         $bareFollowingBlocks = array('Horiz' => true, 'Clearfloat' => true, 'Heading' => true, 'Code' => true, 'Math' => true, 'Note' => true, 'Toc' => true, 'Div' => true, 'Blockquote' => true, 'Collapsible' => true, 'List' => true);
         foreach ($scoredAnchors as $endTok => $startTok) {
             $followedByBareBlock = false;
+            $followedByAlignedImage = false;
             if (preg_match('/' . preg_quote($endTok, '/') . '\n+' . $delimQ . '(\d+)' . $delimQ . '/', $this->wiki->source, $hm)
                 && isset($this->wiki->tokens[(int)$hm[1]])) {
                 $nextTok = $this->wiki->tokens[(int)$hm[1]];
                 $nextRule = $nextTok[0];
+                // REFCORR397: an aligned image ends the paragraph itself.
+                $followedByAlignedImage = $nextRule === 'Image' && !empty($nextTok[1]['align']);
                 if (isset($bareFollowingBlocks[$nextRule])) {
                     if ($nextRule === 'Heading') {
                         $followedByBareBlock = isset($nextTok[1]['type'])
@@ -219,7 +222,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             }
             if ($followedByBareBlock) {
                 $scoredBeforeBlock[$endTok] = true;
-            } elseif (!isset($presentTokens[$startTok]) && !$precededByTableEnd) {
+            } elseif ($followedByAlignedImage || (!isset($presentTokens[$startTok]) && !$precededByTableEnd)) {
                 $this->scopedScoredAnchors[$endTok] = true;
             }
         }
@@ -760,7 +763,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
             return false;
         }
         return $seenBlock && ($seenLead
-            || ($seenFootnoteLead && $firstBlockRule === 'footnoteblock'));
+            || $seenFootnoteLead);
     }
 
     protected function runIsEmptyLeadBlockLeadSegments(array $segments) {
@@ -827,7 +830,9 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                             || $rule === 'code')) {
                         // REFCORR123 (#181) / REFCORR124 (#192): [[a]] or [[size]]
                         // leading into [[ul]]/[[ol]] wraps its lead in <p> on live Wikidot.
-                        if ($seenAnchorOrSizeStart && $rule === 'list' && $sub === 'explicit_list_start') {
+                        // REFCORR397: so does an item whose uppercase [[UL]] opened no list.
+                        if ($rule === 'list' && ($sub === 'explicit_item_start'
+                            || ($seenAnchorOrSizeStart && $sub === 'explicit_list_start'))) {
                             return false;
                         }
                         // A start-typed token opens a span (depth 1); a
@@ -1114,8 +1119,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
                     return $run;
                 }
                 if ($type === 'explicit_list_end' && !empty($tok[1]['no_li_root'])
-                    && (($hasExplicitListStart && !$this->runHasScoredAnchorAfterListEnd($segments))
-                        || !$this->runHasTrailingTextAfterListEnd($segments))) {
+                    && !$this->runHasTrailingTextAfterListEnd($segments)) {
                     return $run;
                 }
                 if (($type === 'bullet_item_end' || $type === 'number_item_end')
