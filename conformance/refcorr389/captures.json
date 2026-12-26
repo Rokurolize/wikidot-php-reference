@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR389",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr389-mq2-0057": {
+      "slug": "wpr-bh-mq2-57",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2-57",
+      "page_id": "1470399434",
+      "revision_id": "1549252262",
+      "timestamp": "2026-12-26T13:07:03Z",
+      "queue_id": "MQ2-0057",
+      "source": "This is [[*user aismallard]]'s workbench. Might have stuff on it, or not.",
+      "source_sha256": "89c9a532ec260070c9c9b25cf481b50b9ef22bc5893214ec407a4d57f8ab84d4",
+      "saved_source_matches": true,
+      "live_html": "<p>This is <span class=\"printuser avatarhover\"><a href=\"https://www.wikidot.com/user:info/aismallard\" onclick=\"WIKIDOT.page.listeners.userInfo(4598089); return false;\"><img class=\"small\" src=\"https://www.wikidot.com/avatar.php?userid=4598089&amp;size=small&amp;v=99a712c67cbc9a0be583182910c73650\" alt=\"aismallard\" style=\"background-image:url(https://www.wikidot.com/userkarma.php?u=4598089)\" /></a><a href=\"https://www.wikidot.com/user:info/aismallard\" onclick=\"WIKIDOT.page.listeners.userInfo(4598089); return false;\">aismallard</a></span>'s workbench. Might have stuff on it, or not.</p>",
+      "live_html_sha256": "77df7076dd3441a03e8b93f7471a692a0c0ef101021f99dd3f71494cec388ab0"
+    }
+  }
+}

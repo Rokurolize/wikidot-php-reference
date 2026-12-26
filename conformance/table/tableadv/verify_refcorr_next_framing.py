@@ -42,7 +42,9 @@ def main():
     expected = purify_stage2_map(ROOT, expected)
     captures = json.loads(CAPTURES.read_text(encoding="utf-8"))
     framing = json.loads(FRAMING.read_text(encoding="utf-8"))
-    stdin = "".join(json.dumps(c, separators=(",", ":")) + "\n" for c in cases)
+    # The expected renders carry the ids the harness invented for these users.
+    users = {name: {} for name in ("adri3n", "etoisle", "lurkd", "placeholder-mcd")}
+    stdin = "".join(json.dumps({**c, "users": users}, separators=(",", ":")) + "\n" for c in cases)
     proc = subprocess.run(
         ["php", str(ROOT / "harness" / "batch.php"), "render"],
         input=stdin, capture_output=True, text=True, cwd=ROOT)
@@ -57,9 +59,10 @@ def main():
     bad_expected, bad_render, bad_live = [], [], []
     # User-avatar parity addendum: harness/ozone-stubs.php fixed double-escaped
     # &amp;amp;size=small&amp;amp;timestamp=0 -> &amp;size=small&amp;timestamp=0;
-    # keep refcorr-next-framing-expected.json untouched as historical provenance.
+    # REFCORR389 then dropped timestamp=0, which live never sends. Keep
+    # refcorr-next-framing-expected.json untouched as historical provenance.
     def _reconcile_avatar(s):
-        return s.replace('&amp;amp;size=small&amp;amp;timestamp=0', '&amp;size=small&amp;timestamp=0')
+        return s.replace('&amp;amp;size=small&amp;amp;timestamp=0', '&amp;size=small')
     for c in cases:
         cid = c["id"]
         r = renders.get(cid)

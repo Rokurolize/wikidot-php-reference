@@ -23,13 +23,18 @@ BEFORE_MAP = {
 }
 
 
+# These pins are about name canonicalization, not about who exists: the case
+# brings its own directory, with the ids the harness invented when they were made.
+USERS = {name: {} for name in ("lubomir", "kubomir", "sahin", "ahin", "test", "est", "foo", "oo", "lukasz")}
+
+
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
     payload = "".join(
-        json.dumps({"id": c["id"], "source": c["source"]}, ensure_ascii=False) + "\n"
+        json.dumps({"id": c["id"], "source": c["source"], "users": USERS}, ensure_ascii=False) + "\n"
         for c in cases
     )
     proc = subprocess.run(
