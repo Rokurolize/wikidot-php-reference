@@ -127,11 +127,14 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
             $line = substr($content, $offset, $lineEnd - $offset);
             if (preg_match('/^[ \t]+$/', $line) && $hasNewline) {
                 $line = ' ';
-            } elseif (!($hasNewline && preg_match('/\[\[(?:note|li|\/tab|tab(?:\s[^\]]*)?|collapsible(?:\s[^\]]*)?)\]\][ \t]+$/i', $line))) {
+            } elseif (!($hasNewline && preg_match('/\[\[(?:note|li|\/tab|tab(?:\s[^\]]*)?|collapsible(?:\s[^\]]*)?)\]\][ \t]+$/i', $line))
+                && !($hasNewline && preg_match('/(?:^|[ \t]):[ \t]+$/', $line))) {
                 // REFCORR154 (#291): preserve trailing spaces after [[note]] before \n
                 // so the downstream Note rule does not falsely parse `[[note]] \n` as
                 // a <div class="wiki-note"> block; Newline/Tighten still trim the
                 // space before <br /> when rendered as literal text.
+                // REFCORR406: the same goes for the space after a `: ` that ends
+                // the line. Deflist needs it to see a term without a value.
                 $line = preg_replace('/[ \t]+$/', '', $line);
             }
             $stripped .= $line . ($hasNewline ? "\n" : '');
