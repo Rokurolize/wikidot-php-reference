@@ -1320,7 +1320,10 @@ class Text_Wiki {
                 while ($j < $n && $bytes[$j] !== "\xFF") {
                     $j++;
                 }
-                $html .= substr($bytes, $i, $j - $i);
+                // The REFCORR396 mark sits between a digit and a delimiter.
+                $run = substr($bytes, $i, $j - $i);
+                $html .= $j < $n && !empty($this->vars['ufffd_after_blanks'])
+                    ? preg_replace('/(?<=\d)\x02\z/', '', $run) : $run;
                 $i = $j;
                 continue;
             }
@@ -1349,11 +1352,22 @@ class Text_Wiki {
                 while ($digitEnd < $n && ctype_digit($bytes[$digitEnd])) {
                     $digitEnd++;
                 }
+                $afterBlanks = $digitEnd < $n && $bytes[$digitEnd] === "\x02";
+                if ($afterBlanks) {
+                    $digitEnd++;
+                }
                 if ($digitEnd < $n && $bytes[$digitEnd] === "\xFF"
                     && ($origin[$digitEnd] === 'O' || $origin[$digitEnd] === 'L')) {
                     $collisionId = (int)substr($bytes, $i + 1, $digitEnd - $i - 1);
                     if (isset($this->tokens[$collisionId])) {
                         $html .= $this->renderTokenId($collisionId);
+                        $i = $digitEnd + 1;
+                        continue;
+                    }
+                    // REFCORR396: after a line of blanks live closes the pair
+                    // here, so the next placeholder still renders.
+                    if ($afterBlanks && $origin[$digitEnd] === 'L') {
+                        $html .= rtrim(substr($bytes, $i + 1, $digitEnd - $i - 1), "\x02");
                         $i = $digitEnd + 1;
                         continue;
                     }
@@ -1832,6 +1846,14 @@ class Text_Wiki {
 
         // force the options to be an array
         settype($options, 'array');
+
+        if (!empty($this->vars['ufffd_after_blanks'])) {
+            array_walk_recursive($options, function (&$value) {
+                if (is_string($value)) {
+                    $value = preg_replace('/(?<=\d)\x02(?=\xEF\xBF\xBD|\xFF|\z)/', '', $value);
+                }
+            });
+        }
 
         // add the token
         $this->tokens[$id] = array(
