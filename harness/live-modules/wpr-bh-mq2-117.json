@@ -1,0 +1,24 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2-117",
+ "page_id": "1470399771",
+ "revision_id": "1549253844",
+ "timestamp": "2026-12-26T15:07:01Z",
+ "modules": [
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22LORDXVNV%22+separate%3D%22no%22+order%3D%22rating+desc%22+perPage%3D%22250%22+tags%3D%22%2Bscp%22+prependLine%3D%22%7C%7C%7C%7C%7E+%5B%5Bsize+120%25+module_body%3D%22SCPs%255B%255B%252Fsize%255D%255D%2B%257C%257C%2522%255D%255D%250A%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\"><span style=\"font-size:120%;\">SCPs</span></th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22LORDXVNV%22+separate%3D%22no%22+order%3D%22rating+desc%22+perPage%3D%22250%22+tags%3D%22%2Btale%22+prependLine%3D%22%7C%7C%7C%7C%7E+%5B%5Bsize+120%25%5D%5DTales%5B%5B%2Fsize%5D%5D+%7C%7C%22+module_body%3D%22%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\"><span style=\"font-size:120%;\">Tales</span></th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22LORDXVNV%22+separate%3D%22no%22+order%3D%22rating+desc%22+perPage%3D%22250%22+tags%3D%22%2Bgoi-format%22+prependLine%3D%22%7C%7C%7C%7C%7E+%5B%5Bsize+120%25%5D%5DGOI+Formats%5B%5B%2Fsize%5D%5D+%7C%7C%22+module_body%3D%22%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\"><span style=\"font-size:120%;\">GOI Formats</span></th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22LORDXVNV%22+separate%3D%22no%22+order%3D%22rating+desc%22+perPage%3D%22250%22+tags%3D%22%2Bhub%22+prependLine%3D%22%7C%7C%7C%7C%7E+%5B%5Bsize+120%25%5D%5DHubs%5B%5B%2Fsize%5D%5D+%7C%7C%22+module_body%3D%22%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\"><span style=\"font-size:120%;\">Hubs</span></th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  }
+ ]
+}

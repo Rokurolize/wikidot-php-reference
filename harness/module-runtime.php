@@ -48,8 +48,7 @@ function ref_serve_modules($html, $pageName) {
         }
         switch (strtolower($m[1])) {
             case 'css':
-                // The stylesheet itself goes to the page head.
-                return "\n\n";
+                return ref_serve_css($m[2] ?? '');
             case 'rate':
                 return REF_UNRATED_WIDGET;
             case 'recentthreads':
@@ -62,4 +61,21 @@ function ref_serve_modules($html, $pageName) {
 function ref_recorded_modules($pageName) {
     $file = __DIR__ . '/live-modules/' . rawurlencode($pageName) . '.json';
     return is_file($file) ? json_decode((string) file_get_contents($file), true)['modules'] : array();
+}
+
+// The stylesheet goes to the page head. show="true" also prints it as a code
+// block.
+function ref_serve_css($encodedAttributes) {
+    $attributes = Text_Wiki_Parse::getAttrs(urldecode($encodedAttributes));
+    if (($attributes['show'] ?? '') !== 'true') {
+        return "\n\n";
+    }
+    require_once 'Text/Wiki/Render/Xhtml/Code.php';
+    $wiki = new Text_Wiki();
+    $code = new Text_Wiki_Render_Xhtml_Code($wiki);
+    $listing = $code->token(array(
+        'text' => urldecode($attributes['module_body'] ?? ''),
+        'attr' => array('type' => 'css'),
+    ));
+    return "\n\n" . trim($listing) . "\n";
 }

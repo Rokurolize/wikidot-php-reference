@@ -108,6 +108,20 @@ class Ozone {
     }
 }
 
+// The wiki every probe page is saved on.
+const REF_LIVE_SITE = 'sandbox-for-codex';
+
+// Captured source of a page on a live site, or null when harness/live-pages/
+// does not hold it. See harness/live-pages/README.md.
+function ref_live_page_source($site, $pageName) {
+    $site = strtolower($site);
+    if ($pageName === '' || !preg_match('/^[a-z0-9][a-z0-9-]*$/D', $site)) {
+        return null;
+    }
+    $file = __DIR__ . '/live-pages/' . $site . '/' . rawurlencode($pageName) . '.wikidot.txt';
+    return is_file($file) ? (string) file_get_contents($file) : null;
+}
+
 class DB_PagePeer {
     private static $inst = null;
     public static function instance() {
@@ -128,6 +142,10 @@ class DB_PagePeer {
         $current = $GLOBALS['REF_CURRENT_PAGE'] ?? null;
         if ($current !== null && $current->getUnixName() === $pageName) {
             return $current;
+        }
+        $source = ref_live_page_source(REF_LIVE_SITE, $pageName);
+        if ($source !== null) {
+            return new RefPage($source, ref_page_id($pageName), array(), null, $pageName);
         }
         return null;
     }
@@ -189,6 +207,11 @@ class DB_PagePeer {
             $titles = $GLOBALS['REF_PAGE_TITLES'] ?? array();
             return new RefPage($pages[$key], ref_page_id($key), array(),
                 $titles[$key] ?? null, $key);
+        }
+        // Pages of other sites come from captured live sources.
+        $source = ref_live_page_source((string) $site, (string) $pageName);
+        if ($source !== null) {
+            return new RefPage($source, ref_page_id($key), array(), null, $key);
         }
         return null;
     }

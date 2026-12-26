@@ -1,0 +1,51 @@
+[[=]]
+------
+[[module Rate]]
+
+[[collapsible hideLocation="both" show="More by LORDXVNV" hide="Hide"]]
+
+------
+
+
+[[div style="font-weight: bold;"]]
+[[div style="text-align: center;"]]
+[[size 120%]]Other works by [[[lordxvnv |LORDXVNV!]]][[/size]]
+[[/div]]
+ 
+[[module ListPages created_by="LORDXVNV" separate="no" order="rating desc" perPage="250" tags="+scp" prependLine="||||~ [[size 120%]]SCPs[[/size]] ||"]]
+|| %%title_linked%% || Rating: %%Rating%% ||
+[[/module]]
+ 
+[[module ListPages created_by="LORDXVNV" separate="no" order="rating desc" perPage="250" tags="+tale" prependLine="||||~ [[size 120%]]Tales[[/size]] ||"]]
+|| %%title_linked%% || Rating: %%Rating%% ||
+[[/module]]
+ 
+[[module ListPages created_by="LORDXVNV" separate="no" order="rating desc" perPage="250" tags="+goi-format" prependLine="||||~ [[size 120%]]GOI Formats[[/size]] ||"]]
+|| %%title_linked%% || Rating: %%Rating%% ||
+[[/module]]
+ 
+[[module ListPages created_by="LORDXVNV" separate="no" order="rating desc" perPage="250" tags="+hub" prependLine="||||~ [[size 120%]]Hubs[[/size]] ||"]]
+|| %%title_linked%% || Rating: %%Rating%% ||
+[[/module]]
+ 
+++ Collaborations!
+||||||~ [[size 120%]]SCPs[[/size]] ||
+||~ Page ||~ Title ||~ Co-Author ||
+|| [[[SCP-6301]]] || Funky Finn's Children Happy Hour || [[*User Grigori Karpin]], [[*User GremlinGroup]] ||
+|| [[[SCP-6447]]] || Sinners' Symphony || Many. ||
+|| [[[SCP-6483]]] || The Polar Express|| [[*User Ralliston]]||
+|| [[[SCP-6542]]] || Virgin Dairy 2: SECOND CHURNING || [[*User JakdragonX]]||
+|| [[[SCP-6596]]] || 8 Mile: The Beast of Lust and Hatred Born|| [[*User PlaguePJP]]||
+|| [[[SCP-6760]]] || Better Luck Next Time|| [[*User Liryn]]||
+||||||~ [[size 120%]]Tales[[/size]] ||
+||||~ Page ||~ Co-Author ||
+|||| [[[A Nightmare Dreary]]] || [[*user DodoDevil]], [[*user DrGooday]], [[*user LAN 2D]], [[*user Impperatrix]] ||
+|||| [[[The Bathrooms Wiki]]] || [[size 150%]]##red|**THE YURT**##[[/size]] ||
+||||||~ [[size 120%]]Hubs[[/size]] ||
+||||~ Page ||~ Co-Author ||
+|||| [[[SPC Hub]]] || [[*user MrWrong]], [[*user Lt Flops]], [[*user PeppersGhost]] ||
+|||| [[[Holiday Hub]]] || [[*user Deadly Bread]], [[*user PeppersGhost]], [[*user TheBoxOfFun]] ||
+
+[[/div]]
+[[/collapsible]]
+[[/=]]
