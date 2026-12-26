@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR392",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr392-mq144": {
+      "slug": "wpr-bh-mq261226-144",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-144",
+      "page_id": "1470398089",
+      "revision_id": "1549247347",
+      "timestamp": "2026-12-26T07:09:23Z",
+      "queue_id": "MQ144",
+      "source": "+ Introduction\nWelcome to the Components Hub! This is a hub meant for all pages under the {{component:}} category. Components are defined, by the [http://05command.wikidot.com/tech-hub-tag-list 05 Command Tech Hub Tag List], as \"A page that is designed to be imported onto other pages via the [[include]] syntax in order to add new design, style or functionality.\" This doesn't include themes (which modify the look and feel of a page), or more-by pages (which are pages that lists works by certain authors).\n\n----\n+ Table of Contents\n[[toc]]\n\n[[module css]]\n/* BHL TOCs improvements */\n/* Makes TOCs wider and more legible */\n \n/* Reduce the space allocated to the fold button */\n#page-content div#toc {",
+      "source_sha256": "b340e9808b0342d67e48ee099475ae7f8b14335db932679fe9ffe673567c16d1",
+      "saved_source_matches": true,
+      "live_html": "<h1 id=\"toc0\"><span>Introduction</span></h1>\n<p>Welcome to the Components Hub! This is a hub meant for all pages under the <tt>component:</tt> category. Components are defined, by the <a href=\"http://05command.wikidot.com/tech-hub-tag-list\">05 Command Tech Hub Tag List</a>, as &quot;A page that is designed to be imported onto other pages via the [[include]] syntax in order to add new design, style or functionality.&quot; This doesn't include themes (which modify the look and feel of a page), or more-by pages (which are pages that lists works by certain authors).</p>\n<hr />\n<h1 id=\"toc1\"><span>Table of Contents</span></h1>\n<table style=\"margin:0; padding:0\">\n<tr>\n<td style=\"margin:0; padding:0\">\n<div id=\"toc\">\n<div id=\"toc-action-bar\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.foldToc(event)\">Fold</a><a style=\"display: none\" href=\"javascript:;\" onclick=\"WIKIDOT.page.listeners.unfoldToc(event)\">Unfold</a></div>\n<div class=\"title\">Table of Contents</div>\n<div id=\"toc-list\">\n<div style=\"margin-left: 1em;\"><a href=\"#toc0\">Introduction</a></div>\n<div style=\"margin-left: 1em;\"><a href=\"#toc1\">Table of Contents</a></div>\n</div>\n</div>\n</td>\n</tr>\n</table>\n\n\n\n<p>/* BHL TOCs improvements */<br />\n/* Makes TOCs wider and more legible */</p>\n<p>/* Reduce the space allocated to the fold button */<br />\n#page-content div#toc {</p>",
+      "live_html_sha256": "5e1ee6a650e902f11be284af8dfd6bef7567f9b1b3125dab62d55c96ebe6f9eb"
+    }
+  }
+}

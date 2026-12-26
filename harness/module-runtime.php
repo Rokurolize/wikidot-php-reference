@@ -4,11 +4,12 @@
 // module's output after Tidy has run, so that output is never purified.
 //
 // Module output is page state, so only a render that names its page serves
-// modules. RecentThreads prints the same thing on every captured page. The rest
-// read the site (ListPages, RecentPosts, TagCloud...), so their output is
-// replayed from the page's recording in harness/live-modules/<page>.json, which
-// scripts/record_live_modules.py extracts from a saved-page capture. A module
-// with no recording keeps its marker.
+// modules. CSS, Rate and RecentThreads print the same thing on every captured
+// page and are produced here. The rest read the site (ListPages, RecentPosts,
+// TagCloud...), so their output is replayed from the page's recording in
+// harness/live-modules/<page>.json, which scripts/record_live_modules.py
+// extracts from a saved-page capture. A module with no recording keeps its
+// marker.
 
 const REF_MODULE_MARKER = '/\xC3\xBEmodule "([^"]*)"(?: (\S*) )?\xC3\xBE/';
 
@@ -28,6 +29,11 @@ const REF_SILENT_MODULES = array(
     'forumminirecentposts', 'forumminiactivethreads',
 );
 
+// The rating widget of a page nobody has voted on.
+const REF_UNRATED_WIDGET = '<div class="page-rate-widget-box"><span class="rate-points">rating:&nbsp;<span class="number prw54353">0</span></span>'
+    . '<span class="rateup btn btn-default"><a title="I like it" href="javascript:;" onclick="WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)">+</a></span>'
+    . '<span class="cancel btn btn-default"><a title="Cancel my vote" href="javascript:;" onclick="WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)">x</a></span></div>';
+
 function ref_serve_modules($html, $pageName) {
     if ($pageName === '') {
         // One line break stays, as if the marker had never reached Tidy.
@@ -40,8 +46,14 @@ function ref_serve_modules($html, $pageName) {
         if ($recorded && $recorded[0]['marker'] === $m[0]) {
             return array_shift($recorded)['output'];
         }
-        if (strtolower($m[1]) === 'recentthreads') {
-            return 'later.';
+        switch (strtolower($m[1])) {
+            case 'css':
+                // The stylesheet itself goes to the page head.
+                return "\n\n";
+            case 'rate':
+                return REF_UNRATED_WIDGET;
+            case 'recentthreads':
+                return 'later.';
         }
         return $m[0];
     }, $html);

@@ -418,5 +418,12 @@
       "superseded_by": "REFCORR391",
       "reason": "REFCORR391: a render that names its page replays the recorded module output, so the full saved page is compared instead of the parser boundary."
     }
+  },
+  "refcorr375": {
+    "css_empty_then_nope": {
+      "expected_html": "\n\n\n<p>trail</p>",
+      "superseded_by": "REFCORR392",
+      "reason": "REFCORR392: a render that names its page serves [[module CSS]], which prints only blank lines. The captured page never showed the marker."
+    }
   }
 }
