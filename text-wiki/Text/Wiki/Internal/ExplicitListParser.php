@@ -174,7 +174,9 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                     }
                     if (!$top['has_li'] && !$top['in_li'] && trim($chunk) !== '') {
-                        $hasBqEnd = $this->hasUnmatchedCloseToken($chunk, 'Blockquote');
+                        // An uppercase opener starts no list, so it has no item to
+                        // hold the quotation it was opened in (REFCORR399).
+                        $hasBqEnd = !$top['is_upper'] && $this->hasUnmatchedCloseToken($chunk, 'Blockquote');
                         $hasLiteral = (trim(preg_replace('/' . $d . '\d+' . $d . '/', '', $chunk)) !== '');
                         $startsWithBlock = (preg_match('/^\s*' . $d . '(\d+)' . $d . '/', $chunk, $slm) === 1
                             && $this->isTokIn($slm[1], array($this->rule => array('bullet_list_start', 'number_list_start'), 'Blockquote' => 'start')));
@@ -343,7 +345,14 @@ class Text_Wiki_Internal_ExplicitListParser
                             // blank line leaves a break behind.
                             $ownsOnlyBreak = preg_match('/^\n[ \t]*\S/', substr($source, $pos)) === 1;
                             $nestedInUpper = ($foundIdx > 0 && !empty($stack[$foundIdx - 1]['is_upper']));
-                            if (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
+                            // REFCORR399: a list without content leaves its break visible.
+                            if (empty($stack[$foundIdx]['scored'])
+                                && trim(preg_replace('/' . $d . '\d+' . $d . '/', '', substr($out, $stack[$foundIdx]['start_out']))) === ''
+                                && !$stack[$foundIdx]['has_li']
+                                && !Text_Wiki_Internal_TokenStream::anyToken(substr($out, $stack[$foundIdx]['start_out']), $this->wiki->tokens,
+                                    function ($tk) { return $tk[0] !== $this->rule; }, $delim)) {
+                                $out .= $this->wiki->addToken('Newline', array());
+                            } elseif (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
                                 && !$nextIsContainerClose && !$prevEndedExplicitList && !$ownsOnlyBreak
                                 && !$nestedInUpper) {
                                 $out .= "\n";
