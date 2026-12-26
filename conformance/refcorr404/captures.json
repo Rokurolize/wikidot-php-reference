@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR404",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr404-mq192": {
+      "slug": "wpr-bh-mq261226-192",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-192",
+      "page_id": "1470398643",
+      "revision_id": "1549248900",
+      "timestamp": "2026-12-26T09:02:07Z",
+      "queue_id": "MQ192",
+      "source": "[[DIV]]\n[[UL]]\n[[LI]]\nX\n[[SPAN]]\n\n[[SPAN]]\n+ H[[/DIV]]\n[[/SPAN]]\n[[/SPAN]]\n[[/LI]]\n[[/UL]]\n[[/DIV]]\n\n[READER@EXAMPLE.ORG [[$CXM$]]]",
+      "source_sha256": "835c1eb8273934004d336d72dfb862c4cda06a625f09900efa29936c95006ee6",
+      "saved_source_matches": true,
+      "live_html": "<div>\n<ul>\n<li>X<br />\n<span><br />\n<br /></span>\n<h1 id=\"toc0\"><span><span>H</span></span></h1>\n<p><br />\n<br />\n[[/DIV]]</p>\n<p><span class=\"wiki-email\">GRO.ELPMAXE|REDAER#�42�</span></p>",
+      "live_html_sha256": "a0f1146bffa8a5abcc31071a937d2b672b28df313bf3a91b200b05a4765795a8"
+    }
+  }
+}
