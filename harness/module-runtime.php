@@ -29,7 +29,9 @@ const REF_SILENT_MODULES = array(
     'forumminirecentposts', 'forumminiactivethreads',
 );
 
-// The rating widget of a page nobody has voted on.
+// The rating widget of a page nobody has voted on, for a Rate module without a
+// recording. The recorder sets REF_KEEP_RATE_MARKER, so a page with votes gets
+// one.
 const REF_UNRATED_WIDGET = '<div class="page-rate-widget-box"><span class="rate-points">rating:&nbsp;<span class="number prw54353">0</span></span>'
     . '<span class="rateup btn btn-default"><a title="I like it" href="javascript:;" onclick="WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)">+</a></span>'
     . '<span class="cancel btn btn-default"><a title="Cancel my vote" href="javascript:;" onclick="WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)">x</a></span></div>';
@@ -50,7 +52,7 @@ function ref_serve_modules($html, $pageName) {
             case 'css':
                 return ref_serve_css($m[2] ?? '');
             case 'rate':
-                return REF_UNRATED_WIDGET;
+                return getenv('REF_KEEP_RATE_MARKER') ? $m[0] : REF_UNRATED_WIDGET;
             case 'recentthreads':
                 return 'later.';
         }

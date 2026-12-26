@@ -122,6 +122,18 @@ function ref_live_page_source($site, $pageName) {
     return is_file($file) ? (string) file_get_contents($file) : null;
 }
 
+// The same page as an object. Its id does not depend on how the include spelled
+// the site; $displayName is the authored spelling.
+function ref_live_page($site, $pageName, $displayName) {
+    $source = ref_live_page_source($site, $pageName);
+    if ($source === null) {
+        return null;
+    }
+    $site = strtolower($site);
+    $key = $site === REF_LIVE_SITE ? $pageName : ':' . $site . ':' . $pageName;
+    return new RefPage($source, ref_page_id($key), array(), null, $displayName);
+}
+
 class DB_PagePeer {
     private static $inst = null;
     public static function instance() {
@@ -143,11 +155,7 @@ class DB_PagePeer {
         if ($current !== null && $current->getUnixName() === $pageName) {
             return $current;
         }
-        $source = ref_live_page_source(REF_LIVE_SITE, $pageName);
-        if ($source !== null) {
-            return new RefPage($source, ref_page_id($pageName), array(), null, $pageName);
-        }
-        return null;
+        return ref_live_page(REF_LIVE_SITE, $pageName, $pageName);
     }
     // REFCORR13 R13-AGY2 D13: previously missing. The render rules call
     // selectByPrimaryKey($exists) for a textFromTitle freelink/wikilink.
@@ -209,11 +217,7 @@ class DB_PagePeer {
                 $titles[$key] ?? null, $key);
         }
         // Pages of other sites come from captured live sources.
-        $source = ref_live_page_source((string) $site, (string) $pageName);
-        if ($source !== null) {
-            return new RefPage($source, ref_page_id($key), array(), null, $key);
-        }
-        return null;
+        return ref_live_page((string) $site, (string) $pageName, $key);
     }
 }
 

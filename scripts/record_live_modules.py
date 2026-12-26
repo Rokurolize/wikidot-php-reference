@@ -9,6 +9,7 @@ Usage: python3 scripts/record_live_modules.py CAPTURES.json CASE_ID...
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -22,7 +23,7 @@ MARKER = re.compile(r'(þmodule "[^"]*"(?: \S* )?þ)')
 
 def render(case, source):
     row = json.dumps({"id": "x", "source": source, "page": case["slug"]}) + "\n"
-    proc = subprocess.run(["php", "harness/batch.php", "render"], cwd=ROOT, input=row, text=True, capture_output=True, check=True)
+    proc = subprocess.run(["php", "harness/batch.php", "render"], cwd=ROOT, input=row, text=True, capture_output=True, check=True, env={**os.environ, "REF_KEEP_RATE_MARKER": "1"})
     return json.loads(proc.stdout)["output"]
 
 
