@@ -78,13 +78,16 @@ while (($line = fgets(STDIN)) !== false) {
     // Include stage in original Wikidot's order (Prefilter, rule 2,
     // converts it afterwards), and the scanner/grammar split
     // treats it asymmetrically (see R2-INCLUDE.md C1).
+    // A named page is saved, so page lookups find it; see DB_PagePeer.
+    $casePage = new RefPage($src, ref_page_id($casePageName), $caseTags, null, $casePageName);
+    $GLOBALS['REF_CURRENT_PAGE'] = $casePageName === '' ? null : $casePage;
     if (!$reuseWiki || $wiki === null) {
         $wiki = $makeWiki();
     }
     try {
         if ($mode === 'expand') {
             $wiki->vars['pageName'] = $casePageName;
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
+            $wiki->vars['page'] = $casePage;
             $wiki->parse($src);
             $out = $wiki->source;
             $resp = array('id' => $id, 'output' => $out);
@@ -99,7 +102,7 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
             $wiki->vars['pageName'] = $casePageName;
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
+            $wiki->vars['page'] = $casePage;
             $wiki->parse($src);
             $resp = array('id' => $id, 'output' => json_encode($wiki->tokens, JSON_INVALID_UTF8_SUBSTITUTE));
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
@@ -113,7 +116,7 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
             $wiki->vars['pageName'] = $casePageName;
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
+            $wiki->vars['page'] = $casePage;
             $wiki->currentFormat = 'Xhtml';
             $wiki->parse($src);
             $out = $wiki->renderRaw('Xhtml');
@@ -130,7 +133,7 @@ while (($line = fgets(STDIN)) !== false) {
             $wiki->vars['bibitems'] = array();
             $wiki->vars['bibitemIds'] = array();
             $wiki->vars['pageName'] = $casePageName;
-            $wiki->vars['page'] = new RefPage('', 0, $caseTags, null, $casePageName);
+            $wiki->vars['page'] = $casePage;
             $out = $wiki->transform($src, 'Xhtml');
             $resp = array('id' => $id, 'output' => $out);
             $stubsHit = function_exists('ref_stubs_hit') ? ref_stubs_hit() : array();
