@@ -28,9 +28,10 @@ def render(case, source):
 
 
 def gap(marker):
-    """Pattern for one module's output; the box prefix separates adjacent ListPages."""
-    is_list = marker.lower().startswith('þmodule "listpages"')
-    return r'(<div class="list-pages-box">.*?)' if is_list else r"(.*?)"
+    """Pattern for one module's output; a known opening tag separates it from its neighbours."""
+    name = marker.split('"')[1].lower()
+    box = {"listpages": "list-pages-box", "rate": "page-rate-widget-box"}.get(name)
+    return rf'(<div class="{box}">.*?)' if box else r"(.*?)"
 
 
 def record(case_id, case):

@@ -58,6 +58,9 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // and the module name.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
+    // The source and the offset where the match being processed ends.
+    private $matchEnd = array('', 0);
+
     /**
      * 
      * Generates a token entry for the matched text.  Token options are:
@@ -78,11 +81,19 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         do {
             $oldText = ($this->wiki->source);
             if ($this->regex) {
-                $this->wiki->source = preg_replace_callback($this->regex, array(
-                    &$this, 
-                    'process'), $this->wiki->source);
+                $source = $this->wiki->source;
+                $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
+                    $this->matchEnd = array($source, $m[0][1] + strlen($m[0][0]));
+                    return $this->process(array_column($m, 0));
+                }, $source, -1, $count, PREG_OFFSET_CAPTURE);
             }
         } while ($oldText !== $this->wiki->source);
+    }
+
+    // Whether the next module tag behind the match is a [[/module]] line.
+    private function closerFollows() {
+        list($source, $offset) = $this->matchEnd;
+        return preg_match('/^\[\[(?:(\/)module\]\]|module\s)/im', $source, $next, 0, $offset) === 1 && isset($next[1]);
     }
 
     function process($matches) {
@@ -104,18 +115,16 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         $con = $matches[0];
         
         if (preg_match_all('/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\]/smi', $con, $dummy) > 1) {
-            // REFCORR10 general nested-module rule: consumption through
-            // trailing closers applies to EVERY nested module opener, not
-            // only one whose own tail already ends in a newline. The
-            // established F13 composition lets Module claim each line-
-            // terminated inner opener and Module654 then claim the outer
-            // one through the final closer. An inline inner opener has no
-            // newline after its ]], so Module's opener grammar cannot claim
-            // it and the outer lazy body stops at the inner closer, leaving
-            // the outer closer literal (C-R5C-P3-2). Give every inline nested
-            // opener the newline its grammar requires so the same composition
-            // consumes one closer per opener and no residual closer survives.
-            $con = preg_replace('/^(\[\[module[^\]]*\]\])(?! *\n)/mi', "$1\n", $con);
+            // REFCORR10: Module claims a nested opener that ends its line,
+            // and Module654 then claims the outer one through the final
+            // closer. An inline nested opener gets the newline it lacks so
+            // that the same happens and no closer stays literal.
+            // REFCORR395: that needs a closer of its own for the outer module.
+            // Without one, live gives the outer module this closer, and the
+            // inline opener is only body text.
+            if ($this->closerFollows()) {
+                $con = preg_replace('/^(\[\[module[^\]]*\]\])(?! *\n)/mi', "$1\n", $con);
+            }
             return preg_replace('/^\[\[module/', '[[module654', $con);
         }
         
