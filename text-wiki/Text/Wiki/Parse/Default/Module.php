@@ -58,9 +58,8 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // and the module name.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
-    // Whether a [[/module]] line that no later module claims follows the match
-    // being processed.
-    private $closerFollows = false;
+    // The text behind the match being processed.
+    private $behind = '';
 
     /**
      * 
@@ -84,15 +83,20 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             if ($this->regex) {
                 $source = $this->wiki->source;
                 $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
-                    // The rule itself takes out what later modules claim. A
-                    // bracket stands for each match, so that text behind it on
-                    // the same line does not start a line.
-                    $rest = preg_replace($this->regex, ']', ']' . substr($source, $m[0][1] + strlen($m[0][0])));
-                    $this->closerFollows = preg_match('/^\[\[\/module\]\]/im', $rest) === 1;
+                    $this->behind = substr($source, $m[0][1] + strlen($m[0][0]));
                     return $this->process(array_column($m, 0));
                 }, $source, -1, $count, PREG_OFFSET_CAPTURE);
             }
         } while ($oldText !== $this->wiki->source);
+    }
+
+    // Whether a [[/module]] line that no later module claims is left behind the
+    // match. The rule itself takes out what later modules claim. A bracket
+    // stands for each match, so that text behind it on the same line does not
+    // start a line.
+    private function closerFollows() {
+        $rest = preg_replace($this->regex, ']', ']' . $this->behind);
+        return preg_match('/^\[\[\/module\]\]/im', $rest) === 1;
     }
 
     function process($matches) {
@@ -127,7 +131,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             // consumes one closer per opener and no residual closer survives.
             // REFCORR395: with no closer left for the outer module, live gives
             // it this one, and the inline inner opener is only body text.
-            if ($this->closerFollows) {
+            if ($this->closerFollows()) {
                 $con = preg_replace('/^(\[\[module[^\]]*\]\])(?! *\n)/mi', "$1\n", $con);
             }
             return preg_replace('/^\[\[module/', '[[module654', $con);
