@@ -100,7 +100,7 @@ class Text_Wiki_Internal_ExplicitListParser
                         'start_out' => strlen($out),
                         'in_li' => false, 'has_li' => false, 'li_depth' => 0,
                         'li_body_start' => 0, 'li_has_nested_li' => false, 'li_leading_nl' => false,
-                        'had_nl_after_open' => ($pos < $srcLen && $source[$pos] === "\n"),
+                        'in_heading_run' => $this->runStartsWithHeading($out),
                         'in_span' => $ctx['in_span'],
                         'in_div' => $ctx['in_div'],
                         'in_divalign' => $ctx['in_divalign'],
@@ -338,13 +338,13 @@ class Text_Wiki_Internal_ExplicitListParser
                             $prevEndedExplicitList = (preg_match('/' . $d . '(\d+)' . $d . $d . '(\d+)' . $d . '$/', $out, $pelm) === 1
                                 && $this->isTok($pelm[1], $this->rule, 'explicit_list_end')
                                 && $this->isTok($pelm[2], $this->rule, 'explicit_item_end'));
-                            $sameLineAfterLiClose = ($chunk === ''
-                                && $mStart >= 7
-                                && strtolower(substr($source, $mStart - 7, 7)) === '[[/li]]'
-                                && substr($source, $pos, 2) !== "\n\n");
+                            // REFCORR394: the closer owns exactly one line break. Text
+                            // on the next line joins the last item directly; only a
+                            // blank line leaves a break behind.
+                            $ownsOnlyBreak = preg_match('/^\n[ \t]*\S/', substr($source, $pos)) === 1;
                             $nestedInUpper = ($foundIdx > 0 && !empty($stack[$foundIdx - 1]['is_upper']));
                             if (empty($stack[$foundIdx]['scored']) && substr($chunk, -1) !== "\n"
-                                && !$nextIsContainerClose && !$prevEndedExplicitList && !$sameLineAfterLiClose
+                                && !$nextIsContainerClose && !$prevEndedExplicitList && !$ownsOnlyBreak
                                 && !$nestedInUpper) {
                                 $out .= "\n";
                             }
@@ -844,11 +844,14 @@ class Text_Wiki_Internal_ExplicitListParser
         }
         if ($eofUpper && trim(substr($source, $pos)) === '' && substr($out, -1) !== "\n" && !(preg_match('/' . $d . '(\d+)' . $d . '$/', $out, $em4) && $this->isTok($em4[1], 'Newline', ''))) { $out .= $this->wiki->addToken('Newline', array()); } // s129 unclosed uppercase EOF trailing break
         $rest = substr($source, $pos);
+        // The text after an uppercase list closes the list when Paragraph
+        // wraps the run they share. A run that starts with a heading is never
+        // wrapped, so there the list stays open (REFCORR394).
         $lastAbsorbedUpperClose = null;
         for ($i = count($stack) - 1; $i >= 0; $i--) {
             if ($stack[$i]['is_upper'] && !empty($stack[$i]['absorbed_close'])
                 && (!empty($stack[$i]['upper_li_had_p_split'])
-                    || (!empty($stack[$i]['has_li']) && empty($stack[$i]['had_nl_after_open'])
+                    || (!empty($stack[$i]['has_li']) && empty($stack[$i]['in_heading_run'])
                         && empty($stack[$i]['in_div'])
                         && empty($stack[$i]['in_container']) && empty($stack[$i]['in_span'])
                         && empty($stack[$i]['in_table_cell'])))) {
@@ -878,6 +881,13 @@ class Text_Wiki_Internal_ExplicitListParser
         // prose from the native list, as in REFCORR352 ae11.
         $out .= $rest;
         $this->wiki->source = $this->finalizeExplicitListBoundaries($out);
+    }
+    // Whether the paragraph run at the end of $out begins with a heading.
+    protected function runStartsWithHeading($out)
+    {
+        $run = substr($out, (int) strrpos($out, "\n\n"));
+        $id = Text_Wiki_Internal_TokenStream::leadingPlaceholderId(ltrim($run), $this->wiki->delim);
+        return $id !== null && $this->wiki->tokens[$id][0] === 'Heading';
     }
     protected function countLiClosersInScope(array $matches, $startIdx, $outerDepth = 1, $initialListDepth = 0)
     {
