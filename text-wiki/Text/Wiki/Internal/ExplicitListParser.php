@@ -212,9 +212,11 @@ class Text_Wiki_Internal_ExplicitListParser
                         }
                         $out .= rtrim($chunk, "\n");
                     }
+                    // An uppercase list has no list tokens to carry the mark that
+                    // markInlineList() sets, so its items do (REFCORR404).
                     $itemStartTok = $this->addListTok('explicit_item_start', array(
                         'attrs' => $this->buildListAttrs($attrStr), 'lead' => '',
-                    ));
+                    ) + ($top['is_upper'] ? array('inline_paragraph' => true) : array()));
                     // Text that closes one uppercase list in a cell is a
                     // paragraph before the next one (REFCORR220).
                     if ($top['is_upper'] && !$top['has_li'] && $top['in_table_cell']
@@ -297,6 +299,10 @@ class Text_Wiki_Internal_ExplicitListParser
                     }
                     if ($stack[$foundIdx]['is_upper']) {
                         $stack[$foundIdx]['absorbed_close'] = true;
+                        // REFCORR404: live numbers a start and an end token for
+                        // this list although neither prints anything.
+                        $this->addListTok('explicit_empty');
+                        $this->addListTok('explicit_empty');
                         if (!empty($stack[$foundIdx]['scored'])) {
                             $chunk = $this->trimBeforeListClose($chunk, $d);
                         }
