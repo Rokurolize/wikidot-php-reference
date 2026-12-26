@@ -84,8 +84,10 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
             if ($this->regex) {
                 $source = $this->wiki->source;
                 $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
-                    // The rule itself takes out what later modules claim.
-                    $rest = preg_replace($this->regex, '', substr($source, $m[0][1] + strlen($m[0][0])));
+                    // The rule itself takes out what later modules claim. A
+                    // bracket stands for each match, so that text behind it on
+                    // the same line does not start a line.
+                    $rest = preg_replace($this->regex, ']', ']' . substr($source, $m[0][1] + strlen($m[0][0])));
                     $this->closerFollows = preg_match('/^\[\[\/module\]\]/im', $rest) === 1;
                     return $this->process(array_column($m, 0));
                 }, $source, -1, $count, PREG_OFFSET_CAPTURE);
