@@ -58,7 +58,8 @@ EXPECTED = {
     "absorbed-upper-shield": "A[[ul]]B<br />",
     "shielded-lower": '<ul>\n<li style="list-style: none">A[[UL]]B</li>\n</ul>\n<br />',
     "ctrl-two-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<br />",
-    "ctrl-upper-live": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER",
+    # REFCORR394: standalone saved pages close the list; the old pin came from a cut-up batch page.
+    "ctrl-upper-live": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER</li>\n</ul>",
     "ctrl-uc-absorbed": "<ul>\n<li>a<br />",
     "ctrl-cross-type": "<ul>\n<li>A</li>\n</ul>\n<br />",
     "ctrl-nested-li": "<ul>\n<li>\n<ul>\n<li>leaf</li>\n</ul>\n</li>\n</ul>\n<br />",

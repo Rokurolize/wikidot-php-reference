@@ -86,7 +86,8 @@ CASES = [
     (
         'c05_ctrl_uppercase_ul_absorbs',
         '[[UL]]\n[[LI]]A[[/LI]]\n[[LI]]B[[/LI]]\n[[/UL]]\n\nAFTER',
-        '<ul>\n<li>A</li>\n<li>B<br />\nAFTER',
+        # REFCORR394: standalone saved pages close the list; the old pin came from a cut-up batch page.
+        '<ul>\n<li>A</li>\n<li>B<br />\nAFTER</li>\n</ul>',
     ),
     (
         'c06_ctrl_wellformed_explicit_ul',

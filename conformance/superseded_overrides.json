@@ -361,6 +361,11 @@
       "expected_html": "<div>\n<ul>\n<li>x<br />\n<a href=\"http://example.org\"><br />\n<br /></a>\n<p><a href=\"http://example.org\"></a></p>\n<h1 id=\"toc0\"><a href=\"http://example.org\"><span>h</span></a></h1>\n<p><a href=\"http://example.org\"></a><br />\n<br /></p>\n</li>\n</ul>\n[[/div]]",
       "superseded_by": "REFCORR364",
       "reason": "REFCORR364 dn01 saves this example alone with the final LF removed by save normalization. The nested links keep both breaks before the item closes. The unmatched literal div closer follows the list with no extra break. dn02 confirms the same fragment and token count."
+    },
+    "1900-uppercase-ul-absorbs-following": {
+      "expected_html": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER</li>\n</ul>",
+      "superseded_by": "REFCORR394",
+      "reason": "REFCORR394: the pin was cut out of the shared batch page probe-audit-20261207-s6, which lost the closing tags. Standalone saved pages (wpr-bh-mq261226-45, wpr-bh-mq261226-43, and the REFCORR235 and REFCORR294 captures) all close the list after the trailing text."
     }
   },
   "refcorr36": {

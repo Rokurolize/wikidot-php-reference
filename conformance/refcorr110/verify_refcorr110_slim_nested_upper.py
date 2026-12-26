@@ -34,7 +34,8 @@ EXPECTED = {
     "flat-bq": "<blockquote>\n<ol>\n<li>*</li>\n<li>b</li>\n</ol>\n<br /></blockquote>",
     "flat-ol-inner": "<ul>\n<li>t</li>\n<li>b</li>\n</ul>\n<br />",
     "ctrl-lower-nested": "<ol>\n<li>*\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ol>\n<br />",
-    "ctrl-top-upper": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER",
+    # REFCORR394: standalone saved pages close the list; the old pin came from a cut-up batch page.
+    "ctrl-top-upper": "<ul>\n<li>A</li>\n<li>B<br />\nAFTER</li>\n</ul>",
     "ctrl-two-items": "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<br />",
 }
 
