@@ -10,7 +10,7 @@ Fixers by providing a single tested library + CLI for:
       verification via ``wikidot_sandbox_accounts.py``,
   (d) standard harness-noise normalization and unified diffing, and
   (e) automatic ``conformance/refcorrNNN`` scaffolding (``cases.jsonl``,
-      ``expected.json``, ``captures.json``, ``verify_refcorrNNN.py``).
+      ``expected.json``, ``captures.json``).
 
 Offline safety:
   When ``OFFLINE_LOCK=1`` or ``WIKIDOT_LIVE_DISABLED=1`` is set in the environment,
@@ -29,7 +29,6 @@ import os
 import re
 import secrets
 import shlex
-import stat
 import subprocess
 import sys
 import time
@@ -37,7 +36,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
@@ -900,160 +898,6 @@ class SandboxAMCClient:
 # (e) Automatic conformance/refcorrNNN scaffolding
 # ---------------------------------------------------------------------------
 
-_VERIFY_TEMPLATE = '''#!/usr/bin/env python3
-"""Verify REFCORR{round_num}: {summary}
-
-Offline verifier (zero live HTTP calls): validates cases.jsonl SHA-256 pins,
-expected.json normalized renders against the current tree{extra_doc}.
-"""
-from __future__ import annotations
-
-import hashlib
-import json
-import re
-import shutil
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-
-BEFORE_MAP: dict[str, str] = {before_map_json}
-
-
-def sha256(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def norm_html(html: str) -> str:
-    s = html.strip()
-    s = re.sub(r"bibcite-(?:\\d+-)?(\\d+)-[0-9a-f]+", r"bibcite-SEED-\\1-HEX", s)
-    s = re.sub(r"bibitem-(?:\\d+-)?(\\d+)", r"bibitem-SEED-\\1", s)
-    s = re.sub(r"footnote-(?:\\d+-)?(\\d+)", r"footnote-SEED-\\1", s)
-    s = re.sub(r"footnoteref-(?:\\d+-)?(\\d+)", r"footnoteref-SEED-\\1", s)
-    s = re.sub(r"tabView[0-9a-f]+", "tabView0", s)
-    s = re.sub(r"wiki-tabview-[0-9a-f]+", "wiki-tabview-0", s)
-    s = re.sub(r"https?://d3g0gp89917ko0\\.cloudfront\\.net/v--[0-9a-f]+/", "/", s)
-    return s
-
-
-def run_batch(repo_root: Path, cases: list[dict]) -> dict[str, str]:
-    payload = "".join(
-        json.dumps(
-            {{k: c[k] for k in ("id", "source", "tags", "page", "slug", "users", "files") if k in c}},
-            ensure_ascii=False,
-        )
-        + "\\n"
-        for c in cases
-    )
-    proc = subprocess.run(
-        ["php", "-d", "pcov.enabled=0", str(repo_root / "harness" / "batch.php"), "render"],
-        input=payload,
-        text=True,
-        capture_output=True,
-        cwd=repo_root,
-        timeout=60,
-        check=True,
-    )
-    out: dict[str, str] = {{}}
-    for line in proc.stdout.splitlines():
-        if line.strip():
-            row = json.loads(line)
-            out[row["id"]] = row.get("output", "").strip()
-    return out
-
-
-def main() -> int:
-    cases = [
-        json.loads(line)
-        for line in (HERE / "cases.jsonl").read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-    expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
-    assert len(cases) == {case_count}, f"expected {case_count} cases, got {{len(cases)}}"
-
-    captures_path = HERE / "captures.json"
-    cap_cases: dict = {{}}
-    if captures_path.is_file():
-        captures = json.loads(captures_path.read_text(encoding="utf-8"))
-        prov = captures.get("provenance", {{}})
-        assert prov.get("round") == "REFCORR{round_num}", f"unexpected round: {{prov.get('round')}}"
-        assert prov.get("saved_source_matches") is True
-        cap_cases = captures.get("cases", {{}})
-
-    for c in cases:
-        cid = c["id"]
-        assert sha256(c["source"]) == c["source_sha256"], f"sha256 mismatch for {{cid}}"
-        assert cid in expected, f"missing expected for {{cid}}"
-        if cap_cases:
-            assert cid in cap_cases, f"missing capture for {{cid}}"
-            assert cap_cases[cid]["source"] == c["source"], f"capture source mismatch for {{cid}}"
-            assert cap_cases[cid]["saved_source_matches"] is True, f"saved_source_matches false for {{cid}}"
-            assert norm_html(cap_cases[cid]["live_html"]) == norm_html(expected[cid]), (
-                f"live != expected for {{cid}}"
-            )
-
-    current = run_batch(ROOT, cases)
-    for c in cases:
-        cid = c["id"]
-        assert norm_html(current[cid]) == norm_html(expected[cid]), (
-            f"current != expected for {{cid}}:\\n  got={{current[cid]!r}}\\n  exp={{expected[cid]!r}}"
-        )
-
-    after_path = HERE / "after-render.jsonl"
-    if after_path.is_file():
-        after_rec = {{
-            row["id"]: row.get("output", "").strip()
-            for row in (
-                json.loads(line)
-                for line in after_path.read_text(encoding="utf-8").splitlines()
-                if line.strip()
-            )
-        }}
-        for c in cases:
-            cid = c["id"]
-            assert norm_html(after_rec[cid]) == norm_html(expected[cid]), (
-                f"after-render != expected for {{cid}}"
-            )
-
-    before_path = HERE / "before-render.jsonl"
-    if BEFORE_MAP and before_path.is_file():
-        before_rec = {{
-            row["id"]: row.get("output", "").strip()
-            for row in (
-                json.loads(line)
-                for line in before_path.read_text(encoding="utf-8").splitlines()
-                if line.strip()
-            )
-        }}
-        with tempfile.TemporaryDirectory(prefix="refcorr{round_num}_before_") as td:
-            tmp_root = Path(td)
-            for sub in ("text-wiki", "wikidot-root", "harness"):
-                shutil.copytree(ROOT / sub, tmp_root / sub)
-            for src_name, rel_dst in BEFORE_MAP.items():
-                shutil.copy2(HERE / src_name, tmp_root / rel_dst)
-            replayed = run_batch(tmp_root, cases)
-            for c in cases:
-                cid = c["id"]
-                assert norm_html(replayed[cid]) == norm_html(before_rec[cid]), (
-                    f"before-render replay mismatch for {{cid}}"
-                )
-                if c.get("role") == "correction":
-                    assert norm_html(replayed[cid]) != norm_html(expected[cid]), (
-                        f"correction case {{cid}} did not change between before and after"
-                    )
-
-    print("PASS: REFCORR{round_num} verified {{}}/{{}} cases.".format(len(cases), len(cases)))
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-'''
-
-
 def scaffold_refcorr(
     round_num: int,
     cases: Sequence[dict[str, Any]],
@@ -1061,75 +905,22 @@ def scaffold_refcorr(
     *,
     out_dir: Path,
     captures: dict[str, Any] | None = None,
-    before_renders: dict[str, str] | None = None,
-    after_renders: dict[str, str] | None = None,
-    before_map: dict[str, str] | None = None,
-    summary: str = "live-parity conformance suite",
-    write_doc: bool = False,
+    summary: str = "",
 ) -> Path:
-    """Scaffold a self-contained ``conformance/refcorrNNN`` directory."""
+    """Write the data files of a round. scripts/conformance_rounds.py verifies them; a round needs no script of its own."""
     out_dir.mkdir(parents=True, exist_ok=True)
-
-    pinned_cases: list[dict[str, Any]] = []
-    for c in cases:
-        row = dict(c)
-        row["source_sha256"] = sha256_text(str(row["source"]))
-        row.setdefault("role", "correction")
-        pinned_cases.append(row)
-    write_cases_jsonl(out_dir / "cases.jsonl", pinned_cases)
-
-    ordered_expected = {str(c["id"]): expected[str(c["id"])] for c in pinned_cases}
-    (out_dir / "expected.json").write_text(
-        json.dumps(ordered_expected, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-
-    if captures is not None:
-        (out_dir / "captures.json").write_text(
-            json.dumps(captures, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-
-    if before_renders is not None:
-        write_cases_jsonl(
-            out_dir / "before-render.jsonl",
-            [{"id": str(c["id"]), "output": before_renders[str(c["id"])]} for c in pinned_cases],
-        )
-
-    if after_renders is not None:
-        write_cases_jsonl(
-            out_dir / "after-render.jsonl",
-            [{"id": str(c["id"]), "output": after_renders[str(c["id"])]} for c in pinned_cases],
-        )
-
-    extra_parts: list[str] = []
-    if captures is not None:
-        extra_parts.append("captures.json provenance")
-    if before_map:
-        extra_parts.append("temporary-directory before-render replay")
-    extra_doc = (", " + ", ".join(extra_parts)) if extra_parts else ""
-
-    verifier_path = out_dir / f"verify_refcorr{round_num}.py"
-    verifier_src = _VERIFY_TEMPLATE.format(
-        round_num=round_num,
-        summary=summary,
-        extra_doc=extra_doc,
-        before_map_json=json.dumps(before_map or {}, indent=4, ensure_ascii=False),
-        case_count=len(pinned_cases),
-    )
-    verifier_path.write_text(verifier_src, encoding="utf-8")
-    verifier_path.chmod(verifier_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-
-    if write_doc:
-        doc_path = out_dir / f"CORRECTION-REFCORR{round_num}.md"
-        doc_path.write_text(
-            f"# REFCORR{round_num}\n\n"
-            f"Date: {date.today().isoformat()}\n\n"
-            f"Summary: {summary}\n\n"
-            f"Cases: {len(pinned_cases)}\n",
-            encoding="utf-8",
-        )
-
+    rows = [{"role": "correction", **case, "source_sha256": sha256_text(str(case["source"]))} for case in cases]
+    captured = (captures or {}).get("cases", {})
+    for row in rows:
+        if row["id"] not in captured:
+            row["live"] = False
+    write_cases_jsonl(out_dir / "cases.jsonl", rows)
+    for name, data in (
+        ("expected.json", {str(row["id"]): expected[str(row["id"])].strip() for row in rows}),
+        ("captures.json", captures or {"cases": {}}),
+    ):
+        (out_dir / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out_dir / f"CORRECTION-REFCORR{round_num}.md").write_text(f"# REFCORR{round_num}\n\n{summary}\n", encoding="utf-8")
     return out_dir
 
 
@@ -1296,13 +1087,6 @@ def _cmd_scaffold(args: argparse.Namespace) -> int:
         if args.captures is not None
         else None
     )
-    before_map: dict[str, str] = {}
-    for item in args.before_map or []:
-        if "=" not in item:
-            raise ValueError(f"--before-map entry must be SNAP_FILE=REL_PATH (got {item!r})")
-        snap, rel = item.split("=", 1)
-        before_map[snap] = rel
-
     out_dir = (
         args.out_dir
         if args.out_dir is not None
@@ -1314,9 +1098,7 @@ def _cmd_scaffold(args: argparse.Namespace) -> int:
         expected,
         out_dir=out_dir,
         captures=captures,
-        before_map=before_map or None,
         summary=args.summary,
-        write_doc=args.write_doc,
     )
     print(f"Scaffolded REFCORR{args.round_num} at {out_dir}")
     return 0
@@ -1371,9 +1153,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_scaf.add_argument("--cases", type=Path, required=True)
     p_scaf.add_argument("--expected", type=Path, default=None)
     p_scaf.add_argument("--captures", type=Path, default=None)
-    p_scaf.add_argument("--before-map", action="append", default=None)
-    p_scaf.add_argument("--summary", default="live-parity conformance suite")
-    p_scaf.add_argument("--write-doc", action="store_true")
+    p_scaf.add_argument("--summary", default="")
     p_scaf.add_argument("--out-dir", type=Path, default=None)
     p_scaf.set_defaults(func=_cmd_scaffold)
 

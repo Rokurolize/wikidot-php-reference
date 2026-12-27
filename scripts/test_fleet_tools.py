@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,9 +23,10 @@ REPO_ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import conformance_index as index
+import conformance_rounds as rounds
 import live_sandbox_harness as lsh
 import render_diff as rd
-import run_conformance as rc
 import run_coverage as cov
 
 
@@ -118,42 +120,57 @@ class TestCoverage(unittest.TestCase):
 
 
 class TestRunConformance(unittest.TestCase):
-    def test_discover_and_partition(self) -> None:
-        verifiers = rc.discover_verifiers(repo_root=REPO_ROOT)
-        self.assertGreaterEqual(len(verifiers), 205)
-        parallel_safe, serial_exclusive = rc.partition_suites(verifiers, repo_root=REPO_ROOT)
-        serial_labels = {v.relative_to(REPO_ROOT).as_posix() for v in serial_exclusive}
-        self.assertNotIn("conformance/refcorr176/verify_refcorr176.py", serial_labels)
-        self.assertEqual(serial_exclusive, [])
-        self.assertEqual(len(parallel_safe) + len(serial_exclusive), len(verifiers))
-
-    def test_offline_env_enforced(self) -> None:
-        env = rc.build_subprocess_env({"PATH": "/usr/bin"}, offline_lock=True)
-        self.assertEqual(env["OFFLINE_LOCK"], "1")
-        self.assertEqual(env["WIKIDOT_LIVE_DISABLED"], "1")
-
-    def test_cli_filtered_json_run(self) -> None:
+    def test_both_kinds_of_suite_run(self) -> None:
         proc = subprocess.run(
-            [
-                sys.executable,
-                str(SCRIPTS_DIR / "run_conformance.py"),
-                "--filter",
-                r"refcorr21[34]/verify_",
-                "--jobs",
-                "2",
-                "--json",
-                "-",
-            ],
-            cwd=str(REPO_ROOT),
-            capture_output=True,
-            text=True,
-            timeout=30,
-            check=True,
+            [sys.executable, str(SCRIPTS_DIR / "run_conformance.py"), "--filter", "refcorr(119|408)", "--json", "-"],
+            capture_output=True, text=True, timeout=30, check=True,
         )
         data = json.loads(proc.stdout)
-        self.assertEqual(data["total"], 2)
-        self.assertEqual(data["passed"], 2)
-        self.assertEqual(data["failed"], 0)
+        self.assertEqual([row["suite"] for row in data["suites"]], ["conformance/refcorr119/verify_refcorr119.py", "conformance/refcorr408"])
+        self.assertEqual((data["passed"], data["failed"]), (2, 0))
+
+    def test_a_damaged_round_fails(self) -> None:
+        """Each kind of damage to a good captured round is reported."""
+        original = REPO_ROOT / "conformance" / "refcorr387"
+        cid = json.loads((original / "cases.jsonl").read_text(encoding="utf-8").split("\n")[0])["id"]
+
+        def edited(name, change):
+            def damage(copy):
+                data = json.loads((copy / name).read_text(encoding="utf-8"))
+                change(data)
+                (copy / name).write_text(json.dumps(data), encoding="utf-8")
+            return damage
+
+        def capture(field, value):
+            return edited("captures.json", lambda data: data["cases"][cid].update({field: value}))
+
+        damages = {
+            "differs from expected": edited("expected.json", lambda data: data.update({cid: "x"})),
+            "same unique ids": edited("expected.json", lambda data: data.pop(cid)),
+            "no capture": edited("captures.json", lambda data: data["cases"].pop(cid)),
+            "differs from live": capture("live_html", "x"),
+            "captured source differs": capture("source", "x"),
+            "no revision_id": capture("revision_id", None),
+            "does not confirm": capture("saved_source_matches", False),
+            "wrong source_sha256": lambda copy: (copy / "cases.jsonl").write_text(
+                (copy / "cases.jsonl").read_text(encoding="utf-8").replace('"source_sha256": "', '"source_sha256": "0'), encoding="utf-8"
+            ),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            copies = {}
+            for number, (message, damage) in enumerate(damages.items(), 900):
+                copy = Path(directory) / f"refcorr{number}"
+                shutil.copytree(original, copy)
+                damage(copy)
+                copies[copy] = message
+            results = rounds.verify_rounds(list(copies), REPO_ROOT)
+        for copy, message in copies.items():
+            self.assertIn(message, "\n".join(results[copy][1]))
+
+
+class TestConformanceIndex(unittest.TestCase):
+    def test_check_finds_no_problem(self) -> None:
+        self.assertEqual(index.check(index.build(REPO_ROOT)), [])
 
 
 class TestLiveSandboxHarness(unittest.TestCase):
@@ -536,36 +553,13 @@ class TestLiveSandboxHarness(unittest.TestCase):
             self.assertIn("<em>xiy</em> does not match", html)
             self.assertIn("\u2029end", html)
 
-            # Scaffold a synthetic REFCORR999 inside an isolated fake repo root
-            # with symlinks to text-wiki, wikidot-root, harness and run its verifier!
-            fake_root = tmp / "fake_repo"
-            fake_root.mkdir()
-            for sub in ("text-wiki", "wikidot-root", "harness"):
-                (fake_root / sub).symlink_to(REPO_ROOT / sub)
-            round_dir = fake_root / "conformance" / "refcorr999"
-            expected = {cid: row["local_html"] for cid, row in cap_data["cases"].items()}
-            lsh.scaffold_refcorr(
+            round_dir = lsh.scaffold_refcorr(
                 999,
                 cases,
-                expected,
-                out_dir=round_dir,
-                after_renders=expected,
-                summary="offline scaffold smoke test",
-                write_doc=True,
+                {cid: row["local_html"] for cid, row in cap_data["cases"].items()},
+                out_dir=tmp / "refcorr999",
             )
-            verifier = round_dir / "verify_refcorr999.py"
-            self.assertTrue(verifier.is_file())
-            self.assertTrue((round_dir / "CORRECTION-REFCORR999.md").is_file())
-            vproc = subprocess.run(
-                [sys.executable, str(verifier)],
-                cwd=str(fake_root),
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=30,
-                check=True,
-            )
-            self.assertIn("PASS: REFCORR999 verified 2/2 cases.", vproc.stdout)
+            self.assertEqual(rounds.verify_rounds([round_dir], REPO_ROOT), {round_dir: (2, [])})
 
     def test_sandbox_url_defaults_and_upgrades_http_to_https(self) -> None:
         self.assertEqual(lsh.DEFAULT_SANDBOX_URL, "https://sandbox-for-codex.wikidot.com")

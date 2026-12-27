@@ -48,17 +48,18 @@ printf '%s\n' '{"id":"x","source":"Hello **bold** world."}' | php harness/batch.
 
 ## Conformance and validation
 
-The tree contains **98** executable conformance verifiers (`conformance/**/verify_*.py`) covering all **71/71** active parse rules and post-R2 correction rounds through `REFCORR117`. Discover and run the full verifier suite dynamically from the repository root:
+`conformance/` holds the evidence: rounds of wikitext sources, the render expected for each, and captures of the saved Wikidot pages they come from. Run every suite from the repository root (about five seconds, no network):
 
 ```sh
-rg --files conformance | rg '(^|/)verify_[^/]*\.py$' | sort
+python3 scripts/run_conformance.py
+python3 scripts/conformance_index.py table    # which rounds are about tables
 ```
 
 Structural refactors in `text-wiki/` and `harness/` are governed by the **4-Tier Refactoring Viability Matrix** in `AGENTS.md` and validated offline (zero live Wikidot calls) by the 4-stage automated refactoring gate (`php-ref-refactor-gate.py`):
 
 - **Gate 0 (Syntax, Preflight & Tier Guard):** `php -l` passes on modified files, PHP FFI + `libtidy.so.58` smoke test, invalid UTF-8 and reused-instance determinism checks, and protection of Tier 4 `// PARITY-INVARIANT:` zones, frozen `conformance/refcorr*/` evidence, and `*.before-refcorr*` predecessors.
 - **Gate 1 (Token & Post-Parse Equivalence):** `harness/batch.php` `tokens` and `expand` outputs match `origin/main` with zero drift.
-- **Gate 2 (Full Verifier Sweep):** All 98 tree-enumerated conformance verifiers must pass with 0 failures.
+- **Gate 2 (Full Verifier Sweep):** All suites of `scripts/run_conformance.py` must pass with 0 failures.
 - **Gate 3 (Corpus Render Differential):** Byte-identical `harness/batch.php render` output against `origin/main` with 0 `E_ALL` warnings across the corpus differential set (or intentional diffs backed by a `REFCORR` round).
 
 ## Licenses and external code
