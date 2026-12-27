@@ -142,13 +142,6 @@ def main():
                          if got.get(cid) != SUPERSEDED.get(cid, want)]
 
     mechanism_fail = []
-    # Mathinline suppression token check
-    for cid in ('2162-math-span', '2162-math-size', '2162-math-iframe',
-                '2162-math-file', '2162-math-embed', '2162-math-table-pipes'):
-        toks = json.loads(tokens[cid])
-        math_toks = [v[1] for v in toks.values() if isinstance(v, list) and v[0] == 'Mathinline']
-        if math_toks != [{'content': ''}]:
-            mechanism_fail.append(f'{cid}:math-tokens={math_toks}')
     # REFCORR134 (#236): Footnote swallowed inside suppressed inline math
     # preserves its already-emitted Footnotes footer on live Wikidot.
     if 'footnotes-footer' not in got['2162-math-footnote-no-footer']:

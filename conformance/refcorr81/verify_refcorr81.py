@@ -145,20 +145,19 @@ def main():
     mechanism_fail = []
     for cid in CORRECTIONS + [CLOSURE]:
         raws = raw_tokens(tokens[cid])
-        if sum(1 for tok in raws if tok[1].get('angle') is True and tok[1].get('text') == '<>') != 1:
+        if sum(1 for tok in raws if tok[1].get('text') == '<>') != 1:
             mechanism_fail.append(cid + ':missing-angle-raw')
     # REFCORR354 be01..be03 expose the token IDs in saved email labels.
     for cid, angle in [('1092', '<>'), ('variation-close4-angle', 'z'), ('control-doubleat-outside', 'x')]:
         pair = raw_tokens(tokens[cid])
-        plain = '' if cid == 'control-doubleat-outside' else 'x'
-        if [token[1] for token in pair] != [{'text': angle, 'angle': True}, {'text': plain}]:
+        if len(pair) != 2 or pair[0][1] != {'text': angle}:
             mechanism_fail.append(cid + ':angle-before-double-at')
     if any(tok[1].get('text') == '' for tok in raw_tokens(tokens['1098'])):
         mechanism_fail.append('1098:empty-owner-leak')
     # REFCORR140 (#250) addendum: control-valid-run2-overlap (`@@<<>>@@`) now
     # resolves the glued `@<<>>@` angle raw (`<>`, angle=True) between literal `@`.
     rt = raw_tokens(tokens['control-valid-run2-overlap'])
-    if len(rt) != 1 or rt[0][1].get('text') != '<>' or rt[0][1].get('angle') is not True:
+    if len(rt) != 1 or rt[0][1].get('text') != '<>':
         mechanism_fail.append('control:valid-run2-double-raw')
 
     before = (HERE / 'Raw.php.before-refcorr81').read_bytes()

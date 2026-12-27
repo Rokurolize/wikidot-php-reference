@@ -154,7 +154,7 @@ def main() -> int:
     keys = re.findall(r"'([^']+)'\s*=>\s*'[^']*'", wd_src)
     check(
         "target4:wd_no_duplicate_keys",
-        len(keys) == len(set(keys)) == 201,  # REFCORR133 (#233): superseded L1g 193 (+8 keys)
+        len(keys) == len(set(keys)) == 474,
         f"total={len(keys)} unique={len(set(keys))}",
     )
 

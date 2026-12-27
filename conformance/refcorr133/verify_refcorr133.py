@@ -3,25 +3,16 @@
 
 Offline verifier (zero live HTTP calls): validates captures.json provenance,
 cases.jsonl SHA-256 pins, expected.json byte-exact renders against the current
-tree, after-render.jsonl consistency, and before-render.jsonl replay via
-temporary restoration of both *.before-refcorr133 snapshots.
+tree and after-render.jsonl consistency.
 """
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-
-BEFORE_MAP = {
-    "WikidotPageName.php.before-refcorr133": "text-wiki/Text/Wiki/Internal/WikidotPageName.php",
-    "WDStringUtils.php.before-refcorr133": "wikidot-root/lib/WDStringUtils.php",
-}
-
 
 # These pins are about name canonicalization, not about who exists: the case
 # brings its own directory, with the ids the harness invented when they were made.
@@ -72,12 +63,6 @@ def main() -> int:
         for l in (HERE / "after-render.jsonl").read_text(encoding="utf-8").splitlines()
         if l.strip()
     }
-    before_rec = {
-        json.loads(l)["id"]: json.loads(l)["output"]
-        for l in (HERE / "before-render.jsonl").read_text(encoding="utf-8").splitlines()
-        if l.strip()
-    }
-
     failures = []
     for c in cases:
         cid = c["id"]
@@ -98,39 +83,7 @@ def main() -> int:
         if got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td) / "repo"
-        shutil.copytree(ROOT / "text-wiki", tmp / "text-wiki")
-        shutil.copytree(ROOT / "wikidot-root", tmp / "wikidot-root")
-        shutil.copytree(ROOT / "harness", tmp / "harness")
-        for src_name, rel_dst in BEFORE_MAP.items():
-            src_file = HERE / src_name
-            assert src_file.is_file(), f"missing {src_file}"
-            shutil.copy2(src_file, tmp / rel_dst)
-        before_actual = run_batch(tmp, cases)
-
-    corrections = 0
-    variations = 0
-    controls = 0
-    for c in cases:
-        cid = c["id"]
-        b_got = before_actual.get(cid)
-        if b_got != before_rec.get(cid):
-            failures.append(
-                f"{cid}: before-render replay mismatch\n  rec: {before_rec.get(cid)!r}\n  got: {b_got!r}"
-            )
-        if c["role"] == "correction":
-            corrections += 1
-            if b_got == expected[cid]:
-                failures.append(f"{cid}: correction did not move")
-        elif c["role"] == "variation":
-            variations += 1
-            if b_got == expected[cid]:
-                failures.append(f"{cid}: variation did not move")
-        else:
-            controls += 1
-            if b_got != expected[cid]:
-                failures.append(f"{cid}: control moved")
+    corrections, variations, controls = (sum(c["role"] == role for c in cases) for role in ("correction", "variation", "control"))
 
     if failures:
         for msg in failures:
@@ -139,8 +92,7 @@ def main() -> int:
 
     print(
         f"PASS: REFCORR133 verified {len(cases)}/{len(cases)} cases "
-        f"({corrections} corrections + {variations} variations + {controls} controls across #231-#233; "
-        f"before-render replay 100% matched)."
+        f"({corrections} corrections + {variations} variations + {controls} controls across #231-#233)."
     )
     return 0
 

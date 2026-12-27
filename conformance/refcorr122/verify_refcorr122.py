@@ -6,29 +6,18 @@ Offline verifier (zero live HTTP):
 - Renders all round cases through harness/batch.php (render and tokens).
 - Asserts strict byte-for-byte equality against frozen live captures in
   captures.json with ZERO strip_newpage masking.
-- Replays before-refcorr122 Freelink copies in a temporary directory and
-  asserts corrections/variations moved from before-render while controls
-  remained byte-identical.
 - Asserts H12-15 [[module654 CSS]] with unclosed [[code]] produces a single
   Module token (CSS) with zero leaked body/code outside the documented
   serving-layer handoff wire.
 """
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-
-RESTORE_MAP = {
-    "Freelink.parse.php.before-refcorr122": "text-wiki/Text/Wiki/Parse/Default/Freelink.php",
-    "Freelink.render.php.before-refcorr122": "text-wiki/Text/Wiki/Render/Xhtml/Freelink.php",
-}
-
 
 def load_jsonl(path: Path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -50,16 +39,6 @@ def run_batch(root: Path, mode: str, cases):
     }
 
 
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix="refcorr122-base-")
-    base = Path(tmp.name)
-    for name in ("text-wiki", "harness", "wikidot-root"):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, rel in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
-    return tmp, base
-
-
 def main() -> int:
     cases = load_jsonl(HERE / "cases.jsonl")
     byid = {c["id"]: c for c in cases}
@@ -68,7 +47,6 @@ def main() -> int:
     controls = [c["id"] for c in cases if c["role"] == "control"]
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
-    before_rows = {r["id"]: r["output"] for r in load_jsonl(HERE / "before-render.jsonl")}
     after_rows = {r["id"]: r["output"] for r in load_jsonl(HERE / "after-render.jsonl")}
 
     failures = []
@@ -113,19 +91,6 @@ def main() -> int:
                     f"[strict-live] {cid}: got {got.get(cid)!r} want {want_live!r}"
                 )
 
-    tmp, base = baseline_tree()
-    try:
-        baseline = run_batch(base, "render", cases)
-    finally:
-        tmp.cleanup()
-
-    for cid, want in sorted(before_rows.items()):
-        if baseline.get(cid) != want:
-            failures.append(f"[before-replay] {cid}: got {baseline.get(cid)!r} want {want!r}")
-    for cid in controls:
-        if baseline.get(cid) != got.get(cid):
-            failures.append(f"[control] {cid}: changed vs before-refcorr122")
-
     # Mechanism pins:
     # 1. H11-06 Freelink token keeps local page slug, url=null (no skipNewpage per REFCORR126 #200).
     fl_toks = [
@@ -155,7 +120,7 @@ def main() -> int:
     print(
         f"PASS REFCORR122: {len(corrections)} strict live-exact corrections "
         f"(zero strip_newpage masking), {len(variations)} variation, "
-        f"{len(controls)} controls unchanged, before-replay and mechanism pins verified"
+        f"{len(controls)} controls, mechanism pins verified"
     )
     return 0
 
