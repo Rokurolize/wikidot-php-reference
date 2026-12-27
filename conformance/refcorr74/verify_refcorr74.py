@@ -46,6 +46,8 @@ def main():
     cases = [json.loads(l) for l in (HERE / 'cases.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
+    overrides = json.loads((ROOT / 'conformance' / 'superseded_overrides.json').read_text(encoding='utf-8'))
+    expected.update({cid: entry['expected_html'] for cid, entry in overrides['refcorr74'].items()})
     got = run_batch(cases)
 
     byte_fail = [cid for cid, want in expected.items() if got.get(cid) != want]
@@ -77,8 +79,8 @@ def main():
     if '971' in canonical:
         ls = links(canonical['971'])
         check('971', len(ls) == 2 and all('href' in attrs_of(a) and attrs_of(a)['href'] in ('', None) for a, _b in ls), 'two-empty-href-anchors')
-        check('971', all(re.sub(r'<[^>]+>', '', body) == '' and '<br' not in body for _a, body in ls), 'empty-anchor-bodies')
-        check('971', '[[/a]]' not in canonical['971'] and '<br' not in canonical['971'], 'surplus-close-and-breaks-consumed')
+        check('971', all(re.sub(r'<[^>]+>', '', body) == '' for _a, body in ls), 'empty-anchor-bodies')
+        check('971', '[[/a]]' not in canonical['971'], 'surplus-close-consumed')
     if '1043' in canonical:
         ls = links(canonical['1043'])
         check('1043', len(ls) == 3 and all('href' in attrs_of(a) and re.sub(r'<[^>]+>', '', body) == '' for a, body in ls), 'three-empty-anchors')

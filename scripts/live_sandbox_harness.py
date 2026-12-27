@@ -380,6 +380,8 @@ _NOISE_SUBSTITUTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"https?://d3g0gp89917ko0\.cloudfront\.net/v--[0-9a-f]+/"), "/"),
     (re.compile(r"equation-[0-9a-f]+"), "equation-HEX"),
     (re.compile(r"math-inline-[0-9a-f]+"), "math-inline-HEX"),
+    # [[html]] iframes: the SHA-1 is that of the body, the number after it is new on each render.
+    (re.compile(r"(/html/[0-9a-f]{40})-\d+"), r"\1-TOKEN"),
 )
 _IFRAME_HASH_RE = re.compile(r"/local--html/[^\"'\s<>]+")
 

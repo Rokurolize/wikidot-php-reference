@@ -488,6 +488,7 @@ class TestLiveSandboxHarness(unittest.TestCase):
             '<div id="wiki-tabview-deadbeef"><script>var tabViewdeadbeef=1;</script></div>'
             '<img src="https://d3g0gp89917ko0.cloudfront.net/v--abc123/common/x.png" />'
             '<span id="equation-0123abcd"></span>'
+            '<iframe src="/page/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-994266252300764913"></iframe>'
         )
         local = (
             '<a id="footnoteref-1" onclick="scroll(\'footnote-1\')">1</a>'
@@ -496,9 +497,11 @@ class TestLiveSandboxHarness(unittest.TestCase):
             '<div id="wiki-tabview-00000001"><script>var tabView00000001=1;</script></div>'
             '<img src="/common/x.png" />'
             '<span id="equation-fedcba98"></span>'
+            '<iframe src="/page/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-1"></iframe>'
         )
         self.assertTrue(lsh.html_equal_normalized(local, live))
         self.assertEqual(lsh.unified_html_diff(local, live), "")
+        self.assertFalse(lsh.html_equal_normalized(local, live.replace("/html/e6b8", "/html/0000")))
         self.assertNotEqual(lsh.unified_html_diff("<p>a</p>", "<p>b</p>"), "")
 
     def test_cli_capture_local_only_and_scaffold_end_to_end(self) -> None:

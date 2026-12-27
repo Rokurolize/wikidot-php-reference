@@ -453,6 +453,30 @@
       "expected_html": "<p><a href=\"\">**</a>y</p>",
       "superseded_by": "REFCORR398",
       "reason": "The pin was harness output. Saved page wpr-bh-mq261226-09 has the same source with an uppercase A, and live drops the space before the scored closer."
+    },
+    "1024-target": {
+      "expected_html": "<p><a href=\"\">**</a> y</p>",
+      "expected_render_raw": "<p><a href=\"\">** </a>y</p>",
+      "superseded_by": "REFCORR409",
+      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, moves the space out of the link. The final HTML is as before and still equals the live capture of this round."
+    },
+    "variation-tab-edge": {
+      "expected_html": "<p><a href=\"\">**</a> y</p>",
+      "expected_render_raw": "<p><a href=\"\">** </a>y</p>",
+      "superseded_by": "REFCORR409",
+      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, moves the space out of the link. The final HTML is as before; it is harness output, not live evidence."
+    },
+    "variation-two-space-edge": {
+      "expected_html": "<p><a href=\"\">**</a> y</p>",
+      "expected_render_raw": "<p><a href=\"\">** </a>y</p>",
+      "superseded_by": "REFCORR409",
+      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, moves the space out of the link. The final HTML is as before; it is harness output, not live evidence."
+    },
+    "control-scored-line-start-strong-edge": {
+      "expected_html": "<a href=\"/target\">**</a>",
+      "expected_render_raw": "<a href=\"/target\">**</a>",
+      "superseded_by": "REFCORR409",
+      "reason": "Only the Stage 1 HTML changed: the scored opener and closer are now plain tokens and the trailing space is dropped before Tidy. The final HTML is as before; it is harness output, not live evidence."
     }
   },
   "refcorr119": {
@@ -472,6 +496,13 @@
       "expected_html": "<p><span style=\"white-space: pre-wrap;\">c&#32;&#32;d</span></p>\n<p>999</p>",
       "superseded_by": "REFCORR407",
       "reason": "The control was filled in from the reference: its slug w39-s2-05 held another source (issue #208). The capture of this shape, refcorr396-mq063, prints 999."
+    }
+  },
+  "refcorr74": {
+    "971": {
+      "expected_html": "<p><a href=\"\"><br /></a> <a href=\"\"><br /></a><br /></p>",
+      "superseded_by": "REFCORR409",
+      "reason": "The pin was harness output: the old capture recorded only that two empty links are shown. Saved page wpr-bh-arch1124-p1 has the same source, and live keeps a <br /> inside and after the links."
     }
   }
 }

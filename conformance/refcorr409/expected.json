@@ -1,0 +1,4 @@
+{
+  "refcorr409-empty-nested-links": "<p><a href=\"\"><br /></a> <a href=\"\"><br /></a><br /></p>",
+  "refcorr409-html-before-deflist": "<iframe src=\"/wpr-bh-arch1124-p2/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-994266252300764913\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>"
+}

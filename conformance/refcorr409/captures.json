@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "round": "REFCORR409",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr409-empty-nested-links": {
+      "slug": "wpr-bh-arch1124-p1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch1124-p1",
+      "page_id": "1470405172",
+      "revision_id": "1549266008",
+      "revision_number": 0,
+      "timestamp": "2026-12-27T04:59:04Z",
+      "probe_id": "pr1124-p1-empty-nested-links",
+      "source": "[[a]]\n[[a]]\n[[/a]]\n[[/a]]",
+      "source_sha256": "44227ea6c7a235059729dc751eea90e2e7779ad72d8ac0044752fdcc416ad5d3",
+      "saved_source_matches": true,
+      "live_html": "<p><a href=\"\"><br /></a> <a href=\"\"><br /></a><br /></p>",
+      "live_html_sha256": "b0f4058de85ccd60e29fb9eb7135e720ff9b380c79bb4ec26d09a1b1897bd043"
+    },
+    "refcorr409-html-before-deflist": {
+      "slug": "wpr-bh-arch1124-p2",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch1124-p2",
+      "page_id": "1470405173",
+      "revision_id": "1549266017",
+      "revision_number": 0,
+      "timestamp": "2026-12-27T04:59:40Z",
+      "probe_id": "pr1124-p2-html-before-deflist",
+      "source": "[[html]]\nx\n[[/html]]\n: a : b",
+      "source_sha256": "fc5636c589fcc7dc209b91eb43d46c4160d72a88dc8c55184181c1abe4038710",
+      "saved_source_matches": true,
+      "live_html": "<iframe src=\"/wpr-bh-arch1124-p2/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-994266252300764913\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n<dl>\n<dt>a</dt>\n<dd>b</dd>\n</dl>",
+      "live_html_sha256": "16d03e1d6bb3bb22a3319af03f557192eddb6c4919b0cde86ad3b87090c8a2df"
+    }
+  }
+}
