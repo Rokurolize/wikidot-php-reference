@@ -197,7 +197,7 @@ def _ingest_jsonl_sources(path: Path, rel: str, index: SourceHashIndex) -> None:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return
-    for lineno, line in enumerate(text.splitlines(), 1):
+    for lineno, line in enumerate(text.split("\n"), 1):
         line = line.strip()
         if not line:
             continue
@@ -278,7 +278,7 @@ def load_conformance_source_hashes(
 def load_cases_jsonl(path: Path) -> list[dict[str, Any]]:
     """Read a JSONL file of case dicts (each having at least ``id`` and ``source``)."""
     cases: list[dict[str, Any]] = []
-    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
         line = line.strip()
         if not line:
             continue
@@ -337,7 +337,7 @@ def run_local_batch(
     )
 
     results: dict[str, dict[str, Any]] = {}
-    for raw_line in proc.stdout.splitlines():
+    for raw_line in proc.stdout.split("\n"):
         raw_line = raw_line.strip()
         if not raw_line:
             continue

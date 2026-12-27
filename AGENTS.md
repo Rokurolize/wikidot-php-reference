@@ -11,7 +11,7 @@ Work only in this fork (`Rokurolize/wikidot-php-reference`). Upstream `scpwiki` 
 - `text-wiki/` — Working `Text_Wiki` library: parse rules (`Text/Wiki/Parse/Default/`), Xhtml render rules (`Text/Wiki/Render/Xhtml/`), modular internal helpers (`Text/Wiki/Internal/`, including `Stage2Purifier.php` which owns unconditional Stage 2 `libtidy.so.58` purification and anchor redistribution), and the pipeline frame (`Text/Wiki.php`, owning the fixed parse-rule order, token allocation, module-family renumbering, and literal U+FFFD recovery).
 - `wikidot-root/` — Minimal runtime root (`conf/wikiparser/`, `lib/WDStringUtils.php`, `lib/PEAR.php` shim, and the external `lib/Text_Highlighter/` boundary). Keep parser logic out of `Text_Highlighter`.
 - `harness/` — Offline CLI drivers (`transform.php`, `batch.php`, `probe-source.php`, `state-restricted.php`, `render-restricted.php`, `prefix-source.php`, `rule-bisect.php`, `batch-census.php`, `statics-probe.php`, `pages.php`, `ozone-stubs.php`, `module-runtime.php`, `wiki-config.php`) and the live fixtures they read: `live-users.json` (accounts seen in captures; any other name is an unknown user), `live-pages/<site>/` (sources of included pages; a page that is not there renders as missing) and `live-modules/<page>.json` (module output recorded per page). No database, web server, or network access is needed.
-- `scripts/` — Automation and verification runners: `run_conformance.py` (parallel offline verifier runner), `live_sandbox_harness.py` (source SHA-256 deduplication, local batch runner, paced live sandbox capture, and `refcorrNNN` scaffolding), and `test_fleet_tools.py` (offline unit tests for the scripts).
+- `scripts/` — Automation and verification runners: `run_conformance.py` (parallel offline verifier runner), `render_diff.py` (differential of this tree against a base revision over the whole corpus), `live_sandbox_harness.py` (source SHA-256 deduplication, local batch runner, paced live sandbox capture, and `refcorrNNN` scaffolding), and `test_fleet_tools.py` (offline unit tests for the scripts).
 - `skills/` — Task-specific procedures an agent loads only when doing that task: `live-capture/SKILL.md` (how to obtain each provenance field when capturing a live Wikidot page).
 - `conformance/` and `conformance-ufffd/` — Provenance-backed differential records (`refcorrNNN/` rounds, `superseded_overrides.json` for declarative overrides of superseded historical pins, `replay_predecessor.py` for isolated `git archive` replay of historical parser trees, `stage2_purify.py` for purifying frozen pre-Stage-2 archive pins, and the U+FFFD family). Historical evidence is append-only: never erase or rewrite historical `expected.json`, `captures.json`, or `after-render.jsonl` files.
 
@@ -38,6 +38,10 @@ python3 scripts/run_conformance.py
 # Run a targeted subset of verifiers or inspect slowest suites
 python3 scripts/run_conformance.py --filter refcorrNNN
 python3 scripts/run_conformance.py --jobs 16 --slowest 15
+
+# Compare all four batch modes with origin/main over every conformance source (Gates 1 and 3)
+python3 scripts/render_diff.py
+python3 scripts/render_diff.py --corpus pages.jsonl --sample 2000 --mode render
 
 # Run offline unit tests for scripts/
 python3 -m unittest scripts/test_fleet_tools.py
@@ -80,9 +84,9 @@ Structural cleanup, modularization, or performance work in `text-wiki/` or `harn
 **Merge gate completion criteria:**
 
 - **Gate 0 (Syntax and tier guard):** `php -l` passes on modified files, FFI + `libtidy.so.58` are active, and no unauthorized executable edits touch Tier 4 `// PARITY-INVARIANT:` zones.
-- **Gate 1 (Token and post-parse equivalence):** `harness/batch.php` `tokens`/`expand` outputs match `origin/main` with zero drift.
+- **Gate 1 (Token and post-parse equivalence):** `harness/batch.php` `tokens`/`expand` outputs match `origin/main` with zero drift (`python3 scripts/render_diff.py`).
 - **Gate 2 (Full verifier sweep):** `python3 scripts/run_conformance.py` (all `conformance/**/verify_*.py` suites) and `python3 -m unittest scripts/test_fleet_tools.py` pass with 0 failures.
-- **Gate 3 (Corpus render differential):** `harness/batch.php render` matches `origin/main` with 0 byte diffs for Tiers 1–3; any intentional diff is backed by a `REFCORR` round.
+- **Gate 3 (Corpus render differential):** `harness/batch.php render` matches `origin/main` with 0 byte diffs for Tiers 1–3 (`python3 scripts/render_diff.py`); any intentional diff is backed by a `REFCORR` round.
 
 ## Pull requests and snapshots
 

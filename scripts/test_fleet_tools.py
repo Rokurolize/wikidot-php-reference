@@ -23,8 +23,36 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import live_sandbox_harness as lsh
+import render_diff as rd
 import run_conformance as rc
 import run_coverage as cov
+
+
+class TestRenderDiff(unittest.TestCase):
+    CASES = [{"id": "a", "source": "**bold**"}, {"id": "b", "source": "one\u2028two"}]
+
+    def write(self, root, name, cases):
+        path = Path(root) / name
+        path.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in cases), encoding="utf-8")
+        return path
+
+    def test_inputs_are_deduplicated_and_keep_unicode_line_separators(self):
+        with tempfile.TemporaryDirectory() as root:
+            first = self.write(root, "x.jsonl", self.CASES)
+            again = self.write(root, "y.jsonl", [{"case_id": "c", "source": "**bold**"}])
+            self.assertEqual(sorted(c["source"] for c in rd.load_inputs([first, again])), ["**bold**", "one\u2028two"])
+            self.assertEqual([c["source"] for c in lsh.load_cases_jsonl(first)], ["**bold**", "one\u2028two"])
+
+    def test_reports_only_the_cases_whose_output_changed(self):
+        with tempfile.TemporaryDirectory() as root:
+            tree = Path(root) / "tree"
+            tree.mkdir()
+            rd.extract_tree("HEAD", tree)
+            rule = tree / "text-wiki/Text/Wiki/Render/Xhtml/Strong.php"
+            rule.write_text(rule.read_text().replace("<strong", "<b").replace("</strong", "</b"))
+            inputs = rd.load_inputs([self.write(root, "x.jsonl", self.CASES)])
+            changes = list(rd.compare(REPO_ROOT, tree, ["tokens", "render"], inputs, 2, 60))
+            self.assertEqual([(mode, case["source"]) for mode, case, _, _ in changes], [("render", "**bold**")])
 
 
 class TestCoverage(unittest.TestCase):
