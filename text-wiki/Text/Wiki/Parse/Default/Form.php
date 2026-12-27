@@ -12,8 +12,8 @@
  * Wikidot_Form (and the YAML libraries it needs) are absent from archived Wikidot
  * snapshot and from the reference tree; the interactive data-form behavior is
  * a serving-layer concern and is out of scope for the parse/render rules.
- * The corrected parser therefore stores one Raw-style token per source line,
- * leaving the newline bytes in place so the existing Newline rules produce the
+ * The parser therefore quotes each source line for Raw, which stores one token
+ * per line, leaving the newline bytes in place so the existing Newline rules produce the
  * live <br /> joins. An unterminated or malformed block does not match at all
  * and is processed as ordinary wikitext, exactly as live does.
  */
@@ -38,14 +38,10 @@ class Text_Wiki_Parse_Form extends Text_Wiki_Parse {
         $delim = preg_quote($this->wiki->delim, '/');
         foreach ($lines as $idx => $line) {
             $line = preg_replace('/' . $delim . '\d+' . $delim . '/', '', $line);
-            if ($line !== '') {
-                $out .= $this->wiki->addToken($this->rule, array('text' => $line));
-            } else {
-                // A blank source line inside a form still produces a <br />
-                // on live but must not become a paragraph break; a token
-                // placeholder keeps the line inline.
-                $out .= $this->wiki->addToken($this->rule, array('blank' => 1));
-            }
+            // Modules run between Form and Raw. A quoted line starts no module,
+            // and a module around the form takes the line as body text, so
+            // Raw allocates only the lines that are left (REFCORR408).
+            $out .= $this->wiki->delim . '<' . $line . '>' . $this->wiki->delim;
             if ($idx < count($lines) - 1) $out .= "\n";
         }
         return $out;

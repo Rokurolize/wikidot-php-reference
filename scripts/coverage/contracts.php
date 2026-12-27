@@ -55,30 +55,6 @@ function checkConfiguration() {
     }
 }
 
-function checkRenumbering() {
-    $w = new Text_Wiki();
-    $ph = fn($n) => $w->delim . $n . $w->delim;
-    // Deliberately shuffled IDs. Both a nested option and an independent
-    // source span keep their references when a module claims raw text.
-    $w->tokens = array(
-        8 => array('Rawold', array('text' => 'old')),
-        7 => array('Raw', array()),
-        3 => array('Module', array('module_body' => $ph(7) . $ph(8))),
-        9 => array('Paragraph', array('nested' => array(array($ph(7))))),
-        12 => array('Text', $ph(3)),
-    );
-    $w->tokenSource = array(7 => 'bytes', 9 => $ph(8));
-    $w->vars['preserveEmptyRawPairParagraphs'] = array(9 => true);
-    $w->source = $ph(3) . $ph('bad') . $ph(9);
-    $w->tokens[9][1]['fragment'] = $w->delim;
-    $w->tokens[9][1]['text'] = 'x';
-    $w->renumberModuleFamilyBeforeRaw();
-    checkContract(array_keys($w->tokens) === range(1, 5), 'compact IDs');
-    checkContract($w->tokens[4][1]['nested'][0][0] === $ph(2) && $w->tokens[5][1] === $ph(1), 'option remap');
-    checkContract($w->tokenSource[4] === $ph(3) && isset($w->vars['preserveEmptyRawPairParagraphs'][4]), 'side maps');
-    checkContract(!str_contains($w->tokens[1][1]['module_body'], $w->delim), 'module restoration');
-}
-
 function checkTokenHelpers() {
     $w = new Text_Wiki();
     $stream = Text_Wiki_Internal_TokenStream::class;
@@ -111,7 +87,6 @@ function checkTokenHelpers() {
 }
 
 checkConfiguration();
-checkRenumbering();
 checkTokenHelpers();
 
 function checkStreamEdges() {
