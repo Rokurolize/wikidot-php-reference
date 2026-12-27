@@ -1,0 +1,825 @@
+{
+  "refcorr62": {
+    "revision": "6a59752f37dc578b85233c0a6b042d1824b982ce",
+    "files": {
+      "Size.php.before-refcorr62": "text-wiki/Text/Wiki/Parse/Default/Size.php"
+    }
+  },
+  "refcorr64": {
+    "revision": "6a59752f37dc578b85233c0a6b042d1824b982ce",
+    "files": {
+      "Divprefilter.php.before-refcorr64": "text-wiki/Text/Wiki/Parse/Default/Divprefilter.php",
+      "Raw.php.before-refcorr64": "text-wiki/Text/Wiki/Parse/Default/Raw.php",
+      "Size.php.before-refcorr64": "text-wiki/Text/Wiki/Parse/Default/Size.php",
+      "Wiki.php.before-refcorr64": "text-wiki/Text/Wiki.php"
+    }
+  },
+  "refcorr65": {
+    "revision": "a7ad919a309b5233bf75d4bd336f2fdefc64ef98",
+    "files": {
+      "Paragraph.php.before-refcorr65": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Xhtml-Paragraph.php.before-refcorr65": "text-wiki/Text/Wiki/Render/Xhtml/Paragraph.php"
+    }
+  },
+  "refcorr66": {
+    "revision": "a7ad919a309b5233bf75d4bd336f2fdefc64ef98",
+    "files": {
+      "Wiki.php.before-refcorr66": "text-wiki/Text/Wiki.php"
+    }
+  },
+  "refcorr70": {
+    "revision": "80bc068f30d2ae022b2bcbd3d54f22ce32bf94c6",
+    "files": {
+      "Wiki.php.before-refcorr70": "text-wiki/Text/Wiki.php"
+    }
+  },
+  "refcorr124": {
+    "revision": "c3162ccb29ec567a289b317cfdf75d8239a337cc",
+    "files": {
+      "Button.parse.php.before-refcorr124": "text-wiki/Text/Wiki/Parse/Default/Button.php",
+      "Button.render.php.before-refcorr124": "text-wiki/Text/Wiki/Render/Xhtml/Button.php",
+      "ExplicitListParser.php.before-refcorr124": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Paragraph.php.before-refcorr124": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Tableadv.php.before-refcorr124": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php",
+      "TableadvHelper.php.before-refcorr124": "text-wiki/Text/Wiki/Internal/TableadvHelper.php"
+    }
+  },
+  "refcorr125": {
+    "revision": "d0b812b4d81366d3f754d7fd64760083e09d298f",
+    "files": {
+      "Anchor.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Emphasis.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Emphasis.php",
+      "Strikethrough.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Strikethrough.php",
+      "Strong.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Strong.php",
+      "Subscript.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Subscript.php",
+      "Superscript.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Superscript.php",
+      "Tt.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Tt.php",
+      "Underline.php.before-refcorr125": "text-wiki/Text/Wiki/Parse/Default/Underline.php"
+    }
+  },
+  "refcorr127": {
+    "revision": "a72fe109051b3474dcd93d5a9e437ae20f1ea2d8",
+    "files": {
+      "Div.php.before-refcorr127": "text-wiki/Text/Wiki/Parse/Default/Div.php",
+      "Tableadv.php.before-refcorr127": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php",
+      "TableadvHelper.php.before-refcorr127": "text-wiki/Text/Wiki/Internal/TableadvHelper.php"
+    }
+  },
+  "refcorr128": {
+    "revision": "13e02aa73a3711f5bed8001534903698a7641ed4",
+    "files": {
+      "Footnoteblock.php.before-refcorr128": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Gallery.parse.php.before-refcorr128": "text-wiki/Text/Wiki/Parse/Default/Gallery.php",
+      "Gallery.render.php.before-refcorr128": "text-wiki/Text/Wiki/Render/Xhtml/Gallery.php",
+      "Heading.php.before-refcorr128": "text-wiki/Text/Wiki/Parse/Default/Heading.php"
+    }
+  },
+  "refcorr129": {
+    "revision": "ca2a95462a61b504a097cb27f6477f7a1693b555",
+    "files": {
+      "Anchor.php.before-refcorr129": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "TableadvHelper.php.before-refcorr129": "text-wiki/Text/Wiki/Internal/TableadvHelper.php",
+      "WikidotAttrNormalizer.php.before-refcorr129": "text-wiki/Text/Wiki/Internal/WikidotAttrNormalizer.php"
+    }
+  },
+  "refcorr131": {
+    "revision": "e8c6acf9eca80f5f7756fbbecfe3d77009c8d618",
+    "files": {
+      "Emphasis.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Emphasis.php",
+      "Strikethrough.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Strikethrough.php",
+      "Strong.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Strong.php",
+      "Subscript.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Subscript.php",
+      "Superscript.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Superscript.php",
+      "Table.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Table.php",
+      "Underline.php.before-refcorr131": "text-wiki/Text/Wiki/Parse/Default/Underline.php"
+    }
+  },
+  "refcorr132": {
+    "revision": "408468f46f092089e957e570097b4a9e25384229",
+    "files": {
+      "Gallery.php.before-refcorr132": "text-wiki/Text/Wiki/Render/Xhtml/Gallery.php"
+    }
+  },
+  "refcorr134": {
+    "revision": "7e96c6ea19f88266f3e6a5e8a5933dbc6266e9b7",
+    "files": {
+      "Mathinline.php.before-refcorr134": "text-wiki/Text/Wiki/Parse/Default/Mathinline.php",
+      "OpaqueBodyInspector.php.before-refcorr134": "text-wiki/Text/Wiki/Internal/OpaqueBodyInspector.php"
+    }
+  },
+  "refcorr135": {
+    "revision": "8a96deaececa7097e096167606a0912565706183",
+    "files": {
+      "ExplicitListParser.php.before-refcorr135": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr136": {
+    "revision": "ea429b9a15baa43fe3c45c44e3ea8b0b4d4d5e2b",
+    "files": {
+      "Raw.php.before-refcorr136": "text-wiki/Text/Wiki/Render/Xhtml/Raw.php",
+      "Stage2Purifier.php.before-refcorr136": "text-wiki/Text/Wiki/Internal/Stage2Purifier.php"
+    }
+  },
+  "refcorr137": {
+    "revision": "e414ef88ac5917dc8a933cebafcad9d63012cfb5",
+    "files": {
+      "Anchor.php.before-refcorr137": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Div.php.before-refcorr137": "text-wiki/Text/Wiki/Parse/Default/Div.php"
+    }
+  },
+  "refcorr138": {
+    "revision": "a041bb9afdc157f464e11f169ad17cb7d4da6ff5",
+    "files": {
+      "Emphasis.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Emphasis.php",
+      "Paragraph.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Span.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Span.php",
+      "Strikethrough.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Strikethrough.php",
+      "Strong.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Strong.php",
+      "Subscript.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Subscript.php",
+      "Superscript.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Superscript.php",
+      "Underline.php.before-refcorr138": "text-wiki/Text/Wiki/Parse/Default/Underline.php",
+      "WikidotInlineEdgeHelper.php.before-refcorr138": "text-wiki/Text/Wiki/Internal/WikidotInlineEdgeHelper.php"
+    }
+  },
+  "refcorr139": {
+    "revision": "225c4e5de395f688d71546df2a0d40054575778b",
+    "files": {
+      "Button.parse.php.before-refcorr139": "text-wiki/Text/Wiki/Parse/Default/Button.php",
+      "Button.render.php.before-refcorr139": "text-wiki/Text/Wiki/Render/Xhtml/Button.php"
+    }
+  },
+  "refcorr140": {
+    "revision": "47e9bc115a4852f2efe3c283dce98d2b0a3b56bb",
+    "files": {
+      "Raw.php.before-refcorr140": "text-wiki/Text/Wiki/Parse/Default/Raw.php"
+    }
+  },
+  "refcorr141": {
+    "revision": "95a49cdc4d211fbd685a007194345aee05aaf212",
+    "files": {
+      "Anchor.php.before-refcorr141": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Colortext.php.before-refcorr141": "text-wiki/Text/Wiki/Parse/Default/Colortext.php",
+      "TokenTraits.php.before-refcorr141": "text-wiki/Text/Wiki/Internal/TokenTraits.php"
+    }
+  },
+  "refcorr142": {
+    "revision": "78ab48f5849d0782565b97d8c3931936ea179d86",
+    "files": {
+      "Paragraph.php.before-refcorr142": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Span.php.before-refcorr142": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr143": {
+    "revision": "860e30dfde73e8c552742741e5b18ff7e8745563",
+    "files": {
+      "ExplicitListParser.php.before-refcorr143": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr144": {
+    "revision": "1b776000e848a98484c4920847a8aff3036771a4",
+    "files": {
+      "Table.php.before-refcorr144": "text-wiki/Text/Wiki/Parse/Default/Table.php"
+    }
+  },
+  "refcorr145": {
+    "revision": "b2ab3e216589c6222ab3da3f9e136ac1f2b9f94e",
+    "files": {
+      "Raw.php.before-refcorr145": "text-wiki/Text/Wiki/Parse/Default/Raw.php"
+    }
+  },
+  "refcorr146": {
+    "revision": "0bd5c3abef0fd9c325da6f3ed85ae8716214ecd8",
+    "files": {
+      "Span.php.before-refcorr146": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr148": {
+    "revision": "3b8a08dfb6f5e7fe7f79504c0f10a2ddc97acd10",
+    "files": {
+      "Tableadv.php.before-refcorr148": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr149": {
+    "revision": "b659c0cebdc887f9a0c21be53274ae14b918d646",
+    "files": {
+      "ExplicitListParser.php.before-refcorr149": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr150": {
+    "revision": "b07b97830c3adc47e0a330612673909c0a877c07",
+    "files": {
+      "Anchor.php.before-refcorr150": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Div.php.before-refcorr150": "text-wiki/Text/Wiki/Parse/Default/Div.php"
+    }
+  },
+  "refcorr151": {
+    "revision": "959baedad4c5389a8d3b6d43877a768eb9d511b7",
+    "files": {
+      "ExplicitListParser.php.before-refcorr151": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr152": {
+    "revision": "55fd4eeb6291d77805a93463d5e75336ea1aa53d",
+    "files": {
+      "Raw.php.before-refcorr152": "text-wiki/Text/Wiki/Parse/Default/Raw.php"
+    }
+  },
+  "refcorr153": {
+    "revision": "cc7eb7b0de36d4ab940aeb1109a0755678a73fec",
+    "files": {
+      "Tableadv.php.before-refcorr153": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr154": {
+    "revision": "0ae6db67081d71f3b615eeeddf819a2b578c9ac7",
+    "files": {
+      "Anchor.php.before-refcorr154": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Size.php.before-refcorr154": "text-wiki/Text/Wiki/Parse/Default/Size.php"
+    }
+  },
+  "refcorr155": {
+    "revision": "740690c554238f0c57eaad74e004053b5529b13c",
+    "files": {
+      "ExplicitListParser.php.before-refcorr155": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr156": {
+    "revision": "c5982d003c9a4a9e7f2615e9f190c58b905f0213",
+    "files": {
+      "Div.php.before-refcorr156": "text-wiki/Text/Wiki/Parse/Default/Div.php",
+      "Tableadv.php.before-refcorr156": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr157": {
+    "revision": "41450f7501b8afa9fb4b55a736e28017d012b05d",
+    "files": {
+      "ExplicitListParser.php.before-refcorr157": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Footnoteblock.php.before-refcorr157": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php"
+    }
+  },
+  "refcorr158": {
+    "revision": "8a3920f92cb7850879e842120eaec65d10cf1845",
+    "files": {
+      "Anchor.php.before-refcorr158": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Size.php.before-refcorr158": "text-wiki/Text/Wiki/Parse/Default/Size.php"
+    }
+  },
+  "refcorr159": {
+    "revision": "ed9a4b138bd2228434371da1092d4fe9cdaee7ca",
+    "files": {
+      "ExplicitListParser.php.before-refcorr159": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr160": {
+    "revision": "547994020d746b2b50c752716f49ceb59040fb88",
+    "files": {
+      "Footnoteblock.php.before-refcorr160": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Raw.php.before-refcorr160": "text-wiki/Text/Wiki/Parse/Default/Raw.php",
+      "Tableadv.php.before-refcorr160": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr161": {
+    "revision": "11efc9a2a182445d2b0f265ea5dae2a43396c788",
+    "files": {
+      "ExplicitListParser.php.before-refcorr161": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Table.php.before-refcorr161": "text-wiki/Text/Wiki/Parse/Default/Table.php"
+    }
+  },
+  "refcorr162": {
+    "revision": "9a77c48ff78fbdd073b00e7d2fc36dc592f4d3c7",
+    "files": {
+      "Anchor.php.before-refcorr162": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr162": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Size.php.before-refcorr162": "text-wiki/Text/Wiki/Parse/Default/Size.php"
+    }
+  },
+  "refcorr163": {
+    "revision": "eee1a65040a52043eafee86c9b11f14ca62efa5b",
+    "files": {
+      "ExplicitListParser.php.before-refcorr163": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr164": {
+    "revision": "27bbc030a0199e705a5cb247f901b4a22021a0e8",
+    "files": {
+      "Raw.php.before-refcorr164": "text-wiki/Text/Wiki/Parse/Default/Raw.php"
+    }
+  },
+  "refcorr165": {
+    "revision": "e698288ed048e8eb9368b63a447cf2b7f33bc75c",
+    "files": {
+      "ExplicitListParser.php.before-refcorr165": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr166": {
+    "revision": "8256c4e8f1e0a7898ac76e685dde61ffe8ce2bcd",
+    "files": {
+      "Paragraph.php.before-refcorr166": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr167": {
+    "revision": "1afdf2e4de3fd049f49d4b97665b1db5c1ea7a7c",
+    "files": {
+      "Raw.php.before-refcorr167": "text-wiki/Text/Wiki/Parse/Default/Raw.php",
+      "Tableadv.php.before-refcorr167": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php",
+      "TableadvHelper.php.before-refcorr167": "text-wiki/Text/Wiki/Internal/TableadvHelper.php"
+    }
+  },
+  "refcorr168": {
+    "revision": "fcf1660f73503884f7123149a969389e2e1108f5",
+    "files": {
+      "ExplicitListParser.php.before-refcorr168": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Table.php.before-refcorr168": "text-wiki/Text/Wiki/Parse/Default/Table.php"
+    }
+  },
+  "refcorr169": {
+    "revision": "c00c02ced22b65a41d81efa643bc714bb8243eab",
+    "files": {
+      "Anchor.php.before-refcorr169": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Footnoteblock.php.before-refcorr169": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Newline.php.before-refcorr169": "text-wiki/Text/Wiki/Parse/Default/Newline.php"
+    }
+  },
+  "refcorr170": {
+    "revision": "2ee09593c41443813cdfa2e1d0cd909cf233ab65",
+    "files": {
+      "ExplicitListParser.php.before-refcorr170": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr171": {
+    "revision": "dea07f6135ee2f217abadb352b0b3d5659eb047c",
+    "files": {
+      "Footnoteblock.php.before-refcorr171": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Newline.php.before-refcorr171": "text-wiki/Text/Wiki/Parse/Default/Newline.php"
+    }
+  },
+  "refcorr172": {
+    "revision": "dea07f6135ee2f217abadb352b0b3d5659eb047c",
+    "files": {
+      "Collapsible.php.before-refcorr172": "text-wiki/Text/Wiki/Parse/Default/Collapsible.php",
+      "Paragraph.php.before-refcorr172": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Size.php.before-refcorr172": "text-wiki/Text/Wiki/Parse/Default/Size.php"
+    }
+  },
+  "refcorr173": {
+    "revision": "62b4abd5ff3c1dd1980a5fb0925684c8aa4dae8e",
+    "files": {
+      "Anchor.php.before-refcorr173": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "ExplicitListParser.php.before-refcorr173": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr174": {
+    "revision": "ebdaf32e998c0bf62959923cc1c43cef078384bd",
+    "files": {
+      "Blockquote.php.before-refcorr174": "text-wiki/Text/Wiki/Parse/Default/Blockquote.php"
+    }
+  },
+  "refcorr175": {
+    "revision": "96beca2ce31f31db9a0406d2b71d6e4b6f7207bd",
+    "files": {
+      "ExplicitListParser.php.before-refcorr175": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Paragraph.php.before-refcorr175": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr176": {
+    "revision": "13a8c9117599d708e173f23a08e79e10278093c6",
+    "files": {
+      "Span.php.before-refcorr176": "text-wiki/Text/Wiki/Parse/Default/Span.php",
+      "Tableadv.php.before-refcorr176": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr177": {
+    "revision": "e916a7b3bdf1108eca797713bfc738a3ae07c417",
+    "files": {
+      "ExplicitListParser.php.before-refcorr177": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Paragraph.php.before-refcorr177": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Table.php.before-refcorr177": "text-wiki/Text/Wiki/Parse/Default/Table.php"
+    }
+  },
+  "refcorr178": {
+    "revision": "4bfbdd7566cfd80eabd78fa84a125c51e24ae26f",
+    "files": {
+      "Div.php.before-refcorr178": "text-wiki/Text/Wiki/Parse/Default/Div.php"
+    }
+  },
+  "refcorr179": {
+    "revision": "6443269466c6985b2286ef6aa8c7b7a22a24a1cb",
+    "files": {
+      "ExplicitListParser.php.before-refcorr179": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Paragraph.php.before-refcorr179": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Table.php.before-refcorr179": "text-wiki/Text/Wiki/Parse/Default/Table.php"
+    }
+  },
+  "refcorr180": {
+    "revision": "62535b3c735a32e7392dae4bc71bb898f54d2722",
+    "files": {
+      "Divalign.php.before-refcorr180": "text-wiki/Text/Wiki/Parse/Default/Divalign.php",
+      "Footnoteblock.php.before-refcorr180": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Paragraph.php.before-refcorr180": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr181": {
+    "revision": "d5ee348488a601784db3c8527204b7d9f4759fe0",
+    "files": {
+      "Anchor.php.before-refcorr181": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr181": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Span.php.before-refcorr181": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr182": {
+    "revision": "cd47530b7305f98e4168f8809b0afbf983380c47",
+    "files": {
+      "ExplicitListParser.php.before-refcorr182": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Paragraph.php.before-refcorr182": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr183": {
+    "revision": "fb5288066c785252d0b62164a60441cb2ea45c34",
+    "files": {
+      "Concatlines.php.before-refcorr183": "text-wiki/Text/Wiki/Parse/Default/Concatlines.php",
+      "Form.parse.php.before-refcorr183": "text-wiki/Text/Wiki/Parse/Default/Form.php",
+      "Form.render.php.before-refcorr183": "text-wiki/Text/Wiki/Render/Xhtml/Form.php"
+    }
+  },
+  "refcorr184": {
+    "revision": "f29a22a32a35110946747b982bd25d8652ad3d12",
+    "files": {
+      "Anchor.php.before-refcorr184": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Span.php.before-refcorr184": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr185": {
+    "revision": "7a52d22d9301d5a9d5c8573bdb2ddf4f700c0521",
+    "files": {
+      "Anchor.php.before-refcorr185": "text-wiki/Text/Wiki/Parse/Default/Anchor.php"
+    }
+  },
+  "refcorr186": {
+    "revision": "270bac09ec885f557a1ae7b8911d084b84b85421",
+    "files": {
+      "Paragraph.php.before-refcorr186": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Tableadv.php.before-refcorr186": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr187": {
+    "revision": "526ba93ea67ae6e2e76200b0277a5b6e0131ef54",
+    "files": {
+      "ExplicitListParser.php.before-refcorr187": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr188": {
+    "revision": "0378d626c47bb571e9812829f3522b34bd722d14",
+    "files": {
+      "Anchor.php.before-refcorr188": "text-wiki/Text/Wiki/Parse/Default/Anchor.php"
+    }
+  },
+  "refcorr189": {
+    "revision": "498d74134f7e6d8df74194114a66a2f64bb127ba",
+    "files": {
+      "ExplicitListParser.php.before-refcorr189": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Paragraph.php.before-refcorr189": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr190": {
+    "revision": "fc08f24cefaedc90378fc8dc5e8400a24b779c86",
+    "files": {
+      "Anchor.php.before-refcorr190": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Span.php.before-refcorr190": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr191": {
+    "revision": "b43afaeb11b190df68f5911cbf7e24c09be6fd33",
+    "files": {
+      "Stage2Purifier.php.before-refcorr191": "text-wiki/Text/Wiki/Internal/Stage2Purifier.php"
+    }
+  },
+  "refcorr192": {
+    "revision": "cad0b4ed8922f979b3ac37733ec0fbc1951ac82f",
+    "files": {
+      "Anchor.php.before-refcorr192": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Size.php.before-refcorr192": "text-wiki/Text/Wiki/Parse/Default/Size.php",
+      "Span.php.before-refcorr192": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr193": {
+    "revision": "cbb1674346018ff2d875f895424d957779336301",
+    "files": {
+      "Deflist.php.before-refcorr193": "text-wiki/Text/Wiki/Parse/Default/Deflist.php",
+      "ExplicitListParser.php.before-refcorr193": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr194": {
+    "revision": "55fb6958eceb83fd7cc66933bf484fe6b549a82f",
+    "files": {
+      "Div.php.before-refcorr194": "text-wiki/Text/Wiki/Parse/Default/Div.php",
+      "Footnoteblock.php.before-refcorr194": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Heading.php.before-refcorr194": "text-wiki/Text/Wiki/Parse/Default/Heading.php"
+    }
+  },
+  "refcorr195": {
+    "revision": "6fc0b6c01fe25fe9a36e013be054903f05c6e198",
+    "files": {
+      "Anchor.php.before-refcorr195": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Blockquote.php.before-refcorr195": "text-wiki/Text/Wiki/Parse/Default/Blockquote.php",
+      "Span.php.before-refcorr195": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr196": {
+    "revision": "fbae4ef9bb076476e0e48d8f2f652589a21efa38",
+    "files": {
+      "ExplicitListParser.php.before-refcorr196": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "List.php.before-refcorr196": "text-wiki/Text/Wiki/Render/Xhtml/List.php",
+      "Paragraph.php.before-refcorr196": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr197": {
+    "revision": "332cb31c89a80b766da882d4d9ca303dd6f4b940",
+    "files": {
+      "Div.php.before-refcorr197": "text-wiki/Text/Wiki/Parse/Default/Div.php",
+      "Stage2Purifier.php.before-refcorr197": "text-wiki/Text/Wiki/Internal/Stage2Purifier.php"
+    }
+  },
+  "refcorr198": {
+    "revision": "6d552c7a82d84fb8c149b3ee652da1c947ffc04f",
+    "files": {
+      "Paragraph.php.before-refcorr198": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php",
+      "Span.php.before-refcorr198": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr199": {
+    "revision": "359ae7bf3e8f456ee08efc57939b7290aeb8df2b",
+    "files": {
+      "Tableadv.php.before-refcorr199": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr200": {
+    "revision": "c4d411d97507109c718eacdd402a4b95654e6e82",
+    "files": {
+      "Anchor.php.before-refcorr200": "text-wiki/Text/Wiki/Parse/Default/Anchor.php"
+    }
+  },
+  "refcorr201": {
+    "revision": "ffd5f196822e0cc5fe7599237c3eb643aca2e0cf",
+    "files": {
+      "ExplicitListParser.php.before-refcorr201": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr202": {
+    "revision": "10614fbf314ae0db43cf5fb629d73cd56f4ccae9",
+    "files": {
+      "Tableadv.php.before-refcorr202": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php",
+      "TableadvHelper.php.before-refcorr202": "text-wiki/Text/Wiki/Internal/TableadvHelper.php"
+    }
+  },
+  "refcorr203": {
+    "revision": "3f96109af43d5620e6cc59022c7772400b300d57",
+    "files": {
+      "Anchor.php.before-refcorr203": "text-wiki/Text/Wiki/Parse/Default/Anchor.php"
+    }
+  },
+  "refcorr204": {
+    "revision": "c0d445daa9f140ad55969fd8fbba1d5657463413",
+    "files": {
+      "ExplicitListParser.php.before-refcorr204": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr205": {
+    "revision": "c68b46f2969487dce59fbb02fd37756fde49e02a",
+    "files": {
+      "Newline.php.before-refcorr205": "text-wiki/Text/Wiki/Parse/Default/Newline.php",
+      "TableadvHelper.php.before-refcorr205": "text-wiki/Text/Wiki/Internal/TableadvHelper.php"
+    }
+  },
+  "refcorr206": {
+    "revision": "27813e48129fa2f220e1be4ec518a13eaa15eda7",
+    "files": {
+      "ExplicitListParser.php.before-refcorr206": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr207": {
+    "revision": "ccde3f8a4d2d72b28c2a913b61b45e56d9d0fba0",
+    "files": {
+      "Anchor.php.before-refcorr207": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr207": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr208": {
+    "revision": "c7a0014aba107e1603ad772364ebf4ab95b85406",
+    "files": {
+      "Deflist.php.before-refcorr208": "text-wiki/Text/Wiki/Parse/Default/Deflist.php",
+      "ExplicitListParser.php.before-refcorr208": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr209": {
+    "revision": "6a94f7c634d4b26d0be46e84606f8180fa36aa88",
+    "files": {
+      "Anchor.php.before-refcorr209": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr209": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr210": {
+    "revision": "246df72d01713d2c604e278979cf630b092ddc8d",
+    "files": {
+      "ExplicitListParser.php.before-refcorr210": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Strikethrough.php.before-refcorr210": "text-wiki/Text/Wiki/Parse/Default/Strikethrough.php"
+    }
+  },
+  "refcorr211": {
+    "revision": "84b4f28589091c6d03f2e4b64b2ad06fce87cfc3",
+    "files": {
+      "ExplicitListParser.php.before-refcorr211": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Footnoteblock.php.before-refcorr211": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php"
+    }
+  },
+  "refcorr212": {
+    "revision": "85df298d01f2777487c7a66a6b5362d52e2e81a4",
+    "files": {
+      "Span.php.before-refcorr212": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr213": {
+    "revision": "92385f75f5a38321f8df1e8290ec67d58671c4f5",
+    "files": {
+      "Div.php.before-refcorr213": "text-wiki/Text/Wiki/Parse/Default/Div.php"
+    }
+  },
+  "refcorr214": {
+    "revision": "4f59ae5bc974f160f6fe12046975571f0c5c6655",
+    "files": {
+      "ExplicitListParser.php.before-refcorr214": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php",
+      "Footnoteblock.php.before-refcorr214": "text-wiki/Text/Wiki/Parse/Default/Footnoteblock.php",
+      "Strikethrough.php.before-refcorr214": "text-wiki/Text/Wiki/Parse/Default/Strikethrough.php"
+    }
+  },
+  "refcorr215": {
+    "revision": "03ece26d1d68febc013ee1e6f4ac7706066d0e8e",
+    "files": {
+      "Span.php.before-refcorr215": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr216": {
+    "revision": "1e51ed0a6e4ed6822076ad44fca268eab1e3a4d7",
+    "files": {
+      "Anchor.php.before-refcorr216": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Div.php.before-refcorr216": "text-wiki/Text/Wiki/Parse/Default/Div.php"
+    }
+  },
+  "refcorr217": {
+    "revision": "e41a3703c7bcefcd93a2bdbdc0151a4bcad553cc",
+    "files": {
+      "ExplicitListParser.php.before-refcorr217": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr218": {
+    "revision": "34a06ae2191f3c5c6f374fc7e67bb9d1ad6930dd",
+    "files": {
+      "Span.php.before-refcorr218": "text-wiki/Text/Wiki/Parse/Default/Span.php"
+    }
+  },
+  "refcorr219": {
+    "revision": "81de2ae664d2959dfa634f4150eb6c872d23c62a",
+    "files": {
+      "Anchor.php.before-refcorr219": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr219": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr220": {
+    "revision": "9e69f90261e2be3a12074d48ec1c5f7c9d6c1281",
+    "files": {
+      "ExplicitListParser.php.before-refcorr220": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr223": {
+    "revision": "0b84bf749e532c821dc9eb02d7326a17812533fb",
+    "files": {
+      "ExplicitListParser.php.before-refcorr223": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr224": {
+    "revision": "9cd9c3019d0c828f7f0aa70878c63513158db982",
+    "files": {
+      "Collapsible.php.before-refcorr224": "text-wiki/Text/Wiki/Parse/Default/Collapsible.php",
+      "Deflist.php.before-refcorr224": "text-wiki/Text/Wiki/Parse/Default/Deflist.php"
+    }
+  },
+  "refcorr225": {
+    "revision": "1ef903f9bdbd01f1ea21ad8994e594293500577e",
+    "files": {
+      "Anchor.php.before-refcorr225": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr225": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr226": {
+    "revision": "4a7bde554a5438f1bd81f611b9e16a99abef87ae",
+    "files": {
+      "ExplicitListParser.php.before-refcorr226": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr227": {
+    "revision": "febeb06bbb46151ed5090fd1e360b0c34e0f8863",
+    "files": {
+      "Collapsible.php.before-refcorr227": "text-wiki/Text/Wiki/Parse/Default/Collapsible.php",
+      "Divalign.php.before-refcorr227": "text-wiki/Text/Wiki/Parse/Default/Divalign.php"
+    }
+  },
+  "refcorr228": {
+    "revision": "96542f757cfd314f1d99ac3ce4c2a77f4bccb13f",
+    "files": {
+      "Anchor.php.before-refcorr228": "text-wiki/Text/Wiki/Parse/Default/Anchor.php",
+      "Paragraph.php.before-refcorr228": "text-wiki/Text/Wiki/Parse/Default/Paragraph.php"
+    }
+  },
+  "refcorr230": {
+    "revision": "fe30dd8f28edcc8adfc9b7c8a373cfc24a78f85e",
+    "files": {
+      "Divalign.php.before-refcorr230": "text-wiki/Text/Wiki/Parse/Default/Divalign.php",
+      "Image.php.before-refcorr230": "text-wiki/Text/Wiki/Parse/Default/Image.php"
+    }
+  },
+  "refcorr232": {
+    "revision": "622ade0b80bb4c45b9f2932bf6912c4e8d960fbb",
+    "files": {
+      "Divalign.php.before-refcorr232": "text-wiki/Text/Wiki/Parse/Default/Divalign.php"
+    }
+  },
+  "refcorr234": {
+    "revision": "9da74cb2fb19dbd67c067a1eb8ccda44c8417525",
+    "files": {
+      "ExplicitListParser.php.before-refcorr234": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr235": {
+    "revision": "3ae3735b74810ef76e8aa25d03a245f8ea9fed23",
+    "files": {
+      "ExplicitListParser.php.before-refcorr235": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr237": {
+    "revision": "a954f4be8d0556b27bb2f33e7563058d16c0d2ab",
+    "files": {
+      "Divalign.php.before-refcorr237": "text-wiki/Text/Wiki/Parse/Default/Divalign.php"
+    }
+  },
+  "refcorr239": {
+    "revision": "f6d3a5e4f242a89662ea755d2170881004f15319",
+    "files": {
+      "Tableadv.php.before-refcorr239": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr242": {
+    "revision": "e50eb58154a247748e3988e460a06e2690b00ce1",
+    "files": {
+      "Collapsible.php.before-refcorr242": "text-wiki/Text/Wiki/Parse/Default/Collapsible.php"
+    }
+  },
+  "refcorr244": {
+    "revision": "35173724c8a693b2f028bab31e915e1b45198e78",
+    "files": {
+      "ExplicitListParser.php.before-refcorr244": "text-wiki/Text/Wiki/Internal/ExplicitListParser.php"
+    }
+  },
+  "refcorr248": {
+    "revision": "b5fea4b7952fbb84f5bc0f7ce8e67c0c1fa6d09b",
+    "files": {
+      "Tableadv.php.before-refcorr248": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr251": {
+    "revision": "5fcc48a0235abf15115bbd7b7a2dbbbfaec4c20d",
+    "files": {
+      "Tableadv.php.before-refcorr251": "text-wiki/Text/Wiki/Parse/Default/Tableadv.php"
+    }
+  },
+  "refcorr253": {
+    "revision": "f553ee5e08aa018e4ca682571729d9d127363f19",
+    "files": {
+      "Raw.php.before-refcorr253": "text-wiki/Text/Wiki/Parse/Default/Raw.php",
+      "Url.php.before-refcorr253": "text-wiki/Text/Wiki/Parse/Default/Url.php"
+    }
+  },
+  "refcorr257": {
+    "revision": "d5291f33a9b5b9c1d6c7f069627e23e46ed6898f",
+    "files": {
+      "Url.php.before-refcorr257": "text-wiki/Text/Wiki/Parse/Default/Url.php"
+    }
+  },
+  "refcorr258": {
+    "revision": "7f784b5f492580683e5a3112b12baff1d13ef415",
+    "files": {
+      "Wiki.php.before-refcorr258": "text-wiki/Text/Wiki.php"
+    }
+  },
+  "refcorr372": {
+    "revision": "ad9ac6422cbb9b4c9284b53a86a981226ed154e5",
+    "files": {
+      "Module.php.before-refcorr372": "text-wiki/Text/Wiki/Parse/Default/Module.php",
+      "Module654.php.before-refcorr372": "text-wiki/Text/Wiki/Parse/Default/Module654.php"
+    }
+  },
+  "refcorr375": {
+    "revision": "cac635f017551afabf44f1c9012f448d7dfb6ecf",
+    "files": {
+      "Module654.php.before-refcorr375": "text-wiki/Text/Wiki/Parse/Default/Module654.php"
+    }
+  }
+}
