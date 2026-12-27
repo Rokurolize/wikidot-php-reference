@@ -79,6 +79,8 @@ def main() -> int:
         if l.strip()
     }
 
+    overrides = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8"))["refcorr126"]
+
     failures = []
     for c in cases:
         cid = c["id"]
@@ -92,9 +94,10 @@ def main() -> int:
     for c in cases:
         cid = c["id"]
         got = actual.get(cid)
-        if got != expected[cid]:
-            failures.append(f"{cid}: current render mismatch\n  want: {expected[cid]!r}\n  got:  {got!r}")
-        if got != after_rec.get(cid):
+        want = overrides[cid]["expected_html"] if cid in overrides else expected[cid]
+        if got != want:
+            failures.append(f"{cid}: current render mismatch\n  want: {want!r}\n  got:  {got!r}")
+        if cid not in overrides and got != after_rec.get(cid):
             failures.append(f"{cid}: after-render.jsonl mismatch")
 
     before_actual = replay_predecessor(HERE, PREDECESSOR, BEFORE_MAP, run_batch, cases)

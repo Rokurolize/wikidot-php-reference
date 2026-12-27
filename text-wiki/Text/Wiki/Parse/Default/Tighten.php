@@ -238,8 +238,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * content are preserved exactly as the regex trims above leave them.
      */
     protected function trimEdgeSpacesThroughInvisible($source, $trimAfter, $trimBefore) {
-        // Literal-U+FFFD recovery owns placeholder adjacency and can leak
-        // token indexes (Wiki.php renderLiteralUfffdRecovery); deleting
+        // An authored U+FFFD pairs with the delimiter next to it, which
+        // exposes that token's number (REFCORR407); deleting
         // the space beside a placeholder here would manufacture that
         // adjacency. Mirror suppressInvisibleOnlyContainers' gate.
         if (strpos($source, "\xEF\xBF\xBD") !== false) {
@@ -407,10 +407,8 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
      * here only when its body has no Stage 1 element or visible text.
      */
     protected function suppressInvisibleOnlyContainers($source) {
-        // Literal-U+FFFD recovery owns placeholder adjacency and can leak token
-        // indexes. Do not delete or reframe placeholders in that recovery
-        // surface; the same conservative boundary already keeps empty-Raw
-        // placeholders in the residual stream above.
+        // An authored U+FFFD pairs with the delimiter next to it (REFCORR407),
+        // so do not delete or reframe placeholders here.
         if (strpos($source, "\xEF\xBF\xBD") !== false) {
             return $source;
         }

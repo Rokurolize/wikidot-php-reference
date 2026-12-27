@@ -466,5 +466,12 @@
       "superseded_by": "REFCORR398",
       "reason": "The pin was harness output that REFCORR119 recorded as a known difference from the frozen live page. The render now has the live structure."
     }
+  },
+  "refcorr126": {
+    "208-ctrl-ufffd-unknown": {
+      "expected_html": "<p><span style=\"white-space: pre-wrap;\">c&#32;&#32;d</span></p>\n<p>999</p>",
+      "superseded_by": "REFCORR407",
+      "reason": "The control was filled in from the reference: its slug w39-s2-05 held another source (issue #208). The capture of this shape, refcorr396-mq063, prints 999."
+    }
   }
 }

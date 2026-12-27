@@ -122,16 +122,15 @@ function checkStreamEdges() {
     $w->loadParseObj('Paragraph');
     $d = $w->delim;
     $w->tokens = array(1 => array('Missing', array()), 2 => array('Raw', array('text' => '')));
-    checkContract($w->matchOriginalToken('', '', 0, array()) === null, 'empty token');
-    checkContract($w->matchOriginalToken($d.'5'.$d, 'OOO', 0, array()) === null, 'unknown token');
-    checkContract($w->renderTokenId(1) === '', 'absent renderer');
     $w->tokens[1] = array('Delimiter', array('text' => 'x'));
     $w->source = "__TW_DELIM_SENTINEL__\u{E002}" . $d.'1'.$d.'X'.$d.'bad'.$d.'Y'.$d;
     $w->vars['preserveEmptyRawPairParagraphs'] = array(3 => true);
     $s = $w->render();
     checkContract(str_contains($s, '__TW_DELIM_SENTINEL__') && str_contains($s, "\u{E002}"), 'sentinel collision');
-    $w->source = "prefix��middle�" . $d.'999'.$d.'tail';
-    checkContract(str_contains($w->renderRaw(), 'prefix'), 'literal recovery preserves prefix');
+    foreach (array("a��b" => 'ab', "a�{$d}2{$d}b" => 'a2b', "a�1{$d}2{$d}b" => 'ax2b', "a�99�b" => 'a99b') as $src => $out) {
+        $w->source = $src;
+        checkContract($w->renderRaw() === $out, 'authored delimiters pair from left to right');
+    }
     $w->tokens[3] = $w->tokens[2];
     $w->source = $d.'bad'.$d.'text'.$d;
     (new ReflectionMethod($w, 'recordPreserveEmptyRawPairParagraphs'))->invoke($w);
@@ -208,7 +207,7 @@ function checkScannerContracts() {
     }
     $ph = $w->parseObj['Delimiter']->process(array($d));
     $w->loadRenderObj('Xhtml','Delimiter');
-    checkContract($w->renderTokenId((int) trim($ph, $d)) === $d, 'delimiter round trip');
+    checkContract($w->renderObj['Delimiter']->token($w->tokens[(int) trim($ph, $d)][1]) === $d, 'delimiter round trip');
 }
 
 checkStreamEdges();
