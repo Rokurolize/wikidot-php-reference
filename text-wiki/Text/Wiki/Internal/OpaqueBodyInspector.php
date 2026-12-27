@@ -1,19 +1,11 @@
 <?php
 /**
- * Declarative placeholder inspection, restoration, and suppression policies
- * for opaque-body rules (Html, Math, Mathinline).
+ * Declarative placeholder inspection and suppression policies
+ * for opaque-body rules (Math, Mathinline).
  *
  * All methods are pure and stateless (constants only, no mutable static state).
  */
 class Text_Wiki_Internal_OpaqueBodyInspector {
-
-    /**
-     * Rules whose placeholders inside [[html]] are restored back to their
-     * original authored source before hashing the stored iframe body
-     * (REFCORR95 #2518, REFCORR96 #2567). Earlier Code token delimiters stay
-     * intact.
-     */
-    const HTML_RESTORE_RULES = array('Raw', 'Rawold');
 
     /**
      * Rules whose placeholders inside [[math]] suppress the equation body to
@@ -32,35 +24,6 @@ class Text_Wiki_Internal_OpaqueBodyInspector {
         'Anchor', 'Equationreference', 'Bibcite', 'User', 'Button', 'Footnote',
         'Span', 'Size', 'Iframe', 'File', 'Embed', 'Table',
     );
-
-    /**
-     * Recursively restore placeholders whose owning rule is in $allowedRules
-     * back to their recorded original source spans, leaving all other
-     * placeholders untouched.
-     *
-     * @param Text_Wiki $wiki Active parser instance.
-     * @param string $bytes Body bytes to inspect.
-     * @param array $allowedRules Rule names permitted to restore.
-     * @param int $maxDepth Maximum recursion depth.
-     * @param int $depth Current recursion depth.
-     * @return string Body bytes with allowed placeholders restored.
-     */
-    public static function restoreAllowedSources($wiki, $bytes, array $allowedRules, $maxDepth = 32, $depth = 0)
-    {
-        if ($depth > $maxDepth || strpos($bytes, $wiki->delim) === false) {
-            return $bytes;
-        }
-        $d = preg_quote($wiki->delim, '/');
-        return preg_replace_callback('/' . $d . '(\d+)' . $d . '/', function ($m) use ($wiki, $allowedRules, $maxDepth, $depth) {
-            $tid = (int)$m[1];
-            if (isset($wiki->tokenSource[$tid])
-                && isset($wiki->tokens[$tid][0])
-                && in_array($wiki->tokens[$tid][0], $allowedRules, true)) {
-                return self::restoreAllowedSources($wiki, $wiki->tokenSource[$tid], $allowedRules, $maxDepth, $depth + 1);
-            }
-            return $m[0];
-        }, $bytes);
-    }
 
     /**
      * Return true if $bytes contains any direct placeholder whose token rule

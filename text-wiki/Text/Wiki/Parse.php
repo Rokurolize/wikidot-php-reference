@@ -174,6 +174,12 @@ class Text_Wiki_Parse {
         return $matches[0];
     }
 
+    // Take off the quotes that Form puts around its lines.
+    function unquoteFormLines($text)
+    {
+        return str_replace(array($this->wiki->delim . '<', '>' . $this->wiki->delim), '', $text);
+    }
+
     function textHasTokenRule($text, $rule)
     {
         foreach ($this->wiki->tokens as $tid => $tok) {

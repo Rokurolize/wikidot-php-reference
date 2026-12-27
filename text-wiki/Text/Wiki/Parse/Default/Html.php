@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
-
 /**
 * 
 * Parses for blocks of HTML code.
@@ -66,25 +64,9 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
     *
     */
     
-    /**
-    * REFCORR95 (#2518) / REFCORR96 (#2567): restore original authored source
-    * for earlier Raw/Rawold placeholders inside [[html]] before hashing the
-    * stored iframe body, leaving earlier Code token delimiters intact.
-    */
-    private function restoreRawSources($bytes, $depth = 0)
-    {
-        return Text_Wiki_Internal_OpaqueBodyInspector::restoreAllowedSources(
-            $this->wiki,
-            $bytes,
-            Text_Wiki_Internal_OpaqueBodyInspector::HTML_RESTORE_RULES,
-            32,
-            $depth
-        );
-    }
-
     function process($matches)
     {
-        $text = isset($matches[1]) ? $matches[1] : '';
+        $text = $this->unquoteFormLines(isset($matches[1]) ? $matches[1] : '');
         $trailer = isset($matches[2]) ? $matches[2] : '';
         $options = array('text' => $text);
         $opener = isset($matches[0]) ? $matches[0] : '';
@@ -99,7 +81,7 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
             }
         }
         if ($rawBody !== null) {
-            $options['raw_text'] = $this->restoreRawSources($rawBody);
+            $options['raw_text'] = $this->unquoteFormLines($rawBody);
         }
         if (preg_match('/\[\[html\s+([^\]]*)\]\]/is', $opener, $am)) {
             $attr = $this->getAttrs(trim($am[1]));

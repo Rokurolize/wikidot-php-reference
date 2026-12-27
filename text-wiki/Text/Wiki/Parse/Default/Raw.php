@@ -10,7 +10,15 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     {
         $this->wiki->vars['rawCancelOwners'] = array();
         $src = $this->wiki->source;
+
+        // Lines that Form quoted. A blank line still renders as a <br />.
+        $d = $this->wiki->delim;
+        $src = preg_replace_callback("/$d<([^$d]*)>$d/", function ($m) {
+            return $this->wiki->addToken('Form', $m[1] !== '' ? array('text' => $m[1]) : array('blank' => 1));
+        }, $src);
+
         if (strpos($src, '@') === false) {
+            $this->wiki->source = $src;
             return;
         }
 

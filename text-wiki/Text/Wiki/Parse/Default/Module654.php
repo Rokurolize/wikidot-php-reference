@@ -74,7 +74,7 @@ class Text_Wiki_Parse_Module654 extends Text_Wiki_Parse {
         // are there additional attribute arguments?
         $attr = trim($matches[2] ?? '');
 
-        $body = trim($matches[3] ?? ''); // optional module "body" between tags
+        $body = trim($this->unquoteFormLines($matches[3] ?? '')); // optional module "body" between tags
         
 
         $options = array('moduleName' => $moduleName, 'attr' => $attr, 
