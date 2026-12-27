@@ -177,23 +177,8 @@ while (($line = fgets(STDIN)) !== false) {
                 $bibitemIds[] = array((string) $label, $bid);
             }
         }
-        // R3.17 disclosed compared-state extension (third in the
-        // R3.4 pattern): the Anchor rule's scored-anchor registry
-        // joins the compared state, serialized identically on the
-        // Lean side. "scoredAnchors" is vars['scored_anchors'] as
-        // (end placeholder, start placeholder) pairs in insertion
-        // order (Anchor's element pass writes one pair per scored
-        // anchor it claims in the simple path; Paragraph's process
-        // reads the map for its PG-F1 wrapper suppression). A
-        // pipeline in which Anchor never runs leaves the var
-        // unset or empty, matching the model's per-document
-        // initial value (the empty list).
+        // The scored-anchor registry no longer exists. The key stays, always empty, for readers of this state.
         $scoredAnchors = array();
-        if (isset($wiki->vars['scored_anchors']) && is_array($wiki->vars['scored_anchors'])) {
-            foreach ($wiki->vars['scored_anchors'] as $endTok => $startTok) {
-                $scoredAnchors[] = array($endTok, $startTok);
-            }
-        }
         // CAPSTONE disclosed compared-state extension (fourth in the
         // R3.4 pattern): the Include rule's registries join the
         // compared state, serialized identically on the Lean side.

@@ -13,36 +13,6 @@
 class Text_Wiki_Internal_TokenTraits
 {
     /**
-     * Divalign rule family (lowercased). Excepted from Paragraph's block-lead
-     * skip list because a lead before an alignment block wraps on live Wikidot.
-     */
-    const DIVALIGN_RULES = array(
-        'divalign',
-        'divalignleft',
-        'divalignright',
-        'divaligncenter',
-        'divalignjustify',
-    );
-
-    /**
-     * Skip-listed rules (lowercased) that do NOT qualify as a block opener for
-     * Paragraph's empty-lead block-lead check (REFCORR17/REFCORR18).
-     */
-    const EMPTY_LEAD_EXCLUDED_SKIP_RULES = array(
-        'image',
-        'separator',
-    );
-
-    /**
-     * Container rules (lowercased) that pair with a direct named anchor lead
-     * in Paragraph::runHasDirectNamedAnchorContainerLead().
-     */
-    const NAMED_ANCHOR_CONTAINER_RULES = array(
-        'collapsible',
-        'div',
-    );
-
-    /**
      * Block rules (canonical case) tracked for nesting depth and segment starts
      * inside explicit [[ul]]/[[ol]]/[[li]] bodies.
      */
@@ -117,17 +87,6 @@ class Text_Wiki_Internal_TokenTraits
     );
 
     /**
-     * Return Paragraph's block-lead skip list with the divalign family removed.
-     *
-     * @param array $skip Configured skip list (lowercased rule names).
-     * @return array
-     */
-    public static function blockLeadSkipRules(array $skip)
-    {
-        return array_diff($skip, self::DIVALIGN_RULES);
-    }
-
-    /**
      * Extract the options array of a token, or an empty array if absent.
      *
      * @param mixed $tok
@@ -167,18 +126,6 @@ class Text_Wiki_Internal_TokenTraits
     }
 
     /**
-     * Whether a token type represents a span opener (`start`, `start-*`, `*_start`)
-     * or a type-absent standalone block token (`''`).
-     *
-     * @param string $type
-     * @return bool
-     */
-    public static function isStandaloneOrStartType($type)
-    {
-        return self::isStartType($type) || $type === '';
-    }
-
-    /**
      * Whether a token type represents a span closer (`end` or `*_end`).
      *
      * @param string $type
@@ -198,20 +145,6 @@ class Text_Wiki_Internal_TokenTraits
     public static function isCommentToken($tok)
     {
         return is_array($tok) && isset($tok[0]) && $tok[0] === 'Comment';
-    }
-
-    /**
-     * Whether a token is a Raw token with missing or whitespace-only text.
-     *
-     * @param mixed $tok
-     * @return bool
-     */
-    public static function isWhitespaceRawToken($tok)
-    {
-        return is_array($tok)
-            && isset($tok[0])
-            && strtolower($tok[0]) === 'raw'
-            && (!isset($tok[1]['text']) || trim($tok[1]['text']) === '');
     }
 
     /**

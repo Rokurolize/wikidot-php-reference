@@ -329,14 +329,9 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
                 ? substr($source, 0, $fullOffset)
                 : substr($source, $lineStart + 1, $fullOffset - $lineStart - 1);
             $lineBeforeSpan = $linePrefix . $leadRaw;
-            $afterScoredAnchor = false;
-            if (!empty($this->wiki->vars['scored_anchors'])) {
-                $delimQ = preg_quote($this->wiki->delim, '/');
-                if (preg_match('/(' . $delimQ . '[0-9]+' . $delimQ . ')[ \t]*\z/', $lineBeforeSpan, $am) === 1
-                    && isset($this->wiki->vars['scored_anchors'][$am[1]])) {
-                    $afterScoredAnchor = true;
-                }
-            }
+            $delimQ = preg_quote($this->wiki->delim, '/');
+            $afterScoredAnchor = preg_match('/' . $delimQ . '([0-9]+)' . $delimQ . '[ \t]*\z/', $lineBeforeSpan, $am) === 1
+                && $this->wiki->tokens[(int) $am[1]] === array('Anchor', array('type' => 'end', 'scored' => true));
             $tokenBoundary = ($afterOffset < strlen($source)
                 && $source[$afterOffset] === $this->wiki->delim
                 && !$afterIsBqStart

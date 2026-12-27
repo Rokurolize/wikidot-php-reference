@@ -67,9 +67,6 @@ function checkRuleSettings() {
     $toc = ruleFor($w, 'Toc')->process(array('[[toc]]', '', ''));
     checkContract(str_contains($toc, $w->delim), 'editable toc placeholder');
     checkContract(ruleFor($w, 'Iftags')->process(array('', '', '')) === null, 'no page dependency');
-    $w->source = '[[a href="#x"]]a[[/a]]';
-    ruleFor($w, 'Anchorlink')->parseAnchorElements();
-    checkContract(isset($w->vars['scored_anchors']), 'lazy anchor state');
     checkContract(trim(ruleFor($w, 'List')->process(array('', ''))) === '', 'empty item sequence');
     $w->setParseConf('Url', 'post_vars', true);
     $w->source = '[*%%path%% text]';

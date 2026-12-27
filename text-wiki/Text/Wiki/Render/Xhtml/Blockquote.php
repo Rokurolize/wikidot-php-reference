@@ -62,7 +62,7 @@ class Text_Wiki_Render_Xhtml_Blockquote extends Text_Wiki_Render {
 
         // ending
         if ($type == 'end') {
-            return "</blockquote>\n";
+            return ($options["level"] > 0 ? "\n" : "") . "</blockquote>\n";
         }
     }
 }
