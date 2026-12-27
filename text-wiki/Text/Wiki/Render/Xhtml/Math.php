@@ -36,13 +36,7 @@ class Text_Wiki_Render_Xhtml_Math extends Text_Wiki_Render {
      */
     
     function token($options) {
-        $content = $this->_joinMathSource($options['content']);
-        if (!empty($options['suppressed'])) {
-            $idPrefix = $this->getConf("id_prefix");
-            $equationNumberLabel = '<span class="equation-number">(' . $options['id'] . ')</span>';
-            $out = '<div class="math-equation" id="equation-' . $idPrefix . $options['id'] . '"></div>';
-            return $equationNumberLabel . "\n" . $out;
-        }
+        $content = $options['content'];
         $type = (string) $options['type'];
         $resolved = $this->_resolveEnvironment($type, $content);
         if ($resolved[0] === false) {
@@ -67,18 +61,9 @@ class Text_Wiki_Render_Xhtml_Math extends Text_Wiki_Render {
         return $equationNumberLabel . "\n" . $out;
     }
 
-    private function _joinMathSource($source) {
-        return preg_replace('/[ \t\r\n]+/', ' ', trim($source));
-    }
-
     private function _escapeMathText($text) {
-        return strtr($text, array(
-            '&' => '&amp;',
-            '<' => '&lt;',
-            '>' => '&gt;',
-            '"' => '&quot;',
-            "\0" => ' ',
-        ));
+        // An equation that holds a token is not valid UTF-8, so it prints as nothing.
+        return htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
     }
 
     private function _resolveEnvironment($type, $source) {

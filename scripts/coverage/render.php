@@ -56,14 +56,11 @@ function checkRenderOptions() {
     }
     $dispatch('Gallery', array());
     $dispatch('Image', array('src'=>':first', 'attr'=>array()));
-    $link = array('page'=>'p', 'text'=>'x y', 'nonbr'=>true);
-    $legacy = $dispatch('Freelink', $link + array('site'=>'probe'));
-    checkContract(str_contains($legacy, 'probe.example.invalid'), 'legacy site configuration');
-    $dispatch('Freelink', array('page'=>'p', 'url'=>'https://example.org', 'textFromTitle'=>true, 'nonbr'=>true));
+    $link = array('page'=>'p', 'text'=>'x y', 'anchor'=>'', 'extra'=>'', 'textFromTitle'=>false);
     $dispatch('Freelink', $link, array('pages'=>array('p'), 'view_url'=>'/'));
     foreach (array('before','after') as $pos) {
         $opts = array('pages'=>array(), 'new_url'=>'/', 'css_new'=>null, 'new_text'=>$mark, 'new_text_pos'=>$pos);
-        $out = $dispatch('Freelink', $link + array('star'=>true), $opts);
+        $out = $dispatch('Freelink', $link, $opts);
         checkContract(str_contains($out, $mark), 'configured missing-page marker');
     }
     $dispatch('Freelink', $link, array('pages'=>array(), 'new_url'=>''));

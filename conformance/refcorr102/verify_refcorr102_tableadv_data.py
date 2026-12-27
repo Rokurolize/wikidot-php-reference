@@ -11,8 +11,7 @@ Covers:
   - Empty standard attributes (class="", id="", style="", role="", type="") still dropped
   - Uppercase data-Foo="" lowercased to data-foo="" while preserving empty value
   - colspan="0" / rowspan="0" / empty colspan="" still dropped on [[cell]]
-  - Quirk preservation across unified WikidotAttrNormalizer callers:
-    Tableadv/ExplicitList strip ESC+DEL, while Span keeps ESC+DEL
+  - ESC and DEL stay in the attributes of tables, lists and spans (live in REFCORR411)
 """
 import json
 import subprocess
@@ -53,14 +52,14 @@ CASES = [
         '</table>',
     ),
     (
-        'p03_tableadv_strips_esc_and_del',
+        'p03_tableadv_keeps_esc_and_del',
         '[[table]]\n[[row]]\n[[cell class="a\x1bb\x7fc" id="\x01 foo" data-v="\x1b\x7f"]]X[[/cell]]\n[[/row]]\n[[/table]]',
-        '<table>\n<tr>\n<td id="u- foo" class="abc" data-v="">X</td>\n</tr>\n</table>',
+        '<table>\n<tr>\n<td id="u- foo" class="a\x1bb\x7fc" data-v="\x1b\x7f">X</td>\n</tr>\n</table>',
     ),
     (
-        'p04_explist_unified_normalizer_quirks',
+        'p04_explicit_list_keeps_esc_and_del',
         '[[ul id=" u-list" class="a\x1bb\x7fc" data-Empty=""]]\n[[li class="" data-Item="x\x7fy"]]A[[/li]]\n[[/ul]]',
-        '<ul id="u-list" class="abc" data-empty="">\n<li data-item="xy">A</li>\n</ul>\n<br />',
+        '<ul id="u- u-list" class="a\x1bb\x7fc" data-empty="">\n<li data-item="x\x7fy">A</li>\n</ul>\n<br />',
     ),
     (
         'p05_span_keeps_esc_and_del_control',

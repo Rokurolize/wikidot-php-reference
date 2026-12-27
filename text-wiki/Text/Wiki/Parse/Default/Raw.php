@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
-require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
 
 class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     // Equivalent double-at grammar for the rule inventory.
@@ -36,10 +34,9 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
                 continue;
             }
             $body = substr($src, $open + 2, $close - $open - 2);
-            $text = Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntities($body);
+            $text = html_entity_decode($body, ENT_QUOTES | ENT_HTML401, 'UTF-8');
             $out .= substr($src, $start, $open - $start);
-            $out .= $this->wiki->addToken($this->rule, array('text' => $text, 'angle' => true),
-                false, substr($src, $open, $pos - $open));
+            $out .= $this->wiki->addToken($this->rule, array('text' => $text));
             $start = $pos;
         }
         if ($start) {
@@ -75,13 +72,6 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        list($full, $body) = $matches;
-        // A nested angle token suppresses the double-at body. Keep
-        // its placeholder in the source span for recursive restoration
-        // by Html, Mathinline and module ownership (REFCORR353).
-        if (Text_Wiki_Internal_OpaqueBodyInspector::containsAnyRule($this->wiki, $body, array($this->rule))) {
-            $body = '';
-        }
-        return $this->wiki->addToken($this->rule, array('text' => $body), false, $full);
+        return $this->wiki->addToken($this->rule, array('text' => $matches[1]));
     }
 }

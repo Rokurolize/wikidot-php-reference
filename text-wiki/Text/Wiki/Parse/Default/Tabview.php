@@ -85,16 +85,8 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
         
         $this->_tabviewCounter++;
         
-        // REFCORR98 (p08-view-class) echoed the opener attributes twice.
-        // REFCORR120 correction: REFCORR98 also appended a space before the
-        // start token claiming live emits a trailing space before
-        // `\n<script>`; its own saved capture (probe-captures p08 and
-        // conformance/refcorr98/captures.json) shows
-        // `class=&quot;x&quot; class=&quot;x&quot;\n<script` with no space.
-        // The appended space was masked by the intertag-whitespace
-        // normalizer in the equivalence bank (4 tabview cases).
-        $prefix = $matches[1] . $matches[1];
-        return $prefix . $start . "\n\n" . $content . "\n\n" . $end;
+        // Live prints the attributes twice before the tabs.
+        return $matches[1] . $matches[1] . $start . "\n\n" . $content . "\n\n" . $end;
     
     }
 
@@ -110,28 +102,6 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
         }
     }
 
-    protected function _tabTitle($text) {
-        // REFCORR97 (U1 p07a/p07b): an explicit whitespace-only title attribute
-        // (`[[tab title=" "]]`, `[[tab title="\t"]]`) is truthy in PHP before
-        // trimming and renders as an empty `<a></a>` on live, not `untitled`.
-        // REFCORR13 R13-AGY2 D11: live uses a PHP falsy test here, not a
-        // strict empty-string test, so the positional `[[tab 0]]` and the
-        // `[[tab title="0"]]` forms both default to `untitled`. The strict
-        // `=== ''` kept `"0"` as a visible label. Cached witnesses:
-        // muse-probe-agy-hunt-m09a/m09b.
-        if (! $text || trim($text) === '0') {
-            return 'untitled';
-        }
-        $text = trim($text);
-        if ($text === '') {
-            return '';
-        }
-        if (preg_match('/@@.*@@|@<.*>@/s', $text) || strpos($text, "\xFF") !== false) {
-            return '';
-        }
-        return preg_replace('/\s+/', ' ', $text);
-    }
-
     protected function _handleTab($matches) {
         $argString = trim($matches[2]);
         // bad hack - I will forgget how it works in a few minutes
@@ -144,11 +114,7 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
         if (!isset($args['title']) && !$ff) {
             $args['title'] = trim($matches[1]);
         }
-        // Live collapses whitespace runs in a tab label, defaults a missing
-        // label to the literal word "untitled", and renders a label carrying
-        // raw inline markup as an empty anchor; settled by the cached probes
-        // muse-probe-r2contain-tab-p02/p03/p07/p14.
-        $args['title'] = $this->_tabTitle(isset($args['title']) ? $args['title'] : '');
+        $args['title'] = empty($args['title']) ? 'untitled' : trim($args['title']);
         $this->_tabs[] = array_merge($args, array(
             'tabId' => $this->_tabCounter));
         $content = $matches[3];

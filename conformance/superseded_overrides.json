@@ -568,5 +568,12 @@
       "superseded_by": "REFCORR410",
       "reason": "The live page wpr-bh-arch2-b03 with this source closes the strike before the second line. The earlier pin was inferred from a page that held many cases."
     }
+  },
+  "refcorr345": {
+    "refcorr345-10": {
+      "expected_html": "<a href=\"/x\"><img src=\"/local--files//a.jpg\" alt=\"a.jpg\" class=\"image\" /></a>",
+      "superseded_by": "REFCORR411",
+      "reason": "The pin was harness output. The live page wpr-bh-arch2-e01 shows that a line break at the start of a link to a page is accepted."
+    }
   }
 }

@@ -1,6 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 
 /**
@@ -253,7 +252,7 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
         $body = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired($body, self::EXPLICIT_ITEM, array($this, 'explicitItem'));
         $tag = $open[1];
         $start = $this->wiki->addToken($this->rule, array(
-            'type' => 'explicit_list_start', 'tag' => $tag, 'attrs' => $this->explicitAttrs($open[3] ?? ''),
+            'type' => 'explicit_list_start', 'tag' => $tag, 'attrs' => $this->tagAttrs($open[3] ?? ''),
         ));
         $end = $this->wiki->addToken($this->rule, array('type' => 'explicit_list_end', 'tag' => $tag));
         if (($open[2] ?? '') === '_') {
@@ -265,17 +264,8 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
     function explicitItem($matches)
     {
         list(, , $body, $open) = $matches;
-        return $this->wiki->addToken($this->rule, array('type' => 'explicit_item_start', 'attrs' => $this->explicitAttrs($open[1] ?? '')))
+        return $this->wiki->addToken($this->rule, array('type' => 'explicit_item_start', 'attrs' => $this->tagAttrs($open[1] ?? '')))
             . ltrim($body, "\n")
             . $this->wiki->addToken($this->rule, array('type' => 'explicit_item_end'));
-    }
-
-    private function explicitAttrs($text)
-    {
-        return trim($text) === '' ? array() : Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
-            $this->getAttrs($text),
-            array('keep_empty_data' => true, 'delim' => $this->wiki->delim, 'normalize_id_controls' => true,
-                'strip_esc_and_del' => true, 'check_u_prefix_after_normalize' => true)
-        );
     }
 }

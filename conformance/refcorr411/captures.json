@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "round": "REFCORR411",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr411-page-name-separators": {
+      "slug": "wpr-bh-arch2-c01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-c01",
+      "page_id": "1470405310",
+      "revision_id": "1549266517",
+      "timestamp": "2026-12-27T05:38:24Z",
+      "probe_id": "page-name-separators",
+      "source": "00 [[[a::_|x]]]\n01 [[[a_:_|x]]]\n02 [[[a-:_|x]]]\n03 [[[a:-_|x]]]\n04 [[[a:_-b|x]]]\n05 [[[a_:b|x]]]\n06 [[[a-_:-_-b|x]]]\n07 [[[日本語_default:_|x]]]\n08 [[[!_default:_|x]]]\n09 [[[-_default:_|x]]]\n10 [[[_-default:a|x]]]\n11 [[[__default:a|x]]]\n12 [[[_default::a|x]]]\n13 [[[_default:-a|x]]]\n14 [[[_default::_|x]]]\n15 [[[_default:a:_|x]]]\n16 [[[:_default:_:a|x]]]",
+      "source_sha256": "30ac84c8c900cb7b1cb8a47cc48dd4eba63a22e474d3c4a225c37358f3408daf",
+      "saved_source_matches": true,
+      "live_html": "<p>00 <a class=\"newpage\" href=\"/a\">x</a><br />\n01 <a class=\"newpage\" href=\"/a\">x</a><br />\n02 <a class=\"newpage\" href=\"/a\">x</a><br />\n03 <a class=\"newpage\" href=\"/a\">x</a><br />\n04 <a class=\"newpage\" href=\"/a:_b\">x</a><br />\n05 <a class=\"newpage\" href=\"/a:b\">x</a><br />\n06 <a class=\"newpage\" href=\"/a:_b\">x</a><br />\n07 <a class=\"newpage\" href=\"/_default\">x</a><br />\n08 <a class=\"newpage\" href=\"/_default\">x</a><br />\n09 <a class=\"newpage\" href=\"/_default\">x</a><br />\n10 <a class=\"newpage\" href=\"/a\">x</a><br />\n11 <a class=\"newpage\" href=\"/a\">x</a><br />\n12 <a class=\"newpage\" href=\"/a\">x</a><br />\n13 <a class=\"newpage\" href=\"/a\">x</a><br />\n14 <a class=\"newpage\" href=\"/_default\">x</a><br />\n15 <a class=\"newpage\" href=\"/a:_\">x</a><br />\n16 <a class=\"newpage\" href=\"/_a\">x</a></p>",
+      "live_html_sha256": "543444612c864874da31a44307236e0606465a95c57451560669fd69efcf676d"
+    },
+    "refcorr411-control-characters-in-attributes": {
+      "slug": "wpr-bh-arch2-d01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-d01",
+      "page_id": "1470405357",
+      "revision_id": "1549266575",
+      "timestamp": "2026-12-27T05:39:59Z",
+      "probe_id": "control-characters-in-attributes",
+      "source": "[[table class=\"a\u001bbc\" data-v=\"\u001b\"]]\n[[row]]\n[[cell class=\"a\u001bbc\" id=\" foo\"]]X[[/cell]]\n[[/row]]\n[[/table]]\n\n[[ul id=\" u-list\" class=\"a\u001bbc\" data-Empty=\"\"]]\n[[li class=\"\" data-Item=\"xy\u001bz\"]]A[[/li]]\n[[/ul]]",
+      "source_sha256": "f6e179c3f936f239eff72ec544e08832f6c49f758f7960ee0d1713870ef19eea",
+      "saved_source_matches": true,
+      "live_html": "<table class=\"a\u001bbc\" data-v=\"\u001b\">\n<tr>\n<td id=\"u- foo\" class=\"a\u001bbc\">X</td>\n</tr>\n</table>\n<ul id=\"u- u-list\" class=\"a\u001bbc\" data-empty=\"\">\n<li data-item=\"xy\u001bz\">A</li>\n</ul>\n<br />",
+      "live_html_sha256": "eb47f1bfa12a706e0dcc7b9faa669f2aeaa29cc1ad075d329504c4569239f5d4"
+    },
+    "refcorr411-image-line-breaks": {
+      "slug": "wpr-bh-arch2-e01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-e01",
+      "page_id": "1470405364",
+      "revision_id": "1549266615",
+      "timestamp": "2026-12-27T05:42:35Z",
+      "probe_id": "image-line-breaks",
+      "source": "1 [[image https://example.com/a.png link=\"\nx\"]]\n\n2 [[image https://example.com/a.png link=\"\nhttps://example.com/y\"]]\n\n3 [[image \nhttps://example.com/a.png]]\n\n4 [[image https://example.com/a.png link=\" x\"]]\n\n5 [[image https://example.com/a.png\nlink=\"x\"]]\n\n6 [[image  https://example.com/a.png]]\n\n7 [[image https://example.com/a.png link=\"*\nx\"]]\n\n8 [[[a#b  c  ä|z]]] [[[/p  q#r ä|w]]] [[[!! |]]]",
+      "source_sha256": "394eba62a6427efd842e0704a7264b4b3963797066f35d0bbab52368a3787ae2",
+      "saved_source_matches": true,
+      "live_html": "1 <a href=\"/x\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>\n<p>2 [[image <a href=\"https://example.com/a.png\">https://example.com/a.png</a> link=&quot;<br />\n<a href=\"https://example.com/y\">https://example.com/y</a>&quot;]]</p>\n3 <img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" />4 <a href=\"/%20x\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>5 <img src=\"https://example.com/a.pnglink=&quot;x&quot;\" alt=\"a.png link=&quot;x&quot;\" class=\"image\" />6 <img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" />7 <a href=\"/x\" target=\"_blank\"><img src=\"https://example.com/a.png\" alt=\"a.png\" class=\"image\" /></a>\n<p>8 <a class=\"newpage\" href=\"/a#b%20c%20%C3%A4\">z</a> <a href=\"/p%20q#r%20%C3%A4\">w</a> <a class=\"newpage\" href=\"/\"></a></p>",
+      "live_html_sha256": "dd165f0bc30222b6720fe15a7e6e13615856650c54ce95f9cd97adc906de67e3"
+    }
+  }
+}

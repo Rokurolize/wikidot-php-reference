@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared linear-time memoized recursive (?R) + demotion-backtrack paired-tag
- * scanner for Wikidot block/inline tags (Span, Size, Div, Tableadv).
+ * scanner for Wikidot block and inline tags.
  *
  * Replaces PCRE recursive (?R) patterns that exhaust the JIT stack on large
  * documents (REFCORR15 / REFCORR16) while preserving exact PCRE pairing and
@@ -133,10 +133,10 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
                 }
             }
         }
-        $next = strpos($src, '[[', $pos + 1);
-        if ($next === false) {
+        // A closer may start with the line break before it.
+        if (!preg_match('/\n?\[\[/', $src, $next, PREG_OFFSET_CAPTURE, $pos + 1)) {
             return $memo[$sk] = false;
         }
-        return $memo[$sk] = self::scanBody($src, $next, $config, $close, $memo);
+        return $memo[$sk] = self::scanBody($src, $next[0][1], $config, $close, $memo);
     }
 }

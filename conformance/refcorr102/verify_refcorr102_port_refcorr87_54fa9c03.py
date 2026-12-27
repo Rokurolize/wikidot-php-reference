@@ -8,7 +8,7 @@ Grounded in already-frozen saved-page captures (zero live Wikidot calls):
     live HTML SHA-256: 1b2fc2d3492bc8752ea65fe53dfb5c06e928b6d684d18a0e5a662fdc21daa0b8
   - #2190 Image link leading-whitespace boundary:
     frozen saved page ftml-batch-verify-20261207-195012-0907a430 (rev_id=1548868923)
-    measures U+0020 and NBSP acceptance; snapshot-109 rejection of CR/LF/VT/FF/TAB at index 0 is restored.
+    measures U+0020 and NBSP acceptance; REFCORR411 measures that a leading line break is accepted too.
 """
 import hashlib
 import json
@@ -49,12 +49,12 @@ CASES = [
     (
         '2190-image-cr',
         '[[image a.jpg link="\rx"]]',
-        '<p>[[image a.jpg link=&quot;<br />\nx&quot;]]</p>',
+        '<a href="/x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
     ),
     (
         '2190-image-lf',
         '[[image a.jpg link="\nx"]]',
-        '<p>[[image a.jpg link=&quot;<br />\nx&quot;]]</p>',
+        '<a href="/x"><img src="/local--files//a.jpg" alt="a.jpg" class="image" /></a>',
     ),
     # REFCORR339 (oc-probe2b-20261214-12): live Wikidot accepts leading
     # discarded C0 whitespace (\x0B VT / \x0C FF) in non-external link=
@@ -145,10 +145,6 @@ def main():
     space_toks = image_tokens('2190-image-space')
     if not space_toks or space_toks[0].get('attr', {}).get('link') != ' x':
         failures.append(f'2190-space-token={space_toks}')
-    for cid in ('2190-image-cr', '2190-image-lf'):
-        if image_tokens(cid):
-            failures.append(f'{cid}:unexpected-image-token')
-
     print(f'REFCORR102 port-54fa9c03 pins: {len(CASES) - len(failures)}/{len(CASES)} passed; failures={failures}')
     if failures:
         sys.exit(1)

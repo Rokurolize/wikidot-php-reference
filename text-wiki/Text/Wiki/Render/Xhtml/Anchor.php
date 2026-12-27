@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Anchor rule end renderer for Xhtml
@@ -33,7 +32,7 @@ class Text_Wiki_Render_Xhtml_Anchor extends Text_Wiki_Render {
                 $attrs = isset($options['attrs']) && is_array($options['attrs'])
                     ? $options['attrs']
                     : array('href' => '');
-                return '<a' . Text_Wiki_Internal_WikidotAttrNormalizer::renderAttrs($attrs, false) . '>';
+                return '<a' . $this->renderAttrs($attrs) . '>';
             }
             if ($options['type'] === 'end') {
                 return '</a>';

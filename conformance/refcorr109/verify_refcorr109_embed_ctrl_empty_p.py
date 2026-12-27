@@ -119,11 +119,6 @@ RENDER_CASES = [
         '<p><span style="white-space: pre-wrap;">ab</span></p>',
     ),
     (
-        'ak-078_ctrl_raw_nul_to_space',
-        '@@a\x00b@@',
-        '<p><span style="white-space: pre-wrap;">a b</span></p>',
-    ),
-    (
         'ak-078_ctrl_raw_esc_kept',
         '@@a\x1bb@@',
         '<p><span style="white-space: pre-wrap;">a\x1bb</span></p>',

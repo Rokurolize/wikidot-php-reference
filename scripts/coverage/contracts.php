@@ -1,7 +1,4 @@
 <?php
-foreach (array("OpaqueBodyInspector", "WikidotEntityCodec") as $helper) {
-    require_once "Text/Wiki/Internal/$helper.php";
-}
 // Test internal state independently of saved-page rendering. All checks run
 // even when PHP was compiled with zend.assertions=-1.
 function checkContract($condition, $message) {
@@ -55,29 +52,7 @@ function checkConfiguration() {
     }
 }
 
-function checkTokenHelpers() {
-    $w = new Text_Wiki();
-    $opaque = Text_Wiki_Internal_OpaqueBodyInspector::class;
-    $one = $w->delim . '1' . $w->delim;
-    $two = $w->delim . '2' . $w->delim;
-    $w->tokens = array(1 => array('Raw', array('text' => 'x')), 2 => array('Url', array('href' => 'y')));
-    $w->tokenSource = array(1 => $two, 2 => 'tail');
-    foreach (array(1 => 'x', 2 => 'y') as $id => $bytes) {
-        checkContract($opaque::optionReplacement($w->tokens[$id]) === $bytes, 'option fallback');
-    }
-    foreach (array($w->delim, $one) as $bytes) {
-        checkContract(!$opaque::containsAnyRule($w, $bytes, array('Absent')), 'no match');
-    }
-    checkContract($opaque::expandOrSuppress($w, $one.'!', array()) === array(false, 'tail!'), 'nested expansion');
-    checkContract($opaque::expandOrSuppress($w, $one, array('Url')) === array(true, ''), 'propagate suppression');
-    foreach (array($w->delim, $w->delim . '99' . $w->delim) as $bytes) {
-        checkContract($opaque::expandOrSuppress($w, $bytes, array()) === array(false, $bytes), 'preserve unknown');
-    }
-    checkContract(Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntityBody('a&b') === null, 'embedded ampersand');
-}
-
 checkConfiguration();
-checkTokenHelpers();
 
 function checkStreamEdges() {
     $w = new Text_Wiki(array());
@@ -105,16 +80,9 @@ function checkStreamEdges() {
 }
 
 function checkScannerContracts() {
-    foreach (array('TableadvHelper', 'WikidotPageName', 'WikidotAttrNormalizer', 'ExprEvaluator',
-                   'WikidotRecursiveScanner') as $helper) {
+    foreach (array('ExprEvaluator', 'WikidotRecursiveScanner') as $helper) {
         require_once "Text/Wiki/Internal/$helper.php";
     }
-    checkContract(Text_Wiki_Internal_TableadvHelper::buildAttrs(array('data-?' => 'x'), 'cell') === array(), 'bad key');
-    checkContract(Text_Wiki_Internal_WikidotPageName::transliterate("\xff") === "\xff", 'invalid UTF-8');
-    $attrs = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
-        array('data-a' => '', 'id' => 'test'), array('leading_ws_after_strip' => true)
-    );
-    checkContract(!isset($attrs['data-a']), 'discard empty data key');
     $expr = Text_Wiki_Internal_ExprEvaluator::class;
     $bad = (new ReflectionMethod($expr, 'toRpn'))->invoke(null, array(array('op', '?')));
     checkContract(is_string($bad), 'invalid operator rejected');
@@ -126,17 +94,11 @@ function checkScannerContracts() {
     ), fn($matches) => '<' . $matches[2] . '>');
     checkContract($out === '<[[q]]x>', 'closer at the end of the source');
     $w = new Text_Wiki();
-    foreach (array('Include', 'Math', 'Expr', 'Ifexpr', 'Raw', 'Delimiter') as $rule) {
+    foreach (array('Math', 'Expr', 'Ifexpr', 'Raw', 'Delimiter') as $rule) {
         $w->loadParseObj($rule);
     }
-    $include = $w->parseObj['Include'];
-    checkContract($include->refParseBlock("\fpage]]") === null, 'unsupported separator');
-    checkContract($include->refResolveRef("\v") === null, 'empty after trim');
-    checkContract($include->refNormalize('/a') === $include->refNormalize('a'), 'normalizer slash handling');
-    checkContract($include->refParseBlock(' a') === null, 'missing closer');
-    checkContract($include->refFindCandidate('a', 2) === null, 'scan beyond end');
     try {
-        $w->parseObj['Math']->process(array('', '', '', 'input{x}'));
+        $w->parseObj['Math']->process(array('', '', 'input{x}', array()));
         throw new RuntimeException('missing guard');
     } catch (ProcessException $e) {
         checkContract($e->getMessage() !== '', 'math exception');

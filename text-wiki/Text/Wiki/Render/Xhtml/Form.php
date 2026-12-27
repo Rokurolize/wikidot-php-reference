@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
 
 /**
  * Form rule end renderer for Xhtml (R2 Form/Raw/Rawold corrected).
@@ -19,7 +18,7 @@ class Text_Wiki_Render_Xhtml_Form extends Text_Wiki_Render {
             return '';
         }
         if (isset($options['text'])) {
-            $line = Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($options['text']);
+            $line = str_replace(' ', '&#32;', htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8'));
             // REFCORR183 (#409): live Form converts every consecutive pair of
             // spaces anywhere on the line (leading, mid-line, or trailing)
             // left-to-right into &nbsp;&#32;, leaving an odd space as &#32;

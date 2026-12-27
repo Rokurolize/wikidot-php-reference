@@ -1,30 +1,12 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotEntityCodec.php';
 
-// vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
-/**
- * Raw rule end renderer for Xhtml
- *
- * R2 Form/Raw/Rawold correction: the live Wikidot @@...@@ renderer wraps the
- * literal body in <span style="white-space: pre-wrap;"> and applies Wikidot's
- * raw-escape table: spaces become &#32;, NUL becomes a regular space, the five
- * HTML-significant ASCII characters are entity-escaped, and apostrophes stay
- * literal (ftml's escape_wikidot_raw in render/html/escape.rs; live probe
- * muse-probe-r2formraw-raw-entities). Original Wikidot's bare htmlspecialchars()
- * emitted neither the wrapper nor the space escaping and escaped apostrophes
- * under PHP 8's ENT_QUOTES default.
- *
- * REFCORR-NEXT (m2 FIX 1): angle-raw (@<...>@) tokens carry 'angle' => true.
- * Their bodies were entity-decoded at parse time; a decoded U+00A0 is
- * serialized as &nbsp; (live canon-hub/art:vasilisa-blud), while the plain
- * @@...@@ form keeps the unchanged escape table.
- */
 class Text_Wiki_Render_Xhtml_Raw extends Text_Wiki_Render {
 
+    // A text that holds a token is not valid UTF-8, so it prints as nothing.
     function token($options)
     {
         return '<span style="white-space: pre-wrap;">'
-            . Text_Wiki_Internal_WikidotEntityCodec::escapeRaw($options['text'], !empty($options['angle']))
+            . str_replace(' ', '&#32;', htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8'))
             . '</span>';
     }
 }

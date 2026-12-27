@@ -17,7 +17,6 @@
  *
  */
 
-require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
 
 /**
  *
@@ -119,116 +118,40 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
      *
      */
     
-    function process($matches) {
-        // REFCORR27 C3: a line break immediately after the image opener is
-        // head whitespace on live, not part of the file name. The scorpion-pit
-        // corpus page authors `[[image `, then breaks the line before the URL;
-        // live serves the image normally. Space-only empty-head behavior is
-        // unchanged because this trims the same whitespace original Wikidot later
-        // treats as the source/attribute separator only when it is leading.
-        $matches[3] = ltrim($matches[3], "\r\n");
-        $pos = strpos($matches[3], ' ');
-        
-        if ($pos === false) {
-            $options = array('src' => $matches[3], 
-                'attr' => array());
-        } else {
-            // everything after the space is attribute arguments
-
-            // from the list of arguments leave ONLY:
-            // class, link and style
-            $attr = $this->getAttrs(substr($matches[3], $pos + 1));
-            $attr2 = array();
-            // R2-PARA correction C1: live emits a `title` attribute (probes
-            // p09 and p17 and pin image/basic) and it precedes style, class,
-            // alt, height and width in live's fixed attribute order. The
-            // original Wikidot whitelist omitted it entirely. Putting it first in the
-            // option array makes the renderer's existing attribute loop emit
-            // it in that position without disturbing the other attributes.
-            foreach (array('title', 'link', 'style', 'class', 'alt', 'height', 'width') as $attrKey) {
-                if (isset($attr[$attrKey])) {
-                    $attr2[$attrKey] = $attr[$attrKey];
-                }
+    function process($matches)
+    {
+        list(, , $align, $head) = $matches;
+        list($src, $text) = explode(' ', $head, 2) + array('', '');
+        $given = $this->getAttrs($text);
+        $options = array('src' => $src, 'attr' => array());
+        // Live prints the attributes in this order.
+        foreach (array('title', 'link', 'style', 'class', 'alt', 'height', 'width', 'size') as $name) {
+            if (isset($given[$name])) {
+                $options['attr'][$name] = $given[$name];
             }
-            if (isset($attr['size'])) {
-                $attr2['size'] = strtolower($attr['size']);
-            }
-            $options = array(
-                'src' => substr($matches[3], 0, $pos), 
-                'attr' => $attr2);
-
-            // fix the target="_blank"
-
-            $link = isset($options['attr']['link']) ? $options['attr']['link'] : null;
-            if ($link && $link[0] == '*') {
-                $link = substr($link, 1);
-                $options['target'] = '_blank';
-                $options['attr']['link'] = $link;
-            }
-
-            // R2-PARA correction C3: a link value that starts with whitespace,
-            // either directly or after the new-tab `*`, is not accepted by
-            // live; the whole opener stays literal (probes p03 and p04, pin
-            // image/basic's `link=" https://..."` row). Original Wikidot accepted
-            // it and emitted a broken href with a leading space.
-            // REFCORR27 C3: unlike a leading space or tab (the settled C3
-            // rejection), a line break at the start of a quoted link value is
-            // consumed as image-head line folding on live. scorpion-pit breaks
-            // the line immediately after link=" and live uses the URL without
-            // the break. Remove CR/LF before the leading-whitespace guard;
-            // literal spaces and tabs still reject the opener exactly as C3
-            // pinned them.
-            // REFCORR87 (#2190): saved live pages accept leading ASCII
-            // whitespace in non-external (wikilink) link values such as
-            // link=" x" and percent-encode it to href="/%20x". External
-            // link values containing "://" with leading whitespace (space,
-            // tab, CR/LF) are still rejected by the anchored $this->url check
-            // immediately below.
-            // REFCORR339 (oc-probe2b-20261214-12): live Wikidot accepts leading
-            // discarded C0 whitespace such as VT (\x0B) in non-external link=
-            // values (stripping it via stripDiscardedC0 / PHP trim() semantics so
-            // link="\x0bx" renders href="/x"), and Prefilter already expands \t
-            // to spaces before Image runs. Keep only the leading CR/LF line-break
-            // rejection here; external URLs with any leading whitespace are still
-            // rejected by the anchored $this->url check immediately below.
-            if (isset($options['attr']['link']) && $options['attr']['link'] !== ''
-                && strpos("\r\n", $options['attr']['link'][0]) !== false) {
-                return $matches[0];
-            }
-
-            // check the scheme case of external link
-            if (array_key_exists('link', $options['attr'])) {
-                // external url ?
-                if (($pos = strpos($options['attr']['link'], '://')) !== false) {
-                    if (!preg_match($this->url, $options['attr']['link'])) {
-                        return $matches[0];
-                    }
-                }
-            }
-
+        }
+        if (isset($given['size'])) {
+            $options['attr']['size'] = strtolower($given['size']);
         }
 
-        $align = $matches[2];
-        
-        if ($align != null) {
-            $options['align'] = $align;
-        }
-        
-        // R2-PARA correction C2: the caption option sourced from the removed
-        // [[/image]] group is gone; live keeps any text after the image as
-        // ordinary source text (probes p01 and p02).
-
-        // fix the target="_blank"
-
-        $src = $options['src'];
-        if ($src && $src[0] == '*') {
-            $src = substr($src, 1);
+        $link = $options['attr']['link'] ?? '';
+        if ($link !== '' && $link[0] === '*') {
             $options['target'] = '_blank';
-            $options['src'] = $src;
+            $options['attr']['link'] = $link = substr($link, 1);
         }
-        
-        // REFCORR6: the alignment newlines are returned outside the
-        // token; the claimed source span is the whole [[image ...]].
-        return ($align ? "\n\n" : '') . $this->wiki->addToken($this->rule, $options, false, $matches[0]) . ($align ? "\n\n" : '');
+        // An address elsewhere must be a good one, or the image is literal text.
+        if (strpos($link, '://') !== false && !preg_match($this->url, $link)) {
+            return $matches[0];
+        }
+        if ($src !== '' && $src[0] === '*') {
+            $options['target'] = '_blank';
+            $options['src'] = substr($src, 1);
+        }
+
+        if ($align === '') {
+            return $this->wiki->addToken($this->rule, $options);
+        }
+        $options['align'] = $align;
+        return "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n";
     }
 }
