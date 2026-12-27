@@ -45,7 +45,7 @@ def archived_cases():
         probes = {}
         inputs = path.with_name("probe-cases.jsonl")
         if inputs.exists():
-            for line in inputs.read_text(encoding="utf-8").splitlines():
+            for line in inputs.read_text(encoding="utf-8").split("\n"):
                 if line.strip():
                     probe = json.loads(line)
                     if probe["id"] in probes:

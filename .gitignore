@@ -1,0 +1,4 @@
+# Cargo output of the archived rust-dump projects, and local coverage reports
+target/
+/coverage/
+__pycache__/
