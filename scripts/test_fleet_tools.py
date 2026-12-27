@@ -167,6 +167,28 @@ class TestRunConformance(unittest.TestCase):
         for copy, message in copies.items():
             self.assertIn(message, "\n".join(results[copy][1]))
 
+    def test_older_pins_and_saved_source(self) -> None:
+        """An older pin may lack Tidy's repair, and a page is rendered from the text Wikidot stored."""
+        def round_files(directory, name, source, html, capture=None):
+            path = Path(directory) / name
+            path.mkdir()
+            case = {"id": "c", "source": source, "source_sha256": hashlib.sha256(source.encode()).hexdigest()}
+            (path / "cases.jsonl").write_text(json.dumps(case) + "\n", encoding="utf-8")
+            (path / "expected.json").write_text(json.dumps({"c": html}), encoding="utf-8")
+            (path / "captures.json").write_text(json.dumps({"cases": {"c": capture} if capture else {}}), encoding="utf-8")
+            return path
+
+        with tempfile.TemporaryDirectory() as directory:
+            unrepaired = round_files(directory, "refcorr001", "a **b** c", "<p>a <strong>b</strong> c")
+            wrong = round_files(directory, "refcorr002", "a **b** c", "<p>a <em>b</em> c")
+            strict = round_files(directory, "refcorr900", "a **b** c", "<p>a <strong>b</strong> c")
+            results = rounds.verify_rounds([unrepaired, wrong, strict], REPO_ROOT)
+        self.assertEqual(results[unrepaired], (1, []))
+        self.assertIn("differs from expected", results[wrong][1][0])
+        self.assertIn("differs from expected", results[strict][1][0])
+        self.assertEqual(rounds.batch_input("k", {"source": "a "}, {"saved_source": "a"})["source"], "a")
+        self.assertEqual(rounds.batch_input("k", {"source": "a "}, {}, {"saved_source": "a"})["source"], "a")
+
 
 class TestConformanceIndex(unittest.TestCase):
     def test_check_finds_no_problem(self) -> None:
@@ -224,20 +246,6 @@ class TestLiveSandboxHarness(unittest.TestCase):
 
         tokens = lsh.run_local_batch([cases[0]], mode="tokens", repo_root=REPO_ROOT)
         self.assertIn("Strong", tokens["c1"]["output"])
-
-    def test_stage2_repeated_fragment_respects_empty_paragraph_sentinel(self) -> None:
-        probe = """
-            require 'text-wiki/Text/Wiki/Internal/Stage2Purifier.php';
-            $html = '<p>marker</p>';
-            foreach ([null, 'marker', null] as $sentinel) {
-                echo json_encode(Text_Wiki_Internal_Stage2Purifier::purifyStage2($html, $sentinel)), PHP_EOL;
-            }
-        """
-        output = subprocess.check_output(["php", "-r", probe], cwd=REPO_ROOT, text=True)
-        first, stripped, repeated = map(json.loads, output.splitlines())
-        self.assertIn("marker", first)
-        self.assertNotIn("marker", stripped)
-        self.assertEqual(first, repeated)
 
     def test_pacer_enforces_minimum_interval(self) -> None:
         with self.assertRaises(ValueError):

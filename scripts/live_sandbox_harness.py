@@ -371,7 +371,7 @@ def check_stage2_tidy_active(repo_root: Path = REPO_ROOT, php_bin: str = "php") 
 # ---------------------------------------------------------------------------
 
 _NOISE_SUBSTITUTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"bibcite-(?:\d+-)?(\d+)-[0-9a-f]+"), r"bibcite-SEED-\1-HEX"),
+    (re.compile(r"bibcite-(?:\d+-)?(\d+)-(?:[0-9a-f]+|SEED)"), r"bibcite-SEED-\1-HEX"),
     (re.compile(r"bibitem-(?:\d+-)?(\d+)"), r"bibitem-SEED-\1"),
     (re.compile(r"footnote-(?:\d+-)?(\d+)"), r"footnote-SEED-\1"),
     (re.compile(r"footnoteref-(?:\d+-)?(\d+)"), r"footnoteref-SEED-\1"),
