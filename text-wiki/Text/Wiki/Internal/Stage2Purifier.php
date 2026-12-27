@@ -16,9 +16,9 @@ class Text_Wiki_Internal_Stage2Purifier
      * @param string $html Stage 1 raw XHTML fragment.
      * @return string The Stage 2 purified XHTML.
      */
-    public static function purifyStage2($html, $emptyPSentinel = null)
+    public static function purifyStage2($html)
     {
-        return self::purifyRecoveredHtml($html, $emptyPSentinel);
+        return self::purifyRecoveredHtml($html);
     }
 
     /**
@@ -29,7 +29,7 @@ class Text_Wiki_Internal_Stage2Purifier
      * @param string $code The unrepaired fragment.
      * @return string
      */
-    public static function purifyRecoveredHtml($code, $emptyPSentinel = null)
+    public static function purifyRecoveredHtml($code)
     {
         if (!class_exists('FFI')) {
             return $code;
@@ -81,7 +81,7 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 
         static $fragments = array();
         static $fragmentBytes = 0;
-        $cacheable = $emptyPSentinel === null && is_string($code) && strlen($code) <= 4096;
+        $cacheable = is_string($code) && strlen($code) <= 4096;
         if ($cacheable && isset($fragments[$code])) {
             return $fragments[$code];
         }
@@ -175,9 +175,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         // gallery captures: php always spaced, live never spaced).
         if (strpos($code, 'lightbox-jquery.js"></script>' . "\n" . '<script') !== false) {
             $out = str_replace('lightbox-jquery.js"></script> ' . "\n" . '<script', 'lightbox-jquery.js"></script>' . "\n" . '<script', $out);
-        }
-        if ($emptyPSentinel !== null) {
-            $out = str_replace($emptyPSentinel, '', $out);
         }
         if ($cacheable && strlen($out) <= 8192) {
             $bytes = strlen($code) + strlen($out);

@@ -170,23 +170,18 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                         $attr = null;
                     }
                     
-                    $edgeLead = preg_match('/^[ \t]/', $cell[$i]) === 1;
-                    $edgeTrail = preg_match('/[ \t]$/', $cell[$i]) === 1;
-
                     // start a new cell...
                     $return .= $this->wiki->addToken(
                         $this->rule, 
                         array (
                             'type' => 'cell_start',
                             'attr' => $attr,
-                            'span' => $span,
-                            'edge_lead' => $edgeLead,
-                            'edge_trail' => $edgeTrail
+                            'span' => $span
                         )
                     );
                     
                     // ...add the content.
-                    $return .= trim($cell[$i]);
+                    $return .= $cell[$i];
                     
                     // ...and end the cell.
                     $return .= $this->wiki->addToken(
@@ -194,8 +189,7 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
                         array (
                             'type' => 'cell_end',
                             'attr' => $attr,
-                            'span' => $span,
-                            'edge_trail' => $edgeTrail
+                            'span' => $span
                         )
                     );
                     

@@ -48,31 +48,27 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     function parse()
     {
-        $this->wiki->source = $this->tables($this->wiki->source, false);
+        $this->wiki->source = $this->tables($this->wiki->source);
     }
 
-    private function tables($text, $inside)
+    private function tables($text)
     {
         return Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired(
             $text,
             self::TABLE,
-            function ($m, $offset) use ($text, $inside) {
+            function ($m) {
                 list($full, $head) = $m;
                 $attrs = $this->buildAttrs($head, 'table');
 
                 // Include the first and last row/cell tags in the next pass.
                 // Resolve complete inner tables before splitting outer rows.
                 $body = substr($full, strlen('[[table]]') + strlen($head), -strlen('[[/table]]'));
-                $nested = $this->tables(trim($body), true);
+                $nested = $this->tables(trim($body));
                 $rows = preg_replace_callback(self::ROW, array($this, 'row'), $nested);
                 $result = $this->wiki->addToken($this->rule, array('type' => 'start', 'attrs' => $attrs))
                     . $rows . $this->wiki->addToken($this->rule, array('type' => 'end'));
-                if ($inside) {
-                    return "\n\n" . $result . "\n\n";
-                }
-                return Text_Wiki_Internal_TableadvHelper::applyOuterBoundary($result, $full, $text, $offset);
-            },
-            true
+                return "\n\n" . $result . "\n\n";
+            }
         );
     }
 

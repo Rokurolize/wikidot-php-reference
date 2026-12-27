@@ -4,10 +4,13 @@ A round is a directory conformance/<name>/ with cases.jsonl, expected.json and c
 
 - the source matches source_sha256;
 - the render equals expected.json, or the entry in conformance/superseded_overrides.json;
+- a page saved from a source with whitespace at its end is rendered from the trimmed text that Wikidot stored, where the capture or the override records it as saved_source;
 - a captured source is the source of the case, and its recorded hashes are right;
 - the render equals the live HTML of the capture.
 
 Ids and hashes that Wikidot makes anew on each render are ignored where the recorded text comes from a live page. From round FIRST_STRICT_ROUND on, every case also needs a capture with full provenance, unless the case says "live": false.
+
+Before FIRST_STRICT_ROUND, expected.json may hold HTML from before Tidy ran on every render. Such a pin is run through Tidy first.
 
 conformance/predecessors.json names, for older rounds, the revision before the correction. `python3 scripts/run_conformance.py --replay` renders those rounds with that revision and compares the result with before-render.jsonl. Neither side of that comparison can change, so it is not part of a normal run.
 """
@@ -16,10 +19,14 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 from live_sandbox_harness import normalize_harness_noise
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "conformance"))
+from stage2_purify import purify_stage2_map  # noqa: E402
 
 FIRST_STRICT_ROUND = 387
 ROUND_FILES = ("cases.jsonl", "expected.json", "captures.json")
@@ -48,8 +55,9 @@ def read_captures(round_dir):
     return {row["id"]: row for row in data} if isinstance(data, list) else data
 
 
-def batch_input(key, case, capture):
+def batch_input(key, case, capture, override=None):
     row = {name: case[name] for name in ("source", "tags", "users", "files") if name in case}
+    row["source"] = (override or {}).get("saved_source") or capture.get("saved_source") or case["source"]
     return {"id": key, "page": case.get("page") or case.get("slug") or capture.get("slug") or "", **row}
 
 
@@ -140,15 +148,27 @@ def verify_rounds(round_dirs, tree, timeout=120):
             results[round_dir] = (0, [f"unreadable round: {error}"])
             continue
         cases, _, captures = loaded[index]
-        rows += [batch_input(f"{index}:{case['id']}", case, captures.get(case["id"], {})) for case in cases]
+        superseded = overrides.get(round_dir.name, {})
+        rows += [batch_input(f"{index}:{case['id']}", case, captures.get(case["id"], {}), superseded.get(case["id"])) for case in cases]
     output, stderr = render(tree, rows, timeout)
+    raw_pins = {
+        f"{index}:{cid}": html
+        for index, (_, expected, _) in loaded.items()
+        if not is_strict(round_dirs[index].name)
+        for cid, html in expected.items()
+        if output.get(f"{index}:{cid}") != html.strip()
+    }
+    purified = purify_stage2_map(tree, raw_pins)
     for index, (cases, expected, captures) in loaded.items():
         name = round_dirs[index].name
         superseded = overrides.get(name, {})
+        for cid in expected:
+            if purified.get(f"{index}:{cid}") == output.get(f"{index}:{cid}", ""):
+                expected[cid] = purified[f"{index}:{cid}"]
         failures = [f"override for an unknown case: {cid}" for cid in superseded if cid not in expected]
         for case in cases:
             cid = case["id"]
-            wanted = superseded[cid]["expected_html"] if cid in superseded else expected[cid]
+            wanted = superseded.get(cid, {}).get("expected_html", expected[cid])
             for problem in check_case(case, captures.get(cid, {}), wanted, output.get(f"{index}:{cid}"), is_strict(name)):
                 failures.append(f"{cid}: {problem}")
         results[round_dirs[index]] = (len(cases), failures + ([stderr] if failures and stderr else []))

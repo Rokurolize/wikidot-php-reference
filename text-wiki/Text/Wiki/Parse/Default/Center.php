@@ -69,55 +69,13 @@ class Text_Wiki_Parse_Center extends Text_Wiki_Parse {
      *
      */
     
-    function parse() {
-        if (empty($this->wiki->vars['prefilter_terminal_empty_center'])) {
-            parent::parse();
-            return;
-        }
-        $src = $this->wiki->source;
-        if (!preg_match_all($this->regex, $src, $ms, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
-            return;
-        }
-        $out = '';
-        $last = 0;
-        $terminalEnd = strlen($src) - 2;
-        foreach ($ms as $m) {
-            $off = $m[0][1];
-            $out .= substr($src, $last, $off - $last);
-            $plain = array($m[0][0], $m[1][0]);
-            $end = $off + strlen($m[0][0]);
-            if (trim($m[1][0]) === '' && $end === $terminalEnd) {
-                $out .= $m[0][0];
-            } else {
-                $out .= $this->process($plain);
-            }
-            $last = $end;
-        }
-        $this->wiki->source = $out . substr($src, $last);
-    }
-
     function process($matches) {
-        // REFCORR85: do not swallow a trailing Div end token on the same line
-        // inside the centered paragraph; keep it after the Center end token.
-        $body = $matches[1];
-        $trailingDivEnd = '';
-        $delim = $this->wiki->delim;
-        $d = preg_quote($delim, '/');
-        if (preg_match('/[ \t]*(' . $d . '(\d+)' . $d . ')$/', $body, $dm)) {
-            $tid = (int) $dm[2];
-            $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
-            if ($tok !== null && $tok[0] === 'Div'
-                && isset($tok[1]['type']) && $tok[1]['type'] === 'end') {
-                $body = substr($body, 0, -strlen($dm[0]));
-                $trailingDivEnd = "\n" . $dm[1] . "\n";
-            }
-        }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start'));
         
         $end = $this->wiki->addToken($this->rule, array(
             'type' => 'end'));
         
-        return "\n\n" . $start . trim($body) . $end . "\n\n" . $trailingDivEnd;
+        return "\n\n" . $start . trim($matches[1]) . $end . "\n\n";
     }
 }

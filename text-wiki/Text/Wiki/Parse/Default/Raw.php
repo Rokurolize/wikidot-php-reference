@@ -8,7 +8,6 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
 
     function parse()
     {
-        $this->wiki->vars['rawCancelOwners'] = array();
         $src = $this->wiki->source;
 
         // Lines that Form quoted. A blank line still renders as a <br />.
@@ -83,12 +82,6 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
         if (Text_Wiki_Internal_OpaqueBodyInspector::containsAnyRule($this->wiki, $body, array($this->rule))) {
             $body = '';
         }
-        $id = $this->wiki->addToken($this->rule, array('text' => $body), true, $full);
-        // Strikethrough distinguishes a four-at cancellation from
-        // other empty tokens when deciding who owns a trailing @ run.
-        if ($full === '@@@@') {
-            $this->wiki->vars['rawCancelOwners'][$id] = true;
-        }
-        return $this->wiki->delim . $id . $this->wiki->delim;
+        return $this->wiki->addToken($this->rule, array('text' => $body), false, $full);
     }
 }

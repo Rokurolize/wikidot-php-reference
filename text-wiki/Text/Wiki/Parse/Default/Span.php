@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
-require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
-require_once __DIR__ . '/../../Internal/TokenStream.php';
+require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 
 /**
  *
@@ -41,324 +40,34 @@ require_once __DIR__ . '/../../Internal/TokenStream.php';
 
 class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
 
-    /**
-     *
-     * The regular expression used to find source text matching this
-     * rule. The inline %%...%% form is not a span on live (it is a
-     * delayed runtime-placeholder form), so it is deliberately absent.
-     *
-     * @access public
-     *
-     * @var string
-     *
-     */
+    private const PAIR = array(
+        'open_prefix' => '[[span',
+        // REFCORR273: a tag with a space needs at least one more character, so "[[span_ ]]" stays literal.
+        'open_regex' => '/\G\[\[span(_)?((?:\s.[^\]]*)?)\]\]/si',
+        'close_needle' => '[[/span]]',
+        'close_regex' => '/\G\[\[\/span\]\]/i',
+        'lead_regex' => '/\n\s*\z/',
+        'tail_regex' => '/\G\n\s*/',
+    );
 
-    public $regex = '/\[\[span(\s.[^\]]*)?\]\]((?:(?R)|.)*?)\[\[\/span\]\]/msi';
+    function parse()
+    {
+        do {
+            $source = $this->wiki->source;
+            $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired($source, self::PAIR, array($this, 'process'));
+        } while ($source !== $this->wiki->source);
+    }
 
-    /**
-     *
-     * Generates a token entry for the matched text.  Token options are:
-     *
-     * 'text' => The full matched text, not including the <code></code> tags.
-     *
-     * @access public
-     *
-     * @param array &$matches The array of matches from parse().
-     *
-     * @return A delimited token number to be used as a placeholder in
-     * the source text.
-     *
-     */
-
-    function process($matches, $scored = false, $suppressTrailHoist = false, $suppressLeadHoist = false) {
-
-        // Live trims edge spaces of the span body on the same physical
-        // line (probes p35/p36) but keeps them in the text flow outside
-        // the element: a body of " as will ..." after a comma renders as
-        // ", <span>as will ...</span>" on live, not ",<span>..." (the
-        // package 2.1 holdout's span instance). Newlines are layout, not
-        // edge spaces, so only horizontal whitespace is hoisted.
-        $edge = Text_Wiki_Internal_WikidotInlineEdgeHelper::hoistHorizontalEdges(
-            $matches[2],
-            array('preserve_block_markers' => 'span')
-        );
-        // REFCORR192 (#438): when a scored [[span_]] follows a collapsed line
-        // break, do not hoist leading inner horizontal whitespace outside <span>.
-        // REFCORR190 (#425): when a scored [[span_]] collapses a trailing line
-        // break, do not hoist trailing inner horizontal whitespace outside </span>.
-        // REFCORR195 (#447, #449): scored [[span_]] never hoists trailing inner
-        // horizontal whitespace outside </span>, and a whitespace-only scored
-        // [[span_]] after a collapsed line break drops its hoisted lead space.
-        // REFCORR218 (#526): scored [[span_]] never hoists leading inner
-        // horizontal whitespace outside <span> either (attributed, unattributed,
-        // or whitespace-only).
-        $content = $edge['body'];
-        $leadSpace = ($scored || $suppressLeadHoist) ? '' : $edge['lead'];
-        $trailSpace = ($scored || $suppressTrailHoist) ? '' : $edge['trail'];
-        $preservesBlockMarkerEdge = $edge['preserves_block_marker_edge'];
-
-        $attrText = isset($matches[1]) ? $matches[1] : '';
-        $attr = $this->getAttrs(trim($attrText, " \t\n\r\0\x0B"));
+    function process($matches)
+    {
+        list(, , $body, $open, , $lead, $tail) = $matches;
         $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
-            $attr,
+            $this->getAttrs(trim($open[2], " \t\n\r\0\x0B")),
             array('keep_empty_data' => true)
         );
-        // REFCORR351: keep both boundaries of an empty or whitespace-only
-        // span until Tidy processes adjacent text. An id can survive even
-        // on an empty span, so retain its full attributes (REFCORR221).
-        if (preg_match('/\A[ \t]+\z/', $matches[2]) === 1 && !empty($args) && !isset($args['id'])) {
-            return $this->emitEmptyAtom($leadSpace);
-        }
-        // REFCORR357: keep internal line breaks even with no visible text.
-        // Two adjacent LFs can split paragraphs across the span boundaries.
-        if ($content === '' && empty($args)) {
-            return $this->emitEmptyAtom($leadSpace, $trailSpace);
-        }
-        $options = array('args' => $args, 'type' => 'start');
-        if ($leadSpace !== '') {
-            $options['edge_lead'] = $leadSpace;
-        }
-        if ($scored) {
-            $options['scored'] = true;
-        }
-
-        $endOptions = array('type' => 'end');
-        if ($trailSpace !== '') {
-            $endOptions['edge_trail'] = $trailSpace;
-        } elseif ($preservesBlockMarkerEdge) {
-            $endOptions['preserve_trailing_edge'] = true;
-        }
-        if ($scored) {
-            $endOptions['scored'] = true;
-        }
-        $start = $this->wiki->addToken($this->rule, $options);
-        $end = $this->wiki->addToken($this->rule, $endOptions);
-
-        return $leadSpace . $start . $content . $end . $trailSpace;
-
+        $start = $this->wiki->addToken($this->rule, array('type' => 'start', 'args' => $args));
+        $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
+        // [[span_]] takes the line breaks around it and the whitespace at its inner edges.
+        return $open[1] === '_' ? $start . trim($body, " \n\r\t\v\0") . $end : $lead . $start . $body . $end . $tail;
     }
-
-    function parse() {
-        if (stripos($this->wiki->source, '[[span') === false) {
-            return;
-        }
-        // REFCORR273 (#761): \s. requires at least two chars after [[span(_)?
-        // so a bare [[span_ ]] with a single space stays literal.
-        $tagPattern = '/\[\[span(_)?((?:\s.[^\]]*)?)\]\]|\[\[\/span\]\]/is';
-        do {
-            $oldSource = $this->wiki->source;
-            if (stripos($oldSource, '[[span') === false) {
-                break;
-            }
-            if (!preg_match_all($tagPattern, $oldSource, $events, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
-                break;
-            }
-            $evCount = count($events);
-            $remCloses = array_fill(0, $evCount + 1, 0);
-            for ($idx = $evCount - 1; $idx >= 0; $idx--) {
-                $isClose = (strncasecmp($events[$idx][0][0], '[[/span]]', 9) === 0);
-                $remCloses[$idx] = $remCloses[$idx + 1] + ($isClose ? 1 : 0);
-            }
-            $stack = array();
-            $innermost = array();
-            for ($idx = 0; $idx < $evCount; $idx++) {
-                $ev = $events[$idx];
-                $tag = $ev[0][0];
-                $off = $ev[0][1];
-                $len = strlen($tag);
-                if (strncasecmp($tag, '[[/span]]', 9) === 0) {
-                    if (empty($stack)) {
-                        continue;
-                    }
-                    $open = array_pop($stack);
-                    if (!$open['has_inner']) {
-                        $innermost[] = array(
-                            'scored' => $open['scored'],
-                            'open_start' => $open['start'],
-                            'body_start' => $open['end'],
-                            'attr' => $open['attr'],
-                            'close_start' => $off,
-                            'close_end' => $off + $len,
-                        );
-                    }
-                    if (!empty($stack)) {
-                        $stack[count($stack) - 1]['has_inner'] = true;
-                    }
-                } else {
-                    $isScored = (isset($ev[1]) && $ev[1][0] !== '');
-                    $attr = isset($ev[2][0]) ? $ev[2][0] : '';
-                    if ($remCloses[$idx + 1] < count($stack) + 1) {
-                        continue;
-                    }
-                    $stack[] = array(
-                        'scored' => $isScored,
-                        'start' => $off,
-                        'end' => $off + $len,
-                        'attr' => $attr,
-                        'has_inner' => false,
-                    );
-                }
-            }
-            if (empty($innermost)) {
-                break;
-            }
-            $out = '';
-            $cursor = 0;
-            $srcLen = strlen($oldSource);
-            $prevTrailCollapsed = false;
-            $prevWasPlainSpan = false;
-            foreach ($innermost as $pair) {
-                $bodyRaw = substr($oldSource, $pair['body_start'], $pair['close_start'] - $pair['body_start']);
-                if (!$pair['scored']) {
-                    $out .= substr($oldSource, $cursor, $pair['open_start'] - $cursor);
-                    $out .= $this->process(array(
-                        substr($oldSource, $pair['open_start'], $pair['close_end'] - $pair['open_start']),
-                        $pair['attr'],
-                        $bodyRaw,
-                    ), false);
-                    $cursor = $pair['close_end'];
-                    $prevTrailCollapsed = false;
-                    $prevWasPlainSpan = true;
-                    continue;
-                }
-                $leadStart = $pair['open_start'];
-                while ($leadStart > $cursor) {
-                    $ch = $oldSource[$leadStart - 1];
-                    if ($ch === ' ' || $ch === "\t" || $ch === "\r" || $ch === "\n") {
-                        $leadStart--;
-                    } else {
-                        break;
-                    }
-                }
-                $trailEnd = $pair['close_end'];
-                while ($trailEnd < $srcLen) {
-                    $ch = $oldSource[$trailEnd];
-                    if ($ch === ' ' || $ch === "\t" || $ch === "\r" || $ch === "\n") {
-                        $trailEnd++;
-                    } else {
-                        break;
-                    }
-                }
-                $full = substr($oldSource, $leadStart, $trailEnd - $leadStart);
-                $leadRaw = substr($oldSource, $leadStart, $pair['open_start'] - $leadStart);
-                $trailRaw = substr($oldSource, $pair['close_end'], $trailEnd - $pair['close_end']);
-                $out .= substr($oldSource, $cursor, $leadStart - $cursor);
-                $afterPlainSpanClose = ($prevWasPlainSpan && $leadStart === $cursor);
-                if (!$afterPlainSpanClose && $leadStart > 0 && $oldSource[$leadStart - 1] === $this->wiki->delim) {
-                    $delimQ = preg_quote($this->wiki->delim, '/');
-                    if (preg_match('/' . $delimQ . '([0-9]+)' . $delimQ . '\z/', substr($oldSource, 0, $leadStart), $psm) === 1) {
-                        $pstok = isset($this->wiki->tokens[(int)$psm[1]]) ? $this->wiki->tokens[(int)$psm[1]] : null;
-                        if ($pstok !== null && $pstok[0] === 'Span' && empty($pstok[1]['scored'])
-                            && isset($pstok[1]['type']) && $pstok[1]['type'] === 'end') {
-                            $afterPlainSpanClose = true;
-                        }
-                    }
-                }
-                $prevCollapsedIntoHere = ($prevTrailCollapsed && $leadStart === $cursor && $leadRaw === '');
-                $trailCollapsedHere = false;
-                $replaced = $this->replaceScoredSpanEarly(array(
-                    array($full, $leadStart),
-                    array($leadRaw, $leadStart),
-                    array($pair['attr'], $pair['open_start'] + 7),
-                    array($bodyRaw, $pair['body_start']),
-                    array($trailRaw, $pair['close_end']),
-                ), $oldSource, $afterPlainSpanClose, $prevCollapsedIntoHere, $trailCollapsedHere);
-                if (!$trailCollapsedHere && $trailRaw !== '') {
-                    $out .= substr($replaced, 0, strlen($replaced) - strlen($trailRaw));
-                    $cursor = $pair['close_end'];
-                } else {
-                    $out .= $replaced;
-                    $cursor = $trailEnd;
-                }
-                $prevTrailCollapsed = $trailCollapsedHere;
-                $prevWasPlainSpan = false;
-            }
-            $out .= substr($oldSource, $cursor);
-            $this->wiki->source = $out;
-        } while ($oldSource !== $this->wiki->source);
-    }
-
-    protected function replaceScoredSpanEarly($matches, $source, $afterPlainSpanClose = false, $prevCollapsedIntoHere = false, &$trailCollapsedOut = false) {
-        $full = $matches[0][0];
-        $fullOffset = $matches[0][1];
-        $leadRaw = $matches[1][0];
-        $attrRaw = $matches[2][0];
-        $bodyRaw = $matches[3][0];
-        $trailRaw = $matches[4][0];
-
-        $leadCollapsed = false;
-        $firstBreak = strcspn($leadRaw, "\r\n");
-        if (strpbrk($leadRaw, "\r\n") !== false && (!$afterPlainSpanClose || $firstBreak > 0)) {
-            $lead = ($firstBreak > 0) ? substr($leadRaw, 0, $firstBreak) : '';
-            $leadCollapsed = true;
-        } else {
-            $lead = $leadRaw;
-            if ($prevCollapsedIntoHere) {
-                $leadCollapsed = true;
-            } elseif ($leadRaw === '' && $fullOffset > 0 && $source[$fullOffset - 1] === $this->wiki->delim) {
-                $delimQ = preg_quote($this->wiki->delim, '/');
-                if (preg_match('/' . $delimQ . '([0-9]+)' . $delimQ . '\z/', substr($source, 0, $fullOffset), $pm) === 1) {
-                    $ptok = isset($this->wiki->tokens[(int)$pm[1]]) ? $this->wiki->tokens[(int)$pm[1]] : null;
-                    if ($ptok !== null && $ptok[0] === 'Anchor' && !empty($ptok[1]['scored_collapsed_trail_break'])) {
-                        $leadCollapsed = true;
-                    }
-                }
-            }
-        }
-        $trailHasLeadSpace = (strlen($trailRaw) > 0 && ($trailRaw[0] === ' ' || $trailRaw[0] === "\t"));
-        $afterOffset = $fullOffset + strlen($full);
-        $afterRule = null;
-        $afterType = null;
-        if ($afterOffset < strlen($source) && $source[$afterOffset] === $this->wiki->delim) {
-            $parsedAfter = Text_Wiki_Internal_TokenStream::placeholderAt(
-                $source, $afterOffset, $this->wiki->delim
-            );
-            if ($parsedAfter !== null && isset($this->wiki->tokens[$parsedAfter[0]])) {
-                $afterTok = $this->wiki->tokens[$parsedAfter[0]];
-                $afterRule = $afterTok[0];
-                $afterType = isset($afterTok[1]['type']) ? $afterTok[1]['type'] : null;
-            }
-        }
-        $afterIsBqStart = ($afterRule === 'Blockquote' && $afterType === 'start');
-        $onLineFramedBlock = false;
-        if (strpbrk($leadRaw, "\r\n") === false && strpbrk(trim($bodyRaw, "\r\n"), "\r\n") === false) {
-            $lineStart = ($fullOffset > 0)
-                ? strrpos($source, "\n", $fullOffset - strlen($source) - 1)
-                : false;
-            $linePrefix = ($lineStart === false)
-                ? substr($source, 0, $fullOffset)
-                : substr($source, $lineStart + 1, $fullOffset - $lineStart - 1);
-            $lineBeforeSpan = $linePrefix . $leadRaw;
-            $delimQ = preg_quote($this->wiki->delim, '/');
-            $afterScoredAnchor = preg_match('/' . $delimQ . '([0-9]+)' . $delimQ . '[ \t]*\z/', $lineBeforeSpan, $am) === 1
-                && $this->wiki->tokens[(int) $am[1]] === array('Anchor', array('type' => 'end', 'scored' => true));
-            $tokenBoundary = ($afterOffset < strlen($source)
-                && $source[$afterOffset] === $this->wiki->delim
-                && !$afterIsBqStart
-                && !($afterRule === 'Anchor' && $afterType === 'start'));
-            $onLineFramedBlock = (($tokenBoundary && strpos($lineBeforeSpan, ': ') === 0)
-                || ($tokenBoundary && !$afterScoredAnchor && preg_match('/^[ \t]*[*#]+ /', $lineBeforeSpan) === 1));
-        }
-        $trailCollapsed = (!$trailHasLeadSpace && !$onLineFramedBlock
-            && strpbrk($trailRaw, "\r\n") !== false);
-        $trailCollapsedOut = $trailCollapsed;
-        $trail = $trailCollapsed ? '' : $trailRaw;
-        // Scored spans strip blank lines and indentation at both edges,
-        // including spaces left by Comment (REFCORR215, REFCORR357).
-        // Let process() handle horizontal space on the content lines.
-        $inner = preg_replace('/\A[ \t\n]*\n|\n[ \t\n]*\z/', '', $bodyRaw);
-        $span = $this->process(array(
-            $full,
-            $attrRaw,
-            $inner
-        ), true, $trailCollapsed, $leadCollapsed);
-        return $lead . $span . $trail;
-    }
-
-    private function emitEmptyAtom($leadSpace = '', $trailSpace = '') {
-        return Text_Wiki_Internal_WikidotInlineEdgeHelper::emptyAtom(
-            $this->wiki, $this->rule, $leadSpace, $trailSpace
-        );
-    }
-
 }

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Verify the REFCORR72 measurement-closure pins against the current checkout."""
+"""Verify the REFCORR72 measurement-closure pins against the current checkout.
+
+tokens.jsonl holds token options that REFCORR410 removed. The token numbers themselves are still checked: they are the digits in the live HTML.
+"""
 import json
 import re
 import subprocess
@@ -112,37 +115,20 @@ def observations(html):
     return out
 
 
-def aligned_tokens(frozen):
-    """REFCORR366 adds one ordinary pair after the first alignment opener."""
-    tokens = json.loads(frozen)
-    for name, opts in tokens.values():
-        if name == 'Paragraph':
-            opts.pop('divalign_shell', None)
-    pair = [['Paragraph', {'type': side}] for side in ('start', 'end')]
-    values = list(tokens.values())
-    index = values.index(pair[0])
-    assert values[index:index + 2] == pair
-    values[index + 2:index + 2] = pair
-    return json.dumps(dict(enumerate(values, 1)), separators=(',', ':'))
-
-
 def main():
     cases = load_jsonl(HERE / 'cases.jsonl')
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
     ledger = json.loads((HERE.parent / 'superseded_overrides.json').read_text(encoding='utf-8'))
     expected.update({key: pin['expected_html'] for key, pin in ledger[HERE.name].items()})
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
-    expected_tokens = {r['id']: r['output'] for r in load_jsonl(HERE / 'tokens.jsonl')}
     ref70_caps = json.loads((REF70 / 'captures.json').read_text(encoding='utf-8'))
     ref70_expected = ledger['refcorr70']['exact']['expected_html']
-    expected_tokens['exact-nofnb'] = aligned_tokens(expected_tokens['exact-nofnb'])
 
     got_render = run_batch('render', cases)
     got_tokens = run_batch('tokens', cases)
     got_render = {cid: value.rstrip('\n') for cid, value in got_render.items()}
 
     byte_fail = [cid for cid, want in expected.items() if got_render.get(cid) != want]
-    token_fail = [cid for cid, want in expected_tokens.items() if got_tokens.get(cid) != want]
     invalid = [cid for cid, cap in captures.items()
                if not (cap.get('stable') and cap.get('saved_source_matches') and cap.get('valid'))]
 
@@ -195,14 +181,13 @@ def main():
     print('REFCORR72 pins: 4 immutable measurement-closure probes checked')
     print('  capture validity:                   %d/%d  failures=%s' % (len(captures) - len(invalid), len(captures), invalid))
     print('  expected-render byte pins:          %d/%d  failures=%s' % (len(expected) - len(byte_fail), len(expected), byte_fail))
-    print('  expected-token byte pins:           %d/%d  failures=%s' % (len(expected_tokens) - len(token_fail), len(expected_tokens), token_fail))
     print('  direct live fidelity controls:      %d/%d  failures=%s' % (len(exact_ids) - len(exact_fail), len(exact_ids), exact_fail))
     print('  one-purify canonical controls:      %d/%d  failures=%s' % (len(exact_ids) - len(canonical_fail), len(exact_ids), canonical_fail))
     print('  empty-footnoteblock zero-shift:     %s  failures=%s' % ('pass' if not fnb_fail else 'fail', fnb_fail))
     print('  newline-ladder zero-shift:          %s  failures=%s' % ('pass' if not ladder_fail else 'fail', ladder_fail))
     print('  unmasked exact-ablation live pin:   %s  failures=%s' % ('pass' if not exact_failures else 'fail', exact_failures))
     print('  zero Footnoteblock token pin:       %s  failures=%s' % ('pass' if not zero_family_fail else 'fail', zero_family_fail))
-    if (byte_fail or token_fail or invalid or exact_fail or canonical_fail or fnb_fail or ladder_fail
+    if (byte_fail or invalid or exact_fail or canonical_fail or fnb_fail or ladder_fail
             or exact_failures or zero_family_fail):
         sys.exit(1)
 

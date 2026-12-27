@@ -913,9 +913,6 @@ class Text_Wiki {
         $this->vars['bibitems'] = array();
         $this->vars['bibitemIds'] = array();
         $this->vars['equationsArray'] = array();
-        $this->vars['continued_div_leads'] = array();
-        $this->vars['rawCancelOwners'] = array();
-        $this->vars['preserveEmptyRawPairParagraphs'] = array();
         $this->vars['externalLinks'] = array();
         $this->vars['internalLinksExist'] = array();
         $this->vars['internalLinksNotExist'] = array();
@@ -924,8 +921,7 @@ class Text_Wiki {
         unset(
             $this->vars['headline_id'],
             $this->vars['gallery_id'],
-            $this->vars['math_id'],
-            $this->vars['prefilter_terminal_empty_center']
+            $this->vars['math_id']
         );
 
         // apply the parse() method of each requested rule to the source
@@ -942,49 +938,11 @@ class Text_Wiki {
                 // load may have failed; only parse if
                 // an object is in the array now
                 if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
-                    if ($name === 'Tighten') {
-                        $this->recordPreserveEmptyRawPairParagraphs();
-                    }
                     $this->parseObj[$name]->parse();
                 }
             }
             
         }
-    }
-
-    /**
-    *
-    * Live's purifyHtml: wrap the fragment, run tidy as XHTML with no
-    * indent and no wrap, and return the body. The capture extractor
-    * strips the page-content text, so the body is trimmed.
-    *
-    * @access private
-    *
-    * @param string $code The unrepaired fragment.
-    *
-    * @return string
-    *
-    */
-
-    public function purifyRecoveredHtml($code)
-    {
-        return Text_Wiki_Internal_Stage2Purifier::purifyRecoveredHtml($code);
-    }
-
-    /**
-     * Whether the output assembled so far ends in bare non-whitespace text
-     * rather than at an element boundary. Used only when a Div-rule start is
-     * about to render and the trailing source characters are literal inline
-     * text: generated module/error text is harness output, not the authored
-     * inline boundary whose byte live's purifyHtml pass owns. Synthetic
-     * offline-include error blocks are excluded as Div targets for the same
-     * reason.
-     */
-    function outputEndsWithBareInlineText($html)
-    {
-        $tagEnd = strrpos($html, '>');
-        $text = substr($html, $tagEnd === false ? 0 : $tagEnd + 1);
-        return trim($text) !== '';
     }
 
     /**
@@ -1000,81 +958,9 @@ class Text_Wiki {
     *
     */
 
-    /**
-     * REFCORR126 (#209): record Paragraph start token IDs whose pre-Tighten
-     * body consists solely of >=2 empty non-angle Raw tokens separated by
-     * horizontal whitespace (`@@@@ @@@@`). Stage 2 libtidy.so.58 drops empty
-     * `<p></p>`, whereas live Wikidot retains `<p></p>` for these paragraphs.
-     */
-    private function recordPreserveEmptyRawPairParagraphs()
+    public function purifyStage2($html)
     {
-        if (!is_string($this->source) || strpos($this->source, $this->delim) === false) {
-            return;
-        }
-        $emptyNonAngleRaw = array();
-        foreach ($this->tokens as $tid => $tok) {
-            if (isset($tok[0]) && $tok[0] === 'Raw'
-                && isset($tok[1]['text']) && $tok[1]['text'] === '') {
-                $emptyNonAngleRaw[(int)$tid] = true;
-            }
-        }
-        if (count($emptyNonAngleRaw) < 2) {
-            return;
-        }
-        $parts = explode($this->delim, $this->source);
-        $partCount = count($parts);
-        $inParaId = null;
-        $rawCount = 0;
-        $hasSpace = false;
-        $valid = false;
-        for ($p = 0; $p < $partCount; $p++) {
-            if (($p & 1) === 0) {
-                $chunk = $parts[$p];
-                if ($inParaId !== null && $chunk !== '') {
-                    if (strspn($chunk, " \t") === strlen($chunk)) {
-                        $hasSpace = true;
-                    } else {
-                        $valid = false;
-                    }
-                }
-            } else {
-                if ($p + 1 >= $partCount) {
-                    break;
-                }
-                $key = $parts[$p];
-                if ($key === '' || !ctype_digit($key) || !isset($this->tokens[(int)$key])) {
-                    $valid = false;
-                    continue;
-                }
-                $tid = (int)$key;
-                $tok = $this->tokens[$tid];
-                $rule = isset($tok[0]) ? $tok[0] : '';
-                $type = isset($tok[1]['type']) ? $tok[1]['type'] : null;
-                if ($rule === 'Paragraph' && $type === 'start') {
-                    $inParaId = $tid;
-                    $rawCount = 0;
-                    $hasSpace = false;
-                    $valid = true;
-                } elseif ($rule === 'Paragraph' && $type === 'end') {
-                    if ($inParaId !== null && $valid && $rawCount >= 2 && $hasSpace) {
-                        $this->vars['preserveEmptyRawPairParagraphs'][$inParaId] = true;
-                    }
-                    $inParaId = null;
-                    $valid = false;
-                } elseif ($inParaId !== null) {
-                    if (isset($emptyNonAngleRaw[$tid])) {
-                        $rawCount++;
-                    } else {
-                        $valid = false;
-                    }
-                }
-            }
-        }
-    }
-
-    public function purifyStage2($html, $emptyPSentinel = null)
-    {
-        return Text_Wiki_Internal_Stage2Purifier::purifyStage2($html, $emptyPSentinel);
+        return Text_Wiki_Internal_Stage2Purifier::purifyStage2($html);
     }
 
     /**
@@ -1111,19 +997,12 @@ class Text_Wiki {
 
     function render($format = 'Xhtml')
     {
-        $emptyPSentinel = null;
-        if (!empty($this->vars['preserveEmptyRawPairParagraphs'])) {
-            $emptyPSentinel = "\xEE\x80\x82";
-            while (strpos($this->source, $emptyPSentinel) !== false) {
-                $emptyPSentinel .= "\xEE\x80\x82";
-            }
-        }
-        $output = $this->renderStage1($format, $emptyPSentinel);
+        $output = $this->renderStage1($format);
         if ($this->isError($output)) {
             return $output;
         }
 
-        $output = $this->purifyStage2($output, $emptyPSentinel);
+        $output = $this->purifyStage2($output);
 
         // return the rendered source text.
         return $output;
@@ -1139,7 +1018,7 @@ class Text_Wiki {
     *
     */
 
-    private function renderStage1($format, $emptyPSentinel = null)
+    private function renderStage1($format)
     {
         // the rendering method we're going to use from each rule
         $format = ucwords(strtolower($format));
@@ -1162,23 +1041,16 @@ class Text_Wiki {
             $output .= $this->formatObj[$format]->pre();
         }
 
-        static $blockBoundaryRules = array(
-            'Divalign' => true, 'Center' => true, 'Blockquote' => true,
-        );
-
         // PARITY-INVARIANT: Tier 4 - live pairs delimiters from left to right,
         // and authored ones count (see Text_Wiki_Render_Xhtml::pre()). An empty
         // pair is consumed, a pair around an unknown number leaves the number,
         // and a delimiter without a partner is dropped. An authored delimiter
         // in front of a placeholder takes its opening delimiter, which is why
         // the token number shows up as text (REFCORR407).
-        $trailingLiteral = '';
         $parts = preg_split('/' . $this->delim . '(\d*)' . $this->delim . '/', $this->source, -1, PREG_SPLIT_DELIM_CAPTURE);
         foreach ($parts as $p => $part) {
             if (($p & 1) === 0 || !isset($this->tokens[$part])) {
-                $chunk = str_replace($this->delim, '', $part);
-                $output .= $chunk;
-                $trailingLiteral .= $chunk;
+                $output .= str_replace($this->delim, '', $part);
                 continue;
             }
             $key = (int)$part;
@@ -1187,29 +1059,9 @@ class Text_Wiki {
             if (!isset($this->renderObj[$rule])) {
                 $this->loadRenderObj($format, $rule);
             }
-            $renderedToken = (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule]))
-                ? $this->renderObj[$rule]->token($opts)
-                : '';
-            if ($trailingLiteral !== '' && $output !== '' && !ctype_space($output[strlen($output) - 1])) {
-                $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
-                    || $rule === 'Horiz'
-                    || (isset($blockBoundaryRules[$rule])
-                        && isset($opts['type']) && ($opts['type'] === 'start' || substr($opts['type'], -6) === '_start'));
-                if ($startsMeasuredBlockBoundary
-                    && trim($trailingLiteral) !== ''
-                    && $this->outputEndsWithBareInlineText($output)) {
-                    $output .= "\n";
-                }
+            if (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule])) {
+                $output .= $this->renderObj[$rule]->token($opts);
             }
-            $output .= $renderedToken;
-            if ($emptyPSentinel !== null
-                && $rule === 'Paragraph'
-                && isset($opts['type']) && $opts['type'] === 'start'
-                && !empty($this->vars['preserveEmptyRawPairParagraphs'][$key])
-                && $renderedToken === '<p>') {
-                $output .= $emptyPSentinel;
-            }
-            $trailingLiteral = '';
         }
 
         // post-rendering activity

@@ -90,6 +90,11 @@
       "expected_html": "<p>x<span> </span></p>",
       "superseded_by": "REFCORR351",
       "reason": "Saved page k01 retains the outer span and one space after x when it contains two space-separated empty Raw elements."
+    },
+    "control-rawpair-attributed-div": {
+      "expected_html": "<div class=\"x\">\n<p></p>\n</div>",
+      "superseded_by": "REFCORR410",
+      "reason": "The pin holds HTML from before Tidy ran on every render. Tidy keeps this empty paragraph, because it still has a space in it when Tidy first sees it."
     }
   },
   "refcorr341": {
@@ -462,21 +467,26 @@
     },
     "variation-tab-edge": {
       "expected_html": "<p><a href=\"\">**</a> y</p>",
-      "expected_render_raw": "<p><a href=\"\">** </a>y</p>",
-      "superseded_by": "REFCORR409",
-      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, moves the space out of the link. The final HTML is as before; it is harness output, not live evidence."
+      "expected_render_raw": "<p><a href=\"\">**    </a>y</p>",
+      "superseded_by": "REFCORR410",
+      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, collapses the spaces and moves them out of the link. The final HTML is as before; it is harness output, not live evidence."
     },
     "variation-two-space-edge": {
       "expected_html": "<p><a href=\"\">**</a> y</p>",
-      "expected_render_raw": "<p><a href=\"\">** </a>y</p>",
-      "superseded_by": "REFCORR409",
-      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, moves the space out of the link. The final HTML is as before; it is harness output, not live evidence."
+      "expected_render_raw": "<p><a href=\"\">**  </a>y</p>",
+      "superseded_by": "REFCORR410",
+      "reason": "Only the Stage 1 HTML changed: Tidy, not the parser, collapses the spaces and moves them out of the link. The final HTML is as before; it is harness output, not live evidence."
     },
     "control-scored-line-start-strong-edge": {
       "expected_html": "<a href=\"/target\">**</a>",
       "expected_render_raw": "<a href=\"/target\">**</a>",
       "superseded_by": "REFCORR409",
       "reason": "Only the Stage 1 HTML changed: the scored opener and closer are now plain tokens and the trailing space is dropped before Tidy. The final HTML is as before; it is harness output, not live evidence."
+    },
+    "1084-strong-anchor-start-control": {
+      "expected_html": "<p><strong><a href=\"\">z</a></strong></p>",
+      "superseded_by": "REFCORR410",
+      "reason": "The pin was harness output. The live page wpr-bh-arch2-b02 with this source is bold."
     }
   },
   "refcorr119": {
@@ -503,6 +513,60 @@
       "expected_html": "<p><a href=\"\"><br /></a> <a href=\"\"><br /></a><br /></p>",
       "superseded_by": "REFCORR409",
       "reason": "The pin was harness output: the old capture recorded only that two empty links are shown. Saved page wpr-bh-arch1124-p1 has the same source, and live keeps a <br /> inside and after the links."
+    },
+    "1084": {
+      "expected_html": "<p><strong><a href=\"\">z</a></strong></p>",
+      "superseded_by": "REFCORR410",
+      "reason": "The live page wpr-bh-arch2-b02 with this source is bold."
+    }
+  },
+  "refcorr160": {
+    "i317-w51-s2-min-01-footnoteblock-eof-spaces": {
+      "saved_source": "a[[footnote]]fn[[/footnote]]\n\n[[footnoteblock title=\"Notes\"]]",
+      "superseded_by": "REFCORR410",
+      "reason": "Wikidot trims whitespace at the end of a page when it saves it, so the standalone page that was captured holds the source without the trailing whitespace."
+    }
+  },
+  "refcorr163": {
+    "i317-control-footnoteblock-trailing-spaces-eof": {
+      "saved_source": "a[[footnote]]fn[[/footnote]]\n\n[[footnoteblock title=\"Notes\"]]",
+      "superseded_by": "REFCORR410",
+      "reason": "Wikidot trims whitespace at the end of a page when it saves it, so the standalone page that was captured holds the source without the trailing whitespace."
+    }
+  },
+  "refcorr169": {
+    "ctrl-i353-footnoteblock-eof-spaces": {
+      "saved_source": "a[[footnote]]fn[[/footnote]]\n\n[[footnoteblock title=\"Notes\"]]",
+      "superseded_by": "REFCORR410",
+      "reason": "Wikidot trims whitespace at the end of a page when it saves it, so the standalone page that was captured holds the source without the trailing whitespace."
+    }
+  },
+  "refcorr171": {
+    "ctrl-i363-footnoteblock-eof-tab": {
+      "saved_source": "x[[footnote]]f[[/footnote]]\n[[footnoteblock]]",
+      "superseded_by": "REFCORR410",
+      "reason": "Wikidot trims whitespace at the end of a page when it saves it, so the standalone page that was captured holds the source without the trailing whitespace."
+    }
+  },
+  "refcorr180": {
+    "i401-ctrl-eof-tab": {
+      "saved_source": "A\n[[footnoteblock]]",
+      "superseded_by": "REFCORR410",
+      "reason": "Wikidot trims whitespace at the end of a page when it saves it, so the standalone page that was captured holds the source without the trailing whitespace."
+    }
+  },
+  "refcorr37": {
+    "EOF-CENTER-LITERAL": {
+      "saved_source": "=",
+      "superseded_by": "REFCORR410",
+      "reason": "Wikidot trims whitespace at the end of a page when it saves it, so the standalone page that was captured holds the source without the trailing whitespace."
+    }
+  },
+  "refcorr75": {
+    "1111-strike-two-lines": {
+      "expected_html": "<p><span style=\"text-decoration: line-through;\">@@<br /></span>@@</p>",
+      "superseded_by": "REFCORR410",
+      "reason": "The live page wpr-bh-arch2-b03 with this source closes the strike before the second line. The earlier pin was inferred from a page that held many cases."
     }
   }
 }
