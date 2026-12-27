@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 
 /**
@@ -61,10 +60,7 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
     function process($matches)
     {
         list(, , $body, $open, , $lead, $tail) = $matches;
-        $args = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
-            $this->getAttrs(trim($open[2], " \t\n\r\0\x0B")),
-            array('keep_empty_data' => true)
-        );
+        $args = $this->tagAttrs($open[2]);
         $start = $this->wiki->addToken($this->rule, array('type' => 'start', 'args' => $args));
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
         // [[span_]] takes the line breaks around it and the whitespace at its inner edges.

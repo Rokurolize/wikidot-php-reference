@@ -216,4 +216,13 @@ class Text_Wiki_Render {
         return '';
     }
 
+    // A value that holds a token is not valid UTF-8, so it prints as nothing.
+    protected function renderAttrs($attrs)
+    {
+        $out = '';
+        foreach ($attrs as $name => $value) {
+            $out .= ' ' . $name . '="' . htmlspecialchars($value, ENT_COMPAT, 'UTF-8') . '"';
+        }
+        return $out;
+    }
 }

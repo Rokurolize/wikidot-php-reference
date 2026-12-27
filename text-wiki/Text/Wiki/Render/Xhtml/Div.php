@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 /**
  *
  * @category   Text
@@ -39,7 +38,7 @@ class Text_Wiki_Render_Xhtml_Div extends Text_Wiki_Render {
     
     function token($options) {
         if ($options['type'] == 'start') {
-            $argstr = Text_Wiki_Internal_WikidotAttrNormalizer::renderAttrs($options['args']);
+            $argstr = $this->renderAttrs($options['args']);
             // R4-corr correction (legacy Wikidot artifact): original Wikidot's literal
             // "<div " carried a space the argument string does not need:
             // with no arguments it emitted "<div >", and each argument

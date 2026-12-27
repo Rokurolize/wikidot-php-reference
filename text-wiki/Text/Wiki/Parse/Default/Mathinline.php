@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/OpaqueBodyInspector.php';
 
 /**
 * 
@@ -61,37 +60,6 @@ class Text_Wiki_Parse_Mathinline extends Text_Wiki_Parse {
     
     function process($matches)
     {
-    	$content = trim($matches[1]);
-
-        // Earlier rules have already replaced their own spans with
-        // \xFF<token-id>\xFF placeholders by the time this late rule runs.
-        // REFCORR6 C-SUSPECT3-1: live preserves the trimmed authored body
-        // and expands each placeholder back to that token's original
-        // source text, recursively, suppressing the whole formula to
-        // "$$" for a Freelink, Raw, Newline or Image token at any depth.
-        // Comments are elided by their own rule and leave no placeholder,
-        // so they do not suppress. Suppression set and recursive
-        // source-span expansion: REFCORR6 (Freelink/Raw/Newline/Image),
-        // REFCORR8 (Date), REFCORR85/87 (Span, Size, Iframe, File, Embed,
-        // Table and kin), REFCORR95 (Rawold); REFCORR134 (#236) footnotes
-        // swallowed here do not prune already-emitted footnote footers.
-        // The closed suppress set lives in
-        // OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES.
-        list($suppressed, $content) = Text_Wiki_Internal_OpaqueBodyInspector::expandOrSuppress(
-            $this->wiki,
-            $content,
-            Text_Wiki_Internal_OpaqueBodyInspector::MATHINLINE_SUPPRESS_RULES,
-            array(),
-            0,
-            64
-        );
-        if ($suppressed) {
-            $content = '';
-        }
-
-        $options = array('content'=>$content);
-
-        // REFCORR6: the whole [[$ ... $]] match is this token's source.
-        return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        return $this->wiki->addToken($this->rule, array('content' => trim($matches[1])));
     }
 }

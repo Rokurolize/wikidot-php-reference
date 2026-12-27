@@ -68,10 +68,8 @@ class Text_Wiki_Parse_Code extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        list($full, $attrs, $text, , $close) = $matches;
+        list(, $attrs, $text, , $close) = $matches;
         $attr = $this->getAttrs(trim($attrs)) + array('type' => '');
-        // The whitespace after the closer is not part of the block's source (REFCORR6).
-        $claimed = substr($full, 0, strlen($full) - strlen($close[1]));
-        return "\n\n" . $this->wiki->addToken($this->rule, array('text' => $text, 'attr' => $attr), false, $claimed) . $close[1];
+        return "\n\n" . $this->wiki->addToken($this->rule, array('text' => $text, 'attr' => $attr)) . $close[1];
     }
 }

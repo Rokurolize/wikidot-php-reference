@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
 /**
  *
  * @category   Text
@@ -46,7 +45,7 @@ class Text_Wiki_Render_Xhtml_Span extends Text_Wiki_Render {
 
     function token($options) {
         if ($options['type'] == 'start') {
-            $argstr = Text_Wiki_Internal_WikidotAttrNormalizer::renderAttrs($options['args']);
+            $argstr = $this->renderAttrs($options['args']);
             return '<span' . $argstr . '>';
         }
 

@@ -136,17 +136,4 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
             return '';
         }
     }
-
-    /**
-     * Formats an attribute array into HTML key="value" pairs.
-     */
-    protected function renderAttrs($attrs)
-    {
-        $out = '';
-        foreach ($attrs as $k => $v) {
-            $escaped = htmlspecialchars($v, ENT_COMPAT, 'UTF-8');
-            $out .= ' ' . $k . '="' . $escaped . '"';
-        }
-        return $out;
-    }
 }

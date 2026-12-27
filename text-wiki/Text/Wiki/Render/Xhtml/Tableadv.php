@@ -24,16 +24,7 @@ class Text_Wiki_Render_Xhtml_Tableadv extends Text_Wiki_Render {
 
     function token($options) {
         $type = isset($options['type']) ? $options['type'] : '';
-        $attrs = isset($options['attrs']) && is_array($options['attrs'])
-            ? $options['attrs'] : array();
-        $rendered = '';
-        foreach ($attrs as $key => $value) {
-            $rendered .= ' ' . $key . '="'
-                // REFCORR3 C-SUSPECT-LISTTABLE-7: live leaves apostrophes
-                // raw in attribute values, as List's renderer already does.
-                . htmlspecialchars((string)$value, ENT_COMPAT, 'UTF-8')
-                . '"';
-        }
+        $rendered = $this->renderAttrs($options['attrs'] ?? array());
         $header = !empty($options['header']);
         $tag = $header ? 'th' : 'td';
 

@@ -70,86 +70,49 @@ class Text_Wiki_Parse_Freelink extends Text_Wiki_Parse {
     }
 
 
-    /**
-     * Live-shaped freelink processing. Delegates page-name normalization,
-     * fragment/hash-route splitting, external URL/path classification, and
-     * link-label resolution to Text_Wiki_Internal_WikidotPageName.
-     */
     function process($matches)
     {
-        // C-SUSPECT-XRULE-1: an earlier rule's placeholder inside the target
-        // (or label) means the bracket form is not a link on live. Bail out
-        // with the whole match literal so the inner token resolves normally.
-        if (strpos($matches[0], $this->wiki->delim) !== false) {
-            return $matches[0];
+        list($full, $target) = $matches;
+        $label = $matches[2] ?? '';
+        // A target holding another token, an empty name or two "#" is not a link.
+        if (strpos($full, $this->wiki->delim) !== false || strpos('|#', $target[0]) !== false || substr_count($target, '#') > 1) {
+            return $full;
         }
 
-        $raw = isset($matches[1]) ? $matches[1] : '';
-        $labelRaw = isset($matches[2]) ? $matches[2] : '';
+        // [[[page/#/route]]] keeps its slash in the shown text only.
+        preg_match('~^(.*?)(/#/.*|#.*)?$~sD', $target, $parts);
+        list(, $target) = $parts;
+        $suffix = $parts[2] ?? '';
+        $route = $suffix !== '' && $suffix[0] === '/';
+        $emptyLabel = trim($label) === '|';
+        $options = array(
+            'text' => $label === '' ? $target . ($route ? '/' : '') : substr($label, 1),
+            'anchor' => $route ? '' : rtrim($suffix),
+            'extra' => $route ? substr($suffix, 1) : '',
+            'textFromTitle' => $emptyLabel,
+        );
 
-        // Live leaves empty, pipe-led, hash-led (REFCORR85), and multi-hash
-        // (C1/C2/REFCORR11) targets literal.
-        if (Text_Wiki_Internal_WikidotPageName::isInvalidRawTarget($raw)) {
-            return $matches[0];
-        }
-
-        // C1 / REFCORR10-HASHROUTE: peel an anchor or /#/ hash-route suffix.
-        $parts = Text_Wiki_Internal_WikidotPageName::splitTargetFragment($raw);
-        $raw = $parts['raw'];
-        $textRaw = $parts['textRaw'];
-        $anchor = $parts['anchor'];
-        $extra = $parts['extra'];
-
-        $leadingSpace = (bool) preg_match('/^[ \t]/', $raw);
-        $trimmed = trim($raw);
-
-        // REFCORR3 C-SUSPECT-SERVING-2: a leading star is live's new-tab
-        // marker on an external URL triple link, not part of the target.
-        $starUrl = false;
-        if (! $leadingSpace && isset($trimmed[0]) && $trimmed[0] === '*') {
-            $starUrl = true;
-            $trimmed = substr($trimmed, 1);
-        }
-
-        // C5 / REFCORR15 / REFCORR85 / REFCORR94: external URL or /path target.
-        $external = Text_Wiki_Internal_WikidotPageName::resolveExternalUrl($trimmed, $leadingSpace);
-        $url = $external['url'];
-        $isAbsPath = $external['isAbsPath'];
-        $emptyPipe = (trim($labelRaw) === '|');
-        if ($url !== null) {
-            $text = Text_Wiki_Internal_WikidotPageName::resolveExternalLabel($url, $trimmed, $isAbsPath, $extra, $labelRaw);
-            $options = array(
-                'site' => null,
-                'page' => $emptyPipe ? WDStringUtils::toUnixName($trimmed) : '',
-                'text' => $text,
-                'anchor' => $anchor,
-                'extra' => ($extra !== '' ? '/' . $extra : ''),
-                'url' => preg_replace('/ +/', '%20', $url),
-                'textFromTitle' => $emptyPipe ? true : null,
-            );
-            if ($starUrl) {
+        $star = $target !== '' && $target[0] === '*';
+        $url = trim($star ? substr($target, 1) : $target);
+        if (!preg_match('/^[ \t]/', $target) && ($url !== '' && $url[0] === '/' || Text_Wiki_Internal_WikidotPageName::isUrl($url))) {
+            $options['url'] = $url;
+            $options['page'] = WDStringUtils::toUnixName($url);
+            $options['extra'] = $route ? $suffix : '';
+            if ($label === '') {
+                $options['text'] = $url . ($route ? '/' : '');
+            }
+            if ($star) {
                 $options['target'] = '_blank';
             }
-            return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        } else {
+            $options['page'] = Text_Wiki_Internal_WikidotPageName::normalizePageName($target);
+            if ($label === '') {
+                // The category is not shown, unless the name starts with ":" or "/".
+                $options['text'] = preg_replace('~^[^:/][^:]*:~', '', $options['text']);
+            } elseif ($emptyLabel) {
+                $options['text'] = '|';
+            }
         }
-
-        $page = Text_Wiki_Internal_WikidotPageName::normalizePageName($raw);
-        $text = Text_Wiki_Internal_WikidotPageName::resolveLocalLabel($textRaw, $labelRaw);
-
-        $options = array(
-            'site' => null,
-            'page' => $page,
-            'text' => $text,
-            'anchor' => $anchor,
-            'extra' => $extra,
-            'url' => null,
-            'textFromTitle' => $emptyPipe ? true : null,
-        );
-        // REFCORR19 F7: carry the leading-star marker into the render rule
-        // for a local target.
-        if ($starUrl) {
-            $options['star'] = true;
-        }
-        return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        return $this->wiki->addToken($this->rule, $options);
     }
 }

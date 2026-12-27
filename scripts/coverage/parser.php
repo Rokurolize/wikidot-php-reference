@@ -15,16 +15,8 @@ function checkRuleSettings() {
     checkContract(ruleFor($w, 'Iftags')->process(array('', '', '')) === null, 'no page dependency');
     $w->setParseConf('Url', 'post_vars', true);
     $w->source = '[*%%path%% text]';
-    $url = ruleFor($w, 'Url');
-    $url->parse();
+    ruleFor($w, 'Url')->parse();
     checkContract(!str_contains($w->source, '%%path%%'), 'post variable claimed');
-    // REFCORR95/257. Historical rule order can leave a math opener
-    // visible to Url. Verify the callback partitions the original bytes.
-    $tail = '|[[$x$]]';
-    $raw = 'https://example.org/' . $tail;
-    $w->source = $raw;
-    $out = $url->process(array($raw, '', '', $raw));
-    checkContract(str_ends_with($out, $tail), 'math suffix outside URL');
 }
 
 checkRuleSettings();

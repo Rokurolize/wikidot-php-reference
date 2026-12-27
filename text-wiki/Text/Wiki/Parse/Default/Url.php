@@ -178,7 +178,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         		$tmp_regex = 	'/\[(\*)?(%%[^%]+%%[^ ]*) ([^\]]+)\]/';
         		$this->wiki->source = preg_replace_callback(
 	            $tmp_regex,
-	            array(&$this, 'processPV'),
+	            array(&$this, 'processDescr'),
 	            $this->wiki->source
 	        );
         }
@@ -217,51 +217,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        // R2-inline1: original Wikidot's bare-URL matching is preserved here. An
-        // earlier owner attempt split a double-bracket URL target at a pipe,
-        // following ftml; the coordinator's live probe
-        // muse-probe-r2in1-x-x04 shows live keeps the pipe inside the target,
-        // reproducing the PRE-correction reference byte-for-byte and confirming
-        // the standing F-R2-44 finding. That split was therefore reverted; the
-        // pipe-in-target mismatch is a candidate ftml divergence, not a
-        // reference correction.
-        // C4 (reference bug, live-settled by muse-probe-r2in1-x-x45): an
-        // inline-math opener is a boundary for a bare URL, as ftml's
-        // wikidot_automatic_url_end stops at '[['. Stop the automatic URL
-        // there and leave the opener for the Mathinline rule rather than
-        // swallowing it into the href. This does not touch pipe handling.
-        $url = $matches[3];
-        // Built regex has no capture group 6; trailing only ever carries
-        // the inline-math tail split out below.
-        $trailing = '';
-        // REFCORR95 (#2502): C4 stops a bare URL at an inline-math opener (`[[$`),
-        // not at an arbitrary `[[` such as `[[/image]]`.
-        $math = strpos($url, '[[$');
-        if ($math !== false) {
-            // A pipe immediately before the opener belongs to the label
-            // surface, not the target, when the opener follows it.
-            if ($math > 0 && $url[$math - 1] === '|') {
-                $math -= 1;
-            }
-            $trailing = substr($url, $math);
-            $url = substr($url, 0, $math);
-        }
-        // set options
-        $options = array(
-            'type' => 'inline',
-            'href' => $url,
-            'text' => $url
-        );
-
-        $isStar = isset($matches[2]) && $matches[2] == '*';
-        if($isStar){
-        		$options['target']='_blank';
-        }
-        // tokenize
-        // REFCORR6: the token claims only the URL bytes (and a leading
-        // star), while $matches[1] and $trailing are returned outside it.
-        $claimed = ($isStar ? '*' : '') . $url;
-        return $matches[1] . $this->wiki->addToken($this->rule, $options, false, $claimed) . $trailing;
+        return $matches[1] . $this->link('inline', $matches[2], $matches[3], $matches[3]);
     }
 
     /**
@@ -286,35 +242,15 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     
     function processDescr($matches)
     {
-        // set options
-        $options = array(
-            'type' => 'descr',
-            'href' => $matches[2],
-            'text' => $matches[3]
-        );
-        
-        if($matches[1] == '*'){
-        		$options['target']='_blank';
-        }
-        
-        // tokenize; the described form is claimed whole (REFCORR6).
-        return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        return $this->link('descr', $matches[1], $matches[2], $matches[3]);
     }
-    
-     function processPV($matches)
+
+    private function link($type, $star, $href, $text)
     {
-        // set options
-        $options = array(
-            'type' => 'descr',
-            'href' => $matches[2],
-            'text' => $matches[3]
-        );
-        
-        if($matches[1] == '*'){
-        		$options['target']='_blank';
+        $options = array('type' => $type, 'href' => $href, 'text' => $text);
+        if ($star === '*') {
+            $options['target'] = '_blank';
         }
-        
-        // tokenize; the %%var%% described form is claimed whole (REFCORR6).
-        return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        return $this->wiki->addToken($this->rule, $options);
     }
 }

@@ -14,7 +14,6 @@
  * @link       http://pear.php.net/package/Text_Wiki
  */
 
-require_once dirname(__FILE__) . '/../../Internal/WikidotUri.php';
 
 /**
  * This class inserts an image in XHTML.
@@ -184,7 +183,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // unset so it won't show up as an attribute
         unset($options['attr']['link']);
 
-        $output = '<img src="' . htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($src), ENT_COMPAT, 'UTF-8') . '"';
+        $output = '<img src="' . htmlspecialchars($src, ENT_COMPAT, 'UTF-8') . '"';
 
         // get the CSS class but don't add it yet
         $css = "image";
@@ -230,12 +229,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // was the image clickable?
         if ($href) {
             // yes, add the href and return
-            // R2-PARA correction C6: percent-encode non-ASCII URL bytes.
-            // REFCORR28 R28-IMG-2: live also percent-encodes an interior
-            // ASCII space in an external image link (probe
-            // muse-probe-refprobe-r28-image-links I37).
-            $href = preg_replace('/[ \t]+/', '%20', $href);
-            $href = htmlspecialchars(Text_Wiki_Internal_WikidotUri::encodeNonAscii($href), ENT_COMPAT, 'UTF-8');
+            $href = htmlspecialchars($href, ENT_COMPAT, 'UTF-8');
             $css = $this->formatConf(' class="%s"', 'css_link');
             // R2-PARA correction C8: original Wikidot emitted a stray space before
             // '>' on every anchor and padded the target attribute with a

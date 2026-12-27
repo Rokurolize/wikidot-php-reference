@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../Internal/TableadvHelper.php';
 require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 
 /**
@@ -58,7 +57,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
             self::TABLE,
             function ($m) {
                 list($full, $head) = $m;
-                $attrs = $this->buildAttrs($head, 'table');
+                $attrs = $this->tagAttrs($head);
 
                 // Include the first and last row/cell tags in the next pass.
                 // Resolve complete inner tables before splitting outer rows.
@@ -74,7 +73,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     private function row($m)
     {
-        $attrs = $this->buildAttrs($m[1], 'row');
+        $attrs = $this->tagAttrs($m[1]);
         $cells = preg_replace_callback(self::CELL, array($this, 'cell'), trim($m[2]));
         return $this->wiki->addToken($this->rule, array('type' => 'rowStart', 'attrs' => $attrs))
             . $cells . $this->wiki->addToken($this->rule, array('type' => 'rowEnd'));
@@ -82,7 +81,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     private function cell($m)
     {
-        $attrs = $this->buildAttrs($m[1], 'cell');
+        $attrs = $this->tagAttrs($m[1], array('colspan', 'rowspan'));
         // REFCORR3: only a lowercase header closer produces a th.
         $header = $m[3] === 'hcell';
         // A multi-paragraph body keeps the original edge whitespace,
@@ -90,10 +89,5 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
         $content = strpos($m[2], "\n\n") === false ? trim($m[2]) : "\n\n" . $m[2] . "\n\n";
         return $this->wiki->addToken($this->rule, array('type' => 'cellStart', 'header' => $header, 'attrs' => $attrs))
             . $content . $this->wiki->addToken($this->rule, array('type' => 'cellEnd', 'header' => $header));
-    }
-
-    private function buildAttrs($text, $owner)
-    {
-        return Text_Wiki_Internal_TableadvHelper::buildAttrs($this->getAttrs(trim($text)), $owner);
     }
 }

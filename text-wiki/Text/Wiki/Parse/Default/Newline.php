@@ -14,7 +14,6 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
 
     function process($matches)
     {
-        // REFCORR6: the token claims only the line break, not the character before it.
-        return $matches[1] . $this->wiki->addToken($this->rule, array(), false, "\n");
+        return $matches[1] . $this->wiki->addToken($this->rule, array());
     }
 }

@@ -271,4 +271,35 @@ class Text_Wiki_Parse {
         return $attrs;
 
     }
+
+    /**
+     * The attributes that Wikidot keeps on a tag, in the order in which it prints them.
+     *
+     * @param string $text  The attribute text of the tag.
+     * @param array  $extra Names that this tag allows besides the common ones.
+     */
+    protected function tagAttrs($text, $extra = array())
+    {
+        $given = $this->getAttrs($text);
+        $attrs = array();
+        foreach (array('id', 'class', 'style', 'role', 'type') as $name) {
+            if (!empty($given[$name])) {
+                $attrs[$name] = $given[$name];
+            }
+        }
+        if (isset($attrs['id']) && strpos($attrs['id'], 'u-') !== 0) {
+            $attrs['id'] = 'u-' . $attrs['id'];
+        }
+        foreach ($given as $name => $value) {
+            if (strpos($name, 'data-') === 0) {
+                $attrs[strtolower($name)] = $value;
+            }
+        }
+        foreach ($given as $name => $value) {
+            if (in_array($name, $extra, true) && !empty($value)) {
+                $attrs[$name] = $value;
+            }
+        }
+        return $attrs;
+    }
 }
