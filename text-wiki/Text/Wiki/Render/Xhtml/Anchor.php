@@ -38,12 +38,6 @@ class Text_Wiki_Render_Xhtml_Anchor extends Text_Wiki_Render {
             if ($options['type'] === 'end') {
                 return '</a>';
             }
-            if ($options['type'] === 'scored_tail_end') {
-                return '';
-            }
-            if ($options['type'] === 'literal') {
-                return isset($options['text']) ? htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8') : '';
-            }
         }
 
         $name = isset($options['name']) ? $options['name'] : '';

@@ -73,115 +73,13 @@ class Text_Wiki_Parse_Tt extends Text_Wiki_Parse {
     *
     */
 
-    function parse()
+    function process($matches)
     {
-        if (! $this->regex) {
-            return;
-        }
-        $source = $this->wiki->source;
-        $matches = array();
-        preg_match_all($this->regex, $source, $matches, PREG_OFFSET_CAPTURE);
-        if (empty($matches[0])) {
-            return;
-        }
-        $out = '';
-        $cursor = 0;
-        $length = strlen($source);
-        foreach ($matches[0] as $index => $match) {
-            $whole = $match[0];
-            $start = $match[1];
-            $end = $start + strlen($whole);
-            $out .= substr($source, $cursor, $start - $cursor);
-            $before = $start > 0 ? $source[$start - 1] : '';
-            $after = $end < $length ? $source[$end] : '';
-            $tail = substr($source, $end);
-            $out .= $this->process($matches, $index, $before, $after, $tail);
-            $cursor = $end;
-        }
-        $out .= substr($source, $cursor);
-        $this->wiki->source = $out;
-    }
-
-    /**
-    *
-    * Generates a replacement for the matched text.
-    *
-    * Leading and trailing literal spaces/tabs are padding, not content:
-    * live and ftml strip them from inside <tt> and re-emit a single
-    * separator outside it only when the adjacent source character is not
-    * whitespace (and, for a trailing pad, not when the next construct is
-    * itself a padded monospace opener, which supplies the separator). Runs
-    * of interior spaces/tabs collapse to one space. An empty body, a
-    * padding-only body and the exact string "0" produce no <tt> container;
-    * a padding-only body still leaves one visible space.
-    *
-    * @access public
-    *
-    * @param array &$matches The array of matches from parse().
-    *
-    * @return string A pair of delimited tokens to be used as a
-    * placeholder in the source text surrounding the teletype text.
-    *
-    */
-
-    function process($matches, $index = 0, $before = '', $after = '', $tail = '')
-    {
-        $body = $matches[1][$index][0];
-        // REFCORR125 (#194): reject matches spanning a List explicit_raw_nl token.
-        $delim = preg_quote($this->wiki->delim, '/');
-        if ($body !== '' && strpos($body, $this->wiki->delim) !== false
-            && preg_match_all('/' . $delim . '(\d+)' . $delim . '/', $body, $tm)) {
-            foreach ($tm[1] as $tid) {
-                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
-                if ($tok !== null && $tok[0] === 'List'
-                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
-                    return $matches[0][$index][0];
-                }
-            }
-        }
-        // REFCORR39: the live-discarded C0 class is removed before the
-        // teletype padding classifier runs. A lone VT/FF body therefore
-        // behaves as an empty pair, and a control beside edge spaces joins
-        // the hoisted padding instead of leaving an empty <tt> behind.
-        $body = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1A\x1C-\x1F]/', '', $body);
-
-        $leading = '';
-        while ($body !== '' && ($body[0] === ' ' || $body[0] === "\t")) {
-            $leading .= $body[0];
-            $body = substr($body, 1);
-        }
-        $trailing = '';
-        while ($body !== '' && (substr($body, -1) === ' ' || substr($body, -1) === "\t")) {
-            $trailing = substr($body, -1) . $trailing;
-            $body = substr($body, 0, -1);
-        }
-        $body = preg_replace('/[ \t]+/', ' ', $body);
-
-        // REFCORR90 (#2272): PHP's empty() suppresses bare {{0}} (no edge
-        // padding), while space/tab-padded zero ({{ 0 }}, {{ 0}}, {{0 }},
-        // {{\t0\t}}) is non-empty before trimming and renders <tt>0</tt> with
-        // hoisted edge spaces.
-        if ($body === '' || ($body === '0' && $leading === '' && $trailing === '')) {
-            if ($body === '' && ($leading !== '' || $trailing !== '')) {
-                return ' ';
-            }
+        if (empty($matches[1])) {
             return '';
         }
-
-        $lead_out = ($leading !== '' && $before !== ''
-            && ! preg_match('/\s/', $before)) ? ' ' : '';
-        $padded_follower = ($tail !== '' && preg_match('/^\{\{[ \t]/', $tail) === 1);
-        $trail_out = ($trailing !== '' && $after !== ''
-            && ! preg_match('/\s/', $after) && ! $padded_follower) ? ' ' : '';
-
-        $start = $this->wiki->addToken(
-            $this->rule, array('type' => 'start')
-        );
-
-        $end = $this->wiki->addToken(
-            $this->rule, array('type' => 'end')
-        );
-
-        return $lead_out . $start . $body . $end . $trail_out;
+        return $this->wiki->addToken($this->rule, array('type' => 'start'))
+            . $matches[1]
+            . $this->wiki->addToken($this->rule, array('type' => 'end'));
     }
 }

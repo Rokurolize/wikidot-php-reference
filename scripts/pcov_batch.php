@@ -33,7 +33,6 @@ if (in_array($mode, array('no-ffi', 'disabled-ffi', 'empty-save'), true)) {
     require $repo . '/scripts/coverage/contracts.php';
     require $repo . '/scripts/coverage/render.php';
     require $repo . '/scripts/coverage/parser.php';
-    require $repo . '/scripts/coverage/blocks.php';
     $mode = 'contracts';
 } else {
     $argv = array('batch.php', $mode);

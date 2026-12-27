@@ -65,32 +65,6 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
      * while a leading space no longer sits between `**` and a Span token in
      * `**[[span]] text[[/span]]**`. Tighten performs the final outward move.
      */
-    function parse()
-    {
-        foreach ($this->wiki->tokens as $tid => $tok) {
-            if (! is_array($tok) || ($tok[0] !== 'Span' && $tok[0] !== 'Size' && $tok[0] !== 'Anchor')) {
-                continue;
-            }
-            $literal = $this->wiki->delim . $tid . $this->wiki->delim;
-            $type = isset($tok[1]['type']) ? $tok[1]['type'] : '';
-            if ($type === 'start' && isset($tok[1]['edge_lead']) && $tok[1]['edge_lead'] !== '') {
-                $edge = $tok[1]['edge_lead'];
-                $this->wiki->source = str_replace(
-                    $edge . $literal,
-                    $literal . $edge,
-                    $this->wiki->source
-                );
-            } elseif ($type === 'end' && isset($tok[1]['edge_trail']) && $tok[1]['edge_trail'] !== '') {
-                $edge = $tok[1]['edge_trail'];
-                $this->wiki->source = str_replace(
-                    $literal . $edge,
-                    $edge . $literal,
-                    $this->wiki->source
-                );
-            }
-        }
-        parent::parse();
-    }
 
     /**
      * 
@@ -113,20 +87,6 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
     
     
     function process($matches) {
-        // REFCORR111 (ak-011): explicit_raw_nl represents a real source
-        // newline inside an explicit list item (such as a blank line before a
-        // nested explicit list). Colortext cannot cross a newline, so reject
-        // matches whose body spans an explicit_raw_nl token.
-        if (strpos($matches[2], $this->wiki->delim) !== false
-            && preg_match_all('/' . preg_quote($this->wiki->delim, '/') . '(\d+)' . preg_quote($this->wiki->delim, '/') . '/', $matches[2], $tm)) {
-            foreach ($tm[1] as $tid) {
-                $tok = isset($this->wiki->tokens[(int)$tid]) ? $this->wiki->tokens[(int)$tid] : null;
-                if ($tok !== null && $tok[0] === 'List'
-                    && isset($tok[1]['type']) && $tok[1]['type'] === 'explicit_raw_nl') {
-                    return $matches[0];
-                }
-            }
-        }
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'start', 
             'color' => $matches[1]));

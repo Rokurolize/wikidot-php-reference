@@ -286,32 +286,11 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     
     function processDescr($matches)
     {
-        // Mathinline runs before Url (REFCORR258), so complete [[$...$]] spans
-        // are already tokenized. Keep a minimal yield if an unparsed [[$...$]]
-        // remains (e.g., when a custom/historical rule order runs Url first).
-        if (substr($matches[0], -2) === '$]'
-            && strpos($this->wiki->source, '[[$') !== false
-            && strpos($this->wiki->source, '$]]') !== false) {
-            return $matches[0];
-        }
         // set options
-        // REFCORR95 (#2512) & REFCORR96 (#2566): live Wikidot hoists leading
-        // spaces/tabs from the described URL label outside <a>; Tighten folds
-        // or trims the hoisted space at whitespace / paragraph boundaries while
-        // preserving ` <a ...>` when immediately preceded by non-whitespace.
-        $leadSpace = '';
-        $label = $matches[3];
-        if (preg_match('/\A[ \t]+/', $label, $lm)) {
-            $trimmed = substr($label, strlen($lm[0]));
-            if ($trimmed !== '') {
-                $leadSpace = ' ';
-                $label = $trimmed;
-            }
-        }
         $options = array(
             'type' => 'descr',
             'href' => $matches[2],
-            'text' => $label
+            'text' => $matches[3]
         );
         
         if($matches[1] == '*'){
@@ -319,7 +298,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         }
         
         // tokenize; the described form is claimed whole (REFCORR6).
-        return $leadSpace . $this->wiki->addToken($this->rule, $options, false, $matches[0]);
+        return $this->wiki->addToken($this->rule, $options, false, $matches[0]);
     }
     
      function processPV($matches)

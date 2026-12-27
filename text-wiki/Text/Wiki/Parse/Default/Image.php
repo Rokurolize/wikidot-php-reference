@@ -77,60 +77,8 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
      * @see parse()
      */
     public $url = '';
-    private $deflistDepthPoints = array();
-    private $currentMatchOffset = 0;
 
-    function parse() {
-        $this->deflistDepthPoints = array();
-        $this->currentMatchOffset = 0;
-        $delim = $this->wiki->delim;
-        $src = $this->wiki->source;
-        if ($src !== '' && strpos($src, $delim) !== false
-            && preg_match_all('/' . preg_quote($delim, '/') . '(\d+)' . preg_quote($delim, '/') . '/', $src, $allToks, PREG_OFFSET_CAPTURE)) {
-            $depth = 0;
-            foreach ($allToks[1] as $idx => $tokMatch) {
-                $tid = (int)$tokMatch[0];
-                $tok = isset($this->wiki->tokens[$tid]) ? $this->wiki->tokens[$tid] : null;
-                if ($tok && $tok[0] === 'Deflist' && isset($tok[1]['type'])) {
-                    if ($tok[1]['type'] === 'list_start') {
-                        $depth++;
-                        $this->deflistDepthPoints[] = array($allToks[0][$idx][1], $depth);
-                    } elseif ($tok[1]['type'] === 'list_end') {
-                        if ($depth > 0) {
-                            $depth--;
-                        }
-                        $this->deflistDepthPoints[] = array($allToks[0][$idx][1], $depth);
-                    }
-                }
-            }
-        }
-        $this->wiki->source = preg_replace_callback(
-            $this->regex,
-            function ($matches) {
-                $this->currentMatchOffset = $matches[0][1];
-                $plain = array();
-                foreach ($matches as $k => $v) {
-                    $plain[$k] = is_array($v) ? $v[0] : $v;
-                }
-                return $this->process($plain);
-            },
-            $this->wiki->source,
-            -1,
-            $count,
-            PREG_OFFSET_CAPTURE
-        );
-    }
 
-    private function _inDeflistAt($offset) {
-        $depth = 0;
-        foreach ($this->deflistDepthPoints as $pt) {
-            if ($pt[0] >= $offset) {
-                break;
-            }
-            $depth = $pt[1];
-        }
-        return $depth > 0;
-    }
 
     /**
      * Constructor.
@@ -258,88 +206,8 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
                 }
             }
 
-            // REFCORR11 C-R5D-P3-1: an accepted Image link value is
-            // right-trimmed of trailing whitespace before it becomes the
-            // anchor href. Original Wikidot's getAttrs (Parse.php 224-247) keeps
-            // every byte before the closing quote, so an authored trailing
-            // space survived into href while live serves the trimmed URL.
-            // This trims only the `link` value, after every acceptance guard
-            // (the leading-space rejection and the scheme anchoring above
-            // still see the authored bytes) and before token emission. title,
-            // style, class, alt, height, width and size, the `*` new-tab
-            // handling, the _blank target, the C3 leading-space rejection,
-            // the REFCORR3 scheme anchoring and the HTMLCHARS escaping are
-            // all untouched. The byte set is the rule's own ctype_space / PCRE
-            // \s class {space, tab, LF, VT, FF, CR}, the same set the leading-
-            // whitespace guard above rejects, and it removes an entire run.
-            // REFCORR12 general rule: the accepted technical attributes
-            // link, width and class are right-trimmed over the same ctype_space
-            // / PCRE \s byte set at this single consumer point (C-R5D-P3-1,
-            // C-R5E-P3-1/2/3). The text/label attributes title, alt, style,
-            // height and size keep their authored whitespace byte-for-byte,
-            // which is the boundary evidence of P3E-06/P3E-07 and P3E-10.
-            // The trim stays after every acceptance guard so the C3
-            // leading-space rejection, the scheme anchoring and the `*`
-            // new-tab strip still see the authored bytes.
-            // REFCORR13: the accepted technical/presentation keys are
-            // link, width, class, style and height (C-R5F-P3-1/2 and
-            // C-R5F-R2-2/3 add style and height to the REFCORR12 three).
-            // Each value first drops the live-discarded C0 class D — every
-            // byte below 0x20 except TAB 9, LF 10, CR 13 and ESC 27, with
-            // DEL kept — which is why an interior form feed vanishes on
-            // live (C-R5F-S1-3), then loses one trailing ctype_space / PCRE
-            // \s run. The text/label keys title and alt stay byte-verbatim
-            // (title with ESC is byte-clear under S12); size is dropped by
-            // both sides. Every acceptance guard above still sees the
-            // authored bytes.
-            foreach (array('link', 'width', 'class', 'style', 'height') as $trimKey) {
-                if (isset($options['attr'][$trimKey])) {
-                    if ($trimKey === 'link') {
-                        // REFCORR345 (oc-ood-20261214-09): live uses PHP's
-                        // native trim() charset (" \t\n\r\0\x0B"), which
-                        // trims VT (\x0B) but NOT form feed (\x0C). Strip
-                        // the discarded-C0 class except \x0C and right-trim
-                        // with the native charset, so a leading "\x0c/dest"
-                        // keeps its \x0C: the renderer prepends '/' giving
-                        // "/\x0c/dest" and Stage-2 libtidy strips the \x0C,
-                        // yielding href="//dest" as live serves. Stripping
-                        // \x0C here (REFCORR339) collapsed it to "/dest".
-                        // Other keys keep stripDiscardedC0 + \f-inclusive
-                        // trim unchanged; this stays after every acceptance
-                        // guard above, so leading CR/LF rejection and the
-                        // anchored external-scheme check are untouched.
-                        $clean = preg_replace('/[\x00-\x08\x0E-\x1A\x1C-\x1F]/', '', (string) $options['attr'][$trimKey]);
-                        $options['attr'][$trimKey] = rtrim($clean);
-                    } else {
-                        $clean = Text_Wiki_Internal_WikidotUri::stripDiscardedC0($options['attr'][$trimKey]);
-                        // REFCORR28 R28-IMG-1: live trims leading whitespace
-                        // from width, height and class as well as the trailing
-                        // run (probe I04 and r28x T01). link keeps the earlier
-                        // asymmetric boundary because a leading-space link is
-                        // rejected before this normalization point.
-                        $options['attr'][$trimKey] = trim($clean, " \t\n\r\f\v");
-                    }
-                    // REFCORR90 (#2298) / REFCORR126 (#201): live post-Tidy
-                    // collapses spaces/tabs/newlines in quoted [[image]]
-                    // attributes to a single space; for `link`, collapse
-                    // horizontal [ \t]+ runs while leaving newlines for the
-                    // existing strip path.
-                    if ($trimKey !== 'link') {
-                        $options['attr'][$trimKey] = preg_replace('/[ \t\r\n]+/', ' ', $options['attr'][$trimKey]);
-                    } else {
-                        $options['attr'][$trimKey] = preg_replace('/[ \t]+/', ' ', $options['attr'][$trimKey]);
-                    }
-                }
-            }
-            foreach (array('title', 'alt') as $textKey) {
-                if (isset($options['attr'][$textKey])) {
-                    // REFCORR90 (#2298): collapse interior spaces, tabs, and
-                    // newlines to a single space while preserving edge spaces.
-                    $options['attr'][$textKey] = preg_replace('/[ \t\r\n]+/', ' ', $options['attr'][$textKey]);
-                }
-            }
         }
-        
+
         $align = $matches[2];
         
         if ($align != null) {
@@ -361,10 +229,6 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
         
         // REFCORR6: the alignment newlines are returned outside the
         // token; the claimed source span is the whole [[image ...]].
-        // REFCORR230 (#586): inside a Deflist (<dl>/<dd>), do not inject
-        // blank-line paragraph breaks around aligned images, so trailing
-        // text in the final <dd> stays unwrapped on live Wikidot.
-        $wrapBreaks = ($align && !$this->_inDeflistAt($this->currentMatchOffset));
-        return ($wrapBreaks ? "\n\n" : '') . $this->wiki->addToken($this->rule, $options, false, $matches[0]) . ($wrapBreaks ? "\n\n" : '');
+        return ($align ? "\n\n" : '') . $this->wiki->addToken($this->rule, $options, false, $matches[0]) . ($align ? "\n\n" : '');
     }
 }

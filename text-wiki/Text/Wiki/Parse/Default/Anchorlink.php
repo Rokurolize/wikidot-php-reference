@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
-require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
 
 /**
  * Parses inline/block anchor link elements ([[a ...]]...[[/a]] and [[a_ ...]]...[[/a]]).
@@ -19,7 +18,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
         // Each pass pairs an opener with the next closer. Links that were nested in the source therefore cross, and Tidy separates them.
         do {
             $this->wiki->source = preg_replace_callback(
-                '/(\n\s*)?\[\[a(_)?(?:\s(.[^\]]*))?\]\](.*?)\[\[\/a\]\](\n\s*|\s+\z)?/si',
+                '/(\n\s*)?\[\[a(_)?(?:\s(.[^\]]*))?\]\](.*?)\[\[\/a\]\](\n\s*)?/si',
                 function ($m) {
                     $scored = $m[2] === '_';
                     $options = $scored ? array('scored' => true) : array();
@@ -28,7 +27,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     if (!$scored) {
                         return $m[1] . $start . $m[4] . $end . ($m[5] ?? '');
                     }
-                    return $start . trim($m[4]) . $end;
+                    return $start . trim($m[4], " \n\r\t\v\0") . $end;
                 },
                 $this->wiki->source, -1, $count
             );

@@ -104,32 +104,4 @@ class Text_Wiki_Internal_TableadvHelper
         });
         return $attrs;
     }
-
-    /**
-     * Preserves surrounding newline boundaries on the direct PCRE path to
-     * match the linear scanner's boundary-newline treatment.
-     *
-     * @param string $replacement
-     * @param string $full
-     * @param string $src
-     * @param int    $offset
-     * @return string
-     */
-    public static function applyOuterBoundary($replacement, $full, $src, $offset)
-    {
-        if ($replacement === $full) {
-            return $replacement;
-        }
-        $n = strlen($src);
-        if ($offset > 0 && $src[$offset - 1] === "\n"
-            && strncasecmp($replacement, '[[table', 7) !== 0) {
-            $replacement = "\n" . $replacement;
-        }
-        $end = $offset + strlen($full);
-        if ($end < $n && $src[$end] === "\n"
-            && strcasecmp(substr($replacement, -10), '[[/table]]') !== 0) {
-            $replacement .= "\n";
-        }
-        return $replacement;
-    }
 }

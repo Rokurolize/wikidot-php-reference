@@ -58,9 +58,6 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     // and the module name.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
-    // The source and the offset where the match being processed ends.
-    private $matchEnd = array('', 0);
-
     /**
      * 
      * Generates a token entry for the matched text.  Token options are:
@@ -81,19 +78,9 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         do {
             $oldText = ($this->wiki->source);
             if ($this->regex) {
-                $source = $this->wiki->source;
-                $this->wiki->source = preg_replace_callback($this->regex, function ($m) use ($source) {
-                    $this->matchEnd = array($source, $m[0][1] + strlen($m[0][0]));
-                    return $this->process(array_column($m, 0));
-                }, $source, -1, $count, PREG_OFFSET_CAPTURE);
+                $this->wiki->source = preg_replace_callback($this->regex, array($this, 'process'), $this->wiki->source);
             }
         } while ($oldText !== $this->wiki->source);
-    }
-
-    // Whether the next module tag behind the match is a [[/module]] line.
-    private function closerFollows() {
-        list($source, $offset) = $this->matchEnd;
-        return preg_match('/^\[\[(?:(\/)module\]\]|module\s)/im', $source, $next, 0, $offset) === 1 && isset($next[1]);
     }
 
     function process($matches) {
@@ -115,16 +102,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         $con = $matches[0];
         
         if (preg_match_all('/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\]/smi', $con, $dummy) > 1) {
-            // REFCORR10: Module claims a nested opener that ends its line,
-            // and Module654 then claims the outer one through the final
-            // closer. An inline nested opener gets the newline it lacks so
-            // that the same happens and no closer stays literal.
-            // REFCORR395: that needs a closer of its own for the outer module.
-            // Without one, live gives the outer module this closer, and the
-            // inline opener is only body text.
-            if ($this->closerFollows()) {
-                $con = preg_replace('/^(\[\[module[^\]]*\]\])(?! *\n)/mi', "$1\n", $con);
-            }
+            // Module654 claims the outer opener. A nested opener inside a line is body text.
             return preg_replace('/^\[\[module/', '[[module654', $con);
         }
         

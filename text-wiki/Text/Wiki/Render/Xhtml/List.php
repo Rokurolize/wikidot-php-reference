@@ -119,45 +119,19 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
             return '';
             break;
 
-        // Explicit [[ul]] / [[ol]] / [[li]] block tokens (Gap 2 / M46):
+        // An uppercase [[UL]] or [[OL]] has tokens too, but prints no list.
         case 'explicit_list_start':
-            $listTag = (isset($options['list_type']) && $options['list_type'] === 'ol') ? 'ol' : 'ul';
-            $attrs = isset($options['attrs']) && is_array($options['attrs']) ? $options['attrs'] : array();
-            return '<' . $listTag . $this->renderAttrs($attrs) . ">\n";
+            return in_array($options['tag'], array('ul', 'ol'), true)
+                ? '<' . $options['tag'] . $this->renderAttrs($options['attrs']) . ">\n" : '';
 
+        // The end of a list ends its last item, as in a native list.
         case 'explicit_list_end':
-            $listTag = (isset($options['list_type']) && $options['list_type'] === 'ol') ? 'ol' : 'ul';
-            $trail = isset($options['trail']) ? $options['trail'] : '';
-            // Like a native list, a real closing tag ends the last item.
-            // A synthetic list boundary can continue an item across it.
-            $itemEnd = !empty($options['close_item']) ? "</li>\n" : '';
-            return $itemEnd . '</' . $listTag . '>' . $trail;
+            return in_array($options['tag'], array('ul', 'ol'), true) ? "</li>\n</" . $options['tag'] . '>' : '';
 
         case 'explicit_item_start':
-            $attrs = isset($options['attrs']) && is_array($options['attrs']) ? $options['attrs'] : array();
-            $lead = isset($options['lead']) ? $options['lead'] : '';
-            return '<li' . $this->renderAttrs($attrs) . '>' . $lead;
+            return '<li' . $this->renderAttrs($options['attrs']) . '>';
 
         case 'explicit_item_end':
-            if (!empty($options['omit_close'])) {
-                return !empty($options['trail_space']) ? ' ' : '';
-            }
-            $lead = isset($options['lead']) ? $options['lead'] : '';
-            return $lead . "</li>\n";
-
-        case 'explicit_none_item_start':
-            return '<li style="list-style: none">';
-
-        case 'explicit_none_item_end':
-            return "</li>\n";
-
-        case 'explicit_br_no_nl':
-            return '<br />';
-
-        case 'explicit_raw_nl':
-            return "\n";
-
-        case 'explicit_empty':
         default:
             return '';
         }

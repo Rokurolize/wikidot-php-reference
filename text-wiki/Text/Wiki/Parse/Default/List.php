@@ -1,8 +1,7 @@
 <?php
 
-require_once __DIR__ . '/../../Internal/TokenTraits.php';
-require_once __DIR__ . '/../../Internal/TokenStream.php';
-require_once __DIR__ . '/../../Internal/ExplicitListParser.php';
+require_once __DIR__ . '/../../Internal/WikidotAttrNormalizer.php';
+require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
 
 /**
 *
@@ -32,14 +31,9 @@ require_once __DIR__ . '/../../Internal/ExplicitListParser.php';
 * text. The outer regex finds a maximal run; process() then turns its lines
 * into the token stream consumed by the Xhtml render rule.
 *
-* R2 List corrections against live Wikidot (legacy Wikidot artifacts): an item
-* whose body is empty or whitespace-only is dropped unless a deeper item
-* immediately follows it, in which case it survives as an empty list item
-* holding the child list; a list whose every item is empty emits no list at
-* all. Extra spaces after the marker are not part of the item body. A depth
-* skip of more than one level is represented by one inline-style list-item
-* wrapper per missing level, matching the live nested-list shape. See
-* conformance-refphp/list/list/SECTION.md for the probes and pins.
+* Extra spaces after the marker are not part of the item body. A depth skip of
+* more than one level is represented by one inline-style list-item wrapper per
+* missing level. Items and lists that end up empty are removed by Tidy.
 *
 * @category Text
 *
@@ -102,8 +96,7 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
         // the replacement text we will return
         $return = '';
 
-        // collect this run's item lines before deciding which survive
-        $raw = array();
+        $items = array();
         preg_match_all(
             '=^( {0,})(\*|#) (.*)$=Ums',
             $matches[1],
@@ -111,16 +104,11 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
             PREG_SET_ORDER
         );
         foreach ($list as $val) {
-            $raw[] = array(
+            $items[] = array(
                 'depth' => strlen($val[1]),
                 'type' => ($val[2] == '*') ? 'bullet' : 'number',
                 'body' => ltrim($val[3], " \t"),
             );
-        }
-
-        $items = $raw;
-        if (count($items) === 0) {
-            return "\n\n";
         }
 
         // the stack holds one entry per open list, with the type of that
@@ -223,140 +211,71 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
         return "\n\n" . $return . "\n\n";
     }
 
+    // PHP 8.6 lets trim() take form feeds as well; Wikidot's PHP does not.
+    private const SPACE = " \n\r\t\v\0";
+
+    private const EXPLICIT_LIST = array(
+        'open_prefix' => '[[',
+        'open_regex' => '/\G\[\[(ul|ol)(_)?(?:\s([^\]]+)|\t)?\]\]/i',
+        'close_needle' => '[[/',
+        'close_regex' => '/\G\[\[\/(?:ul|ol)\]\]/i',
+        'lead_regex' => '/\n\s*\z/',
+        'tail_regex' => '/\G\n+/',
+    );
+
+    private const EXPLICIT_ITEM = array(
+        'open_prefix' => '[[li',
+        'open_regex' => '/\G\[\[li(?:\s([^\]]+)|\t)?\]\]/i',
+        'close_needle' => '[[/li]]',
+        'close_regex' => '/\G\[\[\/li\]\]/i',
+        'lead_regex' => '/\n\s*\z/',
+        'tail_regex' => '/\G\n\s*/',
+    );
+
     /**
-     * Runs line-led list parsing first, then explicit [[ul]]/[[ol]]/[[li]] block parsing.
+     * Parses the lists written with * and #, then those written with [[ul]], [[ol]] and [[li]].
      */
     function parse()
     {
-        $src = $this->wiki->source;
-        if (strpos($src, '* ') !== false || strpos($src, '# ') !== false) {
-            // REFCORR97 (U1 p08): an indented comment-only line between native
-            // list items (replaced by a Comment token in Comment.php) acts as an
-            // indented blank line on live, keeping the surrounding items in one
-            // list instead of splitting them with an empty <p></p>.
-            $delim = $this->wiki->delim;
-            if (strpos($src, $delim) !== false) {
-                $d = preg_quote($delim, '/');
-                $self = $this;
-                $this->wiki->source = preg_replace_callback(
-                    '/(\n[ ]*[*#] [^\n]*\n)((?:' . $d . '\d+' . $d . '\n)+)(?=[ ]*[*#] )/s',
-                    function ($m) use ($self, $delim) {
-                        $tids = Text_Wiki_Internal_TokenStream::findAllIds($m[2], $delim);
-                        // Preserve the original bytes on a failed scan or a non-comment.
-                        $commentsOnly = !empty($tids);
-                        foreach ($tids as $tid) {
-                            if (!Text_Wiki_Internal_TokenTraits::isCommentToken($self->wiki->tokens[$tid] ?? null)) {
-                                $commentsOnly = false;
-                                break;
-                            }
-                        }
-                        return $commentsOnly ? $m[1] . "  \n" : $m[0];
-                    },
-                    $src
-                );
-                // REFCORR310 (#906) + REFCORR315 (#922) + REFCORR316 (#926) + REFCORR318 (#931)
-                // + REFCORR319 (#933) + REFCORR320 (#936): iteratively collapse both
-                // void-block/container and Heading token pairs wrapped inside consecutive
-                // or interleaved scored [[a_]] blocks after `* ` / `# `.
-                for ($iter = 0; $iter < 32; $iter++) {
-                    $prevSrc = $this->wiki->source;
-                    $this->wiki->source = preg_replace_callback(
-                        '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . ')(?:\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?)?/m',
-                        function ($m) use ($self) {
-                            $aId = (int)$m[2];
-                            $bId = (int)$m[4];
-                            $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
-                            $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
-                            if ($aTok === null || $bTok === null
-                                || ($aTok[0] !== 'Anchor' && $aTok[0] !== 'Span')
-                                || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
-                                || empty($aTok[1]['scored'])) {
-                                return $m[0];
-                            }
-                            $isVoidBlock = in_array($bTok[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_STANDALONE_BLOCK_RULES, true);
-                            $isContainer = in_array($bTok[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)
-                                && $bTok[0] !== 'Blockquote'
-                                && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
-                            if (!$isVoidBlock && !$isContainer) {
-                                return $m[0];
-                            }
-                            $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                            return $m[1] . $m[3] . $tail;
-                        },
-                        $this->wiki->source
-                    );
-                    if ($this->wiki->source !== $prevSrc) {
-                        continue;
-                    }
-                    $this->wiki->source = preg_replace_callback(
-                        '/^([ ]*[*#] [^\n]*' . $d . '(\d+)' . $d . ')\n+(' . $d . '(\d+)' . $d . '[^\n]*' . $d . '(\d+)' . $d . ')(?:\n+(' . $d . '(\d+)' . $d . ')(\n*\z)?)?/m',
-                        function ($m) use ($self, $iter, $delim) {
-                            $sTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
-                            $hStart = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
-                            $hEnd = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
-                            if ($sTok === null || $hStart === null || $hEnd === null) {
-                                return $m[0];
-                            }
-                            $isScoredPlainEnd = ((($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
-                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')
-                                || ($sTok[0] === 'Span' && !empty($sTok[1]['scored'])
-                                    && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')));
-                            if (!$isScoredPlainEnd) {
-                                return $m[0];
-                            }
-                            if (!isset($hStart[1]['type'])
-                                || ($hStart[1]['type'] !== 'start' && $hStart[1]['type'] !== 'start-notoc')
-                                || !in_array($hStart[0], Text_Wiki_Internal_TokenTraits::EXPLICIT_LIST_BLOCK_RULES, true)) {
-                                return $m[0];
-                            }
-                            if ($hEnd[0] !== $hStart[0] || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
-                                return $m[0];
-                            }
-                            if (isset($m[6]) && $m[6] !== '') {
-                                $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                                return $m[1] . $m[3] . $tail;
-                            }
-                            return $m[1] . $m[3];
-                        },
-                        $this->wiki->source
-                    );
-                    if ($this->wiki->source === $prevSrc) {
-                        break;
-                    }
-                }
-                // A scored container end between native list items (no blank line)
-                // attaches to the preceding item so the run spans the closer.
-                $this->wiki->source = preg_replace_callback(
-                    '/^([ ]*[*#] [^\n]*)\n(' . $d . '(\d+)' . $d . ')(?=\n[*#] )/m',
-                    function ($m) use ($self) {
-                        $tok = isset($self->wiki->tokens[(int)$m[3]]) ? $self->wiki->tokens[(int)$m[3]] : null;
-                        if ($tok !== null && in_array($tok[0], array('Div', 'Note', 'Collapsible', 'Divalign'), true)
-                            && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
-                            && !empty($tok[1]['scored'])) {
-                            return $m[1] . $m[2];
-                        }
-                        return $m[0];
-                    },
-                    $this->wiki->source
-                );
-            }
-            parent::parse();
-        }
-        // REFCORR5 Batch 1: recognition is case-insensitive. An uppercase
-        // [[UL]] opener must still enter list mode (it never closes on live).
-        if (stripos($this->wiki->source, '[[ul') !== false || stripos($this->wiki->source, '[[ol') !== false) {
-            $this->parseExplicitLists();
-        }
+        parent::parse();
+        do {
+            $source = $this->wiki->source;
+            $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired(
+                $source, self::EXPLICIT_LIST, array($this, 'explicitList')
+            );
+        } while ($source !== $this->wiki->source);
     }
 
-    /**
-     * Parses explicit [[ul]] / [[ol]] / [[li]] list blocks (Gap 2 / M46).
-     *
-     * Delegates to Text_Wiki_Internal_ExplicitListParser.
-     */
-    protected function parseExplicitLists()
+    // The items in the body are paired before any inner list is, so an item can start in one list and end in another.
+    function explicitList($matches)
     {
-        $parser = new Text_Wiki_Internal_ExplicitListParser($this->wiki, $this, $this->rule);
-        $parser->parse();
+        list(, , $body, $open, , $lead, $tail) = $matches;
+        $body = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired($body, self::EXPLICIT_ITEM, array($this, 'explicitItem'));
+        $tag = $open[1];
+        $start = $this->wiki->addToken($this->rule, array(
+            'type' => 'explicit_list_start', 'tag' => $tag, 'attrs' => $this->explicitAttrs($open[3] ?? ''),
+        ));
+        $end = $this->wiki->addToken($this->rule, array('type' => 'explicit_list_end', 'tag' => $tag));
+        if (($open[2] ?? '') === '_') {
+            return $start . trim($body, self::SPACE) . $end;
+        }
+        return $lead . $start . preg_replace('/\A\n\s*|\n\s*\z/', '', $body) . $end . preg_replace('/\A\n/', '', $tail);
+    }
+
+    function explicitItem($matches)
+    {
+        list(, , $body, $open) = $matches;
+        return $this->wiki->addToken($this->rule, array('type' => 'explicit_item_start', 'attrs' => $this->explicitAttrs($open[1] ?? '')))
+            . ltrim($body, "\n")
+            . $this->wiki->addToken($this->rule, array('type' => 'explicit_item_end'));
+    }
+
+    private function explicitAttrs($text)
+    {
+        return trim($text) === '' ? array() : Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
+            $this->getAttrs($text),
+            array('keep_empty_data' => true, 'delim' => $this->wiki->delim, 'normalize_id_controls' => true,
+                'strip_esc_and_del' => true, 'check_u_prefix_after_normalize' => true)
+        );
     }
 }

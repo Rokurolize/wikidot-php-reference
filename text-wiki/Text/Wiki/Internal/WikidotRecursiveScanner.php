@@ -22,14 +22,16 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
      * - 'open_regex' (string): \G-anchored opener regex capturing group 1 (attrs/arg).
      * - 'close_needle' (string): case-insensitive closer needle for fast fail (e.g. '[[/span]]').
      * - 'close_regex' (string): \G-anchored closer regex (e.g. '/\G\[\[\/span\]\]/i').
+     *   A `\1` in the needle or the regex stands for the opener's group 1.
+     * - 'lead_regex' (string, optional): \z-anchored regex for text before the opener that belongs to the match.
+     * - 'tail_regex' (string, optional): \G-anchored regex for text after the closer that belongs to the match.
      *
      * @param string   $src
      * @param array    $config
-     * @param callable $callback Receives array($fullMatch, $group1, $body).
-     * @param bool $withOffset Pass the match byte offset as a second argument.
+     * @param callable $callback Receives array($fullMatch, $group1, $body, $openerGroups, $closerGroups, $lead, $tail) and the byte offset of the opener.
      * @return string
      */
-    public static function scanPaired($src, $config, $callback, $withOffset = false)
+    public static function scanPaired($src, $config, $callback)
     {
         $n = strlen($src);
         $out = '';
@@ -48,10 +50,12 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
                 $pos = $cand + 1;
                 continue;
             }
-            $out .= substr($src, $last, $cand - $last);
-            $out .= $withOffset ? $callback($m[1], $cand) : $callback($m[1]);
-            $last = $m[0];
-            $pos = $m[0];
+            $before = substr($src, $last, $cand - $last);
+            $lead = isset($config['lead_regex']) && preg_match($config['lead_regex'], $before, $edge) ? $edge[0] : '';
+            $tail = isset($config['tail_regex']) && preg_match($config['tail_regex'], $src, $edge, 0, $m[0]) ? $edge[0] : '';
+            $out .= substr($before, 0, strlen($before) - strlen($lead));
+            $out .= $callback(array_merge($m[1], array($lead, $tail)), $cand);
+            $last = $pos = $m[0] + strlen($tail);
         }
 
         return $out . substr($src, $last);
@@ -76,17 +80,21 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
             return $memo[$bk] = false;
         }
         $bodyStart = $p + strlen($om[0]);
-        if (stripos($src, $config['close_needle'], $bodyStart) === false) {
+        $group = $om[1] ?? '';
+        if (stripos($src, str_replace('\1', $group, $config['close_needle']), $bodyStart) === false) {
             return $memo[$bk] = false;
         }
-        $c = self::scanBody($src, $bodyStart, $config, $memo);
+        $close = str_replace('\1', preg_quote($group, '/'), $config['close_regex']);
+        $c = self::scanBody($src, $bodyStart, $config, $close, $memo);
         if ($c === false) {
             return $memo[$bk] = false;
         }
         $matches = array(
             substr($src, $p, $c[1] - $p),
-            isset($om[1]) ? $om[1] : '',
+            $group,
             substr($src, $bodyStart, $c[0] - $bodyStart),
+            $om,
+            $c[2],
         );
         return $memo[$bk] = array($c[1], $matches);
     }
@@ -97,28 +105,29 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
      * @param string $src
      * @param int    $pos
      * @param array  $config
+     * @param string $close  Closer regex of the block.
      * @param array  &$memo
-     * @return array|false array($closeStart, $closeEnd) or false
+     * @return array|false array($closeStart, $closeEnd, $closerGroups) or false
      */
-    private static function scanBody($src, $pos, $config, &$memo)
+    private static function scanBody($src, $pos, $config, $close, &$memo)
     {
         // A nested match can end at the last byte of a trimmed cell.
         // Let its parent try the same closer after demoting that opener.
         if ($pos >= strlen($src)) {
             return false;
         }
-        $sk = 's' . $pos;
+        $sk = 's' . $pos . $close;
         if (array_key_exists($sk, $memo)) {
             return $memo[$sk];
         }
-        if (preg_match($config['close_regex'], $src, $cm, 0, $pos)) {
-            return $memo[$sk] = array($pos, $pos + strlen($cm[0]));
+        if (preg_match($close, $src, $cm, 0, $pos)) {
+            return $memo[$sk] = array($pos, $pos + strlen($cm[0]), $cm);
         }
         $prefix = $config['open_prefix'];
         if (substr_compare($src, $prefix, $pos, strlen($prefix), true) === 0) {
             $sub = self::scanBlock($src, $pos, $config, $memo);
             if ($sub !== false) {
-                $rest = self::scanBody($src, $sub[0], $config, $memo);
+                $rest = self::scanBody($src, $sub[0], $config, $close, $memo);
                 if ($rest !== false) {
                     return $memo[$sk] = $rest;
                 }
@@ -128,53 +137,6 @@ class Text_Wiki_Internal_WikidotRecursiveScanner
         if ($next === false) {
             return $memo[$sk] = false;
         }
-        return $memo[$sk] = self::scanBody($src, $next, $config, $memo);
-    }
-
-    /**
-     * Pairs an ordered list of opener ('O') and closer ('C') events into
-     * outermost matched (openEv, closeEv) pairs in linear time using suffix
-     * closer counts to demote unclosable nested openers (REFCORR15 Div scanner).
-     *
-     * @param array $events List of arrays with at least 'type' => 'O'|'C'.
-     * @return array List of array($openEv, $closeEv) pairs.
-     */
-    public static function pairEvents($events)
-    {
-        $nEv = count($events);
-        if ($nEv < 2) {
-            return array();
-        }
-        $closersFrom = array_fill(0, $nEv + 1, 0);
-        for ($k = $nEv - 1; $k >= 0; $k--) {
-            $closersFrom[$k] = $closersFrom[$k + 1] + ($events[$k]['type'] === 'C' ? 1 : 0);
-        }
-        $pairs = array();
-        $idx = 0;
-        while ($idx < $nEv) {
-            $openEv = $events[$idx];
-            if ($openEv['type'] !== 'O' || $closersFrom[$idx + 1] < 1) {
-                $idx++;
-                continue;
-            }
-            $depth = 0;
-            // Each depth increment reserves a closer for the outer opener.
-            for ($j = $idx + 1; $j < $nEv; $j++) {
-                if ($events[$j]['type'] === 'O') {
-                    if ($closersFrom[$j + 1] >= $depth + 2) {
-                        $depth++;
-                    }
-                } else {
-                    if ($depth === 0) {
-                        $matchCloseIdx = $j;
-                        break;
-                    }
-                    $depth--;
-                }
-            }
-            $pairs[] = array($openEv, $events[$matchCloseIdx]);
-            $idx = $matchCloseIdx + 1;
-        }
-        return $pairs;
+        return $memo[$sk] = self::scanBody($src, $next, $config, $close, $memo);
     }
 }

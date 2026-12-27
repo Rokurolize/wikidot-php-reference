@@ -1,5 +1,5 @@
 <?php
-foreach (array("TokenStream", "OpaqueBodyInspector", "TokenTraits", "WikidotEntityCodec") as $helper) {
+foreach (array("OpaqueBodyInspector", "WikidotEntityCodec") as $helper) {
     require_once "Text/Wiki/Internal/$helper.php";
 }
 // Test internal state independently of saved-page rendering. All checks run
@@ -57,17 +57,11 @@ function checkConfiguration() {
 
 function checkTokenHelpers() {
     $w = new Text_Wiki();
-    $stream = Text_Wiki_Internal_TokenStream::class;
     $opaque = Text_Wiki_Internal_OpaqueBodyInspector::class;
-    $one = $stream::placeholder(1);
-    $two = $stream::placeholder(2);
+    $one = $w->delim . '1' . $w->delim;
+    $two = $w->delim . '2' . $w->delim;
     $w->tokens = array(1 => array('Raw', array('text' => 'x')), 2 => array('Url', array('href' => 'y')));
     $w->tokenSource = array(1 => $two, 2 => 'tail');
-    checkContract($stream::singlePlaceholderId($one . $two) === null, 'two placeholders');
-    checkContract($stream::findAllIds('plain') === array(), 'no IDs');
-    foreach (array(array(), array(array('token'=>99)), $stream::splitSegments($one.$two)) as $segments) {
-        checkContract($stream::findOwnedPairEnd($segments, 0, 1, $w->tokens) === null, 'unowned pair');
-    }
     foreach (array(1 => 'x', 2 => 'y') as $id => $bytes) {
         checkContract($opaque::optionReplacement($w->tokens[$id]) === $bytes, 'option fallback');
     }
@@ -76,13 +70,9 @@ function checkTokenHelpers() {
     }
     checkContract($opaque::expandOrSuppress($w, $one.'!', array()) === array(false, 'tail!'), 'nested expansion');
     checkContract($opaque::expandOrSuppress($w, $one, array('Url')) === array(true, ''), 'propagate suppression');
-    foreach (array($w->delim, $stream::placeholder(99)) as $bytes) {
+    foreach (array($w->delim, $w->delim . '99' . $w->delim) as $bytes) {
         checkContract($opaque::expandOrSuppress($w, $bytes, array()) === array(false, $bytes), 'preserve unknown');
     }
-    $traits = Text_Wiki_Internal_TokenTraits::class;
-    checkContract(!$traits::isDirectInvisibleToken(null), 'malformed token');
-    checkContract($traits::isDirectInvisibleToken(array('Comment', array())), 'comment');
-    checkContract(!$traits::shouldHoistLeadingEdgeSpace(null) && !$traits::shouldEjectTrailingEdgeSpace(null), 'edge guards');
     checkContract(Text_Wiki_Internal_WikidotEntityCodec::decodeRawEntityBody('a&b') === null, 'embedded ampersand');
 }
 
@@ -99,18 +89,12 @@ function checkStreamEdges() {
     $w->tokens = array(1 => array('Missing', array()), 2 => array('Raw', array('text' => '')));
     $w->tokens[1] = array('Delimiter', array('text' => 'x'));
     $w->source = "__TW_DELIM_SENTINEL__\u{E002}" . $d.'1'.$d.'X'.$d.'bad'.$d.'Y'.$d;
-    $w->vars['preserveEmptyRawPairParagraphs'] = array(3 => true);
     $s = $w->render();
     checkContract(str_contains($s, '__TW_DELIM_SENTINEL__') && str_contains($s, "\u{E002}"), 'sentinel collision');
     foreach (array("a��b" => 'ab', "a�{$d}2{$d}b" => 'a2b', "a�1{$d}2{$d}b" => 'ax2b', "a�99�b" => 'a99b') as $src => $out) {
         $w->source = $src;
         checkContract($w->renderRaw() === $out, 'authored delimiters pair from left to right');
     }
-    $w->tokens[3] = $w->tokens[2];
-    $w->source = $d.'bad'.$d.'text'.$d;
-    (new ReflectionMethod($w, 'recordPreserveEmptyRawPairParagraphs'))->invoke($w);
-    checkContract($w->tokens[2][1]['text'] === '', 'fragment inspection preserves tokens');
-
     // The loader is overridable. A caller may still return a PEAR error
     // rather than throwing as the default loader does.
     require_once 'PEAR.php';
@@ -125,9 +109,7 @@ function checkScannerContracts() {
                    'WikidotRecursiveScanner') as $helper) {
         require_once "Text/Wiki/Internal/$helper.php";
     }
-    checkContract(Text_Wiki_Internal_TokenStream::findAllIds("\xff") === array(), 'partial placeholder');
     checkContract(Text_Wiki_Internal_TableadvHelper::buildAttrs(array('data-?' => 'x'), 'cell') === array(), 'bad key');
-    checkContract(Text_Wiki_Internal_TableadvHelper::applyOuterBoundary('x', 'x', 'x', 0) === 'x', 'identity');
     checkContract(Text_Wiki_Internal_WikidotPageName::transliterate("\xff") === "\xff", 'invalid UTF-8');
     $attrs = Text_Wiki_Internal_WikidotAttrNormalizer::parseStandardAttrs(
         array('data-a' => '', 'id' => 'test'), array('leading_ws_after_strip' => true)
@@ -138,11 +120,13 @@ function checkScannerContracts() {
     checkContract(is_string($bad), 'invalid operator rejected');
     $empty = (new ReflectionMethod($expr, 'evalRpn'))->invoke(null, array());
     checkContract($empty === array(false, false), 'empty evaluator stack');
-    $scan = new ReflectionMethod(Text_Wiki_Internal_WikidotRecursiveScanner::class, 'scanBody');
-    $memo = array();
-    checkContract($scan->invokeArgs(null, array('', 0, array(), &$memo)) === false, 'EOF before body');
+    // The outer opener has no closer of its own: the only one ends the source.
+    $out = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired('[[q]][[q]]x[[/q]]', array(
+        'open_prefix' => '[[q', 'open_regex' => '/\G\[\[q\]\]/', 'close_needle' => '[[/q]]', 'close_regex' => '/\G\[\[\/q\]\]/',
+    ), fn($matches) => '<' . $matches[2] . '>');
+    checkContract($out === '<[[q]]x>', 'closer at the end of the source');
     $w = new Text_Wiki();
-    foreach (array('Include', 'Math', 'Newline', 'Expr', 'Ifexpr', 'Raw', 'Tt', 'Delimiter') as $rule) {
+    foreach (array('Include', 'Math', 'Expr', 'Ifexpr', 'Raw', 'Delimiter') as $rule) {
         $w->loadParseObj($rule);
     }
     $include = $w->parseObj['Include'];
@@ -159,27 +143,12 @@ function checkScannerContracts() {
     }
     checkContract($w->parseObj['Expr']->process(array('', '1 ')) === Text_Wiki_Parse_Expr::evaluate('1'), 'expr wrapper');
     checkContract($w->parseObj['Ifexpr']->process(array('', '1|a|b')) === Text_Wiki_Parse_Ifexpr::evalBody('1|a|b'), 'ifexpr wrapper');
-    $w->parseObj['Tt']->regex = null;
     foreach (array('@@', '@<') as $open) {
         $w->source = $open;
         $w->parseObj['Raw']->parse();
-        $w->parseObj['Tt']->parse();
         checkContract($w->source === $open, 'truncated raw');
     }
     $d = $w->delim;
-    $n = $w->parseObj['Newline'];
-    $skip = (new ReflectionMethod($n, '_blockSkipList'))->invoke($n);
-    checkContract($skip === $w->parseObj['Paragraph']->getConf('skip', array()), 'skip lookup');
-    foreach (array($d, $d.'x'.$d, 'x'.$d) as $bytes) {
-        foreach (array('_nextBlockToken', '_previousToken', '_tokenRuleAt') as $method) {
-            $fn = new ReflectionMethod($n, $method);
-            foreach (array(0, strlen($bytes)-1, strlen($bytes)) as $pos) {
-                foreach (array(true, false) as $forward) {
-                    checkContract($fn->invoke($n, $bytes, $pos, $forward) === null, 'invalid neighbour');
-                }
-            }
-        }
-    }
     $ph = $w->parseObj['Delimiter']->process(array($d));
     $w->loadRenderObj('Xhtml','Delimiter');
     checkContract($w->renderObj['Delimiter']->token($w->tokens[(int) trim($ph, $d)][1]) === $d, 'delimiter round trip');
@@ -187,11 +156,3 @@ function checkScannerContracts() {
 
 checkStreamEdges();
 checkScannerContracts();
-
-function checkUnknownAlignment() {
-    $wiki = new Text_Wiki();
-    $wiki->loadParseObj('Divalign');
-    $align = $wiki->parseObj['Divalign'];
-    checkContract($align->process(array('', '?', 'body')) === null, 'reject unknown alignment');
-}
-checkUnknownAlignment();

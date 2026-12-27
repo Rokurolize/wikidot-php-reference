@@ -57,91 +57,6 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
     public $regex = '/\n(: .*\n)(?!: |\n)/Us';
 
     /**
-    *
-    * Collapses newlines between a `: ` deflist line ending in a scored
-    * [[a_]] closer and an immediately following Div/Collapsible/Note start
-    * token before matching deflists (REFCORR306 / #892).
-    *
-    */
-    function parse()
-    {
-        $delim = $this->wiki->delim;
-        if (strpos($this->wiki->source, $delim) !== false) {
-            $delimQ = preg_quote($delim, '/');
-            $self = $this;
-            // REFCORR316 (#926) + REFCORR318 (#931) + REFCORR319 (#933) + REFCORR320 (#936):
-            // iteratively collapse both void-block/container and Heading token pairs wrapped
-            // inside consecutive or interleaved scored [[a_]] blocks after `: `.
-            for ($iter = 0; $iter < 32; $iter++) {
-                $prevSrc = $this->wiki->source;
-                $this->wiki->source = preg_replace_callback(
-                    '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . ')(?:\n+(' . $delimQ . '(\d+)' . $delimQ . ')(\n*\z)?)?/m',
-                    function ($m) use ($self) {
-                        $aId = (int)$m[2];
-                        $bId = (int)$m[4];
-                        $aTok = isset($self->wiki->tokens[$aId]) ? $self->wiki->tokens[$aId] : null;
-                        $bTok = isset($self->wiki->tokens[$bId]) ? $self->wiki->tokens[$bId] : null;
-                        if ($aTok === null || $bTok === null
-                            || ($aTok[0] !== 'Anchor' && $aTok[0] !== 'Span')
-                            || !isset($aTok[1]['type']) || ($aTok[1]['type'] !== 'end' && $aTok[1]['type'] !== 'scored_tail_end')
-                            || empty($aTok[1]['scored'])) {
-                            return $m[0];
-                        }
-                        $isVoidBlock = in_array($bTok[0], array('Clearfloat', 'Horiz'), true);
-                        $isContainer = in_array($bTok[0], array('Collapsible', 'Div', 'Note'), true)
-                            && isset($bTok[1]['type']) && $bTok[1]['type'] === 'start';
-                        if (!$isVoidBlock && !$isContainer) {
-                            return $m[0];
-                        }
-                        $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                        return $m[1] . $m[3] . $tail;
-                    },
-                    $this->wiki->source
-                );
-                if ($this->wiki->source !== $prevSrc) {
-                    continue;
-                }
-                $this->wiki->source = preg_replace_callback(
-                    '/^([ \t]*: [^\n]*' . $delimQ . '(\d+)' . $delimQ . ')\n+(' . $delimQ . '(\d+)' . $delimQ . '[^\n]*' . $delimQ . '(\d+)' . $delimQ . ')(?:\n+(' . $delimQ . '(\d+)' . $delimQ . ')(\n*\z)?)?/m',
-                    function ($m) use ($self, $delim) {
-                        $sTok = isset($self->wiki->tokens[(int)$m[2]]) ? $self->wiki->tokens[(int)$m[2]] : null;
-                        $hStart = isset($self->wiki->tokens[(int)$m[4]]) ? $self->wiki->tokens[(int)$m[4]] : null;
-                        $hEnd = isset($self->wiki->tokens[(int)$m[5]]) ? $self->wiki->tokens[(int)$m[5]] : null;
-                        if ($sTok === null || $hStart === null || $hEnd === null) {
-                            return $m[0];
-                        }
-                        $isScoredPlainEnd = ((($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
-                            && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')
-                            || ($sTok[0] === 'Span' && !empty($sTok[1]['scored'])
-                                && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')));
-                        if (!$isScoredPlainEnd) {
-                            return $m[0];
-                        }
-                        if ($hStart[0] !== 'Heading' || !isset($hStart[1]['type'])
-                            || ($hStart[1]['type'] !== 'start' && $hStart[1]['type'] !== 'start-notoc')) {
-                            return $m[0];
-                        }
-                        if ($hEnd[0] !== 'Heading' || !isset($hEnd[1]['type']) || $hEnd[1]['type'] !== 'end') {
-                            return $m[0];
-                        }
-                        if (isset($m[6]) && $m[6] !== '') {
-                            $tail = substr($m[0], strlen($m[1]) + strspn(substr($m[0], strlen($m[1])), "\n") + strlen($m[3]));
-                            return $m[1] . $m[3] . $tail;
-                        }
-                        return $m[1] . $m[3];
-                    },
-                    $this->wiki->source
-                );
-                if ($this->wiki->source === $prevSrc) {
-                    break;
-                }
-            }
-        }
-
-        parent::parse();
-    }
-
-    /**
     * 
     * Generates a replacement for the matched text.  Token options are:
     * 
@@ -165,124 +80,15 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        // REFCORR193 (#432): when a scored explicit list ([[ul_]]/[[ol_]]) glued a
-        // preceding `: ` line onto its opener, leave the line literal instead of
-        // swallowing the list into <dd>.
-        $delim = $this->wiki->delim;
-        $d = preg_quote($delim, '/');
-        if (strpos($matches[1], $delim) !== false
-            && preg_match_all('/' . $d . '(\d+)' . $d . $d . '(\d+)' . $d . '/', $matches[1], $tm, PREG_SET_ORDER)) {
-            foreach ($tm as $pair) {
-                $t1 = isset($this->wiki->tokens[(int)$pair[1]]) ? $this->wiki->tokens[(int)$pair[1]] : null;
-                $t2 = isset($this->wiki->tokens[(int)$pair[2]]) ? $this->wiki->tokens[(int)$pair[2]] : null;
-                if ($t1 !== null && $t1[0] === 'List'
-                    && isset($t1[1]['type']) && $t1[1]['type'] === 'explicit_raw_nl'
-                    && $t2 !== null && $t2[0] === 'List'
-                    && isset($t2[1]['type']) && $t2[1]['type'] === 'explicit_list_start') {
-                    // REFCORR208 (#492): only leave literal when nothing follows the
-                    // closing explicit_list_end on the same line (REFCORR193 #432);
-                    // when trailing content follows (e.g. `: c : d`), live Wikidot
-                    // parses the whole glued span into <dl>.
-                    $lastListEndPos = null;
-                    if (preg_match_all('/' . $d . '(\d+)' . $d . '/', $matches[1], $endMatches, PREG_OFFSET_CAPTURE)) {
-                        foreach ($endMatches[0] as $idx => $em) {
-                            $etid = (int)$endMatches[1][$idx][0];
-                            $etok = isset($this->wiki->tokens[$etid]) ? $this->wiki->tokens[$etid] : null;
-                            if ($etok !== null && $etok[0] === 'List'
-                                && isset($etok[1]['type']) && $etok[1]['type'] === 'explicit_list_end') {
-                                $lastListEndPos = $em[1] + strlen($em[0]);
-                            }
-                        }
-                    }
-                    if ($lastListEndPos === null || trim(substr($matches[1], $lastListEndPos)) === '') {
-                        return $matches[0];
-                    }
-                }
-            }
-        }
-
-        // REFCORR221 (#541) & REFCORR224 (#559): plain (unscored) [[span]] and
-        // [[size]] hoist inner horizontal edge spaces outside their tokens at
-        // parse time, which can hide a literal ` : ` separator inside
-        // `[[span ...]] : [[/span]]` or `[[size ...]] : [[/size]]` from
-        // Deflist. Restore hoisted edge spaces adjacent to `:` back inside
-        // unscored Span and Size tokens before matching ` : `.
-        $block = $matches[1];
-        if (strpos($block, $delim) !== false && strpos($block, ':') !== false) {
-            $self = $this;
-            $restored = array();
-            do {
-                $prev = $block;
-                $block = preg_replace_callback(
-                    '/([ \t]+)(' . $d . '(\d+)' . $d . ')(?=(?:' . $d . '\d+' . $d . ')*:)/',
-                    function ($m) use ($self, &$restored) {
-                        $tid = (int)$m[3];
-                        if (isset($restored['L' . $tid])) {
-                            return $m[0];
-                        }
-                        $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
-                        if ($tok !== null
-                            && (($tok[0] === 'Span' && empty($tok[1]['scored'])) || $tok[0] === 'Size')
-                            && isset($tok[1]['type']) && $tok[1]['type'] === 'start'
-                            && !empty($tok[1]['edge_lead'])) {
-                            $lead = $tok[1]['edge_lead'];
-                            $len = strlen($lead);
-                            if (strlen($m[1]) >= $len && substr($m[1], -$len) === $lead) {
-                                $restored['L' . $tid] = true;
-                                return substr($m[1], 0, -$len) . $m[2] . $lead;
-                            }
-                        }
-                        return $m[0];
-                    },
-                    $block
-                );
-                $block = preg_replace_callback(
-                    '/(:(?:' . $d . '\d+' . $d . ')*)(' . $d . '(\d+)' . $d . ')([ \t]+)/',
-                    function ($m) use ($self, &$restored) {
-                        $tid = (int)$m[3];
-                        if (isset($restored['R' . $tid])) {
-                            return $m[0];
-                        }
-                        $tok = isset($self->wiki->tokens[$tid]) ? $self->wiki->tokens[$tid] : null;
-                        if ($tok !== null
-                            && (($tok[0] === 'Span' && empty($tok[1]['scored'])) || $tok[0] === 'Size')
-                            && isset($tok[1]['type']) && $tok[1]['type'] === 'end'
-                            && !empty($tok[1]['edge_trail'])) {
-                            $trail = $tok[1]['edge_trail'];
-                            $len = strlen($trail);
-                            if (strlen($m[4]) >= $len && substr($m[4], 0, $len) === $trail) {
-                                $restored['R' . $tid] = true;
-                                return $m[1] . $trail . $m[2] . substr($m[4], $len);
-                            }
-                        }
-                        return $m[0];
-                    },
-                    $block
-                );
-            } while ($block !== $prev);
-        }
-
         // create an array called $list that contains a new set of
         // matches for the various definition-list elements.
         $list = array();
         preg_match_all(
             '/^: (.*)? : (.*)?$/Ums',
-            $block,
+            $matches[1],
             $list,
             PREG_SET_ORDER
         );
-
-        // Live drops a colon-led run that never formed a definition
-        // (a missing separator or an empty value with no trailing
-        // space) because its empty <dl> is removed by the serving repair,
-        // not because the line vanishes at parse time. Keeping the empty
-        // token pair preserves the block boundary it owns in the source.
-        if (count($list) === 0) {
-            return "\n"
-                . $this->wiki->addToken($this->rule, array('type' => 'list_start'))
-                . $this->wiki->addToken($this->rule, array('type' => 'list_end'))
-                . "\n\n";
-        }
 
         // the replacement text we will return to parse()
         $return = '';
@@ -292,9 +98,8 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
 
         // add each term and narrative
         foreach ($list as $val) {
-            $term = trim($val[1] ?? '');
             $return .= $this->wiki->addToken($this->rule, array('type' => 'term_start')) .
-                $term .
+                trim($val[1] ?? '') .
                 $this->wiki->addToken($this->rule, array('type' => 'term_end'));
             $return .= $this->wiki->addToken($this->rule, array('type' => 'narr_start')) .
                 trim($val[2] ?? '') .
