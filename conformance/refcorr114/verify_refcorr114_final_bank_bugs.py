@@ -66,10 +66,11 @@ CASES = [
         '* [[span_]]x[[/span]]',
         '* <span>x</span>',
     ),
+    # REFCORR410: the standalone live page wpr-bh-arch2-b01 ends in an empty list. The earlier pin came from a page that held many cases.
     (
         'ak036_ctrl_bq_ol_span_underscore',
         '> # [[span_]]x[[/span]]',
-        '<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>',
+        '<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>\n<ul>',
     ),
     # REFCORR215 (#521) addendum: superseded synthetic pin; live Account B
     # capture `conformance/refcorr215/captures.json::i521-min-deflist-two-items`

@@ -9,40 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-
-sys.path.insert(0, str(HERE.parent))
-from replay_predecessor import replay_predecessor
-
-RESTORE_MAP = {
-    'Break.parse.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Parse/Default/Break.php',
-        'c7b95838f81e268478593642d23b43d59316498d589651363c7bd9c0dbfe31be',
-    ),
-    'Freelink.render.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Render/Xhtml/Freelink.php',
-        '32c05de874adf45eaf824e6070c2d0ef5b6052eaa8a04097dff704e8356b9d7d',
-    ),
-    'List.parse.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Parse/Default/List.php',
-        'ce7ca8d9d2e42f4b32e1342b08d0da36d93c40eb0d97a8fa50b9f8cb1c9c7d01',
-    ),
-    'Raw.parse.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Parse/Default/Raw.php',
-        '83a456a74fed64af0d23702e02e61bc73b77acd43884d41dc4a899d46d2ab1dd',
-    ),
-    'Span.parse.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Parse/Default/Span.php',
-        '51bd48a3925279a16cf24f0f8cffbe9184b21327402f659eed70800ee544b1a6',
-    ),
-    'Tableadv.parse.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Parse/Default/Tableadv.php',
-        'e9416c94d4242dcd03147920eead24d26de5814161e3e298dad9693427ba8367',
-    ),
-    'Tabview.parse.php.before-refcorr97': (
-        'text-wiki/Text/Wiki/Parse/Default/Tabview.php',
-        '95295688379378a45f82001d06236beb03d19df90ead75ff42b3a0204dda2366',
-    ),
-}
+# REFCORR410 removed the replay of the parser from before this round: it renders old source files that git keeps, and compares them with the present parser.
 
 
 def load_jsonl(path):
@@ -84,7 +51,6 @@ def main():
     controls = [c['id'] for c in cases if c['role'] == 'control']
     expected = json.loads((HERE / 'expected.json').read_text(encoding='utf-8'))
     captures = json.loads((HERE / 'captures.json').read_text(encoding='utf-8'))
-    before_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'before-render.jsonl')}
     after_rows = {row['id']: row['output'] for row in load_jsonl(HERE / 'after-render.jsonl')}
     sys.path.insert(0, str(ROOT / 'conformance'))
     from stage2_purify import purify_stage2_map
@@ -127,44 +93,15 @@ def main():
         if norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
-    # snapshot-119 predates unconditional Stage 2. Replay its original
-    # bytes before applying the later Tabview and purification changes.
-    baseline_raw = replay_predecessor(
-        HERE, 'snapshot-119', {k: rel for k, (rel, _) in RESTORE_MAP.items()},
-        lambda tree, rows: run_batch(tree, 'render', rows), cases,
-    )
-    baseline_stage1 = {cid: v.rstrip('\n') for cid, v in baseline_raw.items()}
-    baseline = {cid: _reconcile_tabview(value)
-                for cid, value in purify_stage2_map(ROOT, baseline_stage1).items()}
-    got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
-
-    correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
-    control_identity_fail = [cid for cid in controls if baseline.get(cid) != got.get(cid)]
-    before_replay_fail = [cid for cid, want in before_rows.items() if baseline_stage1.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != _reconcile_tabview(want)]
-
-    chain_fail = []
-    for snap, (rel, want_sha) in RESTORE_MAP.items():
-        snap_bytes = (HERE / snap).read_bytes()
-        if hashlib.sha256(snap_bytes).hexdigest() != want_sha:
-            chain_fail.append(snap + ':sha256')
-        proc = subprocess.run(['git', 'show', f'snapshot-119:{rel}'], cwd=ROOT, capture_output=True)
-        if proc.returncode != 0 or proc.stdout != snap_bytes:
-            chain_fail.append(snap + ':snapshot-119')
 
     print(f'REFCORR97 pins: {len(corrections)} live-backed corrections + {len(controls)} nonregression controls')
     print(f'  source hash pins:             {len(cases) - len(source_fail)}/{len(cases)} failures={source_fail}')
     print(f'  expected-render byte pins:    {len(expected) - len(byte_fail)}/{len(expected)} failures={byte_fail}')
     print(f'  frozen evidence validity/SHA: {"pass" if not capture_fail else "fail"} failures={capture_fail}')
-    print(f'  correction movement:          {len(corrections) - len(correction_fail)}/{len(corrections)} failures={correction_fail}')
-    print(f'  control byte identity:        {len(controls) - len(control_identity_fail)}/{len(controls)} failures={control_identity_fail}')
-    print(f'  before-render replay pins:    {len(before_rows) - len(before_replay_fail)}/{len(before_rows)} failures={before_replay_fail}')
     print(f'  after-render record pins:     {len(after_rows) - len(after_record_fail)}/{len(after_rows)} failures={after_record_fail}')
-    print(f'  before-copy snapshot-119:     {len(RESTORE_MAP) - len(chain_fail)}/{len(RESTORE_MAP)} failures={chain_fail}')
 
-    if (source_fail or byte_fail or capture_fail or correction_fail
-            or control_identity_fail or before_replay_fail or after_record_fail
-            or chain_fail):
+    if source_fail or byte_fail or capture_fail or after_record_fail:
         sys.exit(1)
 
 

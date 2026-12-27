@@ -5,9 +5,8 @@ Pins the L1e fixes:
 - E_ALL-clean wikitext paths that previously warned (Button set-tags
   empty label, Image/Gallery digit-less flickr ids, Gallery/Iftags unset
   page vars via transform.php, Toc strtolower(null) in tokens mode).
-- Tighten B1 (edge-hoist pass bound), B2 (whitespace-only residual
-  segment invisibility), B3 (edge trim through invisible placeholders):
-  render-raw bytes after the fix, finals unchanged from pre-fix finals.
+- Spaces at the edges of inline elements: since REFCORR410 Stage 1 keeps
+  them and Tidy moves them. Finals unchanged.
 - Multi-call transform() state: sequential batch cases restart footnote,
   TOC and equation counters (subagent C negative result, pinned here).
 
@@ -94,19 +93,19 @@ for name, source, exact, subs in A_CASES:
         check(f"A:{name}:contains:{s[:30]}", s in proc.stdout,
               f"stdout[:300]={proc.stdout[:300]!r}")
 
-# --- B. Tighten B1/B2/B3 render-raw pins -------------------------------
+# --- B. Edge spaces in Stage 1, render-raw pins -------------------------------
 D8_SRC = "**//__--^^,,##red|[[span]] x [[/span]]##,,^^--__//**"
 D9_SRC = "**//__--^^,,##red|[[span]][[size 120%]] x [[/size]][[/span]]##,,^^--__//**"
 B_CASES = [
     ("tighten-d8", D8_SRC,
      '<p><strong><em><span style="text-decoration: underline;">'
      '<span style="text-decoration: line-through;"><sup><sub>'
-     '<span style="color: red"><span>x</span></span></sub></sup></span>'
+     '<span style="color: red"><span> x </span></span></sub></sup></span>'
      '</span></em></strong></p>\n\n'),
     ("tighten-d9", D9_SRC,
      '<p><strong><em><span style="text-decoration: underline;">'
      '<span style="text-decoration: line-through;"><sup><sub>'
-     '<span style="color: red"><span><span style="font-size:120%;">x</span>'
+     '<span style="color: red"><span><span style="font-size:120%;"> x </span>'
      '</span></span></sub></sup></span></span></em></strong></p>\n\n'),
     # REFCORR351 keeps authored empty wrappers until Tidy sees their whitespace.
     ("heading-ws-atom", "+ [[span]] [[/span]]\n\nbody",
@@ -117,7 +116,7 @@ B_CASES = [
     ("div-ws-atom-edge", "[[div]]\n[[span]] [[/span]]x\n[[/div]]tail",
      '<div><p><span> </span>x</p>\n\n</div>tail'),
     ("div-visible-atom-edge", "[[div]]\n[[span]]y [[/span]]x\n[[/div]]tail",
-     '<div><p><span>y</span> x</p>\n\n</div>tail'),
+     '<div><p><span>y </span>x</p>\n\n</div>tail'),
     ("div-ws-atom-trail-edge", "[[div]]\nx [[span]] [[/span]]\n[[/div]]tail",
      '<div><p>x <span> </span></p>\n\n</div>tail'),
 ]
@@ -158,18 +157,6 @@ check("D:toc-restart", dout.get("toc1") == dout.get("toc2") == '<h1 id="toc0"><s
 check("D:equation-restart", dout.get("eq1") == dout.get("eq2")
       and "(1)" in dout.get("eq1", "") and "equation-2" in dout.get("eq1", ""),
       f"eq1={dout.get('eq1')!r} eq2={dout.get('eq2')!r}")
-
-# --- F. Newline _blockSkipList cross-instance static leak ---------------
-proc = run(["php", str(HERE / "blockskiplist_driver.php")], "")
-check("F:blockskiplist-clean", proc.returncode == 0 and proc.stderr == "",
-      f"rc={proc.returncode} stderr={proc.stderr[:300]!r}")
-try:
-    skips = json.loads(proc.stdout)
-except Exception:  # noqa: BLE001
-    skips = {}
-check("F:blockskiplist-per-instance",
-      skips.get("a") == ["alpha"] and skips.get("b") == ["beta"],
-      f"got {skips!r} (pre-fix both were ['alpha'])")
 
 # --- G. B3 must stay U+FFFD-gated (pr-reviewer blocking issue) ----------
 # Ungated B3 deleted the space between a literal U+FFFD and a placeholder,

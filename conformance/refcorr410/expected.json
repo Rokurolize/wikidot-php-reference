@@ -1,0 +1,12 @@
+{
+  "refcorr410-nested-module-closer": "<p>mid<br />\n[[/module]]<br />\nend</p>",
+  "refcorr410-html-module-order": "<div class=\"page-rate-widget-box\"><span class=\"rate-points\">rating:&nbsp;<span class=\"number prw54353\">0</span></span><span class=\"rateup btn btn-default\"><a title=\"I like it\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)\">+</a></span><span class=\"cancel btn btn-default\"><a title=\"Cancel my vote\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)\">x</a></span></div>\n<p><iframe src=\"/wpr-bh-arch2-a02/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-13354531191862940915\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p>Z<iframe src=\"/wpr-bh-arch2-a02/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-1069256111138759937\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe>3x</p>",
+  "refcorr410-tighten-space-break": "<p><span style=\"color: firebrick\"><strong><em>1&#8230;</em></strong> <em><br />\n<strong>2&#8230;</strong></em></span></p>",
+  "refcorr410-orphan-token-number": "<p>x</p>\n<p>999</p>",
+  "refcorr410-quoted-list-scored-span": "<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>\n<ul>",
+  "refcorr410-bold-crosses-anchor": "<p><strong><a href=\"\">z</a></strong></p>",
+  "refcorr410-strike-over-empty-raw": "<p><span style=\"text-decoration: line-through;\">@@<br /></span>@@</p>",
+  "refcorr410-list-token-order": "<ul>\n<li>a23b<br />\n<ol>\n<li>c8104612",
+  "refcorr410-uppercase-stray-closer": "<ul>\n<li>A[[LI]]B[[/LI]]<br />\n[[/UL]]</li>\n</ul>",
+  "refcorr410-size-line-end-space": "<p><span style=\"font-size:smaller;\">x</span></p>"
+}

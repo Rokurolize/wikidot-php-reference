@@ -1,0 +1,139 @@
+{
+  "provenance": {
+    "round": "REFCORR410",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr410-nested-module-closer": {
+      "slug": "wpr-bh-arch2-a01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-a01",
+      "page_id": "1470405207",
+      "revision_id": "1549266178",
+      "timestamp": "2026-12-27T05:14:50Z",
+      "probe_id": "p3-nested-module-closer",
+      "source": "[[module CSS]]\n.a { color: red }\n[[module CSS]] .b { color: blue }\n[[/module]]\nmid\n[[/module]]\nend",
+      "source_sha256": "c7c1d9f548acfa57f2a46c5ba107b7c5870a866257d5aecd1cf4d47eac199f36",
+      "saved_source_matches": true,
+      "live_html": "<p>mid<br />\n[[/module]]<br />\nend</p>",
+      "live_html_sha256": "0cbedb8251c2894d0be776fdd5d930b04cce1835d6fabf4cc63a86b10ac2202c"
+    },
+    "refcorr410-html-module-order": {
+      "slug": "wpr-bh-arch2-a02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-a02",
+      "page_id": "1470405209",
+      "revision_id": "1549266188",
+      "timestamp": "2026-12-27T05:15:27Z",
+      "probe_id": "p4-html-module-order",
+      "source": "[[module Rate]]\n\n[[html]]\nx\n[[/html]]\n\nZ�1[[size large]]x[[/size]]",
+      "source_sha256": "42aafa74280ee9c3171af41d1b52402b2a657d1c983e82f2234e92f079e9ea02",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"page-rate-widget-box\"><span class=\"rate-points\">rating:&nbsp;<span class=\"number prw54353\">0</span></span><span class=\"rateup btn btn-default\"><a title=\"I like it\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)\">+</a></span><span class=\"cancel btn btn-default\"><a title=\"Cancel my vote\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)\">x</a></span></div>\n<p><iframe src=\"/wpr-bh-arch2-a02/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-13354531191862940915\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p>Z<iframe src=\"/wpr-bh-arch2-a02/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-1069256111138759937\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe>3x</p>",
+      "live_html_sha256": "b2f77be5056be4e9bbb6ebb7151db771219ee3ef29803d42a18df9579cc593f2"
+    },
+    "refcorr410-tighten-space-break": {
+      "slug": "wpr-bh-arch2-a03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-a03",
+      "page_id": "1470405213",
+      "revision_id": "1549266198",
+      "timestamp": "2026-12-27T05:16:03Z",
+      "probe_id": "p5-tighten-space-break",
+      "source": "##firebrick|**//1...** \n**2...//**##",
+      "source_sha256": "9036649761eff249711c8c6ea9f842cfb39de7cf40f45428eeec47781a8cecd1",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"color: firebrick\"><strong><em>1&#8230;</em></strong> <em><br />\n<strong>2&#8230;</strong></em></span></p>",
+      "live_html_sha256": "6f08ed17af3dc894c043b93f7c9f7265696c3fadc273f8881bf73cf80c57badc"
+    },
+    "refcorr410-orphan-token-number": {
+      "slug": "wpr-bh-arch2-a04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-a04",
+      "page_id": "1470405214",
+      "revision_id": "1549266207",
+      "timestamp": "2026-12-27T05:16:39Z",
+      "probe_id": "p6-orphan-token-number",
+      "source": "x\n\n�999�",
+      "source_sha256": "6ea07e90a017c5f5836f926a26c9a591d63a9b95d7032cfcefb01ee488cab1f9",
+      "saved_source_matches": true,
+      "live_html": "<p>x</p>\n<p>999</p>",
+      "live_html_sha256": "02c5118d229e45f0ad7b5789d18190473969c95a729ae088ae9c449678b2e30f"
+    },
+    "refcorr410-quoted-list-scored-span": {
+      "slug": "wpr-bh-arch2-b01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-b01",
+      "page_id": "1470405223",
+      "revision_id": "1549266258",
+      "timestamp": "2026-12-27T05:21:29Z",
+      "probe_id": "p7-quoted-list-scored-span",
+      "source": "> # [[span_]]x[[/span]]",
+      "source_sha256": "3baa6bd43568edc33f29e542e1e0a78b76ac60d35b30d37a59550abb01d88932",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<ol>\n<li><span>x</span></li>\n</ol>\n</blockquote>\n<ul>",
+      "live_html_sha256": "693c4ab1593ff75bb39d7d4915f510fb0666beb5685b711bfc6f777dcc267b54"
+    },
+    "refcorr410-bold-crosses-anchor": {
+      "slug": "wpr-bh-arch2-b02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-b02",
+      "page_id": "1470405225",
+      "revision_id": "1549266267",
+      "timestamp": "2026-12-27T05:22:05Z",
+      "probe_id": "p8-bold-crosses-anchor",
+      "source": "**[[a]]**z[[/a]]",
+      "source_sha256": "f0f8197b2350c31b8b6041a91f10f7b769d658fefcfa6935dbeebae4bea4f1ae",
+      "saved_source_matches": true,
+      "live_html": "<p><strong><a href=\"\">z</a></strong></p>",
+      "live_html_sha256": "249e22263b28f786addb3c67f1c840e07e9073506d5d4f2ac75814b058e7dff3"
+    },
+    "refcorr410-strike-over-empty-raw": {
+      "slug": "wpr-bh-arch2-b03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-b03",
+      "page_id": "1470405227",
+      "revision_id": "1549266273",
+      "timestamp": "2026-12-27T05:22:42Z",
+      "probe_id": "p9-strike-over-empty-raw",
+      "source": "@@@@--@@\n @@@@--@@",
+      "source_sha256": "0904628a66dc22091cc224c0195097553cf8dac05b79ca6bbbb1d12a7244e5d8",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"text-decoration: line-through;\">@@<br /></span>@@</p>",
+      "live_html_sha256": "c8126b4af27a6319b7ed9de6bd6277a8eeadcc3cd675313700fb00cb8fea4a25"
+    },
+    "refcorr410-list-token-order": {
+      "slug": "wpr-bh-arch2-b04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-b04",
+      "page_id": "1470405229",
+      "revision_id": "1549266280",
+      "timestamp": "2026-12-27T05:23:18Z",
+      "probe_id": "p10-list-token-order",
+      "source": "[[ul]]\n[[li]]a�[[/li]]\n[[li]]b\n[[ol]]\n[[li]]c�[[/li]]\n[[/ol]]\n[[/li]]\n[[/ul]]",
+      "source_sha256": "339e5f8e37ef4ff68f0ffeb23c1d9a990053fb8e2241c37bd0d80f11e7759648",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>a23b<br />\n<ol>\n<li>c8104612",
+      "live_html_sha256": "c5d0a31339c093cf8f5d4995b088f283c13bd9d0ffd483186eeb4740f71706e8"
+    },
+    "refcorr410-uppercase-stray-closer": {
+      "slug": "wpr-bh-arch2-b05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-b05",
+      "page_id": "1470405230",
+      "revision_id": "1549266285",
+      "timestamp": "2026-12-27T05:23:54Z",
+      "probe_id": "p11-uppercase-stray-closer",
+      "source": "[[UL]]\n[[LI]]A[[/LI]]\n[[/UL]]\n[[LI]]B[[/LI]]\n[[/UL]]",
+      "source_sha256": "f519e283b30cdb7091ec13c64547901b3e752b0adf19d50db065bcf05269d344",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li>A[[LI]]B[[/LI]]<br />\n[[/UL]]</li>\n</ul>",
+      "live_html_sha256": "c4d87f83bea9dd4b152ee152a824e4523dad20eb3199c959c7a70a4be10a4c58"
+    },
+    "refcorr410-size-line-end-space": {
+      "slug": "wpr-bh-arch2-b06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch2-b06",
+      "page_id": "1470405234",
+      "revision_id": "1549266291",
+      "timestamp": "2026-12-27T05:24:30Z",
+      "probe_id": "p12-size-line-end-space",
+      "source": "[[size smaller]]x\n# [[/size]]",
+      "source_sha256": "489655daeecad6ab693203cb818180774ac5c3768f73fb59ab1691afe89fdc2b",
+      "saved_source_matches": true,
+      "live_html": "<p><span style=\"font-size:smaller;\">x</span></p>",
+      "live_html_sha256": "861c9cea153dab25ccd0b88d1d01ccff3848008bb6518567676ce8791564ed42"
+    }
+  }
+}

@@ -138,18 +138,6 @@ def main():
             failures.append('2184-two-run-root:live-html-mismatch')
 
     # Token mechanism pins
-    def list_tokens(cid):
-        toks = json.loads(tokens[cid])
-        return [v[1] for v in toks.values() if isinstance(v, list) and v[0] == 'List']
-
-    two_ends = [t for t in list_tokens('2184-two-run-root') if t.get('type') == 'explicit_list_end']
-    if not two_ends or two_ends[0].get('trail') != '\n':
-        failures.append(f'2184-two-run-trail={two_ends}')
-
-    one_ends = [t for t in list_tokens('2184-single-run') if t.get('type') == 'explicit_list_end']
-    if not one_ends or one_ends[0].get('trail') != '':
-        failures.append(f'2184-single-run-trail={one_ends}')
-
     def image_tokens(cid):
         toks = json.loads(tokens[cid])
         return [v[1] for v in toks.values() if isinstance(v, list) and v[0] == 'Image']

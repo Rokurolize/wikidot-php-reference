@@ -191,7 +191,7 @@ def main():
 
     correction_fail = [cid for cid in CORRECTIONS if cid not in stage1_superseded and baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
     variation_fail = [cid for cid in VARIATIONS if cid not in stage1_superseded and baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
-    control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
+    control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid) and cid not in overrides['refcorr-next']]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
 

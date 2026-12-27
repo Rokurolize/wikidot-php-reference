@@ -44,9 +44,8 @@ multi-call `transform()` state, and harness string/page-var setup).
   and pinned in the verifier §G).
 - **Newline** `Parse/Default/Newline.php`: `_blockSkipList()` cached the
   first instance's Paragraph `skip` conf in a function static, leaking it
-  to every later `Text_Wiki` instance in the process (proven pre-fix by
-  `blockskiplist_driver.php`: second instance returned the first's list).
-  Resolved per call now; `loadParseObj` early-returns once loaded.
+  to every later `Text_Wiki` instance in the process (the second instance
+  returned the first's list). REFCORR410 removed the method; `loadParseObj` early-returns once loaded.
 - **Harness** `harness/transform.php`: injects the untagged page object
   and page name exactly as `batch.php` does per case, so single-shot
   renders no longer diverge from batch/production var setup.
