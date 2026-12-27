@@ -111,8 +111,7 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
                             return $m[0];
                         }
                         $isScoredPlainEnd = ((($sTok[0] === 'Anchor' && !empty($sTok[1]['scored'])
-                            && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end'
-                            && isset($self->wiki->vars['scored_anchors'][$delim . $m[2] . $delim]))
+                            && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')
                             || ($sTok[0] === 'Span' && !empty($sTok[1]['scored'])
                                 && isset($sTok[1]['type']) && $sTok[1]['type'] === 'end')));
                         if (!$isScoredPlainEnd) {

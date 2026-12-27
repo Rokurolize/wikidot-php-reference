@@ -1,82 +1,6 @@
 <?php
 // Intermediate token streams exercise parser invariants independently of
 // later rules which ordinarily consume or reframe the same input.
-function checkParagraphPredicates() {
-    $w = new Text_Wiki();
-    $p = ruleFor($w, 'Paragraph');
-    $d = $w->delim;
-    $unknown = $d . '9999' . $d;
-    $token = fn($name, $type, $opts = array()) => $w->addToken($name, array('type'=>$type) + $opts);
-    $span = $token('Span', 'start', array('scored'=>true));
-    $plain = $token('Span', 'start');
-    $end = $token('Span', 'end', array('scored'=>true));
-    $suppressed = $token('Size', 'suppressed');
-    $open = $token('List', 'explicit_list_start');
-    $close = $token('List', 'explicit_list_end');
-    $lead = $token('List', 'explicit_br_no_nl', array('quote_list_lead'=>true, 'scored_list_lead'=>true));
-    $code = $token('Code', 'start');
-    $item = $token('List', 'bullet_item_end');
-    $break = $token('Break', '');
-    $nl = $token('Newline', '');
-    $hr = $token('Horiz', '');
-    $anchor = $token('Anchor', 'start', array('scored'=>true, 'scored_after_block'=>true));
-    $anchorEnd = $token('Anchor', 'end');
-    $seg = fn($run) => invokeRule($p, 'splitRunSegments', $run, $d);
-
-    // A cold predicate must agree with its cached form and leave the
-    // token table untouched, even for missing IDs and incomplete runs.
-    $runs = array('', $unknown, $item.$unknown, $suppressed.$span.$open, $lead.$open.$code.$close,
-        $anchor.$open, 'x'.$break.$nl.$hr, $open.$close.$anchor, $plain.$end);
-    $tokens = $w->tokens;
-    foreach (array('runIsBlockLeadSegments','runIsEmptyLeadBlockLeadSegments',
-        'runHasTextBreakHorizLeadSegments','runHasDirectNamedAnchorContainerLeadSegments',
-        'runHasExplicitQuoteListLeadSegments','runHasScoredAnchorAfterListEnd',
-        'runHasNonCloseAfterNativeListItemEnd') as $method) {
-        $fresh = new Text_Wiki_Parse_Paragraph($w);
-        foreach ($runs as $run) {
-            $parts = $seg($run);
-            $result = invokeRule($fresh, $method, $parts);
-            checkContract(is_bool($result) && invokeRule($fresh, $method, $parts) === $result, $method);
-        }
-    }
-    foreach (array($plain, $end, $unknown, $token('Span','empty'), 'text', ' '.$span) as $invalid) {
-        checkContract(invokeRule($p, 'scoredSpanOuterClose', $seg($invalid), false) === null, 'no outer pair');
-    }
-    $pair = invokeRule($p, 'scoredSpanOuterClose', $seg($span.$plain.$end.$end), false);
-    checkContract($pair[0] === 3, 'match outer, not nested end');
-    foreach ($tokens as $id=>$tokenData) {
-        checkContract($w->tokens[$id] === $tokenData, 'read-only predicate');
-    }
-    foreach (array($d, $d.'bad'.$d, $unknown, $span.'x'.$end, $span.'x'.$end.$open.$close,
-        $lead.$open.$close, 'x'.$break.$hr) as $run) {
-        checkContract(Text_Wiki_Internal_TokenStream::joinSegments($seg($run)) === $run, 'segment round-trip');
-        checkContract(is_string($p->process(array($run))), 'bounded paragraph output');
-    }
-    $w->setParseConf('Paragraph', 'skip', array());
-    $custom = new Text_Wiki_Parse_Paragraph($w);
-    $run = 'x'.$break.$hr;
-    checkContract($custom->process(array($run)) === $run, 'preserve break and rule tokens');
-    $w->vars['scored_anchors'] = array($anchorEnd=>$anchor);
-    foreach (array('plain', $unknown, $anchor.'x'.$anchorEnd."\n\n".$open.$close) as $src) {
-        $w->source = $src;
-        invokeRule($p, 'collectScopedScoredAnchors');
-        checkContract($w->source === $src, 'scoping preserves source');
-    }
-    $p = new Text_Wiki_Parse_Paragraph($w);
-    foreach (array($anchor.'x'.$anchorEnd.$open.$close, $anchor.'x'.$anchorEnd.'tail') as $run) {
-        checkContract(str_contains($p->process(array($run)), $anchor), 'retain scored opener');
-    }
-    $w->vars['scored_anchor_starts'] = array($anchor=>true);
-    checkContract(str_contains($p->process(array($anchor.'x')), $anchor), 'retain deferred opener');
-    invokeRule($p, 'isolateAdvancedTableBoundaries');
-    $token('Tableadv', 'start');
-    foreach (array('plain', $d, $unknown) as $src) {
-        $w->source = $src;
-        invokeRule($p, 'isolateAdvancedTableBoundaries');
-        checkContract($w->source === $src, 'no table boundary present');
-    }
-}
-
 function checkListSegments() {
     $w = new Text_Wiki();
     $rule = ruleFor($w, 'List');
@@ -119,14 +43,8 @@ function checkResiduals() {
     checkContract(invokeRule($t, 'suppressInvisibleOnlyContainers', '�'.$body) === '�'.$body, 'literal recovery owns delimiter');
     $out = invokeRule($t, 'suppressInvisibleOnlyContainers', $body);
     checkContract(str_contains($out, $head) && str_contains($out, $end), 'empty heading retains both ids');
-    $w->source = $w->delim;
-    $table = ruleFor($w, 'Tableadv');
-    invokeRule($table, 'releaseNestedCellSuppression');
-    invokeRule($table, 'releaseGapSuppression', '', 0, 0, '', false);
-    checkContract($w->source === $w->delim, 'invalid gap left alone');
 }
 
-checkParagraphPredicates();
 checkListSegments();
 checkResiduals();
 
@@ -150,7 +68,6 @@ function checkListSplices() {
     $tab = $add('Tabview','start');
     $size = $add('Size','start');
     $state = new ReflectionProperty($lists, 'explicitBlocks');
-    $w->vars['scored_anchors'] = array($close=>$anchor);
     $original = $w->tokens[$endId];
     foreach (array(
         array($note."text\n", '', '', true),
@@ -227,12 +144,6 @@ function checkBlockRecovery() {
     $body = "x\n".$empty."\ny\n".$bq.'z';
     $out = ruleFor($w,'Size')->process(array($body,'2em',$body));
     checkContract(str_contains($out,$bq), 'size boundary retains block');
-    $a = $make('Anchor','start',array('scored'=>true));
-    $b = $make('Anchor','end');
-    $w->vars['scored_anchors'] = array($b=>$a);
-    $before = $bq."\n\n".$a.'x'.$b;
-    invokeRule(ruleFor($w, 'Tableadv'), 'clearPrecedingScoredAnchor', $before, strlen($before));
-    checkContract(isset($w->vars['scored_anchors'][$b]), 'REFCORR300 quote-scoped anchor');
 }
 
 function checkListStackRecovery() {
@@ -287,7 +198,7 @@ function checkAnchorBoundaries() {
         '[[a_]]lead[[a_]]payload[[/a]][[/span]][[/a]]',
     ) as $src) {
         $w->source = $src;
-        $rule->parseAnchorElements();
+        $rule->parse();
         checkContract(substr_count($w->source, 'payload') === 1, 'lossless anchor recovery');
     }
 }

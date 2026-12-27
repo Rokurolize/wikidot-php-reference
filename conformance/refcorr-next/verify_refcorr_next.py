@@ -138,7 +138,12 @@ def main():
     after_rows = purify_stage2_map(ROOT, after_rows)
     overrides = json.loads((ROOT / 'conformance' / 'superseded_overrides.json').read_text(encoding='utf-8'))
     for cid, entry in overrides['refcorr-next'].items():
-        expected[cid] = after_rows[cid] = entry['expected_html']
+        expected[cid] = entry['expected_html']
+        if cid in after_rows:
+            after_rows[cid] = entry['expected_html']
+    # Cases whose Stage 1 HTML changed while Tidy still gives the same final HTML.
+    stage1_superseded = {cid: entry['expected_render_raw'] for cid, entry in overrides['refcorr-next'].items()
+                         if 'expected_render_raw' in entry}
 
     got_raw = run_batch(ROOT, 'render', cases)
     got = {cid: value.rstrip('\n') for cid, value in got_raw.items()}
@@ -184,8 +189,8 @@ def main():
     baseline = purify_stage2_map(ROOT, {cid: value.rstrip('\n') for cid, value in baseline_raw.items()})
     got_stage1 = {cid: value.rstrip('\n') for cid, value in run_batch(ROOT, 'render-raw', cases).items()}
 
-    correction_fail = [cid for cid in CORRECTIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
-    variation_fail = [cid for cid in VARIATIONS if baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
+    correction_fail = [cid for cid in CORRECTIONS if cid not in stage1_superseded and baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
+    variation_fail = [cid for cid in VARIATIONS if cid not in stage1_superseded and baseline.get(cid) == got.get(cid) and baseline_stage1.get(cid) == got_stage1.get(cid)]
     control_identity_fail = [cid for cid in CONTROLS if baseline.get(cid) != got.get(cid)]
     before_replay_fail = [cid for cid, want in before_rows.items() if baseline.get(cid) != want]
     after_record_fail = [cid for cid, want in after_rows.items() if got.get(cid) != want]
@@ -202,8 +207,7 @@ def main():
         mechanism_fail.append('following-line-strong-neighbor-moved')
     if '<ul>' not in got.get('control-list-marker-edge', '') or got.get('control-list-marker-edge', '').count('<li>') != 2:
         mechanism_fail.append('list-marker-edge-not-preserved')
-    if got_stage1.get('control-scored-line-start-strong-edge') != '<a href="/target">** </a>':
-        mechanism_fail.append('scored-line-start-edge-not-preserved')
+    mechanism_fail.extend('stage1:' + cid for cid, want in stage1_superseded.items() if got_stage1.get(cid) != want)
 
     before = (HERE / 'Anchor.php.before-refcorr-next').read_bytes()
     before_sha_ok = hashlib.sha256(before).hexdigest() == BEFORE_SHA256

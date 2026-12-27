@@ -913,7 +913,6 @@ class Text_Wiki {
         $this->vars['bibitems'] = array();
         $this->vars['bibitemIds'] = array();
         $this->vars['equationsArray'] = array();
-        $this->vars['scored_anchors'] = array();
         $this->vars['continued_div_leads'] = array();
         $this->vars['rawCancelOwners'] = array();
         $this->vars['preserveEmptyRawPairParagraphs'] = array();

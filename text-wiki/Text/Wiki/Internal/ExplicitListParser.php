@@ -1320,14 +1320,6 @@ class Text_Wiki_Internal_ExplicitListParser
                     if ($scored && !empty($preAm[3])) {
                         $preA = substr($preA, 0, strlen($preA) - 1);
                     }
-                    if (!empty($this->wiki->vars['scored_anchors']) && is_array($this->wiki->vars['scored_anchors'])) {
-                        foreach ($this->wiki->vars['scored_anchors'] as $saEnd => $saStart) {
-                            if ($saStart === $preAm[1]) {
-                                unset($this->wiki->vars['scored_anchors'][$saEnd]);
-                                break;
-                            }
-                        }
-                    }
                 }
                 if (substr($rest, $dropLen, 2) === "\n\n") {
                     $this->wiki->tokens[$endKey][1]['trail'] = "\n";
