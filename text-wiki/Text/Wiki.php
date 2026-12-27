@@ -417,15 +417,6 @@ class Text_Wiki {
     private $_renderObjFormat = null;
 
     /**
-     * Parse rules that must be freshly instantiated per parse() call
-     * (e.g. legacy pre-snapshot-123 Tabview copies overlaid by historical
-     * conformance verifiers that do not reset per-document counters).
-     *
-     * @var array
-     */
-    private $_nonReusableParseRules = array();
-
-    /**
     *
     * The directory separator character.
     *
@@ -945,7 +936,7 @@ class Text_Wiki {
             if (! in_array($name, $this->disable)) {
 
                 // load the parsing object (reuse already-instantiated rule object)
-                if (!isset($this->parseObj[$name]) || isset($this->_nonReusableParseRules[$name])) {
+                if (!isset($this->parseObj[$name])) {
                     $this->loadParseObj($name);
                 }
 
@@ -1392,8 +1383,7 @@ class Text_Wiki {
         $rule = ucwords(strtolower($rule));
         $class = "Text_Wiki_Parse_$rule";
         if (isset($this->parseObj[$rule])
-            && $this->parseObj[$rule] instanceof $class
-            && !isset($this->_nonReusableParseRules[$rule])) {
+            && $this->parseObj[$rule] instanceof $class) {
             return;
         }
 
@@ -1412,10 +1402,6 @@ class Text_Wiki {
                 	"Parse rule '$rule' not found"
                 );
             }
-        }
-
-        if ($rule === 'Tabview' && !defined($class . '::REUSE_SAFE')) {
-            $this->_nonReusableParseRules[$rule] = true;
         }
 
         $this->parseObj[$rule] = new $class($this);

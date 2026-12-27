@@ -187,9 +187,6 @@ class Text_Wiki_Render {
      * REFCORR19 F1: resolve the current page's unix-name segment for local
      * file, resized-image, and stored-HTML URLs. Production populates
      * vars['pageName']; the offline harness supplies vars['page'] instead.
-     * Named resolvePageSegment() rather than pageSegment() so frozen
-     * before-overlay snapshots that declare private function pageSegment()
-     * remain valid under PHP 8 visibility checks.
      */
     protected function resolvePageSegment()
     {

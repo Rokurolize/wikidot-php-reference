@@ -11,8 +11,6 @@ require_once __DIR__ . '/../../Internal/WikidotInlineEdgeHelper.php';
  */
 class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
 
-    public const REUSE_SAFE = true;
-
     // A scored opener consumes the line breaks and indentation before it
     // (REFCORR222, REFCORR357). Preserve spaces at the end of the text line.
     // Pure LF runs have separate block-boundary handling below.
