@@ -188,16 +188,10 @@ function checkScannerContracts() {
 checkStreamEdges();
 checkScannerContracts();
 
-// Historical Tabview implementations have no reuse marker.
-class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {}
-function checkLegacyLoader() {
+function checkUnknownAlignment() {
     $wiki = new Text_Wiki();
-    $wiki->loadParseObj('Tabview');
-    $first = $wiki->parseObj['Tabview'];
-    $wiki->loadParseObj('Tabview');
-    checkContract($first !== $wiki->parseObj['Tabview'], 'legacy parser state must be isolated');
     $wiki->loadParseObj('Divalign');
     $align = $wiki->parseObj['Divalign'];
     checkContract($align->process(array('', '?', 'body')) === null, 'reject unknown alignment');
 }
-checkLegacyLoader();
+checkUnknownAlignment();

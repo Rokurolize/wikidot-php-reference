@@ -3,10 +3,8 @@
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -75,16 +73,6 @@ def run_batch(root, mode, cases):
     return out
 
 
-def baseline_tree():
-    tmp = tempfile.TemporaryDirectory(prefix='refcorr96-base-')
-    base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
-    return tmp, base
-
-
 def main():
     cases = load_jsonl(HERE / 'cases.jsonl')
     byid = {c['id']: c for c in cases}
@@ -133,11 +121,11 @@ def main():
         if cid not in SUPERSEDED_REFCORR136 and norm_html(got.get(cid, '')) != norm_html(cap['live_html']):
             capture_fail.append(cid + ':live-html-mismatch')
 
-    tmp, base = baseline_tree()
-    try:
-        baseline_raw = run_batch(base, 'render', cases)
-    finally:
-        tmp.cleanup()
+    from replay_predecessor import replay_predecessor
+    # The snapshot predates Stage 2, so its output is purified like the frozen renders.
+    baseline_raw = purify_stage2_map(ROOT, replay_predecessor(
+        HERE, 'snapshot-118', {snap: rel for snap, (rel, _) in RESTORE_MAP.items()},
+        lambda root, batch: run_batch(root, 'render', batch), cases))
     baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
 
     correction_fail = [cid for cid in corrections if cid not in SUPERSEDED_REFCORR136 and baseline.get(cid) == got.get(cid)]
