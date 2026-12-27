@@ -60,7 +60,9 @@ class Text_Wiki_Render_Xhtml extends Text_Wiki_Render {
                 $sentinel .= '_X';
             }
 
-            $protected = str_replace($delim, $sentinel, $this->wiki->source);
+            // Live's delimiter passes through U+FFFD while the text is escaped,
+            // so an authored U+FFFD comes out as a delimiter as well.
+            $protected = str_replace(array($delim, "\xEF\xBF\xBD"), $sentinel, $this->wiki->source);
 
             // convert the entities.  we silence the call here so that
             // errors about charsets don't pop up, per counsel from
@@ -71,7 +73,6 @@ class Text_Wiki_Render_Xhtml extends Text_Wiki_Render {
                 $escaped = @htmlspecialchars($protected, $quotes);
             }
 
-            // restore only the genuine delimiters
             $this->wiki->source = str_replace($sentinel, $delim, $escaped);
         }
     }

@@ -1,0 +1,35 @@
+{
+  "provenance": {
+    "round": "REFCORR407",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr407-mq076": {
+      "slug": "wpr-bh-mq261226-76",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-76",
+      "page_id": "1470397562",
+      "revision_id": "1549245750",
+      "timestamp": "2026-12-26T05:04:31Z",
+      "queue_id": "MQ076",
+      "source": "a�[[span]][[/span]]b\n\na�\n[[div]][[/div]]\nb",
+      "source_sha256": "566e6fdc7be3aca6d6a0faca1ca18ebee4f59ffcb26031ae701af3da8aee7ff1",
+      "saved_source_matches": true,
+      "live_html": "<p>a12b</p>\n<p>a3[[div]][[/div]]<br />\nb</p>",
+      "live_html_sha256": "43af786c73e2118edf1939883986cd4d28a7d19f055d5e3a164321509d8cf93c"
+    },
+    "refcorr407-mq107": {
+      "slug": "wpr-bh-mq261226-107",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq261226-107",
+      "page_id": "1470397875",
+      "revision_id": "1549246609",
+      "timestamp": "2026-12-26T06:05:08Z",
+      "queue_id": "MQ107",
+      "source": "@@@@\n\n�1[[Size large]]x[[/size]]",
+      "source_sha256": "df2d918eae6300ce13dd32fc4fd06073f869955a5402016699a9d97f366f30ed",
+      "saved_source_matches": true,
+      "live_html": "<p>2x</p>",
+      "live_html_sha256": "f364558349540c7c5d3e0e099a6543319b14c4225dec4cb017f7e49ca1d26ad5"
+    }
+  }
+}

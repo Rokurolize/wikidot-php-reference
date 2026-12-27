@@ -1207,267 +1207,6 @@ class Text_Wiki {
 
     /**
     *
-    * Render a document whose post-parse text contains a literal U+FFFD.
-    *
-    * pre() turns every U+FFFD into the delimiter byte, so a literal
-    * character is indistinguishable from a placeholder afterwards. This
-    * path escapes the same way pre() does, but remembers which delimiter
-    * bytes were original placeholders and which were literal characters.
-    * A real placeholder is still rendered. One literal delimiter sitting
-    * immediately in front of a placeholder leaks that token's fresh-
-    * document index (the in-document id minus the document's first id,
-    * plus one: live's counter presents the paragraph-end token as 2
-    * where a fresh reference document numbers it 1) and does not render
-    * the placeholder; every further placeholder with nothing between it
-    * and the previous one is swallowed the same way and its index is
-    * leaked too, which is how an entire adjacent run merges. The walk
-    * stops at the first gap or non-placeholder byte. Any other literal delimiter is dropped.
-    * Two or more literal delimiters in a row are dropped without a leak,
-    * and the following placeholder still renders. The resulting HTML is
-    * the input live's purifyHtml tidy pass repairs: it closes open
-    * blocks, drops an empty paragraph, removes a stray end tag, collapses
-    * the space a dropped character left behind, and turns a paragraph end
-    * trapped inside a heading into the break sequence live serves.
-    *
-    * @access private
-    *
-    * @param string $format The already-normalized format name.
-    *
-    * @return string The repaired XHTML, trimmed the way a page-content
-    * capture is stripped.
-    *
-    */
-
-    // PARITY-INVARIANT: Tier 4 — Do not over-clean literal U+FFFD recovery,
-    // origin-tagged delimiter tracking, token-index leak walks, or the Stage 2
-    // FFI libtidy repair (R-UFFFD-1 / REFCORR7 / REFCORR66 / REFCORR95).
-    function renderLiteralUfffdRecovery($format, $purify = true)
-    {
-        foreach (array_keys($this->parseObj) as $rule) {
-            $this->loadRenderObj($format, $rule);
-        }
-
-        $type = HTML_SPECIALCHARS;
-        $quotes = ENT_COMPAT | ENT_SUBSTITUTE;
-        if (is_object($this->formatObj[$format])) {
-            $type = $this->formatObj[$format]->getConf('translate', HTML_ENTITIES);
-            $quotes = $this->formatObj[$format]->getConf('quotes', ENT_COMPAT) | ENT_SUBSTITUTE;
-            $charset = $this->formatObj[$format]->getConf('charset', 'UTF-8');
-        }
-        if ($type === HTML_ENTITIES) {
-            $src = @htmlentities($this->source, $quotes, $charset);
-        } else {
-            $src = @htmlspecialchars($this->source, $quotes);
-        }
-        $src = str_replace("\xEF\xBF\xBD", $this->delim, $src);
-
-        // Rebuild the escaped stream while remembering whether every
-        // converted U+FFFD came from an original placeholder delimiter or
-        // from authored text. htmlspecialchars() substitutes the invalid
-        // 0xFF bytes of real placeholders as U+FFFD, so position arithmetic
-        // after escaping cannot recover the distinction.
-        $bytes = '';
-        $origin = '';
-        $raw = $this->source;
-        $appendChunk = function ($chunk) use (&$bytes, &$origin, $type, $quotes, $charset) {
-            $off = 0;
-            $len = strlen($chunk);
-            while (($at = strpos($chunk, "\xEF\xBF\xBD", $off)) !== false) {
-                $part = substr($chunk, $off, $at - $off);
-                $esc = $type === HTML_ENTITIES
-                    ? @htmlentities($part, $quotes, $charset)
-                    : @htmlspecialchars($part, $quotes);
-                $bytes .= $esc;
-                $origin .= str_repeat('T', strlen($esc));
-                $bytes .= "\xFF";
-                $origin .= 'L';
-                $off = $at + 3;
-            }
-            $part = substr($chunk, $off);
-            $esc = $type === HTML_ENTITIES
-                ? @htmlentities($part, $quotes, $charset)
-                : @htmlspecialchars($part, $quotes);
-            $bytes .= $esc;
-            $origin .= str_repeat('T', strlen($esc));
-        };
-        $pos = 0;
-        while (preg_match('/\xFF([0-9]+)\xFF/', $raw, $pm, PREG_OFFSET_CAPTURE, $pos)) {
-            $at = $pm[0][1];
-            if ($at > $pos) {
-                $appendChunk(substr($raw, $pos, $at - $pos));
-            }
-            $id = $pm[1][0];
-            $bytes .= "\xFF" . $id . "\xFF";
-            $origin .= 'O' . str_repeat('D', strlen($id)) . 'O';
-            $pos = $at + strlen($pm[0][0]);
-        }
-        if ($pos < strlen($raw)) {
-            $appendChunk(substr($raw, $pos));
-        }
-
-        $tokenIds = array_keys($this->tokens);
-        $firstTokenId = $tokenIds ? min($tokenIds) : 1;
-        $freshIndex = function ($id) use ($firstTokenId) {
-            return $id - $firstTokenId + 1;
-        };
-
-        $html = '';
-        $n = strlen($bytes);
-        $i = 0;
-        while ($i < $n) {
-            if ($bytes[$i] !== "\xFF") {
-                $j = $i;
-                while ($j < $n && $bytes[$j] !== "\xFF") {
-                    $j++;
-                }
-                // The REFCORR396 mark sits between a digit and a delimiter.
-                $run = substr($bytes, $i, $j - $i);
-                $html .= $j < $n && !empty($this->vars['ufffd_after_blanks'])
-                    ? preg_replace('/(?<=\d)\x02\z/', '', $run) : $run;
-                $i = $j;
-                continue;
-            }
-
-            if ($origin[$i] === 'O') {
-                $match = $this->matchOriginalToken($bytes, $origin, $i, $this->tokens);
-                if ($match !== null) {
-                    $html .= $this->renderTokenId($match['id']);
-                    $i = $match['next'];
-                } else {
-                    $i++;
-                }
-                continue;
-            }
-
-            // A literal followed by digits leading into a real placeholder
-            // collides with that placeholder's opening delimiter. When the
-            // authored digits name an existing token, live renders that token
-            // at the collision point. The scan is local rather than an original Wikidot
-            // pair cascade: the placeholder opening consumed as the closing
-            // delimiter leaves its document-local digits visible, malformed
-            // text remains in place, and later original placeholders still
-            // render at their own positions.
-            if ($i + 1 < $n && ctype_digit($bytes[$i + 1])) {
-                $digitEnd = $i + 1;
-                while ($digitEnd < $n && ctype_digit($bytes[$digitEnd])) {
-                    $digitEnd++;
-                }
-                $afterBlanks = $digitEnd < $n && $bytes[$digitEnd] === "\x02";
-                if ($afterBlanks) {
-                    $digitEnd++;
-                }
-                if ($digitEnd < $n && $bytes[$digitEnd] === "\xFF"
-                    && ($origin[$digitEnd] === 'O' || $origin[$digitEnd] === 'L')) {
-                    $collisionId = (int)substr($bytes, $i + 1, $digitEnd - $i - 1);
-                    if (isset($this->tokens[$collisionId])) {
-                        $html .= $this->renderTokenId($collisionId);
-                        $i = $digitEnd + 1;
-                        continue;
-                    }
-                    // REFCORR396: after a line of blanks live closes the pair
-                    // here, so the next placeholder still renders.
-                    if ($afterBlanks && $origin[$digitEnd] === 'L') {
-                        $html .= rtrim(substr($bytes, $i + 1, $digitEnd - $i - 1), "\x02");
-                        $i = $digitEnd + 1;
-                        continue;
-                    }
-                }
-            }
-
-            // A literal delimiter is dropped. When it sits immediately before
-            // a real placeholder, live's corrupted scan consumes that
-            // placeholder and exposes its document-local index; adjacent real
-            // placeholders are consumed into the same run. Two adjacent
-            // literal delimiters break the run before it starts.
-            if ($i + 1 < $n && $bytes[$i + 1] === "\xFF" && $origin[$i + 1] === 'L') {
-                while ($i < $n && $bytes[$i] === "\xFF" && $origin[$i] === 'L') {
-                    $i++;
-                }
-                continue;
-            }
-            $i++;
-            if ($i < $n && $bytes[$i] === "\xFF" && $origin[$i] === 'O') {
-                while ($i < $n && $bytes[$i] === "\xFF" && $origin[$i] === 'O') {
-                    $match = $this->matchOriginalToken($bytes, $origin, $i, $this->tokens);
-                    if ($match === null) {
-                        break;
-                    }
-                    $html .= (string)$freshIndex($match['id']);
-                    $i = $match['next'];
-                }
-                // REFCORR95 (#2499): the closing delimiter of the last consumed
-                // original token pairs with an immediately following literal
-                // delimiter, cancelling it so a subsequent real placeholder renders.
-                if ($i < $n && $bytes[$i] === "\xFF" && $origin[$i] === 'L') {
-                    $i++;
-                }
-            }
-        }
-        $src = $bytes;
-
-        $this->source = $src;
-        return $purify ? $this->purifyRecoveredHtml($html) : $html;
-    }
-
-    /**
-    *
-    * A real placeholder is an original delimiter, digits, and an original
-    * delimiter, naming a token this document actually created.
-    *
-    * @access private
-    *
-    * @return array|null id and the index just past the closing delimiter.
-    *
-    */
-
-    function matchOriginalToken($bytes, $origin, $i, $tokens)
-    {
-        $n = strlen($bytes);
-        if ($i >= $n || $bytes[$i] !== $this->delim || $origin[$i] !== 'O') {
-            return null;
-        }
-        $j = $i + 1;
-        if ($j >= $n || !ctype_digit($bytes[$j])) {
-            return null;
-        }
-        $k = $j;
-        while ($k < $n && ctype_digit($bytes[$k])) {
-            $k++;
-        }
-        if ($k >= $n || $bytes[$k] !== $this->delim || $origin[$k] !== 'O') {
-            return null;
-        }
-        $id = (int)substr($bytes, $j, $k - $j);
-        if (!isset($tokens[$id])) {
-            return null;
-        }
-        return array('id' => $id, 'next' => $k + 1);
-    }
-
-    /**
-    *
-    * Render one token id, or nothing when that rule has no renderer.
-    *
-    * @access private
-    *
-    * @param int $id The token id.
-    *
-    * @return string
-    *
-    */
-
-    function renderTokenId($id)
-    {
-        $rule = $this->tokens[$id][0];
-        $opts = $this->tokens[$id][1];
-        if (!isset($this->renderObj[$rule]) || !is_object($this->renderObj[$rule])) {
-            return '';
-        }
-        return $this->renderObj[$rule]->token($opts);
-    }
-
-    /**
-    *
     * Live's purifyHtml: wrap the fragment, run tidy as XHTML with no
     * indent and no wrap, and return the body. The capture extractor
     * strips the page-content text, so the body is trimmed.
@@ -1606,7 +1345,7 @@ class Text_Wiki {
 
     public function renderRaw($format = 'Xhtml')
     {
-        return $this->renderStage1($format, false);
+        return $this->renderStage1($format);
     }
 
     /**
@@ -1632,7 +1371,7 @@ class Text_Wiki {
                 $emptyPSentinel .= "\xEE\x80\x82";
             }
         }
-        $output = $this->renderStage1($format, true, $emptyPSentinel);
+        $output = $this->renderStage1($format, $emptyPSentinel);
         if ($this->isError($output)) {
             return $output;
         }
@@ -1648,13 +1387,12 @@ class Text_Wiki {
     * Internal Stage 1 renderer shared by renderRaw() and render().
     *
     * @param string $format Target output format.
-    * @param bool $purifyUfffd Whether literal-U+FFFD recovery runs purifyRecoveredHtml inline.
     *
     * @return mixed Rendered Stage 1 string or PEAR error object.
     *
     */
 
-    private function renderStage1($format, $purifyUfffd, $emptyPSentinel = null)
+    private function renderStage1($format, $emptyPSentinel = null)
     {
         // the rendering method we're going to use from each rule
         $format = ucwords(strtolower($format));
@@ -1672,14 +1410,6 @@ class Text_Wiki {
             $this->_renderObjFormat = $format;
         }
 
-        // A literal U+FFFD in post-parse text collides with the delimiter
-        // bytes once pre() runs (R-UFFFD-1). Live recovers that stream and
-        // then tidy-repairs it (WikiTransformation::purifyHtml). Documents
-        // with no literal U+FFFD take the original loop unchanged.
-        $trailingLiteral = '';
-        if (strpos($this->source, "\xEF\xBF\xBD") !== false) {
-            $output .= $this->renderLiteralUfffdRecovery($format, $purifyUfffd);
-        } else {
         // pre-rendering activity
         if (is_object($this->formatObj[$format])) {
             $output .= $this->formatObj[$format]->pre();
@@ -1689,59 +1419,50 @@ class Text_Wiki {
             'Divalign' => true, 'Center' => true, 'Blockquote' => true,
         );
 
-        // Linear C-level split on $this->delim replaces the byte-by-byte PHP
-        // loop: even indices are literal text outside delimiters; odd indices
-        // with a following closing delimiter ($p + 1 < $partCount) are token
-        // keys. An odd trailing delimiter leaves its tail unclosed and dropped,
-        // matching the original $in_delim state machine byte-for-byte.
-        $parts = explode($this->delim, $this->source);
-        $partCount = count($parts);
-        for ($p = 0; $p < $partCount; $p++) {
-            if (($p & 1) === 0) {
-                $chunk = $parts[$p];
-                if ($chunk !== '') {
-                    $output .= $chunk;
-                    $trailingLiteral .= $chunk;
-                }
-            } else {
-                if ($p + 1 >= $partCount) {
-                    break;
-                }
-                $key = $parts[$p];
-                    if ($key === '' || !ctype_digit($key) || !isset($this->tokens[(int)$key])) {
-                        continue;
-                    }
-                    $key = (int)$key;
-                    $rule = $this->tokens[$key][0];
-                    $opts = $this->tokens[$key][1];
-                    if (!isset($this->renderObj[$rule])) {
-                        $this->loadRenderObj($format, $rule);
-                    }
-                    $renderedToken = (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule]))
-                        ? $this->renderObj[$rule]->token($opts)
-                        : '';
-                    if ($trailingLiteral !== '' && $output !== '' && !ctype_space($output[strlen($output) - 1])) {
-                        $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
-                            || $rule === 'Horiz'
-                            || (isset($blockBoundaryRules[$rule])
-                                && isset($opts['type']) && ($opts['type'] === 'start' || substr($opts['type'], -6) === '_start'));
-                        if ($startsMeasuredBlockBoundary
-                            && trim($trailingLiteral) !== ''
-                            && $this->outputEndsWithBareInlineText($output)) {
-                            $output .= "\n";
-                        }
-                    }
-                    $output .= $renderedToken;
-                    if ($emptyPSentinel !== null
-                        && $rule === 'Paragraph'
-                        && isset($opts['type']) && $opts['type'] === 'start'
-                        && !empty($this->vars['preserveEmptyRawPairParagraphs'][$key])
-                        && $renderedToken === '<p>') {
-                        $output .= $emptyPSentinel;
-                    }
-                    $trailingLiteral = '';
+        // PARITY-INVARIANT: Tier 4 - live pairs delimiters from left to right,
+        // and authored ones count (see Text_Wiki_Render_Xhtml::pre()). An empty
+        // pair is consumed, a pair around an unknown number leaves the number,
+        // and a delimiter without a partner is dropped. An authored delimiter
+        // in front of a placeholder takes its opening delimiter, which is why
+        // the token number shows up as text (REFCORR407).
+        $trailingLiteral = '';
+        $parts = preg_split('/' . $this->delim . '(\d*)' . $this->delim . '/', $this->source, -1, PREG_SPLIT_DELIM_CAPTURE);
+        foreach ($parts as $p => $part) {
+            if (($p & 1) === 0 || !isset($this->tokens[$part])) {
+                $chunk = str_replace($this->delim, '', $part);
+                $output .= $chunk;
+                $trailingLiteral .= $chunk;
+                continue;
             }
-        }
+            $key = (int)$part;
+            $rule = $this->tokens[$key][0];
+            $opts = $this->tokens[$key][1];
+            if (!isset($this->renderObj[$rule])) {
+                $this->loadRenderObj($format, $rule);
+            }
+            $renderedToken = (isset($this->renderObj[$rule]) && is_object($this->renderObj[$rule]))
+                ? $this->renderObj[$rule]->token($opts)
+                : '';
+            if ($trailingLiteral !== '' && $output !== '' && !ctype_space($output[strlen($output) - 1])) {
+                $startsMeasuredBlockBoundary = ($rule === 'Paragraph' && isset($opts['type']) && $opts['type'] === 'start')
+                    || $rule === 'Horiz'
+                    || (isset($blockBoundaryRules[$rule])
+                        && isset($opts['type']) && ($opts['type'] === 'start' || substr($opts['type'], -6) === '_start'));
+                if ($startsMeasuredBlockBoundary
+                    && trim($trailingLiteral) !== ''
+                    && $this->outputEndsWithBareInlineText($output)) {
+                    $output .= "\n";
+                }
+            }
+            $output .= $renderedToken;
+            if ($emptyPSentinel !== null
+                && $rule === 'Paragraph'
+                && isset($opts['type']) && $opts['type'] === 'start'
+                && !empty($this->vars['preserveEmptyRawPairParagraphs'][$key])
+                && $renderedToken === '<p>') {
+                $output .= $emptyPSentinel;
+            }
+            $trailingLiteral = '';
         }
 
         // post-rendering activity
@@ -1846,14 +1567,6 @@ class Text_Wiki {
 
         // force the options to be an array
         settype($options, 'array');
-
-        if (!empty($this->vars['ufffd_after_blanks'])) {
-            array_walk_recursive($options, function (&$value) {
-                if (is_string($value)) {
-                    $value = preg_replace('/(?<=\d)\x02(?=\xEF\xBF\xBD|\xFF|\z)/', '', $value);
-                }
-            });
-        }
 
         // add the token
         $this->tokens[$id] = array(
