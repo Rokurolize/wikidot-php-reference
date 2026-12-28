@@ -60,7 +60,7 @@ class Text_Wiki_Render_Xhtml_Html extends Text_Wiki_Render {
     {
         // REFCORR418: a body that is one <iframe> is printed as it is. There is
         // no page to store for it.
-        $body = trim($options['text']);
+        $body = trim($options['text'], " \n\r\t\v\0");
         if (preg_match(self::SINGLE_IFRAME, $body)) {
             return $body;
         }
