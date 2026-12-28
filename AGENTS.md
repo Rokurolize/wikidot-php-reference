@@ -68,7 +68,7 @@ A round is data. Model it on the newest completed `conformance/refcorrNNN/` dire
 - Wikidot's `savePage` trims trailing whitespace and newlines on save, so probe sources ending in trailing `\n` or spaces will fail `saved_source_matches` on ViewSource read-back; avoid trailing whitespace in probe sources unless specifically testing save normalization. The parser itself keeps such whitespace, as live does inside a page: where a capture records `saved_source`, the round is rendered from that text.
 - Do not store copies of the parser from before the correction or renders made with it; git holds them.
 
-Classify cases accurately: `correction` for live-backed fixes, `variation` for mechanism movements that bound scope, and `control` for nonregression boundaries (do not claim live agreement for harness-derived controls). Make the narrowest parser or renderer change that reproduces live behavior; if a deployment boundary prevents reproducing a live quirk, document the evidence and deliberate divergence explicitly.
+Classify cases accurately: `correction` for live-backed fixes, `variation` for mechanism movements that bound scope, and `control` for nonregression boundaries (do not claim live agreement for harness-derived controls). Make the narrowest parser or renderer change that reproduces live behavior; if a deployment boundary prevents reproducing a live quirk, document the evidence and deliberate divergence explicitly. Such a case has role `divergence` and a `"diverges": "<reason>"` field in `cases.jsonl`; the checker then requires a capture and a render that differs from it (`refcorr414`).
 
 ### Superseding older conformance pins
 

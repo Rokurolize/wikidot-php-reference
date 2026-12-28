@@ -190,6 +190,22 @@ class TestRunConformance(unittest.TestCase):
         self.assertEqual(rounds.batch_input("k", {"source": "a "}, {}, {"saved_source": "a"})["source"], "a")
 
 
+    def test_a_deliberate_divergence_needs_a_capture_that_differs(self) -> None:
+        case = {"id": "c", "source": "a", "source_sha256": hashlib.sha256(b"a").hexdigest()}
+        diverging = {**case, "diverges": "a server limit"}
+        empty = {"source": "a", "live_html": "", "slug": "s", "page_id": "1", "revision_id": "2", "timestamp": "t", "saved_source_matches": True}
+
+        def problems(case, capture):
+            return " ".join(rounds.check_case(case, capture, "<p>a</p>", "<p>a</p>", True))
+
+        self.assertEqual(problems(diverging, empty), "")
+        self.assertIn("equals live", problems(diverging, {**empty, "live_html": "<p>a</p>"}))
+        self.assertIn("no capture", problems({**diverging, "live": False}, {}))
+        self.assertIn("no live_html", problems(diverging, {**empty, "live_html": None}))
+        self.assertIn("differs from live", problems(case, empty))
+        self.assertIn("no live_html", problems(case, empty))
+
+
 class TestRestrictedRender(unittest.TestCase):
     def test_bibliography_without_entries_does_not_need_the_bibitem_rule(self) -> None:
         source = "[[bibliography]]\nSources consulted\n[[/bibliography]]"

@@ -6,7 +6,7 @@ A round is a directory conformance/<name>/ with cases.jsonl, expected.json and c
 - the render equals expected.json, or the entry in conformance/superseded_overrides.json;
 - a page saved from a source with whitespace at its end is rendered from the trimmed text that Wikidot stored, where the capture or the override records it as saved_source;
 - a captured source is the source of the case, and its recorded hashes are right;
-- the render equals the live HTML of the capture.
+- the render equals the live HTML of the capture. A case with "diverges": "<reason>" records a page that this repository deliberately renders otherwise. It needs a capture, and the two must differ.
 
 Ids and hashes that Wikidot makes anew on each render are ignored where the recorded text comes from a live page. From round FIRST_STRICT_ROUND on, every case also needs a capture with full provenance, unless the case says "live": false.
 
@@ -98,10 +98,16 @@ def check_capture(case, capture, output, strict):
         recorded = capture.get(field + "_sha256")
         if recorded and isinstance(capture.get(field), str) and sha256(capture[field]) != recorded:
             yield f"wrong {field}_sha256 in the capture"
-    if isinstance(capture.get("live_html"), str) and not same_render(output, capture["live_html"]):
+    same = isinstance(capture.get("live_html"), str) and same_render(output, capture["live_html"])
+    if case.get("diverges"):
+        if same:
+            yield "the case says that it diverges, but the render equals live"
+    elif isinstance(capture.get("live_html"), str) and not same:
         yield f"differs from live\n  live: {capture['live_html']!r}\n  got:  {output!r}"
     if strict:
         missing = [name for name in ("source", "live_html", "slug", "page_id", "revision_id", "timestamp") if not capture.get(name)]
+        if case.get("diverges") and capture.get("live_html") == "":
+            missing.remove("live_html")  # The page came back empty.
         if missing:
             yield "the capture has no " + ", ".join(missing)
         if capture.get("saved_source_matches") is not True:
@@ -121,7 +127,7 @@ def check_case(case, capture, wanted, output, strict):
         yield f"differs from expected\n  want: {wanted!r}\n  got:  {output!r}"
     if capture:
         yield from check_capture(case, capture, output, strict)
-    elif strict and case.get("live", True):
+    elif strict and (case.get("live", True) or case.get("diverges")):
         yield "no capture"
 
 
