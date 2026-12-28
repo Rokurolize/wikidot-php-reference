@@ -53,29 +53,23 @@ class Text_Wiki_Render_Xhtml_Deflist extends Text_Wiki_Render {
         case 'list_start':
             $css = $this->formatConf(' class="%s"', 'css_dl');
             return "<dl$css>\n";
-            break;
 
         case 'list_end':
             return "</dl>\n";
-            break;
 
         case 'term_start':
             $css = $this->formatConf(' class="%s"', 'css_dt');
             return "<dt$css>";
-            break;
 
         case 'term_end':
             return "</dt>\n";
-            break;
 
         case 'narr_start':
             $css = $this->formatConf(' class="%s"', 'css_dd');
             return "<dd$css>";
-            break;
 
         case 'narr_end':
             return "</dd>\n";
-            break;
 
         default:
             return '';

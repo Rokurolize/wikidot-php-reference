@@ -30,28 +30,6 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
     	$class = $options['class'] ?? null;
     	$setTags = $options['set_tags'] ?? '';
 
-    	$allowedTypes = array(
-    		'edit',
-    		'edit-append',
-    		'edit-sections',
-    		'history',
-    		'print',
-    		'files',
-    		'tags',
-    		'source',
-    		'talk',
-    		'backlinks',
-    		'rename',
-    		'delete',
-    		'parent',
-    		'edit-meta',
-    		'watchers',
-    		'site-tools',
-    		'lock-page',
-    		'set-tags'
-
-    	);
-    	
     	$defaultText = array(
     		'edit' => _('edit'),
     		'edit-append' => _('append'),
@@ -97,10 +75,7 @@ class Text_Wiki_Render_Xhtml_Button extends Text_Wiki_Render {
 
     	);
     	
-    	//$jsOnload = array(
-    	//	'talk' => "this.href='/talk:'+WIKIREQUEST.info.pageUnixName; alert(this.href);"
-    	
-    	if(!in_array($type, $allowedTypes)){
+    	if (!isset($jsOnclick[$type])) {
     		return '<div class="error-block"><em>'.$type.'</em> is not a valid button type</div>';	
     	}
     	

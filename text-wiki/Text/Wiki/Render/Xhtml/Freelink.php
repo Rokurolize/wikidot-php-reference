@@ -14,18 +14,13 @@
   */
 
 /**
- * The wikilink render class.
- */
-require_once 'Text/Wiki/Render/Xhtml/Wikilink.php';
-
-/**
  * This class renders free links in XHTML.
  *
- * Two live-settled differences from the inherited Wikilink renderer are
+ * Two live-settled differences from the historical Wikilink renderer are
  * handled here (see conformance-refphp/link/freelink/SECTION.md): the
  * Wikilink new-page branch omitted the anchor from the href, whereas live and
  * ftml keep it, and a bare external URL target renders as an external href
- * rather than a local page slug. Everything else is the inherited behavior.
+ * rather than a local page slug.
  *
  * @category   Text
  * @package    Text_Wiki
@@ -34,7 +29,18 @@ require_once 'Text/Wiki/Render/Xhtml/Wikilink.php';
  * @version    Release: @package_version@
  * @link       http://pear.php.net/package/Text_Wiki
  */
-class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render_Xhtml_Wikilink {
+class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render {
+
+    public $conf = array(
+        'pages' => array(), // set to null or false to turn off page checks
+        'view_url' => 'http://example.com/index.php?page=%s',
+        'new_url'  => 'http://example.com/new.php?page=%s',
+        'new_text' => '?',
+        'new_text_pos' => 'after', // 'before', 'after', or null/false
+        'css' => null,
+        'css_new' => null,
+        'exists_callback' => null // call_user_func() callback
+    );
 
     function token($options)
     {

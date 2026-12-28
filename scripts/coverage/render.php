@@ -127,6 +127,36 @@ function checkFlickrSuccessPaths() {
     }
 }
 
+function checkEmbedPatternMerge() {
+    $tmp = sys_get_temp_dir() . '/tw-embed-' . bin2hex(random_bytes(8));
+    $dir = $tmp . '/conf/wikiparser/embed';
+    mkdir($dir, 0777, true);
+    try {
+        file_put_contents($dir . '/a.php', "<?php \$patterns = array('/first/');\n");
+        file_put_contents($dir . '/b.php', "<?php \$patterns = array('/second/');\n");
+        $root = dirname(__DIR__, 2);
+        $code = sprintf(
+            'define("WIKIDOT_ROOT", %s); set_include_path(%s . PATH_SEPARATOR . get_include_path()); require_once "Text/Wiki.php"; require_once "Text/Wiki/Render/Xhtml/Embed.php"; $e = new Text_Wiki_Render_Xhtml_Embed(new Text_Wiki()); echo json_encode($e->_patterns);',
+            var_export($tmp, true),
+            var_export($root . '/text-wiki', true)
+        );
+        $lines = array();
+        $exit = 0;
+        exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code), $lines, $exit);
+        checkContract($exit === 0, 'embed pattern merge subprocess failed');
+        $patterns = json_decode(implode("\n", $lines), true);
+        checkContract($patterns === array('/first/', '/second/'), 'embed pattern merge');
+    } finally {
+        @unlink($dir . '/a.php');
+        @unlink($dir . '/b.php');
+        @rmdir($dir);
+        @rmdir($tmp . '/conf/wikiparser');
+        @rmdir($tmp . '/conf');
+        @rmdir($tmp);
+    }
+}
+
 checkRenderOptions();
 checkFlickrSuccessPaths();
+checkEmbedPatternMerge();
 checkArchivedRenderers();

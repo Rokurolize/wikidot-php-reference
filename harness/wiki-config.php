@@ -62,6 +62,5 @@ function ref_configure_wiki($wiki) {
     );
     $wiki->setRenderConf($format, 'interwiki', 'sites', $interWikis);
     $wiki->setParseConf('interwiki', 'sites', $interWikis);
-    $wiki->disableRule('wikilink');
     return $wiki;
 }
