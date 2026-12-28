@@ -26,6 +26,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import conformance_index as index
 import conformance_rounds as rounds
 import live_sandbox_harness as lsh
+import record_live_modules as recorder
 import render_diff as rd
 import run_coverage as cov
 
@@ -221,6 +222,20 @@ class TestRestrictedRender(unittest.TestCase):
 class TestConformanceIndex(unittest.TestCase):
     def test_check_finds_no_problem(self) -> None:
         self.assertEqual(index.check(index.build(REPO_ROOT)), [])
+
+
+class TestRecordLiveModules(unittest.TestCase):
+    def test_only_ids_made_per_render_may_differ(self) -> None:
+        page = '<p>a.b</p><div id="u-tab1">x</div><span id="wiki-tab-0-1">y</span><a id="toc0">z</a>'
+        self.assertRegex(page, f"^{recorder.literal(page)}$")
+        self.assertNotRegex(page.replace("a.b", "acb"), f"^{recorder.literal(page)}$")
+        embed = '<div id="wiki-tabview-0a1b2c3d4e5f" class="yui-navset">'
+        other = embed.replace("0a1b2c3d", "ffffffff")
+        self.assertRegex(other, f"^{recorder.literal(embed)}$")
+
+    def test_a_listing_without_a_wrapper_needs_no_box(self) -> None:
+        self.assertIn("list-pages-box", recorder.gap('þmodule "listpages" x%3D%22y%22 þ'))
+        self.assertNotIn("list-pages-box", recorder.gap('þmodule "listpages" wrapper%3D%22no%22 þ'))
 
 
 class TestLiveSandboxHarness(unittest.TestCase):

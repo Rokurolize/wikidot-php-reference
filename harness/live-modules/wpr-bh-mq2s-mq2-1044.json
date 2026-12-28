@@ -1,0 +1,48 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-1044",
+ "page_id": "1470412103",
+ "revision_id": "1549288983",
+ "timestamp": "2026-12-28T12:54:16Z",
+ "modules": [
+  {
+   "marker": "þmodule \"ListUsers\" users%3D%22.%22+module_body%3D%22Thanks%2Bfor%2Bcoming%252C%2Buser%2B%2525%2525title%2525%2525%2521%22 þ",
+   "output": "\n\n<p>Thanks for coming, user scpaiueouiuiuiui!</p>\n\n"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22SCP-4529%22+module_body%3D%22%255B%255B%255BSCP-4529%257CSCP-4529%253A%2BA%2BWalk%2Bin%2Bthe%2BPark%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22SCP-4623%22+module_body%3D%22%255B%255B%255BSCP-4623%257CSCP-4623%253A%2BThe%2BBard%2B%2528Owl%2529%2Bof%2BEngland%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22SCP-4659%22+module_body%3D%22%255B%255B%255BSCP-4659%257CSCP-4659%253A%2BClose%2BEncounters%2Bof%2Bthe%2BSardonic%2BKind%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22manifest-327%22+module_body%3D%22%255B%255B%255Bmanifest-327%257CManifest%2B327%253A%2BVultures%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22barredowl%27s+Kick-Ass+Art+Page%22+module_body%3D%22%255B%255B%255Bbarredowl%2527s%2BKick-Ass%2BArt%2BPage%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22barredowl%27s+Spectacularly+Crafted+Author+Page%22+module_body%3D%22%255B%255B%255Bbarredowl%2527s%2BSpectacularly%2BCrafted%2BAuthor%2BPage%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22david-rosen-file%22+module_body%3D%22%255B%255B%255Bdavid-rosen-file%257CPersonnel%2BEvaluation%2BFile%2B-%2BDavid%2BRosen%255D%255D%255D%2B%2528%2523%2523green%257C%252B%2525%2525rating%2525%2525%2523%2523%252C%2B%2523%2523firebrick%257C%255E%255E...%255E%255E%2525%2525comments%2525%2525%2523%2523%253B%2Bw%252F%2B%255B%255B%252Auser%2BRJB_R%255D%255D%2529%250A%255B%255Bsize%2B80%2525%255D%255D%2523%2523grey%257C%252F%252FCreated%2Bon%2B%2525%2525created_at%2525%2525%252F%252F%2523%2523%255B%255B%252Fsize%255D%255D%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" separate%3D%22no%22+tags%3D%22scp%2C+-archived%2C+-in_rewrite%22+created_at%3D%22last+180+day%22+order%3D%22created_at+desc%22+rating%3D%22%3C%3D25%22+prependLine%3D%22%7C%7C%7E+Page%7C%7C%7E+Author%7C%7C%7E+Rating%7C%7C%7E+Comments%7C%7C%22+module_body%3D%22%257C%257C%2525%2525title_linked%2525%2525%257C%257C%2525%2525created_by%2525%2525%257C%257C%2525%2525rating%2525%2525%257C%257C%2525%2525comments%2525%2525%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th>Page</th>\n<th>Author</th>\n<th>Rating</th>\n<th>Comments</th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"listpages\" range%3D%22.%22+module_body%3D%22%253E%2B%2522%2525%2525title_linked%2525%2525%2522%2Bby%2B%2525%2525created_by%2525%2525%252C%2Bfrom%2Bthe%2B%255Bhttps%253A%252F%252Fscpwiki.com%2BSCP%2BWiki%255D.%2BSource%253A%2Bhttps%253A%252F%252Fscpwiki.com%252F%2525%2525fullname%2525%2525.%2BLicensed%2Bunder%2B%255Bhttps%253A%252F%252Fcreativecommons.org%252Flicenses%252Fby-sa%252F3.0%252F%2BCC%2BBY-SA%255D.%22 þ",
+   "output": "<div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<blockquote>\n<p>&quot;<a href=\"/wpr-bh-mq2s-mq2-1044\">MQ2-1044</a>&quot; by scpaiueouiuiuiui, from the <a href=\"https://scpwiki.com\">SCP Wiki</a>. Source: <a href=\"https://scpwiki.com/wpr-bh-mq2s-mq2-1044\">https://scpwiki.com/wpr-bh-mq2s-mq2-1044</a>. Licensed under <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA</a>.</p>\n</blockquote>\n</div>\n    \n    \n    \n    </div>"
+  }
+ ]
+}

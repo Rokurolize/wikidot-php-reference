@@ -1,0 +1,12 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-1886",
+ "page_id": "1470412809",
+ "revision_id": "1549291330",
+ "timestamp": "2026-12-28T15:34:12Z",
+ "modules": [
+  {
+   "marker": "þmodule \"MailForm\" to%3D%22aaaa+%28DUMMY%29%22+button%3D%22%22+module_body%3D%22%2523%2Bname%250A%2B%252A%2Bdefault%253A%2BO5-13%250A%2523%2Baffiliation%250A%2B%252A%2Bdefault%253A%2B%253CYOUR%2BPASSWORD%253E%22 þ",
+   "output": "<div class=\"mailform-box\" id=\"mailform-box-60780\">\n    <form id=\"mailform-60780\" action=\"javascript:WIKIDOT.modules.MailFormModule.listeners.send(null, '60780')\">\n        <table class=\"form\">\n                            <tr id=\"mailform-row-60780-name\">\n                    <td>\n                                                    name\n                                            </td>\n                    <td>\n                        <div class=\"field-error-message\"></div>\n                                                    <input name=\"name\" class=\"text\" type=\"text\" \n                                value=\"O5-13\"                                size=\"30\"                                                            />\n                                                                                                                                            </td>\n                </tr>\n                            <tr id=\"mailform-row-60780-affiliation\">\n                    <td>\n                                                    affiliation\n                                            </td>\n                    <td>\n                        <div class=\"field-error-message\"></div>\n                                                    <input name=\"affiliation\" class=\"text\" type=\"text\" \n                                value=\"&lt;YOUR PASSWORD&gt;\"                                size=\"30\"                                                            />\n                                                                                                                                            </td>\n                </tr>\n                    </table>\n        <div class=\"buttons\">\n            <input type=\"button\" value=\"Send\" onclick=\"WIKIDOT.modules.MailFormModule.listeners.send(event, '60780')\"/>\n        </div>\n    </form>\n    <div id=\"mailformdef-60780\" style=\"display: none;\">\n        92803a49d76c3cf9fc7595b51e804a8c_1798472053\n    </div>\n</div>"
+  }
+ ]
+}

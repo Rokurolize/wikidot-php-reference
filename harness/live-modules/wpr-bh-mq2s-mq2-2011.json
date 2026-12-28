@@ -1,0 +1,20 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-2011",
+ "page_id": "1470411803",
+ "revision_id": "1549288061",
+ "timestamp": "2026-12-28T11:47:14Z",
+ "modules": [
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22DrClef%22+separate%3D%22no%22+order%3D%22rating+desc%22+tags%3D%22%2Bscp+-co-authored%22+perPage%3D%22250%22+prependLine%3D%22%7C%7C%7C%7C%7E+SCPs+%28Highest+to+Lowest+Rated%29%7C%7C%22+module_body%3D%22%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\">SCPs (Highest to Lowest Rated)</th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" created_by%3D%22DrClef%22+separate%3D%22no%22+order%3D%22created_at+desc%22+tags%3D%22%2Btale+-co-authored%22+perPage%3D%22250%22+prependLine%3D%22%7C%7C%7C%7C%7E+Tales+%28Newest+on+Top%29%7C%7C%22+module_body%3D%22%257C%257C%2B%2525%2525title_linked%2525%2525%2B%257C%257C%2BRating%253A%2B%2525%2525Rating%2525%2525%2B%257C%257C%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n\n<table class=\"wiki-content-table\">\n<tr>\n<th colspan=\"2\">Tales (Newest on Top)</th>\n</tr>\n</table>\n\n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"listpages\" range%3D%22.%22+module_body%3D%22%253E%2B%2522%2525%2525title_linked%2525%2525%2522%2Bby%2BDrClef%252C%2Bfrom%2Bthe%2B%255Bhttps%253A%252F%252Fscpwiki.com%2BSCP%2BWiki%255D.%2BSource%253A%2Bhttps%253A%252F%252Fscpwiki.com%252F%2525%2525fullname%2525%2525.%2BLicensed%2Bunder%2B%255Bhttps%253A%252F%252Fcreativecommons.org%252Flicenses%252Fby-sa%252F3.0%252F%2BCC%2BBY-SA%255D.%22 þ",
+   "output": "<div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<blockquote>\n<p>&quot;<a href=\"/wpr-bh-mq2s-mq2-2011\">MQ2-2011</a>&quot; by DrClef, from the <a href=\"https://scpwiki.com\">SCP Wiki</a>. Source: <a href=\"https://scpwiki.com/wpr-bh-mq2s-mq2-2011\">https://scpwiki.com/wpr-bh-mq2s-mq2-2011</a>. Licensed under <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA</a>.</p>\n</blockquote>\n</div>\n    \n    \n    \n    </div>"
+  }
+ ]
+}
