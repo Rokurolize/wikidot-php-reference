@@ -4,7 +4,7 @@ The pages that `[[include]]` reads on the live sites, one file per page: `<site>
 
 The files hold the page source byte for byte as Wikidot serves it, and must not be reformatted.
 
-- `scp-wiki/` and `scp-int/`: the components, themes and info pages included by the queued captures, from the maintainers' local corpus of the live sites. The newest page revision among them is from 2026-10-28.
+- `scp-wiki/` and `scp-int/`: the components, themes, info pages and articles included by the queued captures, from the maintainers' local corpus of the live sites. The newest page revision among them is from 2026-10-28.
 - `05command/tech-hub-tag-list`: page 1306986460, revision 1549199144 (2026-12-23T00:28:47Z), sha256 `d8c5d424...`, read through ViewSource.
 - `sandbox-for-codex/system:page-tags`: page 1468644235, revision 1543860076 (2026-05-12T10:24:28Z), sha256 `b28a4b10...`, read through ViewSource.
 

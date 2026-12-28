@@ -1,0 +1,14 @@
+[[include :scp-wiki:component:listusers-1 users="."]]
+**Object Class:** [[span style="font-family: 'Andale Mono', 'Courier New', Courier, monospace; border: thin solid #0002; background-color: #0001; border-radius: 2px; text-transform: uppercase; padding-inline: 0.3ch;"]]\
+[[#ifexpr (%%number%% + 0) % 8==0 | Aleph | ]]\
+[[#ifexpr (%%number%% + 1) % 8==0 | Beta | ]]\
+[[#ifexpr (%%number%% + 2) % 8==0 | Gamma | ]]\
+[[#ifexpr (%%number%% + 3) % 8==0 | Null | ]]\
+[[#ifexpr (%%number%% + 4) % 8==0 | Zephyr | ]]\
+[[#ifexpr (%%number%% + 5) % 8==0 | Euclid | ]]\
+[[#ifexpr (%%number%% + 6) % 8==0 | Esoteric | ]]\
+[[#ifexpr (%%number%% + 7) % 8==0 | Junk | ]]\
+-[[span style="display: inline-flex; max-width: 5ch; text-wrap: nowrap; overflow-x: hidden; justify-content: end;"]]%%name%%[[/span]]-[[#expr %%number%% % 100]][[/span]]
+[[include :scp-wiki:component:listusers-2]]
+[!-- no object class --]
+[[include :scp-wiki:component:listusers-3]]
