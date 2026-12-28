@@ -32,7 +32,7 @@ C6. Resolution boundary (CORRECTED 2026-11-20, probe batches C5c-C5g). The C5b e
 ## Pipeline-frame notes (for later R2 stages)
 
 - Prefilter (rule 2) also: expands tabs to 4 spaces, empties whitespace-only lines, prepends \n and appends \n\n, compresses 3+ newlines to 2, strips the üü sequence. Tab expansion in particular is a whole-pipeline Wikidot convention with no ftml counterpart at the parse layer; flag for the Tier 2/3 work, not for the Include stage.
-- The fossil Include parse() recurses its substitution up to 5 passes (nested includes expand level by level). ftml's include() is one pass by design (deepwell re-invokes). The reference keeps the fossil recursion; the Lean models target ftml's single call, so this is a pipeline-frame difference, recorded here rather than harmonized.
+- The fossil Include parse() recurses its substitution up to 5 passes (nested includes expand level by level). ftml's include() is one pass by design (deepwell re-invokes). The reference keeps the fossil recursion; the Lean models target ftml's single call, so this is a pipeline-frame difference, recorded here rather than harmonized. (Update: live measurement in REFCORR420 showed that live expands up to 10 nested passes, leaving the 11th `[[include ...]]` literal, so `Include.php` now uses `< 10`.)
 
 ## Correction order and outcome (2026-11-20)
 

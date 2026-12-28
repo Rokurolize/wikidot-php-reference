@@ -44,14 +44,14 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
     // The page name may be empty only after a tab or a second space.
     public $regex = '/^\[\[include(?:\s|(?=\t))(?::([a-z0-9.\-]+):(?=\S))?([a-z0-9\s\-:_]+?)(\s+.*?)?\]\]$/ims';
 
-    // Included text may include other pages, up to five levels.
+    // Included text may include other pages, up to ten levels.
     function parse()
     {
         $level = 0;
         do {
             $before = $this->wiki->source;
             parent::parse();
-        } while ($before !== $this->wiki->source && ++$level < 5);
+        } while ($before !== $this->wiki->source && ++$level < 10);
     }
 
     function process($matches)

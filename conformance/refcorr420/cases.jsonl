@@ -1,0 +1,3 @@
+{"role": "correction", "id": "wpr-bh-incdepth-0", "slug": "wpr-bh-incdepth-0", "page_id": "1470410891", "source": "LEVEL0\n[[include wpr-bh-incdepth-1]]", "source_sha256": "d8836c331ac234e12c4058b91727ac2f1fe2f4f4689072ade9167c2175a96603"}
+{"role": "correction", "id": "wpr-bh-incdepth-2", "slug": "wpr-bh-incdepth-2", "page_id": "1470410887", "source": "LEVEL2\n[[include wpr-bh-incdepth-3]]", "source_sha256": "0109746d8a55d6d6edf4b8a3f3e8c19f7c5c8168dcbd33213b604297936636d7"}
+{"role": "control", "id": "wpr-bh-incdepth-7", "slug": "wpr-bh-incdepth-7", "page_id": "1470410873", "source": "LEVEL7\n[[include wpr-bh-incdepth-8]]", "source_sha256": "1b55f0e0c8f49800d030aed42e9b220d938cb890900c7133ce03f862f67ed2ba"}

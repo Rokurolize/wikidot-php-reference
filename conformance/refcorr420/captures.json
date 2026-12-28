@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "round": "REFCORR420",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false,
+    "source_capture": "handoff-incdepth-capture.json"
+  },
+  "cases": {
+    "wpr-bh-incdepth-0": {
+      "slug": "wpr-bh-incdepth-0",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-incdepth-0",
+      "page_id": "1470410891",
+      "revision_id": "1549285292",
+      "timestamp": "2026-12-28T07:58:49Z",
+      "source": "LEVEL0\n[[include wpr-bh-incdepth-1]]",
+      "source_sha256": "d8836c331ac234e12c4058b91727ac2f1fe2f4f4689072ade9167c2175a96603",
+      "saved_source_matches": true,
+      "live_html": "<p>LEVEL0</p>\n<p>LEVEL1</p>\n<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10<br />\n[[include wpr-bh-incdepth-11]]</p>",
+      "live_html_sha256": "2bdf84aecef7fe83e1c81cca1a0b0b8000737e5420d3d71496b4c3f83c0629b0"
+    },
+    "wpr-bh-incdepth-2": {
+      "slug": "wpr-bh-incdepth-2",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-incdepth-2",
+      "page_id": "1470410887",
+      "revision_id": "1549285279",
+      "timestamp": "2026-12-28T07:56:48Z",
+      "source": "LEVEL2\n[[include wpr-bh-incdepth-3]]",
+      "source_sha256": "0109746d8a55d6d6edf4b8a3f3e8c19f7c5c8168dcbd33213b604297936636d7",
+      "saved_source_matches": true,
+      "live_html": "<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11</p>\n<p>LEVEL12<br />\nEND</p>",
+      "live_html_sha256": "f5ef6849a33be8791a07f0971329b9e85e156a471253c53df1c374ecdbec220d"
+    },
+    "wpr-bh-incdepth-7": {
+      "slug": "wpr-bh-incdepth-7",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-incdepth-7",
+      "page_id": "1470410873",
+      "revision_id": "1549285218",
+      "timestamp": "2026-12-28T07:50:07Z",
+      "source": "LEVEL7\n[[include wpr-bh-incdepth-8]]",
+      "source_sha256": "1b55f0e0c8f49800d030aed42e9b220d938cb890900c7133ce03f862f67ed2ba",
+      "saved_source_matches": true,
+      "live_html": "<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11</p>\n<p>LEVEL12<br />\nEND</p>",
+      "live_html_sha256": "8ea0c89d8c662b8a55a222b9288ae7513a7e6735193e5ca1dbeecc679a50b0f2"
+    }
+  }
+}
