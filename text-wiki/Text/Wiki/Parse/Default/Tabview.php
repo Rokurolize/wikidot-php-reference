@@ -28,10 +28,20 @@
 
 class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
 
+    const OPENER = '(?>\[\[tab(?:\s.*?)?\]\])';
+    const CLOSER = '\[\[\/tab\]\]\s*';
+    const END = '\[\[\/(?:tabview|tabs)\]\]';
+
     /**
      * 
      * The regular expression used to find source text matching this
-     * rule.
+     * rule: the opener, a run of tabs, and the end. The run steps over
+     * an opener that follows a closer, so that an end within its title
+     * does not count, and it ends at the first closer before an end. If
+     * there is none, the first end in the text counts after all.
+     * 
+     * The steps are possessive. A repeated group for each tab would try
+     * every way to split a run without an end (REFCORR419).
      * 
      * @access public
      * 
@@ -39,7 +49,10 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
      * 
      */
     
-    public $regex = '/^\[\[(?:tabview|tabs)(\s.*?)?\]\]\s*((?:\[\[tab(\s.*?)?\]\].*?\[\[\/tab\]\]\s*)+)\[\[\/(?:tabview|tabs)\]\] */msi';
+    public $regex = '/^\[\[(?:tabview|tabs)(?>(\s.*?)?\]\]\s*(?=' . self::OPENER . '))('
+        . self::OPENER . '(?:' . self::CLOSER . self::OPENER . '|(?!' . self::CLOSER . self::END . ').)*+' . self::CLOSER
+        . '|' . self::OPENER . '.*?' . self::CLOSER
+        . ')' . self::END . ' */msi';
 
     private $_tabviewCounter;
     private $_endTabToken;
