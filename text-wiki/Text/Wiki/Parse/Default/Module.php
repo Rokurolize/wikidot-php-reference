@@ -43,7 +43,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     
     // The closer must start a line (REFCORR29), and a module without a body
     // leaves it as text.
-    public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
+    public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\]\s*\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
     /**
      * 
@@ -72,10 +72,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
 
     function process($matches) {
         $rawBody = isset($matches[3]) ? $matches[3] : '';
-        // REFCORR88 (#2219): a blank-line/whitespace-only body does not
-        // consume [[/module]] on live; leave the closer literal like an
-        // empty zero-byte body.
-        if ($rawBody !== '' && (trim($rawBody) === '' || $this->textHasTokenRule($rawBody, 'Html') || $this->textHasTokenRule($rawBody, 'Module'))) {
+        if ($this->textHasTokenRule($rawBody, 'Html') || $this->textHasTokenRule($rawBody, 'Module')) {
             $moduleName = trim($matches[1]);
             $attr = trim($matches[2]);
             $options = array('moduleName' => $moduleName, 'attr' => $attr,
