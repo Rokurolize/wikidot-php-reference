@@ -1,0 +1,32 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-1683",
+ "page_id": "1470412629",
+ "revision_id": "1549290633",
+ "timestamp": "2026-12-28T14:43:14Z",
+ "modules": [
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22scp-5470%22+module_body%3D%22%252B%252B%252B%2B%252B%2525%2525rating%2525%2525%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22scp-5094%22+module_body%3D%22%252B%252B%252B%2B%252B%2525%2525rating%2525%2525%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22scp-5304%22+module_body%3D%22%252B%252B%252B%2B%252B%2525%2525rating%2525%2525%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22scp-5403+module_body%3D%22%252B%252B%252B%2B%252B%2525%2525rating%2525%2525%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22six-and-a-first-half%22+module_body%3D%22%252B%252B%252B%2B%252B%2525%2525rating%2525%2525%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  },
+  {
+   "marker": "þmodule \"ListPages\" name%3D%22six-and-a-second-half%22+module_body%3D%22%252B%252B%252B%2B%252B%2525%2525rating%2525%2525%22 þ",
+   "output": "<div class=\"list-pages-box\">    \n    \n    \n    \n    </div>"
+  }
+ ]
+}

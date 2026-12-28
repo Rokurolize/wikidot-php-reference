@@ -1,0 +1,1 @@
+[[include :scp-sandbox-3:component:image-zoom-base name={$name}|caption={$caption}|width={$width}|width=300px|link={$link}|link=#|align={$align}|align=right]]

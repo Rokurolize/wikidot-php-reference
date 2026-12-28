@@ -1,0 +1,295 @@
+[[iftags +theme]]
+[[module css]]
+@import url("https://nu-scptheme.github.io/Black-Highlighter/css/min/normalize.min.css");
+@import url("https://nu-scptheme.github.io/Black-Highlighter/css/min/black-highlighter.min.css");
+:root {
+    --logo-image: url("https://scp-wiki.wdfiles.com/local--files/theme%3Ascp-human-resources/hrlogo.png");
+}
+
+.scp-image-block.block-right {
+    margin: 1em 0 1em 2em;
+}
+
+.scp-image-block a {
+    width: 100%;
+    min-width: 100%;
+}
+
+.scp-image-block img {
+    min-width: 100%;
+    border: 0.5rem solid rgba(var(--pale-gray-monochrome));
+    box-sizing: border-box;
+}
+
+#page-content > div.scp-image-block.block-right > a {
+    background-color: rgb(var(--gray-monochrome));
+}
+
+#page-content > div.scp-image-block.block-right > a > img {
+    padding: 1em;
+}
+[[/module]]
+[[include :scp-wiki:component:interwiki-style
+| priority=1
+| theme=https://nu-scptheme.github.io/Black-Highlighter/css/min/normalize.min.css
+]]
+
+[[include :scp-wiki:component:interwiki-style
+| priority=2
+| theme=https://nu-scptheme.github.io/Black-Highlighter/css/min/black-highlighter.min.css
+]]
+
+[[>]]
+[[module Rate]]
+[[/>]]
+
+[[=]]
++ Theme Colors
+[[/=]]
+
+[[include :scp-wiki:component:theme-squares -=-
+| color1-name=Depression
+| color1-variable=--gray-monochrome
+| color1-info=(75,115,17)
+| color1-has-light-text=1
+| color2-name=Corpo Green
+| color2-variable=--bright-accent
+| color2-info=(148,204,136)
+| color2-has-light-text=0
+| subcolor1-name=Light slate blue
+| subcolor1-variable=--pale-gray-monochrome
+| subcolor1-info=(157,186,226)
+| subcolor2-name=Faded Blue
+| subcolor2-variable=--light-gray-monochrome
+| subcolor2-info=(112,149,201)
+| subcolor3-name=Denim
+| subcolor3-variable=--dark-gray-monochrome
+| subcolor3-info=(49,91,15)
+| subcolor3-has-light-text=1
+| subcolor4-name=Sky
+| subcolor4-variable=--white-monochrome
+| subcolor4-info=(207,223,24)
+| subcolor5-name=Really dark blue
+| subcolor5-variable=--black-monochrome
+| subcolor5-info=(7,7,40)
+| subcolor5-has-light-text=1
+| subcolor6-name=Emerald City
+| subcolor6-variable=--dark-accent
+| subcolor6-info=(28,104,1)
+| subcolor6-has-light-text=1
+]]
+
+[[div class="scp-image-block block-right" style="max-width:300px;"]]
+[[image https://scp-wiki.wdfiles.com/local--files/theme%3Ascp-human-resources/hrlogo.png width="300px" link="http://dorktoast.wdfiles.com/local--files/scp%3Ahuman-resources/hrlogo.png"]]
+[[div class="scp-image-caption" style="max-width: 300px;"]]
+SCP Human Resources theme
+[[/div]]
+[[/div]]
+
++ Usage
+
+[[div_ style="display:flex;"]]
+[[image https://scp-wiki.wdfiles.com/local--files/theme%3Ablack-highlighter-theme/black-highlighter-logo.svg]]
+[[/div]]
+
+This theme is an extension of [[[theme:scp-offices-theme|SCP Offices Theme]]] by [[*user Woedenaz]].
+
+++ Note: This is a Black Highlighter based theme. You will need to import the Black Highlighter theme as well in order to use this theme. [[[theme:black-highlighter-theme|To learn more go here]]].
+
+On any wiki:
+
+[[div class="code"]]
+@@[[include :scp-wiki:theme:black-highlighter-theme]]@@
+@@[[include :scp-wiki:theme:scp-offices-theme]]@@
+@@[[include :scp-wiki:theme:scp-human-resources]]@@
+[[/div]]
+
++ Examples
+
+A horizontal rule can be created with 5 hyphens "@@-----@@" and extends across the whole page if it's not placed inside anything (eg a blockquote). The lines separating sections of this document are horizontal rules.
+
+-----
+
+Titles can be created by putting between one and six plus "+" at the start of the line
+
+[[collapsible show="+ Titles" hide="- Titles"]]
++ First Title
+
+++ Second Title
+
++++ Third Title
+
+++++ Fourth Title
+
++++++ Fifth Title
+
+++++++ Sixth Title
+[[/collapsible]]
+
+@@ @@
+
+[[tabview]]
+[[tab Tabulator]]
+This is a tab view.
+
+[[/tab]]
+[[tab Tabulation]]
+Hey look, more text here.
+
+How quaint.
+[[/tab]]
+[[tab Long Tab]]
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+
+This is a long tab. It contains a lot of text.
+[[/tab]]
+[[tab Empty Tab]]
+[[/tab]]
+[[tab Empty Tab]]
+[[/tab]]
+[[tab Empty Tab]]
+[[/tab]]
+[[tab Empty Tab]]
+[[/tab]]
+[[tab Empty Tab]]
+[[/tab]]
+[[tab Empty Tab]]
+[[/tab]]
+[[/tabview]]
+
+> This is a blockquote, created by putting "> " at the start of each line.
+>
+> More text
+> -----
+> That's a horizontal rule
+>
+>> Nested blockquotes
+
+||~ This is a ||~ table ||
+||You should know || how to make these ||
+||||already ||
+
+[[=]]
+[[span style="font-family: var(--header-font);"]]Header & Title font is Zilla Slab.[[/span]]
+[[span style="font-family: var(--body-font);"]]The Body and monospace font is IBM Plex Mono.[[/span]]
+[[/=]]
+
+@@ @@
+
+-----
+[[collapsible show="+ Show theme code" hide="- Hide theme code"]]
+[[code type="css"]]
+@import url('https://fonts.bunny.net/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+@supports(--css: variables) {
+
+    :root {
+    	/* Typefaces */
+    	--header-font: 'Zilla Slab', serif;
+    	--title-font: 'Zilla Slab', monospace;
+
+    	/* Standard Colors */
+
+    	--white-monochrome: 207, 223, 245;
+    	--pale-gray-monochrome: 157, 186, 226;
+    	--light-gray-monochrome: 112, 149, 201;
+    	--gray-monochrome: 75, 115, 171;
+    	--dark-gray-monochrome: 49, 91, 150;
+    	--black-monochrome: 7, 7, 40;
+    	--bright-accent: 128, 184, 116;
+    	--medium-accent: 61, 139, 44;
+    	--dark-accent: 28, 104, 12;
+
+    	--swatch-text-general: var(--swatch-text-dark);
+
+    	--link-color: var(--medium-accent);
+
+    	--logo-image: url("https://scp-wiki.wdfiles.com/local--files/theme%3Ascp-human-resources/hrlogo.png");
+    	--header-subtitle: "HUMAN RESOURCES DEPARTMENT";
+
+    	--background-gradient-color: 255, 242, 219;
+    	--rating-module-bg-color: var(--dark-accent);
+    	--rating-module-text-color: var(--bright-accent);
+    	--rating-module-plus-color: var(--bright-accent);
+    	--rating-module-negative-color: var(--bright-accent);
+
+    	scrollbar-color: rgba(var(--pale-gray-monochrome), 1) rgba(var(--dark-gray-monochrome), 0.50);
+
+    	--offset-from-page-top: 0rem;
+    }
+
+    #side-bar .heading p,
+    #interwiki .heading p {
+    	color: rgba(var(--black-monochrome), 1);
+    	font-family: 'Zilla Slab', serif;
+    	--text-shadow: none;
+    }
+
+    #interwiki div.menu-item a,
+    #side-bar div.menu-item a,
+    #side-bar div.menu-item .text {
+    	--wght: 500;
+    	font-weight: 500;
+    }
+
+    #search-top-box input.empty {
+    	color: rgba(var(--white-monochrome), 1);
+    }
+
+    #search-top-box-form input[type="submit"],
+    #search-top-box-form input[type="submit"]:focus,
+    #search-top-box-form input[type="submit"]:hover {
+    	color: rgb(var(--dark-accent));
+    }
+
+    #footer a {
+    	background: inherit;
+    	color: rgba(var(--white-monochrome), 1);
+    }
+
+    .collapsible-block-link {
+    	-webkit-text-decoration-color: rgb(var(--medium-accent));
+    	text-decoration-color: rgb(var(--medium-accent));
+    	-webkit-text-decoration: rgb(var(--medium-accent));
+    	text-decoration: rgb(var(--medium-accent));
+    }
+}
+[[/code]]
+[[/collapsible]]
+[[/iftags]]
+
+[[iftags +theme]]
+[[div style="display: none"]]
+[[include :scp-wiki:theme:scp-offices-theme]]
+[[/div]]
+[[/iftags]]
+[[module css]]
+@import url("https://scp-wiki.wdfiles.com/local--code/theme%3Ascp-human-resources/1")
+[[/module]]
+[[include :scp-wiki:component:interwiki-style
+| priority=4
+| theme=https://scp-wiki.wdfiles.com/local--code/theme%3Ascp-human-resources/1
+]]
+[!--
+Theme approved by Croquembouche 4/16/21
+--]

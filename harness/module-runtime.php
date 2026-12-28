@@ -66,7 +66,7 @@ function ref_recorded_modules($pageName) {
 }
 
 // The stylesheet goes to the page head. show="true" also prints it as a code
-// block.
+// block, which the module runs through Tidy itself.
 function ref_serve_css($encodedAttributes) {
     $attributes = Text_Wiki_Parse::getAttrs(urldecode($encodedAttributes));
     if (($attributes['show'] ?? '') !== 'true') {
@@ -79,5 +79,5 @@ function ref_serve_css($encodedAttributes) {
         'text' => urldecode($attributes['module_body'] ?? ''),
         'attr' => array('type' => 'css'),
     ));
-    return "\n\n" . trim($listing) . "\n";
+    return "\n\n" . Text_Wiki_Internal_Stage2Purifier::purifyStage2($listing) . "\n";
 }

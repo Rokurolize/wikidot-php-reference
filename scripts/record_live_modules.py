@@ -3,7 +3,7 @@
 
 ListPages, RecentPosts, TagCloud and similar modules print the state of the live site, which the harness cannot compute. This script renders a capture's source, lines the result up with its live HTML, and stores the text live put in place of each remaining module marker in harness/live-modules/<slug>.json. harness/module-runtime.php replays it.
 
-Everything outside the markers must already match the capture, so a rendering bug cannot be hidden in a recording.
+Everything outside the markers must already match the capture, so a rendering bug cannot be hidden in a recording. Ids and hashes that Wikidot makes anew on each render may differ, as in scripts/conformance_rounds.py.
 
 Usage: python3 scripts/record_live_modules.py CAPTURES.json CASE_ID...
 """
@@ -16,9 +16,17 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+from live_sandbox_harness import _NOISE_SUBSTITUTIONS
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "harness" / "live-modules"
 MARKER = re.compile(r'(þmodule "[^"]*"(?: \S* )?þ)')
+
+# The ids that each render makes anew, as patterns without groups of their own.
+NOISE = [re.sub(r"\((?!\?)", "(?:", pattern.pattern) for pattern, _ in _NOISE_SUBSTITUTIONS]
+ANY_NOISE = re.compile("|".join(f"({pattern})" for pattern in NOISE))
+# Live serves the scripts of a tabview from its own host.
+SCRIPTS = "/common--javascript/"
 
 
 def render(case, source):
@@ -31,7 +39,19 @@ def gap(marker):
     """Pattern for one module's output; a known opening tag separates it from its neighbours."""
     name = marker.split('"')[1].lower()
     box = {"listpages": "list-pages-box", "rate": "page-rate-widget-box"}.get(name)
+    if name == "listpages" and re.search(r"\bwrapper%3D%22no%22", marker, re.I):
+        box = None
     return rf'(<div class="{box}">.*?)' if box else r"(.*?)"
+
+
+def literal(html):
+    """Pattern for HTML from outside the modules."""
+    pattern, end = "", 0
+    for noise in ANY_NOISE.finditer(html):
+        pattern += re.escape(html[end : noise.start()]) + NOISE[noise.lastindex - 1]
+        end = noise.end()
+    pattern += re.escape(html[end:])
+    return pattern.replace(re.escape(SCRIPTS), r"(?:https?://d3g0gp89917ko0\.cloudfront\.net/v--[0-9a-f]+)?" + re.escape(SCRIPTS))
 
 
 def record(case_id, case):
@@ -57,7 +77,7 @@ def build(case_id, case):
     markers = pieces[1::2]
     if not markers:
         return None, f"{case_id}: no module marker left"
-    pattern = "".join(gap(p) if i % 2 else re.escape(p) for i, p in enumerate(pieces))
+    pattern = "".join(gap(p) if i % 2 else literal(p) for i, p in enumerate(pieces))
     match = re.fullmatch(pattern, case["live_html"].strip(), re.S)
     if match is None:
         return None, f"{case_id}: the page differs from its capture outside the modules; nothing recorded"

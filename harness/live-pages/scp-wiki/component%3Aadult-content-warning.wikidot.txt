@@ -1,0 +1,173 @@
+[[module CSS]]
+#page-content { position: relative; }
+ul.modal-wrapper {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    height: 0;
+    display: contents;
+}
+@keyframes fademodal {
+  99% { visibility: hidden; }
+  100% { visibility: visible; }
+}
+ul.modal-wrapper > li {
+    list-style: none;
+    position: absolute;
+    top: -0.1rem;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9;
+    transition: opacity 0.15s ease-out;
+    animation: 0.15s fademodal;
+    animation-fill-mode: forwards;
+}
+ul.modal-wrapper > li.unfolded {
+    visibility: visible;
+    opacity: 1;
+}
+ul.modal-wrapper > li.folded {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+div#u-adult-warning {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    color: black;
+    text-shadow: none;
+}
+div#u-adult-warning-content {
+    position: sticky;
+    top: 1rem;
+}
+
+div#u-adult-warning div#u-adult-header,
+div#u-adult-warning  div#u-adult-header p { font-weight: bold; }
+#page-content div#u-adult-warning a { color: #b01; }
+#page-content div#u-adult-warning a.newpage { color: #d61; }
+#page-content div#u-adult-warning a:not(.newpage):visited { color: #824; }
+
+#u-adult-warning .content-descriptor {
+    text-align: start;
+    max-width: max-content;
+    margin: 0 auto;
+    max-height: 45svh;
+    overflow-y: auto;
+}
+#u-adult-warning .content-descriptor br { display: none; }
+#u-adult-warning .content-descriptor span {
+    display: none;
+    margin: 0.75em 0;
+}
+#u-adult-warning .content-descriptor span::before {
+    content: "■";
+    margin-right: 0.5em;
+}
+#u-adult-warning .choice {
+    padding: 0.125em 0;
+}
+#u-adult-warning .footer-wikiwalk-nav {
+    display: flex;
+    justify-content: center;
+    grid-gap: 0.325em;
+    margin-top: 2.5rem;
+    background: unset;
+    color: inherit;
+}
+#u-adult-warning .footer-wikiwalk-nav span[class^="ww-{$"] { display: none; }
+[[/module]]
+
+
+[[ul class="modal-wrapper"]]
+[[li class="unfolded"]]
+[[div id="adult-warning"]]
+
+[[div id="adult-header"]]
+ADULT CONTENT
+[[/div]]
+
+[[div id="adult-warning-content"]]
+
+This article contains adult content that may not be suitable for all readers.
+[[div_ class="content-descriptor"]]
+[[span style="display: [[#ifexpr {$sexual-references} == 1 | block | none ]]"]]Sexual References: Features sexual themes or language, without the depiction of sexual acts.[[/span]]
+[[span style="display: [[#ifexpr {$sexually-explicit} == 1 | block | none ]]"]]Sexually Explicit: Description of sexual acts.[[/span]]
+[[span style="display: [[#ifexpr {$sexual-assault} == 1 | block | none ]]"]]Sexual Assault: Features non-consensual sexual acts.[[/span]]
+[[span style="display: [[#ifexpr {$gore} == 1 | block | none ]]"]]Gore: Depiction of blood, gore or mutilation of body parts.[[/span]]
+[[span style="display: [[#ifexpr {$child-abuse} == 1 | block | none ]]"]]Child Abuse: Features severe mistreatment of children.[[/span]]
+[[span style="display: [[#ifexpr {$self-harm} == 1 | block | none ]]"]]Self-Harm: Description of self-harm.[[/span]]
+[[span style="display: [[#ifexpr {$suicide} == 1 | block | none ]]"]]Suicide: Description of suicide.[[/span]]
+[[span style="display: [[#ifexpr {$torture} == 1 | block | none ]]"]]Torture: Description of torture.[[/span]]
+[[span style="display: [[#ifexpr {$custom} == 1 | block | none ]]"]]{$custom-content}[[/span]]
+[[span style="display: [[#ifexpr {$custom-2} == 1 | block | none ]]"]]{$custom-2-content}[[/span]]
+[[span style="display: [[#ifexpr {$custom-3} == 1 | block | none ]]"]]{$custom-3-content}[[/span]]
+[[/div]]
+
+If you are age 18 or above and wish to read such content, then you may click Continue to view said content.
+[[div_ class="foldable-list-container choice"]]
+[# Continue]
+[[/div]]
+[[div_ class="choice"]]
+[/ Back to Front Page]
+[[/div]]
+
+[[div_ class="footer-wikiwalk-nav"]]
+[[span class="ww-{$prev}"]]<< [[[{$prev}|]]] |[[/span]][[span class="ww-{$current}"]]{$current}[[/span]][[span class="ww-{$next}"]]| [[[{$next}|]]] >>[[/span]]
+[[/div]]
+
+[[/div]]
+
+[[/div]]
+[[/li]]
+[[/ul]]
+
+
+[[iftags +component]]
+[[div style="border: solid 2px #ededed; padding: 0.5rem; margin: 4px;"]]
+This is a component used by staff to mark content as adult.
+To use, put the following at the top of the page:
+
+[[div class="blockquote"]]
+@@[[include :scp-wiki:component:adult-content-warning@@
+|sexual-references=1
+|sexually-explicit=1
+|sexual-assault=1
+|gore=1
+|child-abuse=1
+|self-harm=1
+|suicide=1
+|torture=1
+|custom=1 |custom-content=Bespoke Content warning
+|custom-2=1 |custom-2-content=Bespoke Content warning
+|custom-3=1 |custom-3-content=Bespoke Content warning
+
+|prev=slug-of-previous-page
+|current=Title of current page
+|next=slug-of-next-page
+]]
+[[/div]]
+
+Omit any warning that doesn't apply by deleting that line of code. Addditionally, the Wikiwalk footer will not appear if no input is specified. If an SCP article ("SCP-XXX") needs to have content warnings for a description of sex and self-harm, the component should be changed to the following:
+
+[[div class="blockquote"]]
+@@[[include :scp-wiki:component:adult-content-warning@@
+|sexually-explicit=1
+|self-harm=1
+
+|prev=SCP-XXW
+|current=SCP-XXX
+|next=SCP-XXY
+]]
+[[/div]]
+
+Only use approved custom content warnings. Refer to the [[[Adult Content Warning Guide]]] or contact a member of the [https://05command.wikidot.com/curation-main Adult Content Curation team] for further information.
+
+For an article using listpages to display a series of fragment pages (LPT), put this component on the first fragment page.
+
+[[/div]]
+[[/iftags]]

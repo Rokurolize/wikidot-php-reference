@@ -1,0 +1,16 @@
+{
+ "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-1378",
+ "page_id": "1470412261",
+ "revision_id": "1549289489",
+ "timestamp": "2026-12-28T13:26:09Z",
+ "modules": [
+  {
+   "marker": "þmodule \"Rate\"þ",
+   "output": "<div class=\"page-rate-widget-box\"><span class=\"rate-points\">rating:&nbsp;<span class=\"number prw54353\">0</span></span><span class=\"rateup btn btn-default\"><a title=\"I like it\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)\">+</a></span><span class=\"cancel btn btn-default\"><a title=\"Cancel my vote\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)\">x</a></span></div>"
+  },
+  {
+   "marker": "þmodule \"Rate\"þ",
+   "output": "<div class=\"page-rate-widget-box\"><span class=\"rate-points\">rating:&nbsp;<span class=\"number prw54353\">0</span></span><span class=\"rateup btn btn-default\"><a title=\"I like it\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.rate(event, 1)\">+</a></span><span class=\"cancel btn btn-default\"><a title=\"Cancel my vote\" href=\"javascript:;\" onclick=\"WIKIDOT.modules.PageRateWidgetModule.listeners.cancelVote(event)\">x</a></span></div>"
+  }
+ ]
+}

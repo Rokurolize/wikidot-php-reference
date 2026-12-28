@@ -74,7 +74,7 @@ Live does not fail at the sizes recorded here. REFCORR24 saved 45 table pages, 3
 
 ### Empty pages
 
-A page with many unclosed `[[div]]` tags comes back from live with an empty `#page-content`, while this reference renders it.
+A page with many unclosed `[[div]]` tags, or a long tabview without a proper end, comes back from live with an empty `#page-content`, while this reference renders it.
 
 **Live:** REFCORR414 saved five pages. A page of 29 packed cases is empty, although each half of it renders as it does here. Two small pages isolate the cause: 24 `[[div]]` openers with one `[[/div]]` (662 characters) give an empty page, and the same openers with 24 closers (869 characters) render normally. REFCORR415 saved 15 more pages to find the boundary: with one closer, **10 openers render and 11 give an empty page**. Longer text or class names move the boundary, as they add backtracking.
 
@@ -82,7 +82,9 @@ A page with many unclosed `[[div]]` tags comes back from live with an empty `#pa
 
 **Limit value (local, inferred):** on PCRE2 10.49 with JIT off, a `pcre.backtrack_limit` between 26.9 and 29.6 million reproduces all 17 small pages of both rounds. The PHP default of 1,000,000 does not, because it already fails on 8 openers. With JIT on, no value reproduces them all. `pcre.recursion_limit` is not the cause: a page that needs a greater depth renders. The measurements and the script are in [REFCORR415](../conformance/refcorr415/CORRECTION-REFCORR415.md).
 
-**Unproven:** the exact setting and the version. A flip point pins the value of a limit, not a PHP or PCRE version, and other versions may count steps differently. Only PHP 8.6.1 with PCRE2 10.49 was run, so the evidence names no version, and it speaks against JIT only if live counts as 10.49 does. A limit on time is not excluded. Also, no round shows an empty page caused by another rule with a recursive pattern.
+**Unproven:** the exact setting and the version. A flip point pins the value of a limit, not a PHP or PCRE version, and other versions may count steps differently. Only PHP 8.6.1 with PCRE2 10.49 was run, so the evidence names no version, and it speaks against JIT only if live counts as 10.49 does. A limit on time is not excluded.
+
+**Tabview:** the original tabview pattern is not recursive, but a group repeated for each tab has the same effect when the tabview has no proper end. REFCORR427 measured 109 saved pages with a tabview on PCRE2 10.49 with JIT off: the 75 that live renders need at most 9.7 million steps, and the 34 that it leaves empty need at least 11.6 million. A limit of 10 million would explain them, but not the Div pages. No single value explains both, which suggests that live's PCRE counts steps differently from 10.49.
 
 This reference does not imitate the empty page. An empty capture from a page with several unclosed tags says nothing about the markup on it: split the page or close the tags, and capture again.
 
@@ -163,7 +165,7 @@ For parity with saved Wikidot pages, an implementation in any language must copy
 
 Do not copy:
 
-- PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one (REFCORR414, 415). They depend on server settings and page size and say nothing about the meaning of the markup.
+- PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one (REFCORR414, 415, 427). They depend on server settings and page size and say nothing about the meaning of the markup.
 - PHP warnings, deprecations and fatal errors.
 - The way this repository compensates: the ASCII sentinel, the scanner's memory, the renamed `<iframe>` attributes and the FFI calls.
 

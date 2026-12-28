@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR428",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr428-collapsible-in-list": {
+      "slug": "wpr-bh-b3-ulcol",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-b3-ulcol",
+      "page_id": "1470413216",
+      "revision_id": "1549292777",
+      "timestamp": "2026-12-28T17:19:47Z",
+      "source": "[[ul]][[collapsible]]a[[/collapsible]][[/ul]]\n\nseparator\n\n[[ul]]\n[[collapsible show=\"s\" hide=\"h\"]]\ntext\n[[/collapsible]]\n[[/ul]]\n\nseparator\n\n[[ol]]\n[[collapsible show=\"s\" hide=\"h\"]]\ntext\n[[/collapsible]]\n[[/ol]]",
+      "source_sha256": "7fd95aaaa35d7cb0d8c913be31e1f1258fb8355ac0ba95222394bb5b34e90ec3",
+      "saved_source_matches": true,
+      "live_html": "<ul>\n<li style=\"list-style: none; display: inline\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">+&nbsp;show&nbsp;block</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>a</p>\n</div>\n</div>\n</div>\n</li>\n</ul>\n<br />\nseparator\n<ul>\n<li style=\"list-style: none; display: inline\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p>text</p>\n</div>\n</div>\n</div>\n</li>\n</ul>\n<br />\nseparator\n<ol>\n<li style=\"list-style: none; display: inline\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">s</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">h</a></div>\n<div class=\"collapsible-block-content\">\n<p>text</p>\n</div>\n</div>\n</div>\n</li>\n</ol>\n<br />",
+      "live_html_sha256": "834e08e9c20876d13910463273dda8a8cf8fc345341c4a6a589f4be5a0059ad1"
+    }
+  }
+}
