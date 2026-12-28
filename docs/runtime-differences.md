@@ -16,7 +16,7 @@ Each statement has one of three kinds of support:
 | --- | --- | --- |
 | PHP | 8.6.1 CLI | Version unproven. The output follows defaults older than PHP 8.1 (see below). |
 | Regex engine | PCRE2 10.49, JIT on, `pcre.backtrack_limit=1000000`, `pcre.recursion_limit=100000` | Version, JIT state and limits unproven |
-| Tidy | libtidy 5.8.0 (`libtidy.so.58`) through FFI | Version unproven. An early study narrowed it to 5.4 or 5.8, which it could not tell apart ([adjudication](../conformance/refval/gallery/ADJUDICATION-CSUSPECT-CODEEMBED-9.md)). Two later captures differ from 5.8.0 (see [Tidy](#tidy-stage-2)). |
+| Tidy | libtidy 5.8.0 (`libtidy.so.58`) through FFI | Version unproven. An early study narrowed it to 5.4 or 5.8, which it could not tell apart ([adjudication](../conformance/refval/gallery/ADJUDICATION-CSUSPECT-CODEEMBED-9.md)). Later captures show that it does not know three attributes that 5.8.0 knows (see [Tidy](#tidy-stage-2)). |
 
 Check your own runtime with `php -v` and `php -i | grep -iE 'pcre|ffi'`.
 
@@ -29,7 +29,7 @@ Check your own runtime with `php -v` and `php -i | grep -iE 'pcre|ffi'`.
 | **Invalid UTF-8 with `ENT_SUBSTITUTE`** gives U+FFFD. | A token delimiter inside an email label appears as U+FFFD around the token number. | [`Email.php`](../text-wiki/Text/Wiki/Render/Xhtml/Email.php) passes `ENT_NOQUOTES \| ENT_SUBSTITUTE`. | REFCORR258, 350–355, 357–368, 404 |
 | **Delimiters during escaping.** Every parsed document contains `0xFF` delimiters, so escaping must neither empty the text nor lose them. | An authored U+FFFD acts as a delimiter, which can expose token numbers. | `Render/Xhtml.php` swaps delimiters and authored U+FFFD for an ASCII sentinel, escapes, then turns both into delimiters. | REFCORR407, 410, [U+FFFD family](../conformance-ufffd/CORRECTION-R-UFFFD-1.md) |
 | **Entity table.** PHP 8.1 kept `ENT_HTML401` as the default, but `ENT_HTML5` decodes more names. | `@<...>@` decodes HTML 4.01 names only; `&apos;` stays literal. | [`Parse/Default/Raw.php`](../text-wiki/Text/Wiki/Parse/Default/Raw.php) passes `ENT_HTML401`. | REFCORR88, 96, 99, 136 |
-| **Form feed in `trim()`.** PHP 8.6 strips `0x0C` by default; older versions do not. | A form feed before an attribute name is kept, so the attribute is dropped. A form feed at the start of an image `link` survives until Tidy. | `getAttrs()` in [`Parse.php`](../text-wiki/Text/Wiki/Parse.php) and [`List.php`](../text-wiki/Text/Wiki/Parse/Default/List.php) pass the old character list. | REFCORR109 (`ak-037`, `ak-077`) for `getAttrs()`; REFCORR345 for the image link. No round pins the `List.php` list. |
+| **Form feed in `trim()`.** PHP 8.6 strips `0x0C` by default; older versions do not. | A form feed before an attribute name is kept, so the attribute is dropped. A form feed at the start of an image `link` survives until Tidy. | `getAttrs()` in [`Parse.php`](../text-wiki/Text/Wiki/Parse.php) and the [`List`](../text-wiki/Text/Wiki/Parse/Default/List.php), [`Anchorlink`](../text-wiki/Text/Wiki/Parse/Default/Anchorlink.php), [`Div`](../text-wiki/Text/Wiki/Parse/Default/Div.php) and [`Span`](../text-wiki/Text/Wiki/Parse/Default/Span.php) rules pass the old character list. | REFCORR109 (`ak-037`, `ak-077`) for `getAttrs()`; REFCORR345 for the image link. No round pins the lists in the four rules. |
 | **Float formatting.** PHP's `precision` is 14 here. This is a setting, not a version change. | `[[#expr 1/3]]` prints `0.333333333333` (12 digits). | [`ExprEvaluator.php`](../text-wiki/Text/Wiki/Internal/ExprEvaluator.php) sets `precision` to 12 while formatting. | REFCORR91 |
 | **Static call of an instance method** is a fatal error since PHP 8.0. | Highlighted `[[code]]` works. | [`Code.php`](../text-wiki/Text/Wiki/Render/Xhtml/Code.php) creates the `Text_Highlighter` factory first. | [R2-CODE](../conformance/R2-CODE.md) (C1) |
 
@@ -90,9 +90,9 @@ Live sends every rendered page through Tidy, and so does [`Stage2Purifier.php`](
 | Wrapper | XHTML 1.0 Strict document with the page between two `<!--wrapdelimiter-->` comments | The conformance suite also passes with the Transitional doctype, so no round pins this choice. |
 | Encoding | UTF-8 | |
 | Options | `indent=0`, `output-xhtml=1`, `wrap=0`, `show-warnings=0`, `show-errors=0` | |
-| `preserve-entities` | `1` (the library default is `0`) | 106 of 400 suites failed without it (measured at `e91890a`). |
-| `tidyCleanAndRepair()` | not called | 96 of 400 suites failed when it was called. |
-| Saves | two, the second is used | Follows PHP's tidy extension, which saves once itself and again when the document is read as a string. |
+| `preserve-entities` | `1` (the library default is `0`) | 106 of 402 suites failed without it (measured at `8461100`). |
+| `tidyCleanAndRepair()` | not called | 96 of 402 suites failed when it was called. |
+| Saves | one | A second save, as PHP's tidy extension makes, changed nothing in 7,408 pages (REFCORR413). |
 
 The `tidy` command is not a substitute, because it runs the clean-and-repair step and decodes entities. If FFI or the library is missing, the purifier returns the unrepaired HTML without an error, which looks like a parser bug. Check with:
 
@@ -100,18 +100,17 @@ The `tidy` command is not a substitute, because it runs the clean-and-repair ste
 php -r '$t = FFI::cdef("char* tidyLibraryVersion(void);", "libtidy.so.58"); echo FFI::string($t->tidyLibraryVersion()), "\n";'
 ```
 
-### Workarounds in `Stage2Purifier.php`
+### Workaround in `Stage2Purifier.php`
 
-Only two corrections for library differences remain. Both show that live's Tidy does not behave exactly like 5.8.0.
+One correction for a library difference remains. libtidy 5.8.0 knows the boolean attributes `muted`, `open` and `playsinline`; live's older Tidy does not.
 
 | Case | libtidy 5.8.0 | Live | Evidence |
 | --- | --- | --- | --- |
-| `<iframe>` with `playsinline` or `open` and no value | `playsinline="playsinline"` | `playsinline=""` | Live HTML: `ak-026` in REFCORR108 (`playsinline`), `i183-embed-iframe-open-attr` in REFCORR123 (`open`). Pinned by REFCORR109, 123. |
-| Gallery: between the `lightbox-jquery.js` script and the next one | `</script>`, space, newline | `</script>`, newline | Live HTML: REFCORR128, 132, 369, 370, 378. Pinned by the same rounds and REFCORR103, 106. |
+| `<iframe>` with `muted`, `open` or `playsinline` and no value | `muted="muted"` | `muted=""` | Live HTML: REFCORR413 (all three), `ak-026` in REFCORR108 (`playsinline`), `i183-embed-iframe-open-attr` in REFCORR123 (`open`). Pinned by REFCORR109, 123, 413. |
 
-The first correction covers those two attributes only. `allowfullscreen` without a value becomes `allowfullscreen="allowfullscreen"` on live too (REFCORR88), and an explicit `playsinline="playsinline"` is left alone.
+`renameInIframes()` puts `new-` in front of these names before Tidy runs and takes it off afterwards, so 5.8.0 does not know them either. It changes attribute names inside `<iframe>` tags only, never text within an attribute value, and an explicit `playsinline="playsinline"` keeps its value. The REFCORR413 page tried all 35 boolean attributes on one `<iframe>`, and no others differ: `allowfullscreen` without a value becomes `allowfullscreen="allowfullscreen"` on live too (also REFCORR88).
 
-The file also does three things that are not corrections: it removes the wrapper and `<body>` tags, trims the result, and caches short fragments.
+The file also removes the wrapper and `<body>` tags and trims the result, which are not corrections.
 
 ### Behavior that comes from Tidy itself
 
@@ -130,7 +129,7 @@ No code imitates the following; libtidy 5.8.0 does it, and the rounds show the s
 
 ### Workarounds that were removed
 
-Four earlier workarounds turned out to hide parser errors. Do not add them back.
+Five earlier workarounds turned out to hide errors in the parser or the renderers. Do not add them back.
 
 | Workaround | Real cause | Removed in |
 | --- | --- | --- |
@@ -138,6 +137,7 @@ Four earlier workarounds turned out to hide parser errors. Do not add them back.
 | Removing the newline between empty headings | Live keeps the newline | REFCORR197 |
 | Moving reopened links into `<div class="code">` | The parser split one link into several | REFCORR350 (narrowed in REFCORR191) |
 | Sentinel that kept `<p></p>` for `@@@@ @@@@` | The parser removed the empty elements before Tidy saw them | REFCORR351 |
+| Removing the space after the gallery's `lightbox-jquery.js` script | The Gallery renderer printed a line break between its two `<script>` elements, and Tidy made a space of it | REFCORR413 |
 
 If output differs from live after Tidy, compare `harness/batch.php render-raw` with `render` first. Suspect the parser until a saved page shows that the same Stage 1 HTML leaves live's Tidy differently.
 
@@ -151,13 +151,13 @@ For parity with saved Wikidot pages, an implementation in any language must copy
 - The ASCII whitespace rules, with vertical tab and form feed treated separately from spaces.
 - 12-digit float output and the `[[#expr]]` error texts.
 - The pairing that results from regex backtracking.
-- Tidy's repairs, including the two cases where live differs from 5.8.0. Comparing with `render-raw` is not enough.
+- Tidy's repairs, including the three `<iframe>` attributes where live differs from 5.8.0. Comparing with `render-raw` is not enough.
 
 Do not copy:
 
 - PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one. They depend on server settings and page size and say nothing about the meaning of the markup.
 - PHP warnings, deprecations and fatal errors.
-- The way this repository compensates: the ASCII sentinel, the scanner's memory, the FFI calls and the fragment cache.
+- The way this repository compensates: the ASCII sentinel, the scanner's memory, the renamed `<iframe>` attributes and the FFI calls.
 
 When you capture live pages, save one case per page. Cases on a shared page can affect each other: REFCORR410 replaced a REFCORR108 expectation for that reason. An empty capture from a page with many cases is not evidence about any single one.
 
