@@ -74,9 +74,15 @@ Live does not fail at the sizes recorded here. REFCORR24 saved 45 table pages, 3
 
 ### Empty pages
 
-It has been reported that a page packed with many difficult cases can come back from live with an empty `#page-content`, while this reference renders it. An exhausted regex limit would explain that, since a null result erases the text as described above.
+A page with many unclosed `[[div]]` tags comes back from live with an empty `#page-content`, while this reference renders it.
 
-**Unproven:** no round in `conformance/` records such a page. The empty captures there are short sources whose constructs render to nothing, such as a false `[[iftags]]`. The limits of the live server are unknown as well. Do not treat a limit as the cause of an empty capture until a saved page shows that the same cases render when split up.
+**Live:** REFCORR414 saved five pages. A page of 29 packed cases is empty, although each half of it renders as it does here. Two small pages isolate the cause: 24 `[[div]]` openers with one `[[/div]]` (662 characters) give an empty page, and the same openers with 24 closers (869 characters) render normally.
+
+**Local:** the original Div pattern tries every nesting of the openers that have no closer. Each further one multiplies the backtracking by almost four, from about 110,000 steps for 6 openers to 23 million for 10. At the limit the replacement returns null, which erases the text as described above. This explains the empty pages, but it is an inference, because Wikidot does not show the error.
+
+**Unproven:** the limits of the live server. Also, no round shows an empty page caused by another rule with a recursive pattern.
+
+This reference does not imitate the empty page. An empty capture from a page with several unclosed tags says nothing about the markup on it: split the page or close the tags, and capture again.
 
 ## Tidy (Stage 2)
 
@@ -155,7 +161,7 @@ For parity with saved Wikidot pages, an implementation in any language must copy
 
 Do not copy:
 
-- PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one. They depend on server settings and page size and say nothing about the meaning of the markup.
+- PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one (REFCORR414). They depend on server settings and page size and say nothing about the meaning of the markup.
 - PHP warnings, deprecations and fatal errors.
 - The way this repository compensates: the ASCII sentinel, the scanner's memory, the renamed `<iframe>` attributes and the FFI calls.
 
