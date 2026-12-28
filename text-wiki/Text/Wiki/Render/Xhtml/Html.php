@@ -53,8 +53,17 @@ class Text_Wiki_Render_Xhtml_Html extends Text_Wiki_Render {
         return '/' . ($segment !== '' ? $segment . '/' : '') . 'html/' . $digest . '-' . $token;
     }
 
+    // Attributes are quoted, without a value, or a plain number.
+    const SINGLE_IFRAME = ';^<iframe(?:\s+[a-z0-9]+(?:=(?:"[^"<>]*"|\'[^\'<>]*\'|[0-9]+))?)+>\s*</iframe>$;Di';
+
     function token($options)
     {
+        // REFCORR418: a body that is one <iframe> is printed as it is. There is
+        // no page to store for it.
+        $body = trim($options['text'], " \n\r\t\v\0");
+        if (preg_match(self::SINGLE_IFRAME, $body)) {
+            return $body;
+        }
         // REFCORR19 F2: live (and FTML) render [[html]] as an iframe with the
         // html-block-iframe class, not as literal source text.
         $src = $this->getConf('src');
