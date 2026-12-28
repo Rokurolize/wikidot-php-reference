@@ -1,0 +1,9 @@
+{"role": "control", "id": "C002", "source": "[[toc]]# b", "source_sha256": "8851290da4975f0e5b14b7d3279ec94d9125853a6b92b40a44437cfafe5fa554", "probe_source": "[[toc]]# b"}
+{"role": "control", "id": "C008", "source": "[[toc]]====\nz", "source_sha256": "77861683273c8c8a06509e008a1388fd4224ea139ff160041fc4df7e91078171", "probe_source": "[[toc]]====\nz"}
+{"role": "control", "id": "C011", "source": "[[toc]]= b\nz", "source_sha256": "6e7c1368b29b424a5c1bd02f36707c075cc9d182be5ddc642eaed41c7d3874a5", "probe_source": "[[toc]]= b\nz"}
+{"role": "control", "id": "C016", "source": "[[toc]] _", "source_sha256": "8df214f83f8e4f302484381f3ca2702c978b8b172af819404f5e75bbcab68697", "probe_source": "[[toc]] _\n"}
+{"role": "control", "id": "C021", "source": "[[toc]]: t : d", "source_sha256": "16607a72180d2e95f15d81a11264caabd873e009850b4605c9c1d4b80bc4d367", "probe_source": "[[toc]]: t : d"}
+{"role": "control", "id": "C035", "source": "+ ``[[collapsible]]\nb\n[[/collapsible]]`` z", "source_sha256": "67b49aca5c9bec2ce015bf22039122b63526dfda79e650ff707f28c11b5ce52e", "probe_source": "+ ``[[collapsible]]\nb\n[[/collapsible]]`` z"}
+{"role": "control", "id": "C036", "source": "[[[sandbox:page|//[[footnoteblock]]//\nz]]]", "source_sha256": "8af2fabe674bcfd49c0079c02b463bc5aa3187d3e5c38c1793984c5fdf31c1f3", "probe_source": "[[[sandbox:page|//[[footnoteblock]]//\nz]]]"}
+{"role": "control", "id": "C048", "source": "+ [[footnoteblock]][[footnote]]b[[/footnote]]", "source_sha256": "8b89a7bc63cc19c25edf8279c91b77e1fc028f4864bc998564199c19ce26ef2f", "probe_source": "+ [[footnoteblock]][[footnote]]b[[/footnote]]"}
+{"role": "control", "id": "C054", "source": "+ [[collapsible]]\n[[span_]]b[[/span]]\n[[/collapsible]] z", "source_sha256": "70fb587badbc91dbc6b545b0f0e20ed069690cc457bf75637d6bb0577e00f24f", "probe_source": "+ [[collapsible]]\n[[span_]]b[[/span]]\n[[/collapsible]] z"}
