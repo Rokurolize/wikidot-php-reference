@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR426",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr426-active-iframe": {
+      "slug": "wpr-bh-b3-iframe",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-b3-iframe",
+      "page_id": "1470413219",
+      "revision_id": "1549292789",
+      "timestamp": "2026-12-28T17:20:27Z",
+      "source": "[[html]]\n<iframe src=\"https://example.com/a\" onload=\"void(0)\"></iframe>\n[[/html]]\n\nseparator\n\n[[html]]\n<iframe src=\"javascript:void(0)\"></iframe>\n[[/html]]",
+      "source_sha256": "2a5bdad98463d6b30def606dba7c7c4ef50397e38575d3dd9dfab88e865bee77",
+      "saved_source_matches": true,
+      "live_html": "<p><iframe src=\"/wpr-bh-b3-iframe/html/b555dcd6771708dc97df36c36f6c6dc0a1f17f67-134393134568795104\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p>separator</p>\n<p><iframe src=\"/wpr-bh-b3-iframe/html/58fd63ce3de79f73a92e2ac372a5dc3b8bb48e89-391716439794372134\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>",
+      "live_html_sha256": "b088d97f60cfa93deab143934bed9d519ae46413b18df54f5057d52261d97e53"
+    }
+  }
+}

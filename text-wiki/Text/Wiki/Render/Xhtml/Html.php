@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/ActiveContent.php';
+
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Html rule end renderer for Xhtml
@@ -59,9 +61,13 @@ class Text_Wiki_Render_Xhtml_Html extends Text_Wiki_Render {
     function token($options)
     {
         // REFCORR418: a body that is one <iframe> is printed as it is. There is
-        // no page to store for it.
+        // no page to store for it. One that can run a script is stored after
+        // all (REFCORR426).
         $body = trim($options['text'], " \n\r\t\v\0");
-        if (preg_match(self::SINGLE_IFRAME, $body)) {
+        if (preg_match(self::SINGLE_IFRAME, $body)
+            && !Text_Wiki_Internal_ActiveContent::hasEventHandler($body)
+            && !Text_Wiki_Internal_ActiveContent::hasScriptSource($body)
+        ) {
             return $body;
         }
         // REFCORR19 F2: live (and FTML) render [[html]] as an iframe with the

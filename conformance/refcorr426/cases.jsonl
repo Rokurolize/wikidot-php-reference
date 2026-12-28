@@ -1,0 +1,1 @@
+{"role": "correction", "id": "refcorr426-active-iframe", "slug": "wpr-bh-b3-iframe", "page_id": "1470413219", "source": "[[html]]\n<iframe src=\"https://example.com/a\" onload=\"void(0)\"></iframe>\n[[/html]]\n\nseparator\n\n[[html]]\n<iframe src=\"javascript:void(0)\"></iframe>\n[[/html]]", "source_sha256": "2a5bdad98463d6b30def606dba7c7c4ef50397e38575d3dd9dfab88e865bee77"}
