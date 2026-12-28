@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR413",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr413-iframe-booleans": {
+      "slug": "wpr-bh-arch3-a02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch3-a02",
+      "page_id": "1470410211",
+      "revision_id": "1549283504",
+      "timestamp": "2026-12-28T05:26:34Z",
+      "probe_id": "iframe-booleans",
+      "source": "[[embed]]\n<iframe src=\"http://e.com\" allowfullscreen async autofocus autoplay checked compact controls declare default defer disabled formnovalidate hidden inert ismap itemscope loop multiple muted nohref nomodule noresize noshade novalidate nowrap open playsinline readonly required reversed scoped seamless selected truespeed typemustmatch></iframe>\n[[/embed]]\n\n[[embed]]\n<iframe src=\"http://e.com\" open=\"open\" playsinline=\"playsinline\"></iframe>\n[[/embed]]\n\n[[embed]]\n<iframe src=\"http://e.com\" open=\"\" playsinline=\"\"></iframe>\n[[/embed]]\n\n[[embed]]\n<iframe src=\"http://e.com\" title=\"a open b\" open></iframe>\n[[/embed]]",
+      "source_sha256": "393c816c8bb7f4461232fec1b8b78a924f378ebe1f81e4c9ce3dcccf245d6939",
+      "saved_source_matches": true,
+      "live_html": "<p><iframe src=\"http://e.com\" allowfullscreen=\"allowfullscreen\" async=\"async\" autofocus=\"\" autoplay=\"\" checked=\"checked\" compact=\"compact\" controls=\"\" declare=\"declare\" default=\"\" defer=\"defer\" disabled=\"disabled\" formnovalidate=\"\" hidden=\"\" inert=\"\" ismap=\"ismap\" itemscope=\"itemscope\" loop=\"\" multiple=\"multiple\" muted=\"\" nohref=\"nohref\" nomodule=\"\" noresize=\"noresize\" noshade=\"noshade\" novalidate=\"\" nowrap=\"nowrap\" open=\"\" playsinline=\"\" readonly=\"readonly\" required=\"\" reversed=\"\" scoped=\"\" seamless=\"\" selected=\"selected\" truespeed=\"\" typemustmatch=\"\"></iframe></p>\n<p><iframe src=\"http://e.com\" open=\"open\" playsinline=\"playsinline\"></iframe></p>\n<p><iframe src=\"http://e.com\" open=\"\" playsinline=\"\"></iframe></p>\n<p><iframe src=\"http://e.com\" title=\"a open b\" open=\"\"></iframe></p>",
+      "live_html_sha256": "7b5194904a11173d90cb9607b11493dd946823c0e82014d4d8323a976714adab"
+    }
+  }
+}

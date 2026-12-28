@@ -1117,17 +1117,11 @@ class Text_Wiki {
     * rule, and may or may not be common to other rule options.  Typical
     * options keys are 'text' and 'type' but may include others.
     *
-    * @param boolean $id_only If true, return only the token number, not
-    * a delimited token string.
-    *
-    * @return string|int By default, return the number of the
-    * newly-created token array element with a delimiter prefix and
-    * suffix; however, if $id_only is set to true, return only the token
-    * number (no delimiters).
+    * @return string The number of the new token, between delimiters.
     *
     */
 
-    function addToken($rule, $options = array(), $id_only = false)
+    function addToken($rule, $options = array())
     {
         // Increment this document's token id. parse() resets it with the
         // token array, so independent renders in one PHP process number their
@@ -1143,14 +1137,7 @@ class Text_Wiki {
             1 => $options
         );
 
-        // return a value
-        if ($id_only) {
-            // return the last token number
-            return $id;
-        } else {
-            // return the token number with delimiters
-            return $this->delim . $id . $this->delim;
-        }
+        return $this->delim . $id . $this->delim;
     }
 
     /**

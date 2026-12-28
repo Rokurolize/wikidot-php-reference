@@ -351,7 +351,7 @@ def check_stage2_tidy_active(repo_root: Path = REPO_ROOT, php_bin: str = "php") 
     """Verify PHP CLI FFI + libtidy.so.58 Stage 2 purification is active."""
     probe_code = (
         "require_once 'text-wiki/Text/Wiki/Internal/Stage2Purifier.php';"
-        "echo Text_Wiki_Internal_Stage2Purifier::purifyRecoveredHtml('<p><b>x</p>');"
+        "echo Text_Wiki_Internal_Stage2Purifier::purifyStage2('<p><b>x</p>');"
     )
     try:
         proc = subprocess.run(

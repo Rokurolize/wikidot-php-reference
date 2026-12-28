@@ -17,7 +17,7 @@ Work only in this fork (`Rokurolize/wikidot-php-reference`). Upstream `scpwiki` 
 
 ## Runtime and frequent commands
 
-Full-fidelity rendering requires PHP 8 with CLI FFI enabled and `libtidy.so.58` (libtidy 5.8.0), plus Python 3 for verifiers. Because Stage 2 `libtidy.so.58` purification runs unconditionally on every render, missing FFI or `libtidy.so.58` causes `Text_Wiki_Internal_Stage2Purifier::purifyRecoveredHtml()` to return the unrepaired Stage 1 HTML fragment, which will fail post-Tidy verifiers and masquerade as a parser diff—confirm FFI and `libtidy.so.58` are active before diagnosing render mismatches. The stock `tidy` CLI uses a different repair pipeline and is not an equivalent oracle. Run verifiers inside the real git checkout because many inspect git tags and history.
+Full-fidelity rendering requires PHP 8 with CLI FFI enabled and `libtidy.so.58` (libtidy 5.8.0), plus Python 3 for verifiers. Because Stage 2 `libtidy.so.58` purification runs unconditionally on every render, missing FFI or `libtidy.so.58` causes `Text_Wiki_Internal_Stage2Purifier::purifyStage2()` to return the unrepaired Stage 1 HTML fragment, which will fail post-Tidy verifiers and masquerade as a parser diff—confirm FFI and `libtidy.so.58` are active before diagnosing render mismatches. The stock `tidy` CLI uses a different repair pipeline and is not an equivalent oracle. Run verifiers inside the real git checkout because many inspect git tags and history.
 
 Run commands from the repository root. Wrap ad-hoc harness probes with a short timeout (e.g. `timeout 5`) so a malformed-input loop cannot wedge the session:
 
@@ -85,7 +85,7 @@ Structural cleanup, modularization, or performance work in `text-wiki/` or `harn
 | --- | --- | --- | --- |
 | **Tier 1** | Pure equivalence | Dead-code removal, linear-time indexing, local cleanup, docs/comments | Byte-identical `expand`, `tokens`, and `render` output; zero token-ID or HTML drift |
 | **Tier 2** | Quirk-parameterized primitives | The shared scanner, tag attributes, page names | Parameterize every rule-specific live quirk per caller; do not normalize away edge cases |
-| **Tier 3** | Stage 1 / Stage 2 Tidy split | Isolating parse/raw-render (Stage 1) from unconditional FFI `libtidy.so.58` repair (Stage 2 in `Text/Wiki/Internal/Stage2Purifier.php`) | Preserve exact Stage 1 bytes (`render-raw`), unconditional Stage 2 execution (`purifyStage2()`), `<iframe>` boolean attribute shims (`playsinline=""`, `open=""`), gallery `lightbox-jquery.js` `</script>` spacing shim, and FFI tidy config (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, two save passes, no `tidyCleanAndRepair`) |
+| **Tier 3** | Stage 1 / Stage 2 Tidy split | Isolating parse/raw-render (Stage 1) from unconditional FFI `libtidy.so.58` repair (Stage 2 in `Text/Wiki/Internal/Stage2Purifier.php`) | Preserve exact Stage 1 bytes (`render-raw`), unconditional Stage 2 execution (`purifyStage2()`), the `<iframe>` boolean attributes that live's older Tidy does not know (`muted=""`, `open=""`, `playsinline=""`), and FFI tidy config (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, no `tidyCleanAndRepair`) |
 | **Tier 4** | Parity-invariant zones | Code marked `// PARITY-INVARIANT:` in `text-wiki/Text/Wiki.php` (`$rules` order, delimiter pairing in `renderStage1()`) | Off-limits to cleanup refactors; behavioral changes require live-backed evidence and a dedicated `REFCORR` round |
 
 **Merge gate completion criteria:**
