@@ -2,7 +2,6 @@
 """Verify REFCORR91 live-parity pins across #2338, #2339, #2342 (10 J7 Expr/Ifexpr behaviors), and #2343."""
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -52,10 +51,8 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr91-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
+    archive = subprocess.check_output(['git', 'archive', 'snapshot-113', 'text-wiki', 'harness', 'wikidot-root'], cwd=ROOT)
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
     return tmp, base
 
 

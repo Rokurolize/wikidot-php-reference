@@ -44,25 +44,11 @@ class Text_Wiki_Render_Xhtml_Blockquote extends Text_Wiki_Render {
 
     function token($options)
     {
-        $type = $options['type'];
-
-        // R2-BLOCK C1: original Wikidot pretty-printed nested blockquotes with four
-        // spaces per level. Live (saved-page probes and ftml's corpus pins)
-        // emits no such padding, and the level is not part of the observable
-        // blockquote shape, so the padding is removed. $level stays in the
-        // token options for downstream compatibility.
-
-        // pick the css type
-        $css = $this->formatConf(' class="%s"', 'css');
-
-        // starting
-        if ($type == 'start') {
-            return "<blockquote$css>";
+        // The indentation shows only where an inline element crosses the edge of the quote.
+        $indent = str_repeat('    ', $options['level']);
+        if ($options['type'] == 'start') {
+            return "$indent<blockquote" . $this->formatConf(' class="%s"', 'css') . '>';
         }
-
-        // ending
-        if ($type == 'end') {
-            return ($options["level"] > 0 ? "\n" : "") . "</blockquote>\n";
-        }
+        return "$indent</blockquote>\n";
     }
 }

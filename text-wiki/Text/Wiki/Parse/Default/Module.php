@@ -41,21 +41,8 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
      * 
      */
     
-    // REFCORR29: the body closer is a block closer and is line-start
-    // anchored on live. Without the anchor a quoted example such as
-    // "> [[/module]]" later in the page closes an earlier standalone
-    // module and swallows the intervening body (JP corpus oem-hub).
-    // R2 MODULE CORRECTION (2026-11-20): original Wikidot's optional body group used
-    // (.*?), so an empty body still consumed the [[/module]] closer. Live
-    // leaves that closer as literal text for both unknown and known modules
-    // (probes muse-probe-r2mod-module-mod-probe-unknown-empty-body and
-    // -mod-probe-known-empty-body; ftml's own pin
-    // test/module/css-empty-module-paragraph-break/wikidot.html shows the
-    // same literal closer). Requiring one or more body characters makes the
-    // closer survive when the body is empty; non-empty bodies and all other
-    // matching behavior are unchanged.
-    // REFCORR85: live accepts one-or-more whitespace bytes between `module`
-    // and the module name.
+    // The closer must start a line (REFCORR29), and a module without a body
+    // leaves it as text.
     public $regex = "/^\[\[module\s+([a-z0-9_\-\/]+)(\s+.*?)?\]\] *\n(?:(.+?)^\[\[\/module\]\])?/ism";
 
     /**
@@ -118,30 +105,9 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
 
         $out = "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n";
 
-        // C-SUSPECT-XRULE-3: when an earlier *block* rule (Code) has claimed
-        // part of the body, live leaves that body and the literal closer in
-        // the source after the unknown-module error (probe
-        // muse-probe-suspect-xrule-x19-module-code); the error token alone is
-        // not the whole claim there.
-        // REFCORR7 (SUSPECT4-C S11 inc-mod / S14 inc-css): a Raw token in the
-        // body is different. Include splices @@...@@ into the module body and
-        // Raw claims it before Module runs; live consumes that token with the
-        // closer and emits only the module result (error block for an unknown
-        // module, a style element for css). The old delimiter test re-emitted
-        // the raw span and the literal [[/module]] into #page-content, which
-        // live never does. Re-emit only when the body holds a Code token, and
-        // leave a Raw-token body to the module token.
-        $reemit = $this->textHasTokenRule($body, 'Code');
-        if ($reemit) {
-            // REFCORR9 C-R5B-P3-3: the opener/closer regex is case-insensitive
-            // (/ism), so the authored closer spelling must survive the Code-
-            // token re-emit. The regex match ends at the closer, whose ASCII
-            // byte length is fixed at 11 ([[/module]]); carry those exact
-            // matched bytes instead of concatenating a hard-coded lowercase
-            // literal. The Code-only gate above (REFCORR7 Raw suppression,
-            // REFCORR8 narrowing) and the token wire shape are unchanged.
-            $closer = substr($matches[0], -11);
-            $out .= $matches[3] . $closer;
+        // A body that holds code is printed after the module, with its closer.
+        if ($this->textHasTokenRule($body, 'Code')) {
+            $out .= $matches[3] . substr($matches[0], -strlen('[[/module]]'));
         }
 
         return $out;

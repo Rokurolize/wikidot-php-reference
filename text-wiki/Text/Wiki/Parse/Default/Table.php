@@ -49,7 +49,7 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
     * 
     */
     
-    public $regex = '/\n((\|\|).*)(\n)(?!(\|\|))/Us';
+    public $regex = '/\n(\|\|.*)\n(?!\|\|)/Us';
 
     /**
     * 
@@ -57,21 +57,12 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
     * 
     * Token options are:
     * 
-    * 'type' =>
-    *     'table_start' : the start of a bullet list
-    *     'table_end'   : the end of a bullet list
-    *     'row_start' : the start of a number list
-    *     'row_end'   : the end of a number list
-    *     'cell_start'   : the start of item text (bullet or number)
-    *     'cell_end'     : the end of item text (bullet or number)
+    * 'type' => 'table_start', 'table_end', 'row_start', 'row_end',
+    *     'cell_start' or 'cell_end'
     * 
-    * 'cols' => the number of columns in the table (for 'table_start')
+    * 'span' => column span (for the cells)
     * 
-    * 'rows' => the number of rows in the table (for 'table_start')
-    * 
-    * 'span' => column span (for 'cell_start')
-    * 
-    * 'attr' => column attribute flag (for 'cell_start')
+    * 'attr' => 'left', 'right', 'center', 'header' or null (for the cells)
     * 
     * @access public
     *
@@ -84,152 +75,37 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        // our eventual return value
+        $markers = array('> ' => 'right', '= ' => 'center', '< ' => 'left', '~ ' => 'header');
         $return = '';
-        
-        // the number of columns in the table
-        $num_cols = 0;
-        
-        // the number of rows in the table
-        $num_rows = 0;
 
-        // R2-Table correction C2: a row that produces no content cell still
-        // owns one empty cell. Live probe p03 shows that this empty cell has
-        // span one even when the row is made of several bare pipe pairs, so
-        // the span accumulated from those pairs is deliberately not carried
-        // into the empty cell. Spans from empty cells are still carried into
-        // a following content cell, which pins such as simple and
-        // simple-aligned-colspan require.
-        
-        // rows are separated by newlines in the matched text
-        $rows = explode("\n", $matches[1]);
-        
-        // loop through each row
-        foreach ($rows as $rowIdx => $row) {
-            
-            // increase the row count
-            $num_rows ++;
-            
-            // start a new row
-            $return .= $this->wiki->addToken(
-                $this->rule,
-                array('type' => 'row_start')
-            );
-            
-            // cells are separated by double-pipes
-            $cell = explode("||", $row);
-            
-            // get the number of cells (columns) in this row
-            $last = count($cell) - 1;
+        foreach (explode("\n", $matches[1]) as $row) {
+            $return .= $this->wiki->addToken($this->rule, array('type' => 'row_start'));
 
-            // is this more than the current column count?
-            // (we decrease by 1 because we never use cell zero)
-            if ($last - 1 > $num_cols) {
-                // increase the column count
-                $num_cols = $last - 1;
-            }
-            
-            // by default, cells span only one column (their own)
+            // The text before the first double-pipe and after the last one is dropped.
             $span = 1;
-
-            // ignore cell zero, and ignore the "last" cell; cell zero
-            // is before the first double-pipe, and the "last" cell is
-            // after the last double-pipe. both are always empty.
-            for ($i = 1; $i < $last; $i ++) {
-                
-                // if there is no content at all, then it's an instance
-                // of two sets of || next to each other, indicating a
-                // span.
-                if ($cell[$i] == '') {
-                    
-                    // add to the span and loop to the next cell
-                    $span += 1;
+            foreach (array_slice(explode('||', $row), 1, -1) as $cell) {
+                // Nothing between two double-pipes widens the next cell.
+                if ($cell === '') {
+                    $span++;
                     continue;
-                    
-                } else {
-                    
-                    // this cell has content.
-
-                    // find any special "attr"ibute cell markers
-                    if (substr($cell[$i], 0, 2) == '> ') {
-                        // right-align
-                        $attr = 'right';
-                        $cell[$i] = substr($cell[$i], 2);
-                    } elseif (substr($cell[$i], 0, 2) == '= ') {
-                        // center-align
-                        $attr = 'center';
-                        $cell[$i] = substr($cell[$i], 2);
-                    } elseif (substr($cell[$i], 0, 2) == '< ') {
-                        // left-align
-                        $attr = 'left';
-                        $cell[$i] = substr($cell[$i], 2);
-                    } elseif (substr($cell[$i], 0, 2) == '~ ') {
-                        $attr = 'header';
-                        $cell[$i] = substr($cell[$i], 2);
-                    } else {
-                        $attr = null;
-                    }
-                    
-                    // start a new cell...
-                    $return .= $this->wiki->addToken(
-                        $this->rule, 
-                        array (
-                            'type' => 'cell_start',
-                            'attr' => $attr,
-                            'span' => $span
-                        )
-                    );
-                    
-                    // ...add the content.
-                    $return .= $cell[$i];
-                    
-                    // ...and end the cell.
-                    $return .= $this->wiki->addToken(
-                        $this->rule, 
-                        array (
-                            'type' => 'cell_end',
-                            'attr' => $attr,
-                            'span' => $span
-                        )
-                    );
-                    
-                    // reset the span.
-                    $span = 1;
                 }
-                    
+
+                $attr = $markers[substr($cell, 0, 2)] ?? null;
+                if ($attr !== null) {
+                    $cell = substr($cell, 2);
+                }
+                $options = array('attr' => $attr, 'span' => $span);
+                $return .= $this->wiki->addToken($this->rule, array('type' => 'cell_start') + $options)
+                    . $cell
+                    . $this->wiki->addToken($this->rule, array('type' => 'cell_end') + $options);
+                $span = 1;
             }
 
-            
-            // end the row
-            $return .= $this->wiki->addToken(
-                $this->rule,
-                array('type' => 'row_end')
-            );
-            
+            $return .= $this->wiki->addToken($this->rule, array('type' => 'row_end'));
         }
-        
-        // wrap the return value in start and end tokens 
-        $return =
-            $this->wiki->addToken(
-                $this->rule,
-                array(
-                    'type' => 'table_start',
-                    'rows' => $num_rows,
-                    'cols' => $num_cols
-                )
-            )
-            . $return .
-            $this->wiki->addToken(
-                $this->rule,
-                array(
-                    'type' => 'table_end'
-                )
-            );
-        
-        // REFCORR365. The row regex consumes the terminating LF.
-        // Keep the usual paragraph boundary even inside a list. A
-        // closer on the next line is outside this match, while one
-        // after the last pipe on the same line is part of its tail.
-        return "\n$return\n\n";
+
+        return "\n" . $this->wiki->addToken($this->rule, array('type' => 'table_start'))
+            . $return
+            . $this->wiki->addToken($this->rule, array('type' => 'table_end')) . "\n\n";
     }
 }

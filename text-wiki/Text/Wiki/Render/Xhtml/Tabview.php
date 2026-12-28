@@ -41,61 +41,29 @@ class Text_Wiki_Render_Xhtml_Tabview extends Text_Wiki_Render {
         if ($options['type'] == 'start') {
             $out = '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>';
             $out .= '<div id="wiki-tabview-' . $options['tabviewId'] . '" class="yui-navset"><ul class="yui-nav">';
-            foreach ($options['tabs'] as $tab) {
-                $class = '';
-                if ($tab['tabId'] == 0) {
-                    $class = ' class="selected"';
-                }
-                // Live HTML-escapes the tab label (&, <, > and " but not ')
-                // and emits a bare anchor when the label resolves to nothing.
-                // ENT_COMPAT is explicit because PHP 8.1 changed the default
-                // to ENT_QUOTES|ENT_SUBSTITUTE (&#039; where live keeps ').
-                $label = isset($tab['title']) ? $tab['title'] : 'untitled';
-                if ($label === '') {
-                    $out .= '<li' . $class . '><a href="javascript:;"></a></li>';
-                } else {
-                    $out .= '<li' . $class . '><a href="javascript:;"><em>' . htmlspecialchars($label, ENT_COMPAT, 'UTF-8') . '</em></a></li>';
-                }
-            
+            foreach ($options['tabs'] as $tabId => $title) {
+                $out .= '<li' . ($tabId == 0 ? ' class="selected"' : '') . '><a href="javascript:;"><em>' . htmlspecialchars($title, ENT_COMPAT) . '</em></a></li>';
             }
-            $out .= '</ul>';
-            $out .= '<div class="yui-content">';
-            return $out;
+            return $out . '</ul><div class="yui-content">';
         }
-        
+
         if ($options['type'] == 'tabStart') {
-            $style = '';
-            if ($options['tabId'] != 0) {
-                $style = ' style="display:none"';
-            }
-            // REFCORR88 (#2220): live emits wiki-tab-0-<tabId> for every tabview.
-            return '<div id="wiki-tab-0-' . $options['tabId'] . '"' . $style . '>';
+            // The number of the tabview is always 0 here.
+            return '<div id="wiki-tab-0-' . $options['tabId'] . '"' . ($options['tabId'] != 0 ? ' style="display:none"' : '') . '>';
         }
+
         if ($options['type'] == 'tabEnd') {
             return '</div>';
         }
-        
-        if ($options['type'] == 'end') {
-            $out = '</div></div>';
-            // load and execute the script! (bad hack)
-            
 
-            //$out .=  <<<EOT
-            //<script type="text/javascript">
-            //</script>
-            
-
-            $out .= <<<EOT
-<script type="text/javascript">
+        $id = $options['tabviewId'];
+        return <<<EOT
+</div></div><script type="text/javascript">
 OZONE.dom.onDomReady(function(){
-	var tabView{$options['tabviewId']} = new YAHOO.widget.TabView('wiki-tabview-{$options['tabviewId']}');
+	var tabView$id = new YAHOO.widget.TabView('wiki-tabview-$id');
 		}, "dummy-ondomready-block");
 	
 </script>
 EOT;
-            
-            return $out;
-        }
-    
     }
 }

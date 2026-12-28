@@ -3,7 +3,6 @@
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -63,10 +62,8 @@ def run_batch(root, mode, cases):
 def baseline_tree():
     tmp = tempfile.TemporaryDirectory(prefix='refcorr89-base-')
     base = Path(tmp.name)
-    for name in ('text-wiki', 'harness', 'wikidot-root'):
-        shutil.copytree(ROOT / name, base / name)
-    for snap, (rel, _) in RESTORE_MAP.items():
-        shutil.copyfile(HERE / snap, base / rel)
+    archive = subprocess.check_output(['git', 'archive', 'snapshot-111', 'text-wiki', 'harness', 'wikidot-root'], cwd=ROOT)
+    subprocess.run(['tar', '-xf', '-'], cwd=base, input=archive, check=True)
     return tmp, base
 
 
@@ -120,7 +117,7 @@ def main():
         baseline_raw = run_batch(base, 'render', cases)
     finally:
         tmp.cleanup()
-    baseline = {cid: value.rstrip('\n') for cid, value in baseline_raw.items()}
+    baseline = purify_stage2_map(ROOT, {cid: value.rstrip('\n') for cid, value in baseline_raw.items()})
 
     correction_fail = [cid for cid in corrections if baseline.get(cid) == got.get(cid)]
     variation_fail = [cid for cid in variations if baseline.get(cid) == got.get(cid)]

@@ -27,7 +27,6 @@ class Text_Wiki_Render_Xhtml_Table extends Text_Wiki_Render {
 
     public $conf = array(
         'css_table' => null,
-        'css_caption' => null,
         'css_tr' => null,
         'css_th' => null,
         'css_td' => null
@@ -48,83 +47,34 @@ class Text_Wiki_Render_Xhtml_Table extends Text_Wiki_Render {
 
     function token($options)
     {
-        // make nice variable names (type, attr, span)
-        $span = 1;
-        extract($options);
+        $attr = $options['attr'] ?? null;
+        $tag = $attr == 'header' ? 'th' : 'td';
 
-        // Free format is an optional caller-supplied attribute fragment; when
-        // absent it contributes nothing. R2-Table correction C1: the original Wikidot
-        // wrote a bare space before '>' on every cell tag and pretty-printed
-        // tables with four/eight-space indents and blank lines around the
-        // whole table. Live Wikidot and the pinned wikidot.html corpus emit
-        // no indent, no surrounding blank lines, and no stray attribute
-        // space, so those legacy Wikidot artifacts are removed here. The newline
-        // after cell_end is live truth and is kept.
-
-        $format = isset($format) ? ' '. $format : '';
-
-        switch ($type) {
-
+        switch ($options['type']) {
         case 'table_start':
-            $css = $this->formatConf(' class="%s"', 'css_table');
-            return "<table$css$format>\n";
-            break;
+            return '<table' . $this->formatConf(' class="%s"', 'css_table') . ">\n";
 
         case 'table_end':
-            return "</table>";
-            break;
+            return '</table>';
 
         case 'row_start':
-            $css = $this->formatConf(' class="%s"', 'css_tr');
-            return "<tr$css$format>\n";
-            break;
+            return '<tr' . $this->formatConf(' class="%s"', 'css_tr') . ">\n";
 
         case 'row_end':
             return "</tr>\n";
-            break;
 
         case 'cell_start':
-
-            // base html
-            $html = '';
-
-            // is this a TH or TD cell?
-            if ($attr == 'header') {
-                // start a header cell
-                $css = $this->formatConf(' class="%s"', 'css_th');
-                $html .= "<th$css";
-            } else {
-                // start a normal cell
-                $css = $this->formatConf(' class="%s"', 'css_td');
-                $html .= "<td$css";
+            $html = "<$tag" . $this->formatConf(' class="%s"', "css_$tag");
+            if ($options['span'] > 1) {
+                $html .= " colspan=\"$options[span]\"";
             }
-
-            // add the column span
-            if ($span > 1) {
-                $html .= " colspan=\"$span\"";
-            }
-
-            // add alignment
-            if ($attr != 'header' && $attr != '') {
+            if ($tag == 'td' && $attr) {
                 $html .= " style=\"text-align: $attr;\"";
             }
-
-            // done!
-            $html .= "$format>";
-            return $html;
-            break;
+            return "$html>";
 
         case 'cell_end':
-            if ($attr == 'header') {
-                return "</th>\n";
-            } else {
-                return "</td>\n";
-            }
-            break;
-
-        default:
-            return '';
-
+            return "</$tag>\n";
         }
     }
 }

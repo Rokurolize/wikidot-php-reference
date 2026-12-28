@@ -70,14 +70,10 @@ class Text_Wiki {
         'Module654',
         'Raw',
         'Rawold',
-       
-    	'Iftags',
-    
-        'Comment',
-        // REFCORR19 F10: evaluate [[#expr]] / [[#ifexpr]] before the inline
-        // rules so branch text is still parsed as wikitext.
+        // REFCORR412: the parser functions run before Iftags and Comment.
         'Expr',
-        'Ifexpr',
+        'Iftags',
+        'Comment',
         'Iframe',
     	'Date',
         'Math',

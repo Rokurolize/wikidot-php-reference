@@ -1,474 +1,227 @@
 <?php
 /**
- * Live-Wikidot parity [[#expr]] / [[#ifexpr]] RPN expression evaluator and
- * shared [[#if]] / [[#ifexpr]] pipe branch splitter.
+ * The expression language of [[#expr]] and [[#ifexpr]].
  *
- * Models Wikidot's PHP shunting-yard / RPN evaluator (`evalMath`):
- * - Space/tab-only tokenizer whitespace (newlines, VT, FF are syntax errors)
- * - Decimal literals with leading or trailing dot (`.5`, `5.`), no scientific/hex/underscore
- * - Operators: `||`, `&&`, `==`, `!=`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/`, `%`,
- *   right-associative `^`, unary `+`/`-`/`!` binding tighter than `^`
- * - Implicit multiplication before `(` (`2(3)`, `(2)(3)`) and after `)` (`(2)3`)
- * - Case-sensitive functions (`abs`, `min`, `max`, parens required) and constants (`true`, `false`, `null`, `NULL`, `PI`)
- * - Exact `syntax error near \`...\``, `parser error: ...`, and `run-time error: ...` diagnostics
+ * Like live, it turns the expression into reverse Polish notation and then
+ * runs that. An error is thrown as a RuntimeException with live's message.
+ * Two numbers, or a number and a bracket, are multiplied where one side of
+ * the seam is a bracket: 2(3), (2)3 and (2)(3).
  */
 class Text_Wiki_Internal_ExprEvaluator
 {
+    // Operators of precedence 6 and up take their right side first.
+    private const PRECEDENCE = array(
+        '||' => 1, '&&' => 2,
+        '==' => 3, '!=' => 3, '<' => 3, '>' => 3, '<=' => 3, '>=' => 3,
+        '+' => 4, '-' => 4, '*' => 5, '/' => 5, '%' => 5, '^' => 6,
+        'unary +' => 7, 'unary -' => 7, 'unary !' => 7,
+    );
+
+    // The fewest arguments of each function. abs() takes no more than that.
+    private const FUNCTIONS = array('abs' => 1, 'min' => 2, 'max' => 2);
+
     /**
-     * Split the interior of [[#if ...]] or [[#ifexpr ...]] on `[ \t]|[ \t]`
-     * and right-trim spaces/tabs before `]]` on the final segment.
-     *
-     * @param string $interior
-     * @return array
+     * The value of an expression. An empty one is null.
      */
-    public static function splitBranches($interior)
+    public static function value($expression)
     {
-        $parts = preg_split('/[ \t]\|[ \t]/', $interior);
-        $lastIdx = count($parts) - 1;
-        $parts[$lastIdx] = rtrim($parts[$lastIdx], " \t");
-        return $parts;
+        return self::run(self::toRpn(self::tokenize($expression)));
     }
 
     /**
-     * Evaluate an expression to its formatted string output (or error string).
-     *
-     * @param string $expression
-     * @return string
+     * The text live prints for a value: numbers have 12 digits, null has none.
      */
-    public static function evaluate($expression)
+    public static function format($value)
     {
-        $res = self::evalValue($expression);
-        if (is_string($res)) {
-            return $res;
+        if (is_bool($value)) {
+            return $value ? 'true' : 'false';
         }
-        list($val, $hasVal) = $res;
-        if (!$hasVal) {
-            return '';
-        }
-        if ($val === null) {
-            return '';
-        }
-        if (is_bool($val)) {
-            return $val ? 'true' : 'false';
-        }
-        if (is_float($val)) {
-            if (is_nan($val)) {
-                return 'NAN';
-            }
-            if (is_infinite($val)) {
-                return $val > 0 ? 'INF' : '-INF';
-            }
-            // REFCORR91 (#2342 j7-06, j7-12) + REFCORR290 (#832): format floats
-            // with Wikidot's 12-significant-digit PHP precision while preserving
-            // IEEE -0.0 produced by arithmetic (unary `-` yields +0.0 via `0 - $a`).
-            $prevPrec = ini_set('precision', '12');
-            try {
-                return (string) $val;
-            } finally {
-                if ($prevPrec !== false) {
-                    ini_set('precision', $prevPrec);
-                }
-            }
-        }
-        return (string) $val;
-    }
-
-    /**
-     * Evaluate a condition for [[#ifexpr]].
-     * Returns array($errorString, null) on error, or array($val, (bool)$truth).
-     *
-     * @param string $expression
-     * @return array
-     */
-    public static function condition($expression)
-    {
-        $res = self::evalValue($expression);
-        if (is_string($res)) {
-            return array($res, null);
-        }
-        list($val, $hasVal) = $res;
-        if (!$hasVal) {
-            return array(false, false);
-        }
-        return array($val, (is_float($val) && is_nan($val)) ? true : (bool) $val);
-    }
-
-    /**
-     * Internal evaluator returning either an error string or array($value, $hasValue).
-     */
-    private static function evalValue($expression)
-    {
-        $tokens = self::tokenize($expression);
-        if (is_string($tokens)) {
-            return $tokens;
-        }
-        if (count($tokens) === 0) {
-            return array(false, false);
-        }
-        $rpn = self::toRpn($tokens);
-        if (is_string($rpn)) {
-            return $rpn;
-        }
-        return self::evalRpn($rpn);
+        $precision = ini_set('precision', '12');
+        $text = (string) $value;
+        ini_set('precision', $precision);
+        return $text;
     }
 
     private static function tokenize($text)
     {
-        $out = array();
-        $i = 0;
-        $len = strlen($text);
-        while ($i < $len) {
-            $c = $text[$i];
-            if ($c === ' ' || $c === "\t") {
-                $i++;
-                continue;
+        $tokens = array();
+        $text = rtrim($text, ' ');
+        for ($at = 0; $at < strlen($text); $at += strlen($m[0])) {
+            if (!preg_match('~\G *(?:(?<number>\d+\.?\d*|\.\d+)|(?<operator>&&|\|\||[=!<>]=|[-+*/%^<>!(),])|(?<function>[a-z_]\w*)(?= *\()|(?<constant>[a-z_]\w*))~i', $text, $m, PREG_UNMATCHED_AS_NULL, $at)) {
+                throw new RuntimeException('syntax error near `' . substr(ltrim(substr($text, $at), ' '), 0, 10) . '`');
             }
-            if (ctype_digit($c) || ($c === '.' && $i + 1 < $len && ctype_digit($text[$i + 1]))) {
-                preg_match('/^(?:[0-9]+\.?[0-9]*|\.[0-9]+)/', substr($text, $i), $m);
-                $out[] = array('num', (float) $m[0]);
-                $i += strlen($m[0]);
-                continue;
-            }
-            if ($i + 1 < $len) {
-                $two = $c . $text[$i + 1];
-                if ($two === '&&' || $two === '||' || $two === '==' || $two === '!='
-                    || $two === '<=' || $two === '>=') {
-                    $out[] = array('op', $two);
-                    $i += 2;
-                    continue;
+            foreach (array('number', 'operator', 'function', 'constant') as $kind) {
+                if (isset($m[$kind])) {
+                    $tokens[] = array($kind, $m[$kind]);
                 }
             }
-            if (strpos('+-*/%^<>!(),', $c) !== false) {
-                $out[] = array('op', $c);
-                $i++;
-                continue;
-            }
-            if (ctype_alpha($c) || $c === '_') {
-                preg_match('/^[A-Za-z_][A-Za-z0-9_]*/', substr($text, $i), $m);
-                $name = $m[0];
-                $i += strlen($name);
-                $j = $i;
-                while ($j < $len && ($text[$j] === ' ' || $text[$j] === "\t")) {
-                    $j++;
-                }
-                if ($j < $len && $text[$j] === '(') {
-                    $out[] = array('func', $name);
-                } else {
-                    $out[] = array('const', $name);
-                }
-                continue;
-            }
-            $near = str_replace(array("\x0b", "\x0c"), '', substr($text, $i, 10));
-            return 'syntax error near `' . $near . '`';
         }
-        return $out;
-    }
-
-    private static function opInfo($sym, $isUnary)
-    {
-        if ($isUnary) {
-            if ($sym === '+') {
-                return array('type' => 'op', 'code' => 'u+', 'sym' => '+', 'arity' => 1, 'prec' => 7, 'right' => true);
-            }
-            if ($sym === '-') {
-                return array('type' => 'op', 'code' => 'u-', 'sym' => '-', 'arity' => 1, 'prec' => 7, 'right' => true);
-            }
-            if ($sym === '!') {
-                return array('type' => 'op', 'code' => 'u!', 'sym' => '!', 'arity' => 1, 'prec' => 7, 'right' => true);
-            }
-        }
-        switch ($sym) {
-            case '||': return array('type' => 'op', 'code' => '||', 'sym' => '||', 'arity' => 2, 'prec' => 1, 'right' => false);
-            case '&&': return array('type' => 'op', 'code' => '&&', 'sym' => '&&', 'arity' => 2, 'prec' => 2, 'right' => false);
-            case '==':
-            case '!=':
-            case '<':
-            case '>':
-            case '<=':
-            case '>=':
-                return array('type' => 'op', 'code' => $sym, 'sym' => $sym, 'arity' => 2, 'prec' => 3, 'right' => false);
-            case '+':
-            case '-':
-                return array('type' => 'op', 'code' => $sym, 'sym' => $sym, 'arity' => 2, 'prec' => 4, 'right' => false);
-            case '*':
-            case '/':
-            case '%':
-                return array('type' => 'op', 'code' => $sym, 'sym' => $sym, 'arity' => 2, 'prec' => 5, 'right' => false);
-            case '^':
-                return array('type' => 'op', 'code' => '^', 'sym' => '^', 'arity' => 2, 'prec' => 6, 'right' => true);
-        }
-        return null;
-    }
-
-    private static function pushOp($op, &$opStack, &$output)
-    {
-        while (count($opStack) > 0) {
-            $top = $opStack[count($opStack) - 1];
-            if ($top['type'] !== 'op') {
-                break;
-            }
-            if ((!$op['right'] && $top['prec'] >= $op['prec'])
-                || ($op['right'] && $top['prec'] > $op['prec'])) {
-                $output[] = array_pop($opStack);
-            } else {
-                break;
-            }
-        }
-        $opStack[] = $op;
+        return $tokens;
     }
 
     private static function toRpn($tokens)
     {
         $output = array();
-        $opStack = array();
-        $prevKind = null; // null, 'val', 'rparen', 'op', 'lparen', 'comma', 'func'
-        $count = count($tokens);
+        $stack = array();
+        $last = null;
 
-        for ($i = 0; $i < $count; $i++) {
-            $tok = $tokens[$i];
-            $kind = $tok[0];
-            $val = $tok[1];
+        foreach ($tokens as $i => list($kind, $text)) {
+            $afterValue = in_array($last, array('number', 'constant', ')'), true);
 
-            if ($kind === 'num') {
-                if ($prevKind === 'rparen') {
-                    // REFCORR91 (#2342 j7-17): implicit multiplication after `)` e.g. (2)3
-                    self::pushOp(self::opInfo('*', false), $opStack, $output);
+            if ($kind === 'number') {
+                if ($last === ')') {
+                    self::pushOperator('*', $stack, $output);
                 }
-                $output[] = array('type' => 'num', 'val' => $val);
-                $prevKind = 'val';
-                continue;
-            }
-            if ($kind === 'const') {
-                // REFCORR102 (#130): live Wikidot does NOT insert implicit `*`
-                // between `)` and constants (e.g. `(2)PI` yields stack error).
-                $output[] = array('type' => 'const', 'name' => $val);
-                $prevKind = 'val';
-                continue;
-            }
-            if ($kind === 'func') {
-                // REFCORR290 (#833): live Wikidot does NOT insert implicit `*`
-                // between `)` and function calls (e.g. `(2)abs(-3)` yields stack error).
-                $opStack[] = array('type' => 'func', 'name' => $val, 'argc' => 0);
-                $prevKind = 'func';
-                continue;
-            }
-            if ($val === '(') {
-                if ($prevKind === 'val' || $prevKind === 'rparen') {
-                    // Implicit multiplication: 2(3), (2)(3)
-                    self::pushOp(self::opInfo('*', false), $opStack, $output);
+                $output[] = array('number', (float) $text);
+            } elseif ($kind === 'constant') {
+                $output[] = array('constant', $text);
+            } elseif ($kind === 'function') {
+                // The third part counts the arguments. The bracket is the next token.
+                $isEmpty = ($tokens[$i + 2] ?? null) === array('operator', ')');
+                $stack[] = array('function', $text, $isEmpty ? 0 : 1);
+            } elseif ($text === '(') {
+                if ($afterValue) {
+                    self::pushOperator('*', $stack, $output);
                 }
-                if ($prevKind === 'func' && count($opStack) > 0) {
-                    $isEmptyCall = ($i + 1 < $count && $tokens[$i + 1][0] === 'op' && $tokens[$i + 1][1] === ')');
-                    $opStack[count($opStack) - 1]['argc'] = $isEmptyCall ? 0 : 1;
+                $stack[] = array('(', '(');
+            } elseif ($text === ',' || $text === ')') {
+                while ($stack && end($stack)[0] !== '(') {
+                    $output[] = array_pop($stack);
                 }
-                $opStack[] = array('type' => 'lparen');
-                $prevKind = 'lparen';
-                continue;
-            }
-            if ($val === ',') {
-                // REFCORR291 (#836): live Wikidot does not push synthetic 0.0 for
-                // empty comma slots; evalRpn() pops $argc values via array_pop()
-                // (yielding null on underflow, or consuming an earlier operand).
-
-                $found = false;
-                while (count($opStack) > 0) {
-                    $top = $opStack[count($opStack) - 1];
-                    if ($top['type'] === 'lparen') {
-                        $found = true;
-                        break;
+                if (!$stack) {
+                    throw new RuntimeException($text === ','
+                        ? 'parser error: missing token `(` or misplaced token `,`'
+                        : 'parser error: unexpected token `)`');
+                }
+                $call = count($stack) - 2;
+                $isCall = ($stack[$call][0] ?? null) === 'function';
+                if ($text === ',' && $isCall) {
+                    $stack[$call][2]++;
+                }
+                if ($text === ')') {
+                    array_pop($stack);
+                    if ($isCall) {
+                        $output[] = array_pop($stack);
                     }
-                    $output[] = array_pop($opStack);
                 }
-                if (!$found) {
-                    // REFCORR95 (#2527): exact live diagnostic for misplaced comma.
-                    return 'parser error: missing token `(` or misplaced token `,`';
-                }
-                $sCount = count($opStack);
-                if ($sCount >= 2 && $opStack[$sCount - 2]['type'] === 'func') {
-                    $opStack[$sCount - 2]['argc']++;
-                }
-                $prevKind = 'comma';
-                continue;
+            } else {
+                $unary = $text === '!' || (($text === '+' || $text === '-') && !$afterValue);
+                self::pushOperator($unary ? "unary $text" : $text, $stack, $output);
             }
-            if ($val === ')') {
-                $found = false;
-                while (count($opStack) > 0) {
-                    $top = $opStack[count($opStack) - 1];
-                    if ($top['type'] === 'lparen') {
-                        array_pop($opStack);
-                        $found = true;
-                        break;
-                    }
-                    $output[] = array_pop($opStack);
-                }
-                if (!$found) {
-                    return 'parser error: unexpected token `)`';
-                }
-                if (count($opStack) > 0 && $opStack[count($opStack) - 1]['type'] === 'func') {
-                    $output[] = array_pop($opStack);
-                }
-                $prevKind = 'rparen';
-                continue;
-            }
-            $isUnary = ($val === '!')
-                || (($val === '+' || $val === '-')
-                    && ($prevKind === null || $prevKind === 'op' || $prevKind === 'lparen' || $prevKind === 'comma'));
-            $op = self::opInfo($val, $isUnary);
-            if ($op === null) {
-                return 'syntax error near `' . $val . '`';
-            }
-            self::pushOp($op, $opStack, $output);
-            $prevKind = 'op';
+            $last = $kind === 'operator' ? $text : $kind;
         }
 
-        while (count($opStack) > 0) {
-            $top = array_pop($opStack);
-            if ($top['type'] === 'lparen') {
-                return 'parser error: incorrect nesting of `(` and `)`';
+        while ($stack) {
+            $output[] = $top = array_pop($stack);
+            if ($top[0] === '(') {
+                throw new RuntimeException('parser error: incorrect nesting of `(` and `)`');
             }
-            $output[] = $top;
         }
         return $output;
     }
 
-    private static function evalRpn($rpn)
+    private static function pushOperator($operator, &$stack, &$output)
+    {
+        $level = self::PRECEDENCE[$operator];
+        while ($stack && end($stack)[0] === 'operator') {
+            $top = self::PRECEDENCE[end($stack)[1]];
+            if ($top < $level || ($top === $level && $level >= 6)) {
+                break;
+            }
+            $output[] = array_pop($stack);
+        }
+        $stack[] = array('operator', $operator);
+    }
+
+    private static function run($rpn)
     {
         $stack = array();
-        foreach ($rpn as $tok) {
-            $type = $tok['type'];
-            if ($type === 'num') {
-                $stack[] = $tok['val'];
-                continue;
+        foreach ($rpn as $token) {
+            list($kind, $text) = $token;
+            if ($kind === 'number') {
+                $stack[] = $text;
+            } elseif ($kind === 'constant') {
+                $stack[] = self::constant($text);
+            } elseif ($kind === 'function') {
+                $stack[] = self::call($text, $token[2], $stack);
+            } else {
+                $unary = strncmp($text, 'unary ', 6) === 0;
+                $symbol = $unary ? substr($text, 6) : $text;
+                $needed = $unary ? 1 : 2;
+                if (count($stack) < $needed) {
+                    throw new RuntimeException("run-time error: too few parameters for operator \"$symbol\" ($needed -> " . count($stack) . ')');
+                }
+                $b = array_pop($stack);
+                $stack[] = $unary ? self::unary($symbol, $b) : self::binary($symbol, array_pop($stack), $b);
             }
-            if ($type === 'const') {
-                $name = $tok['name'];
-                if ($name === 'true') {
-                    $stack[] = true;
-                } elseif ($name === 'false') {
-                    $stack[] = false;
-                } elseif (strtolower($name) === 'null') {
-                    // REFCORR91 (#2342 j7-14, j7-15) + REFCORR290 (#831): live matches
-                    // `null` case-insensitively (`null`, `NULL`, `Null`, `nUlL`).
-                    $stack[] = null;
-                } elseif ($name === 'PI') {
-                    $stack[] = M_PI;
-                } else {
-                    return 'run-time error: undefined constant "' . $name . '"';
-                }
-                continue;
-            }
-            if ($type === 'func') {
-                $name = $tok['name'];
-                $argc = $tok['argc'];
-                if ($name !== 'abs' && $name !== 'min' && $name !== 'max') {
-                    return 'run-time error: undefined function "' . $name . '"';
-                }
-                // REFCORR91 (#2339, #2342 j7-01, j7-04): exact live function
-                // arity (abs=1, min/max>=2) and wording (`arguments` with no
-                // space before `(expected -> got)`).
-                $minArity = ($name === 'abs') ? 1 : 2;
-                if ($argc < $minArity) {
-                    return 'run-time error: too few arguments for function "' . $name . '"(' . $minArity . ' -> ' . $argc . ')';
-                }
-                if ($name === 'abs' && $argc > 1) {
-                    return 'run-time error: too many arguments for function "abs"(1 -> ' . $argc . ')';
-                }
-                // REFCORR291 (#836): pop $argc values directly (array_pop yields
-                // null on stack underflow, matching live min/max on empty comma
-                // slots such as min(0 * -1,) -> 0 and 1 + max(0 * -1,) -> '+' error).
-                $args = array();
-                for ($k = 0; $k < $argc; $k++) {
-                    array_unshift($args, array_pop($stack));
-                }
-                if ($name === 'abs') {
-                    $stack[] = abs($args[0]);
-                } elseif ($name === 'min') {
-                    // REFCORR102 (#131): cast min()/max() result to float so
-                    // min(null, -1) -> 0 while max(false, -1) -> -1 on live.
-                    $stack[] = (float) min($args);
-                } else {
-                    $stack[] = (float) max($args);
-                }
-                continue;
-            }
-            $arity = $tok['arity'];
-            if (count($stack) < $arity) {
-                return 'run-time error: too few parameters for operator "' . $tok['sym'] . '" (' . $arity . ' -> ' . count($stack) . ')';
-            }
-            if ($arity === 1) {
-                $a = array_pop($stack);
-                if ($a === null) {
-                    // REFCORR285 (#807): live propagates null through unary
-                    // operators (!, +, -) rather than coercing to 1/0.
-                    $stack[] = null;
-                    continue;
-                }
-                switch ($tok['code']) {
-                    case 'u+': $stack[] = 0 + $a; break;
-                    // REFCORR290 (#832): compute unary `-` as `0 - $a` so `-0`,
-                    // `-0.0`, and `-(0 * -1)` produce `+0.0` (`0`) on live Wikidot.
-                    case 'u-': $stack[] = 0 - $a; break;
-                    // REFCORR91 (#2342 j7-13): unary `!` returns 1/0 on live Wikidot.
-                    case 'u!': $stack[] = $a ? 0 : 1; break;
-                }
-                continue;
-            }
-            $b = array_pop($stack);
-            $a = array_pop($stack);
-            switch ($tok['code']) {
-                case '+':  $stack[] = $a + $b; break;
-                case '-':  $stack[] = $a - $b; break;
-                case '*':  $stack[] = $a * $b; break;
-                case '/':
-                    // REFCORR285 (#807): live only raises division-by-zero for
-                    // numeric 0/0.0; non-numeric falsy divisors (null, false)
-                    // return false instead of a run-time error.
-                    if ($b === null || $b === false) {
-                        $stack[] = false;
-                        break;
-                    }
-                    if ((float) $b == 0.0) {
-                        return 'run-time error: division by zero';
-                    }
-                    $stack[] = $a / $b;
-                    break;
-                case '%':
-                    // REFCORR91 (#2342 j7-09, j7-10) + REFCORR95 (#2526): live
-                    // checks `$b == 0` before integer coercion, so `5 % 0` raises
-                    // `rest-division by zero` while `5 % 0.5` yields `false`.
-                    // REFCORR285 (#807): non-numeric falsy divisors (null, false)
-                    // return false instead of rest-division by zero.
-                    if ($b === null || $b === false) {
-                        $stack[] = false;
-                        break;
-                    }
-                    if ((float) $b == 0.0) {
-                        return 'run-time error: rest-division by zero';
-                    }
-                    $ib = (int) $b;
-                    if ($ib === 0) {
-                        $stack[] = false;
-                    } else {
-                        $stack[] = (int) $a % $ib;
-                    }
-                    break;
-                case '^':  $stack[] = pow($a, $b); break;
-                case '==': $stack[] = ($a == $b); break;
-                case '!=': $stack[] = ($a != $b); break;
-                case '<':  $stack[] = ($a < $b); break;
-                case '>':  $stack[] = ($a > $b); break;
-                case '<=': $stack[] = ($a <= $b); break;
-                case '>=': $stack[] = ($a >= $b); break;
-                case '&&': $stack[] = ($a && $b); break;
-                case '||': $stack[] = ($a || $b); break;
-            }
-        }
-        if (count($stack) === 0) {
-            return array(false, false);
         }
         if (count($stack) > 1) {
-            return 'run-time error: too many values in the stack';
+            throw new RuntimeException('run-time error: too many values in the stack');
         }
-        return array($stack[0], true);
+        return $stack[0] ?? null;
+    }
+
+    private static function constant($name)
+    {
+        switch (true) {
+            case $name === 'true': return true;
+            case $name === 'false': return false;
+            case $name === 'PI': return M_PI;
+            case strtolower($name) === 'null': return null;
+        }
+        throw new RuntimeException("run-time error: undefined constant \"$name\"");
+    }
+
+    private static function call($name, $count, &$stack)
+    {
+        $least = self::FUNCTIONS[$name] ?? null;
+        if ($least === null) {
+            throw new RuntimeException("run-time error: undefined function \"$name\"");
+        }
+        if ($count < $least || ($name === 'abs' && $count > 1)) {
+            throw new RuntimeException('run-time error: too ' . ($count < $least ? 'few' : 'many') . " arguments for function \"$name\"($least -> $count)");
+        }
+        // An argument left empty takes a value from in front of the call, or is null.
+        $arguments = array();
+        while ($count-- > 0) {
+            array_unshift($arguments, array_pop($stack));
+        }
+        return $name === 'abs' ? abs($arguments[0]) : (float) $name($arguments);
+    }
+
+    private static function unary($symbol, $a)
+    {
+        // Null stays null.
+        return $a === null ? null : match ($symbol) {
+            '+' => 0 + $a,
+            '-' => 0 - $a,
+            '!' => $a ? 0 : 1,
+        };
+    }
+
+    private static function binary($symbol, $a, $b)
+    {
+        switch ($symbol) {
+            case '+': return $a + $b;
+            case '-': return $a - $b;
+            case '*': return $a * $b;
+            case '^': return pow($a, $b);
+            case '==': return $a == $b;
+            case '!=': return $a != $b;
+            case '<': return $a < $b;
+            case '>': return $a > $b;
+            case '<=': return $a <= $b;
+            case '>=': return $a >= $b;
+            case '&&': return $a && $b;
+            case '||': return $a || $b;
+        }
+        // Only the number zero is an error. Dividing by null, false or a remainder below one gives false.
+        if ($b === 0.0 || $b === -0.0 || $b === 0) {
+            throw new RuntimeException('run-time error: ' . ($symbol === '%' ? 'rest-' : '') . 'division by zero');
+        }
+        if ($symbol === '/') {
+            return $b ? $a / $b : false;
+        }
+        return (int) $b ? (int) $a % (int) $b : false;
     }
 }

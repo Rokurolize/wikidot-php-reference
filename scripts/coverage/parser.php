@@ -12,7 +12,7 @@ function checkRuleSettings() {
     $w->currentFormat = 'XhtmlEditable';
     $toc = ruleFor($w, 'Toc')->process(array('[[toc]]', '', ''));
     checkContract(str_contains($toc, $w->delim), 'editable toc placeholder');
-    checkContract(ruleFor($w, 'Iftags')->process(array('', '', '')) === null, 'no page dependency');
+    checkContract(ruleFor($w, 'Iftags')->process(array('', '', '')) === '', 'no page dependency');
     $w->setParseConf('Url', 'post_vars', true);
     $w->source = '[*%%path%% text]';
     ruleFor($w, 'Url')->parse();

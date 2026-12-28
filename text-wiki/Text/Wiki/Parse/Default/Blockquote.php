@@ -63,8 +63,7 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
     *     'start' : the start of a blockquote
     *     'end'   : the end of a blockquote
     *
-    * 'level' => the indent level (0 for the first level, 1 for the
-    * second, etc)
+    * 'level' => the indentation. A start has that of the deepest quote it opens with
     * 
     * @access public
     *
@@ -77,109 +76,34 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        // the replacement text we will return to parse()
         $return = '';
-        
-        // the list of post-processing matches
-        $list = array();
-        
-        // create an array called $list that contains a new set of
-        // matches for the various list-item elements.
-        preg_match_all(
-            '=^(\>+) (.*\n)=Ums',
-            $matches[1],
-            $list,
-            PREG_SET_ORDER
-        );
-        
-        // the number of currently open levels; only this count is ever
-        // read, so the dummy values the old stack pushed were dead.
         $depth = 0;
-        
-        // loop through each list-item element.
-        foreach ($list as $val) {
-            
-            // $val[0] is the full matched list-item line
-            // $val[1] is the number of initial '>' chars (indent level)
-            // $val[2] is the quote text
-            
-            // we number levels starting at 1, not zero
-            $level = strlen($val[1]);
-            
-            // get the text of the line
-            $text = $val[2];
-            
-            // add a level to the list?
-            while ($level > $depth) {
-                
-                // the current indent level is greater than the number
-                // of open levels, so we must be starting a new
-                // level...
+
+        // The number of ">" is the level. A line without a space after them is dropped.
+        preg_match_all('/^(>+) (.*\n)/Um', $matches[1], $lines, PREG_SET_ORDER);
+        foreach ($lines as list(, $marks, $text)) {
+            $level = strlen($marks);
+
+            while ($depth < $level) {
                 $depth++;
-                
-                $return .= "\n";
-                
-                // ...and add a start token to the return.
-                $return .= $this->wiki->addToken(
-                    $this->rule, 
-                    array(
-                        'type' => 'start',
-                        'level' => $level - 1
-                    )
-                );
-                
-                $return .= "\n\n";
+                $return .= "\n" . $this->wiki->addToken($this->rule, array('type' => 'start', 'level' => $level - 1)) . "\n\n";
             }
-            
-            // remove a level?
+
+            // Two line breaks let the text after a deeper quote be a paragraph.
             while ($depth > $level) {
-                
-                // as long as the open-level count is greater than the
-                // current indent level, we need to end list types.
-                // continue adding end-list tokens until the open count
-                // and the indent level are the same.
                 $depth--;
-                
-                $return .= "\n\n";
-                
-                $return .= $this->wiki->addToken(
-                    $this->rule, 
-                    array (
-                        'type' => 'end',
-                        'level' => $depth
-                    )
-                );
-                
-                // R2-BLOCK C3: original Wikidot left only one newline after a
-                // shallower-level end token, so the Paragraph rule never
-                // wrapped the first line back at the lower depth and the
-                // reference emitted a bare <br /> instead of a paragraph.
-                // Live (probe muse-probe-r2block-bq-nested-mixed and the
-                // native corpus pin) and ftml both form a paragraph there;
-                // two newlines let the existing Paragraph rule do so.
-                $return .= "\n\n";
+                $return .= "\n\n" . $this->wiki->addToken($this->rule, array('type' => 'end', 'level' => $depth)) . "\n\n";
             }
-            
-            // add the line text.
+
             $return .= $text;
         }
-        
-        // the last line may have been indented.  create end-tokens
-        // until no levels remain open.
+
         $return .= "\n";
-        
         while ($depth > 0) {
             $depth--;
-            $return .= $this->wiki->addToken(
-                $this->rule, 
-                array (
-                    'type' => 'end',
-                    'level' => $depth
-                )
-            );
+            $return .= $this->wiki->addToken($this->rule, array('type' => 'end', 'level' => $depth));
         }
-        
-        // we're done!  send back the replacement text.
+
         return "\n$return\n\n";
     }
 }

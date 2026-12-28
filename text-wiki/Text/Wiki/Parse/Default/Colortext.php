@@ -47,24 +47,8 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
      * 
      */
     
-    // REFCORR5 Batch 2: validate the color spec at parse time, matching
-    // live's normalizeColor admission set. An invalid spec leaves the whole
-    // construct literal so earlier tokens in it render normally, HTML
-    // metacharacters are escaped by pre(), and Tighten cannot hoist its
-    // spaces; a rejected opener also lets the lazy scan reach a later valid
-    // span on the same line.
+    // An invalid color leaves the whole construct as text.
     public $regex = '/##([A-Za-z0-9#(),\- \t]+)\|(.+?)##/';
-
-    /**
-     * REFCORR34: Span and Size edge whitespace has two stage-specific owners.
-     * While the block-layout rules run it must sit outside the inline scope
-     * (the REFCORR32 placement); once Newline/Paragraph/List have finished,
-     * the same bytes must again be inside the scope so the paired-marker
-     * grammar sees live's inline edges. In particular a trailing space keeps
-     * `[[size 0%]]__ [[/size]]` from becoming half of a cross-item __ pair,
-     * while a leading space no longer sits between `**` and a Span token in
-     * `**[[span]] text[[/span]]**`. Tighten performs the final outward move.
-     */
 
     /**
      * 

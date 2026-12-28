@@ -47,13 +47,6 @@ class Text_Wiki_Render_Xhtml_Footnoteblock extends Text_Wiki_Render {
             }
             $out = '<div class="footnotes-footer">';
             if ($title !== "") {
-                // R2-notes fnb correction (PHP-version artifact): live Wikidot
-                // emits an apostrophe in the block title as a raw "'", while
-                // PHP 8.1+ changed htmlspecialchars()'s default flags from
-                // ENT_COMPAT to ENT_QUOTES|ENT_SUBSTITUTE, which would turn it
-                // into &#039;. ENT_COMPAT restores the live shape (probe
-                // muse-probe-r2notes-fnb-title-apostrophe); &, <, > and " stay
-                // escaped, matching muse-probe-r2notes-fnb-title-special.
                 $out .= '<div class="title">' . htmlspecialchars($title, ENT_COMPAT) . '</div>';
             }
             return $out;
@@ -61,20 +54,5 @@ class Text_Wiki_Render_Xhtml_Footnoteblock extends Text_Wiki_Render {
         if ($options['type'] == 'end') {
             return '</div>';
         }
-        /*
-    		$footnotes = $this->wiki->vars['footnotes'];
-    		if(count($footnotes) == 0){return '';} // render nothing if no footnotes.
-    		$out = '<div class="footnotes-footer">';
-    		$out .= '<div class="title">Footnotes</div>';
-    		foreach($footnotes as $id => $content){
-    			$out .= '<div class="footnote-footer" id="footnote-'.$id.'">';
-    			$out .= '<a href="javascript:;" ' .
-    					'onclick="WIKIDOT.page.utils.scrollToReference(\'footnoteref-'.$id.'\')">'.$id . '</a>. ' .
-    							'<span class="content">'.$content.'</span>';
-    			$out .= '</div>'; 	
-    		}
-    		$out .= '</div>';
-        return $out;
-        */
     }
 }
