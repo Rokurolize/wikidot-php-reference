@@ -85,6 +85,14 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
                 . $rawBody . $closer;
         }
 
+        // REFCORR425: a body that holds code is printed after the module, with its closer, even if it also has another module opener.
+        if ($this->textHasTokenRule($rawBody, 'Code')) {
+            $options = array('moduleName' => trim($matches[1]), 'attr' => trim($matches[2]),
+                'module_body' => trim($this->unquoteFormLines($rawBody)));
+            return "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n"
+                . $rawBody . substr($matches[0], -strlen('[[/module]]'));
+        }
+
         // check if not containing another module!!!
         $con = $matches[0];
         
@@ -103,13 +111,6 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         $options = array('moduleName' => $moduleName, 'attr' => $attr, 
             'module_body' => $body);
 
-        $out = "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n";
-
-        // A body that holds code is printed after the module, with its closer.
-        if ($this->textHasTokenRule($body, 'Code')) {
-            $out .= $matches[3] . substr($matches[0], -strlen('[[/module]]'));
-        }
-
-        return $out;
+        return "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n";
     }
 }
