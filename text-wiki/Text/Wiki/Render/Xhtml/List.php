@@ -77,7 +77,6 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
                 $html = "\n" . $html;
             }
             return $html;
-            break;
 
         case 'bullet_list_end':
         case 'number_list_end':
@@ -91,15 +90,12 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
                 $html .= "\n";
             }
             return $html;
-            break;
 
         case 'sublist_start':
             return '<li style="list-style: none; display: inline">' . "\n";
-            break;
 
         case 'sublist_end':
             return '</li>' . "\n";
-            break;
 
         case 'bullet_item_start':
         case 'number_item_start':
@@ -111,13 +107,11 @@ class Text_Wiki_Render_Xhtml_List extends Text_Wiki_Render {
                 $html = "</li>\n" . $html;
             }
             return $html;
-            break;
 
         case 'bullet_item_end':
         case 'number_item_end':
             // item endings are emitted by the next item start or the list end
             return '';
-            break;
 
         // An uppercase [[UL]] or [[OL]] has tokens too, but prints no list.
         case 'explicit_list_start':

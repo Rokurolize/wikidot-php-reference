@@ -88,7 +88,6 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
             $html .= '<div class="title">'.htmlspecialchars($title, ENT_COMPAT, 'UTF-8').'</div>';
             $html .= '<div id="toc-list">';
             return $html;
-            break;
 
         case 'list_end':
         		$out = '';
@@ -96,7 +95,6 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
             		$out .= "</td></tr></table>";
             }
            	return "\n</div></div>$out\n\n";
-            break;
 
         case 'item_start':
             $html = "\n\t<div";
@@ -113,13 +111,11 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
 			$d = "\x00";
             $html .= "<a href=\"#$id\">$d$d";
             return $html;
-            break;
 
         case 'item_end':
         	// C-SUSPECT-XRULE-4: same sentinel as item_start.
         	$d = "\x00";
             return "$d$d</a></div>";
-            break;
         }
     }
 }

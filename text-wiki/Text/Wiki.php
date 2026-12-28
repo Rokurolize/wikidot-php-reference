@@ -208,13 +208,7 @@ class Text_Wiki {
     */
 
     public $renderConf = array(
-        'Docbook' => array(),
-        'Latex' => array(),
-        'Pdf' => array(),
-        'Plain' => array(),
-        'Rtf' => array(),
-        'Xhtml' => array(),
-        'Xhtmleditable' => array()
+        'Xhtml' => array()
     );
 
     /**
@@ -239,13 +233,7 @@ class Text_Wiki {
     */
 
     public $formatConf = array(
-        'Docbook' => array(),
-        'Latex' => array(),
-        'Pdf' => array(),
-        'Plain' => array(),
-        'Rtf' => array(),
-        'Xhtml' => array(),
-        'Xhtmleditable' => array()
+        'Xhtml' => array()
     );
 
     /**
@@ -373,11 +361,6 @@ class Text_Wiki {
         'parse' => array(),
         'render' => array()
     );
-
-	/**
-	 * Storage for temporary variables.
-	 */
-	public $store = array();
 
 	public $vars = array();
 	
@@ -778,7 +761,7 @@ class Text_Wiki {
         $new = ucwords(strtolower($new));
         $key = array_search($old, $this->rules);
         if ($key !== false) {
-            $this->rules[$old] = $new;
+            $this->rules[$key] = $new;
         }
     }
 
@@ -1406,11 +1389,6 @@ class Text_Wiki {
     function &error($message)
     {
     	throw new ProcessException($message);
-    	// FIX?
-    	if (! class_exists('PEAR_Error')) {
-    		include_once 'PEAR.php';
-    	}
-    	return PEAR::throwError($message);
     }
 
     /**

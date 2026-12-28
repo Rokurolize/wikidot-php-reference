@@ -37,7 +37,6 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
      *
      */
     
-    public $patterns = array();
     public $_patterns = array();
 
     public function __construct($obj) {
@@ -47,7 +46,7 @@ class Text_Wiki_Render_Xhtml_Embed extends Text_Wiki_Render {
         $files = glob($patternDir . '/*.php');
         foreach ($files as $f) {
             require $f;
-            $this->_patterns = array_merge($this->patterns, $patterns);
+            $this->_patterns = array_merge($this->_patterns, $patterns);
         }
     
     }

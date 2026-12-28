@@ -32,7 +32,7 @@ function checkConfiguration() {
     checkContract($w->rules === array('Code', 'Raw', 'Div', 'Span'), 'order');
     $w->deleteRule('Div');
     $w->changeRule('Span', 'Size');
-    checkContract(!in_array('Div', $w->rules, true) && in_array('Size', $w->rules, true), 'rule changes');
+    checkContract(!in_array('Div', $w->rules, true) && !in_array('Span', $w->rules, true) && in_array('Size', $w->rules, true), 'rule changes');
     $w->disableRule('Raw');
     $w->enableRule('Raw');
     checkContract(!in_array('Raw', $w->disable, true), 'enable');
