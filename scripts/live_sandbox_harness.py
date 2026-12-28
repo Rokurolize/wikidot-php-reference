@@ -318,7 +318,7 @@ def run_local_batch(
     lines: list[str] = []
     for case in cases:
         rec: dict[str, Any] = {"id": case["id"], "source": case["source"]}
-        for key in ("tags", "page", "slug", "users", "files"):
+        for key in ("tags", "page", "slug", "users", "files", "private_sites"):
             if case.get(key) is not None:
                 rec[key] = case[key]
         lines.append(json.dumps(rec, ensure_ascii=False) + "\n")

@@ -585,5 +585,12 @@
       "superseded_by": "REFCORR411",
       "reason": "The pin was harness output. The live page wpr-bh-arch2-e01 shows that a line break at the start of a link to a page is accepted."
     }
+  },
+  "refcorr373": {
+    "r35-inc-dot-default": {
+      "expected_html": "<div class=\"error-block\">\n<p>Site sandbox-for-codex.wikidot.com. cannot be found.</p>\n</div>\n<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>",
+      "superseded_by": "REFCORR424",
+      "reason": "The pin recorded the message for a missing page. Live says that the site cannot be found, and so does the reference since REFCORR424."
+    }
   }
 }

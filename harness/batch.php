@@ -38,6 +38,7 @@ while (($line = fgets(STDIN)) !== false) {
     $case = json_decode($line, true);
     ref_reset_stubs();
     $GLOBALS['REF_USERS'] = is_array($case['users'] ?? null) ? $case['users'] : array();
+    $GLOBALS['REF_PRIVATE_SITES'] = $case['private_sites'] ?? array();
     // Capture records call the page name "slug".
     $pageName = (string) ($case['page'] ?? $case['slug'] ?? '');
     $GLOBALS['REF_FILES'] = $baseFiles;

@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "round": "REFCORR424",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr424-mq2-0498": {
+      "slug": "wpr-bh-mq2s-mq2-0498",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-0498",
+      "page_id": "1470411823",
+      "revision_id": "1549288115",
+      "timestamp": "2026-12-28T11:52:15Z",
+      "queue_id": "MQ2-0498",
+      "source": "[[include :sandbox-for-codex.wikidot.com.:wpr-p7r32-02]]\n\n[[include _default:wpr-p7r32-02]]",
+      "source_sha256": "0a447fbb97ef44231754ee3f6e16e4ebb49a3a97c9710ba147a56a79aef672a6",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">\n<p>Site sandbox-for-codex.wikidot.com. cannot be found.</p>\n</div>\n<div class=\"error-block\">Sorry, we couldn't find any images attached to this page.</div>",
+      "live_html_sha256": "c26d567971ae055fdabe6548fdf4f67b63a5cb78c409ed05ca6ee7f0f54441fe"
+    },
+    "refcorr424-mq2-1010": {
+      "slug": "wpr-bh-mq2s-mq2-1010",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-1010",
+      "page_id": "1470411821",
+      "revision_id": "1549288103",
+      "timestamp": "2026-12-28T11:51:14Z",
+      "queue_id": "MQ2-1010",
+      "source": "G2-START\n\n[[include :sandbox:other-page]]\n\nG2-END",
+      "source_sha256": "1ed93cee654d6a4e24e32e646ad5288fd8fd2d681640fd74c421ac0345a7081e",
+      "saved_source_matches": true,
+      "live_html": "<p>G2-START</p>\n<div class=\"error-block\">\n<p>Site sandbox is private and you cannot include pages from it.</p>\n</div>\n<p>G2-END</p>",
+      "live_html_sha256": "cafcff44dfe9660ab4aea1b4ce45aab1353eaf3f9196c7a47b2285d798d3a7d3"
+    },
+    "refcorr424-mq2-1454": {
+      "slug": "wpr-bh-mq2s-mq2-1454",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2s-mq2-1454",
+      "page_id": "1470411819",
+      "revision_id": "1549288096",
+      "timestamp": "2026-12-28T11:50:14Z",
+      "queue_id": "MQ2-1454",
+      "source": "[[include :sandbox-for-codex:---]]",
+      "source_sha256": "11078962f231400cbb659ff3db1278999bfe2d14c532fd5fa1bb6a454b67875f",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"error-block\">\n<p>Site sandbox-for-codex is private and you cannot include pages from it.</p>\n</div>",
+      "live_html_sha256": "ac259650a20efefe30352f173c6529a3911890179a94c7bb8111bed769ea6875"
+    }
+  }
+}

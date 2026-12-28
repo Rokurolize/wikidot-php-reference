@@ -86,8 +86,11 @@ if (!class_exists('ProcessException')) {
 }
 
 class RefSite {
+    private $private;
+    public function __construct($private = false) { $this->private = $private; }
     public function getSiteId() { return 1; }
     public function getUnixName() { return 'sandbox'; }
+    public function isPrivate() { return $this->private; }
     public function getLocalFilesPath() {
         return WIKIDOT_ROOT . '/tmp';
     }
@@ -132,6 +135,23 @@ function ref_live_page($site, $pageName, $displayName) {
     $site = strtolower($site);
     $key = $site === REF_LIVE_SITE ? $pageName : ':' . $site . ':' . $pageName;
     return new RefPage($source, ref_page_id($key), array(), null, $displayName);
+}
+
+// Sites that every capture shows as private. A case can name others in "private_sites", as a site can be private for a time.
+const REF_PRIVATE_SITES = array('sandbox');
+
+// The sites of the farm. Which names are taken is live state, so every name that a site can have counts as taken. Live looks a name up as it is written, and no site has capital letters, a dot or a dash in front in its name. A site's own domain also counts as missing, as no capture has one.
+class DB_SitePeer {
+    private static $inst = null;
+    public static function instance() {
+        return self::$inst ??= new DB_SitePeer();
+    }
+    public function selectByUnixName($name) {
+        if (!preg_match('/^[a-z0-9][a-z0-9-]*$/D', $name)) {
+            return null;
+        }
+        return new RefSite(in_array($name, array_merge(REF_PRIVATE_SITES, $GLOBALS['REF_PRIVATE_SITES'] ?? array()), true));
+    }
 }
 
 class DB_PagePeer {
