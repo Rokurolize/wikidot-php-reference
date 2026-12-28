@@ -1,0 +1,32 @@
+{
+  "provenance": {
+    "round": "REFCORR429",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr429-closed-marker": {
+      "slug": "wpr-bh-b4-html1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-b4-html1",
+      "page_id": "1470413659",
+      "revision_id": "1549294693",
+      "timestamp": "2026-12-28T20:06:40Z",
+      "source": "**before\n[[html]]\nx\n[[/html]]\nafter**",
+      "source_sha256": "d609a036d30e2963342e0066b47f70d718063b39facfe739cc8e1953098b3c68",
+      "saved_source_matches": true,
+      "live_html": "<p>**before</p>\n<p><iframe src=\"/wpr-bh-b4-html1/html/e6b8347d447e02ed383a3e96986815d576fb2a5a-141171457831860778\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\nafter**</p>"
+    },
+    "refcorr429-variants": {
+      "slug": "wpr-bh-b4-html2",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-b4-html2",
+      "page_id": "1470413660",
+      "revision_id": "1549294700",
+      "timestamp": "2026-12-28T20:07:20Z",
+      "source": "//before [[html]]a[[/html]] after//\n\nseparator\n\n__\n[[html]]b[[/html]]\n__\n\nseparator\n\n^^\n[[html]]c[[/html]]\n[[html]]d[[/html]]\n^^\n\nseparator\n\n{{before\n\n[[html]]\ne\n[[/html]]\n\nafter}}\n\nseparator\n\n[[span]]before\n[[html]]\nf\n[[/html]]\nafter[[/span]]",
+      "source_sha256": "07af5747156769e9c9a102c9b7ef2f83f75685a58e8584b9929ff486df9bd7bf",
+      "saved_source_matches": true,
+      "live_html": "<p><em>before [[html]]a[[/html]] after</em></p>\n<p>separator</p>\n<p>__</p>\n<p><iframe src=\"/wpr-bh-b4-html2/html/e9d71f5ee7c92d6dc9e92ffdad17b8bd49418f98-12578376101228925775\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n__</p>\n<p>separator</p>\n<p>^^</p>\n<p><iframe src=\"/wpr-bh-b4-html2/html/84a516841ba77a5b4648de2cd0dfcb30ea46dbb4-11732957291450603723\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-b4-html2/html/3c363836cf4e16666669a25da280a1865c2d2874-18614363531127681784\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n^^</p>\n<p>separator</p>\n<p>{{before</p>\n<p><iframe src=\"/wpr-bh-b4-html2/html/911e30829e2953c832933dc6edcda721c4f571a1-10429739731502957627\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p>after}}</p>\n<p>separator</p>\n<p><span>before</span></p>\n<p><span><iframe src=\"/wpr-bh-b4-html2/html/7f73e3cbaff0fda53427788b5a22360f5c90563f-263305632834359314\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"><br />\nafter</iframe></span></p>"
+    }
+  }
+}

@@ -16,3 +16,5 @@ A limit between the two values reproduces all 109 pages, and 10,000,000 is one. 
 **Decision.** As in REFCORR414, the empty pages are not imitated. The reference renders the text, and the case has the field `diverges`.
 
 The case is saved page `wpr-bh-mq2s-mq2-2003` (page 1470410099, revision 1549283037, 2026-12-28T04:34:24Z). No live access was used in this round.
+
+**Later pages.** The probe queue then added eight pages with a tabview, and `limits.jsonl` has them too. Four are empty on live: `MQ2-1535` needs 14,504,000 steps, and `MQ2-0728`, `MQ2-0838` and `MQ2-1120` need more than 100,000,000. The four that live renders need at most 2,669,000. The two ranges above are unchanged, so the same limit reproduces all 117 pages.
