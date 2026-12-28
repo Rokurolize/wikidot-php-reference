@@ -13,6 +13,8 @@ Rendering runs in two stages driven by `text-wiki/Text/Wiki.php`:
 - **Stage 1 (Parse & Xhtml Render):** `Text_Wiki` applies 71 active parse rules in fixed order (`text-wiki/Text/Wiki/Parse/Default/`), allocating `\xFF`-delimited token placeholders and recording authored source spans, then renders tokens through `text-wiki/Text/Wiki/Render/Xhtml/`.
 - **Stage 2 (Unconditional Structural Repair):** `Text_Wiki_Internal_Stage2Purifier::purifyStage2()` (`text-wiki/Text/Wiki/Internal/Stage2Purifier.php`) runs unconditionally on every rendered document (matching live Wikidot's `WikiTransformation::purifyHtml` pipeline), invoking `libtidy.so.58` directly via PHP FFI using live Wikidot's measured binding configuration (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, no `tidyCleanAndRepair`, `<!--wrapdelimiter-->` wrapper, and `muted=""`, `open=""` and `playsinline=""` on `<iframe>`, as live's older Tidy prints them).
 
+[`docs/runtime-differences.md`](docs/runtime-differences.md) lists where PHP 8, PCRE2 and libtidy 5.8.0 differ from live Wikidot's runtime and how the code compensates.
+
 ## Layout
 
 - `text-wiki/`: Standalone `Text_Wiki` library modernized for PHP 8 and corrected through `REFCORR117` (latest tag `snapshot-129`, plus PRs `#154` and `#155` on `main`), with parse rules under `Text/Wiki/Parse/Default/`, Xhtml renderers under `Text/Wiki/Render/Xhtml/`, and modular internal helpers (including `Stage2Purifier.php`) under `Text/Wiki/Internal/`.
@@ -23,6 +25,7 @@ Rendering runs in two stages driven by `text-wiki/Text/Wiki.php`:
   - `probe-source.php`, `state-restricted.php`, `render-restricted.php`, `prefix-source.php`, `rule-bisect.php`, `batch-census.php`, `statics-probe.php`: Post-parse source inspection, rule-subset, and bisection drivers.
   - `pages.php`, `ozone-stubs.php`, `wiki-config.php`: In-memory page universe, runtime stubs, and production-equivalent parser configuration.
 - `conformance/` and `conformance-ufffd/`: Provenance-backed differential records from R2 through `REFCORR117` (`conformance/refcorrNN/`), containing frozen live captures, exact expectations, before/after renders, predecessor snapshots, correction notes, `conformance/stage2_purify.py` (for purifying frozen pre-Stage-2 archive pins), and executable Python verifiers.
+- `docs/runtime-differences.md`: Runtime differences from live Wikidot, with the evidence for each.
 - `AGENTS.md`: Maintainer guidelines, REFCORR workflow, 4-Tier Refactoring Viability Matrix, and merge-gate requirements.
 
 ## Runtime requirements
