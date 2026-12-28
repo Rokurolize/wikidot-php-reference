@@ -15,7 +15,7 @@ Each statement has one of three kinds of support:
 | Component | This reference (local, December 2026) | Live Wikidot |
 | --- | --- | --- |
 | PHP | 8.6.1 CLI | Version unproven. The output follows defaults older than PHP 8.1 (see below). |
-| Regex engine | PCRE2 10.49, JIT on, `pcre.backtrack_limit=1000000`, `pcre.recursion_limit=100000` | Version, JIT state and limits unproven |
+| Regex engine | PCRE2 10.49, JIT on, `pcre.backtrack_limit=1000000`, `pcre.recursion_limit=100000` | Version and JIT state unproven. The backtrack limit appears to be far above the default (see [Empty pages](#empty-pages)). |
 | Tidy | libtidy 5.8.0 (`libtidy.so.58`) through FFI | Version unproven. An early study narrowed it to 5.4 or 5.8, which it could not tell apart ([adjudication](../conformance/refval/gallery/ADJUDICATION-CSUSPECT-CODEEMBED-9.md)). Later captures show that it does not know three attributes that 5.8.0 knows (see [Tidy](#tidy-stage-2)). |
 
 Check your own runtime with `php -v` and `php -i | grep -iE 'pcre|ffi'`.
@@ -76,11 +76,13 @@ Live does not fail at the sizes recorded here. REFCORR24 saved 45 table pages, 3
 
 A page with many unclosed `[[div]]` tags comes back from live with an empty `#page-content`, while this reference renders it.
 
-**Live:** REFCORR414 saved five pages. A page of 29 packed cases is empty, although each half of it renders as it does here. Two small pages isolate the cause: 24 `[[div]]` openers with one `[[/div]]` (662 characters) give an empty page, and the same openers with 24 closers (869 characters) render normally.
+**Live:** REFCORR414 saved five pages. A page of 29 packed cases is empty, although each half of it renders as it does here. Two small pages isolate the cause: 24 `[[div]]` openers with one `[[/div]]` (662 characters) give an empty page, and the same openers with 24 closers (869 characters) render normally. REFCORR415 saved 15 more pages to find the boundary: with one closer, **10 openers render and 11 give an empty page**. Longer text or class names move the boundary, as they add backtracking.
 
-**Local:** the original Div pattern tries every nesting of the openers that have no closer. Each further one multiplies the backtracking by almost four, from about 110,000 steps for 6 openers to 23 million for 10. At the limit the replacement returns null, which erases the text as described above. This explains the empty pages, but it is an inference, because Wikidot does not show the error.
+**Local:** the original Div pattern tries every nesting of the openers that have no closer. Each further one multiplies the backtracking by almost four, from about 130,000 steps for 6 openers to 26 million for 10. At the limit the replacement returns null, which erases the text as described above. This explains the empty pages, but it is an inference, because Wikidot does not show the error.
 
-**Unproven:** the limits of the live server. Also, no round shows an empty page caused by another rule with a recursive pattern.
+**Limit value (local, inferred):** on PCRE2 10.49 with JIT off, a `pcre.backtrack_limit` between 26.9 and 29.6 million reproduces all 17 small pages of both rounds. The PHP default of 1,000,000 does not, because it already fails on 8 openers. With JIT on, no value reproduces them all. `pcre.recursion_limit` is not the cause: a page that needs a greater depth renders. The measurements and the script are in [REFCORR415](../conformance/refcorr415/CORRECTION-REFCORR415.md).
+
+**Unproven:** the exact setting and the version. A flip point pins the value of a limit, not a PHP or PCRE version, and other versions may count steps differently. Only PHP 8.6.1 with PCRE2 10.49 was run, so the evidence names no version, and it speaks against JIT only if live counts as 10.49 does. A limit on time is not excluded. Also, no round shows an empty page caused by another rule with a recursive pattern.
 
 This reference does not imitate the empty page. An empty capture from a page with several unclosed tags says nothing about the markup on it: split the page or close the tags, and capture again.
 
@@ -161,7 +163,7 @@ For parity with saved Wikidot pages, an implementation in any language must copy
 
 Do not copy:
 
-- PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one (REFCORR414). They depend on server settings and page size and say nothing about the meaning of the markup.
+- PCRE backtracking, recursion or JIT stack limits, or an empty page caused by one (REFCORR414, 415). They depend on server settings and page size and say nothing about the meaning of the markup.
 - PHP warnings, deprecations and fatal errors.
 - The way this repository compensates: the ASCII sentinel, the scanner's memory, the renamed `<iframe>` attributes and the FFI calls.
 
