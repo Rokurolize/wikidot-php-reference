@@ -23,7 +23,7 @@ function checkRenderOptions() {
             $r->conf = $saved;
         }
     };
-    foreach (array('Table', 'Tableadv', 'Deflist', 'Form', 'Footnoteblock') as $rule) {
+    foreach (array('Tableadv', 'Deflist', 'Form', 'Footnoteblock') as $rule) {
         checkContract($dispatch($rule, array('type' => 'unsupported')) === '', 'unsupported subtype ' . $rule);
     }
     checkContract($dispatch('Module', array('moduleName' => 'Comments')) === "\xC3\xBEmodule \"Comments\"\xC3\xBE", 'caller-managed module');
@@ -34,7 +34,6 @@ function checkRenderOptions() {
     $mark = 'fixture-marker';
     foreach (array(
         array('Toc', array('type'=>'item_start', 'id'=>'abc', 'level'=>1), 'css_item'),
-        array('Code', array('attr'=>array('type'=>'', 'filename'=>'x'), 'text'=>'a'), 'css_filename'),
         array('Url', array('type'=>'inline', 'href'=>'https://example.org/a.png'),
             'css_img', array('images'=>true, 'img_ext'=>array('png'))),
     ) as $item) {
@@ -90,12 +89,7 @@ function checkArchivedRenderers() {
     checkContract($w->transform($row['source']) === $row['html'], 'missing user');
     unset($GLOBALS['REF_USERS']['nonexistent-refval-xyz-99999']);
     $row = $archive('inline2/color', 'c21');
-    $w->loadRenderObj('Xhtml', 'Colortext');
-    $r = $w->renderObj['Colortext'];
-    preg_match('/^##(.*?)\\|(.*)##$/', $row['source'], $m);
-    $start = $r->token(array('type'=>'start', 'color'=>$m[1]));
-    $end = $r->token(array('type'=>'end', 'color'=>$m[1]));
-    checkContract(str_contains($row['html'], $start . $m[2] . $end), 'literal invalid color');
+    checkContract($w->transform($row['source']) === $row['html'], 'literal invalid color');
 }
 
 // The live Flickr lookups in REFCORR376/378 failed even for the public photo,

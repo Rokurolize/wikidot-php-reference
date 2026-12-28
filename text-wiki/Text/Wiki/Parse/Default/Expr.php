@@ -1,41 +1,37 @@
 <?php
 /**
- * REFCORR89: Live-Wikidot parity [[#expr]] / [[#ifexpr]] expression evaluator.
+ * The parser functions [[#if a | b | c]], [[#ifexpr a | b | c]] and [[#expr a]].
  *
- * Delegates RPN evaluation to `Text_Wiki_Internal_ExprEvaluator`. Unified
- * single-pass left-to-right expansion with `[[#if]]` and `[[#ifexpr]]` runs in
- * `Iftags::evalHashIf()` before `Comment`, so `Expr::parse()` is a no-op when invoked later.
+ * One pass from left to right, before Iftags and Comment. Each ends at the
+ * first "]]", and a name with a capital letter prints nothing.
  */
-require_once dirname(__FILE__) . '/../../Internal/ExprEvaluator.php';
+require_once __DIR__ . '/../../Internal/ExprEvaluator.php';
 
 class Text_Wiki_Parse_Expr extends Text_Wiki_Parse {
 
-    public $regex = '/\[\[#expr[ \t](.*?)\]\]/s';
-
-    function parse()
-    {
-        // Unified single-pass [[#if]] / [[#ifexpr]] / [[#expr]] expansion
-        // runs in Iftags::evalHashIf() before Comment.
-    }
+    public $regex = '/\[\[#(ifexpr|expr|if) (.*?)\]\]/si';
 
     function process($matches)
     {
-        // REFCORR92 (#2348 Case 2): trim trailing spaces, tabs, and newlines before `]]`.
-        return self::evaluate(rtrim($matches[1], " \t\n\r"));
-    }
+        list(, $name, $text) = $matches;
+        if ($name === 'if' || $name === 'ifexpr') {
+            $parts = explode(' | ', $text);
+            $parts[] = rtrim(array_pop($parts), ' ');
+            $parts += array('', '', '');
+        }
 
-    /** Public entry point shared with the Ifexpr rule. */
-    public static function evaluate($expression)
-    {
-        return Text_Wiki_Internal_ExprEvaluator::evaluate($expression);
-    }
-
-    /**
-     * Evaluate a condition for [[#ifexpr]].
-     * Returns array($errorString, null) on error, or array($val, (bool)$truth).
-     */
-    public static function condition($expression)
-    {
-        return Text_Wiki_Internal_ExprEvaluator::condition($expression);
+        try {
+            switch ($name) {
+                case 'expr':
+                    return Text_Wiki_Internal_ExprEvaluator::format(Text_Wiki_Internal_ExprEvaluator::value(rtrim($text)));
+                case 'ifexpr':
+                    return Text_Wiki_Internal_ExprEvaluator::value(rtrim($parts[0])) != 0 ? $parts[1] : $parts[2];
+                case 'if':
+                    return in_array($parts[0], array('', '0', 'null', 'false'), true) ? $parts[2] : $parts[1];
+            }
+        } catch (RuntimeException $error) {
+            return $error->getMessage();
+        }
+        return '';
     }
 }

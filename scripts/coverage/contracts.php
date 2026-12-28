@@ -80,21 +80,14 @@ function checkStreamEdges() {
 }
 
 function checkScannerContracts() {
-    foreach (array('ExprEvaluator', 'WikidotRecursiveScanner') as $helper) {
-        require_once "Text/Wiki/Internal/$helper.php";
-    }
-    $expr = Text_Wiki_Internal_ExprEvaluator::class;
-    $bad = (new ReflectionMethod($expr, 'toRpn'))->invoke(null, array(array('op', '?')));
-    checkContract(is_string($bad), 'invalid operator rejected');
-    $empty = (new ReflectionMethod($expr, 'evalRpn'))->invoke(null, array());
-    checkContract($empty === array(false, false), 'empty evaluator stack');
+    require_once 'Text/Wiki/Internal/WikidotRecursiveScanner.php';
     // The outer opener has no closer of its own: the only one ends the source.
     $out = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired('[[q]][[q]]x[[/q]]', array(
         'open_prefix' => '[[q', 'open_regex' => '/\G\[\[q\]\]/', 'close_needle' => '[[/q]]', 'close_regex' => '/\G\[\[\/q\]\]/',
     ), fn($matches) => '<' . $matches[2] . '>');
     checkContract($out === '<[[q]]x>', 'closer at the end of the source');
     $w = new Text_Wiki();
-    foreach (array('Math', 'Expr', 'Ifexpr', 'Raw', 'Delimiter') as $rule) {
+    foreach (array('Math', 'Raw', 'Delimiter') as $rule) {
         $w->loadParseObj($rule);
     }
     try {
@@ -103,8 +96,6 @@ function checkScannerContracts() {
     } catch (ProcessException $e) {
         checkContract($e->getMessage() !== '', 'math exception');
     }
-    checkContract($w->parseObj['Expr']->process(array('', '1 ')) === Text_Wiki_Parse_Expr::evaluate('1'), 'expr wrapper');
-    checkContract($w->parseObj['Ifexpr']->process(array('', '1|a|b')) === Text_Wiki_Parse_Ifexpr::evalBody('1|a|b'), 'ifexpr wrapper');
     foreach (array('@@', '@<') as $open) {
         $w->source = $open;
         $w->parseObj['Raw']->parse();

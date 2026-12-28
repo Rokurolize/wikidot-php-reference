@@ -190,6 +190,18 @@ class TestRunConformance(unittest.TestCase):
         self.assertEqual(rounds.batch_input("k", {"source": "a "}, {}, {"saved_source": "a"})["source"], "a")
 
 
+class TestRestrictedRender(unittest.TestCase):
+    def test_bibliography_without_entries_does_not_need_the_bibitem_rule(self) -> None:
+        source = "[[bibliography]]\nSources consulted\n[[/bibliography]]"
+        proc = subprocess.run(
+            ["php", "harness/render-restricted.php", "Bibliography"], cwd=REPO_ROOT, text=True,
+            input=json.dumps({"id": "a", "source": source}) + "\n", capture_output=True, timeout=30,
+        )
+        row = json.loads(proc.stdout)
+        self.assertNotIn("error", row)
+        self.assertIn("Sources consulted", row["output"])
+
+
 class TestConformanceIndex(unittest.TestCase):
     def test_check_finds_no_problem(self) -> None:
         self.assertEqual(index.check(index.build(REPO_ROOT)), [])

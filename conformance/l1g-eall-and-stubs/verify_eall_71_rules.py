@@ -126,8 +126,8 @@ def main() -> int:
     results = data.get("results", {})
     check(
         "eall:71-rules:exact-count",
-        len(active_rules) == 72,
-        f"expected 72 active rules, got {len(active_rules)}",
+        len(active_rules) == 71,
+        f"expected 71 active rules, got {len(active_rules)}",
     )
     missing = [r for r in active_rules if r not in results or results[r].get("missing")]
     check("eall:71-rules:all-covered", len(missing) == 0, f"missing={missing}")

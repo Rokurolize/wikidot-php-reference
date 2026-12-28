@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "round": "REFCORR412",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": true
+  },
+  "cases": {
+    "refcorr412-parser-functions": {
+      "slug": "wpr-bh-arch3-a01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch3-a01",
+      "page_id": "1470410210",
+      "revision_id": "1549283503",
+      "timestamp": "2026-12-28T05:25:58Z",
+      "probe_id": "parser-functions",
+      "source": "A [[#if  0  | T | F]]\nB [[#if  false | T | F]]\nC [[#if null  | T | F]]\nD [[#ifexpr  0  | T | F]]\nE [[#if [[iftags -zz]]1[[/iftags]] | yes | no]]\nF [[iftags -zz]][[#expr 1+1]][[/iftags]]\nG [[#if 1 | a  | b]]c\nH [[#ifexpr [!-- c --] | T | F]]",
+      "source_sha256": "499f9c3e646ebd481beaecc0dfc0015c7e8d72c73619f3807c9431d4c6e47cca",
+      "saved_source_matches": true,
+      "live_html": "<p>A T<br />\nB T<br />\nC T<br />\nD F<br />\nE 1[<a href=\"/iftags]]\">| yes | no</a>]<br />\nF 2<br />\nG a c<br />\nH syntax error near ``</p>",
+      "live_html_sha256": "2db8c15c502831d2b3898d89f9af95625a0c2c9dcf097e5a12f412e644940750"
+    },
+    "refcorr412-quote-indentation": {
+      "slug": "wpr-bh-arch3-a03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch3-a03",
+      "page_id": "1470410249",
+      "revision_id": "1549283546",
+      "timestamp": "2026-12-28T05:27:10Z",
+      "probe_id": "quote-indentation",
+      "source": ">> b\n>> [[a_ href=\"/y\"]]\n>>> [[/a]]d",
+      "source_sha256": "7ab25b8209dd6fc0fa9ebf4649e97fc954d7fa870a319511f41e4ed3b8f4af28",
+      "saved_source_matches": true,
+      "live_html": "<blockquote>\n<blockquote>b <a href=\"/y\"></a>\n<blockquote>d</blockquote>\n</blockquote>\n</blockquote>",
+      "live_html_sha256": "6150754c6d775df22bd5270061d0e785a87b71524f8fd74658f6cc05a0c1f5e8"
+    },
+    "refcorr412-tab-titles-and-image-align": {
+      "slug": "wpr-bh-arch3-a04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-arch3-a04",
+      "page_id": "1470410250",
+      "revision_id": "1549283550",
+      "timestamp": "2026-12-28T05:27:46Z",
+      "probe_id": "tab-titles-and-image-align",
+      "source": "[[tabview]]\n[[tab a=\"1\" title=\"z\"]]\nb\n[[/tab]]\n[[tab x a=\"1\"]]\nc\n[[/tab]]\n[[tab title=\"0\"]]\nd\n[[/tab]]\n[[/tabview]]\n\n[[F>image http://e.com/a.png]]",
+      "source_sha256": "6080cb3f4854dbb161f7a632c21c17c140bf29d4de9daee2371902c93a7e18a4",
+      "saved_source_matches": true,
+      "live_html": "<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-6ed5e0c8cd02cf37095e546330e4a47a\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>z</em></a></li>\n<li><a href=\"javascript:;\"><em>x</em></a></li>\n<li><a href=\"javascript:;\"><em>untitled</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>b</p>\n</div>\n<div id=\"wiki-tab-0-1\" style=\"display:none\">\n<p>c</p>\n</div>\n<div id=\"wiki-tab-0-2\" style=\"display:none\">\n<p>d</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabView6ed5e0c8cd02cf37095e546330e4a47a = new YAHOO.widget.TabView('wiki-tabview-6ed5e0c8cd02cf37095e546330e4a47a');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>\n<div class=\"image-container\"><img src=\"http://e.com/a.png\" alt=\"a.png\" class=\"image\" /></div>",
+      "live_html_sha256": "998c3cb46beaa0ec23bbb69f74cd366e7d0111d4475155257434c85b74e8eab9"
+    }
+  }
+}
