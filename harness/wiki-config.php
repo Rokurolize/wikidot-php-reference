@@ -31,7 +31,7 @@ function wikiPageExists($page) {
     $existing = (isset($GLOBALS['REF_EXISTING_PAGES']) && is_array($GLOBALS['REF_EXISTING_PAGES']))
         ? $GLOBALS['REF_EXISTING_PAGES']
         : array();
-    if (in_array($page, $existing, true)) {
+    if (in_array($page, $existing, true) || ref_live_page_source(REF_LIVE_SITE, (string) $page) !== null) {
         return $page;
     }
     return false;

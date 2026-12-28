@@ -1,0 +1,98 @@
+[!-- Component info --]
+[[iftags +component]]
+[[>]]
+[[module Rate]]
+[[/>]]
+
+This component creates a visual indicator stating that the page is either open for rewrite, or currently being rewritten.
+
+[[image rewrite2.png]]
+
+Usage of this component is **not** permitted without staff approval.
+
+See the [https://scp-wiki.wikidot.com/rewrite-guide rewrite guide] for more information.
+
++ Usage:
+
+Pages **open** for rewrite:
+[[div class="code"]]
+@<[[include :scp-wiki:component:rewrite-notice open=--]]>@
+[[/div]]
+
+Pages **in** rewrite:
+[[div class="code"]]
+@<[[include :scp-wiki:component:rewrite-notice ongoing=--]]>@
+[[/div]]
+
+On pages with offsets, it must be used on the **parent page**.
+
+Notice must be at the **top** of the page, but **below the preview component** if it is present.
+
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+@@ @@
+
+> Note: everything below is internal component stuff and can be ignored here.
+-----
+[[/iftags]]
+
+
+[[module CSS]]
+.rewrite-notice {
+    margin: 0.75rem 0 1.25rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #901;
+    border-left: 0.35rem solid #901;
+    background: rgba(140, 0, 15, 0.08);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+
+.rewrite-notice .rewrite-label {
+    display: inline-block;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+    padding: 0.08rem 0.35rem;
+    border-radius: 0.15rem;
+    background: #901;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+}
+[[/module]]
+
+[[include :scp-wiki:component:listusers-1 users="."]]
+[[div class="rewrite-notice"]]
+
+[!-- {$open}]
+[[span class="rewrite-label"]]Open for rewrite[[/span]]
+Please read the [https://scp-wiki.wikidot.com/rewrite-guide rewrite guide] and follow the instructions to apply to rewrite this article.
+[!-- --]
+
+[!-- {$ongoing}]
+[[span class="rewrite-label"]]In rewrite[[/span]]
+Please read the [https://scp-wiki.wikidot.com/rewrite-guide rewrite guide] for more information.
+[!-- --]
+
+[[/div]]
+[[include :scp-wiki:component:listusers-2]]
+[[include :scp-wiki:component:listusers-3]]
