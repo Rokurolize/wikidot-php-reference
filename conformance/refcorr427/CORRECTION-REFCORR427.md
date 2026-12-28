@@ -1,6 +1,6 @@
 # REFCORR427: long pages with a broken tabview are empty on live
 
-No parser or renderer code changes. 34 confirmed pages of probe queue 2 have an empty `#page-content` on live, although they have text. 33 of them have tab tags that never form a complete tabview; the other one, `MQ2-1390`, also has complete ones. The original tabview pattern tries every way to split tabs without a proper end, and [REFCORR419](../refcorr419/CORRECTION-REFCORR419.md) replaced it for that reason.
+No parser or renderer code changes. 34 pages of probe queue 2 (28 confirmed entries and six others) have an empty `#page-content` on live, although they have text. 33 of them have tab tags that never form a complete tabview; the other one, `MQ2-1390`, also has complete ones. The original tabview pattern tries every way to split tabs without a proper end, and [REFCORR419](../refcorr419/CORRECTION-REFCORR419.md) replaced it for that reason.
 
 **Measurement.** `sweep_limits.php` parses a page up to the Tabview rule and finds the smallest `pcre.backtrack_limit` at which the original pattern gets through. It ran on those 34 pages and on 75 pages with a tabview that live renders. `limits.jsonl` has the result and the provenance of each. The counts are those of PHP 8.6.1 with PCRE2 10.49, JIT off.
 
