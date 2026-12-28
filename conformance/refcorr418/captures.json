@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "round": "REFCORR418",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "live_access_in_this_round": false
+  },
+  "cases": {
+    "refcorr418-mq2-0249": {
+      "slug": "wpr-bh-mq2-249",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-mq2-249",
+      "page_id": "1470401495",
+      "revision_id": "1549259054",
+      "timestamp": "2026-12-26T22:56:52Z",
+      "queue_id": "MQ2-0249",
+      "source": "[[module css]]]]\n#page-title {display: none;}\n[[/module]]\n\n[[html]]\n<iframe\n    src=\"https://cdn.scpwiki.com/host/better-randomizer/index.html#lang=en\"\n    style=\"width:100%; height:90dvh; min-height:600px; border:0;\"\n    scrolling=\"yes\">\n</iframe>\n[[/html]]\n\n[[include :scp-wiki:component:license-box\n|author=danjon56, translated by Fermentating, BlazingPie, KirQ, RedEyeMike, and Lekter]]\n[[include :scp-wiki:component:license-box-end]]",
+      "source_sha256": "6691060040c7c3ca3c844410d277e42e4ccd7fb7c9b5e84379c5af8b5ab26c04",
+      "saved_source_matches": true,
+      "live_html": "<p>[[module css]]]]<br />\n#page-title {display: none;}<br />\n[[/module]]</p>\n<p><iframe src=\"https://cdn.scpwiki.com/host/better-randomizer/index.html#lang=en\" style=\"width:100%; height:90dvh; min-height:600px; border:0;\" scrolling=\"yes\"></iframe></p>\n<div class=\"licensebox\">\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">‡&nbsp;Licensing&nbsp;/&nbsp;Citation</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">‡&nbsp;Hide&nbsp;Licensing&nbsp;/&nbsp;Citation</a></div>\n<div class=\"collapsible-block-content\">\n<p>Cite this page as:</p>\n<div class=\"list-pages-box\">    <div class=\"list-pages-item\">\n\n\n<blockquote>\n<p>&quot;<a href=\"/wpr-bh-mq2-249\">MQ2-0249</a>&quot; by danjon56, translated by Fermentating, BlazingPie, KirQ, RedEyeMike, and Lekter, from the <a href=\"https://scpwiki.com\">SCP Wiki</a>. Source: <a href=\"https://scpwiki.com/wpr-bh-mq2-249\">https://scpwiki.com/wpr-bh-mq2-249</a>. Licensed under <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA</a>.</p>\n</blockquote>\n</div>\n    \n    \n    \n    </div>\n<p>For information on how to use this component, see the <a class=\"newpage\" href=\"/component:license-box\">License Box component</a>. To read about licensing policy, see the <a class=\"newpage\" href=\"/licensing-guide\">Licensing Guide</a>.</p>\n</div>\n</div>\n</div>\n</div>",
+      "live_html_sha256": "0019d97b84262edbcd0d9c0e5eb637a1de17137218380530e9b5fbc5538f21c6"
+    }
+  }
+}
