@@ -204,14 +204,14 @@ def main():
     byte_fail = [c['id'] for c in CASES if got.get(c['id']) != c['expected']]
     live_fail = [c['id'] for c in CASES if norm_html(got.get(c['id'], '')) != norm_html(c['live_html'])]
 
-    # Mechanism pin: Break.php keeps single-space regex.
+    # Mechanism pin: Break.php keeps single-space regex and sets trim_preceding_space.
     tokens_raw = run_batch('tokens', [CASES[0], CASES[1], CASES[13]])
     mech_fail = []
     for cid in ('c2230_bold_twospace_break', 'i2225_ul_2sp', 'u1-p09a-two-spaces-underscore'):
         toks = json.loads(tokens_raw[cid])
         tok_vals = toks.values() if isinstance(toks, dict) else toks
         break_toks = [t for t in tok_vals if isinstance(t, list) and t and t[0] == 'Break']
-        if not break_toks:
+        if not break_toks or not break_toks[0][1].get('trim_preceding_space'):
             mech_fail.append(cid)
 
     corrections = [c for c in CASES if c['role'] == 'correction']

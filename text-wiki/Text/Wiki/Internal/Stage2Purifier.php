@@ -59,18 +59,25 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         }
 
         // Under another name they are unknown to 5.8 as well.
-        $known = self::replaceInIframes('/\s\K' . self::NEW_BOOLEANS . '(?=[\s=>])/i', 'new-$1', $html);
+        $known = self::renameInIframes('', 'new-', $html);
         $parts = explode('<!--wrapdelimiter-->', self::tidy(self::HEAD . $known . self::TAIL));
         if (!isset($parts[1])) {
             return $html;
         }
         $out = trim(str_replace(array('<body>', '</body>'), '', $parts[1]));
-        return self::replaceInIframes('/\snew-' . self::NEW_BOOLEANS . '\b/i', ' $1', $out);
+        return self::renameInIframes('new-', '', $out);
     }
 
-    private static function replaceInIframes($regex, $replacement, $html)
+    /** Changes the prefix of the NEW_BOOLEANS names, but never text within an attribute value. */
+    private static function renameInIframes($from, $to, $html)
     {
-        return preg_replace_callback('/<iframe\b[^>]*>/i', fn($tag) => preg_replace($regex, $replacement, $tag[0]), $html);
+        $value = '=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)';
+        $name = '/' . $value . '(*SKIP)(*FAIL)|\s\K' . $from . self::NEW_BOOLEANS . '(?=[\s=\/>])/i';
+        return preg_replace_callback(
+            '/<iframe\b(?:' . $value . '|[^>])*+>/i',
+            fn($tag) => preg_replace($name, $to . '$1', $tag[0]),
+            $html
+        );
     }
 
     /**

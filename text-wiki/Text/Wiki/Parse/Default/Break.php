@@ -66,6 +66,6 @@ class Text_Wiki_Parse_Break extends Text_Wiki_Parse {
     
     function process($matches)
     {    
-        return $this->wiki->addToken($this->rule);
+        return $this->wiki->addToken($this->rule, array('trim_preceding_space' => true));
     }
 }
