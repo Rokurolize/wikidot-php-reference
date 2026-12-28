@@ -54,18 +54,8 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
      *
      */
     
-    // R2-PARA correction C2: original Wikidot consumed an optional `[[/image]]`
-    // closer and captured its body as a "caption" that the renderer never
-    // used. Live (probes p01 and p02) and the pinned ftml behaviour leave the
-    // body and the unmatched `[[/image]]` as ordinary text after the image,
-    // and corpus pin image/basic shows no caption wrapper. C4: an empty head
-    // (`[[image ]]`) is a real live image with an empty filename (probe p07
-    // and pin image/empty-head), so the source group is `.*?` rather than
-    // `.+?`. The alignment/name prefix group is unchanged.
-    // R2-PARA correction C7 + REFCORR393: the head cannot contain an earlier
-    // rule's token. A raw inline construct (`@@...@@`) in the opener leaves it
-    // literal, and the scan resumes right after, so an unclosed
-    // `[[image a.png] ]` does not swallow a complete image further down.
+    // A token in the head, such as raw text, leaves the image literal (REFCORR393).
+    // The scan goes on right after it, so a complete image further down still counts.
     public $regex = '/(\[\[((?:f)?[<>=])?image\s+)([^\xFF]*?)\]\]/is';
 
     /**
@@ -93,11 +83,7 @@ class Text_Wiki_Parse_Image extends Text_Wiki_Parse {
         
         // convert the list of recognized schemes to a regex OR,
         $schemes = $this->getConf('schemes', $default['schemes']);
-        // REFCORR3 C-SUSPECT-SERVING-3: anchor the scheme at the head of the
-        // link value. The old unanchored pattern claimed a value whose only
-        // valid scheme appears embedded later (link="://x http://example.com/y")
-        // and rendered a malformed clickable image; live leaves the whole
-        // opener literal. The accepted controls (http, gopher) are unchanged.
+        // The scheme must come first in the address.
         $this->url = str_replace('#delim#', $this->wiki->delim, '#^(?:' . (is_array($schemes) ? implode('|', $schemes) : $schemes) . ')://' . $this->getConf('host_regexp', $default['host_regexp']) . $this->getConf('path_regexp', $default['path_regexp']) . '#');
     }
 

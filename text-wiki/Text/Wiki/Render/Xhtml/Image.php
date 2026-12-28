@@ -148,33 +148,15 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         }
 
         if (isset($options['attr']['link'])) {
-            // yes, the image is clickable.
-            // are we linked to a URL or a wiki page?
-            if (strpos($options['attr']['link'], '://')) {
-                // it's a URL, prefix the URL base
-                $href = $this->getConf('url_base') . $options['attr']['link'];
+            $link = $options['attr']['link'];
+            if (strpos($link, '://')) {
+                $href = $this->getConf('url_base') . $link;
+            } elseif ($link === '#') {
+                $href = 'javascript:;';
+            } elseif (strpos($link, '#') === 0) {
+                $href = $link;
             } else {
-                // it's a WikiPage or a fragment; assume it exists.
-                /** @todo This needs to honor sprintf wikilinks (pmjones) */
-                /** @todo This needs to honor interwiki (pmjones) */
-                /** @todo This needs to honor freelinks (pmjones) */
-                // R2-PARA correction C5: a fragment-only link stays a bare
-                // fragment on live, while original Wikidot prepended '/', turning
-                // `link="#x"` into `href="/#x"` (probe p08, pin image/basic).
-                $linkValue = $options['attr']['link'];
-                if ($linkValue === '#') {
-                    // REFCORR27 C2: the exact empty fragment is not a fragment
-                    // navigation target on live. Corpus page scp-4893 authors
-                    // repeated link="#" image flowers and cached live serves
-                    // href="javascript:;" for each one, while non-empty
-                    // fragments such as #x keep the pinned bare-fragment form.
-                    $href = 'javascript:;';
-                } elseif (isset($linkValue[0]) && $linkValue[0] === '#') {
-                    $href = $linkValue;
-                } else {
-                    $href = '/'.$linkValue;
-                    $href = preg_replace(';^/+;', '/',$href); // a dirty fix
-                }
+                $href = '/' . ltrim($link, '/');
             }
         } else {
             // image is not clickable.
@@ -185,57 +167,20 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
 
         $output = '<img src="' . htmlspecialchars($src, ENT_COMPAT, 'UTF-8') . '"';
 
-        // get the CSS class but don't add it yet
-        $css = "image";
-
-        // add the attributes to the output, and be sure to
-        // track whether or not we find an "alt" attribute
-        $alt = false;
-        foreach ($options['attr'] as $key => $val) {
-
-            // track the 'alt' attribute
-            if (strtolower($key) == 'alt') {
-                $alt = true;
+        // Without a class or alt of its own, the image gets these.
+        $attr = $options['attr'] + array('alt' => basename($options['src']), 'class' => 'image');
+        foreach ($attr as $key => $val) {
+            if ($key != 'size') {
+                $output .= " $key=\"" . htmlspecialchars($val, ENT_COMPAT, 'UTF-8') . '"';
             }
-
-            // the 'class' attribute overrides the CSS class conf
-            if (strtolower($key) == 'class') {
-                $css = null;
-            }
-
-            // R2-PARA correction C1: `title` joins live's emitted attribute
-            // set (probes p09 and p17, pin image/basic); the parse rule now
-            // places it first so this loop emits it before style/class/alt.
-			if($key == "class" || $key == "alt"  || $key == "style"
-				|| $key=="width" || $key=="height" || $key=="title"){
-	            	$key = htmlspecialchars($key, ENT_COMPAT, 'UTF-8');
-            		$val = htmlspecialchars($val, ENT_COMPAT, 'UTF-8');
-            		$output .= " $key=\"$val\"";
-			}
         }
-
-        // always add an "alt" attribute per Stephane Solliec
-        if (! $alt) {
-            $alt = htmlspecialchars(basename($options['src']), ENT_COMPAT, 'UTF-8');
-            $output .= " alt=\"$alt\"";
-        }
-
-        // end the image tag with the automatic CSS class (if any)
-        if($css){
-        		$output .= ' class="'.$css.'"';
-        }
-        $output .= " />";
+        $output .= ' />';
 
         // was the image clickable?
         if ($href) {
             // yes, add the href and return
             $href = htmlspecialchars($href, ENT_COMPAT, 'UTF-8');
             $css = $this->formatConf(' class="%s"', 'css_link');
-            // R2-PARA correction C8: original Wikidot emitted a stray space before
-            // '>' on every anchor and padded the target attribute with a
-            // trailing space (`<a href="x"  target="y" >`). Live and the pins
-            // emit the compact form, matching the same legacy Wikidot artifact
-            // corrected in the Table renderer.
             $target = '';
             if (!empty($options['target'])) {
                 $target = ' target="'.$options['target'].'"';
@@ -243,33 +188,11 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
             $output = "<a$css href=\"$href\"$target>$output</a>";
         }
         
-        $align = $options['align'] ?? null;
-		
-		if($align){
-			
-			$output2 = $output;
-			$output = '';
-			
-	        // start the HTML output
-	        $output .= '<div class="image-container';
-	        
-	        if($align === "f<"){
-				$output .= ' floatleft';
-			}elseif($align ==="f>"){
-				$output .= ' floatright';
-			}elseif($align === "<"){
-				$output .= ' alignleft';
-			}elseif($align === ">"){
-				$output .= ' alignright';
-			}elseif($align === '='){
-				$output .= ' aligncenter';
-	        }
-	        
-			$output .= '">';
-			
-			$output .= $output2;
-      		$output .= '</div>';
-      	}
+        $classes = array('f<' => 'floatleft', 'f>' => 'floatright', '<' => 'alignleft', '>' => 'alignright', '=' => 'aligncenter');
+        if (isset($options['align'])) {
+            $class = trim('image-container ' . ($classes[$options['align']] ?? ''));
+            $output = "<div class=\"$class\">$output</div>";
+        }
 
         return $output;
     }

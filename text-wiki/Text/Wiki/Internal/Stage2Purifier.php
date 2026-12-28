@@ -1,47 +1,13 @@
 <?php
 /**
- * Stage 2 HTML recovery and libtidy.so.58 FFI purification subsystem
- * extracted from Text_Wiki.
- *
- * Owns live Wikidot's libtidy-backed purifyRecoveredHtml() pipeline. Stage 2
- * runs unconditionally in Text_Wiki::render(), so no trigger predicates remain.
+ * Stage 2: live wraps the page text in a document, runs it through Tidy and
+ * takes the body back out. Every page goes through it.
  */
 class Text_Wiki_Internal_Stage2Purifier
 {
+    private const LIBRARY = 'libtidy.so.58';
 
-    /**
-     * Stage 2 Tidy purification boundary: runs live's libtidy-backed
-     * purifyRecoveredHtml().
-     *
-     * @param string $html Stage 1 raw XHTML fragment.
-     * @return string The Stage 2 purified XHTML.
-     */
-    public static function purifyStage2($html)
-    {
-        return self::purifyRecoveredHtml($html);
-    }
-
-    /**
-     * Live's purifyHtml: wrap the fragment, run tidy as XHTML with no
-     * indent and no wrap, and return the body. The capture extractor
-     * strips the page-content text, so the body is trimmed.
-     *
-     * @param string $code The unrepaired fragment.
-     * @return string
-     */
-    public static function purifyRecoveredHtml($code)
-    {
-        if (!class_exists('FFI')) {
-            return $code;
-        }
-        static $ffi = null;
-        static $ffiFailed = false;
-        static $optIds = null;
-        if ($ffiFailed) {
-            return $code;
-        }
-        if ($ffi === null) {
-            $def = '
+    private const DEFINITIONS = '
 typedef unsigned int uint;
 typedef unsigned char byte;
 typedef struct _TidyBuffer { void* allocator; byte* bp; uint size; uint allocated; uint next; } TidyBuffer;
@@ -49,142 +15,89 @@ typedef void* TidyDoc;
 TidyDoc tidyCreate(void);
 void tidyRelease(TidyDoc tdoc);
 int tidySetCharEncoding(TidyDoc tdoc, const char* encnam);
-int tidyOptSetInt(TidyDoc tdoc, int optid, unsigned long val);
-int tidyOptSetBool(TidyDoc tdoc, int optid, int val);
-int tidyOptGetIdForName(const char* optnam);
+int tidyOptParseValue(TidyDoc tdoc, const char* optnam, const char* val);
 void tidyBufInit(TidyBuffer* buf);
 void tidyBufFree(TidyBuffer* buf);
-void tidyBufAppend(TidyBuffer* buf, void* vp, uint size);
+void tidyBufAppend(TidyBuffer* buf, const char* vp, uint size);
 int tidyParseBuffer(TidyDoc tdoc, TidyBuffer* buf);
 int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 ';
-            $lib = is_file('/usr/lib/x86_64-linux-gnu/libtidy.so.58')
-                ? '/usr/lib/x86_64-linux-gnu/libtidy.so.58'
-                : 'libtidy.so.58';
+
+    private const OPTIONS = array(
+        'indent' => 'no',
+        'output-xhtml' => 'yes',
+        'wrap' => '0',
+        'preserve-entities' => 'yes',
+        'show-warnings' => 'no',
+        'show-errors' => '0',
+    );
+
+    private const HEAD = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
+    private const TAIL = ' </body><!--wrapdelimiter--></html>';
+
+    // Boolean attributes that libtidy 5.8 knows and live's older one does not.
+    private const NEW_BOOLEANS = '(muted|open|playsinline)';
+
+    /** The library, or false if it cannot be loaded. */
+    private static $tidy = null;
+
+    /**
+     * @param string $html Stage 1 raw XHTML fragment.
+     * @return string The XHTML as saved pages have it, or the fragment itself without Tidy.
+     */
+    public static function purifyStage2($html)
+    {
+        if (self::$tidy === null) {
             try {
-                $ffi = FFI::cdef($def, $lib);
+                self::$tidy = FFI::cdef(self::DEFINITIONS, self::LIBRARY);
             } catch (Throwable $e) {
-                $ffiFailed = true;
-                return $code;
+                self::$tidy = false;
             }
         }
-        if ($optIds === null) {
-            $optIds = array(
-                'indent' => $ffi->tidyOptGetIdForName('indent'),
-                'output-xhtml' => $ffi->tidyOptGetIdForName('output-xhtml'),
-                'wrap' => $ffi->tidyOptGetIdForName('wrap'),
-                'preserve-entities' => $ffi->tidyOptGetIdForName('preserve-entities'),
-                'show-warnings' => $ffi->tidyOptGetIdForName('show-warnings'),
-                'show-errors' => $ffi->tidyOptGetIdForName('show-errors'),
-            );
+        if (self::$tidy === false) {
+            return $html;
         }
 
-        static $fragments = array();
-        static $fragmentBytes = 0;
-        $cacheable = is_string($code) && strlen($code) <= 4096;
-        if ($cacheable && isset($fragments[$code])) {
-            return $fragments[$code];
+        // Under another name they are unknown to 5.8 as well.
+        $known = self::replaceInIframes('/\s\K' . self::NEW_BOOLEANS . '(?=[\s=>])/i', 'new-$1', $html);
+        $parts = explode('<!--wrapdelimiter-->', self::tidy(self::HEAD . $known . self::TAIL));
+        if (!isset($parts[1])) {
+            return $html;
         }
+        $out = trim(str_replace(array('<body>', '</body>'), '', $parts[1]));
+        return self::replaceInIframes('/\snew-' . self::NEW_BOOLEANS . '\b/i', ' $1', $out);
+    }
 
-        $head = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
-        $tail = ' </body><!--wrapdelimiter--></html>';
-        $wrapped = $head . $code . $tail;
-        $len = strlen($wrapped);
+    private static function replaceInIframes($regex, $replacement, $html)
+    {
+        return preg_replace_callback('/<iframe\b[^>]*>/i', fn($tag) => preg_replace($regex, $replacement, $tag[0]), $html);
+    }
 
-        $doc = null;
-        $inbufInit = false;
-        $save1Init = false;
-        $save2Init = false;
-        $inbuf = null;
-        $save1 = null;
-        $save2 = null;
+    /**
+     * Parses and prints a document. There is no tidyCleanAndRepair here, as
+     * live does not call it. The tidy command does, so its output differs.
+     */
+    private static function tidy($document)
+    {
+        $tidy = self::$tidy;
+        $doc = $tidy->tidyCreate();
+        $input = $tidy->new('TidyBuffer');
+        $output = $tidy->new('TidyBuffer');
+        $tidy->tidyBufInit(FFI::addr($input));
+        $tidy->tidyBufInit(FFI::addr($output));
         try {
-            $doc = $ffi->tidyCreate();
-            $ffi->tidySetCharEncoding($doc, 'UTF8');
-            $ffi->tidyOptSetInt($doc, $optIds['indent'], 0);
-            $ffi->tidyOptSetBool($doc, $optIds['output-xhtml'], 1);
-            $ffi->tidyOptSetInt($doc, $optIds['wrap'], 0);
-            $ffi->tidyOptSetBool($doc, $optIds['preserve-entities'], 1);
-            $ffi->tidyOptSetBool($doc, $optIds['show-warnings'], 0);
-            $ffi->tidyOptSetInt($doc, $optIds['show-errors'], 0);
-
-            $inbuf = $ffi->new('TidyBuffer');
-            $ffi->tidyBufInit(FFI::addr($inbuf));
-            $inbufInit = true;
-            $input = $ffi->new('char[' . $len . ']');
-            FFI::memcpy($input, $wrapped, $len);
-            $ffi->tidyBufAppend(FFI::addr($inbuf), $input, $len);
-            $ffi->tidyParseBuffer($doc, FFI::addr($inbuf));
-
-            $save1 = $ffi->new('TidyBuffer');
-            $save2 = $ffi->new('TidyBuffer');
-            $ffi->tidyBufInit(FFI::addr($save1));
-            $save1Init = true;
-            $ffi->tidyBufInit(FFI::addr($save2));
-            $save2Init = true;
-            // The two saves mirror ext/tidy's update-properties pass and the
-            // later cast to string. In particular there is deliberately no
-            // tidyCleanAndRepair call; the CLI performs one and is not the
-            // live oracle.
-            $ffi->tidySaveBuffer($doc, FFI::addr($save1));
-            $ffi->tidySaveBuffer($doc, FFI::addr($save2));
-            $cleaned = ($save2->size > 0 && !FFI::isNull($save2->bp))
-                ? FFI::string($save2->bp, $save2->size)
-                : '';
-        } catch (Throwable $e) {
-            return $code;
+            $tidy->tidySetCharEncoding($doc, 'UTF8');
+            foreach (self::OPTIONS as $name => $value) {
+                $tidy->tidyOptParseValue($doc, $name, $value);
+            }
+            $tidy->tidyBufAppend(FFI::addr($input), $document, strlen($document));
+            $tidy->tidyParseBuffer($doc, FFI::addr($input));
+            $tidy->tidySaveBuffer($doc, FFI::addr($output));
+            return $output->size > 0 ? FFI::string($output->bp, $output->size) : '';
         } finally {
-            if ($inbufInit) {
-                $ffi->tidyBufFree(FFI::addr($inbuf));
-            }
-            if ($save1Init) {
-                $ffi->tidyBufFree(FFI::addr($save1));
-            }
-            if ($save2Init) {
-                $ffi->tidyBufFree(FFI::addr($save2));
-            }
-            if ($doc !== null) {
-                $ffi->tidyRelease($doc);
-            }
+            $tidy->tidyBufFree(FFI::addr($input));
+            $tidy->tidyBufFree(FFI::addr($output));
+            $tidy->tidyRelease($doc);
         }
-
-        if (!is_string($cleaned) || strpos($cleaned, '<!--wrapdelimiter-->') === false) {
-            return $code;
-        }
-        $parts = explode('<!--wrapdelimiter-->', $cleaned);
-        $out = $parts[1];
-        $out = str_replace(array('<body>', '</body>'), '', $out);
-        $out = trim($out);
-        // REFCORR109 (ak-026) / REFCORR123 (#183): libtidy.so.58 expands HTML5
-        // valueless boolean attributes (`playsinline`, `open`) on <iframe> to
-        // `attr="attr"`, whereas live Wikidot's older libtidy emits `attr=""`.
-        if (stripos($code, '<iframe') !== false) {
-            foreach (array('playsinline', 'open') as $boolAttr) {
-                if (stripos($code, $boolAttr) !== false
-                    && strpos($out, $boolAttr . '="' . $boolAttr . '"') !== false
-                    && preg_match('/<iframe\b[^>]*\b' . $boolAttr . '(?:\s*=\s*(?:""|\'\'))?(?=[\s>])/i', $code) === 1
-                    && preg_match('/<iframe\b[^>]*\b' . $boolAttr . '\s*=\s*(?:"' . $boolAttr . '"|\'' . $boolAttr . '\')/i', $code) !== 1) {
-                    $out = preg_replace_callback('/<iframe\b[^>]*>/i', function ($m) use ($boolAttr) {
-                        return str_replace($boolAttr . '="' . $boolAttr . '"', $boolAttr . '=""', $m[0]);
-                    }, $out);
-                }
-            }
-        }
-        // REFCORR106b (gallery): libtidy.so.58 inserts a space after the
-        // lightbox loader </script>; live's purifier emits none (6 bank
-        // gallery captures: php always spaced, live never spaced).
-        if (strpos($code, 'lightbox-jquery.js"></script>' . "\n" . '<script') !== false) {
-            $out = str_replace('lightbox-jquery.js"></script> ' . "\n" . '<script', 'lightbox-jquery.js"></script>' . "\n" . '<script', $out);
-        }
-        if ($cacheable && strlen($out) <= 8192) {
-            $bytes = strlen($code) + strlen($out);
-            if (count($fragments) >= 4096 || $fragmentBytes + $bytes > 2097152) {
-                $fragments = array();
-                $fragmentBytes = 0;
-            }
-            $fragments[$code] = $out;
-            $fragmentBytes += $bytes;
-        }
-        return $out;
     }
 }

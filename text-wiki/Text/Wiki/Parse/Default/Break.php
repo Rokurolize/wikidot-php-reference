@@ -48,10 +48,7 @@ class Text_Wiki_Parse_Break extends Text_Wiki_Parse {
     * 
     */
     
-    // REFCORR99: match only the single required space before `_\n` so Break
-    // (which runs before List and Strong) does not consume list-marker or
-    // inline-delimiter spaces; Tighten trims remaining spaces before Break
-    // tokens carrying trim_preceding_space to preserve REFCORR97 (U1 p09a/b).
+    // Tidy drops any more spaces in front of the break.
     public $regex = '/ _\n/';
 
     /**
@@ -69,6 +66,6 @@ class Text_Wiki_Parse_Break extends Text_Wiki_Parse {
     
     function process($matches)
     {    
-        return $this->wiki->addToken($this->rule, array('trim_preceding_space' => true));
+        return $this->wiki->addToken($this->rule);
     }
 }

@@ -37,232 +37,116 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
  
     function token($options)
     {
-    
-    	$pageName = $this->wiki->vars['pageName'] ?? '';	
-    		
-    	$size = $options['size'] ?? null;
-    			
-    	if(!in_array($size, array("small", "medium", "thumbnail", "square", "original"))){
-	    		$size = "thumbnail";
-	    }
-        
-        if (!isset($this->wiki->vars['gallery_id'])) {
-            $this->wiki->vars['gallery_id'] = 0;
+        $pageName = $this->wiki->vars['pageName'] ?? '';
+        $noLocal = $this->getConf('no_local');
+        $size = $options['size'] ?? null;
+        if (!in_array($size, array('small', 'medium', 'thumbnail', 'square', 'original'))) {
+            $size = 'thumbnail';
         }
-        $galleryId = $this->wiki->vars['gallery_id'];
-        $this->wiki->vars['gallery_id']++;
+        $this->wiki->vars['gallery_id'] = ($this->wiki->vars['gallery_id'] ?? -1) + 1;
 
-        $sources = $options['sources'] ?? null;
-      
-      	if($sources){
-      		
-      		$noLocal = $this->getConf("no_local");
-      		
-      		// each line is a source + parameters.
-      		// parse in a similar way as the image rule.	
-      		
-      		// parse sources
-      		$sources = explode("\n", $sources);
-      		
-      		$out = '<div class="gallery-box" id="gallery-box-' . $galleryId . '">';
-      		
-      		foreach($sources as $row){
-      			// REFCORR5 Batch 8 (p20): the star target is per row; the original Wikidot
-      			// let a starred row leak target="_blank" into every later row.
-      			$target = '';
-      			if(!preg_match("/^: /", $row)){
-      				continue;
-      			}
-      			$row = trim(preg_replace("/^: /", '', $row));
-      			$pos = strpos($row, ' ');
-      			if ($pos === false) {
-      				$src = $row;
-      				$attr = array();
-      			}else{
-      				 // everything after the space is attribute arguments
-      				 $src = substr($row, 0, $pos);
-      				 $attr = Text_Wiki_Parse::getAttrs(substr($row, $pos+1));	
-      			}
-      			
-      			// SINGLE IMAGE PROCESSING BEGINS
+        if (empty($options['sources'])) {
+            if ($noLocal) {
+                return '<div class="error-block">Sorry, can not load files attached to the page in this mode. You should specify sources for each image.</div>';
+            }
+            return $this->attached($pageName, $size, $options);
+        }
 
-				if($src && $src[0] == '*'){
-					$src = substr($src, 1);
-				   	$target  = 'target="_blank"';
-				}
+        $items = '';
+        // Each line is ": source attributes".
+        foreach (explode("\n", trim($options['sources'], "\n")) as $row) {
+            $row = trim(substr($row, 2));
+            list($src, $text) = explode(' ', $row, 2) + array('', '');
+            $attr = Text_Wiki_Parse::getAttrs($text);
+            $isNewWindow = strpos($src, '*') === 0;
+            if ($isNewWindow) {
+                $src = substr($src, 1);
+            }
 
-		      	// see if is a flickr image
-		        if (strpos($src, 'flickr:') !== false) {
-		        		preg_match("/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i", $src, $mat2);
-		        		$photoId = $mat2[1] ?? '';
-		        		$secret = $mat2[2] ?? null;
+            $file = null;
+            if (strpos($src, 'flickr:') !== false) {
+                preg_match('/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i', $src, $m);
+                $flickr = FlickrHandler::instance();
+                $photo = $flickr->photos_getInfo($m[1] ?? '', $m[2] ?? null);
+                if ($photo == null) {
+                    // Live prints the "$s" as it is.
+                    return '<div class="error-block">Error fetching flickr image (id: $s) info. The file does not exist, is private or other problem.</div>';
+                }
+                $src = $flickr->buildPhotoURL($photo, $size);
+                $attr['link'] = $photo['urls']['url'][0]['_value'];
+            } elseif (strpos($src, '://') !== false) {
+                $attr['link'] = $src;
+            } else {
+                if (strpos($src, '/') === false) {
+                    if ($noLocal) {
+                        return '<div class="error-block">Error fetching local image (: ' . $row . ').Sorry, can not load files attached to this page in this mode. You should specify source page for each local image.</div>';
+                    }
+                    $src = "$pageName/$src";
+                } elseif ($src[0] === '/') {
+                    $src = substr($src, 1);
+                }
+                $file = "/local--files/$src";
+                $src = $size == 'original' ? $file : "/local--resized-images/$src/$size.jpg";
+            }
 
-		        		$flickr = FlickrHandler::instance();
-					$photo = $flickr->photos_getInfo($photoId, $secret);
-					
-					if($photo == null){
-						// C-SUSPECT-CODEEMBED-8: live serves the unsprintf'd
-						// template text verbatim when the anchored flickr id
-						// regex fails; the reference follows live rather than
-						// interpolating the empty id.
-						return '<div class="error-block">Error fetching flickr image (id: $s) info. ' .
-								'The file does not exist, is private or other problem.</div>';
-					}
-					
-					$src = $flickr->buildPhotoURL($photo, $size); //"http://static.flickr.com/".$photo['_attributes']['server']."/".$photo['_attributes']['id']."_".$photo['_attributes']['secret'].".jpg"; 	
-		         	// set/override link attribute
-		         	$attr['link'] = $photo['urls']['url'][0]['_value'];
-		        }elseif (strpos($src, '://') === false) {
-		        		// 	is the source a local file or URL?
-		            // the source refers to a local file.
-		            // add the URL base to it.
+            $href = $attr['link'] ?? $file;
+            if (isset($attr['link'])) {
+                if (strpos($href, '*') === 0) {
+                    $href = substr($href, 1);
+                    $isNewWindow = true;
+                }
+                if (!strpos($href, '://')) {
+                    $href = $this->wiki->getRenderConf('xhtml', 'wikilink', 'view_url') . $href;
+                }
+            }
+            if (preg_match('/^\s*(javascript|vbscript|data):/i', $href)) {
+                $href = '#';
+            }
 
-		            // see if it refers to a different page
-		            if (strpos($src, '/') !== false) {
-		            		$src = preg_replace("/^\//", '', $src);
-		            		$osrc = "/local--files/".$src;
-            				$src = "/local--resized-images/".$src.'/'.$size.'.jpg';
-		            }else{
-		            		if($noLocal){
-	    						return '<div class="error-block">' .
-						    				'Error fetching local image (: '.$row.').' .
-						    				'Sorry, can not load files attached to this page in this mode. ' .
-						    				'You should specify source page for each local image.</div>';	
-						    	}
-		            		$osrc = "/local--files/".$pageName .'/'. $src;
-		            		$src = "/local--resized-images/".
-								$pageName.'/'.$src.'/'.$size.'.jpg';
-		            }
-		            if($size == "original"){
-		            	$src = $osrc;	
-		            }
-		        }else{
-                    $attr['link'] = $src;
-		        }
-		        
-		       if (isset($attr['link'])) {
-		       		$link = $attr['link'];
-		       		if($link !== '' && $link[0] == '*'){
-	        				$link = substr($link, 1);
-	        				$target  = 'target="_blank"';
-	        				$attr['link'] = $link;
-	     			}
-		       	
-		            // yes, the image is clickable.
-		            // are we linked to a URL or a wiki page?
-		            if (strpos($attr['link'], '://')) {
-		                // it's a URL
-		                $href = $attr['link'];
-		            } else {
-		                // it's a WikiPage; assume it exists.
-		                /** @todo This needs to honor sprintf wikilinks (pmjones) */
-		                /** @todo This needs to honor interwiki (pmjones) */
-		                /** @todo This needs to honor freelinks (pmjones) */
-		                $href = $this->wiki->getRenderConf('xhtml', 'wikilink', 'view_url') .
-		                    $attr['link'];
-		            }
-		        } else {
-		            // image is not clickable.
-		            $href = $osrc;
-		        }
+            $items .= $this->item($size, $href, $isNewWindow ? ' target="_blank"' : ' class="with-lb"', $src, $attr['alt'] ?? '', " class=\"gallery-image-size-$size\"");
+        }
+        return $this->box($items, ' a.with-lb', $options);
+    }
 
-		      	// REFCORR13 D09: live maps script/data URL schemes in a
-	      	// link= to '#', case-insensitively, and leaves mailto: and
-	      	// other schemes intact. Apply after any external-source
-	      	// link override and before the href is emitted.
-	      	$lowerHref = strtolower(ltrim($href));
-	      	if (strpos($lowerHref, 'javascript:') === 0 ||
-	      	    strpos($lowerHref, 'vbscript:') === 0 ||
-	      	    strpos($lowerHref, 'data:') === 0) {
-	      		$href = '#';
-	      	}
-	      	$linkAttr = ($target !== '') ? $target : 'class="with-lb"';
-	      	$out .= '<div class="gallery-item '.$size.'">';	
-    				$out .= '<table><tr><td>';
-    				$out .= '<a href="'.htmlspecialchars($href, ENT_COMPAT, 'UTF-8').'" '.$linkAttr.'>';
-    				$alt = isset($attr['alt']) ? htmlspecialchars($attr['alt'], ENT_COMPAT, 'UTF-8') : '';
-    				$out .= '<img src="'.htmlspecialchars($src, ENT_COMPAT, 'UTF-8').'" alt="'.$alt.'" class="gallery-image-size-'.$size.'"/>';
-    				$out .= '</a>';
-    				$out .= '</td></tr></table>';
-    				$out .= '</div>';
-		      			
-      			// SINGLE IMAGE PROCESSING ENDS
-      			
-      		}
-            
-        		$out .= '</div>';
-        		$viewer = $options['viewer'] ?? null;
-        		if ($viewer !== 'false') {
-        		    $out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
-        		        . '<script type="text/javascript">' . "\n"
-        		        . 'jQuery(function(){' . "\n"
-        		        . "jQuery('#gallery-box-" . $galleryId . " a.with-lb').lightBox();    \n"
-        		        . '});         ' . "\n"
-        		        . '</script>';
-        		}
+    // The images attached to the page.
+    private function attached($pageName, $size, $options)
+    {
+        $page = DB_PagePeer::instance()->selectByName($GLOBALS['site']->getSiteId(), $pageName);
+        if ($page == null) {
+            return '<div class="error-block">Error selecting page.</div>';
+        }
+        $c = new Criteria();
+        $c->add('page_id', $page->getPageId());
+        $c->add('mimetype', '^image', '~*');
+        $c->add('has_resized', true);
+        $files = DB_FilePeer::instance()->select($c);
+        if (count($files) == 0) {
+            return '<div class="error-block">Sorry, we couldn\'t find any images attached to this page.</div>';
+        }
 
-      		return $out;
-      	}
-        
-        // local mode
-        $noLocal = $this->getConf("no_local");
-	   	if($noLocal){
-	    		return '<div class="error-block">' .
-	    				'Sorry, can not load files attached to the page in this mode. ' .
-	    				'You should specify sources for each image.</div>';	
-	    	}
-            	
-    		// get page first
-    		
-    		$site = $GLOBALS['site'];
-    		$page = DB_PagePeer::instance()->selectByName($site->getSiteId(), $pageName);
-    		if($page == null){
-    			return '<div class="error-block">Error selecting page.</div>';	
-    		}
-    		// get attachments that might be images.
-    		$c = new Criteria();
-    		$c->add("page_id", $page->getPageId());
-    		$c->add("mimetype", "^image", "~*");
-    		$c->add("has_resized", true);
-    		$files = DB_FilePeer::instance()->select($c);
-    		
-    		if(count($files) == 0){
-    			return '<div class="error-block">Sorry, we couldn\'t find any images attached ' .
-    					'to this page.</div>';	
-    		}
-    		
-    		// ok, we have images. now GOGOGO!!!
-    		$out = '<div class="gallery-box" id="gallery-box-' . $galleryId . '">';
-    		
-    		foreach($files as $file){
-    			
-                // REFCORR378: discovery links to the medium derivative,
-                // which is also the preview for size="original".
-                $base = '/local--resized-images/' . $pageName . '/' . $file->getFilename() . '/';
-                $href = $base . 'medium.jpg';
-                $src = $size === 'original' ? $href : $base . $size . '.jpg';
+        $items = '';
+        foreach ($files as $file) {
+            // The link is to the medium size, which also stands in for the original.
+            $base = "/local--resized-images/$pageName/" . $file->getFilename() . '/';
+            $items .= $this->item($size, $base . 'medium.jpg', '', $base . ($size == 'original' ? 'medium' : $size) . '.jpg', '', '');
+        }
+        return $this->box($items, ' a', $options);
+    }
 
-                $out .= '<div class="gallery-item '.$size.'">';
-    			$out .= '<table><tr><td>';
-                $out .= '<a href="'.htmlspecialchars($href, ENT_COMPAT, 'UTF-8').'">';
-                $out .= '<img src="'.htmlspecialchars($src, ENT_COMPAT, 'UTF-8').'" alt=""/>';
-    			$out .= '</a>';
-    			$out .= '</td></tr></table>';
-    			$out .= '</div>';
-    		}
+    private function item($size, $href, $linkAttr, $src, $alt, $imageAttr)
+    {
+        list($href, $src, $alt) = array_map(fn($value) => htmlspecialchars($value, ENT_COMPAT, 'UTF-8'), array($href, $src, $alt));
+        return "<div class=\"gallery-item $size\"><table><tr><td><a href=\"$href\"$linkAttr><img src=\"$src\" alt=\"$alt\"$imageAttr/></a></td></tr></table></div>";
+    }
 
-    		$out .= '</div>';
-    		$viewer = $options['viewer'] ?? null;
-    		if ($viewer !== 'false') {
-    		    $out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>' . "\n"
-    		        . '<script type="text/javascript">' . "\n"
-    		        . 'jQuery(function(){' . "\n"
-                    . "jQuery('#gallery-box-" . $galleryId . " a').lightBox();    \n"
-    		        . '});         ' . "\n"
-    		        . '</script>';
-    		}
-    			
-    	 	return $out;
-
+    private function box($items, $links, $options)
+    {
+        $id = 'gallery-box-' . $this->wiki->vars['gallery_id'];
+        $out = "<div class=\"gallery-box\" id=\"$id\">$items</div>";
+        if (($options['viewer'] ?? null) !== 'false') {
+            $out .= '<script type="text/javascript" src="/common--javascript/lightbox-jquery.js"></script>'
+                . "<script type=\"text/javascript\">\njQuery(function(){\njQuery('#$id$links').lightBox();    \n});         \n</script>";
+        }
+        return $out;
     }
 }

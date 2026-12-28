@@ -147,7 +147,7 @@ def check_stage2(merged):
         raise SystemExit("run_coverage: Stage2Purifier.php missing from coverage data")
     src = open(os.path.join(REPO, purifier), encoding="utf-8").read().split("\n")
     cdef = next(i for i, line in enumerate(src, 1) if "FFI::cdef" in line)
-    failed = next(i for i, line in enumerate(src, 1) if "$ffiFailed = true" in line)
+    failed = next(i for i, line in enumerate(src, 1) if "self::$tidy = false;" in line)
     if lines.get(cdef, 0) <= 0 or lines.get(failed, 0) > 0:
         raise SystemExit(
             "run_coverage: Stage 2 FFI did not engage "

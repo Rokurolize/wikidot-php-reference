@@ -11,7 +11,7 @@ The codebase derives from the original Wikidot 1 open-source release (mirrored a
 Rendering runs in two stages driven by `text-wiki/Text/Wiki.php`:
 
 - **Stage 1 (Parse & Xhtml Render):** `Text_Wiki` applies 71 active parse rules in fixed order (`text-wiki/Text/Wiki/Parse/Default/`), allocating `\xFF`-delimited token placeholders and recording authored source spans, then renders tokens through `text-wiki/Text/Wiki/Render/Xhtml/`.
-- **Stage 2 (Unconditional Structural Repair):** `Text_Wiki_Internal_Stage2Purifier::purifyStage2()` (`text-wiki/Text/Wiki/Internal/Stage2Purifier.php`) runs unconditionally on every rendered document (matching live Wikidot's `WikiTransformation::purifyHtml` pipeline), applying `redistributeAnchorAcrossOpaqueConstructs()` and invoking `libtidy.so.58` directly via PHP FFI using live Wikidot's measured binding configuration (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, two save passes, no `tidyCleanAndRepair`, `<!--wrapdelimiter-->` wrapper, `<iframe>` `playsinline=""` shim, and the minimal `U+E001` PUA sentinel shim preserving empty `<span style="white-space: pre-wrap;"></span>` spans).
+- **Stage 2 (Unconditional Structural Repair):** `Text_Wiki_Internal_Stage2Purifier::purifyStage2()` (`text-wiki/Text/Wiki/Internal/Stage2Purifier.php`) runs unconditionally on every rendered document (matching live Wikidot's `WikiTransformation::purifyHtml` pipeline), invoking `libtidy.so.58` directly via PHP FFI using live Wikidot's measured binding configuration (`indent=0`, `output-xhtml=1`, `wrap=0`, `preserve-entities=1`, `show-warnings=0`, `show-errors=0`, no `tidyCleanAndRepair`, `<!--wrapdelimiter-->` wrapper, and `muted=""`, `open=""` and `playsinline=""` on `<iframe>`, as live's older Tidy prints them).
 
 ## Layout
 
@@ -28,7 +28,7 @@ Rendering runs in two stages driven by `text-wiki/Text/Wiki.php`:
 ## Runtime requirements
 
 - **PHP 8.6** (CLI) with the `FFI` extension enabled.
-- **`libtidy.so.58`** (libtidy 5.8.0) resolvable by PHP FFI. Because Stage 2 runs unconditionally on every render, FFI + `libtidy.so.58` are required for full-fidelity output. The stock `tidy` CLI is not an equivalent oracle because it performs an extra clean-and-repair pass and decodes numeric entities by default. If FFI or `libtidy.so.58` is unavailable, `Text_Wiki_Internal_Stage2Purifier::purifyRecoveredHtml()` falls back to returning the unrepaired Stage 1 fragment.
+- **`libtidy.so.58`** (libtidy 5.8.0) resolvable by PHP FFI. Because Stage 2 runs unconditionally on every render, FFI + `libtidy.so.58` are required for full-fidelity output. The stock `tidy` CLI is not an equivalent oracle because it performs an extra clean-and-repair pass and decodes numeric entities by default. If FFI or `libtidy.so.58` is unavailable, `Text_Wiki_Internal_Stage2Purifier::purifyStage2()` falls back to returning the unrepaired Stage 1 fragment.
 - **Python 3** for running the conformance verifier suite.
 
 ## Running it
