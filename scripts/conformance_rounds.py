@@ -56,7 +56,7 @@ def read_captures(round_dir):
 
 
 def batch_input(key, case, capture, override=None):
-    row = {name: case[name] for name in ("source", "tags", "users", "files") if name in case}
+    row = {name: case[name] for name in ("source", "tags", "users", "files", "private_sites") if name in case}
     row["source"] = (override or {}).get("saved_source") or capture.get("saved_source") or case["source"]
     return {"id": key, "page": case.get("page") or case.get("slug") or capture.get("slug") or "", **row}
 
@@ -106,7 +106,7 @@ def check_capture(case, capture, output, strict):
         yield f"differs from live\n  live: {capture['live_html']!r}\n  got:  {output!r}"
     if strict:
         missing = [name for name in ("source", "live_html", "slug", "page_id", "revision_id", "timestamp") if not capture.get(name)]
-        if case.get("diverges") and capture.get("live_html") == "":
+        if capture.get("live_html") == "" and (case.get("diverges") or capture.get("empty_page") is True):
             missing.remove("live_html")  # The page came back empty.
         if missing:
             yield "the capture has no " + ", ".join(missing)

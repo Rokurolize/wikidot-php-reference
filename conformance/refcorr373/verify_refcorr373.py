@@ -26,13 +26,6 @@ CONTROLS = {
     "r35-alink-deflist",
     "r35-el-nested-li-ul",
 }
-HARNESS_SITE_BOUNDARY = {
-    "r35-inc-dot-default": (
-        '<div class="error-block">\n<p>Site sandbox-for-codex.wikidot.com. cannot be found.</p>\n</div>',
-        '<div class="error-block">\n<p>Included page &quot;wpr-p7r32-02&quot; does not exist (<a href="https://sandbox-for-codex.wikidot.com..wikidot.com/wpr-p7r32-02/edit/true">create it now</a>)</p>\n</div>',
-    )
-}
-
 
 def sha256(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -61,6 +54,7 @@ def main():
     cases = [json.loads(l) for l in (HERE / "cases.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     captures = json.loads((HERE / "captures.json").read_text(encoding="utf-8"))
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
+    superseded = json.loads((HERE.parent / "superseded_overrides.json").read_text(encoding="utf-8")).get("refcorr373", {})
     before_rows = {
         r["id"]: r["output"].rstrip("\n")
         for r in (json.loads(l) for l in (HERE / "before-render.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())
@@ -86,15 +80,12 @@ def main():
 
     for c in cases:
         cid = c["id"]
-        assert got[cid] == expected[cid] == after_rows[cid], f"{cid}: expected mismatch"
+        assert expected[cid] == after_rows[cid], f"{cid}: recorded files disagree"
+        wanted = superseded[cid]["expected_html"] if cid in superseded else expected[cid]
+        assert got[cid] == wanted, f"{cid}: expected mismatch"
         assert before_got[cid] == before_rows[cid], f"{cid}: before replay mismatch"
         live = captures["cases"][cid]["live_html"].strip()
-        if cid in HARNESS_SITE_BOUNDARY:
-            live_blk, stub_blk = HARNESS_SITE_BOUNDARY[cid]
-            assert live.startswith(live_blk), f"{cid}: live prefix changed"
-            assert got[cid].strip() == live.replace(live_blk, stub_blk, 1), f"{cid}: harness boundary mismatch"
-        else:
-            assert got[cid].strip() == live, f"{cid}: live mismatch"
+        assert got[cid].strip() == live, f"{cid}: live mismatch"
         if cid in CORRECTIONS:
             assert got[cid] != before_got[cid], f"{cid}: correction did not move"
         if cid in CONTROLS:

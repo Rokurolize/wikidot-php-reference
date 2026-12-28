@@ -57,11 +57,26 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
     function process($matches)
     {
         preg_match_all('/(?:^|\|)\s*([a-z0-9\-_]+)\s*=\s*([^|]*[^|\s])/i', trim($matches[3] ?? ''), $args, PREG_SET_ORDER);
+        $siteName = preg_replace('/^([a-z0-9\-]+)\.wikidot\.com$/i', '$1', $matches[1]);
+        if ($siteName !== '') {
+            $site = DB_SitePeer::instance()->selectByUnixName($siteName);
+            if ($site === null) {
+                return $this->error('Site '.$matches[1].' cannot be found.');
+            }
+            if ($site->isPrivate()) {
+                return $this->error('Site '.$matches[1].' is private and you cannot include pages from it.');
+            }
+        }
         return $this->fetch(
-            preg_replace('/^([a-z0-9\-]+)\.wikidot\.com$/i', '$1', $matches[1]),
+            $siteName,
             Text_Wiki_Internal_WikidotPageName::normalizePageName(trim($matches[2])),
             $args
         );
+    }
+
+    private function error($text)
+    {
+        return "\n\n".'[[div class="error-block"]]'."\n".$text."\n".'[[/div]]'."\n\n";
     }
 
     private function fetch($siteName, $pageName, $args)
@@ -78,7 +93,7 @@ class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
 
         if ($page == null) {
             $createHref = $siteName !== '' ? 'https://' . $siteName . '.wikidot.com/' . $pageName . '/edit/true' : '/' . $pageName . '/edit/true';
-            $output = "\n\n".'[[div class="error-block"]]'."\n".sprintf(_('Included page "%s" does not exist ([%s create it now])'), htmlspecialchars($pageName), $createHref)."\n".'[[/div]]'."\n\n";
+            $output = $this->error(sprintf(_('Included page "%s" does not exist ([%s create it now])'), htmlspecialchars($pageName), $createHref));
             $wiki = $this->wiki;
             if (empty($wiki->vars['inclusionsNotExist'])) {
                 $wiki->vars['inclusionsNotExist'] = array();

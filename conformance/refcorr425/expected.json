@@ -1,0 +1,4 @@
+{
+  "refcorr425-mq2-1283": "",
+  "refcorr425-visible-text": "þmodule \"CSS\" +module_body%3D%22a%2B%257B%2Bcolor%253A%2Bred%253B%2B%257D%22 þþmodule \"rate\" +module_body%3D%22%25FF1%25FF%250A%250A%255B%255Bmodule%2BCSS%255D%255D%250Ac%2B%257B%2Bcolor%253A%2Bred%253B%2B%257D%22 þ\n<div class=\"code\">\n<pre><code>b</code></pre></div>\nþmodule \"CSS\" +module_body%3D%22c%2B%257B%2Bcolor%253A%2Bred%253B%2B%257D%22 þ\n<p>After</p>"
+}

@@ -11,7 +11,6 @@ function ref_page_map() {
         'other-page' =>
             "OTHER-PAGE-CONTENT\nSecond value is {\$marker}.\nOTHER-END",
         'empty-page' => "",
-        ':sandbox:other-page' => "SITE-PAGE-CONTENT",
         'muse-probe-g14b-target' =>
             "A is {\$a}.\nB is {\$b}.\nM is {\$marker}.\nTARGET-END",
         // R2-link stage: the two sandbox pages created under the Freelink

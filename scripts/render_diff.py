@@ -26,7 +26,7 @@ import run_coverage
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODES = ("expand", "tokens", "render-raw", "render")
-INPUT_FIELDS = ("source", "tags", "page", "slug", "users", "files")
+INPUT_FIELDS = ("source", "tags", "page", "slug", "users", "files", "private_sites")
 
 
 def load_inputs(paths, sample=0):

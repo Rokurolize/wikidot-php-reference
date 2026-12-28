@@ -205,6 +205,7 @@ class TestRunConformance(unittest.TestCase):
         self.assertIn("no live_html", problems(diverging, {**empty, "live_html": None}))
         self.assertIn("differs from live", problems(case, empty))
         self.assertIn("no live_html", problems(case, empty))
+        self.assertNotIn("no live_html", problems(case, {**empty, "empty_page": True}))
 
 
 class TestRestrictedRender(unittest.TestCase):
