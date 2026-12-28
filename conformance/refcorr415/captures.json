@@ -1,0 +1,176 @@
+{
+  "provenance": {
+    "round": "REFCORR415",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "live_access_in_this_round": true,
+    "capture_method": "authenticated GET #page-content (read twice, identical) + viewsource/ViewSourceModule + history/PageRevisionListModule"
+  },
+  "cases": {
+    "refcorr415-n7-c1": {
+      "slug": "wpr-bh-pcrefp-n7-c1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n7-c1",
+      "page_id": "1470410632",
+      "revision_id": "1549284631",
+      "timestamp": "2026-12-28T06:59:39Z",
+      "source": "[[div class=\"d1\"]]\ntext 1\n[[div class=\"d2\"]]\ntext 2\n[[div class=\"d3\"]]\ntext 3\n[[div class=\"d4\"]]\ntext 4\n[[div class=\"d5\"]]\ntext 5\n[[div class=\"d6\"]]\ntext 6\n[[div class=\"d7\"]]\ntext 7\n[[/div]]",
+      "source_sha256": "b902047fd2ed0a80aa0ce74e8ca5b73ec0a9ab1838e7f6ee540018383ffaf9fb",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"d1\">\n<p>text 1<br />\n[[div class=&quot;d2&quot;]]<br />\ntext 2<br />\n[[div class=&quot;d3&quot;]]<br />\ntext 3<br />\n[[div class=&quot;d4&quot;]]<br />\ntext 4<br />\n[[div class=&quot;d5&quot;]]<br />\ntext 5<br />\n[[div class=&quot;d6&quot;]]<br />\ntext 6<br />\n[[div class=&quot;d7&quot;]]<br />\ntext 7</p>\n</div>"
+    },
+    "refcorr415-n8-c1": {
+      "slug": "wpr-bh-pcrefp-n8-c1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n8-c1",
+      "page_id": "1470410633",
+      "revision_id": "1549284632",
+      "timestamp": "2026-12-28T07:00:15Z",
+      "source": "[[div class=\"d1\"]]\ntext 1\n[[div class=\"d2\"]]\ntext 2\n[[div class=\"d3\"]]\ntext 3\n[[div class=\"d4\"]]\ntext 4\n[[div class=\"d5\"]]\ntext 5\n[[div class=\"d6\"]]\ntext 6\n[[div class=\"d7\"]]\ntext 7\n[[div class=\"d8\"]]\ntext 8\n[[/div]]",
+      "source_sha256": "f617c1159d57423ecdacec42aeec6a4d4cebeae426de996e17cbf30a5fa686a9",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"d1\">\n<p>text 1<br />\n[[div class=&quot;d2&quot;]]<br />\ntext 2<br />\n[[div class=&quot;d3&quot;]]<br />\ntext 3<br />\n[[div class=&quot;d4&quot;]]<br />\ntext 4<br />\n[[div class=&quot;d5&quot;]]<br />\ntext 5<br />\n[[div class=&quot;d6&quot;]]<br />\ntext 6<br />\n[[div class=&quot;d7&quot;]]<br />\ntext 7<br />\n[[div class=&quot;d8&quot;]]<br />\ntext 8</p>\n</div>"
+    },
+    "refcorr415-n10-c1": {
+      "slug": "wpr-bh-pcrefp-n10-c1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n10-c1",
+      "page_id": "1470410639",
+      "revision_id": "1549284649",
+      "timestamp": "2026-12-28T07:02:05Z",
+      "source": "[[div class=\"d1\"]]\ntext 1\n[[div class=\"d2\"]]\ntext 2\n[[div class=\"d3\"]]\ntext 3\n[[div class=\"d4\"]]\ntext 4\n[[div class=\"d5\"]]\ntext 5\n[[div class=\"d6\"]]\ntext 6\n[[div class=\"d7\"]]\ntext 7\n[[div class=\"d8\"]]\ntext 8\n[[div class=\"d9\"]]\ntext 9\n[[div class=\"d10\"]]\ntext 10\n[[/div]]",
+      "source_sha256": "23c9f85dbdcdbde1e67ef1aa07ead0fc09d317de74112779834aacc4240c292f",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"d1\">\n<p>text 1<br />\n[[div class=&quot;d2&quot;]]<br />\ntext 2<br />\n[[div class=&quot;d3&quot;]]<br />\ntext 3<br />\n[[div class=&quot;d4&quot;]]<br />\ntext 4<br />\n[[div class=&quot;d5&quot;]]<br />\ntext 5<br />\n[[div class=&quot;d6&quot;]]<br />\ntext 6<br />\n[[div class=&quot;d7&quot;]]<br />\ntext 7<br />\n[[div class=&quot;d8&quot;]]<br />\ntext 8<br />\n[[div class=&quot;d9&quot;]]<br />\ntext 9<br />\n[[div class=&quot;d10&quot;]]<br />\ntext 10</p>\n</div>"
+    },
+    "refcorr415-n11-c1": {
+      "slug": "wpr-bh-pcrefp-n11-c1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n11-c1",
+      "page_id": "1470410640",
+      "revision_id": "1549284653",
+      "timestamp": "2026-12-28T07:02:42Z",
+      "source": "[[div class=\"d1\"]]\ntext 1\n[[div class=\"d2\"]]\ntext 2\n[[div class=\"d3\"]]\ntext 3\n[[div class=\"d4\"]]\ntext 4\n[[div class=\"d5\"]]\ntext 5\n[[div class=\"d6\"]]\ntext 6\n[[div class=\"d7\"]]\ntext 7\n[[div class=\"d8\"]]\ntext 8\n[[div class=\"d9\"]]\ntext 9\n[[div class=\"d10\"]]\ntext 10\n[[div class=\"d11\"]]\ntext 11\n[[/div]]",
+      "source_sha256": "994197c23b18576ecf6eee06f2dd41e51008e7bea97e3ad30892c73e94890499",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n12-c1": {
+      "slug": "wpr-bh-pcrefp-n12-c1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n12-c1",
+      "page_id": "1470410636",
+      "revision_id": "1549284642",
+      "timestamp": "2026-12-28T07:01:28Z",
+      "source": "[[div class=\"d1\"]]\ntext 1\n[[div class=\"d2\"]]\ntext 2\n[[div class=\"d3\"]]\ntext 3\n[[div class=\"d4\"]]\ntext 4\n[[div class=\"d5\"]]\ntext 5\n[[div class=\"d6\"]]\ntext 6\n[[div class=\"d7\"]]\ntext 7\n[[div class=\"d8\"]]\ntext 8\n[[div class=\"d9\"]]\ntext 9\n[[div class=\"d10\"]]\ntext 10\n[[div class=\"d11\"]]\ntext 11\n[[div class=\"d12\"]]\ntext 12\n[[/div]]",
+      "source_sha256": "64f0138d9c84289fad0c766a749824ddd2e157de797327889f3c88192a9e5dfc",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n16-c1": {
+      "slug": "wpr-bh-pcrefp-n16-c1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n16-c1",
+      "page_id": "1470410634",
+      "revision_id": "1549284639",
+      "timestamp": "2026-12-28T07:00:52Z",
+      "source": "[[div class=\"d1\"]]\ntext 1\n[[div class=\"d2\"]]\ntext 2\n[[div class=\"d3\"]]\ntext 3\n[[div class=\"d4\"]]\ntext 4\n[[div class=\"d5\"]]\ntext 5\n[[div class=\"d6\"]]\ntext 6\n[[div class=\"d7\"]]\ntext 7\n[[div class=\"d8\"]]\ntext 8\n[[div class=\"d9\"]]\ntext 9\n[[div class=\"d10\"]]\ntext 10\n[[div class=\"d11\"]]\ntext 11\n[[div class=\"d12\"]]\ntext 12\n[[div class=\"d13\"]]\ntext 13\n[[div class=\"d14\"]]\ntext 14\n[[div class=\"d15\"]]\ntext 15\n[[div class=\"d16\"]]\ntext 16\n[[/div]]",
+      "source_sha256": "c2faf9e07c119cbac95d2445099517aebbaf435c489cb5ebe1f62e092617cc74",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n9-c1-a180": {
+      "slug": "wpr-bh-pcrefp-n9-c1-a180",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n9-c1-a180",
+      "page_id": "1470410677",
+      "revision_id": "1549284722",
+      "timestamp": "2026-12-28T07:07:27Z",
+      "source": "[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd1\"]]\ntext 1\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd2\"]]\ntext 2\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd3\"]]\ntext 3\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd4\"]]\ntext 4\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd5\"]]\ntext 5\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd6\"]]\ntext 6\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd7\"]]\ntext 7\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd8\"]]\ntext 8\n[[div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd9\"]]\ntext 9\n[[/div]]",
+      "source_sha256": "9fb3e376e22d38a5b7cd70488a596312aaba304400a71dcee1c7c283b9ac1bb3",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd1\">\n<p>text 1<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd2&quot;]]<br />\ntext 2<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd3&quot;]]<br />\ntext 3<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd4&quot;]]<br />\ntext 4<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd5&quot;]]<br />\ntext 5<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd6&quot;]]<br />\ntext 6<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd7&quot;]]<br />\ntext 7<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd8&quot;]]<br />\ntext 8<br />\n[[div class=&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd9&quot;]]<br />\ntext 9</p>\n</div>"
+    },
+    "refcorr415-n9-c1-t110": {
+      "slug": "wpr-bh-pcrefp-n9-c1-t110",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n9-c1-t110",
+      "page_id": "1470410644",
+      "revision_id": "1549284669",
+      "timestamp": "2026-12-28T07:04:53Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9\n[[/div]]",
+      "source_sha256": "3f874d0006f6e29c066c1aa26b8d6c1bb22f1280bde977071eb70c97e2e86777",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n9-c1-t66": {
+      "slug": "wpr-bh-pcrefp-n9-c1-t66",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n9-c1-t66",
+      "page_id": "1470410675",
+      "revision_id": "1549284705",
+      "timestamp": "2026-12-28T07:06:05Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9\n[[/div]]",
+      "source_sha256": "ecdacd6a389bf5be44b25908f350491c3f3a32a70b7fe4acee90b9fea4ee38a7",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"d1\">\n<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1<br />\n[[div class=&quot;d2&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2<br />\n[[div class=&quot;d3&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3<br />\n[[div class=&quot;d4&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4<br />\n[[div class=&quot;d5&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5<br />\n[[div class=&quot;d6&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6<br />\n[[div class=&quot;d7&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7<br />\n[[div class=&quot;d8&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8<br />\n[[div class=&quot;d9&quot;]]<br />\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9</p>\n</div>"
+    },
+    "refcorr415-n9-c1-t84": {
+      "slug": "wpr-bh-pcrefp-n9-c1-t84",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n9-c1-t84",
+      "page_id": "1470410717",
+      "revision_id": "1549284771",
+      "timestamp": "2026-12-28T07:09:19Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9\n[[/div]]",
+      "source_sha256": "baf41bf00611f38fef49b2e940ffc10d4448fb0e6538730b927c059a28d86d62",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n9-c1-t85": {
+      "slug": "wpr-bh-pcrefp-n9-c1-t85",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n9-c1-t85",
+      "page_id": "1470410676",
+      "revision_id": "1549284713",
+      "timestamp": "2026-12-28T07:06:50Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9\n[[/div]]",
+      "source_sha256": "2f319e27a6a9b056b9e28d4c5d00db4f886d4310287b850fdafc969a6e3837cf",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n10-c1-t1": {
+      "slug": "wpr-bh-pcrefp-n10-c1-t1",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n10-c1-t1",
+      "page_id": "1470410678",
+      "revision_id": "1549284728",
+      "timestamp": "2026-12-28T07:08:19Z",
+      "source": "[[div class=\"d1\"]]\nxtext 1\n[[div class=\"d2\"]]\nxtext 2\n[[div class=\"d3\"]]\nxtext 3\n[[div class=\"d4\"]]\nxtext 4\n[[div class=\"d5\"]]\nxtext 5\n[[div class=\"d6\"]]\nxtext 6\n[[div class=\"d7\"]]\nxtext 7\n[[div class=\"d8\"]]\nxtext 8\n[[div class=\"d9\"]]\nxtext 9\n[[div class=\"d10\"]]\nxtext 10\n[[/div]]",
+      "source_sha256": "90109b59a644c8667f5859b86cdee5fbac4103a43353c8032f2ae8623098c693",
+      "saved_source_matches": true,
+      "live_html": "<div class=\"d1\">\n<p>xtext 1<br />\n[[div class=&quot;d2&quot;]]<br />\nxtext 2<br />\n[[div class=&quot;d3&quot;]]<br />\nxtext 3<br />\n[[div class=&quot;d4&quot;]]<br />\nxtext 4<br />\n[[div class=&quot;d5&quot;]]<br />\nxtext 5<br />\n[[div class=&quot;d6&quot;]]<br />\nxtext 6<br />\n[[div class=&quot;d7&quot;]]<br />\nxtext 7<br />\n[[div class=&quot;d8&quot;]]<br />\nxtext 8<br />\n[[div class=&quot;d9&quot;]]<br />\nxtext 9<br />\n[[div class=&quot;d10&quot;]]<br />\nxtext 10</p>\n</div>"
+    },
+    "refcorr415-n10-c1-t11": {
+      "slug": "wpr-bh-pcrefp-n10-c1-t11",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n10-c1-t11",
+      "page_id": "1470410673",
+      "revision_id": "1549284701",
+      "timestamp": "2026-12-28T07:05:28Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxtext 9\n[[div class=\"d10\"]]\nxxxxxxxxxxxtext 10\n[[/div]]",
+      "source_sha256": "3c0478bd6d3c442fa23a3f18cabe1a902d5a1abb4015fc7fe88409bda4d681e1",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n10-c1-t30": {
+      "slug": "wpr-bh-pcrefp-n10-c1-t30",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n10-c1-t30",
+      "page_id": "1470410642",
+      "revision_id": "1549284660",
+      "timestamp": "2026-12-28T07:03:40Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9\n[[div class=\"d10\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 10\n[[/div]]",
+      "source_sha256": "21d6ab6b2b0fb80b31d7891b5c3c7ef6534768b6992755bb60e538a34d7b9133",
+      "saved_source_matches": true,
+      "live_html": ""
+    },
+    "refcorr415-n10-c1-t34": {
+      "slug": "wpr-bh-pcrefp-n10-c1-t34",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-pcrefp-n10-c1-t34",
+      "page_id": "1470410643",
+      "revision_id": "1549284666",
+      "timestamp": "2026-12-28T07:04:16Z",
+      "source": "[[div class=\"d1\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 1\n[[div class=\"d2\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 2\n[[div class=\"d3\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 3\n[[div class=\"d4\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 4\n[[div class=\"d5\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 5\n[[div class=\"d6\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 6\n[[div class=\"d7\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 7\n[[div class=\"d8\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 8\n[[div class=\"d9\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 9\n[[div class=\"d10\"]]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtext 10\n[[/div]]",
+      "source_sha256": "e4185f6e99a11bdb4d850a99dd89562e856aa601df43f386d7e17fff83aa7127",
+      "saved_source_matches": true,
+      "live_html": ""
+    }
+  }
+}
