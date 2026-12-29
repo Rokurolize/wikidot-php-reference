@@ -111,41 +111,25 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
 	        }
             
             // see if it refers to a different page
-            	if($postVars || preg_match("/^%%%[^%]+%%$/", $src)){
-            			// this is ok. used for feed parsing.
-            	}elseif (strpos($src, '/') !== false) {
-            		if($size){
-            			$src = preg_replace("/^\//", '', $src);
-            			$src = "/local--resized-images/".$src.'/'.$size.'.jpg';
-            			if(($options['attr']['link'] ?? null) == null){
-            				// link to the original image
-            				$srch = preg_replace("/^\//", '', $options['src']);
-            				$options['attr']['link'] = 	"/local--files/".$srch;
-            			}
-            		}else{
-	            		// 	ok, hardcode the path... sorry.
-            			$src = preg_replace("/^\//", '', $src);
-            			$src = "/local--files/".$src;
-            		}
+            if($postVars || preg_match("/^%%%[^%]+%%$/", $src)){
+                // this is ok. used for feed parsing.
+            }elseif (strpos($src, '/') !== false) {
+                $paths = Text_Wiki_Internal_WikidotMedia::localPaths($src, $size);
+                $src = $paths['render'];
+                if($size && ($options['attr']['link'] ?? null) == null){
+                    $options['attr']['link'] = Text_Wiki_Internal_WikidotMedia::localPaths($options['src'])['file'];
+                }
             }else{
-
-		        	$noLocal = $this->getConf("no_local");
-		    		if($noLocal){
-		    			return '<span class="error-inline">' .
-		   					_('Sorry, local images without page name specified not allowed. Use <em>pagename</em>/<em>filename</em> as the image source').'</span>';	
-		    		}
-		      		
-	       		if($size){
-	        			$src = "/local--resized-images/".
-					$this->resolvePageSegment().'/'.$src.'/'.$size.'.jpg';
-					if(($options['attr']['link'] ?? null) == null){
-            				// link to the original image
-            				$srch = preg_replace("/^\//", '', $options['src']);
-            				$options['attr']['link'] = 	"/local--files/".$this->resolvePageSegment() .'/'. $srch;
-            			}	
-	            	}else{
-	         		$src = "/local--files/".$this->resolvePageSegment() .'/'. $src;
-	         	}
+                $noLocal = $this->getConf("no_local");
+                if($noLocal){
+                    return '<span class="error-inline">' .
+                        _('Sorry, local images without page name specified not allowed. Use <em>pagename</em>/<em>filename</em> as the image source').'</span>';
+                }
+                $paths = Text_Wiki_Internal_WikidotMedia::localPaths($src, $size, $this->resolvePageSegment());
+                $src = $paths['render'];
+                if($size && ($options['attr']['link'] ?? null) == null){
+                    $options['attr']['link'] = Text_Wiki_Internal_WikidotMedia::localPaths($options['src'], null, $this->resolvePageSegment())['file'];
+                }
             }
         }
 
