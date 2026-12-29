@@ -32,6 +32,11 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
     const CLOSER = '\[\[\/tab\]\]\s*';
     const END = '\[\[\/(?:tabview|tabs)\]\]';
 
+    public $regex = '/^\[\[(?:tabview|tabs)(?>(\s.*?)?\]\]\s*(?=' . self::OPENER . '))('
+        . self::OPENER . '(?:' . self::CLOSER . self::OPENER . '|(?!' . self::CLOSER . self::END . ').)*+' . self::CLOSER
+        . '|' . self::OPENER . '.*?' . self::CLOSER
+        . ')' . self::END . ' */msi';
+
     /**
      * 
      * The regular expression used to find source text matching this
@@ -49,21 +54,24 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
      * 
      */
     
-    public $regex = '/^\[\[(?:tabview|tabs)(?>(\s.*?)?\]\]\s*(?=' . self::OPENER . '))('
-        . self::OPENER . '(?:' . self::CLOSER . self::OPENER . '|(?!' . self::CLOSER . self::END . ').)*+' . self::CLOSER
-        . '|' . self::OPENER . '.*?' . self::CLOSER
-        . ')' . self::END . ' */msi';
-
     private $_tabviewCounter;
     private $_endTabToken;
     private $_tabs;
 
     function parse() {
         $this->_tabviewCounter = 0;
-        do {
-            $before = $this->wiki->source;
-            $this->wiki->source = preg_replace_callback($this->regex, array($this, 'process'), $before);
-        } while ($before !== $this->wiki->source);
+        $source = $this->wiki->source;
+        $cursor = 0;
+        while (preg_match($this->regex, $source, $matches, PREG_OFFSET_CAPTURE, $cursor)) {
+            $start = $matches[0][1];
+            $full = $matches[0][0];
+            $replacement = $this->process(array($full, $matches[1][0], $matches[2][0]));
+            $source = substr($source, 0, $start) . $replacement . substr($source, $start + strlen($full));
+            // Resume at the replacement start so nested tabviews are picked
+            // up by the same forward cursor without a second full pass.
+            $cursor = $start;
+        }
+        $this->wiki->source = $source;
     }
 
     function process($matches) {

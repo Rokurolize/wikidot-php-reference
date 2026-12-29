@@ -36,9 +36,8 @@ class Text_Wiki_Parse_Form extends Text_Wiki_Parse {
         // land in a form body line. Live renders that line blank; the
         // delimiter-wrapped decimal placeholder must not leak into the
         // per-line Raw token's text.
-        $delim = preg_quote($this->wiki->delim, '/');
         foreach ($lines as $idx => $line) {
-            $line = preg_replace('/' . $delim . '\d+' . $delim . '/', '', $line);
+            $line = wikidotLineBoundaryStripPlaceholders($line, $this->wiki->delim);
             // Modules run between Form and Raw. A quoted line starts no module,
             // and a module around the form takes the line as body text, so
             // Raw allocates only the lines that are left (REFCORR408).

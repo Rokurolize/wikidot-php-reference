@@ -68,7 +68,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     {
         $run = $matches[0];
         $text = wikidotLineBoundaryTrim($run);
-        if ($text === '') {
+        if (wikidotLineBoundaryIsBlank($text)) {
             return '';
         }
         // A block anywhere in the text keeps it bare. Explicit lists and alignment are no blocks here; Tidy takes them out of the paragraph.
