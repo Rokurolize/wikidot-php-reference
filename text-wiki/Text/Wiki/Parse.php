@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/Internal/WikidotStringUtils.php';
+require_once __DIR__ . '/Internal/WikidotLineBodyScanner.php';
+require_once __DIR__ . '/Internal/WikidotAttributePolicy.php';
+require_once __DIR__ . '/Internal/WikidotBlockPlacement.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Baseline rule class for extension into a "real" parser component.

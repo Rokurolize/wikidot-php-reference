@@ -1,0 +1,3 @@
+A1({$v})
+[[include wpr-bh-om29-mutb v=]]
+A2({$v})
