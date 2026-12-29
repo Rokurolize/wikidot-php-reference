@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotAttributePolicy.php';
+
 /**
  * 
  * Creates a button, e.g. edit, history etc.
@@ -49,12 +51,7 @@ class Text_Wiki_Parse_Button extends Text_Wiki_Parse {
         }
         $attr = $this->getAttrs($attrString);
         
-        $allowedAttrs = array('text', 'class', 'style');
-        foreach($allowedAttrs as $aa){
-        	if(isset($attr[$aa])){
-        		$options[$aa] = $attr[$aa];
-        	}
-        }
+        $options += Text_Wiki_Internal_WikidotAttributePolicy::select($attr, Text_Wiki_Internal_WikidotAttributePolicy::BUTTON);
         
         $options['type'] = $type;
         

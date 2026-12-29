@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotAttributePolicy.php';
+
 
 /**
  * 
@@ -99,7 +101,8 @@ class Text_Wiki_Parse_Tabview extends Text_Wiki_Parse {
             $attributes .= ' ' . $title;
             $title = '';
         }
-        $title = $this->getAttrs(trim($attributes))['title'] ?? trim($title);
+        $tabAttributes = Text_Wiki_Internal_WikidotAttributePolicy::select($this->getAttrs(trim($attributes)), array('title'));
+        $title = $tabAttributes['title'] ?? trim($title);
 
         $start = $this->wiki->addToken($this->rule, array('type' => 'tabStart', 'tabId' => count($this->_tabs)));
         $this->_tabs[] = trim($title ?: 'untitled');
