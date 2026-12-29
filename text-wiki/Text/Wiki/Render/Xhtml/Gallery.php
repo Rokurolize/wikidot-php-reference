@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 require_once __DIR__ . '/../../Parse.php';
 require_once __DIR__ . '/../../Internal/WikidotMedia.php';
 
@@ -136,7 +137,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 
     private function item($size, $href, $linkAttr, $src, $alt, $imageAttr)
     {
-        list($href, $src, $alt) = array_map(fn($value) => htmlspecialchars($value, ENT_COMPAT, 'UTF-8'), array($href, $src, $alt));
+        list($href, $src, $alt) = array_map('wikidotXhtmlEscape', array($href, $src, $alt));
         return "<div class=\"gallery-item $size\"><table><tr><td><a href=\"$href\"$linkAttr><img src=\"$src\" alt=\"$alt\"$imageAttr/></a></td></tr></table></div>";
     }
 

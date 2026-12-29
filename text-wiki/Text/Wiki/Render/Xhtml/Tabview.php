@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 /**
  *
  * @category   Text
@@ -42,7 +43,7 @@ class Text_Wiki_Render_Xhtml_Tabview extends Text_Wiki_Render {
             $out = '<script type="text/javascript" src="/common--javascript/yahooui/tabview-min.js"></script>';
             $out .= '<div id="wiki-tabview-' . $options['tabviewId'] . '" class="yui-navset"><ul class="yui-nav">';
             foreach ($options['tabs'] as $tabId => $title) {
-                $out .= '<li' . ($tabId == 0 ? ' class="selected"' : '') . '><a href="javascript:;"><em>' . htmlspecialchars($title, ENT_COMPAT) . '</em></a></li>';
+                $out .= '<li' . ($tabId == 0 ? ' class="selected"' : '') . '><a href="javascript:;"><em>' . wikidotXhtmlEscape($title) . '</em></a></li>';
             }
             return $out . '</ul><div class="yui-content">';
         }
