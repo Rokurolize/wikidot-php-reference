@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotLineBoundaryPolicy.php';
 
 /**
  * Finds single newlines, which become line breaks. Blank lines are left for Paragraph.
@@ -10,7 +11,13 @@
  */
 class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
 
-    public $regex = '/([^\n])\n(?!\n)/m';
+    public $regex;
+
+    function __construct(&$obj)
+    {
+        parent::__construct($obj);
+        $this->regex = wikidotLineBoundarySingleNewlinePattern();
+    }
 
     function process($matches)
     {
