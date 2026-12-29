@@ -87,7 +87,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
                 } elseif ($src[0] === '/') {
                     $src = substr($src, 1);
                 }
-                $paths = Text_Wiki_Internal_WikidotMedia::localPaths($src, $size == 'original' ? null : $size);
+                $paths = Text_Wiki_Internal_WikidotMedia::localPaths($src, $size == 'original' ? null : $size, null, false);
                 $file = $paths['file'];
                 $src = $paths['render'];
             }

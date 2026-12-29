@@ -17,9 +17,9 @@ class Text_Wiki_Internal_WikidotMedia
      * Build the local-file and rendered-image URLs used by image rules.
      * Callers retain their own source validation and page-selection quirks.
      */
-    public static function localPaths($source, $size = null, $pageName = null)
+    public static function localPaths($source, $size = null, $pageName = null, $trimLeadingSlash = true)
     {
-        $qualified = ltrim((string) $source, '/');
+        $qualified = $trimLeadingSlash ? ltrim((string) $source, '/') : (string) $source;
         if ($pageName !== null && strpos($qualified, '/') === false) {
             $qualified = $pageName . '/' . $qualified;
         }
