@@ -156,7 +156,122 @@ function checkEmbedPatternMerge() {
     }
 }
 
+function checkLegacyRendererContracts() {
+    // These renderers intentionally return null for token types they do not
+    // own. Exercise that compatibility surface directly without introducing
+    // parser syntax whose saved-page behavior would become an oracle claim.
+    $w = new Text_Wiki();
+    $w->vars['footnotes'] = array(1 => 'fixture');
+    $w->loadFormatObj('Xhtml');
+    $dispatch = function ($name, $options) use ($w) {
+        $w->loadRenderObj('Xhtml', $name);
+        $value = $w->renderObj[$name]->token($options);
+        checkContract($value === null, 'unsupported legacy token ' . $name);
+    };
+    foreach (array(
+        'Bibitem', 'Bibliography', 'Center', 'Collapsible', 'Div', 'Divalign',
+        'Emphasis', 'Footnoteblock', 'Footnoteitem', 'Heading', 'Note',
+        'Paragraph', 'Size', 'Span', 'Strikethrough', 'Strong', 'Subscript',
+        'Superscript', 'Table', 'Toc', 'Tt', 'Underline',
+    ) as $name) {
+        $dispatch($name, array('type' => 'unsupported', 'args' => array()));
+    }
+}
+
+function checkTextHighlighterContracts() {
+    $root = dirname(__DIR__, 2);
+    set_include_path($root . '/wikidot-root/lib/Text_Highlighter' . PATH_SEPARATOR . get_include_path());
+    require_once 'Text/Highlighter/Renderer.php';
+    require_once 'Text/Highlighter/Renderer/Html.php';
+    require_once 'Text/Highlighter.php';
+
+    $factory = new Text_Highlighter();
+    $missing = $factory->factory('definitely_missing_language');
+    checkContract($missing instanceof PEAR_Error, 'unknown highlighter error');
+    checkContract($missing->getMessage() !== '', 'PEAR error message');
+    $factoryRenderer = new Text_Highlighter_Renderer();
+    $factory->setRenderer($factoryRenderer);
+    $renderer = new Text_Highlighter_Renderer();
+    checkContract($renderer->preprocess('x') === 'x', 'base renderer preprocess');
+    $renderer->reset();
+    $renderer->acceptToken('x', 'y');
+    $renderer->finalize();
+    checkContract($renderer->getOutput() === null, 'base renderer output');
+
+    $html = new Text_Highlighter_Renderer_Html(array(
+        'numbers' => HL_NUMBERS_LI, 'tabsize' => 2, 'use_language' => true,
+    ));
+    $html->reset();
+    $html->setCurrentLanguage('php');
+    $html->preprocess("a\r\n\t\n");
+    $html->acceptToken('code', "a  b\n");
+    $html->acceptToken('code', 'c');
+    $html->finalize();
+    checkContract(str_contains($html->getOutput(), '<ol class="hl-main">'), 'HTML list renderer');
+    $table = new Text_Highlighter_Renderer_Html(array('numbers' => HL_NUMBERS_TABLE));
+    $table->reset();
+    $table->acceptToken('code', "a\nb");
+    $table->finalize();
+    checkContract(str_contains($table->getOutput(), 'hl-gutter'), 'HTML table renderer');
+    $invalid = new Text_Highlighter_Renderer_Html(array('numbers' => 99));
+    $invalid->reset();
+
+    $conditional = new class extends Text_Highlighter {
+        public function runConditions($defines) {
+            $this->_options = array('defines' => $defines);
+            $this->_conditions = array('feature' => array(
+                array('enabled', true), array('disabled', false),
+            ));
+            $this->_disabled = array();
+            $this->_checkDefines();
+            return $this->_disabled;
+        }
+        public function runTokenBranches($kind) {
+            $this->_state = 0;
+            $this->_pos = 0;
+            $this->_str = $kind === 'parts' ? 'yz' : 'x';
+            $this->_len = strlen($this->_str);
+            $this->_endpattern = '';
+            $this->_lastinner = 'inner';
+            $this->_lastdelim = 'delim';
+            $this->_stack = array();
+            $this->_tokenStack = array();
+            $this->_regs = array(0 => $kind === 'parts' ? '/((x)?(y)z)/' : '/((x))/');
+            $this->_counts = array(0 => array($kind === 'parts' ? 2 : 0));
+            $this->_states = array(0 => array(-1));
+            $this->_delim = array(0 => array('open'));
+            $this->_inner = array(0 => array('inner'));
+            $this->_parts = $kind === 'parts' ? array(0 => array(0 => array(1 => 'part'))) : array();
+            $this->_keywords = array(0 => array(0 => array('blocked' => '/x/')));
+            $this->_disabled = $kind === 'disabled' ? array('blocked' => true) : array();
+            $this->_kwmap = array('blocked' => 'blocked');
+            $this->_end = array(0 => '', 1 => '');
+            $this->_subst = array(0 => array(true));
+            if ($kind === 'substitute') {
+                $this->_states = array(0 => array(1));
+                $this->_counts = array(0 => array(3));
+            }
+            return $this->_getToken();
+        }
+    };
+    checkContract($conditional->runConditions(array('feature')) === array('disabled' => true), 'enabled conditions');
+    checkContract($conditional->runConditions(array()) === array('enabled' => true), 'disabled conditions');
+    $conditional->runTokenBranches('parts');
+    $conditional->runTokenBranches('disabled');
+    $conditional->runTokenBranches('substitute');
+
+    // Generated lexers exercise conditional defines, split regex parts,
+    // disabled keyword groups, and substituted end patterns.
+    foreach (array('PHP', 'PYTHON', 'XML', 'SQL', 'JAVASCRIPT') as $language) {
+        $highlighter = $factory->factory($language, array('defines' => array('unicode')));
+        checkContract(!PEAR::isError($highlighter), 'known highlighter ' . $language);
+        $highlighter->highlight("<?php /* x */ {\n  \\$value = [1];\n} ?>");
+    }
+}
+
 checkRenderOptions();
 checkFlickrSuccessPaths();
 checkEmbedPatternMerge();
 checkArchivedRenderers();
+checkLegacyRendererContracts();
+checkTextHighlighterContracts();
