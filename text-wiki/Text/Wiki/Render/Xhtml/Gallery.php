@@ -87,8 +87,9 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
                 } elseif ($src[0] === '/') {
                     $src = substr($src, 1);
                 }
-                $file = "/local--files/$src";
-                $src = $size == 'original' ? $file : "/local--resized-images/$src/$size.jpg";
+                $paths = Text_Wiki_Internal_WikidotMedia::localPaths($src, $size == 'original' ? null : $size);
+                $file = $paths['file'];
+                $src = $paths['render'];
             }
 
             $href = $attr['link'] ?? $file;
@@ -129,7 +130,8 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
         $items = '';
         foreach ($files as $file) {
             // The link is to the medium size, which also stands in for the original.
-            $base = "/local--resized-images/$pageName/" . $file->getFilename() . '/';
+            $base = Text_Wiki_Internal_WikidotMedia::localPaths($file->getFilename(), 'medium', $pageName)['render'];
+            $base = substr($base, 0, strrpos($base, '/') + 1);
             $items .= $this->item($size, $base . 'medium.jpg', '', $base . ($size == 'original' ? 'medium' : $size) . '.jpg', '', '');
         }
         return $this->box($items, ' a', $options);
