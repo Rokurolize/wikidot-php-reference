@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotLineBoundaryPolicy.php';
 
 /**
  * 
@@ -66,7 +67,7 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
     function process($matches)
     {
         $run = $matches[0];
-        $text = trim($run);
+        $text = wikidotLineBoundaryTrim($run);
         if ($text === '') {
             return '';
         }

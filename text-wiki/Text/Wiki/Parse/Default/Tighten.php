@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotLineBoundaryPolicy.php';
 
 /**
  * Removes all remaining newlines. The renderers write their own.
@@ -12,6 +13,6 @@ class Text_Wiki_Parse_Tighten extends Text_Wiki_Parse {
 
     function parse()
     {
-        $this->wiki->source = str_replace("\n", '', $this->wiki->source);
+        $this->wiki->source = wikidotLineBoundaryRemoveNewlines($this->wiki->source);
     }
 }

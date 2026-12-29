@@ -649,6 +649,15 @@ class TestLiveSandboxHarness(unittest.TestCase):
             payload = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertEqual(payload["provenance"]["date"], lsh.date.today().isoformat())
 
+    def test_line_boundary_policy_preserves_native_operations(self) -> None:
+        policy = REPO_ROOT / "text-wiki/Text/Wiki/Internal/WikidotLineBoundaryPolicy.php"
+        self.assertTrue(policy.exists())
+        proc = subprocess.run(
+            ["php", "-r", f'require {json.dumps(str(policy))}; echo json_encode([wikidotLineBoundaryTrim("  x  "), wikidotLineBoundarySplit("a\\nb"), wikidotLineBoundaryRemoveNewlines("a\\nb"), wikidotLineBoundarySingleNewlinePattern()]);'],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(json.loads(proc.stdout), ["x", ["a", "b"], "ab", r"/([^\n])\n(?!\n)/m"])
+
     def test_sandbox_url_defaults_and_upgrades_http_to_https(self) -> None:
         self.assertEqual(lsh.DEFAULT_SANDBOX_URL, "https://sandbox-for-codex.wikidot.com")
         self.assertEqual(

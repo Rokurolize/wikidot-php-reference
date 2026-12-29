@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotLineBoundaryPolicy.php';
 /**
  * Parses [[form]] blocks (R2 Form/Raw/Rawold corrected).
  *
@@ -29,7 +30,7 @@ class Text_Wiki_Parse_Form extends Text_Wiki_Parse {
     public $regex = '/^\[\[form\]\]\s*\n(.*?)(?:\n---\s*\n(.*?))?\n\[\[\/form\]\]$/ims';
 
     function process($matches) {
-        $lines = explode("\n", $matches[0]);
+        $lines = wikidotLineBoundarySplit($matches[0]);
         $out = '';
         // C-SUSPECT-XRULE-2: Code claims before Form, so its placeholder can
         // land in a form body line. Live renders that line blank; the
