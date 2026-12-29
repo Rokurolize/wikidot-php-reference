@@ -41,7 +41,7 @@ class Text_Wiki_Parse_Anchor extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        $name = $matches[2];
+        $name = wikidotAttributeTrim($matches[2]);
         return $this->wiki->addToken($this->rule, array('name' => $name));
     }
 

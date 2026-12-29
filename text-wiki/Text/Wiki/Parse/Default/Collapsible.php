@@ -69,7 +69,7 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
         
         $content = $matches[4];
 
-        $attr = $this->getAttrs(trim($matches[3]));
+        $attr = $this->getAttrs(wikidotAttributeTrim($matches[3]));
 
         $options = array('args' => $attr, 'type' => 'start',
             'count' => $this->collapsibleCount);

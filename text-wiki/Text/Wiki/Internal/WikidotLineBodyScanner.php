@@ -1,5 +1,4 @@
 <?php
-// @codeCoverageIgnoreStart
 /**
  * Shared extraction for line-oriented block rules.
  *
@@ -15,5 +14,3 @@ class Text_Wiki_Internal_WikidotLineBodyScanner
         return $normalizer($raw);
     }
 }
-
-// @codeCoverageIgnoreEnd

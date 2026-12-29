@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotStringUtils.php';
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Url rule end renderer for Xhtml
@@ -66,7 +67,7 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         if ($type === 'inline' || $type === 'descr') {
             $href = wikidotNormalizeUrlSegment($href);
         }
-        $href = htmlspecialchars($href, ENT_COMPAT, 'UTF-8');
+        $href = wikidotXhtmlEscape($href);
         if($href=="#"){
         	$href="javascript:;";
         }
@@ -78,7 +79,7 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
             // create alt text for the image
             if (! isset($text) || $text == '') {
                 $text = basename($href);
-                $text = htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
+                $text = wikidotXhtmlEscape($text);
             }
 
             // generate an image tag
@@ -90,12 +91,12 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
             $target = isset($options['target']) ? $options['target'] : $this->getConf('target');
 
             // generate a regular link (not an image)
-            $text = htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
+            $text = wikidotXhtmlEscape($text);
             $css = $this->formatConf(' class="%s"', "css_$type");
             $output = "<a$css href=\"$href\"";
 
             if ($target) {
-                $target = htmlspecialchars($target, ENT_COMPAT, 'UTF-8');
+                $target = wikidotXhtmlEscape($target);
                 $output .= " target=\"$target\"";
             }
 
