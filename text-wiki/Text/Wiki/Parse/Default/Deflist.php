@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotRowDefinitionScanner.php';
 
 /**
 * 
@@ -80,16 +81,6 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        // create an array called $list that contains a new set of
-        // matches for the various definition-list elements.
-        $list = array();
-        preg_match_all(
-            '/^: (.*)? : (.*)?$/Ums',
-            $matches[1],
-            $list,
-            PREG_SET_ORDER
-        );
-
         // the replacement text we will return to parse()
         $return = '';
 
@@ -97,14 +88,16 @@ class Text_Wiki_Parse_Deflist extends Text_Wiki_Parse {
         $return .= $this->wiki->addToken($this->rule, array('type' => 'list_start'));
 
         // add each term and narrative
-        foreach ($list as $val) {
+        $return .= Text_Wiki_Internal_WikidotRowDefinitionScanner::definitions($matches[1], function ($val) {
+            $return = '';
             $return .= $this->wiki->addToken($this->rule, array('type' => 'term_start')) .
                 trim($val[1] ?? '') .
                 $this->wiki->addToken($this->rule, array('type' => 'term_end'));
             $return .= $this->wiki->addToken($this->rule, array('type' => 'narr_start')) .
                 trim($val[2] ?? '') .
                 $this->wiki->addToken($this->rule, array('type' => 'narr_end'));
-        }
+            return $return;
+        });
 
         // end the deflist
         $return .= $this->wiki->addToken($this->rule, array('type' => 'list_end'));

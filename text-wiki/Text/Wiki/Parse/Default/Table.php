@@ -78,12 +78,12 @@ class Text_Wiki_Parse_Table extends Text_Wiki_Parse {
         $markers = array('> ' => 'right', '= ' => 'center', '< ' => 'left', '~ ' => 'header');
         $return = '';
 
-        foreach (explode("\n", $matches[1]) as $row) {
+        foreach (Text_Wiki_Internal_WikidotRowDefinitionScanner::rowLines($matches[1]) as $row) {
             $return .= $this->wiki->addToken($this->rule, array('type' => 'row_start'));
 
             // The text before the first double-pipe and after the last one is dropped.
             $span = 1;
-            foreach (array_slice(explode('||', $row), 1, -1) as $cell) {
+            foreach (Text_Wiki_Internal_WikidotRowDefinitionScanner::cellValues($row) as $cell) {
                 // Nothing between two double-pipes widens the next cell.
                 if ($cell === '') {
                     $span++;
