@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotPairedRuleAdapter.php';
+require_once __DIR__ . '/../../Internal/WikidotStringUtils.php';
 
 /**
  *
@@ -63,6 +64,6 @@ class Text_Wiki_Parse_Span extends Text_Wiki_Parse {
         $start = $this->wiki->addToken($this->rule, array('type' => 'start', 'args' => $args));
         $end = $this->wiki->addToken($this->rule, array('type' => 'end'));
         // [[span_]] takes the line breaks around it and the whitespace at its inner edges.
-        return $open[1] === '_' ? $start . trim($body, " \n\r\t\v\0") . $end : $lead . $start . $body . $end . $tail;
+        return $open[1] === '_' ? $start . wikidotTrimAscii($body) . $end : $lead . $start . $body . $end . $tail;
     }
 }
