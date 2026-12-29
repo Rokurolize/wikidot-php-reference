@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+require_once __DIR__ . '/../../Internal/WikidotPairedRuleAdapter.php';
 
 /**
  * 
@@ -59,9 +59,8 @@ class Text_Wiki_Parse_Divalign extends Text_Wiki_Parse {
 
     function parse()
     {
-        do {
-            $before = $this->wiki->source;
-            $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired($before, self::PAIR, array($this, 'process'));
-        } while ($before !== $this->wiki->source);
+        $this->wiki->source = Text_Wiki_Internal_WikidotPairedRuleAdapter::repeat(
+            $this->wiki->source, self::PAIR, array($this, 'process')
+        );
     }
 }

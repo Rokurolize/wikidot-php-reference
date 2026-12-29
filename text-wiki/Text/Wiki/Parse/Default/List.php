@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+require_once __DIR__ . '/../../Internal/WikidotPairedRuleAdapter.php';
 
 /**
 *
@@ -210,9 +210,6 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
         return "\n\n" . $return . "\n\n";
     }
 
-    // PHP 8.6 lets trim() take form feeds as well; Wikidot's PHP does not.
-    private const SPACE = " \n\r\t\v\0";
-
     private const EXPLICIT_LIST = array(
         'open_prefix' => '[[',
         'open_regex' => '/\G\[\[(ul|ol)(_)?(?:\s([^\]]+)|\t)?\]\]/i',
@@ -237,26 +234,23 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
     function parse()
     {
         parent::parse();
-        do {
-            $source = $this->wiki->source;
-            $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired(
-                $source, self::EXPLICIT_LIST, array($this, 'explicitList')
-            );
-        } while ($source !== $this->wiki->source);
+        $this->wiki->source = Text_Wiki_Internal_WikidotPairedRuleAdapter::repeat(
+            $this->wiki->source, self::EXPLICIT_LIST, array($this, 'explicitList')
+        );
     }
 
     // The items in the body are paired before any inner list is, so an item can start in one list and end in another.
     function explicitList($matches)
     {
         list(, , $body, $open, , $lead, $tail) = $matches;
-        $body = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired($body, self::EXPLICIT_ITEM, array($this, 'explicitItem'));
+        $body = Text_Wiki_Internal_WikidotPairedRuleAdapter::scan($body, self::EXPLICIT_ITEM, array($this, 'explicitItem'));
         $tag = $open[1];
         $start = $this->wiki->addToken($this->rule, array(
             'type' => 'explicit_list_start', 'tag' => $tag, 'attrs' => $this->tagAttrs($open[3] ?? ''),
         ));
         $end = $this->wiki->addToken($this->rule, array('type' => 'explicit_list_end', 'tag' => $tag));
         if (($open[2] ?? '') === '_') {
-            return $start . trim($body, self::SPACE) . $end;
+            return $start . wikidotTrimAscii($body) . $end;
         }
         return $lead . $start . preg_replace('/\A\n\s*|\n\s*\z/', '', $body) . $end . preg_replace('/\A\n/', '', $tail);
     }

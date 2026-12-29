@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotStringUtils.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Url rule end renderer for Xhtml
@@ -63,7 +64,7 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         // both inline and described URLs ([http://...\... label] and
         // [*http://...\... label]) while leaving inline link text raw.
         if ($type === 'inline' || $type === 'descr') {
-            $href = str_replace('\\', '/', $href);
+            $href = wikidotNormalizeUrlSegment($href);
         }
         $href = htmlspecialchars($href, ENT_COMPAT, 'UTF-8');
         if($href=="#"){

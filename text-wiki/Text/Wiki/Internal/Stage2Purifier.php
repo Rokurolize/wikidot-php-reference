@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/WikidotIframeAttributeHelper.php';
 /**
  * Stage 2: live wraps the page text in a document, runs it through Tidy and
  * takes the body back out. Every page goes through it.
@@ -35,9 +36,6 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
     private const HEAD = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
     private const TAIL = ' </body><!--wrapdelimiter--></html>';
 
-    // Boolean attributes that libtidy 5.8 knows and live's older one does not.
-    private const NEW_BOOLEANS = '(muted|open|playsinline)';
-
     /** The library, or false if it cannot be loaded. */
     private static $tidy = null;
 
@@ -59,25 +57,13 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         }
 
         // Under another name they are unknown to 5.8 as well.
-        $known = self::renameInIframes('', 'new-', $html);
+        $known = Text_Wiki_Internal_WikidotIframeAttributeHelper::rename($html, '', 'new-');
         $parts = explode('<!--wrapdelimiter-->', self::tidy(self::HEAD . $known . self::TAIL));
         if (!isset($parts[1])) {
             return $html;
         }
         $out = trim(str_replace(array('<body>', '</body>'), '', $parts[1]));
-        return self::renameInIframes('new-', '', $out);
-    }
-
-    /** Changes the prefix of the NEW_BOOLEANS names, but never text within an attribute value. */
-    private static function renameInIframes($from, $to, $html)
-    {
-        $value = '=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)';
-        $name = '/' . $value . '(*SKIP)(*FAIL)|\s\K' . $from . self::NEW_BOOLEANS . '(?=[\s=\/>])/i';
-        return preg_replace_callback(
-            '/<iframe\b(?:' . $value . '|[^>])*+>/i',
-            fn($tag) => preg_replace($name, $to . '$1', $tag[0]),
-            $html
-        );
+        return Text_Wiki_Internal_WikidotIframeAttributeHelper::rename($out, 'new-', '');
     }
 
     /**

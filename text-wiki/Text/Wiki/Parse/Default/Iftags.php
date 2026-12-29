@@ -24,7 +24,7 @@
  * 
  */
 
-require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+require_once __DIR__ . '/../../Internal/WikidotPairedRuleAdapter.php';
 
 class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
 
@@ -40,7 +40,7 @@ class Text_Wiki_Parse_Iftags extends Text_Wiki_Parse {
 
     function parse()
     {
-        $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired($this->wiki->source, self::PAIR, array($this, 'process'));
+        $this->wiki->source = Text_Wiki_Internal_WikidotPairedRuleAdapter::scan($this->wiki->source, self::PAIR, array($this, 'process'));
     }
 
     /**
