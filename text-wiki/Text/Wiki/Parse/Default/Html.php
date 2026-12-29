@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotAttributePolicy.php';
+
 /**
 * 
 * Parses for blocks of HTML code.
@@ -84,7 +86,7 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
             $options['raw_text'] = $this->unquoteFormLines($rawBody);
         }
         if (preg_match('/\[\[html\s+([^\]]*)\]\]/is', $opener, $am)) {
-            $attr = $this->getAttrs(trim($am[1]));
+            $attr = Text_Wiki_Internal_WikidotAttributePolicy::select($this->getAttrs(trim($am[1])), array('class', 'style'));
             if (array_key_exists('class', $attr)) {
                 $options['class'] = preg_replace('/\s+/', ' ', trim($attr['class']));
             }

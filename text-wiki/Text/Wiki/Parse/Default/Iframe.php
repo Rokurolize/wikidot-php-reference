@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotStringUtils.php';
+require_once __DIR__ . '/../../Internal/WikidotAttributePolicy.php';
 /**
  * @category Text
  * 
@@ -89,7 +90,7 @@ class Text_Wiki_Parse_Iframe extends Text_Wiki_Parse {
     	
 	$attr = $this->getAttrs(wikidotTrimAscii($matches[2] ?? ''));
     	
-    	$iframeAttributes = array('align', 'frameborder', 'height', 'scrolling', 'width', 'class', 'style');
+    	$iframeAttributes = Text_Wiki_Internal_WikidotAttributePolicy::IFRAME;
     	
     	foreach($iframeAttributes as $a){
     		$val = isset($attr[$a]) ? (string) $attr[$a] : '';
