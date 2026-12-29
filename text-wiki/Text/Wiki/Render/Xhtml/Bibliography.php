@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 
 /**
  *
@@ -45,7 +46,7 @@ class Text_Wiki_Render_Xhtml_Bibliography extends Text_Wiki_Render {
             }
             $out = '<div class="bibitems">';
             if ($title !== "") {
-                $out .= '<div class="title">' . htmlspecialchars($title, ENT_COMPAT) . '</div>';
+                $out .= '<div class="title">' . wikidotXhtmlEscape($title) . '</div>';
             }
             return $out;
         }

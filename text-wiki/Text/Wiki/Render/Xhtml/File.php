@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 /**
  * @category   Text
  * @package    Text_Wiki
@@ -53,7 +54,7 @@ class Text_Wiki_Render_Xhtml_File extends Text_Wiki_Render {
         		$file = "/local--files/".$this->resolvePageSegment() .'/'. $this->encodePath($file);
         }
         
-        $output = '<a href="'.htmlspecialchars($file, ENT_COMPAT, 'UTF-8').'">'.htmlspecialchars($anchor, ENT_COMPAT, 'UTF-8').'</a>';
+        $output = '<a href="'.wikidotXhtmlEscape($file).'">'.wikidotXhtmlEscape($anchor).'</a>';
         return $output;
     }
 

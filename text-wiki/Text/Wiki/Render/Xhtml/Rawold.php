@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Raw rule end renderer for Xhtml
@@ -40,6 +41,6 @@ class Text_Wiki_Render_Xhtml_Rawold extends Text_Wiki_Render {
 
     function token($options)
     {
-        return htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8');
+        return wikidotXhtmlEscape($options['text']);
     }
 }

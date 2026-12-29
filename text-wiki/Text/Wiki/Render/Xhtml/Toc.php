@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Toc rule end renderer for Xhtml
@@ -85,7 +86,7 @@ class Text_Wiki_Render_Xhtml_Toc extends Text_Wiki_Render {
             if (isset($attr) && is_array($attr) && isset($attr['title']) && is_string($attr['title'])) {
                 $title = $attr['title'];
             }
-            $html .= '<div class="title">'.htmlspecialchars($title, ENT_COMPAT, 'UTF-8').'</div>';
+            $html .= '<div class="title">'.wikidotXhtmlEscape($title).'</div>';
             $html .= '<div id="toc-list">';
             return $html;
 

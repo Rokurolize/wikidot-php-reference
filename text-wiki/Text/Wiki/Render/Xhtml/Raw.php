@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 
 class Text_Wiki_Render_Xhtml_Raw extends Text_Wiki_Render {
 
@@ -6,7 +7,7 @@ class Text_Wiki_Render_Xhtml_Raw extends Text_Wiki_Render {
     function token($options)
     {
         return '<span style="white-space: pre-wrap;">'
-            . str_replace(' ', '&#32;', htmlspecialchars($options['text'], ENT_COMPAT, 'UTF-8'))
+            . str_replace(' ', '&#32;', wikidotXhtmlEscape($options['text']))
             . '</span>';
     }
 }
