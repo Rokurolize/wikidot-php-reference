@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotColor.php';
 
 /**
  * 
@@ -48,7 +49,7 @@ class Text_Wiki_Parse_Colortext extends Text_Wiki_Parse {
      */
     
     // An invalid color leaves the whole construct as text.
-    public $regex = '/##([A-Za-z0-9#(),\- \t]+)\|(.+?)##/';
+    public $regex = '/##(' . Text_Wiki_Internal_WikidotColor::SOURCE_PATTERN . ')\|(.+?)##/';
 
     /**
      * 
