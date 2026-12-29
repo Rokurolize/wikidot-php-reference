@@ -1,0 +1,9 @@
+a({$a}) b({$b}) c({$c})
+
+P{$rule}Q
+
+{$open}
+inside
+{$close}
+
+end

@@ -80,7 +80,7 @@ class Text_Wiki_Parse_Collapsible extends Text_Wiki_Parse {
             'count' => $this->collapsibleCount));
         $this->collapsibleCount++;
         $trailing = $matches[5] ?? '';
-        return $matches[1] . $matches[2] . $matches[2] . $start . "\n\n" . $content . "\n\n" . $end . $trailing;
+        return wikidotBlockPlacement($matches[1] . $matches[2] . $matches[2], $start, $content, $end, $trailing);
     
     }
 

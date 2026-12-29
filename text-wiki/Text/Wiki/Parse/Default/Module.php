@@ -71,7 +71,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
     }
 
     function process($matches) {
-        $rawBody = isset($matches[3]) ? $matches[3] : '';
+        $rawBody = Text_Wiki_Internal_WikidotLineBodyScanner::body($matches, 3, function ($body) { return $body; });
         if ($this->textHasTokenRule($rawBody, 'Html') || $this->textHasTokenRule($rawBody, 'Module')) {
             $moduleName = trim($matches[1]);
             $attr = trim($matches[2]);
@@ -85,7 +85,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         // REFCORR425: a body that holds code is printed after the module, with its closer, even if it also has another module opener.
         if ($this->textHasTokenRule($rawBody, 'Code')) {
             $options = array('moduleName' => trim($matches[1]), 'attr' => trim($matches[2]),
-                'module_body' => trim($this->unquoteFormLines($rawBody)));
+                'module_body' => Text_Wiki_Internal_WikidotLineBodyScanner::body($matches, 3, function ($body) { return trim($this->unquoteFormLines($body)); }));
             return "\n\n" . $this->wiki->addToken($this->rule, $options) . "\n\n"
                 . $rawBody . substr($matches[0], -strlen('[[/module]]'));
         }
@@ -103,7 +103,7 @@ class Text_Wiki_Parse_Module extends Text_Wiki_Parse {
         // are there additional attribute arguments?
         $attr = trim($matches[2] ?? '');
         
-        $body = trim($this->unquoteFormLines($matches[3] ?? '')); // optional module "body" between tags
+        $body = Text_Wiki_Internal_WikidotLineBodyScanner::body($matches, 3, function ($value) { return trim($this->unquoteFormLines($value)); }); // optional module "body" between tags
 
         $options = array('moduleName' => $moduleName, 'attr' => $attr, 
             'module_body' => $body);

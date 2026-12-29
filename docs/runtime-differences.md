@@ -15,7 +15,7 @@ Each statement has one of three kinds of support:
 | Component | This reference (local, December 2026) | Live Wikidot |
 | --- | --- | --- |
 | PHP | 8.6.1 CLI | Version unproven. The output follows defaults older than PHP 8.1 (see below). |
-| Regex engine | PCRE2 10.49, JIT on, `pcre.backtrack_limit=1000000`, `pcre.recursion_limit=100000` | Version and JIT state unproven. The backtrack limit appears to be far above the default (see [Empty pages](#empty-pages)). |
+| Regex engine | PCRE2 10.49, JIT on, `pcre.backtrack_limit=1000000`, `pcre.recursion_limit=100000` | Likely PCRE 8.38–8.45 or PCRE2 10.23 with JIT on, under PHP 7.0–7.2. Live behavior fits one approximately 10,000,000 match-step limit per regex call (see [Empty pages](#empty-pages)). |
 | Tidy | libtidy 5.8.0 (`libtidy.so.58`) through FFI | Version unproven. An early study narrowed it to 5.4 or 5.8, which it could not tell apart ([adjudication](../conformance/refval/gallery/ADJUDICATION-CSUSPECT-CODEEMBED-9.md)). Later captures show that it does not know three attributes that 5.8.0 knows (see [Tidy](#tidy-stage-2)). |
 
 Check your own runtime with `php -v` and `php -i | grep -iE 'pcre|ffi'`.
@@ -80,11 +80,9 @@ A page with many unclosed `[[div]]` tags, or a long tabview without a proper end
 
 **Local:** the original Div pattern tries every nesting of the openers that have no closer. Each further one multiplies the backtracking by almost four, from about 130,000 steps for 6 openers to 26 million for 10. At the limit the replacement returns null, which erases the text as described above. This explains the empty pages, but it is an inference, because Wikidot does not show the error.
 
-**Limit value (local, inferred):** on PCRE2 10.49 with JIT off, a `pcre.backtrack_limit` between 26.9 and 29.6 million reproduces all 17 small pages of both rounds. The PHP default of 1,000,000 does not, because it already fails on 8 openers. With JIT on, no value reproduces them all. `pcre.recursion_limit` is not the cause: a page that needs a greater depth renders. The measurements and the script are in [REFCORR415](../conformance/refcorr415/CORRECTION-REFCORR415.md).
+**Limit value (live evidence, partly inferred):** all 17 Div pages in REFCORR414/415, all 117 Tabview pages in REFCORR427, and the eight pre-registered REFCORR432 probes fit one approximately **10,000,000 match-step limit per regex call** on PCRE 8.38–8.45 or PCRE2 10.23 with JIT on. `A-combined` renders even though its Div and Tabview calls together exceed the limit, which shows the limit is per call rather than per page. `A-pairing` also shows the pre-PCRE2-10.43 atomic `(?R)` behavior. The exact value remains inside the 9.73–11.60 million window, and the exact PHP version remains inferred as 7.0–7.2. The earlier 26.9–29.6 million window came from PCRE2 10.43+ non-atomic `(?R)`, a missing second Div pass, and JIT off.
 
-**Unproven:** the exact setting and the version. A flip point pins the value of a limit, not a PHP or PCRE version, and other versions may count steps differently. Only PHP 8.6.1 with PCRE2 10.49 was run, so the evidence names no version, and it speaks against JIT only if live counts as 10.49 does. A limit on time is not excluded.
-
-**Tabview:** the original tabview pattern is not recursive, but a group repeated for each tab has the same effect when the tabview has no proper end. REFCORR427 measured 109 saved pages with a tabview on PCRE2 10.49 with JIT off: the 75 that live renders need at most 9.7 million steps, and the 34 that it leaves empty need at least 11.6 million. A limit of 10 million would explain them, but not the Div pages. No single value explains both, which suggests that live's PCRE counts steps differently from 10.49.
+**Tabview:** the same approximately 10,000,000 per-call limit explains the 117 saved pages measured by REFCORR427. The live tab-title group appears to be `\(\s.*?|\)` rather than the historical `\(\s.*?)?`, but that spelling remains inferred.
 
 This reference does not imitate the empty page. An empty capture from a page with several unclosed tags says nothing about the markup on it: split the page or close the tags, and capture again.
 

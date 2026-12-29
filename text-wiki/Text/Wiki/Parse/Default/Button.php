@@ -34,7 +34,7 @@ class Text_Wiki_Parse_Button extends Text_Wiki_Parse {
     {
         $rawType = $matches[1];
         $type = str_replace("_", "-", $rawType);
-        $attrString = trim($matches[2] ?? '');
+        $attrString = wikidotAttributeTrim($matches[2] ?? '');
         $options = array();
         // REFCORR124 (#189) / REFCORR139 (#249) / REFCORR296 (#857):
         // `[[button set-tags +a -b text="..."]]` carries positional +/- tag
@@ -43,8 +43,8 @@ class Text_Wiki_Parse_Button extends Text_Wiki_Parse {
         // branch to the hyphenated `set-tags` spelling, not `set_tags`.
         if (strtolower($rawType) === 'set-tags' && $attrString !== '') {
             if (preg_match('/^((?:[+-][^\s="\'&<>]+(?:\s+|$))+)(.*)$/s', $attrString, $tagMatch)) {
-                $options['set_tags'] = trim($tagMatch[1]);
-                $attrString = trim($tagMatch[2]);
+                $options['set_tags'] = wikidotAttributeTrim($tagMatch[1]);
+                $attrString = wikidotAttributeTrim($tagMatch[2]);
             }
         }
         $attr = $this->getAttrs($attrString);

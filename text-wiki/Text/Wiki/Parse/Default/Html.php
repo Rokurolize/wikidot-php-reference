@@ -66,7 +66,7 @@ class Text_Wiki_Parse_Html extends Text_Wiki_Parse {
     
     function process($matches)
     {
-        $text = $this->unquoteFormLines(isset($matches[1]) ? $matches[1] : '');
+        $text = Text_Wiki_Internal_WikidotLineBodyScanner::body($matches, 1, function ($value) { return $this->unquoteFormLines($value); });
         $trailer = isset($matches[2]) ? $matches[2] : '';
         $options = array('text' => $text);
         $opener = isset($matches[0]) ? $matches[0] : '';
