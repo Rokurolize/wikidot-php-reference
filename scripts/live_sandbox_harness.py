@@ -20,6 +20,7 @@ Offline safety:
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import difflib
 import hashlib
 import html as html_lib

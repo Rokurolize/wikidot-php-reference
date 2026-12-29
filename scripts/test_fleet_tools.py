@@ -616,6 +616,39 @@ class TestLiveSandboxHarness(unittest.TestCase):
             )
             self.assertEqual(rounds.verify_rounds([round_dir], REPO_ROOT), {round_dir: (2, [])})
 
+    def test_capture_writes_date_in_live_provenance(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="w93_date_test_") as td:
+            tmp = Path(td)
+            cases_path = tmp / "cases.jsonl"
+            out_path = tmp / "capture.json"
+            cases_path.write_text(json.dumps({"id": "c1", "source": "x"}) + "\n", encoding="utf-8")
+            client = mock.Mock()
+            client.capture_case.return_value = {
+                "live_html": "<p>x</p>",
+                "saved_source_matches": True,
+            }
+            args = mock.Mock(
+                input=cases_path,
+                dedup=False,
+                local_only=False,
+                repo_root=REPO_ROOT,
+                slug_prefix="date-test-",
+                normalize_iframe_urls=False,
+                account="fixture",
+                pace=2.6,
+                round_label="DATE-TEST",
+                out=out_path,
+            )
+            with (
+                mock.patch.object(lsh, "assert_live_allowed"),
+                mock.patch.object(lsh, "load_sandbox_account", return_value=mock.Mock(site_url="https://example.invalid", label="A")),
+                mock.patch.object(lsh, "SandboxAMCClient", return_value=client),
+                mock.patch.object(lsh, "run_local_batch", return_value={"c1": {"output": "<p>x</p>"}}),
+            ):
+                self.assertEqual(lsh._cmd_capture(args), 0)
+            payload = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["provenance"]["date"], lsh.date.today().isoformat())
+
     def test_sandbox_url_defaults_and_upgrades_http_to_https(self) -> None:
         self.assertEqual(lsh.DEFAULT_SANDBOX_URL, "https://sandbox-for-codex.wikidot.com")
         self.assertEqual(
