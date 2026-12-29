@@ -55,3 +55,7 @@ Before Tidy, boolean iframe attributes that old Tidy does not know are temporari
 ## Verification surface
 
 A port is compatible only when it agrees with the reference for all four harness modes: `expand`, `tokens`, `render-raw`, and `render`. The repository gates are the complete conformance suite, the script unit tests, and the corpus differential. Any intentional behavioral change requires a new provenance-backed REFCORR round.
+
+## Shared parser contracts
+
+The PHP reference centralizes these boundaries for a Rust port. `WikidotMedia::localPaths` assembles `/local--files/` and `/local--resized-images/` paths after each caller applies its own source and page rules. `WikidotColor::normalize` handles hexadecimal colors and returns an explicit invalid marker while renderers preserve the authored fallback. `WikidotAttributePolicy` defines shared key selection and ASCII whitespace collapsing, with rule-specific key lists retained by each parser. `WikidotUrl::assemble` applies the legacy template-or-append URL rule, and `WikidotUrl::escape` is the XHTML escaping boundary used by URL rendering.
