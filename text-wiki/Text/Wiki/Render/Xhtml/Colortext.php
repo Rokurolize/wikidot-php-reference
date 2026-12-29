@@ -1,5 +1,5 @@
 <?php
-// vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
+require_once __DIR__ . '/../../Internal/WikidotColor.php';
 /**
  * Colortext rule end renderer for Xhtml
  *
@@ -44,9 +44,9 @@ class Text_Wiki_Render_Xhtml_Colortext extends Text_Wiki_Render {
             return '</span>';
         }
 
-        $color = strtolower(implode(' ', preg_split('/[ \t]+/', $options['color'], -1, PREG_SPLIT_NO_EMPTY)));
-        if (preg_match('/^#?([0-9a-f]{3}|[0-9a-f]{6})$/D', $color, $hex)) {
-            $color = "#$hex[1]";
+        $color = Text_Wiki_Internal_WikidotColor::normalize($options['color']);
+        if ($color === null) {
+            $color = strtolower(implode(' ', preg_split('/[ \t]+/', $options['color'], -1, PREG_SPLIT_NO_EMPTY)));
         }
         // Tidy drops the space after the colon when there is no color.
         return "<span style=\"color: $color\">";
