@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotStringUtils.php';
 require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
+require_once __DIR__ . '/../../Internal/WikidotUrl.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Url rule end renderer for Xhtml
@@ -67,7 +68,7 @@ class Text_Wiki_Render_Xhtml_Url extends Text_Wiki_Render {
         if ($type === 'inline' || $type === 'descr') {
             $href = wikidotNormalizeUrlSegment($href);
         }
-        $href = wikidotXhtmlEscape($href);
+        $href = Text_Wiki_Internal_WikidotUrl::escape($href);
         if($href=="#"){
         	$href="javascript:;";
         }

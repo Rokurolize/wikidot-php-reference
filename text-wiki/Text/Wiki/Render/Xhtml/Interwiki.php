@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
+require_once __DIR__ . '/../../Internal/WikidotUrl.php';
 
 /**
  * Interwiki rule end renderer for Xhtml
@@ -68,13 +69,7 @@ class Text_Wiki_Render_Xhtml_Interwiki extends Text_Wiki_Render {
 
         // old form where page is at end,
         // or new form with %s placeholder for sprintf()?
-        if (strpos($href, '%s') === false) {
-            // use the old form
-            $href = $href . $page;
-        } else {
-            // use the new form
-            $href = sprintf($href, $page);
-        }
+        $href = Text_Wiki_Internal_WikidotUrl::assemble($href, $page);
 
         // allow for alternative targets
         $target = $this->getConf('target');

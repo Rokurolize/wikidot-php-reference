@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotUrl.php';
+
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
   * Freelink rule end renderer for Xhtml
@@ -87,11 +89,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render {
             $wiki->vars['internalLinksExist'][$exists] = $exists;
 
             $href = $this->getConf('view_url');
-            if (strpos($href, '%s') === false) {
-                $href = $href . $page . $suffix;
-            } else {
-                $href = sprintf($href, $page . $suffix);
-            }
+            $href = Text_Wiki_Internal_WikidotUrl::assemble($href, $page . $suffix);
             $css = $this->formatConf(' class="%s"', 'css');
             return "<a$css href=\"$href\">$text</a>";
         }
@@ -106,11 +104,7 @@ class Text_Wiki_Render_Xhtml_Freelink extends Text_Wiki_Render {
         if (! $href || trim($href) == '') {
             return $text;
         }
-        if (strpos($href, '%s') === false) {
-            $href = $href . $page . $suffix;
-        } else {
-            $href = sprintf($href, $page . $suffix);
-        }
+        $href = Text_Wiki_Internal_WikidotUrl::assemble($href, $page . $suffix);
         $css = $this->formatConf(' class="%s"', 'css_new');
         $new = $this->getConf('new_text');
         $pos = $this->getConf('new_text_pos');
