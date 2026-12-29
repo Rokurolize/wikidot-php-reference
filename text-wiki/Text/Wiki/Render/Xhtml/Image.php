@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 require_once __DIR__ . '/../../Internal/WikidotMedia.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
@@ -166,13 +167,13 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // unset so it won't show up as an attribute
         unset($options['attr']['link']);
 
-        $output = '<img src="' . htmlspecialchars($src, ENT_COMPAT, 'UTF-8') . '"';
+        $output = '<img src="' . wikidotXhtmlEscape($src) . '"';
 
         // Without a class or alt of its own, the image gets these.
         $attr = $options['attr'] + array('alt' => basename($options['src']), 'class' => 'image');
         foreach ($attr as $key => $val) {
             if ($key != 'size') {
-                $output .= " $key=\"" . htmlspecialchars($val, ENT_COMPAT, 'UTF-8') . '"';
+                $output .= " $key=\"" . wikidotXhtmlEscape($val) . '"';
             }
         }
         $output .= ' />';
