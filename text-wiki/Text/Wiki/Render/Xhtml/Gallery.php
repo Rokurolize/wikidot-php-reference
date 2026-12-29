@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Parse.php';
+require_once __DIR__ . '/../../Internal/WikidotMedia.php';
 
 /**
  * @category   Text
@@ -65,7 +66,7 @@ class Text_Wiki_Render_Xhtml_Gallery extends Text_Wiki_Render {
 
             $file = null;
             if (strpos($src, 'flickr:') !== false) {
-                preg_match('/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i', $src, $m);
+                preg_match(Text_Wiki_Internal_WikidotMedia::FLICKR_SOURCE, $src, $m);
                 $flickr = FlickrHandler::instance();
                 $photo = $flickr->photos_getInfo($m[1] ?? '', $m[2] ?? null);
                 if ($photo == null) {

@@ -42,6 +42,10 @@ Several other PHP changes matter when you edit this code, but no live difference
 
 ## Regular expressions
 
+### Shared media grammar
+
+The Flickr source grammar is defined once in [`WikidotMedia.php`](../text-wiki/Text/Wiki/Internal/WikidotMedia.php) and consumed by the Image and Gallery renderers. It is case-insensitive, anchored only at the start, and accepts a decimal photo id followed by an optional underscore and lowercase-alphanumeric secret. The matcher deliberately has no end anchor, preserving the legacy renderers' treatment of trailing source text. A Rust port should keep this grammar and its byte-mode semantics together rather than silently tightening either boundary.
+
 ### PCRE1 and PCRE2
 
 PHP has bundled PCRE2 since 7.3. One syntax difference is known to have affected this code: PCRE2 rejects an unknown escape such as `\i`, which PCRE1 read as a plain `i`. The original guard in the Math rule contained `\include` and `\input`. Under PCRE2 it failed to compile, `preg_match()` returned false, and the guard silently stopped working. [`Math.php`](../text-wiki/Text/Wiki/Parse/Default/Math.php) now spells it `include\s*\{|input\s*\{`. This restores the PCRE1 reading but is not live-proven, because Wikidot refuses to save such a source ([Math section](../conformance/next/math/SECTION.md), C1).

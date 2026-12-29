@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotMedia.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Image rule end renderer for Xhtml
@@ -76,7 +77,7 @@ class Text_Wiki_Render_Xhtml_Image extends Text_Wiki_Render {
         // see if is a flickr image
         if (strpos($src, 'flickr:') !== false) {
         		//check if valid arguments, handle sizes etc. 
-        		preg_match("/^flickr:([0-9]+)(?:_([a-z0-9]+))?/i", $src, $mat2);
+			preg_match(Text_Wiki_Internal_WikidotMedia::FLICKR_SOURCE, $src, $mat2);
         		$photoId = $mat2[1] ?? '';
         		$secret = $mat2[2] ?? null;
         		if(!in_array($size, array("small", "medium", "thumbnail", "square", "large", "original"))){
