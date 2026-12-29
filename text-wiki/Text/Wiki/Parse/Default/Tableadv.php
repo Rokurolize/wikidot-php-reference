@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+require_once __DIR__ . '/../../Internal/WikidotPairedRuleAdapter.php';
 
 /**
  *
@@ -52,7 +52,7 @@ class Text_Wiki_Parse_Tableadv extends Text_Wiki_Parse {
 
     private function tables($text)
     {
-        return Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired(
+        return Text_Wiki_Internal_WikidotPairedRuleAdapter::scan(
             $text,
             self::TABLE,
             function ($m) {

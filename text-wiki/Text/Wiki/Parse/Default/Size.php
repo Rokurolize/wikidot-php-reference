@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../Internal/WikidotRecursiveScanner.php';
+require_once __DIR__ . '/../../Internal/WikidotPairedRuleAdapter.php';
 
 /**
 * 
@@ -67,7 +67,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
     		// + $allowedSizes below.
     		$content =$matches[2];
     
-    		$size = trim($matches[1]);
+		$size = wikidotTrimAscii($matches[1]);
     		
     		$allowedSizes = array(
     			'/^[0-9\.]{1,5}(em|px|%)$/',
@@ -105,11 +105,8 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
             'close_needle' => '[[/size]]',
             'close_regex' => '/\G\[\[\/size\]\]/i',
         );
-        do {
-            $oldSource = $this->wiki->source;
-            $this->wiki->source = Text_Wiki_Internal_WikidotRecursiveScanner::scanPaired(
-                $oldSource, $scanConfig, array($this, 'process')
-            );
-        } while ($oldSource != $this->wiki->source);
+        $this->wiki->source = Text_Wiki_Internal_WikidotPairedRuleAdapter::repeat(
+            $this->wiki->source, $scanConfig, array($this, 'process')
+        );
     }
 }
