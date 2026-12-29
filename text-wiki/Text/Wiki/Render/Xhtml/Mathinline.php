@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 /**
  * @category   Text
  * @package    Text_Wiki
@@ -37,6 +38,6 @@ class Text_Wiki_Render_Xhtml_Mathinline extends Text_Wiki_Render {
      
     function token($options) {
         // A formula that holds a token is not valid UTF-8, so it prints as nothing.
-        return '<span class="math-inline">$' . htmlspecialchars($options['content'], ENT_COMPAT, 'UTF-8') . '$</span>';
+        return '<span class="math-inline">$' . wikidotXhtmlEscape($options['content']) . '$</span>';
     }
 }

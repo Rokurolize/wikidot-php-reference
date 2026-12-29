@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 /**
  * @category   Text
  * @package    Text_Wiki
@@ -47,7 +48,7 @@ class Text_Wiki_Render_Xhtml_Footnoteblock extends Text_Wiki_Render {
             }
             $out = '<div class="footnotes-footer">';
             if ($title !== "") {
-                $out .= '<div class="title">' . htmlspecialchars($title, ENT_COMPAT) . '</div>';
+                $out .= '<div class="title">' . wikidotXhtmlEscape($title) . '</div>';
             }
             return $out;
         }

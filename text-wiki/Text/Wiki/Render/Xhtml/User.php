@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../Internal/WikidotXhtml.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Horiz rule end renderer for Xhtml
@@ -53,7 +54,7 @@ class Text_Wiki_Render_Xhtml_User extends Text_Wiki_Render {
         $user = DB_OzoneUserPeer::instance()->selectOne($c);
         
         if ($user == null) {
-            return '<span class="error-inline">' . sprintf(_('<em>%s</em> does not match any existing user name'), htmlspecialchars($userName, ENT_COMPAT, 'UTF-8')) . '</span>';
+            return '<span class="error-inline">' . sprintf(_('<em>%s</em> does not match any existing user name'), wikidotXhtmlEscape($userName)) . '</span>';
         } else {
             $o = array();
             if (!empty($options['image'])) {
