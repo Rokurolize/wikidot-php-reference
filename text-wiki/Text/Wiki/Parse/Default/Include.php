@@ -41,8 +41,8 @@ require_once __DIR__ . '/../../Internal/WikidotPageName.php';
 
 class Text_Wiki_Parse_Include extends Text_Wiki_Parse {
 
-    // The page name may be empty only after a tab or a second space.
-    public $regex = '/^\[\[include(?:\s|(?=\t))(?::([a-z0-9.\-]+):(?=\S))?([a-z0-9\s\-:_]+?)(\s+.*?)?\]\]$/ims';
+    // REFCORR433: live accepts one or more spaces before an optional site prefix.
+    public $regex = '/^\[\[include(?:\s+|(?=\t))(?::([a-z0-9.\-]+):(?=\S))?([a-z0-9\s\-:_]+?)(\s+.*?)?\]\]$/ims';
 
     // Included text may include other pages, up to ten levels.
     function parse()

@@ -1,0 +1,8 @@
+{
+  "refcorr433-multi-space-site": "<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11<br />\n[[include wpr-bh-incdepth-12]]</p>",
+  "refcorr433-single-space-site": "<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11<br />\n[[include wpr-bh-incdepth-12]]</p>",
+  "refcorr433-two-spaces-local": "<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11<br />\n[[include wpr-bh-incdepth-12]]</p>",
+  "refcorr433-tab-site": "<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11<br />\n[[include wpr-bh-incdepth-12]]</p>",
+  "refcorr433-empty-name": "<div class=\"error-block\">\n<p>Included page &quot;&quot; does not exist (<a href=\"//edit/true\">create it now</a>)</p>\n</div>",
+  "refcorr433-newline-site": "<p>LEVEL2</p>\n<p>LEVEL3</p>\n<p>LEVEL4</p>\n<p>LEVEL5</p>\n<p>LEVEL6</p>\n<p>LEVEL7</p>\n<p>LEVEL8</p>\n<p>LEVEL9</p>\n<p>LEVEL10</p>\n<p>LEVEL11<br />\n[[include wpr-bh-incdepth-12]]</p>"
+}

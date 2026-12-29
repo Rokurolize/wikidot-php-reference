@@ -86,6 +86,8 @@ A page with many unclosed `[[div]]` tags, or a long tabview without a proper end
 
 This reference does not imitate the empty page. An empty capture from a page with several unclosed tags says nothing about the markup on it: split the page or close the tags, and capture again.
 
+**Module654:** `jp/10th-interview-hub` is a deliberate limit-driven divergence. Its unclosed `[[module654 Rate]]` opener scans about 1.29 MB to EOF in `Module654.php`, reaches the server PCRE backtrack limit, and produces an empty live page. A synthetic unclosed opener passes at about 900 kB and fails at about 1.1 MB. The reference keeps rendering the source. `Module654.php` is unchanged.
+
 ## Tidy (Stage 2)
 
 Live sends every rendered page through Tidy, and so does [`Stage2Purifier.php`](../text-wiki/Text/Wiki/Internal/Stage2Purifier.php). Most of the visible difference between the raw renderer output and a saved page comes from this step.
