@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/Internal/WikidotStringUtils.php';
 // vim: set expandtab tabstop=4 shiftwidth=4 softtabstop=4:
 /**
  * Baseline rule class for extension into a "real" parser component.
@@ -242,8 +243,7 @@ class Text_Wiki_Parse {
     {
         // REFCORR109 (ak-037, ak-077): Form Feed (0x0C) is not an attribute
         // separator on live Wikidot; exclude it from trim().
-        $trimMask = " \t\n\r\0\x0B";
-        $tmp = explode('="', trim((string) $text, $trimMask));
+        $tmp = explode('="', wikidotTrimAscii($text));
 
         // basic setup
         $k = count($tmp) - 1;
@@ -255,7 +255,7 @@ class Text_Wiki_Parse {
 
             // first element is always the first key
             if ($i == 0) {
-                $key = trim($val, $trimMask);
+                $key = wikidotTrimAscii($val);
                 continue;
             }
 
@@ -264,7 +264,7 @@ class Text_Wiki_Parse {
             // the part to the right is the next key name
             $pos = strrpos($val, '"');
             $attrs[$key] = stripslashes(substr($val, 0, $pos));
-            $key = trim(substr($val, $pos+1), $trimMask);
+            $key = wikidotTrimAscii(substr($val, $pos+1));
 
         }
 

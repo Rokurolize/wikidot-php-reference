@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Internal/WikidotPageName.php';
+require_once __DIR__ . '/../../Internal/WikidotStringUtils.php';
 
 /**
  * Parses inline/block anchor link elements ([[a ...]]...[[/a]] and [[a_ ...]]...[[/a]]).
@@ -27,7 +28,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
                     if (!$scored) {
                         return $m[1] . $start . $m[4] . $end . ($m[5] ?? '');
                     }
-                    return $start . trim($m[4], " \n\r\t\v\0") . $end;
+                    return $start . wikidotTrimAscii($m[4]) . $end;
                 },
                 $this->wiki->source, -1, $count
             );
