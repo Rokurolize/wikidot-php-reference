@@ -67,8 +67,8 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 
     	$args = $this->getAttrs($matches[1] ?? '');
     	$title = $args['title'] ?? null;
-        return "\n".$this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title))
-        		.$inside
-        		.$this->wiki->addToken($this->rule, array('type'=>'end'))."\n";
+        $start = $this->wiki->addToken($this->rule, array('type'=>'start', 'title' => $title));
+        $end = $this->wiki->addToken($this->rule, array('type'=>'end'));
+        return wikidotBlockPlacement("\n", $start, $inside, $end, "\n", '');
     }
 }

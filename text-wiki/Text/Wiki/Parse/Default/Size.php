@@ -67,7 +67,7 @@ class Text_Wiki_Parse_Size extends Text_Wiki_Parse {
     		// + $allowedSizes below.
     		$content =$matches[2];
     
-		$size = wikidotTrimAscii($matches[1]);
+		$size = wikidotAttributeTrim($matches[1]);
     		
     		$allowedSizes = array(
     			'/^[0-9\.]{1,5}(em|px|%)$/',

@@ -104,6 +104,6 @@ class Text_Wiki_Parse_Blockquote extends Text_Wiki_Parse {
             $return .= $this->wiki->addToken($this->rule, array('type' => 'end', 'level' => $depth));
         }
 
-        return "\n$return\n\n";
+        return wikidotBlockPlacement("\n", '', $return, '', "\n\n", '');
     }
 }

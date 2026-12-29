@@ -37,6 +37,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
 
     function buildAnchorAttrs($text)
     {
+        $text = wikidotAttributeTrim($text);
         $given = $this->getAttrs($text);
         $attrs = $this->tagAttrs($text);
         $href = $given['href'] ?? '';
