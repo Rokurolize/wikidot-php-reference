@@ -94,8 +94,8 @@ class Text_Wiki_Parse_Iframe extends Text_Wiki_Parse {
     	
     	foreach($iframeAttributes as $a){
     		$val = isset($attr[$a]) ? (string) $attr[$a] : '';
-    		$val = preg_replace('/[ \t\r\n]+/', ' ', $val);
-    		$options[$a] = trim($val, " \t\r\n");
+		$val = Text_Wiki_Internal_WikidotAttributePolicy::collapse($val);
+		$options[$a] = $val;
     	}
     	
     	$token = $this->wiki->addToken(
