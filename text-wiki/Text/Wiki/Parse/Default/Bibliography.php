@@ -39,6 +39,9 @@ class Text_Wiki_Parse_Bibliography extends Text_Wiki_Parse {
     }
 
     function process($matches) {
+        if (!isset($this->wiki->parseObj['Bibitem'])) {
+            $this->wiki->loadParseObj('Bibitem');
+        }
         $args = $this->getAttrs($matches[1]);
         // Bibitem claims the lines of the form ": label : text".
         $inside = preg_replace_callback('/^:\s?([a-z0-9]+)\s?:\s(.*)$/mi', fn($entry) => $this->wiki->parseObj['Bibitem']->process($entry), $matches[2]);

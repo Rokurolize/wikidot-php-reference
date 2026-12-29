@@ -161,6 +161,84 @@ class Text_Wiki {
     );
 
     /**
+     * Literal substrings without which a parse rule cannot match. A rule
+     * absent from this map always runs; stripos makes every probe
+     * case-insensitive, which is conservative for case-sensitive rules.
+     */
+    private static $parseNeedles = array(
+        'Include' => array('[[include'),
+        'Delimiter' => array("\xFF"),
+        'Code' => array('[[code'),
+        'Form' => array('[[form]]'),
+        'Html' => array('[[html'),
+        'Modulepre' => array('[[module654'),
+        'Module' => array('[[module'),
+        'Module654' => array('[[module654'),
+        'Raw' => array('@', "\xFF<"),
+        'Rawold' => array('``'),
+        'Expr' => array('[[#'),
+        'Iftags' => array('[[iftags'),
+        'Comment' => array('[!--'),
+        'Iframe' => array('[[iframe'),
+        'Date' => array('[[date'),
+        'Math' => array('[[math'),
+        'Concatlines' => array("\\\n"),
+        'Freelink' => array('[[['),
+        'Equationreference' => array('[[eref '),
+        'Footnote' => array('[[footnote]]'),
+        // These two never scan source themselves; their users load them lazily.
+        'Footnoteitem' => array(),
+        'Bibitem' => array(),
+        'Bibliography' => array('[[bibliography'),
+        'Bibcite' => array('((bibcite'),
+        'Divprefilter' => array('[[/div]]'),
+        'Anchor' => array('[[# '),
+        'User' => array('user '),
+        'Blockquote' => array("\n>"),
+        'Heading' => array("\n+"),
+        'Toc' => array('toc'),
+        'Horiz' => array('----'),
+        'Separator' => array('===='),
+        'Clearfloat' => array('~~~~'),
+        'Break' => array(" _\n"),
+        'Anchorlink' => array('[[a'),
+        'Span' => array('[[span'),
+        'Size' => array('[[size'),
+        'Div' => array('[[div'),
+        'Divalign' => array('[[=]]', '[[<]]', '[[>]]', '[[==]]'),
+        'Collapsible' => array('[[collapsible'),
+        'Tabview' => array('[[tabview', '[[tabs'),
+        'Note' => array('[[note]]'),
+        'Gallery' => array('[[gallery'),
+        'List' => array("\n* ", "\n# ", '[[ul', '[[ol'),
+        'Deflist' => array("\n: "),
+        'Table' => array("\n||"),
+        'Tableadv' => array('[[table'),
+        'Button' => array('[[button'),
+        'Image' => array('image'),
+        'Embed' => array('[[embed'),
+        'Social' => array('[[social'),
+        'File' => array('[[file'),
+        'Center' => array("\n= "),
+        'Mathinline' => array('[[$'),
+        'Email' => array('@'),
+        'Interwiki' => array(':'),
+        'Colortext' => array('##'),
+        'Strong' => array('**'),
+        'Emphasis' => array('//'),
+        'Underline' => array('__'),
+        'Strikethrough' => array('--'),
+        'Tt' => array('{{'),
+        'Superscript' => array('^^'),
+        'Subscript' => array(',,'),
+    );
+
+    private const URL_SCHEMES = array(
+        'http://', 'https://', 'ftp://', 'gopher://', 'news://', 'mailto:',
+        'mms://', 'ssh://', 'git://', 'sftp://', 'svn://', 'telnet://', 'cvs://'
+    );
+
+    /**
     *
     * Custom configuration for rules at the parsing stage.
     *
@@ -888,6 +966,40 @@ class Text_Wiki {
         foreach ($this->rules as $name) {
             // do not parse the rules listed in $disable
             if (! in_array($name, $this->disable)) {
+
+                if ($name === 'Footnoteblock' && stripos($this->source, '[[footnoteblock') === false
+                    && count($this->vars['footnotes'] ?? array()) === 0) {
+                    continue;
+                }
+
+                if ($name === 'Url') {
+                    $schemes = $this->parseConf['Url']['schemes'] ?? self::URL_SCHEMES;
+                    $possible = strpos($this->source, '[') !== false;
+                    foreach ($schemes as $scheme) {
+                        if ($possible) {
+                            break;
+                        }
+                        if (stripos($this->source, $scheme) !== false) {
+                            $possible = true;
+                        }
+                    }
+                    if (!$possible) {
+                        continue;
+                    }
+                }
+
+                if (isset(self::$parseNeedles[$name])) {
+                    $possible = false;
+                    foreach (self::$parseNeedles[$name] as $needle) {
+                        if (stripos($this->source, $needle) !== false) {
+                            $possible = true;
+                            break;
+                        }
+                    }
+                    if (!$possible) {
+                        continue;
+                    }
+                }
 
                 // load the parsing object (reuse already-instantiated rule object)
                 if (!isset($this->parseObj[$name])) {

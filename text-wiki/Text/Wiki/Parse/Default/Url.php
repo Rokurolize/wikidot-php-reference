@@ -165,11 +165,13 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         
         // use a custom callback processing method to generate
         // the replacement text for matches.
-        $this->wiki->source = preg_replace_callback(
-            $tmp_regex,
-            array(&$this, 'processDescr'),
-            $this->wiki->source
-        );
+        if (strpos($this->wiki->source, '[') !== false) {
+            $this->wiki->source = preg_replace_callback(
+                $tmp_regex,
+                array(&$this, 'processDescr'),
+                $this->wiki->source
+            );
+        }
         
         $postVars = $this->getConf("post_vars");
         
@@ -190,14 +192,23 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         
         // the regular expression for this kind of URL
         
-        $tmp_regex = '/(^|[^A-Za-z])(\*)?(' . $this->regex . ')(.*?)/';
-        
-        // use the standard callback for inline URLs
-        $this->wiki->source = preg_replace_callback(
-            $tmp_regex,
-            array(&$this, 'process'),
-            $this->wiki->source
-        );
+        $hasScheme = false;
+        foreach ($this->getConf('schemes', array()) as $scheme) {
+            if (strpos($this->wiki->source, $scheme) !== false) {
+                $hasScheme = true;
+                break;
+            }
+        }
+        if ($hasScheme) {
+            $tmp_regex = '/(^|[^A-Za-z])(\*)?(' . $this->regex . ')(.*?)/';
+
+            // use the standard callback for inline URLs
+            $this->wiki->source = preg_replace_callback(
+                $tmp_regex,
+                array(&$this, 'process'),
+                $this->wiki->source
+            );
+        }
     }
 
     /**

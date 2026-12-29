@@ -13,7 +13,7 @@ class Text_Wiki_Parse_Anchorlink extends Text_Wiki_Parse {
 
     function parse()
     {
-        if (stripos($this->wiki->source, '[[a') === false) {
+        if (stripos($this->wiki->source, '[[a') === false || stripos($this->wiki->source, '[[/a]]') === false) {
             return;
         }
         // Each pass pairs an opener with the next closer. Links that were nested in the source therefore cross, and Tidy separates them.

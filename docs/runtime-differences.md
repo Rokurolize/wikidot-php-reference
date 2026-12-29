@@ -108,6 +108,8 @@ Live sends every rendered page through Tidy, and so does [`Stage2Purifier.php`](
 | `tidyCleanAndRepair()` | not called | 96 of 402 suites failed when it was called. |
 | Saves | one | A second save, as PHP's tidy extension makes, changed nothing in 7,408 pages (REFCORR413). |
 
+For execution, the purifier keeps one Tidy document and its input and output buffers across calls. It snapshots the configured options once and restores that snapshot before every parse because libtidy deliberately does not reset options after a save; this reuse does not change the wrapper, parse or save pipeline. The wrapper omits only the system identifier because libtidy's version detection reads the XHTML `PUBLIC` identifier, while the remainder of the document head is unchanged. Input without NUL bytes uses `tidyParseString()`; input containing one uses `tidyParseBuffer()` so its length is explicit.
+
 The `tidy` command is not a substitute, because it runs the clean-and-repair step and decodes entities. If FFI or the library is missing, the purifier returns the unrepaired HTML without an error, which looks like a parser bug. Check with:
 
 ```sh
