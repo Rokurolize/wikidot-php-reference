@@ -1,0 +1,93 @@
+{
+  "provenance": {
+    "round": "REFCORR437",
+    "date": "2026-12-30",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "wpr-bh-html437-",
+    "pace_seconds": 5.0,
+    "capture_method": "scripts/live_sandbox_harness.py capture --account A --pace 5 --slug-prefix wpr-bh-html437- --round-label REFCORR437 --dedup; revision IDs read from history/PageRevisionListModule (page_id field); saved source read back and confirmed for all six pages",
+    "saved_source_matches": true,
+    "reference": "snapshot-243 (9564ac11)",
+    "live_access_in_this_round": true
+  },
+  "summary": {
+    "total": 6,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "refcorr437-html-single-iframe": {
+      "slug": "wpr-bh-html437-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-html437-01",
+      "page_id": "1470425882",
+      "source": "HTML1START\n[[html]]\n<iframe src=\"https://example.com/a\"></iframe>\n[[/html]]\n[[html]]\n<iframe src='https://example.com/b' width=640 height=\"360\"></iframe>\n[[/html]]\n[[html]]\n<iframe src=\"https://example.com/c\" allowfullscreen></iframe>\n[[/html]]\n[[html]]\n<iframe src=\"https://example.com/d\" ></iframe>\n[[/html]]\n[[html]]\n<IFRAME SRC=\"https://example.com/e\"></IFRAME>\n[[/html]]\n[[html]]\n<iframe\n    src=\"https://example.com/f\"\n    style=\"width:100%;\">\n</iframe>\n[[/html]]\n[[html]]\n<iframe src=\"https://example.com/g\">fallback text</iframe>\n[[/html]]\n[[html]]\n<iframe src=\"https://example.com/h\"></iframe><iframe src=\"https://example.com/i\"></iframe>\n[[/html]]\n[[html]]\nbefore <iframe src=\"https://example.com/j\"></iframe>\n[[/html]]\n[[html]]\n<iframe data-widget-id=\"7\" src=\"https://example.com/k\"></iframe>\n[[/html]]\n[[html]]\n<iframe src=\"https://example.com/l\" sandbox=\"allow-scripts\"></iframe>\n[[/html]]\n[[html]]\n<iframe srcdoc=\"<p>inner</p>\"></iframe>\n[[/html]]\nHTML1END",
+      "source_sha256": "f66dcbe9ced4d4389a374a569de6e383b44853dc84d33503289f24e183b7cd51",
+      "live_html": "<p>HTML1START</p>\n<p><iframe src=\"https://example.com/a\"></iframe></p>\n<p><iframe src='https://example.com/b' width=\"640\" height=\"360\"></iframe></p>\n<p><iframe src=\"https://example.com/c\" allowfullscreen=\"allowfullscreen\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-01/html/dc704540497bdf71561831ada45ae0acbb85c9c1-4553757541516742716\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"https://example.com/e\"></iframe></p>\n<p><iframe src=\"https://example.com/f\" style=\"width:100%;\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-01/html/8ede94b65ef420c482dce4e2faea2af80db0926a-226625264772906015\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-01/html/b6e0a75370d172a59604c1483c7b1ff4f6e8c30a-19680579391981589181\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-01/html/0e60fd7ed59fe92f200f0e5c933734b9cb298fef-627347068359945188\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-01/html/73614a7efc6505a9420575bddabe5da80f864dca-825557597897529178\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"https://example.com/l\" sandbox=\"allow-scripts\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-01/html/05db3f6fb84d94f3b4f9f83bcbc669d5aeb59e89-1741285155383696044\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\nHTML1END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327791",
+      "timestamp": "2026-12-30T14:38Z",
+      "live_html_sha256": "2b310cf70d3a16921257d3372f006ac261bb8ab5e2d60cd4412b28d91162dea6"
+    },
+    "refcorr437-html-opener-attrs": {
+      "slug": "wpr-bh-html437-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-html437-02",
+      "page_id": "1470425883",
+      "source": "HTML2START\n[[html class=\"wide\"]]\n<p>class only</p>\n[[/html]]\n[[html style=\"height: 10px;\"]]\n<p>style only</p>\n[[/html]]\n[[html style=\"height: 20px;\" class=\"tall\"]]\n<p>style then class</p>\n[[/html]]\n[[html class='single' style='color: red;']]\n<p>single quotes</p>\n[[/html]]\n[[html class=unquoted]]\n<p>unquoted class</p>\n[[/html]]\n[[html class=\"first\" class=\"second\"]]\n<p>duplicate class</p>\n[[/html]]\n[[html id=\"ignored\" width=\"300\"]]\n<p>unknown attrs</p>\n[[/html]]\n[[html CLASS=\"upper\"]]\n<p>upper attr name</p>\n[[/html]]\n[[html\n    class=\"multiline\"\n    style=\"border: 0;\"]]\n<p>multiline attrs</p>\n[[/html]]\n[[html class=\"  spaced   out  \"]]\n<p>spaced class value</p>\n[[/html]]\n[[html class=\"\"]]\n<p>empty class</p>\n[[/html]]\nHTML2END",
+      "source_sha256": "fb5ab8264c8c6db5812948beb0608c6141472af2f9ab71fbc7506db61dab50a2",
+      "live_html": "<p>HTML2START</p>\n<p><iframe src=\"/wpr-bh-html437-02/html/df3b168b536693178fea3f3e7f8636bfc582f50c-554353194437964517\" allowtransparency=\"true\" frameborder=\"0\" class=\"wide html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/c7c807f5a3df73e9f0c8e8384ff31b7bf588c04c-1938830683611817317\" allowtransparency=\"true\" frameborder=\"0\" style=\"height: 10px;\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/bcca509dcfec8f68fe9e848e59c38161f2058253-4529584771990942422\" allowtransparency=\"true\" frameborder=\"0\" class=\"tall html-block-iframe\" style=\"height: 20px;\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/bfa27d97f54159f6d04a227c7f82a1248b5359e1-368529255746385785\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/32036a087865f8d8ddcff2dc3792c5330f4389d5-34573431853357785\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/068749157e5c9909f5234094a89ca7e68819f325-1617421391678328127\" allowtransparency=\"true\" frameborder=\"0\" class=\"second html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/0350c0dd8bfc1e781e86f1a2b3c069daded57106-16571978642038604652\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/523e93e15a01dcdbca1e3c59da372c4bb8e99106-2005410600124643943\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/595017dfeb9a7223aff28074198c4a63d320fd2d-16981575852125911811\" allowtransparency=\"true\" frameborder=\"0\" class=\"multiline html-block-iframe\" style=\"border: 0;\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/ac3355bb7e3cc00bd4e0c1fee566b70956b5faef-8227021451322451957\" allowtransparency=\"true\" frameborder=\"0\" class=\"spaced out html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-02/html/8fe56a0c4961fb6cb2c5227b2b0a33c9f357a07f-17605953021943618017\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\nHTML2END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327794",
+      "timestamp": "2026-12-30T14:38Z",
+      "live_html_sha256": "e5572e523f008194ea0d5e1735d3dbfe690ae237d4846a04cc1fc383f2458ea7"
+    },
+    "refcorr437-html-adjacent-nested": {
+      "slug": "wpr-bh-html437-03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-html437-03",
+      "page_id": "1470425884",
+      "source": "HTML3START\n[[html]]\n<p>adjacent one</p>\n[[/html]]\n[[html]]\n<p>adjacent two</p>\n[[/html]]\n[[html]]\n<p>blank separated one</p>\n[[/html]]\n\n[[html]]\n<p>blank separated two</p>\n[[/html]]\n[[html]]<p>same line one</p>[[/html]] [[html]]<p>same line two</p>[[/html]]\nbetween text\n[[html]]\n<p>outer body</p>\n[[html]]\n<p>inner opener in body</p>\n[[/html]]\n<p>after inner closer</p>\n[[/html]]\nstray closer next\n[[/html]]\nHTML3END",
+      "source_sha256": "26b47692d6559bccbab6165c5eaecd3f7ab06c02a9d980e97f5f6faa42f9e74e",
+      "live_html": "<p>HTML3START</p>\n<p><iframe src=\"/wpr-bh-html437-03/html/bf55e77046e7fe9f62a75f86cf5a0d265b933c5f-57122745365220901\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-03/html/d74c5e9a685e920aa2558c31f2b1a523fcd99dea-5554433671105988789\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-03/html/0312408b8aa2ddd3eda214b4dd49c97c5b89422b-2032019509540771553\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-03/html/a061ae24a23d41bc196357ffce929fe17c24ac72-1734352904962507187\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-03/html/c121c68432ef726ea2e3ae3943f187b437056097-48289634966554774\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe> [[html]]&lt;p&gt;same line two&lt;/p&gt;[[/html]]<br />\nbetween text</p>\n<p><iframe src=\"/wpr-bh-html437-03/html/a92b679a54ec96ebeea38c93d41bdd85a8ec7dee-17038739141021985641\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n&lt;p&gt;after inner closer&lt;/p&gt;<br />\n[[/html]]<br />\nstray closer next<br />\n[[/html]]<br />\nHTML3END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327795",
+      "timestamp": "2026-12-30T14:38Z",
+      "live_html_sha256": "af658239e8f7ea644d1abbf347fef4eab0452a449936a5dac14588a97ca953b6"
+    },
+    "refcorr437-html-containers": {
+      "slug": "wpr-bh-html437-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-html437-04",
+      "page_id": "1470425886",
+      "source": "HTML4START\n[[div class=\"box\"]]\n[[html]]\n<p>in div</p>\n[[/html]]\n[[/div]]\n[[collapsible show=\"Show\" hide=\"Hide\"]]\n[[html]]\n<p>in collapsible</p>\n[[/html]]\n[[/collapsible]]\n> quote before\n> [[html]]\n> <p>in quote</p>\n> [[/html]]\n> quote after\n* item before\n* [[html]]<p>in list item</p>[[/html]]\n* item after\n|| cell before || [[html]]<p>in cell</p>[[/html]] ||\n[[span style=\"color: blue;\"]]\n[[html]]\n<p>in span</p>\n[[/html]]\n[[/span]]\nHTML4END",
+      "source_sha256": "9f733b69ef03f863ced43a8af10e5fe184e83330664b31bf8522d45c32a39be8",
+      "live_html": "<p>HTML4START</p>\n<div class=\"box\">\n<p><iframe src=\"/wpr-bh-html437-04/html/29a9f20dff0ea8f11633c5c0b6ab2c7546d7a609-6513316421058777627\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n</div>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Show</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Hide</a></div>\n<div class=\"collapsible-block-content\">\n<p><iframe src=\"/wpr-bh-html437-04/html/38f3fe911e44eeab9fe229b78e6e599875ca3d62-11639474561980365682\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n</div>\n</div>\n</div>\n<blockquote>\n<p>quote before<br />\n[[html]]<br />\n&lt;p&gt;in quote&lt;/p&gt;<br />\n[[/html]]<br />\nquote after</p>\n</blockquote>\n<ul>\n<li>item before</li>\n<li>[[html]]&lt;p&gt;in list item&lt;/p&gt;[[/html]]</li>\n<li>item after</li>\n</ul>\n<table class=\"wiki-content-table\">\n<tr>\n<td>cell before</td>\n<td>[[html]]&lt;p&gt;in cell&lt;/p&gt;[[/html]]</td>\n</tr>\n</table>\n<p><span style=\"color: blue;\"><iframe src=\"/wpr-bh-html437-04/html/ef7c498503232d99ed8f8924dd55af5515d8ac07-2070996344129136018\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"><br /></iframe></span><br />\nHTML4END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327800",
+      "timestamp": "2026-12-30T14:38Z",
+      "live_html_sha256": "559aaba09f083b4c636e0e6f1122bd4f48aa950ff8f6f2159c834b30db603555"
+    },
+    "refcorr437-html-unclosed-stray": {
+      "slug": "wpr-bh-html437-05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-html437-05",
+      "page_id": "1470425887",
+      "source": "HTML5START\nbefore [[html]]<p>inline same line</p>[[/html]] after\n[[HTML]]\n<p>upper opener</p>\n[[/HTML]]\n[[html ]]\n<p>trailing space opener</p>\n[[/html]]\n  [[html]]\n<p>indented opener</p>\n[[/html]]\n[[html]]\n<p>closer mid line</p> [[/html]] tail after closer\n[[html]]\n<p>unclosed at page end</p>\nHTML5END",
+      "source_sha256": "c362832b124b377195855284e28d97b3d7a5272e380951167829a1a9e319bee1",
+      "live_html": "<p>HTML5START<br />\nbefore [[html]]&lt;p&gt;inline same line&lt;/p&gt;[[/html]] after</p>\n<p><iframe src=\"/wpr-bh-html437-05/html/e257ac5540588bfc7bc40888f902efaf2a4a4b8a-14793704541497676677\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-05/html/757524bcc4e254ff77f77eb2f3f8586f13089b6d-11673819171857439228\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\n[[html]]<br />\n&lt;p&gt;indented opener&lt;/p&gt;<br />\n[[/html]]</p>\n<p><iframe src=\"/wpr-bh-html437-05/html/e44ece59e7359cf26e340da6c75a21a4247252f9-2064771604630401641\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe> tail after closer<br />\n[[html]]<br />\n&lt;p&gt;unclosed at page end&lt;/p&gt;<br />\nHTML5END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327801",
+      "timestamp": "2026-12-30T14:38Z",
+      "live_html_sha256": "f5f41b2cdfdce3b1813bbfb70353f0a050fe54a5fb081d53cc84efb6bb07953c"
+    },
+    "refcorr437-html-body-forms": {
+      "slug": "wpr-bh-html437-06",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-html437-06",
+      "page_id": "1470425888",
+      "source": "HTML6START\n[[html]]\n[[/html]]\n[[html]]   [[/html]]\n[[html]]\nplain text body **not bold**\n[[/html]]\n[[html]]\n<!-- comment body -->\n<p>after comment</p>\n[[/html]]\n[[html]]\n<style>.x { color: red; }</style>\n<p>styled</p>\n[[/html]]\n[[html]]\n<script>var x = 1;</script>\n<p>scripted</p>\n[[/html]]\n[[html]]\n<iframe src=\"javascript:alert(1)\"></iframe>\n[[/html]]\n[[html]]\n<iframe src=\"https://example.com/m\" onload=\"alert(1)\"></iframe>\n[[/html]]\nHTML6END",
+      "source_sha256": "767b4376094bbcf7dd7bf6f0c9cf51d1a39c60ef0b2e52b60291b34400da390c",
+      "live_html": "<p>HTML6START</p>\n<p><iframe src=\"/wpr-bh-html437-06/html/adc83b19e793491b1c6ea0fd8b46cd9f32e592fc-1937183807868639365\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/088fb1a4ab057f4fcf7d487006499060c7fe5773-238106231731357670\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/8db4df841816e4a2658d25f253adc92eb76a943b-1659243994971563135\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/906aa2a50fd9fb99a41f8bd41e24967b41be81ae-2040805151668160621\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/837c6717b60734f45e2355c180ae99c736593f8a-8021502281371458413\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/0d84ba1b0168b0bc0fb98900e584b574b26adb0f-2122725160729342934\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/939a69a505379c72d95f1ddfd1285c69156edb1d-13422304481298206818\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe></p>\n<p><iframe src=\"/wpr-bh-html437-06/html/1fbabe3b556ae47b2bd71ac542c2f52887bf4747-767040050591003647\" allowtransparency=\"true\" frameborder=\"0\" class=\"html-block-iframe\"></iframe><br />\nHTML6END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327803",
+      "timestamp": "2026-12-30T14:38Z",
+      "live_html_sha256": "01cd9da16fd54419537bc20f6e055cca7f34958848d583e82304d6317843016a"
+    }
+  }
+}
