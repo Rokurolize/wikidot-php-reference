@@ -1,0 +1,81 @@
+{
+  "provenance": {
+    "round": "REFCORR436",
+    "date": "2026-12-30",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "slug_prefix": "wpr-bh-color436-",
+    "pace_seconds": 5.0,
+    "capture_method": "scripts/live_sandbox_harness.py capture --account A --pace 5 --slug-prefix wpr-bh-color436- --round-label REFCORR436 --dedup; revision IDs read from history/PageRevisionListModule (page_id field); saved source read back and confirmed for all five pages",
+    "saved_source_matches": true,
+    "reference": "snapshot-242 (fd320c24)",
+    "live_access_in_this_round": true
+  },
+  "summary": {
+    "total": 5,
+    "local_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "cases": {
+    "refcorr436-color-names-hex": {
+      "slug": "wpr-bh-color436-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-color436-01",
+      "page_id": "1470425871",
+      "source": "COLOR1START\nA01 ##red|red name## end\nA02 ##RED|upper name## end\nA03 ##ReD|mixed name## end\nA04 ##rebeccapurple|long name## end\nA05 ##notacolor|invalid name## end\nA06 ##transparent|transparent## end\nA07 ###f00|hash three## end\nA08 ##f00|bare three## end\nA09 ###FF0000|hash six upper## end\nA10 ##ff0000|bare six## end\nA11 ###ff00|hash four## end\nA12 ##ff00|bare four## end\nA13 ###ff00000|hash seven## end\nA14 ##12345|five digits## end\nA15 ##1234567|seven digits## end\nA16 ###ggg|hash nonhex## end\nA17 ##abcdefg|seven letters## end\nA18 ##a1b2c3|bare hex letters## end\nA19 ###a1b2c3|hash hex letters## end\nA20 ##0f0|digit hex## end\nA21 ## red |spaced name## end\nA22 ##light blue|two words## end\nA23 ##light-blue|hyphen name## end\nA24 ##red1|name digit## end\nA25 ##1red|digit name## end\nA26 ##r ed|split name## end\nCOLOR1END",
+      "source_sha256": "fde93d363dcb22c911612925119ce5035d1d320575490db325b3df1ea9912e6a",
+      "live_html": "<p>COLOR1START<br />\nA01 <span style=\"color: red\">red name</span> end<br />\nA02 <span style=\"color: red\">upper name</span> end<br />\nA03 <span style=\"color: red\">mixed name</span> end<br />\nA04 <span style=\"color: rebeccapurple\">long name</span> end<br />\nA05 <span style=\"color: notacolor\">invalid name</span> end<br />\nA06 <span style=\"color: transparent\">transparent</span> end<br />\nA07 <span style=\"color: #f00\">hash three</span> end<br />\nA08 <span style=\"color: #f00\">bare three</span> end<br />\nA09 <span style=\"color: #ff0000\">hash six upper</span> end<br />\nA10 <span style=\"color: #ff0000\">bare six</span> end<br />\nA11 <span style=\"color: #ff00\">hash four</span> end<br />\nA12 <span style=\"color: ff00\">bare four</span> end<br />\nA13 <span style=\"color: #ff00000\">hash seven</span> end<br />\nA14 <span style=\"color: 12345\">five digits</span> end<br />\nA15 <span style=\"color: 1234567\">seven digits</span> end<br />\nA16 <span style=\"color: #ggg\">hash nonhex</span> end<br />\nA17 <span style=\"color: abcdefg\">seven letters</span> end<br />\nA18 <span style=\"color: #a1b2c3\">bare hex letters</span> end<br />\nA19 <span style=\"color: #a1b2c3\">hash hex letters</span> end<br />\nA20 <span style=\"color: #0f0\">digit hex</span> end<br />\nA21 <span style=\"color: red\">spaced name</span> end<br />\nA22 <span style=\"color: light blue\">two words</span> end<br />\nA23 <span style=\"color: light-blue\">hyphen name</span> end<br />\nA24 <span style=\"color: red1\">name digit</span> end<br />\nA25 <span style=\"color: 1red\">digit name</span> end<br />\nA26 <span style=\"color: r ed\">split name</span> end<br />\nCOLOR1END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327688",
+      "timestamp": "2026-12-30T14:28Z",
+      "live_html_sha256": "23f56e23d5615ea0a70cc31f5875e46f33e2fa64fc78d8f31f7fce9007225416"
+    },
+    "refcorr436-color-functional-invalid": {
+      "slug": "wpr-bh-color436-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-color436-02",
+      "page_id": "1470425872",
+      "source": "COLOR2START\nB01 ##rgb(255,0,0)|rgb tight## end\nB02 ##rgb(255, 0, 0)|rgb spaced## end\nB03 ##rgba(255,0,0,0.5)|rgba dot## end\nB04 ##hsl(120,100%,50%)|hsl percent## end\nB05 ##red;blue|semicolon## end\nB06 ##red/blue|slash## end\nB07 ##red_blue|underscore## end\nB08 ##red.blue|dot name## end\nB09 ##|empty color## end\nB10 ## |space color## end\nB11 ##red|## end\nB12 ##red| ## end\nB13 ##red||double pipe## end\nB14 ##red|pipe | inside## end\nB15 ##red|unclosed color end\nB16 ##red| spaced body ## end\nB17 ##(red)|paren name## end\nB18 ##red,blue|comma names## end\nB19 ##-red|leading hyphen## end\nB20 ##red-|trailing hyphen## end\nCOLOR2END",
+      "source_sha256": "9b2e8ffee78643326ac0245ae11988ff212c3b22825729f59a45cdf2b99a223d",
+      "live_html": "<p>COLOR2START<br />\nB01 <span style=\"color: rgb(255,0,0)\">rgb tight</span> end<br />\nB02 <span style=\"color: rgb(255, 0, 0)\">rgb spaced</span> end<br />\nB03 ##rgba(255,0,0,0.5)|rgba dot## end<br />\nB04 ##hsl(120,100%,50%)|hsl percent## end<br />\nB05 ##red;blue|semicolon## end<br />\nB06 ##red/blue|slash## end<br />\nB07 ##red_blue|underscore## end<br />\nB08 ##red.blue|dot name## end<br />\nB09 ##|empty color## end<br />\nB10 <span style=\"color:\">space color</span> end<br />\nB11 <span style=\"color: red\">## end<br />\nB12</span> red| ## end<br />\nB13 <span style=\"color: red\">|double pipe</span> end<br />\nB14 <span style=\"color: red\">pipe | inside</span> end<br />\nB15 <span style=\"color: red\">unclosed color end<br />\nB16</span> red| spaced body ## end<br />\nB17 <span style=\"color: (red)\">paren name</span> end<br />\nB18 <span style=\"color: red,blue\">comma names</span> end<br />\nB19 <span style=\"color: -red\">leading hyphen</span> end<br />\nB20 <span style=\"color: red-\">trailing hyphen</span> end<br />\nCOLOR2END</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327690",
+      "timestamp": "2026-12-30T14:29Z",
+      "live_html_sha256": "c6779285f04d778f9cde3f5d8d30dc8b83243279299d510e2145ace528aea51f"
+    },
+    "refcorr436-color-nesting-inline": {
+      "slug": "wpr-bh-color436-03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-color436-03",
+      "page_id": "1470425873",
+      "source": "COLOR3START\nC01 ##red|outer ##blue|inner## tail## end\nC02 ##red|outer ##red|inner same## tail## end\nC03 **##red|color in bold##** end\nC04 ##red|**bold in color**## end\nC05 ##red|//italic in color//## end\nC06 //##red|color in italic##// end\nC07 ##red|[https://example.com link in color]## end\nC08 [https://example.com ##red|color in link text##] end\nC09 ##red|a####blue|b## end\nC10 ##red|a## ##blue|b## end\nC11 ###red|triple hash## end\nC12 ##red|trailing triple### end\nC13 ####red|quad hash#### end\nC14 ##red|__underline__ and --strike--## end\nC15 ##red|{{mono in color}}## end\nC16 {{##red|color in mono##}} end\nC17 ##red|super^^script^^## end\nC18 [[span style=\"color: blue;\"]]##red|color in span##[[/span]] end\nC19 ##red|[[span style=\"color: blue;\"]]span in color[[/span]]## end\nC20 ##red|footnote[[footnote]]note body[[/footnote]] tail## end\nCOLOR3END",
+      "source_sha256": "faef937a778502612f0910936e39dd0519f625a7c520a8ff3d38c268967bb7c6",
+      "live_html": "<p>COLOR3START<br />\nC01 <span style=\"color: red\">outer</span> blue|inner## tail## end<br />\nC02 <span style=\"color: red\">outer</span> red|inner same## tail## end<br />\nC03 <strong><span style=\"color: red\">color in bold</span></strong> end<br />\nC04 <span style=\"color: red\"><strong>bold in color</strong></span> end<br />\nC05 <span style=\"color: red\"><em>italic in color</em></span> end<br />\nC06 <em><span style=\"color: red\">color in italic</span></em> end<br />\nC07 <span style=\"color: red\"><a href=\"https://example.com\">link in color</a></span> end<br />\nC08 <a href=\"https://example.com\">##red|color in link text##</a> end<br />\nC09 <span style=\"color: red\">a</span><span style=\"color: blue\">b</span> end<br />\nC10 <span style=\"color: red\">a</span> <span style=\"color: blue\">b</span> end<br />\nC11 <span style=\"color: #red\">triple hash</span> end<br />\nC12 <span style=\"color: red\">trailing triple</span># end<br />\nC13 <span style=\"color: ##red\">quad hash</span>## end<br />\nC14 <span style=\"color: red\"><span style=\"text-decoration: underline;\">underline</span> and <span style=\"text-decoration: line-through;\">strike</span></span> end<br />\nC15 <span style=\"color: red\"><tt>mono in color</tt></span> end<br />\nC16 <tt><span style=\"color: red\">color in mono</span></tt> end<br />\nC17 <span style=\"color: red\">super<sup>script</sup></span> end<br />\nC18 <span style=\"color: blue;\"><span style=\"color: red\">color in span</span></span> end<br />\nC19 <span style=\"color: red\"><span style=\"color: blue;\">span in color</span></span> end<br />\nC20 <span style=\"color: red\">footnote<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> tail</span> end<br />\nCOLOR3END</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. note body</div>\n</div>",
+      "saved_source_matches": true,
+      "revision_id": "1549327692",
+      "timestamp": "2026-12-30T14:29Z",
+      "live_html_sha256": "233649809a73585335362b8502968c84c1547b8359b7e24dcb2684e877ff6025"
+    },
+    "refcorr436-color-blocks": {
+      "slug": "wpr-bh-color436-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-color436-04",
+      "page_id": "1470425875",
+      "source": "COLOR4START\n+ Heading ##red|color in heading## tail\nD01 ##red|first paragraph body\nstill same paragraph## end\n\nD02 ##red|across blank line\n\nsecond paragraph## end\n* list ##red|color in item## tail\n* ##red|item opener\n* closer in next item## tail\n> quote ##red|color in quote## tail\n> ##red|quote opener\n> quote closer## tail\n[[div]]\ndiv ##red|color in div## tail\n[[/div]]\n|| cell ##red|color in cell## || plain ||\n[[collapsible show=\"Show\" hide=\"Hide\"]]\ncollapsible ##red|color inside## tail\n[[/collapsible]]\n[[code]]\n##red|color in code##\n[[/code]]\n@@##red|color in raw@@## end\n[[!-- ##red|color in comment## --]] after comment\nCOLOR4END",
+      "source_sha256": "a71cd8c610abb8275d31bd9cb456fa5c90430868b9a6185ab2af769ab51712e9",
+      "live_html": "<p>COLOR4START</p>\n<h1 id=\"toc0\"><span>Heading <span style=\"color: red\">color in heading</span> tail</span></h1>\n<p>D01 <span style=\"color: red\">first paragraph body<br />\nstill same paragraph</span> end</p>\n<p>D02 ##red|across blank line</p>\n<p>second paragraph## end</p>\n<ul>\n<li>list <span style=\"color: red\">color in item</span> tail</li>\n<li><span style=\"color: red\">item opener</span></li>\n<li><span style=\"color: red\">closer in next item</span> tail</li>\n</ul>\n<blockquote>\n<p>quote <span style=\"color: red\">color in quote</span> tail<br />\n<span style=\"color: red\">quote opener<br />\nquote closer</span> tail</p>\n</blockquote>\n<div>\n<p>div <span style=\"color: red\">color in div</span> tail</p>\n</div>\n<br />\n<table class=\"wiki-content-table\">\n<tr>\n<td>cell <span style=\"color: red\">color in cell</span></td>\n<td>plain</td>\n</tr>\n</table>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Show</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">Hide</a></div>\n<div class=\"collapsible-block-content\">\n<p>collapsible <span style=\"color: red\">color inside</span> tail</p>\n</div>\n</div>\n</div>\n<div class=\"code\">\n<pre><code>##red|color in code##</code></pre></div>\n<br />\n<span style=\"white-space: pre-wrap;\">##red|color&#32;in&#32;raw</span>## end<br />\n[] after comment<br />\nCOLOR4END",
+      "saved_source_matches": true,
+      "revision_id": "1549327695",
+      "timestamp": "2026-12-30T14:29Z",
+      "live_html_sha256": "20747985fd7ff14099e68a1f5a2e9d1bdb8ac3b88c5f7ff35a880992b367a8ca"
+    },
+    "refcorr436-color-unclosed-stray": {
+      "slug": "wpr-bh-color436-05",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-color436-05",
+      "page_id": "1470425876",
+      "source": "COLOR5START\nE01 stray closer ## alone end\nE02 ##red|opener without closer on this line\nE03 next line plain text\nE04 ##blue|blue body## then ##red|red unclosed\nE05 ##green|green body## after unclosed red\nE06 single # hash and ### triple alone\nE07 ##red|body with &amp; entity and <angle>## end\nE08 ##red|日本語のテキスト## end\nE09 ##red|line one\nline two same color## end\nE10 ##red|a##b##blue|c## end\nE11 ##red|a#### end\nE12 ####red|a## end\nCOLOR5END\nE13 ##purple|unclosed at page end",
+      "source_sha256": "aa78431d6ba726e27128290a77d60ed5f68619676315b80a3402af811daa10dd",
+      "live_html": "<p>COLOR5START<br />\nE01 stray closer ## alone end<br />\nE02 <span style=\"color: red\">opener without closer on this line<br />\nE03 next line plain text<br />\nE04</span> blue|blue body<span style=\"color: then ##red\">red unclosed<br />\nE05</span> green|green body## after unclosed red<br />\nE06 single # hash and ### triple alone<br />\nE07 <span style=\"color: red\">body with &amp;amp; entity and &lt;angle&gt;</span> end<br />\nE08 <span style=\"color: red\">日本語のテキスト</span> end<br />\nE09 <span style=\"color: red\">line one<br />\nline two same color</span> end<br />\nE10 <span style=\"color: red\">a</span>b<span style=\"color: blue\">c</span> end<br />\nE11 <span style=\"color: red\">a</span>## end<br />\nE12 <span style=\"color: ##red\">a</span> end<br />\nCOLOR5END<br />\nE13 ##purple|unclosed at page end</p>",
+      "saved_source_matches": true,
+      "revision_id": "1549327697",
+      "timestamp": "2026-12-30T14:29Z",
+      "live_html_sha256": "6e6ded3d3a6da0788a1c2addca4df77e14207413bfa9ea495ff9bf1d92b5da85"
+    }
+  }
+}
