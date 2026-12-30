@@ -1,0 +1,11 @@
+{
+ "provenance": {
+  "round": "ORACLE-MODULES-2",
+  "kind": "harness-derived expected-output oracle (control cases, no live captures)",
+  "live_access_in_this_round": false,
+  "reference": "snapshot-238 (6e739bb3)",
+  "generated_by": "harness/batch.php render on the reference tree at 6e739bb3; every expected.json value is that render, stripped",
+  "served_cases": "Cases whose id contains /served- name a page recorded in harness/live-modules/<page>.json (module outputs extracted from live saved-page captures by the REFCORR417/422-era recorder). Their sources were reconstructed from the recorded module markers, and the render was accepted only where the recorded module output appears verbatim in it."
+ },
+ "cases": {}
+}
