@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "round": "REFCORR434",
+    "site": "https://sandbox-for-codex.wikidot.com",
+    "account": "A",
+    "live_access_in_this_round": true,
+    "reference": "snapshot-240 (4a93a814)",
+    "capture_method": "scripts/live_sandbox_harness.py capture --account A --pace 5 --slug-prefix wpr-bh-ift434-; tags set via WikiPageAction/saveTags by the harness; revision IDs read from history/PageRevisionListModule (page_id field); saved source read back and confirmed for all four pages"
+  },
+  "cases": {
+    "refcorr434-iftags-spec-tagged": {
+      "slug": "wpr-bh-ift434-01",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-ift434-01",
+      "page_id": "1470425832",
+      "revision_id": "1549327485",
+      "timestamp": "2026-12-30T14:11Z",
+      "source": "IFT1START\nA01 [[iftags +alpha]]show-a01[[/iftags]] end\nA02 [[iftags +omega]]hide-a02[[/iftags]] end\nA03 [[iftags -alpha]]hide-a03[[/iftags]] end\nA04 [[iftags -omega]]show-a04[[/iftags]] end\nA05 [[iftags alpha]]show-a05[[/iftags]] end\nA06 [[iftags omega]]hide-a06[[/iftags]] end\nA07 [[iftags alpha omega]]show-a07[[/iftags]] end\nA08 [[iftags omega sigma]]hide-a08[[/iftags]] end\nA09 [[iftags +alpha +beta]]show-a09[[/iftags]] end\nA10 [[iftags +alpha +omega]]hide-a10[[/iftags]] end\nA11 [[iftags -alpha -beta]]hide-a11[[/iftags]] end\nA12 [[iftags -omega -sigma]]show-a12[[/iftags]] end\nA13 [[iftags +alpha -omega]]show-a13[[/iftags]] end\nA14 [[iftags +alpha -beta]]hide-a14[[/iftags]] end\nA15 [[iftags alpha -omega]]show-a15[[/iftags]] end\nA16 [[iftags omega +alpha]]show-a16[[/iftags]] end\nA17 [[iftags omega -beta]]hide-a17[[/iftags]] end\nA18 [[iftags +ALPHA]]case-a18[[/iftags]] end\nA19 [[iftags ALPHA]]case-a19[[/iftags]] end\nA20 [[iftags +gamma-1]]hyphen-a20[[/iftags]] end\nA21 [[iftags +delta_2]]under-a21[[/iftags]] end\nA22 [[iftags +alpha,beta]]comma-a22[[/iftags]] end\nA23 [[iftags alpha,omega]]comma-a23[[/iftags]] end\nA24 [[iftags]]empty-a24[[/iftags]] end\nA25 [[iftags +]]plus-a25[[/iftags]] end\nA26 [[iftags -]]minus-a26[[/iftags]] end\nA27 [[iftags ++alpha]]dplus-a27[[/iftags]] end\nA28 [[iftags +-alpha]]pminus-a28[[/iftags]] end\nA29 [[iftags +alpha+beta]]joined-a29[[/iftags]] end\nA30 [[iftags +alpha ]]trail-a30[[/iftags]] end\nA31 [[iftags  +alpha]]lead2-a31[[/iftags]] end\nA32 [[IFTAGS +alpha]]upper-a32[[/IFTAGS]] end\nA33 [[iftags +alpha]]mixed-a33[[/IFTAGS]] end\nIFT1END",
+      "source_sha256": "bdccd4c0482ff33e5b5213693f7dd0d82d1de312c16fba1772cd99a9ee9377eb",
+      "saved_source_matches": true,
+      "live_html": "<p>IFT1START<br />\nA01 show-a01 end<br />\nA02 end<br />\nA03 end<br />\nA04 show-a04 end<br />\nA05 show-a05 end<br />\nA06 end<br />\nA07 show-a07 end<br />\nA08 end<br />\nA09 show-a09 end<br />\nA10 end<br />\nA11 end<br />\nA12 show-a12 end<br />\nA13 show-a13 end<br />\nA14 end<br />\nA15 show-a15 end<br />\nA16 end<br />\nA17 end<br />\nA18 case-a18 end<br />\nA19 case-a19 end<br />\nA20 hyphen-a20 end<br />\nA21 under-a21 end<br />\nA22 comma-a22 end<br />\nA23 comma-a23 end<br />\nA24 end<br />\nA25 end<br />\nA26 minus-a26 end<br />\nA27 end<br />\nA28 end<br />\nA29 end<br />\nA30 trail-a30 end<br />\nA31 lead2-a31 end<br />\nA32 upper-a32 end<br />\nA33 mixed-a33 end<br />\nIFT1END</p>",
+      "live_html_sha256": "67e4492174be961f270a4e766cc44210623b1baf5c6e8bc9ff56696560b57880",
+      "tags": [
+        "alpha",
+        "beta",
+        "gamma-1",
+        "delta_2"
+      ]
+    },
+    "refcorr434-iftags-spec-untagged": {
+      "slug": "wpr-bh-ift434-02",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-ift434-02",
+      "page_id": "1470425833",
+      "revision_id": "1549327487",
+      "timestamp": "2026-12-30T14:11Z",
+      "source": "IFT2START\nB01 [[iftags +alpha]]hide-b01[[/iftags]] end\nB02 [[iftags -alpha]]show-b02[[/iftags]] end\nB03 [[iftags alpha]]hide-b03[[/iftags]] end\nB04 [[iftags]]empty-b04[[/iftags]] end\nB05 [[iftags -]]minus-b05[[/iftags]] end\nB06 [[iftags +]]plus-b06[[/iftags]] end\nB07 [[iftags -alpha -beta]]show-b07[[/iftags]] end\nB08 [[iftags alpha beta]]hide-b08[[/iftags]] end\nIFT2END",
+      "source_sha256": "b4c9a3fcfc25d0b1d1e75094180e5256509ca0d2d5ff0f5670de269360d8edea",
+      "saved_source_matches": true,
+      "live_html": "<p>IFT2START<br />\nB01 end<br />\nB02 show-b02 end<br />\nB03 end<br />\nB04 end<br />\nB05 minus-b05 end<br />\nB06 end<br />\nB07 show-b07 end<br />\nB08 end<br />\nIFT2END</p>",
+      "live_html_sha256": "2c4d4ee2c6a6c290f4d110a812b51a3b15fc284b641098f5b6d4649611b1dab6"
+    },
+    "refcorr434-iftags-nesting-blocks": {
+      "slug": "wpr-bh-ift434-03",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-ift434-03",
+      "page_id": "1470425834",
+      "revision_id": "1549327492",
+      "timestamp": "2026-12-30T14:12Z",
+      "source": "IFT3START\n\n[[iftags +alpha]]\nblock-c01 **bold**\nsecond line\n[[/iftags]]\n\npara before\n[[iftags +omega]]\nblock-c02 hidden\n[[/iftags]]\npara after\n\nC03 [[iftags +alpha]]outer [[iftags -omega]]inner-c03[[/iftags]] tail[[/iftags]] end\nC04 [[iftags +alpha]]outer [[iftags +omega]]inner-c04[[/iftags]] tail[[/iftags]] end\nC05 [[iftags +omega]]outer [[iftags -omega]]inner-c05[[/iftags]] tail[[/iftags]] end\nC06 [[iftags +alpha]]unclosed-c06\nC07 stray closer [[/iftags]] after\nC08 [[iftags+alpha]]nospace-c08[[/iftags]] end\nC09 [[iftags +alpha] ]bracket-c09[[/iftags]] end\n+ Heading [[iftags +alpha]]inhead-c10[[/iftags]]\nC11 [[iftags +alpha]]+ nothead-c11[[/iftags]] end\n\n[[iftags +alpha]]\n+ Heading inside c12\n[[/iftags]]\n\nIFT3END",
+      "source_sha256": "5069a7a40f756f097f4fe5defc8aa3cf8a55635f0e2343c24f8f4eb69ccc183d",
+      "saved_source_matches": true,
+      "live_html": "<p>IFT3START</p>\n<p>block-c01 <strong>bold</strong><br />\nsecond line</p>\n<p>para before</p>\n<p>para after</p>\n<p>C03 outer [[iftags -omega]]inner-c03[[/iftags]] tail end<br />\nC04 outer [[iftags +omega]]inner-c04[[/iftags]] tail end<br />\nC05 end<br />\nC06 unclosed-c06<br />\nC07 stray closer after<br />\nC08 [[iftags+alpha]]nospace-c08[[/iftags]] end<br />\nC09 [[iftags +alpha] ]bracket-c09[[/iftags]] end</p>\n<h1 id=\"toc0\"><span>Heading inhead-c10</span></h1>\n<p>C11 + nothead-c11 end</p>\n<h1 id=\"toc1\"><span>Heading inside c12</span></h1>\n<p>IFT3END</p>",
+      "live_html_sha256": "2effe7838fa31245645e3a00263386e74990eeed9e42d0e3fa33ba8bd6ec5c47",
+      "tags": [
+        "alpha"
+      ]
+    },
+    "refcorr434-iftags-containers": {
+      "slug": "wpr-bh-ift434-04",
+      "url": "https://sandbox-for-codex.wikidot.com/wpr-bh-ift434-04",
+      "page_id": "1470425836",
+      "revision_id": "1549327499",
+      "timestamp": "2026-12-30T14:12Z",
+      "source": "IFT4START\n\n[[div class=\"box\"]]\nD01 [[iftags +alpha]]indiv-d01[[/iftags]]\nD02 [[iftags +omega]]indiv-d02[[/iftags]]\n[[/div]]\n\n* D03 [[iftags +alpha]]inlist-d03[[/iftags]]\n* D04 [[iftags +omega]]inlist-d04[[/iftags]]\n\n> D05 [[iftags +alpha]]inquote-d05[[/iftags]]\n> D06 [[iftags +omega]]inquote-d06[[/iftags]]\n\n|| D07 [[iftags +alpha]]incell-d07[[/iftags]] || D08 [[iftags +omega]]incell-d08[[/iftags]] ||\n\n[[collapsible show=\"open d09\"]]\nD09 [[iftags +alpha]]incoll-d09[[/iftags]]\nD10 [[iftags +omega]]incoll-d10[[/iftags]]\n[[/collapsible]]\n\nD11 [[iftags +alpha]][[code]]code-d11[[/code]][[/iftags]] end\nD12 [[code]][[iftags +alpha]]literal-d12[[/iftags]][[/code]] end\nD13 @@[[iftags +alpha]]raw-d13[[/iftags]]@@ end\nD14 [!-- [[iftags +alpha]]comment-d14[[/iftags]] --] end\nD15 [[iftags +alpha]]**bold-d15** and //ital-d15//[[/iftags]] end\nD16 text[[footnote]]note [[iftags +alpha]]infoot-d16[[/iftags]][[/footnote]] end\n\nD17 [[size 120%]][[iftags +alpha]]insize-d17[[/iftags]][[/size]] end\nD18 [[iftags +alpha]][[span class=\"s18\"]]inspan-d18[[/span]][[/iftags]] end\n\n[[tabview]]\n[[tab TabOne]]\nD19 [[iftags +alpha]]intab-d19[[/iftags]]\nD20 [[iftags +omega]]intab-d20[[/iftags]]\n[[/tab]]\n[[/tabview]]\n\nIFT4END",
+      "source_sha256": "20812acfcc7023ce8b00fe6772d0da30312685ba66f60392478d7d51041183e4",
+      "saved_source_matches": true,
+      "live_html": "<p>IFT4START</p>\n<div class=\"box\">\n<p>D01 indiv-d01<br />\nD02</p>\n</div>\n<ul>\n<li>D03 inlist-d03</li>\n<li>D04</li>\n</ul>\n<blockquote>\n<p>D05 inquote-d05<br />\nD06</p>\n</blockquote>\n<table class=\"wiki-content-table\">\n<tr>\n<td>D07 incell-d07</td>\n<td>D08</td>\n</tr>\n</table>\n<div class=\"collapsible-block\">\n<div class=\"collapsible-block-folded\"><a class=\"collapsible-block-link\" href=\"javascript:;\">open&nbsp;d09</a></div>\n<div class=\"collapsible-block-unfolded\" style=\"display:none\">\n<div class=\"collapsible-block-unfolded-link\"><a class=\"collapsible-block-link\" href=\"javascript:;\">–&nbsp;hide&nbsp;block</a></div>\n<div class=\"collapsible-block-content\">\n<p>D09 incoll-d09<br />\nD10</p>\n</div>\n</div>\n</div>\n<p>D11 [[code]]code-d11[[/code]] end<br />\nD12 [[code]]literal-d12[[/code]] end<br />\nD13 <span style=\"white-space: pre-wrap;\">[[iftags&#32;+alpha]]raw-d13[[/iftags]]</span> end<br />\nD14 end<br />\nD15 <strong>bold-d15</strong> and <em>ital-d15</em> end<br />\nD16 text<sup class=\"footnoteref\"><a id=\"footnoteref-1\" href=\"javascript:;\" class=\"footnoteref\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnote-1')\">1</a></sup> end</p>\n<p>D17 <span style=\"font-size:120%;\">insize-d17</span> end<br />\nD18 <span class=\"s18\">inspan-d18</span> end</p>\n<script type=\"text/javascript\" src=\"https://d3g0gp89917ko0.cloudfront.net/v--1e049c54eb7c/common--javascript/yahooui/tabview-min.js\"></script>\n<div id=\"wiki-tabview-bcb05aff02182668e37d63dcd139a025\" class=\"yui-navset\">\n<ul class=\"yui-nav\">\n<li class=\"selected\"><a href=\"javascript:;\"><em>TabOne</em></a></li>\n</ul>\n<div class=\"yui-content\">\n<div id=\"wiki-tab-0-0\">\n<p>D19 intab-d19<br />\nD20</p>\n</div>\n</div>\n</div>\n<script type=\"text/javascript\">\n//<![CDATA[\nOZONE.dom.onDomReady(function(){\n        var tabViewbcb05aff02182668e37d63dcd139a025 = new YAHOO.widget.TabView('wiki-tabview-bcb05aff02182668e37d63dcd139a025');\n                }, \"dummy-ondomready-block\");\n        \n//]]>\n</script>\n<p>IFT4END</p>\n<div class=\"footnotes-footer\">\n<div class=\"title\">Footnotes</div>\n<div class=\"footnote-footer\" id=\"footnote-1\"><a href=\"javascript:;\" onclick=\"WIKIDOT.page.utils.scrollToReference('footnoteref-1')\">1</a>. note infoot-d16</div>\n</div>",
+      "live_html_sha256": "aade97ea464bf7ac60523dd98c09f27a99a91ba93510be8a716dcadd220a74e3",
+      "tags": [
+        "alpha",
+        "beta"
+      ]
+    }
+  }
+}
