@@ -122,3 +122,102 @@ function checkCustomParsePath() {
 }
 
 checkCustomParsePath();
+
+function checkSequentialParseConfTiming() {
+    // Base constructs every enabled rule on the first parse, snapshotting
+    // parseConf there. Direct mutation after that first parse must not
+    // change either the needle probes or the later lazy construction.
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->parse('plain');
+    $w->parseConf['Url']['schemes'] = array('x://');
+    $w->parse('x://abc');
+    $urlTokens = array_filter($w->tokens, fn($t) => $t[0] === 'Url');
+    checkContract(count($w->tokens) === 15 && $urlTokens === array(),
+        'deferred rule keeps first-parse Url scheme snapshot');
+
+    // setParseConf() invalidates the snapshot, matching base's unset($parseObj).
+    $w->setParseConf('Url', 'schemes', array('x://'));
+    $w->parse('x://abc');
+    $urlTokens = array_filter($w->tokens, fn($t) => $t[0] === 'Url');
+    checkContract(count($w->tokens) === 16 && count($urlTokens) === 1,
+        'setParseConf invalidates deferred Url scheme snapshot');
+
+    // A rule constructed on the first parse keeps that snapshot until
+    // setParseConf() invalidates it.
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->parse('http://abc');
+    $w->parseConf['Url']['schemes'] = array('x://');
+    $w->parse('x://abc');
+    checkContract(count($w->tokens) === 15, 'constructed rule keeps first-parse conf');
+    $w->setParseConf('Url', 'schemes', array('x://'));
+    $w->parse('x://abc');
+    checkContract(count($w->tokens) === 16, 'setParseConf reconstructs stock rule');
+}
+
+checkSequentialParseConfTiming();
+
+function checkVirtualParseOverrides() {
+    // Subclasses may override the virtual loaders; stock needles must not
+    // skip the resulting custom rule implementations.
+    if (!class_exists('CustomStrongRule', false)) {
+        class CustomStrongRule extends Text_Wiki_Parse {
+            function parse() {
+                $this->wiki->source = preg_replace_callback('/BOLD/', function ($m) {
+                    return $this->wiki->addToken('Strong', array('type' => 'start'))
+                        . $m[0]
+                        . $this->wiki->addToken('Strong', array('type' => 'end'));
+                }, $this->wiki->source);
+            }
+        }
+        class VirtualLoadWiki extends Text_Wiki {
+            function loadParseObj($rule) {
+                $rule = ucwords(strtolower($rule));
+                if ($rule === 'Strong') {
+                    $this->parseObj[$rule] = new CustomStrongRule($this);
+                    return;
+                }
+                parent::loadParseObj($rule);
+            }
+        }
+    }
+    $w = new VirtualLoadWiki(array('Strong'));
+    $w->parse('BOLD');
+    checkContract(count($w->tokens) === 2
+        && ($w->tokens[1] ?? null) === array('Strong', array('type' => 'start'))
+        && ($w->tokens[2] ?? null) === array('Strong', array('type' => 'end')),
+        'virtual loadParseObj override runs without stock needles');
+
+    $dir = sys_get_temp_dir() . '/tw-findfile-' . bin2hex(random_bytes(6));
+    mkdir($dir);
+    try {
+        file_put_contents($dir . '/Button.php',
+            '<?php class Text_Wiki_Parse_Button extends Text_Wiki_Parse { '
+            . 'function parse() { $this->wiki->source = preg_replace_callback("/CUSTOM/", '
+            . 'fn($m) => $this->wiki->addToken("Button", array("type" => "start"))'
+            . ' . "CUSTOM" . $this->wiki->addToken("Button", array("type" => "end")), '
+            . '$this->wiki->source); } }');
+        if (!class_exists('VirtualFindWiki', false)) {
+            class VirtualFindWiki extends Text_Wiki {
+                public $customDir;
+                function findFile($type, $file) {
+                    if ($type === 'parse' && is_file($this->customDir . '/' . $file)) {
+                        return $this->customDir . '/' . $file;
+                    }
+                    return parent::findFile($type, $file);
+                }
+            }
+        }
+        $w = new VirtualFindWiki(array('Button'));
+        $w->customDir = $dir;
+        $w->parse('CUSTOM');
+        checkContract(count($w->tokens) === 2
+            && ($w->tokens[1] ?? null) === array('Button', array('type' => 'start'))
+            && ($w->tokens[2] ?? null) === array('Button', array('type' => 'end')),
+            'virtual findFile override runs without stock needles');
+    } finally {
+        @unlink($dir . '/Button.php');
+        @rmdir($dir);
+    }
+}
+
+checkVirtualParseOverrides();
