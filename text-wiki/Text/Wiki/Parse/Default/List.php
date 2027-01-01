@@ -233,7 +233,9 @@ class Text_Wiki_Parse_List extends Text_Wiki_Parse {
      */
     function parse()
     {
-        if (strpos($this->wiki->source, "\n* ") !== false || strpos($this->wiki->source, "\n# ") !== false) {
+        $source = $this->wiki->source;
+        if (str_starts_with($source, '* ') || str_starts_with($source, '# ')
+            || strpos($source, "\n* ") !== false || strpos($source, "\n# ") !== false) {
             parent::parse();
         }
         if (stripos($this->wiki->source, '[[ul') === false && stripos($this->wiki->source, '[[ol') === false) {

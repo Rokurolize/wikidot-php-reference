@@ -167,14 +167,12 @@ class Text_Wiki {
      */
     private static $parseNeedles = array(
         'Include' => array('[[include'),
-        'Delimiter' => array("\xFF"),
         'Code' => array('[[code'),
         'Form' => array('[[form]]'),
         'Html' => array('[[html'),
         'Modulepre' => array('[[module654'),
         'Module' => array('[[module'),
         'Module654' => array('[[module654'),
-        'Raw' => array('@', "\xFF<"),
         'Rawold' => array('``'),
         'Expr' => array('[[#'),
         'Iftags' => array('[[iftags'),
@@ -195,7 +193,7 @@ class Text_Wiki {
         'Anchor' => array('[[# '),
         'User' => array('user '),
         'Blockquote' => array("\n>"),
-        'Heading' => array("\n+"),
+        'Heading' => array('+'),
         'Toc' => array('toc'),
         'Horiz' => array('----'),
         'Separator' => array('===='),
@@ -210,7 +208,7 @@ class Text_Wiki {
         'Tabview' => array('[[tabview', '[[tabs'),
         'Note' => array('[[note]]'),
         'Gallery' => array('[[gallery'),
-        'List' => array("\n* ", "\n# ", '[[ul', '[[ol'),
+        'List' => array('* ', '# ', '[[ul', '[[ol'),
         'Deflist' => array("\n: "),
         'Table' => array("\n||"),
         'Tableadv' => array('[[table'),
@@ -219,7 +217,7 @@ class Text_Wiki {
         'Embed' => array('[[embed'),
         'Social' => array('[[social'),
         'File' => array('[[file'),
-        'Center' => array("\n= "),
+        'Center' => array('= '),
         'Mathinline' => array('[[$'),
         'Email' => array('@'),
         'Interwiki' => array(':'),
@@ -237,6 +235,9 @@ class Text_Wiki {
         'http://', 'https://', 'ftp://', 'gopher://', 'news://', 'mailto:',
         'mms://', 'ssh://', 'git://', 'sftp://', 'svn://', 'telnet://', 'cvs://'
     );
+
+    /** Stock parse-rule directory; custom paths or replacement classes disable fast paths. */
+    private $stockParseDir = null;
 
     /**
     *
@@ -482,9 +483,10 @@ class Text_Wiki {
             $this->rules = $rules;
         }
 
+        $this->stockParseDir = $this->fixPath(dirname(__FILE__)) . 'Wiki/Parse/Default/';
         $this->addPath(
             'parse',
-            $this->fixPath(dirname(__FILE__)) . 'Wiki/Parse/Default/'
+            $this->stockParseDir
         );
 
         $this->addPath(
@@ -967,40 +969,54 @@ class Text_Wiki {
             // do not parse the rules listed in $disable
             if (! in_array($name, $this->disable)) {
 
-                if ($name === 'Footnoteblock' && stripos($this->source, '[[footnoteblock') === false
-                    && count($this->vars['footnotes'] ?? array()) === 0) {
-                    continue;
-                }
-
-                if ($name === 'Url') {
-                    $schemes = $this->parseConf['Url']['schemes'] ?? self::URL_SCHEMES;
-                    // An empty scheme list leaves an empty alternative in Url's
-                    // regex, so its historical scan can still match; only skip
-                    // the rule when configured schemes are present and absent.
-                    $possible = count($schemes) === 0 || strpos($this->source, '[') !== false;
-                    foreach ($schemes as $scheme) {
-                        if ($possible) {
-                            break;
-                        }
-                        if (stripos($this->source, $scheme) !== false) {
-                            $possible = true;
-                        }
-                    }
-                    if (!$possible) {
+                // Fast paths describe only stock rule implementations. A
+                // replacement class or an added parse path can match sources
+                // that stock syntax never would.
+                if ($this->isStockParseRule($name)) {
+                    if ($name === 'Footnoteblock' && stripos($this->source, '[[footnoteblock') === false
+                        && count($this->vars['footnotes'] ?? array()) === 0) {
                         continue;
                     }
-                }
 
-                if (isset(self::$parseNeedles[$name])) {
-                    $possible = false;
-                    foreach (self::$parseNeedles[$name] as $needle) {
-                        if (stripos($this->source, $needle) !== false) {
-                            $possible = true;
-                            break;
+                    if ($name === 'Url') {
+                        $schemes = $this->parseConf['Url']['schemes'] ?? self::URL_SCHEMES;
+                        // An empty scheme list leaves an empty alternative in Url's
+                        // regex, so its historical scan can still match; only skip
+                        // the rule when configured schemes are present and absent.
+                        $possible = count($schemes) === 0 || strpos($this->source, '[') !== false;
+                        foreach ($schemes as $scheme) {
+                            if ($possible) {
+                                break;
+                            }
+                            if (stripos($this->source, $scheme) !== false) {
+                                $possible = true;
+                            }
+                        }
+                        if (!$possible) {
+                            continue;
                         }
                     }
-                    if (!$possible) {
+
+                    if ($name === 'Delimiter' && strpos($this->source, $this->delim) === false) {
                         continue;
+                    }
+
+                    if ($name === 'Raw' && strpos($this->source, '@') === false
+                        && strpos($this->source, $this->delim . '<') === false) {
+                        continue;
+                    }
+
+                    if (isset(self::$parseNeedles[$name])) {
+                        $possible = false;
+                        foreach (self::$parseNeedles[$name] as $needle) {
+                            if (stripos($this->source, $needle) !== false) {
+                                $possible = true;
+                                break;
+                            }
+                        }
+                        if (!$possible) {
+                            continue;
+                        }
                     }
                 }
 
@@ -1017,6 +1033,24 @@ class Text_Wiki {
             }
             
         }
+    }
+
+    /**
+     * True only when this rule resolves to the stock implementation in the
+     * canonical parse directory, never to an already-defined replacement
+     * class or a caller-added parse path.
+     */
+    private function isStockParseRule($name)
+    {
+        if ($this->stockParseDir === null || $this->getPath('parse') !== array($this->stockParseDir)) {
+            return false;
+        }
+        $class = 'Text_Wiki_Parse_' . $name;
+        if (class_exists($class, false)) {
+            $ref = new ReflectionClass($class);
+            return $ref->getFileName() === $this->stockParseDir . $name . '.php';
+        }
+        return true;
     }
 
     /**
