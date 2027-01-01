@@ -8,7 +8,8 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     {
         $src = $this->wiki->source;
         $d = $this->wiki->delim;
-        if (strpos($src, '@') === false && strpos($src, $d . '<') === false) {
+        if (Text_Wiki::isLiteralParseDelimiter($d)
+            && strpos($src, '@') === false && strpos($src, $d . '<') === false) {
             return;
         }
 

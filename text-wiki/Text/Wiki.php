@@ -1005,6 +1005,19 @@ class Text_Wiki {
     }
 
     /**
+     * True only when a caller-supplied $delim has no regex or PCRE-delimiter
+     * semantics. Stock rules interpolate $delim directly into regexes, so
+     * literal prechecks are conservative only for purely literal delimiters.
+     */
+    public static function isLiteralParseDelimiter($delim)
+    {
+        return $delim !== ''
+            && preg_quote($delim, '/') === $delim
+            && preg_quote($delim, '#') === $delim
+            && strpos($delim, '@') === false;
+    }
+
+    /**
      * True only when this rule resolves to the stock implementation in the
      * canonical parse directory, never to an already-defined replacement
      * class, a caller-added parse path, or a virtual loader override.
@@ -1074,11 +1087,13 @@ class Text_Wiki {
             }
         }
 
-        if ($name === 'Delimiter' && strpos($this->source, $this->delim) === false) {
+        if ($name === 'Delimiter' && self::isLiteralParseDelimiter($this->delim)
+            && strpos($this->source, $this->delim) === false) {
             return true;
         }
 
-        if ($name === 'Raw' && strpos($this->source, '@') === false
+        if ($name === 'Raw' && self::isLiteralParseDelimiter($this->delim)
+            && strpos($this->source, '@') === false
             && strpos($this->source, $this->delim . '<') === false) {
             return true;
         }

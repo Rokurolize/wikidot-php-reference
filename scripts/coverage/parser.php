@@ -235,3 +235,42 @@ function checkVirtualParseOverrides() {
 }
 
 checkVirtualParseOverrides();
+
+function checkMetacharacterDelimiter() {
+    // Stock rules interpolate $delim into regexes unquoted, so a regex
+    // metacharacter delimiter must never be short-circuited by literal probes.
+    checkContract(Text_Wiki::isLiteralParseDelimiter("\xFF")
+        && Text_Wiki::isLiteralParseDelimiter('a_1')
+        && !Text_Wiki::isLiteralParseDelimiter('')
+        && !Text_Wiki::isLiteralParseDelimiter('.')
+        && !Text_Wiki::isLiteralParseDelimiter('+')
+        && !Text_Wiki::isLiteralParseDelimiter('#')
+        && !Text_Wiki::isLiteralParseDelimiter('-')
+        && !Text_Wiki::isLiteralParseDelimiter('@'),
+        'literal delimiter classification');
+
+    $w = new Text_Wiki(array('Delimiter'));
+    $w->delim = '.';
+    $w->parse('abc');
+    checkContract(count($w->tokens) === 3
+        && $w->tokens[1] === array('Delimiter', array('text' => '.'))
+        && $w->tokens[2] === array('Delimiter', array('text' => '.'))
+        && $w->tokens[3] === array('Delimiter', array('text' => '.')),
+        'regex-metacharacter delim in Delimiter rule');
+
+    $w = new Text_Wiki(array('Raw'));
+    $w->delim = '.';
+    $w->parse('a<hello>b');
+    checkContract(count($w->tokens) === 1 && $w->tokens[1] === array('Form', array('text' => 'hello')),
+        'regex-metacharacter delim in Raw rule');
+
+    $w = new Text_Wiki(array('Paragraph'));
+    $w->delim = '.';
+    $w->loadParseObj('Heading');
+    $w->loadParseObj('Paragraph');
+    $w->addToken('Heading', array('type' => 'start'));
+    checkContract($w->parseObj['Paragraph']->process(array("a1b\n\n")) === "a1b\n\n",
+        'regex-metacharacter delim in Paragraph rule');
+}
+
+checkMetacharacterDelimiter();

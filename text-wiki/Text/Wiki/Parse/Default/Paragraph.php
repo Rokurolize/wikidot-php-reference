@@ -106,7 +106,8 @@ class Text_Wiki_Parse_Paragraph extends Text_Wiki_Parse {
         }
         // A block anywhere in the text keeps it bare. Explicit lists and alignment are no blocks here; Tidy takes them out of the paragraph.
         $tokens = array();
-        if (strpos($run, $this->wiki->delim) !== false) {
+        if (!Text_Wiki::isLiteralParseDelimiter($this->wiki->delim)
+            || strpos($run, $this->wiki->delim) !== false) {
             preg_match_all('/' . $this->wiki->delim . '(\d+)' . $this->wiki->delim . '/', $run, $m);
             $tokens = array_map(fn($id) => $this->wiki->tokens[(int) $id], $m[1]);
         }
