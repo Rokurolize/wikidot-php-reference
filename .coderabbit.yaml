@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: true
+
+reviews:
+  path_filters:
+    - "!conformance/**/*.jsonl"
+    - "!conformance/**/*.json"
+    - "!conformance/**/*.log"
+    - "!conformance/**/*.err"
+    - "!conformance/**/*.stderr"
+    - "!conformance/**/*.txt"
+    - "!conformance/**/*.before-refcorr*"
+    - "!conformance-ufffd/**"
