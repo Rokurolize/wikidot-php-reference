@@ -369,6 +369,38 @@ function checkDelimiterCapture() {
         checkContract($w->delim === '.' && $w->tokens === array(),
             $reset . ' reconstructs Iframe with live metacharacter delimiter');
     }
+
+    foreach (array('/', '\\') as $badDelim) {
+        $w = new Text_Wiki(array('Url'));
+        $w->parse('plain');
+        $w->delim = $badDelim;
+        $w->parse('http://example.com');
+        checkContract($w->tokens === array() && ($w->source === '' || $w->source === null),
+            'deferred Url preserves oracle invalid-regex clearing for ' . bin2hex($badDelim));
+    }
+
+    if (!class_exists('Text_Wiki_Parse_Setdelim', false)) {
+        eval('class Text_Wiki_Parse_Setdelim extends Text_Wiki_Parse { function __construct(&$w) { parent::__construct($w); $w->delim = "~"; } }');
+    }
+    $w = new Text_Wiki(array('Setdelim', 'Delimiter'));
+    $w->parse('a~b');
+    checkContract($w->delim === '~' && $w->source === 'a~1~b' && count($w->tokens) === 1,
+        'extension constructor delim mutation is preserved when no snapshot is bound');
+
+    $w = new Text_Wiki(array('Iframe'));
+    $w->delim = '\\';
+    $w->parse('plain');
+    $w->delim = "\xFF";
+    $w->parse('plain');
+    checkContract($w->source === '' || $w->source === null,
+        'Iframe keeps oracle behavior after non-literal constructor delimiter');
+
+    $w = new Text_Wiki(array('Interwiki'));
+    $w->parse('plain');
+    $w->delim = '/';
+    $w->parse('plain');
+    checkContract($w->source === null,
+        'Interwiki keeps oracle invalid-regex clearing under live slash delimiter');
 }
 
 checkDelimiterCapture();
