@@ -35,12 +35,6 @@ function checkDispatchNeedles() {
         checkContract($w->transform($src) === $expected, 'needle at offset zero: ' . $src);
     }
 
-    // Dynamic delimiter probes must follow $this->delim, not a fixed \xFF.
-    $w = new Text_Wiki(array('Delimiter'));
-    $w->delim = "\xFE";
-    $w->parse("a\xFEb");
-    checkContract(($w->tokens[1] ?? null) === array('Delimiter', array('text' => "\xFE")),
-        'custom delimiter tokenized by Delimiter rule');
     $w = new Text_Wiki(array('Raw'));
     $w->delim = "\xFE";
     $w->parse("\xFE<hello>\xFE");
@@ -243,6 +237,8 @@ function checkMetacharacterDelimiter() {
         && Text_Wiki::isLiteralParseDelimiter('a_1')
         && !Text_Wiki::isLiteralParseDelimiter('')
         && !Text_Wiki::isLiteralParseDelimiter('.')
+        && !Text_Wiki::isLiteralParseDelimiter('\\')
+        && !Text_Wiki::isLiteralParseDelimiter('/')
         && !Text_Wiki::isLiteralParseDelimiter('+')
         && !Text_Wiki::isLiteralParseDelimiter('#')
         && !Text_Wiki::isLiteralParseDelimiter('-')
@@ -274,3 +270,52 @@ function checkMetacharacterDelimiter() {
 }
 
 checkMetacharacterDelimiter();
+
+function checkDelimiterCapture() {
+    $w = new Text_Wiki(array('Delimiter'));
+    $w->parse('plain');
+    $w->delim = "\xFE";
+    $w->parse("a\xFEb");
+    checkContract($w->tokens === array(), 'first parse captures constructor delimiter');
+
+    $w = new Text_Wiki(array('Delimiter'));
+    $w->parse("a\xFFb");
+    $w->delim = "\xFE";
+    $w->parse("a\xFFb");
+    checkContract($w->tokens === array(1 => array('Delimiter', array('text' => "\xFE"))),
+        'constructed Delimiter keeps captured delimiter');
+
+    $w = new Text_Wiki(array('Delimiter'));
+    $w->parse('plain');
+    $w->delim = "\xFE";
+    $w->setParseConf('Delimiter', 'probe', 1);
+    $w->parse("a\xFEb");
+    checkContract($w->tokens === array(1 => array('Delimiter', array('text' => "\xFE"))),
+        'setParseConf reconstructs Delimiter with live delimiter');
+
+    $w = new Text_Wiki(array('Delimiter'));
+    $w->parse('plain');
+    $w->delim = "\xFE";
+    $w->addPath('parse', $w->getPath('parse')[0]);
+    $w->parse("a\xFEb");
+    checkContract($w->tokens === array(1 => array('Delimiter', array('text' => "\xFE"))),
+        'addPath reconstructs Delimiter with live delimiter');
+
+    foreach (array('.' => 5, '#' => 1, '@' => 1, '' => 5) as $d => $count) {
+        $w = new Text_Wiki(array('Delimiter'));
+        $w->delim = $d;
+        $w->parse('a.b' . $d . 'c');
+        checkContract(count($w->tokens) === $count
+            && $w->tokens[1] === array('Delimiter', array('text' => $d)),
+            'metacharacter delimiter: ' . bin2hex($d));
+
+        $w = new Text_Wiki(array('Delimiter'));
+        $w->parse('plain');
+        $w->delim = $d;
+        $w->parse('a.b' . $d . 'c');
+        checkContract($w->tokens === array(),
+            'metacharacter delimiter capture: ' . bin2hex($d));
+    }
+}
+
+checkDelimiterCapture();

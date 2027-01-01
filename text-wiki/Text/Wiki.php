@@ -1087,11 +1087,6 @@ class Text_Wiki {
             }
         }
 
-        if ($name === 'Delimiter' && self::isLiteralParseDelimiter($this->delim)
-            && strpos($this->source, $this->delim) === false) {
-            return true;
-        }
-
         if ($name === 'Raw' && self::isLiteralParseDelimiter($this->delim)
             && strpos($this->source, '@') === false
             && strpos($this->source, $this->delim . '<') === false) {
