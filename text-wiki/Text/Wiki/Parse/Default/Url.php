@@ -192,8 +192,12 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         
         // the regular expression for this kind of URL
         
-        $hasScheme = false;
-        foreach ($this->getConf('schemes', array()) as $scheme) {
+        $schemes = $this->getConf('schemes', array());
+        // An empty scheme list leaves an empty alternative in $this->regex,
+        // so the historical inline scan still runs and can match text without
+        // a scheme; only skip it when configured schemes are absent.
+        $hasScheme = count($schemes) === 0;
+        foreach ($schemes as $scheme) {
             if (strpos($this->wiki->source, $scheme) !== false) {
                 $hasScheme = true;
                 break;

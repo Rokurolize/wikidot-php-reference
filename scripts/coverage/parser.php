@@ -20,3 +20,26 @@ function checkRuleSettings() {
 }
 
 checkRuleSettings();
+
+function checkLazyRuleGuards() {
+    $w = ref_configure_wiki(new Text_Wiki());
+    $footnoteblock = ruleFor($w, 'Footnoteblock');
+    $w->source = 'no footnote constructs here';
+    $footnoteblock->parse();
+    checkContract($w->source === 'no footnote constructs here', 'footnoteblock guard without footnotes');
+
+    $raw = ruleFor($w, 'Raw');
+    $w->source = 'no raw constructs here';
+    $raw->parse();
+    checkContract($w->source === 'no raw constructs here', 'raw guard without at-sign or form marker');
+
+    // An explicitly empty scheme list leaves an empty alternative in Url's
+    // regex; its historical scan still matches, so the fast path must not skip it.
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->parseConf['Url']['schemes'] = array();
+    $out = $w->transform('http://example.com [http://example.org Descr] [[#anchor label]]');
+    checkContract($out === '5<a href="http://example.com">http://example.com</a> 7 8]9',
+        'empty Url scheme list preserves historical scan');
+}
+
+checkLazyRuleGuards();

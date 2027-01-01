@@ -75,6 +75,13 @@ function checkRenderOptions() {
     }
 }
 
+function checkStage2NulBuffer() {
+    // NUL bytes select the explicit-length TidyBuffer path, which keeps the
+    // persistent input buffer's length accurate across parses.
+    $out = Text_Wiki_Internal_Stage2Purifier::purifyStage2("<p>a\0b</p>");
+    checkContract($out === '<p>ab</p>', 'Stage 2 NUL parse buffer');
+}
+
 function checkArchivedRenderers() {
     $archive = function ($group, $key) {
         $path = dirname(__DIR__, 2) . "/conformance/$group/captures.json";
@@ -270,6 +277,7 @@ function checkTextHighlighterContracts() {
 }
 
 checkRenderOptions();
+checkStage2NulBuffer();
 checkFlickrSuccessPaths();
 checkEmbedPatternMerge();
 checkArchivedRenderers();

@@ -974,7 +974,10 @@ class Text_Wiki {
 
                 if ($name === 'Url') {
                     $schemes = $this->parseConf['Url']['schemes'] ?? self::URL_SCHEMES;
-                    $possible = strpos($this->source, '[') !== false;
+                    // An empty scheme list leaves an empty alternative in Url's
+                    // regex, so its historical scan can still match; only skip
+                    // the rule when configured schemes are present and absent.
+                    $possible = count($schemes) === 0 || strpos($this->source, '[') !== false;
                     foreach ($schemes as $scheme) {
                         if ($possible) {
                             break;
