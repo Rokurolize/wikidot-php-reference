@@ -1071,10 +1071,6 @@ class Text_Wiki {
             && !self::isLiteralParseDelimiter($this->constructedParseDelim[$name])) {
             return false;
         }
-        if (array_key_exists($name, $this->deferredParseDelim)
-            && !self::isLiteralParseDelimiter($this->deferredParseDelim[$name])) {
-            return false;
-        }
         // An already-constructed rule keeps its constructor-time conf even if
         // parseConf was later mutated directly; stock rules never mutate $conf.
         if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
