@@ -14,14 +14,13 @@ typedef unsigned char byte;
 typedef struct _TidyBuffer { void* allocator; byte* bp; uint size; uint allocated; uint next; } TidyBuffer;
 typedef void* TidyDoc;
 TidyDoc tidyCreate(void);
+void tidyRelease(TidyDoc tdoc);
 int tidySetCharEncoding(TidyDoc tdoc, const char* encnam);
 int tidyOptParseValue(TidyDoc tdoc, const char* optnam, const char* val);
-int tidyOptSnapshot(TidyDoc tdoc);
-int tidyOptResetToSnapshot(TidyDoc tdoc);
 void tidyBufInit(TidyBuffer* buf);
+void tidyBufFree(TidyBuffer* buf);
 void tidyBufAppend(TidyBuffer* buf, const char* vp, uint size);
 int tidyParseBuffer(TidyDoc tdoc, TidyBuffer* buf);
-int tidyParseString(TidyDoc tdoc, const char* content);
 int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
 ';
 
@@ -34,16 +33,11 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
         'show-errors' => '0',
     );
 
-    private const HEAD = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
+    private const HEAD = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">  <head>    <title>Just A Wrapper</title><meta http-equiv="content-type" content="text/html;charset=UTF-8"/>  </head> <!--wrapdelimiter--><body>';
     private const TAIL = ' </body><!--wrapdelimiter--></html>';
 
     /** The library, or false if it cannot be loaded. */
     private static $tidy = null;
-
-    /** Persistent document and buffers; libtidy resets the parse tree in DocParseStream. */
-    private static $document = null;
-    private static $input = null;
-    private static $output = null;
 
     /**
      * @param string $html Stage 1 raw XHTML fragment.
@@ -79,34 +73,24 @@ int tidySaveBuffer(TidyDoc tdoc, TidyBuffer* buf);
     private static function tidy($document)
     {
         $tidy = self::$tidy;
-        if (self::$document === null) {
-            self::$document = $tidy->tidyCreate();
-            self::$input = $tidy->new('TidyBuffer');
-            self::$output = $tidy->new('TidyBuffer');
-            $tidy->tidyBufInit(FFI::addr(self::$input));
-            $tidy->tidyBufInit(FFI::addr(self::$output));
-            $tidy->tidySetCharEncoding(self::$document, 'UTF8');
+        $doc = $tidy->tidyCreate();
+        $input = $tidy->new('TidyBuffer');
+        $output = $tidy->new('TidyBuffer');
+        $tidy->tidyBufInit(FFI::addr($input));
+        $tidy->tidyBufInit(FFI::addr($output));
+        try {
+            $tidy->tidySetCharEncoding($doc, 'UTF8');
             foreach (self::OPTIONS as $name => $value) {
-                $tidy->tidyOptParseValue(self::$document, $name, $value);
+                $tidy->tidyOptParseValue($doc, $name, $value);
             }
-            $tidy->tidyOptSnapshot(self::$document);
-        }
-
-        $tidy->tidyOptResetToSnapshot(self::$document);
-        // Rewind the public buffer cursors without zeroing or reallocating their storage.
-        $input = self::$input;
-        $output = self::$output;
-        $input->size = 0;
-        $input->next = 0;
-        $output->size = 0;
-        $output->next = 0;
-        if (strpos($document, "\0") === false) {
-            $tidy->tidyParseString(self::$document, $document);
-        } else {
             $tidy->tidyBufAppend(FFI::addr($input), $document, strlen($document));
-            $tidy->tidyParseBuffer(self::$document, FFI::addr($input));
+            $tidy->tidyParseBuffer($doc, FFI::addr($input));
+            $tidy->tidySaveBuffer($doc, FFI::addr($output));
+            return $output->size > 0 ? FFI::string($output->bp, $output->size) : '';
+        } finally {
+            $tidy->tidyBufFree(FFI::addr($input));
+            $tidy->tidyBufFree(FFI::addr($output));
+            $tidy->tidyRelease($doc);
         }
-        $tidy->tidySaveBuffer(self::$document, FFI::addr($output));
-        return $output->size > 0 ? FFI::string($output->bp, $output->size) : '';
     }
 }

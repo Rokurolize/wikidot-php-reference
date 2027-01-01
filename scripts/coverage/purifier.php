@@ -10,20 +10,18 @@ if ($mode === 'disabled-ffi' && (!class_exists('FFI') || ini_get('ffi.enable')))
 }
 if ($mode === 'empty-save') {
     // Fault injection for the native save call. Return an empty buffer
-    // first, then throw at save time. The persistent document and buffers
-    // intentionally survive both calls instead of being freed per document.
+    // first, then throw at save time. All initialized buffers must be freed.
     if (extension_loaded('ffi')) {
         throw new RuntimeException('native bindings must be isolated from the test double');
     }
     class FFI {
-        public static int $created = 0;
         public static int $released = 0;
         public static int $freed = 0;
         public static int $saves = 0;
         public static function cdef($def, $lib) { return new self(); }
         public static function addr($buffer) { return $buffer; }
         public function new($name) { return (object) array('size'=>0); }
-        public function tidyCreate() { self::$created++; return new stdClass(); }
+        public function tidyCreate() { return new stdClass(); }
         public function tidyRelease($doc) { self::$released++; }
         public function tidyBufFree($buffer) { self::$freed++; }
         public function tidySaveBuffer($doc, $buffer) {
@@ -45,6 +43,6 @@ foreach (array('first', 'second') as $text) {
         throw new RuntimeException('FFI fallback lost source bytes or hid a failure');
     }
 }
-if ($mode === 'empty-save' && (FFI::$created !== 1 || FFI::$freed !== 0 || FFI::$released !== 0 || FFI::$saves !== 2)) {
-    throw new RuntimeException('persistent native state was recreated or released per document');
+if ($mode === 'empty-save' && (FFI::$freed !== 4 || FFI::$released !== 2 || FFI::$saves !== 2)) {
+    throw new RuntimeException('incomplete native cleanup');
 }
