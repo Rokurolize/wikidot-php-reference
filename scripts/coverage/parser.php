@@ -96,3 +96,29 @@ function checkReplacementParseClass() {
 }
 
 checkReplacementParseClass();
+
+function checkCustomParsePath() {
+    // A caller-added parse path also disables stock dispatch fast paths.
+    $dir = sys_get_temp_dir() . '/tw-parse-path-' . bin2hex(random_bytes(6));
+    mkdir($dir);
+    try {
+        file_put_contents($dir . '/Superscript.php',
+            '<?php class Text_Wiki_Parse_Superscript extends Text_Wiki_Parse { '
+            . 'function parse() { $this->wiki->source = preg_replace_callback("/CUSTOM/", '
+            . 'fn($m) => $this->wiki->addToken("Superscript", array("type" => "start"))'
+            . ' . "CUSTOM" . $this->wiki->addToken("Superscript", array("type" => "end")), '
+            . '$this->wiki->source); } }');
+        $w = new Text_Wiki(array('Superscript'));
+        $w->addPath('parse', $dir);
+        $w->parse('CUSTOM');
+        checkContract(count($w->tokens) === 2
+            && ($w->tokens[1] ?? null) === array('Superscript', array('type' => 'start'))
+            && ($w->tokens[2] ?? null) === array('Superscript', array('type' => 'end')),
+            'custom parse path runs without stock needles');
+    } finally {
+        @unlink($dir . '/Superscript.php');
+        @rmdir($dir);
+    }
+}
+
+checkCustomParsePath();
