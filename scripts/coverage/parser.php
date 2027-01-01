@@ -301,12 +301,15 @@ function checkDelimiterCapture() {
     checkContract($w->tokens === array(1 => array('Delimiter', array('text' => "\xFE"))),
         'addPath reconstructs Delimiter with live delimiter');
 
-    foreach (array('.' => 5, '#' => 1, '@' => 1, '' => 5) as $d => $count) {
+    foreach (array('.' => 5, '\\' => 0, '/' => 0, '#' => 1, '@' => 1, '' => 5) as $d => $count) {
+        $expected = array();
+        for ($i = 1; $i <= $count; $i++) {
+            $expected[$i] = array('Delimiter', array('text' => $d));
+        }
         $w = new Text_Wiki(array('Delimiter'));
         $w->delim = $d;
         $w->parse('a.b' . $d . 'c');
-        checkContract(count($w->tokens) === $count
-            && $w->tokens[1] === array('Delimiter', array('text' => $d)),
+        checkContract($w->tokens === $expected,
             'metacharacter delimiter: ' . bin2hex($d));
 
         $w = new Text_Wiki(array('Delimiter'));
@@ -315,6 +318,56 @@ function checkDelimiterCapture() {
         $w->parse('a.b' . $d . 'c');
         checkContract($w->tokens === array(),
             'metacharacter delimiter capture: ' . bin2hex($d));
+    }
+
+    // Rules that interpolate $delim into constructor-time regexes must keep
+    // their first-parse delimiter when the live delimiter becomes '.', which
+    // would otherwise truncate URLs and break [[iframe ...]] entirely.
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->parse('plain');
+    $w->delim = '.';
+    $w->parse('http://example.com [http://example.org Label]');
+    $urlTokens = array_values(array_filter($w->tokens, fn($t) => $t[0] === 'Url'));
+    checkContract($w->delim === '.' && $urlTokens === array(
+        array('Url', array('type' => 'descr', 'href' => 'http://example.org', 'text' => 'Label')),
+        array('Url', array('type' => 'inline', 'href' => 'http://example.com', 'text' => 'http://example.com')),
+    ), 'deferred Url keeps first-parse delimiter under metacharacter mutation');
+
+    $iframeToken = array('Iframe', array('src' => 'http://example.com/embed',
+        'align' => '', 'frameborder' => '', 'height' => '', 'scrolling' => '',
+        'width' => '', 'class' => '', 'style' => ''));
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->parse('plain');
+    $w->delim = '.';
+    $w->parse('[[iframe http://example.com/embed]]');
+    checkContract($w->delim === '.' && ($w->tokens[1] ?? null) === $iframeToken,
+        'deferred Iframe keeps first-parse delimiter under metacharacter mutation');
+
+    foreach (array('setParseConf', 'addPath') as $reset) {
+        $w = ref_configure_wiki(new Text_Wiki(array('Url')));
+        $w->parse('plain');
+        $w->delim = '.';
+        if ($reset === 'setParseConf') {
+            $w->setParseConf('Url', 'probe', 1);
+        } else {
+            $w->addPath('parse', $w->getPath('parse')[0]);
+        }
+        $w->parse('http://example.com');
+        checkContract($w->delim === '.' && $w->tokens === array(
+            1 => array('Url', array('type' => 'inline', 'href' => 'http://example', 'text' => 'http://example')),
+        ), $reset . ' reconstructs Url with live metacharacter delimiter');
+
+        $w = ref_configure_wiki(new Text_Wiki(array('Iframe')));
+        $w->parse('plain');
+        $w->delim = '.';
+        if ($reset === 'setParseConf') {
+            $w->setParseConf('Iframe', 'probe', 1);
+        } else {
+            $w->addPath('parse', $w->getPath('parse')[0]);
+        }
+        $w->parse('[[iframe http://example.com/embed]]');
+        checkContract($w->delim === '.' && $w->tokens === array(),
+            $reset . ' reconstructs Iframe with live metacharacter delimiter');
     }
 }
 
