@@ -982,7 +982,9 @@ class Text_Wiki {
                 // cannot affect either the needle probes or construction.
                 if ($this->shouldSkipParseRule($name)) {
                     if (!array_key_exists($name, $this->deferredParseConf)) {
-                        $this->deferredParseConf[$name] = $this->parseConf[$name] ?? null;
+                        $this->deferredParseConf[$name] = array_key_exists($name, $this->parseConf)
+                            ? $this->parseConf[$name]
+                            : null;
                     }
                     continue;
                 }
@@ -1038,9 +1040,15 @@ class Text_Wiki {
         if (!$this->isStockParseRule($name)) {
             return false;
         }
-        $conf = array_key_exists($name, $this->deferredParseConf)
-            ? $this->deferredParseConf[$name]
-            : ($this->parseConf[$name] ?? null);
+        // An already-constructed rule keeps its constructor-time conf even if
+        // parseConf was later mutated directly; stock rules never mutate $conf.
+        if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
+            $conf = $this->parseObj[$name]->conf;
+        } elseif (array_key_exists($name, $this->deferredParseConf)) {
+            $conf = $this->deferredParseConf[$name];
+        } else {
+            $conf = array_key_exists($name, $this->parseConf) ? $this->parseConf[$name] : null;
+        }
 
         if ($name === 'Footnoteblock' && stripos($this->source, '[[footnoteblock') === false
             && count($this->vars['footnotes'] ?? array()) === 0) {
@@ -1048,7 +1056,7 @@ class Text_Wiki {
         }
 
         if ($name === 'Url') {
-            $schemes = $conf['schemes'] ?? self::URL_SCHEMES;
+            $schemes = is_array($conf) ? ($conf['schemes'] ?? self::URL_SCHEMES) : self::URL_SCHEMES;
             // An empty scheme list leaves an empty alternative in Url's
             // regex, so its historical scan can still match; only skip
             // the rule when configured schemes are present and absent.
@@ -1102,7 +1110,8 @@ class Text_Wiki {
         }
         $snapshot = $this->deferredParseConf[$name];
         unset($this->deferredParseConf[$name]);
-        $live = $this->parseConf[$name] ?? null;
+        $liveExists = array_key_exists($name, $this->parseConf);
+        $live = $liveExists ? $this->parseConf[$name] : null;
         if ($snapshot !== null) {
             $this->parseConf[$name] = $snapshot;
         } else {
@@ -1111,7 +1120,7 @@ class Text_Wiki {
         try {
             $this->loadParseObj($name);
         } finally {
-            if ($live !== null) {
+            if ($liveExists) {
                 $this->parseConf[$name] = $live;
             } else {
                 unset($this->parseConf[$name]);

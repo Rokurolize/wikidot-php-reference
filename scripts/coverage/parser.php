@@ -143,15 +143,29 @@ function checkSequentialParseConfTiming() {
         'setParseConf invalidates deferred Url scheme snapshot');
 
     // A rule constructed on the first parse keeps that snapshot until
-    // setParseConf() invalidates it.
+    // setParseConf() invalidates it: the live parseConf must not make the
+    // already-constructed object skip its default-scheme scan.
     $w = ref_configure_wiki(new Text_Wiki());
     $w->parse('http://abc');
     $w->parseConf['Url']['schemes'] = array('x://');
+    $w->parse('http://def');
+    $urlTokens = array_filter($w->tokens, fn($t) => $t[0] === 'Url');
+    checkContract(count($w->tokens) === 16 && count($urlTokens) === 1,
+        'constructed rule keeps constructor-time Url schemes');
     $w->parse('x://abc');
-    checkContract(count($w->tokens) === 15, 'constructed rule keeps first-parse conf');
+    checkContract(count($w->tokens) === 15, 'constructed rule ignores live scheme mutation');
     $w->setParseConf('Url', 'schemes', array('x://'));
     $w->parse('x://abc');
     checkContract(count($w->tokens) === 16, 'setParseConf reconstructs stock rule');
+
+    // Deferred construction must preserve exact key presence for null values.
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->parseConf['Url'] = null;
+    $w->parse('plain');
+    $w->parse('http://abc');
+    $urlTokens = array_filter($w->tokens, fn($t) => $t[0] === 'Url');
+    checkContract(array_key_exists('Url', $w->parseConf) && $w->parseConf['Url'] === null
+        && count($urlTokens) === 1, 'deferred construction preserves null parseConf key');
 }
 
 checkSequentialParseConfTiming();
