@@ -1025,7 +1025,7 @@ class Text_Wiki {
         return $delim !== ''
             && preg_quote($delim, '/') === $delim
             && preg_quote($delim, '#') === $delim
-            && strpos($delim, '@') === false;
+            && strpbrk($delim, "\0@;~%") === false;
     }
 
     /**

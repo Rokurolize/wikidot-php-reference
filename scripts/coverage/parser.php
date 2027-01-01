@@ -401,6 +401,30 @@ function checkDelimiterCapture() {
     $w->parse('plain');
     checkContract($w->source === null,
         'Interwiki keeps oracle invalid-regex clearing under live slash delimiter');
+
+    $w = new Text_Wiki(array('Url'));
+    $w->delim = hex2bin('5d5c34');
+    $w->parse('plain');
+    $w->delim = "\xFF";
+    $w->parse('plain');
+    checkContract($w->source === '' && $w->renderRaw() === '' && $w->render() === '',
+        'Url keeps oracle described-pass clearing for unsafe captured delimiter');
+
+    $w = ref_configure_wiki(new Text_Wiki());
+    $w->delim = ';';
+    $w->parse('plain');
+    $w->delim = "\xFF";
+    $w->parse('plain');
+    checkContract($w->source === '' && count($w->tokens) === 13,
+        'full pipeline keeps oracle Iframe clearing after semicolon constructor delimiter');
+
+    $w = new Text_Wiki(array('Iframe'));
+    $w->delim = ';';
+    $w->parse('plain');
+    $w->delim = "\xFF";
+    $w->parse('plain');
+    checkContract($w->source === null && $w->tokens === array(),
+        'Iframe keeps oracle clearing after semicolon constructor delimiter');
 }
 
 checkDelimiterCapture();

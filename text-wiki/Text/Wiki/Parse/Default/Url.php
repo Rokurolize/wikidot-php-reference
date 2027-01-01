@@ -168,7 +168,8 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         
         // use a custom callback processing method to generate
         // the replacement text for matches.
-        if (!Text_Wiki::isLiteralParseDelimiter($this->wiki->delim)
+        if (!$this->hasSafeRegexDelim
+            || !Text_Wiki::isLiteralParseDelimiter($this->wiki->delim)
             || strpos($this->wiki->source, '[') !== false) {
             $this->wiki->source = preg_replace_callback(
                 $tmp_regex,
