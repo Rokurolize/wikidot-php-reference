@@ -75,6 +75,21 @@ function checkRenderOptions() {
     }
 }
 
+function checkStage2CrossCallState() {
+    // Cross-call state safety: an error, a NUL byte, or invalid UTF-8 in one
+    // document must never suppress or alter repair of the next document.
+    $poison = array('<bogus>x</bogus>', "<p>a\0b</p>", "<p>bad \xFF\xFE utf8</p>");
+    foreach ($poison as $first) {
+        Text_Wiki_Internal_Stage2Purifier::purifyStage2($first);
+        checkContract(Text_Wiki_Internal_Stage2Purifier::purifyStage2('<p>ok') === '<p>ok</p>',
+            'Stage 2 state after ' . bin2hex($first));
+        checkContract(Text_Wiki_Internal_Stage2Purifier::purifyStage2('<p>still ok') === '<p>still ok</p>',
+            'Stage 2 repeated state after ' . bin2hex($first));
+    }
+    checkContract(Text_Wiki_Internal_Stage2Purifier::purifyStage2("<p>a\0b</p>") === '<p>ab</p>',
+        'Stage 2 NUL parse buffer');
+}
+
 function checkArchivedRenderers() {
     $archive = function ($group, $key) {
         $path = dirname(__DIR__, 2) . "/conformance/$group/captures.json";
@@ -270,6 +285,7 @@ function checkTextHighlighterContracts() {
 }
 
 checkRenderOptions();
+checkStage2CrossCallState();
 checkFlickrSuccessPaths();
 checkEmbedPatternMerge();
 checkArchivedRenderers();

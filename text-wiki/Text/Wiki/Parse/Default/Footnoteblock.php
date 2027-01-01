@@ -45,6 +45,9 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
 
     function parse()
     {
+        if (stripos($this->wiki->source, '[[footnoteblock') === false && count($this->wiki->vars['footnotes'] ?? array()) === 0) {
+            return;
+        }
         $this->wiki->source = preg_replace_callback($this->regex, array($this, 'process'), $this->wiki->source, 1);
     }
 
@@ -58,6 +61,9 @@ class Text_Wiki_Parse_Footnoteblock extends Text_Wiki_Parse {
         // handles the remaining runs normally. A synthetic break here
         // would shift every later token even if it never rendered.
         $inside = '';
+        if (!isset($this->wiki->parseObj['Footnoteitem'])) {
+            $this->wiki->loadParseObj('Footnoteitem');
+        }
         $itemRule = $this->wiki->parseObj['Footnoteitem']->rule;
         foreach ($footnotes as $id => $content) {
             $inside .= $this->wiki->addToken($itemRule, array('type' => 'start', 'id' => $id + 1))

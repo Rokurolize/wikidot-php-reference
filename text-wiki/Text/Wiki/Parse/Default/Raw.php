@@ -7,9 +7,13 @@ class Text_Wiki_Parse_Raw extends Text_Wiki_Parse {
     function parse()
     {
         $src = $this->wiki->source;
+        $d = $this->wiki->delim;
+        if (Text_Wiki::isLiteralParseDelimiter($d)
+            && strpos($src, '@') === false && strpos($src, $d . '<') === false) {
+            return;
+        }
 
         // Lines that Form quoted. A blank line still renders as a <br />.
-        $d = $this->wiki->delim;
         $src = preg_replace_callback("/$d<([^$d]*)>$d/", function ($m) {
             return $this->wiki->addToken('Form', $m[1] !== '' ? array('text' => $m[1]) : array('blank' => 1));
         }, $src);

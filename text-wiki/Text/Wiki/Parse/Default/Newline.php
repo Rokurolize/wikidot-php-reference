@@ -19,6 +19,28 @@ class Text_Wiki_Parse_Newline extends Text_Wiki_Parse {
         $this->regex = wikidotLineBoundarySingleNewlinePattern();
     }
 
+    /**
+     * Linear equivalent of the single-newline regex; token order is the
+     * same left-to-right order as preg_replace_callback().
+     */
+    function parse()
+    {
+        $source = $this->wiki->source;
+        $length = strlen($source);
+        $out = '';
+        $copyFrom = 0;
+        $pos = 0;
+        while (($pos = strpos($source, "\n", $pos)) !== false) {
+            if ($pos > 0 && $source[$pos - 1] !== "\n" && ($pos + 1 === $length || $source[$pos + 1] !== "\n")) {
+                $out .= substr($source, $copyFrom, $pos - $copyFrom);
+                $out .= $this->wiki->addToken($this->rule, array());
+                $copyFrom = $pos + 1;
+            }
+            $pos++;
+        }
+        $this->wiki->source = $out . substr($source, $copyFrom);
+    }
+
     function process($matches)
     {
         return $matches[1] . $this->wiki->addToken($this->rule, array());

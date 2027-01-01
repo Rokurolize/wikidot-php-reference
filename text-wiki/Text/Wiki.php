@@ -161,6 +161,91 @@ class Text_Wiki {
     );
 
     /**
+     * Literal substrings without which a parse rule cannot match. A rule
+     * absent from this map always runs; stripos makes every probe
+     * case-insensitive, which is conservative for case-sensitive rules.
+     */
+    private static $parseNeedles = array(
+        'Include' => array('[[include'),
+        'Code' => array('[[code'),
+        'Form' => array('[[form]]'),
+        'Html' => array('[[html'),
+        'Modulepre' => array('[[module654'),
+        'Module' => array('[[module'),
+        'Module654' => array('[[module654'),
+        'Rawold' => array('``'),
+        'Expr' => array('[[#'),
+        'Iftags' => array('[[iftags'),
+        'Comment' => array('[!--'),
+        'Iframe' => array('[[iframe'),
+        'Date' => array('[[date'),
+        'Math' => array('[[math'),
+        'Concatlines' => array("\\\n"),
+        'Freelink' => array('[[['),
+        'Equationreference' => array('[[eref '),
+        'Footnote' => array('[[footnote]]'),
+        // These two never scan source themselves; their users load them lazily.
+        'Footnoteitem' => array(),
+        'Bibitem' => array(),
+        'Bibliography' => array('[[bibliography'),
+        'Bibcite' => array('((bibcite'),
+        'Divprefilter' => array('[[/div]]'),
+        'Anchor' => array('[[# '),
+        'User' => array('user '),
+        'Blockquote' => array("\n>"),
+        'Heading' => array('+'),
+        'Toc' => array('toc'),
+        'Horiz' => array('----'),
+        'Separator' => array('===='),
+        'Clearfloat' => array('~~~~'),
+        'Break' => array(" _\n"),
+        'Anchorlink' => array('[[a'),
+        'Span' => array('[[span'),
+        'Size' => array('[[size'),
+        'Div' => array('[[div'),
+        'Divalign' => array('[[=]]', '[[<]]', '[[>]]', '[[==]]'),
+        'Collapsible' => array('[[collapsible'),
+        'Tabview' => array('[[tabview', '[[tabs'),
+        'Note' => array('[[note]]'),
+        'Gallery' => array('[[gallery'),
+        'List' => array('* ', '# ', '[[ul', '[[ol'),
+        'Deflist' => array("\n: "),
+        'Table' => array("\n||"),
+        'Tableadv' => array('[[table'),
+        'Button' => array('[[button'),
+        'Image' => array('image'),
+        'Embed' => array('[[embed'),
+        'Social' => array('[[social'),
+        'File' => array('[[file'),
+        'Center' => array('= '),
+        'Mathinline' => array('[[$'),
+        'Email' => array('@'),
+        'Interwiki' => array(':'),
+        'Colortext' => array('##'),
+        'Strong' => array('**'),
+        'Emphasis' => array('//'),
+        'Underline' => array('__'),
+        'Strikethrough' => array('--'),
+        'Tt' => array('{{'),
+        'Superscript' => array('^^'),
+        'Subscript' => array(',,'),
+    );
+
+    private const URL_SCHEMES = array(
+        'http://', 'https://', 'ftp://', 'gopher://', 'news://', 'mailto:',
+        'mms://', 'ssh://', 'git://', 'sftp://', 'svn://', 'telnet://', 'cvs://'
+    );
+
+    /** Stock parse-rule directory; custom paths or replacement classes disable fast paths. */
+    private $stockParseDir = null;
+
+    /** Constructor-time parseConf snapshots for rules deferred past their first parse. */
+    private $deferredParseConf = array();
+
+    /** Cached virtual-method override status, keyed by subclass name. */
+    private static $virtualParseMethods = array();
+
+    /**
     *
     * Custom configuration for rules at the parsing stage.
     *
@@ -404,9 +489,10 @@ class Text_Wiki {
             $this->rules = $rules;
         }
 
+        $this->stockParseDir = $this->fixPath(dirname(__FILE__)) . 'Wiki/Parse/Default/';
         $this->addPath(
             'parse',
-            $this->fixPath(dirname(__FILE__)) . 'Wiki/Parse/Default/'
+            $this->stockParseDir
         );
 
         $this->addPath(
@@ -450,6 +536,7 @@ class Text_Wiki {
             $this->parseConf[$rule][$arg1] = $arg2;
         }
         unset($this->parseObj[$rule]);
+        unset($this->deferredParseConf[$rule]);
     }
 
     /**
@@ -889,9 +976,22 @@ class Text_Wiki {
             // do not parse the rules listed in $disable
             if (! in_array($name, $this->disable)) {
 
+                // Stock rules construct on their first parse, snapshotting
+                // parseConf in Text_Wiki_Parse::__construct(). Deferred rules
+                // must take the same snapshot so later parseConf mutations
+                // cannot affect either the needle probes or construction.
+                if ($this->shouldSkipParseRule($name)) {
+                    if (!array_key_exists($name, $this->deferredParseConf)) {
+                        $this->deferredParseConf[$name] = array_key_exists($name, $this->parseConf)
+                            ? $this->parseConf[$name]
+                            : null;
+                    }
+                    continue;
+                }
+
                 // load the parsing object (reuse already-instantiated rule object)
                 if (!isset($this->parseObj[$name])) {
-                    $this->loadParseObj($name);
+                    $this->loadParseObjWithDeferredConf($name);
                 }
 
                 // load may have failed; only parse if
@@ -901,6 +1001,145 @@ class Text_Wiki {
                 }
             }
             
+        }
+    }
+
+    /**
+     * True only when a caller-supplied $delim has no regex or PCRE-delimiter
+     * semantics. Stock rules interpolate $delim directly into regexes, so
+     * literal prechecks are conservative only for purely literal delimiters.
+     */
+    public static function isLiteralParseDelimiter($delim)
+    {
+        return $delim !== ''
+            && preg_quote($delim, '/') === $delim
+            && preg_quote($delim, '#') === $delim
+            && strpos($delim, '@') === false;
+    }
+
+    /**
+     * True only when this rule resolves to the stock implementation in the
+     * canonical parse directory, never to an already-defined replacement
+     * class, a caller-added parse path, or a virtual loader override.
+     */
+    private function isStockParseRule($name)
+    {
+        $class = get_class($this);
+        if (!array_key_exists($class, self::$virtualParseMethods)) {
+            self::$virtualParseMethods[$class] =
+                (new ReflectionMethod($this, 'loadParseObj'))->getDeclaringClass()->getName() !== 'Text_Wiki'
+                || (new ReflectionMethod($this, 'findFile'))->getDeclaringClass()->getName() !== 'Text_Wiki';
+        }
+        if (self::$virtualParseMethods[$class]) {
+            return false;
+        }
+        if ($this->stockParseDir === null || $this->getPath('parse') !== array($this->stockParseDir)) {
+            return false;
+        }
+        $parseClass = 'Text_Wiki_Parse_' . $name;
+        if (class_exists($parseClass, false)) {
+            $ref = new ReflectionClass($parseClass);
+            return $ref->getFileName() === $this->stockParseDir . $name . '.php';
+        }
+        return true;
+    }
+
+    /**
+     * Conservative fast-path skip for a stock rule whose configured syntax
+     * cannot match the current source.
+     */
+    private function shouldSkipParseRule($name)
+    {
+        if (!$this->isStockParseRule($name)) {
+            return false;
+        }
+        // An already-constructed rule keeps its constructor-time conf even if
+        // parseConf was later mutated directly; stock rules never mutate $conf.
+        if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
+            $conf = $this->parseObj[$name]->conf;
+        } elseif (array_key_exists($name, $this->deferredParseConf)) {
+            $conf = $this->deferredParseConf[$name];
+        } else {
+            $conf = array_key_exists($name, $this->parseConf) ? $this->parseConf[$name] : null;
+        }
+
+        if ($name === 'Footnoteblock' && stripos($this->source, '[[footnoteblock') === false
+            && count($this->vars['footnotes'] ?? array()) === 0) {
+            return true;
+        }
+
+        if ($name === 'Url') {
+            $schemes = is_array($conf) ? ($conf['schemes'] ?? self::URL_SCHEMES) : self::URL_SCHEMES;
+            // An empty scheme list leaves an empty alternative in Url's
+            // regex, so its historical scan can still match; only skip
+            // the rule when configured schemes are present and absent.
+            $possible = count($schemes) === 0 || strpos($this->source, '[') !== false;
+            foreach ($schemes as $scheme) {
+                if ($possible) {
+                    break;
+                }
+                if (stripos($this->source, $scheme) !== false) {
+                    $possible = true;
+                }
+            }
+            if (!$possible) {
+                return true;
+            }
+        }
+
+        if ($name === 'Delimiter' && self::isLiteralParseDelimiter($this->delim)
+            && strpos($this->source, $this->delim) === false) {
+            return true;
+        }
+
+        if ($name === 'Raw' && self::isLiteralParseDelimiter($this->delim)
+            && strpos($this->source, '@') === false
+            && strpos($this->source, $this->delim . '<') === false) {
+            return true;
+        }
+
+        if (isset(self::$parseNeedles[$name])) {
+            $possible = false;
+            foreach (self::$parseNeedles[$name] as $needle) {
+                if (stripos($this->source, $needle) !== false) {
+                    $possible = true;
+                    break;
+                }
+            }
+            if (!$possible) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Construct a deferred rule against its first-parse parseConf snapshot,
+     * then restore the live parseConf so external inspection is unchanged.
+     */
+    private function loadParseObjWithDeferredConf($name)
+    {
+        if (!array_key_exists($name, $this->deferredParseConf)) {
+            $this->loadParseObj($name);
+            return;
+        }
+        $snapshot = $this->deferredParseConf[$name];
+        unset($this->deferredParseConf[$name]);
+        $liveExists = array_key_exists($name, $this->parseConf);
+        $live = $liveExists ? $this->parseConf[$name] : null;
+        if ($snapshot !== null) {
+            $this->parseConf[$name] = $snapshot;
+        } else {
+            unset($this->parseConf[$name]);
+        }
+        try {
+            $this->loadParseObj($name);
+        } finally {
+            if ($liveExists) {
+                $this->parseConf[$name] = $live;
+            } else {
+                unset($this->parseConf[$name]);
+            }
         }
     }
 
@@ -1288,6 +1527,7 @@ class Text_Wiki {
         }
         if ($type === 'parse') {
             $this->parseObj = array();
+            $this->deferredParseConf = array();
         } elseif ($type === 'render') {
             $this->renderObj = array();
             $this->formatObj = array();
