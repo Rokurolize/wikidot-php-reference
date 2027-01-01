@@ -65,6 +65,8 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
 
     public $regexLiberal = null;
 
+    public $hasSafeRegexDelim = true;
+
     /**
     * 
     * URL schemes recognized by this rule.
@@ -110,6 +112,7 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
     function __construct(&$obj)
     {
         parent::__construct($obj);
+        $this->hasSafeRegexDelim = Text_Wiki::isLiteralParseDelimiter($this->wiki->delim);
         
         // convert the list of recognized schemes to a regex-safe string,
         // where the pattern delim is a slash
@@ -165,7 +168,9 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         
         // use a custom callback processing method to generate
         // the replacement text for matches.
-        if (strpos($this->wiki->source, '[') !== false) {
+        if (!$this->hasSafeRegexDelim
+            || !Text_Wiki::isLiteralParseDelimiter($this->wiki->delim)
+            || strpos($this->wiki->source, '[') !== false) {
             $this->wiki->source = preg_replace_callback(
                 $tmp_regex,
                 array(&$this, 'processDescr'),
@@ -196,7 +201,9 @@ class Text_Wiki_Parse_Url extends Text_Wiki_Parse {
         // An empty scheme list leaves an empty alternative in $this->regex,
         // so the historical inline scan still runs and can match text without
         // a scheme; only skip it when configured schemes are absent.
-        $hasScheme = count($schemes) === 0;
+        $hasScheme = count($schemes) === 0
+            || !$this->hasSafeRegexDelim
+            || !Text_Wiki::isLiteralParseDelimiter($this->wiki->delim);
         foreach ($schemes as $scheme) {
             if (strpos($this->wiki->source, $scheme) !== false) {
                 $hasScheme = true;

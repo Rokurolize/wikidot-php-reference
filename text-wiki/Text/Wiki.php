@@ -242,6 +242,12 @@ class Text_Wiki {
     /** Constructor-time parseConf snapshots for rules deferred past their first parse. */
     private $deferredParseConf = array();
 
+    /** Constructor-time $delim snapshots for rules deferred past their first parse. */
+    private $deferredParseDelim = array();
+
+    /** Constructor-time $delim values recorded when each parse rule object is built. */
+    private $constructedParseDelim = array();
+
     /** Cached virtual-method override status, keyed by subclass name. */
     private static $virtualParseMethods = array();
 
@@ -537,6 +543,8 @@ class Text_Wiki {
         }
         unset($this->parseObj[$rule]);
         unset($this->deferredParseConf[$rule]);
+        unset($this->deferredParseDelim[$rule]);
+        unset($this->constructedParseDelim[$rule]);
     }
 
     /**
@@ -977,14 +985,17 @@ class Text_Wiki {
             if (! in_array($name, $this->disable)) {
 
                 // Stock rules construct on their first parse, snapshotting
-                // parseConf in Text_Wiki_Parse::__construct(). Deferred rules
-                // must take the same snapshot so later parseConf mutations
-                // cannot affect either the needle probes or construction.
+                // parseConf and $delim in their constructors. Deferred rules
+                // must take the same snapshots so later mutations cannot
+                // affect either the needle probes or construction.
                 if ($this->shouldSkipParseRule($name)) {
                     if (!array_key_exists($name, $this->deferredParseConf)) {
                         $this->deferredParseConf[$name] = array_key_exists($name, $this->parseConf)
                             ? $this->parseConf[$name]
                             : null;
+                    }
+                    if (!array_key_exists($name, $this->deferredParseDelim)) {
+                        $this->deferredParseDelim[$name] = $this->delim;
                     }
                     continue;
                 }
@@ -1014,7 +1025,7 @@ class Text_Wiki {
         return $delim !== ''
             && preg_quote($delim, '/') === $delim
             && preg_quote($delim, '#') === $delim
-            && strpos($delim, '@') === false;
+            && strpbrk($delim, "\0@;~%") === false;
     }
 
     /**
@@ -1053,6 +1064,13 @@ class Text_Wiki {
         if (!$this->isStockParseRule($name)) {
             return false;
         }
+        if (!self::isLiteralParseDelimiter($this->delim)) {
+            return false;
+        }
+        if (array_key_exists($name, $this->constructedParseDelim)
+            && !self::isLiteralParseDelimiter($this->constructedParseDelim[$name])) {
+            return false;
+        }
         // An already-constructed rule keeps its constructor-time conf even if
         // parseConf was later mutated directly; stock rules never mutate $conf.
         if (isset($this->parseObj[$name]) && is_object($this->parseObj[$name])) {
@@ -1087,12 +1105,7 @@ class Text_Wiki {
             }
         }
 
-        if ($name === 'Delimiter' && self::isLiteralParseDelimiter($this->delim)
-            && strpos($this->source, $this->delim) === false) {
-            return true;
-        }
-
-        if ($name === 'Raw' && self::isLiteralParseDelimiter($this->delim)
+        if ($name === 'Raw'
             && strpos($this->source, '@') === false
             && strpos($this->source, $this->delim . '<') === false) {
             return true;
@@ -1427,7 +1440,26 @@ class Text_Wiki {
             }
         }
 
-        $this->parseObj[$rule] = new $class($this);
+        // A deferred rule captures the $delim of its first (skipped) parse,
+        // not the live value at deferred construction time. Only restore $delim
+        // when a deferred snapshot was bound so extensions that mutate $delim
+        // inside their constructor keep that mutation.
+        if (array_key_exists($rule, $this->deferredParseDelim)) {
+            $savedDelim = $this->delim;
+            $boundDelim = $this->deferredParseDelim[$rule];
+            unset($this->deferredParseDelim[$rule]);
+            $this->delim = $boundDelim;
+            try {
+                $this->parseObj[$rule] = new $class($this);
+                $this->constructedParseDelim[$rule] = $boundDelim;
+            } finally {
+                $this->delim = $savedDelim;
+            }
+        } else {
+            $boundDelim = $this->delim;
+            $this->parseObj[$rule] = new $class($this);
+            $this->constructedParseDelim[$rule] = $boundDelim;
+        }
 
     }
 
@@ -1528,6 +1560,8 @@ class Text_Wiki {
         if ($type === 'parse') {
             $this->parseObj = array();
             $this->deferredParseConf = array();
+            $this->deferredParseDelim = array();
+            $this->constructedParseDelim = array();
         } elseif ($type === 'render') {
             $this->renderObj = array();
             $this->formatObj = array();
