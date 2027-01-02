@@ -17,7 +17,6 @@ conformance/predecessors.json names, for older rounds, the revision before the c
 
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import tempfile
